@@ -1,0 +1,152 @@
+/* myFoam — Viewer3D overlays. Uses only the tokens from theme.css. */
+
+.v3d-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(to bottom, var(--viewport-top), var(--viewport-bottom));
+  font-family: var(--font);
+  user-select: none;
+  -webkit-user-select: none;
+  contain: strict;
+}
+
+.v3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  touch-action: none;
+  cursor: default;
+}
+
+.v3d-canvas[data-drag="orbit"] { cursor: grabbing; }
+.v3d-canvas[data-drag="pan"] { cursor: move; }
+.v3d-canvas[data-drag="zoom"] { cursor: ns-resize; }
+
+.v3d-hidden { display: none !important; }
+
+/* ---- orientation triad (bottom-left) ---- */
+.v3d-axes {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+}
+
+/* ---- colour legend (bottom-right) ---- */
+.v3d-legend {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px var(--bg));
+}
+
+/* ---- markers ---- */
+.v3d-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.v3d-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  will-change: transform;
+}
+
+.v3d-marker-dot {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  border: 2px solid var(--panel);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+.v3d-marker-pulse .v3d-marker-dot::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  box-sizing: border-box;
+  animation: v3d-pulse 1.6s ease-out infinite;
+}
+
+@keyframes v3d-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3d-marker-pulse .v3d-marker-dot::after { animation: none; opacity: 0.6; }
+}
+
+.v3d-marker-label {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  transform: translateY(-50%);
+  padding: 2px 6px;
+  white-space: nowrap;
+  font: var(--fs-sm) / 1.35 var(--font);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+
+/* ---- rotation centre indicator ---- */
+.v3d-pivot {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-sizing: border-box;
+  box-shadow: 0 0 0 1px var(--bg);
+  pointer-events: none;
+}
+
+.v3d-pivot::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---- messages (no WebGL2 / context lost) ---- */
+.v3d-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-dim);
+  font: var(--fs) var(--font);
+  pointer-events: none;
+}

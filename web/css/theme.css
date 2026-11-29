@@ -1,0 +1,76 @@
+/* myFoam — shared design tokens. Every component uses ONLY these variables. */
+:root {
+  --bg: #0e1116;
+  --bg-elev: #141920;
+  --panel: #191e26;
+  --panel-2: #20262f;
+  --panel-3: #272e39;
+  --border: #2a313c;
+  --border-strong: #3a4352;
+  --text: #d6dce5;
+  --text-dim: #8a94a4;
+  --text-faint: #5d6675;
+  --accent: #3b9eff;
+  --accent-soft: rgba(59, 158, 255, 0.14);
+  --accent-2: #8b6cff;
+  --ok: #3fb950;
+  --warn: #d6a02a;
+  --danger: #f2554b;
+  --info: #58a6ff;
+  --ok-soft: rgba(63, 185, 80, 0.14);
+  --warn-soft: rgba(214, 160, 42, 0.14);
+  --danger-soft: rgba(242, 85, 75, 0.14);
+  --viewport-top: #2b3340;
+  --viewport-bottom: #10141a;
+  --font: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+  --fs: 13px;
+  --fs-sm: 12px;
+  --fs-xs: 11px;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  /* syntax colours (editor / log) */
+  --syn-key: #7cc4ff;
+  --syn-str: #a5d6a7;
+  --syn-num: #f0b878;
+  --syn-com: #5d6675;
+  --syn-dir: #c792ea;
+  --syn-punc: #8a94a4;
+  --syn-macro: #ff9cac;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #eef1f5;
+  --bg-elev: #f6f8fa;
+  --panel: #ffffff;
+  --panel-2: #f3f5f8;
+  --panel-3: #e8ecf1;
+  --border: #d8dee6;
+  --border-strong: #c2cad5;
+  --text: #1d2530;
+  --text-dim: #5b6676;
+  --text-faint: #8b95a3;
+  --accent: #0b72e7;
+  --accent-soft: rgba(11, 114, 231, 0.10);
+  --accent-2: #6a4cf0;
+  --ok: #1f883d;
+  --warn: #b07800;
+  --danger: #cf222e;
+  --info: #0969da;
+  --ok-soft: rgba(31, 136, 61, 0.10);
+  --warn-soft: rgba(176, 120, 0, 0.10);
+  --danger-soft: rgba(207, 34, 46, 0.10);
+  --viewport-top: #f5f7fa;
+  --viewport-bottom: #cfd6df;
+  --shadow: 0 6px 24px rgba(20, 30, 50, 0.15);
+  --syn-key: #0550ae;
+  --syn-str: #116329;
+  --syn-num: #953800;
+  --syn-com: #8b95a3;
+  --syn-dir: #8250df;
+  --syn-punc: #5b6676;
+  --syn-macro: #cf222e;
+  color-scheme: light;
+}

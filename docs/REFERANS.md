@@ -1,0 +1,343 @@
+# myFoam — teknik başvuru kılavuzu
+
+> Kısa tanıtım: [README.tr.md](../README.tr.md) · English: [README.md](../README.md)
+
+myFoam, OpenFOAM iş akışının tamamını tek bir tarayıcı arayüzünden yürütür. Sırasıyla:
+
+1. Geometri (STL/OBJ/VTK)
+2. Mesh: blockMesh, snappyHexMesh, cfMesh (WSL modunda) veya içe aktarma
+3. Fizik ve model seçimi
+4. Sınır ve başlangıç koşulları
+5. Sayısal şemalar ve çözüm ayarları
+6. Seri/paralel çözüm
+7. Görselleştirme, grafik ve dışa aktarma
+
+Kendi **hata ayıklama motoru** var: sorunu dosya, sözlük yolu, satır, yama, alan ve 3B konum düzeyinde gösterir, nedenini Türkçe açıklar ve mümkünse tek tıkla düzeltir.
+
+- **Bağımlılık yok:** Backend Python standart kütüphanesi ve numpy ile yazıldı. Frontend saf JavaScript ES modüllerinden oluşuyor; build adımı yok, CDN kullanılmıyor.
+- **Hızlı:**
+  - Mesh/alan okuyucu numpy ile çalışır ve ascii, binary ve gzip formatlarını destekler.
+  - 3B görüntüleyici WebGL2 kullanır ve yalnızca bir şey değiştiğinde yeniden çizer; 1.5 milyon üçgenle bir kare yaklaşık 6 ms sürüyor.
+  - Veri tarayıcıya ikili paketler halinde gönderilir.
+- **Kayıpsız düzenleme:** Formlar OpenFOAM sözlüklerinde yalnızca değişen girdiyi yerinde günceller. Yorumlar, biçim, `#include` ve `$makro` satırları korunur. Her değişiklikten önce dosyanın otomatik yedeği alınır (Dosyalar → Geçmiş).
+
+## Başlatma
+
+### Windows: tek tık, kurulumsuz (önerilen)
+
+`myFoam-<sürüm>-windows.zip` dosyasını açın ve `myFoam.exe`'yi çalıştırın. Başka hiçbir şey gerekmez: **WSL, OpenFOAM kurulumu, Python, yönetici izni veya internet gerekmez.** Klasörün içinde her şey var (`runtime\`):
+
+| Klasör | İçerik |
+|---|---|
+| `runtime\openfoam\OpenFOAM-v2606` | OpenCFD'nin resmi Windows (mingw) derlemesi: 270 uygulama + kütüphaneler + tutorial'lar; derleme için başlıklar, `wmake`, çözücü kaynakları |
+| `runtime\python` | Gömülü Python 3.12 + numpy (myFoam sunucusu) |
+| `runtime\msmpi` | Microsoft MPI 10.1 x64 — paralel çalıştırma (kurulumsuz, yalnızca paylaşımlı bellek; güvenlik duvarı sorusu çıkmaz) |
+| `runtime\tools` | MSYS2 bash/make + mingw64 GCC 16 — Derleyici paneli, kodlu BC/FO/fvOption, wmake |
+
+- Sunucu yerli Windows'ta çalışır (`runtime\python\python.exe server\app.py`). Seri çözümler MPI'sız `Pstream` ile, paralel çözümler `mpiexec -n N` ile çalışır. OpenFOAM'un iki `libPstream.dll` sürümü (`bin\dummy`, `bin\mpi`) PATH ile seçilir.
+- Vakalar `%USERPROFILE%\myFoam\cases`, ayarlar `%USERPROFILE%\.myfoam`, kendi kodunuz `%USERPROFILE%\myFoam\src` altında, kütüphaneleriniz `%USERPROFILE%\OpenFOAM\<kullanıcı>-v2606\platforms\win64MingwDPInt32Opt\lib` altında tutulur.
+- **Windows'ta derleme:** OpenCFD Windows'ta derlemeyi desteklemez. myFoam bunu üç düzenlemeyle mümkün kılar:
+  - **Büyük/küçük harf çakışmaları:** Windows dosya adlarında harf büyüklüğünü ayırmaz, OpenFOAM'da ise yalnızca harf büyüklüğüyle ayrılan ~130 başlık çifti var (`Vector.H`/`vector.H`, `Cloud.H`/`cloud.H`…). Paketlenen başlıklarda bu çiftler `_0`/`_1` ekiyle ayrılır ve tüm `#include` satırları yeniden yazılır. Ortak ada her iki varyantı `__has_include` ile içeren küçük bir birleşik başlık konur (`src\case-renames.txt`). Sistem başlıklarıyla çakışmalar (`<time.h>` → `Time.H`) için OpenFOAM dizinleri `-iquote`/`-idirafter` ile verilir (`wmake\rules\win64Mingw`).
+  - **GCC sürümü:** OpenCFD ikilileri GCC 9.2 ile derlenmiştir. Paketteki GCC 16'nın libstdc++/libgcc/winpthread DLL'leri onların yerine konur (geriye uyumludur; eskileri `bin\esi-gcc9-runtime\`). Bütün testler bu hâliyle geçer.
+  - **Köprüler:** OpenFOAM kodlu sınır koşullarını `cmd.exe` üzerinden `wmake` diye çağırır; `runtime\tools\cmd\wmake.cmd` bunu paketteki bash'e iletir. `tools\myfoam-run.sh`, `WM_*`/`FOAM_*` yollarını POSIX biçimine çevirir.
+  - **Kodlu girdiler (codedFixedValue, coded FO, codedSource):** OpenCFD'nin Windows sürümünde `Foam::isAdministrator()` her zaman `true` döner. Bu yüzden `dynamicCode` güvenlik denetimi bu girdileri her kullanıcı için reddeder. myFoam bunu "blocked" diye bildirir ve aynı kodu Derleyici projesi olarak derlemeyi önerir (`coded-blocked-windows` teşhisi). Derleyici projeleri (wmake ile kendi BC/FO/çözücünüz) bu denetimden etkilenmez ve Windows'ta çalışır. Kodlu girdiler WSL modunda Linux'taki gibi çalışır.
+- Yolu 150 karakteri aşan birkaç özel tutorial ve kaynak klasörü pakete alınmaz (Windows'un 260 karakter sınırı için; `tools\native\prune_long_paths.py`). Örnekler: adjoint topoloji optimizasyonu, atmFlatTerrain doğrulaması.
+- Ölçülen değerler (2026-11):
+  - Sıcak açılış ~6-9 s. İlk açılış ~60 s; bu süre Windows Defender'ın dosyaları ilk kez taramasından gelir.
+  - cavity: icoFoam 2 s. pitzDaily: 150 iterasyon 21 s (seri).
+- `myFoam.ini` (exe yanında), isteğe bağlı:
+  - `port=8642`, `window=app|browser`
+  - `runtime=<klasör>`: başka bir runtime klasörü kullanır
+  - `mode=wsl` ya da `distro=<ad>`: eski WSL moduna geçer
+- **Çalışma ortamının aranması:** exe önce `myFoam.ini`'deki `runtime=` klasörüne, sonra yanındaki `runtime\` klasörüne bakar. Bulamazsa daha önce gösterilen klasörü, exe'nin yanında ya da bir üst klasörde açılmış sürümleri (`myFoam-<sürüm>\runtime`, Explorer'ın "Tümünü ayıkla" düzeni `myFoam-<sürüm>-windows\myFoam-<sürüm>\runtime` dahil; en yeni sürüm seçilir) ve `%USERPROFILE%\myFoam-dagitim` klasörünü arar. Hiçbiri yoksa sessizce WSL'e geçmez, sorar: açılmış klasörü seç (yeri hatırlanır), WSL ile çalış ya da kapat.
+- `myFoam.exe --plan <dosya>` kararı yazar (`decision=native`). `--selftest <dosya>` sunucuyu açar, denetler ve kapatır.
+
+**Paketi üretmek (geliştirici; internet + bir kez WSL/Linux gerekir):**
+
+```
+powershell -ExecutionPolicy Bypass -File tools\native\build_runtime.ps1 -Work C:\mf-work -Out C:\mf-dist\myFoam-1.5.2\runtime
+py -3 tools\native\prune_long_paths.py C:\mf-dist\myFoam-1.5.2\runtime 150
+powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-dist
+```
+
+- `build_runtime.ps1` şunları yapar:
+  - Resmi OpenFOAM v2606 Windows paketini (SHA1), Python ve numpy'ı (SHA256) indirir.
+  - MS-MPI x64'ü OpenCFD paketindeki `msmpisetup.exe` içinden çıkarır.
+  - GCC'yi MSYS2 `pacman` ile kurar.
+  - Başlıkları WSL'de `tools/native/mkdev.sh` ile hazırlar (lnInclude, harf çakışması düzeltmesi, wmake, çözücü kaynakları, `Make/options`).
+  - `wmkdepend.exe`'yi Windows'ta derler.
+- `-Work`/`-OutDir` bulut eşitlemeli klasörlerin (Google Drive/OneDrive) dışında olmalı.
+
+### WSL modu (eski, isteğe bağlı)
+
+myFoam hâlâ WSL içindeki bir OpenFOAM kurulumuyla da çalışabilir (`myFoam.ini`: `distro=Ubuntu-24.04` ya da `mode=wsl`, ya da çalışma ortamı bulunamadığında açılan pencerede "Hayır: WSL ile çalış" seçilirse). Gereksinimler: WSL içinde OpenFOAM v2606 (`/usr/lib/openfoam/openfoam2606`), `python3`, `python3-numpy`. `tools\distro\build_distro.ps1` ayrı bir "myFoam" WSL dağıtım paketi üretir. Bu yol yerli Windows modu yüzünden artık gerekmez.
+
+Alternatif olarak:
+
+```
+start.bat                 (varsayılan: Ubuntu-24.04, port 8642)
+start.bat Ubuntu-24.04 9000
+```
+
+Linux / WSL içinde:
+
+```
+./start.sh 8642     →  http://localhost:8642
+```
+
+Notlar:
+
+- Vakalar varsayılan olarak hızlı Linux dosya sisteminde, `~/myFoam/cases` altında tutulur. Windows'tan `\\wsl.localhost\Ubuntu-24.04\home\<kullanıcı>\myFoam\cases` yoluyla erişilir. Vaka panelindeki "Explorer'da aç" düğmesi bu klasörü doğrudan açar.
+- Birden fazla OpenFOAM kurulu ise (v2406, v2412, v2606, openfoam12…) Ayarlar'dan seçilebilir. Varsayılan v2606'dır.
+
+## Paneller
+
+| Panel | İçerik |
+|---|---|
+| **Vaka** | Vaka listesi ve arama. Yeni vaka sihirbazı: 20+ çözücü şablonu, türbülans modeli, duvar yaklaşımı, şema önayarı ve isteğe bağlı kutu mesh. Tutorial tarayıcı (tüm v2606 tutorial'ları). Vaka açma (WSL/Windows yolu), klonlama, yeniden adlandırma, temizleme, zip indirme, çöpe taşıma. |
+| **CAD** | Parametrik katı modelleme (ayrıntı aşağıda): kutu, silindir, küre, koni, simit, boru, kama, profil çekme, döndürme ve STL içe aktarma. Birleştir/çıkar/kesiştir boolean işlemleri, doğrusal veya dairesel dizi, taşıma/döndürme/ölçek/ayna. Yüzeylere yama adı verilebilir. Sonuç kapalı STL olarak `constant/triSurface`'e yazılır. **Dirsek** ve kısmi döndürme, **akış alanı sihirbazı** (gövdeyi tünel/kanal kutusuyla çevreleyip çıkarır, yamalar hazır), yan yüz/kapak grup adlandırma, model birimi (m/mm), boolean uyarıları ve sürüm geçmişi. Ağır modeller arka planda hesaplanır; arayüz donmaz. |
+| **Geometri** | STL/OBJ/VTK yükleme (sürükle-bırak). Kapalılık, açık kenar, alan/hacim ve bölge analizi. mm→m uyarısı. Dönüştürme (ölçek/öteleme/döndürme), surfaceCheck/Clean/Orient/SplitByPatch. surfaceFeatureExtract ve kenarların 3B gösterimi. **Birim satırı:** mm / cm / inç → m dönüştürme. İçe bakan normaller için uyarı ve tek tık düzeltme. Dönüştür / yönlendir / temizle işlemlerinden önce otomatik yedek ve "Geri al (son yedek)". |
+| **Mesh** | **Mesh sonrası y+ raporu:** mesh üreten her işin (blockMesh, snappyHexMesh, cfMesh, içe aktarma…) sonuna otomatik bir "mesh özeti ve y+ tahmini" adımı eklenir. Bu adım hücre sayısını, her duvarın ilk hücre kalınlığını (Δy₁) ve tahmini y+ değerini (ortalama, min, maks) log'a yazar. Türbülans modeli ve `nut` duvar koşuluna göre değerlendirme yapar ve y+≈1 ile y+≈30 için gereken Δy₁'i verir. Aynı bilgi bildirim olarak gösterilir ve panelin üstünde kalır. Gövde duvarları düz levha, alanı boydan boya geçen duvarlar kanal korelasyonuyla hesaplanır. Hız `0/U` giriş koşulundan alınır; henüz yoksa panele girilen referans hız vakaya kaydedilir. **blockMesh:** geometriden otomatik arka plan kutusu (dış/iç akış), hücre boyutu, 2B, yüz yamaları, önizleme. **snappyHexMesh:** sihirbaz ve tüm ayarlar (geometri ve ilkel şekiller, yüzey/bölge/kenar inceltme, seviye→boyut tablosu, castellated/snap/katman/kalite parametreleri, seri/paralel çalıştırma). Sihirbaz blockMeshDict yoksa arka plan kutusunu da yazar. Geometri, arka plan kutusu ve nokta 3B görünümde gösterilir. **locationInMesh:** akışkan bölgesini seçersiniz (geometrinin dışı = dış akış, içi = iç akış). Nokta üç yoldan konur: otomatik bulma, koordinat yazma ya da **3B'de yüzeye tıklama**. Tıklamada nokta bakış ışını boyunca yerleştirilir: iç akışta tıklanan duvarın arkasındaki hacmin ortasına (ör. boru ekseni), dış akışta yüzeyle arka plan kutusu arasındaki boşluğa. Altındaki kontrol satırı şunları söyler: nokta hangi kapalı yüzeyin içinde ya da dışında, arka plan kutusunun içinde mi, en yakın duvara uzaklığı ve arka plan hücre boyutu, bir hücre yüzüne denk gelip gelmediği, yüzey kapalı mı. **Sınır tabakası / y+ tasarımcısı:** hedef y+ ↔ ilk katman kalınlığı iki yönlü hesaplanır (Re, Cf, uτ, δ; dış akış düz levha / iç akış boru korelasyonları). Katman sayısı, genişleme oranı ve toplam kalınlıktan herhangi ikisi verilince diğerleri çözülür; geçişe göre otomatik mod da var. Yüzey hücresine geçiş oranı, göreli/mutlak değerler, katman grafiği ve uyarılar gösterilir. Tek tıkla snappyHexMeshDict'e yazılır. **Duvar analizi:** mesh'teki gerçek ilk hücre kalınlıkları, tahmini ve ölçülen y+ (`-postProcess -func yPlus`), hedefe göre önerilen Δy₁. **blockMesh kademelendirmesi:** ilk hücre kalınlığından simpleGrading veya iki duvarlı çoklu grading. **İçe aktarma:** Fluent, Gmsh, UNV, STAR, ANSYS, CFX, Gambit, Netgen, TetGen, VTK, Plot3D, KIVA, EnSight, FIRE. **Araçlar:** checkMesh, transformPoints, renumberMesh, refineMesh, createPatch, topoSet, extrudeMesh (2B/kama), cfMesh ve herhangi bir uygulama. **Kalite:** checkMesh raporu ve sorunlu hücre kümelerinin 3B gösterimi. **Sihirbaz güvenlikleri:** çalıştırmadan önce tahmini hücre sayısı (500 bin üstü turuncu; 2 milyon ya da maxGlobalCells üstü kırmızı). Kapalı olmayan STL için kırmızı uyarı ("Onar" / "Yine de devam et"). locationInMesh seçilen akış tipiyle çelişirse "Mesh oluştur"un üstünde kırmızı uyarı ve tek tık düzeltme. Kapalı ve inlet/outlet yüzeyli bir STL (ör. CAD akış alanı) otomatik olarak iç akış olarak meshlenir; uzak alan yüzleri (sides, symmetry, inlet, outlet) arka plan çözünürlüğünde kalır, gövde yüzeyleri inceltilir ve katman alır. **Hedef y+:** akış hızı ve hedef y+ (1 / 30 / 100) girilirse ilk katman kalınlığı korelasyondan hesaplanıp mutlak boyutla yazılır. **Mesh sonrası denetim kartı:** yama başına katman kapsaması, Δy₁ aralığı, aşama süreleri; snappy sorunları (yanlış bölge, sızıntı, katman çökmesi, kalite hataları) ve önceki denemelerle karşılaştırma tablosu. **Paralel snappy** `decomposePar -copyZero` ile çalışır (yaklaşık 500 bin hücrenin altında seri daha hızlıdır). checkMesh hatalı hücre kümeleri Windows'ta da 3B çizilir. cfMesh Windows paketinde yoktur; araçlar sekmesi bunu söyler. |
+| **Bölgeler & İşlemler** | **Bölgeler:** cellZone/faceZone/pointZone ve set listesi; 3B gösterim, hacim/alan, yeniden adlandırma, silme, set↔zone dönüşümü, cellZone sınırından faceZone, faceZone'dan baffle (createBaffles), splitMeshRegions -cellZones. **Seçim oluşturucu:** kutu, küre/kabuk, silindir/halka, döndürülmüş kutu, yarım uzay, kapalı STL içi, yama komşusu, mevcut zone/set, alan değeri aralığı, büyütme ve az komşulu hücreler. Kaynaklar ekle, çıkar, kesişim ve ters çevir ile birleştirilir; canlı 3B önizleme topoSet ile birebir aynı hücreleri verir. Yüz seçiminde yama, kutu, küre, silindir, normal yönü ve STL içi kullanılır. Seçimden cellSet/cellZone, faceZone, setFields değerleri, yerel incelme (refineMesh), alt mesh (subsetMesh), yeni yama/yama bölme (createPatch) ve iç duvar (baffle) üretilir. **Mesh işlemleri:** taşı, döndür, ölçekle (alanlarla birlikte), aynala (mirrorMesh), yama birleştir/yeniden adlandır, autoPatch, mergeMeshes, renumberMesh. **Bölge fiziği:** MRF (rpm→ω, bölge merkezinden eksen), Darcy-Forchheimer gözenekli bölge (ölçülen Δp'den d/f hesabı), ısı/skaler kaynağı, ortalama hız sürücüsü. |
+| **Fizik & Model** | Çözücü seçme/değiştirme (şablonlu geçiş). Laminer/RAS/LES ve 30+ model. Taşınım (Newtonyen ve Newtonyen olmayan, VOF fazları, Boussinesq). Termofiziksel özellikler (hazır akışkanlar ve tüm thermoType seçenekleri). Yerçekimi. MRF, fvOptions, dinamik mesh, radyasyon, SRF ve gözeneklilik şablonları. **Çözücü/model değiştirme kurulumu korur:** yeni alanlar 0/ dosyalarındaki giriş hızı, türbülans, sıcaklık ve çıkış basıncından türetilir. Kararlı ↔ geçici geçişte zaman ayarları (deltaT, adjustTimeStep, maxCo), kinematik ↔ Pa geçişinde p / p_rgh yeniden yazılır; kullanılmayan türbülans alanları kaldırılır. Neyin yenilendiği bildirilir; yedekler Dosyalar → Geçmiş'tedir. |
+| **Sınır Koşulları** | 3B ile senkron yama listesi (tıkla-seç, vurgulama). Mesh yama tipi düzenleme. **Rol atama:** hız/debi/basınç girişi, basınç çıkışı, serbest akış, duvar, hareketli/dönen/kaymalı duvar, atmosfer, simetri, empty, wedge; tüm alanların BC'leri otomatik üretilir. Alan bazında 65 BC tipi ve parametreleri. Regex/grup girdisi desteği. **Uygunluk uyarıları:** her yamada rozet ve tek tık düzeltme; çalıştırmayı durdurmaz (ayrıntı aşağıda). Sıkıştırılabilir ve ısı transferi çözücülerinde basınç mutlak Pa olarak sorulur (varsayılan 100000), diğerlerinde kinematik. Rol tahmini tek bir sunucu kuralından gelir (sides/top/bottom → kaymalı duvar). Giriş türbülans uzunluk ölçeği varsayılanı 0.07 × giriş hidrolik çapıdır. |
+| **Başlangıç** | İç alanlar. Türbülans hesaplayıcı (k, ε, ω, νt, ν̃; iç alana ve girişlere uygular). setFields bölgeleri (3B önizlemeli). potentialFoam, mapFields, 0/0.orig yönetimi. Türbülans hesaplayıcıda "D_h'den hesapla" (giriş yamasından ℓ = 0.07·D_h). |
+| **Şemalar** | 4 önayar. ddt, grad, div, laplacian, interpolation ve snGrad için açıklamalı seçenek listesi. Çözücü ve modele göre **eksik div terimlerini** kırmızı işaretleyip ekleme. wallDist. |
+| **Çözüm Ayarları** | Lineer çözücüler (GAMG, PCG, PBiCGStab, smoothSolver…) ve parametreleri, Final kopyaları. SIMPLE/PIMPLE/PISO, residualControl, gevşetme katsayıları. PCG'nin asimetrik denklemde kullanımı uyarısı. |
+| **Kontrol & FO** | Zaman ve yazma kontrolleri; adım, yazma ve disk tahmini. 28 fonksiyon nesnesi şablonu: forces, forceCoeffs, yPlus, probes, kesit, eş-yüzey, akım çizgisi, fieldAverage, surfaceFieldValue… |
+| **Paralel** | decomposeParDict, çekirdek önerisi, decompose/reconstruct. Çalıştırmada np ile numberOfSubdomains otomatik senkronlanır. |
+| **Çalıştır** | Vaka durumuna göre önerilen adım hattı, paralel seçeneği, kaldığı yerden devam veya temiz başlatma, çalıştırma öncesi ön kontrol. Canlı residual, Courant, min/maks, ilerleme ve kalan süre. "Yaz ve durdur" (stopAt writeNow) veya öldür. İş geçmişi. **Yakınsama özeti:** residualControl hedefleri residual grafiğinde kesik çizgidir; iş bitince "yakınsadı / yakınsamadı / ıraksadı" kararı, alan başına residual düşüşü ve izlenen büyüklüklerin (Cd, Cl, debi) oturup oturmadığı gösterilir. "Yaz ve durdur" çözüm yeni başlamışken de çalışır ve paralel çalışmada sonuçları birleştirir (reconstructPar); devam ederken processor* içindeki daha yeni zamanlar silinmez. Önceki çözücü logları `log.X.1…5` olarak saklanır, `-postProcess` işleri çözücü logunun üzerine yazmaz. İş durumu `logs/.job.json` içinde tutulur: sunucu yeniden açılırsa çalışan çözücü yeniden bağlanır; aynı vakada ikinci çözücü başlatılmaz. |
+| **Sonuçlar** | Zaman seçimi ve animasyon. Alan/bileşen seçimi, düzgün veya hücre renklendirme, renk aralığı. Kesit (düzlem/crinkle/clip), vektör okları. OpenFOAM ile akım çizgisi ve eş-yüzey (seed çizgisi 3B'den seçilebilir), postProcess fonksiyonları (yPlus, Q, vorticity…). İstatistik (min/maks konumu ve en yakın yama), nokta sorgu, çizgi grafiği. VTK/EnSight dışa aktarma, PNG. **Mühendislik özeti** (çözücüyü yeniden çalıştırmadan, yazılmış alanlardan): yama başına debi ve giren/çıkan dengesi; alan ve debi ağırlıklı p, toplam basınç, |U|, T; giriş → çıkış basınç düşümü (ρ girilirse Pa); duvar başına y+; otomatik dolan referans değerleri (Aref, lRef, |U∞|); basınç kuvveti ön izlemesi ve OpenFOAM `forces`/`forceCoeffs` ile viskoz dahil Cd/Cl (tek tık); CSV ve HTML rapor. 1 milyon hücrelik meshlerde çizgi grafiği, prob ve kırpma ızgara aramasıyla hızlıdır; ASCII mesh okuma ~10 kat hızlandı. |
+| **Grafikler** | postProcessing tabloları (forceCoeffs, probes, fieldMinMax…) için sütun seçimi; logların residual ve Courant geçmişi. Zoom, log ölçek, PNG ve CSV. Yeniden çalıştırma / devam parçaları "Tüm çalıştırmalar" ile zamana göre tek grafikte birleşir. Log analizi önbelleklidir ve büyüyen logu artımlı okur. |
+| **Dosyalar** | Ağaç görünüm ve sözdizimi renklendirmeli editör (bul/değiştir, Ctrl+S). OpenFOAM'ın kendi ayrıştırıcısıyla doğrulama (`foamDictionary`). Geçmiş sürümler, log görüntüleyici. |
+| **Derleyici** | Kendi sınır koşulu, fonksiyon nesnesi ve çözücünüz (wmake projeleri), kodlu nesneler (codedFixedValue/codedMixed, coded FO, coded fvOption) ve kütüphane yönetimi. Vaka açmadan da kullanılır; ayrıntı aşağıda. |
+| **Teşhis** | Ön kontrol, iş ve log teşhisi, sistem sağlığı. Windows'ta logda hata mesajı bırakmadan çöken çözücüler (çıkış kodu 3, 0xC0000094 …) ıraksama olarak teşhis edilir. |
+
+3B görünüm her zaman sağda açıktır. Araç çubuğunda yön görünümleri, sığdırma, gösterim modu, renk haritası, kırpma düzlemi ve ekran görüntüsü bulunur. Sahne ağacından nesneler gösterilip gizlenebilir, opaklıkları ayarlanabilir. Bir yamaya tıklamak değerini gösterir. `F` tuşu görünümü sığdırır.
+
+## CAD: geometriyi arayüzde çizmek
+
+CAD paneli harici bir CAD programı olmadan akış geometrisi hazırlamak içindir. Modeller parametrik bir özellik ağacı olarak `<vaka>/cad/<model>.json` dosyasına otomatik kaydedilir.
+
+- **Gövdeler:** kutu (merkez + boyut ya da min/maks köşe), silindir, küre, koni/kesik koni, simit, boru, kama, **profil çekme** (x–y noktalarından) ve **döndürme** ((r z) profilinin z ekseni etrafında 360° döndürülmesi). `constant/triSurface` içindeki bir STL de gövde olarak alınabilir. Segment sayısı yüzey pürüzsüzlüğünü belirler.
+- **İşlemler:** ∪ birleştir, − çıkar, ∩ kesiştir. Gövdeler Ctrl+tık ile seçilir; çıkarma işleminde ilk seçilen hedeftir. İşlenenler boolean düğümünün altında saklanır, sonradan düzenlenebilir, sırası değiştirilebilir ya da işlem çözülebilir. Seçili işlemin işlenenleri 3B'de saydam gösterilir (hedef sarı, çıkarılan kırmızı). Doğrusal ve dairesel **dizi**, kopyala ve sil de vardır.
+- **Dönüşümler:** öteleme, x→y→z sırasıyla döndürme (derece), eksen başına ölçek ve negatif ölçekle ayna. Silindir benzeri gövdelerde tek tıkla eksen X/Y/Z yapılabilir.
+- **Girdi:** sayı alanları `0.5/2`, `2*pi*0.1` gibi ifadeleri kabul eder. ↑/↓ ile değer artar veya azalır (Shift ×10, Alt ÷10). Kısayollar: Ctrl+Z / Ctrl+Y (200 adım), Delete, Ctrl+D, Esc. 3B görünümde tıklayarak seçim yapılır.
+- **Sınırlar (yüzey adları = yamalar):** "Sınırlar" bölümünde **Yüz seçerek adlandır**'a basın ve 3B görünümde yüzlere tıklayın (Ctrl+tık: birden çok yüz). Seçili yüzlere ad yazın ya da hazır adlardan birini seçin (`inlet`, `outlet`, `walls`, `symmetry`…). Boolean sonucundaki yüzler de tıklanabilir: her üçgen hangi gövdenin hangi yüzünden geldiğini bilir (ör. "kanal · x min", "engel · yan yüzey"). Aynı adı taşıyan yüzler tek yama olur. Liste her yamanın yüz sayısını ve alanını gösterir; satıra tıklamak o yamanın yüzlerini seçer, kalem simgesi yamayı yeniden adlandırır. Ad verilmeyen yüzler gövdenin adını alır. Adlar geometriyi değiştirmez, bu yüzden yeniden adlandırma boolean hesabını yeniden yaptırmaz. Gövde özelliklerinde yüzleri tek tek ("alt kapak", "x min"…) adlandırmak da mümkündür.
+- **snappyHexMesh'te yama adları:** CAD'de verilen adlar çok parçalı STL'de ayrı `solid` olarak yazılır. Sihirbaz `geometry { <dosya> { regions { inlet { name inlet; } … } } }` yazdığı için yamalar `model_inlet` değil, tam olarak `inlet`, `outlet`, `walls` adını alır. `inlet`/`outlet` adlı olanlar `patch`, diğerleri `wall` olur. Arka plan kutusunun bir yamasıyla ya da başka bir STL'in bölgesiyle aynı adı taşıyan bölge, karışmasın diye `<geometri>_<bölge>` olarak kalır.
+- **Akış alanı (tünel/kanal):** "Akış alanı…" seçili gövdeyi bir kutuyla çevreler ve çıkarır (tek geri alma adımı). Dış akışta giriş/çıkış/yan/üst/alt payları gövde boyutunun katı olarak verilir; zemin (ground) ve simetri düzlemi seçilebilir. Yamalar hazırdır: x min = `inlet`, x maks = `outlet`, diğer yüzler `sides` (kaymalı uzak alan), gövde yüzeyleri kendi adlarıyla. snappyHexMesh sihirbazı bu STL'i tanır ve iç akış olarak meshler. İç akış seçeneği gövdeyi ince bir kutuyla sarar (yanlar `walls`).
+- **Dirsek ve kısmi döndürme:** "Dirsek" (R, r, açı) uçları aynı segment sayılı silindirle artık yüz bırakmadan birleşir. Döndürme 360°'den küçük açıyla kapaklı dilim verir.
+- **Grup adları:** profil çekme/döndürmede bütün yan yüzler (`@sides`) ya da kapaklar tek adla adlandırılır. Yüz seçme kipinde "Aynı gruptaki tüm yüzleri seç" ve "Komşu yüzleri seç (açı < 30°)" vardır.
+- **Hızlı hesaplama:** boolean'lar sınırlayıcı kutu ön süzgeci ve tembel BSP ile 10–40 kat hızlandı; çok büyük STL'lerde küçük işlenen yerel olarak bölünür, parçalar ışın paritesiyle sınıflandırılır (60 bin üçgenli STL ile birleştir/çıkar/kesiştir ~0,3–2 s). Ağır modeller Web Worker'da hesaplanır: "Hesaplanıyor… İptal" göstergesi çıkar, önceki görüntü kalır.
+- **Uyarılar ve sürümler:** kesişmeyen çıkarma, boş sonuç gibi durumlar ağaçta ⚠ ile gösterilir. Son 10 sürüm `cad/.history/` altında tutulur (5 dakikada bir otomatik + "Kaydet noktası"); Model menüsü → Sürümler'den geri yüklenir. Model birimi mm seçilirse dışa aktarmada metreye çevrilir.
+- **Dışa aktarma:** görünür üst düzey gövdeler birleştirilip `constant/triSurface/<ad>.stl` olarak yazılır (eskisi yedeklenir). Panel üçgen sayısını, kapalılığı, hacmi, alanı, sınır kutusunu ve bölgeleri gösterir. Ardından snappyHexMesh sihirbazına geçilebilir.
+- **Çekirdek (`web/js/cad/`):** çokgen tabanlı BSP-CSG kullanır (yalnızca düzlem tutan sınıflandırıcı ağaç). Kırpılan çokgenin hiçbir parçası atılmadıysa özgün çokgen geri birleştirilir, böylece gereksiz parçalanma olmaz. Ardından toleranslı köşe kaynağı, T-birleşim onarımı ve doğrusal köşeleri gözeten kulak kırpma uygulanır. Sonuç kapalı ve manifold bir üçgen ağıdır. Kalan kusur olursa tolerans kademeli olarak genişletilir. Rastgele 1500 boolean zincirinde (eş düzlemli/temas eden yüzler, eğik dönüşümler, ayna) tüm sonuçlar kapalı ve manifold çıktı. OpenFOAM `surfaceCheck` de "Surface is closed" ve tek tutarlı normal bölgesi rapor eder.
+- **Sınırlar:** eğri yüzeyler düz yüzlere bölünür (segment sayısını artırın). Pah/radyus yoktur. Kesim çizgisi büyük bir STL'in köşe noktalarına çok yakın düşerse dikişte birkaç açık kenar kalabilir (tolerans genişletmesi çoğunu kapatır). Boolean sonrası bazı üçgenler ince olabilir; snappyHexMesh için sorun değildir, çünkü yalnızca kapalı yüzey gerekir.
+
+## Derleyici: kendi kodunuz
+
+**Projeler (wmake).** Projeler WSL içinde `~/myFoam/src/<ad>` altında durur (Ayarlar: `dev_root`). Kütüphaneler `$FOAM_USER_LIBBIN`, uygulamalar `$FOAM_USER_APPBIN` içine derlenir.
+
+- **Yeni proje:** OpenFOAM'ın kendi üreticileri kullanılır.
+  - `foamNewBC`: fixedValue/mixed tabanlı; skaler, vektör, tensör ya da şablon sınıf.
+  - `foamNewFunctionObject` ve `foamNewApp`.
+- **Klonlama:**
+  - Var olan bir çözücüyü klonlayabilirsiniz ($FOAM_SOLVERS içinde ~80 çözücü). EXE hedefi yeniden adlandırılır; göreli include yolları mutlak yola çevrilir.
+  - $FOAM_SRC içindeki 200+ türetilmiş sınır koşulundan birini klonlayabilirsiniz. Sınıf adları ve TypeName yeni ada çevrilir; Make/options, koşulun ait olduğu modülden hazırlanır.
+- **Editör:** C++ renklendirmeli; dosya ağacı, yeni dosya, yeniden adlandırma. **Make** sekmesi: modül onay kutuları (EXE_INC + LIB_LIBS/EXE_LIBS), ek satırlar ve Make/files.
+- **Derle / Temiz derle / Temizle:** `wmake -j N [libso]` / `wclean`, canlı çıktıyla.
+- **Derleme hatası teşhisi:** g++/ld/make çıktısı Türkçe açıklanır. Dosya:satır'a tıklayınca editör o satıra gider.
+  - Eksik başlık: başlığı içeren modül bulunur ve `-I…/lnInclude` + `-l…` tek tıkla eklenir.
+  - `undefined reference`: sembolü tanımlayan kütüphane bulunur (sınıf başlığından ya da `nm`).
+  - `cannot find -lX`: en yakın kütüphane adı önerilir.
+  - Ayrıca şunlar açıklanır: tanımsız ad, noktalı virgül, tip uyuşmazlığı, API değişikliği…
+- **Tip keşfi:** derleme bitince myFoam yeni tipleri OpenFOAM'ın kendisine sorar ve kütüphanesiz listeyle karşılaştırır: `simpleFoam -lib libX.so -listScalarBCs/-listVectorBCs/-listFunctionObjects/-listFvOptions/-listTurbulenceModels`. Sonuç tahmin değil kesindir ve `~/.myfoam/userlibs.json` içinde tutulur.
+
+**Kısıtları kaldıran entegrasyon:**
+
+- **BC paneli:** kendi koşullarınız "Kendi derlediklerim" grubunda çıkar. Seçilince `libs ("libX.so");` controlDict'e otomatik eklenir.
+- **Parametre formu:** proje içindeki `myfoam.json`'dan gelir. Dosya yoksa kaynak koddaki `dict.get<…>("…")`, `getOrDefault`, `Function1::New(…)` çağrılarından çıkarılır. İsteğe bağlı parametreler doldurulmaz.
+- Kendi fonksiyon nesneleriniz Kontrol & FO şablonlarına, RAS/LES modelleriniz model listesine eklenir.
+- **Klonlanan çözücü:** atasının katalog bilgisini (aile, alanlar, algoritma, kararlı/geçici) miras alır. Şablonlar, şemalar ve ön kontrol onu ata çözücü gibi ele alır.
+- **Ön kontrol kuralları:**
+  - Kendi tipiniz kullanılıyor ama kütüphanesi yüklenmiyor → tek tıkla `libs`'e ekle.
+  - `libs` içindeki kütüphane yok ya da başka bir OpenFOAM sürümü için derlenmiş → "derle" düzeltmesi.
+  - Kütüphane yüklenemiyor (`undefined symbol`), kaynak son derlemeden yeni.
+  - Kendi tipleriniz artık "tanınmayan tip" uyarısı almaz.
+- Çalışma sırasında "Unknown patchField type X" hatası, X sizin kütüphanenizdeyse "libs'e ekle" düzeltmesiyle teşhis edilir.
+
+**Kodlu nesneler (proje gerektirmez):**
+
+- BC kartında `codedFixedValue`/`codedMixed` seçilince ya da "C++" düğmesiyle kod penceresi açılır. Sekmeler: `code`, `codeInclude`, `localCode`, `codeOptions`, `codeLibs`.
+  - Hazır şablonlar: parabolik profil, zamanla rampa, sinüs pulsasyon, girdap girişi, başka alandan değer, taşınım (Robin) koşulu.
+- Derleyici → Kodlu nesneler sekmesinden kodlu fonksiyon nesnesi (maks. hız, ortalama basınç, debi, yeni alan yazma) ve kodlu kaynak (`scalarCodedSource`/`vectorCodedSource`: ısı kaynağı, hacim kuvveti) oluşturulur.
+- **"Kaydet ve derlemeyi dene":** çözücüyü çalıştırmadan derler.
+  - BC: `postProcess -func mag(alan)`.
+  - FO: geçici `-dict` ile.
+  - fvOption: `<çözücü> -dry-run`, bir adım.
+- g++ hataları OpenFOAM'ın `#line` bilgisinden sizin yazdığınız satıra eşlenir: editörde işaretlenir, dosyadaki satır numarası da verilir.
+- Derlenen kütüphane `dynamicCode/` altında kalır; çözücü kod değişmedikçe yeniden derlemez.
+
+**Güvenlik:** derleyici sunucuya kod çalıştırma yeteneği kattığı için API yalnızca yerel arayüzden gelen istekleri kabul eder. Sunucu yalnızca 127.0.0.1'de dinler (`--host` başka adrese izin vermez). `Host` yalnızca localhost/127.0.0.1/::1 olabilir (DNS rebinding); tarayıcı istekleri arayüzün tam kökenini (`http://localhost:<port>`) taşımalıdır, `Origin: null` ve `Sec-Fetch-Site: cross-site/same-site` reddedilir; değişiklik yapan her tarayıcı isteği `X-myFoam: 1` başlığını taşımalıdır (başka siteler bunu CORS ön isteği olmadan ekleyemez, sunucu ön isteğe izin vermez). Vaka dosyalarına erişim symlink üzerinden de vaka klasörüyle sınırlıdır; zip indirmesi bağlantıları paketlemez; `logs/.job.json` yalnızca kaydettiği sürecin kendisine (pid + oluşturulma zamanı) yeniden bağlanır. Ayrıntılar: ../SECURITY.md.
+
+## Hata ayıklama motoru
+
+Motor iki katmandan oluşur.
+
+**1. Ön kontrol** (`server/validate.py`) çalıştırmadan önce şunları denetler:
+
+- Mesh var mı, 0 klasörü var mı (0.orig kopyası gerekiyor mu)
+- Çözücü ve türbülans modelinin gerektirdiği alanlar mevcut mu
+- Her mesh yamasının her alanda sınır koşulu var mı
+- Kısıt tipi uyumu (empty/symmetry/wedge/cyclic), duvar fonksiyonunun `wall` olmayan yamada kullanılması
+- Tanınmayan BC tipi; tutorial'lardan çıkarılmış ~400 tiplik listeyle "bunu mu demek istediniz?" önerisi
+- `fixedValue` için `value`, `inletOutlet` için `inletValue` eksikliği
+- Sıfır k/ε/ω değerleri, alan boyutları (kinematik ve dinamik p)
+- Liste iç alan ile `$internalField` makrosunun birlikte kullanılması
+- Basınç referansı (kapalı alan)
+- Kararlı/geçici çözücü ile ddt şeması uyumu, eksik div terimleri, wallDist
+- Eksik lineer çözücü ve Final girdileri, asimetrik denklemde PCG kullanımı
+- Algoritma sözlüğü ve gevşetme katsayıları
+- endTime/deltaT, aşırı yazma sayısı, mesh'ten Courant tahmini
+- ν birim kontrolü, Reynolds sayısı ile laminer seçimin uyumu
+- İşlemci sayısı ve eski ayrıştırma
+- snappy için geometri/eMesh dosyaları ve locationInMesh'in kutu içinde olup olmadığı
+- residualControl'de birden fazla düzenli ifadeli anahtar (ör. `"(h|e)"` + `"(k|omega)"`): Windows çalışma ortamında çözücü çıkışta çöker; şablonlar enerji için `h` / `e` yazar
+- Sıkıştırılabilir/ısı transferi çözücüsünde 1e4 Pa'nın altında sabit p / p0 / p_rgh ve 0 K'nin altında sıcaklık (tek tıkla düzeltme)
+- İşlemci başına 10 bin hücreden az düşen paralel ayrıştırma (yalnızca paralel çalıştırmada gösterilir)
+- Son checkMesh raporu
+
+**Sınır koşulu fizik kontrolü** (`server/bccheck.py`) mesh geometrisini (yama normalleri, alanlar, duvardaki ilk hücre mesafesi) alan dosyalarıyla birlikte kullanır. Sözdizimi doğru ama fiziksel olarak uygunsuz kurulumları **yalnızca bildirir, çalıştırmayı durdurmaz**:
+
+- Giriş hızının alanın dışına bakması, yüzeye teğet hız, sıfır giriş hızı, işareti ters surfaceNormalFixedValue
+- Basınç sınırı yokken giren ve çıkan debinin eşit olmaması (süreklilik sağlanamaz)
+- Aynı sınırda hem hız hem basınç sabit (aşırı tanımlı), ya da ikisi de gradyan (eksik tanımlı)
+- Duvarda zeroGradient hız, sabit basınç, k > 0, zeroGradient ω/ε; normal bileşenli duvar hızı; noSlip olup tipi `patch` olan yama
+- Giriş türbülans yoğunluğu (%) ve νt/ν oranının makul olmaması (önerilen değerlerle düzeltme)
+- Çıkışta sabit türbülans değeri, basınç çıkışında sabit hız
+- **Duvar yaklaşımı ve y+ uyumu:** log-law duvar fonksiyonu y+ < 11 iken; düşük-Re yaklaşımı y+ > 5 iken; y+ > 500; tampon bölge (5–30). Önce ölçülen y+, yoksa mesh ve düz levha korelasyonu kullanılır.
+- Düzlemsel olmayan symmetryPlane (tek tıkla `symmetry`'ye çevirme), 2B mesh ile tutarsız empty yamaları, eşleşmeyen cyclic çiftleri
+
+Çalıştırmadan önceki ön kontrol de varsayılan olarak durdurmaz: sonuçlar bildirim olarak verilir ve Çalıştır panelinde listelenir. İstenirse Ayarlar'dan "hata varsa sor" seçeneği açılabilir.
+
+Mesh yeniden üretilirken önceki snappy çalıştırmasından 0/ içinde kalan bilgi alanları (cellLevel, pointLevel, nSurfaceLayers…) otomatik temizlenir. Aksi halde decomposePar "Size N is not equal to the expected length M" hatasıyla çöker; bu hata için de ayrıca bir teşhis kuralı var.
+
+**2. Log analizi** (`server/diagnose.py`, `server/logparse.py`) OpenFOAM FATAL bloklarını ayrıştırır. Dosya, sözlük yolu ve satır aralığı çıkarılır; 30'dan fazla bilinen hata kalıbı Türkçe açıklanır. Örnekler:
+
+- Eksik şema veya çözücü girdisi
+- Eksik veya bilinmeyen sınır koşulu
+- Kısıt uyumsuzluğu, basınç referansı
+- Eksik dosya veya mesh
+- Sözdizimi hatası, boyut hatası
+- Ayrıştırma uyumsuzluğu
+- locationInMesh, blockMesh topolojisi
+- Bilinmeyen model, şema veya FO; "Valid … are" listesinden en yakın öneri çıkarılır
+- Termo yakınsamazlığı
+
+**Iraksama ve çökme analizi** şunları yapar:
+
+- Residual geçmişinden ilk patlayan alanı ve zamanı bulur.
+- Stack trace'ten çökmenin nerede olduğunu (basınç çözücüsü, türbülans modeli, termo) belirler.
+- Courant sayısını değerlendirir.
+- Şablonların her vakaya eklediği `fieldMinMax` fonksiyon nesnesinden **sorunlu hücrenin konumunu** alır ve **en yakın sınır yamasını** bulur. Konum 3B'de işaretlenir.
+
+Ayrıca bounding uyarıları, süreklilik hatası, yakınsama, snappy katman kapsaması, OOM ve checkMesh yorumları da raporlanır.
+
+Logda FATAL bloğu ya da sinyal satırı olmadan sıfırdan farklı kodla biten çözücüler (native Windows'ta kayan nokta istisnası) "Çözücü beklenmedik şekilde çöktü (çıkış kodu N)" olarak raporlanır; hiç iterasyon tamamlanmadıysa başlangıç/sınır koşulları önerilir. snappyHexMesh için ayrıca: yüzey inceltmesinin hiç hücre seçmemesi, katman çökmesi, düşük katman kapsaması (hangi ölçütün düşük olduğu ve 90° köşe ipucuyla), son kalite hataları, dış akışta mesh'in yalnızca gövdenin içini kapsaması ve iç akışta sızıntı.
+
+Her sorun kartında şunlar bulunur:
+
+- **Nerede** kırıntısı: aşama › dosya › yol › yama/alan › satır › 3B konum
+- Açıklama ve kanıt (log/dosya kesiti)
+- Öneriler
+- **Tek tık düzeltme:** sözlük işlemi, eylem veya komut çalıştırma
+- "Git" düğmesi: ilgili panele gidip alanı vurgular
+
+Başarısız işler otomatik olarak teşhis edilir.
+
+## Mimari
+
+```
+server/
+  app.py        HTTP sunucusu (ThreadingHTTPServer), REST API, SSE canlı olaylar, ikili 3B paketler
+  foamdict.py   OpenFOAM sözlük ayrıştırıcı/serileştirici, kayıpsız cerrahi düzenleme
+                (9130 tutorial dosyasında test edildi)
+  polymesh.py   polyMesh/alan okuyucu (ascii/binary/gzip), yüzey üçgenleme, kesit/crinkle/clip,
+                hücre→nokta interpolasyonu
+  surfaces.py   STL/OBJ/VTK/VTP/eMesh okuyucu, kapalılık ve içerde mi testi, locationInMesh önerisi
+  jobs.py       iş hattı çalıştırıcı (seri/mpirun), log akışı, durdurma, ayrıştırma senkronu
+  logparse.py   artımlı log izleyici (residual, Courant, bounding, fieldMinMax, FATAL, snappy katman tablosu)
+  validate.py   ön kontrol
+  bccheck.py    sınır koşulu fizik/uygunluk kontrolü (mesh normalleri, debi dengesi, y+ uyumu)
+  meshops.py    zone/set okuma-yazma, topoSet kaynaklarının numpy önizlemesi (OpenFOAM ile birebir),
+                duvar ilk hücre analizi, tahmini/ölçülen y+, akış referans değerleri
+  diagnose.py   hata/ıraksama analizi ve düzeltmeler
+  catalog.py    bilgi tabanı: çözücüler, modeller, BC'ler, şemalar, lineer çözücüler, FO'lar, içe aktarıcılar
+  userlibs.py   kendi derlenmiş kütüphane/uygulamaların keşfi (-lib + -listXxx farkı), kayıt, kataloğa ekleme,
+                controlDict libs yönetimi ve ön kontrol kuralları
+  devtools.py   wmake proje çalışma alanı: üreticiler, çözücü/BC klonlama, Make/options, başlık indeksi,
+                derleme çıktısı teşhisi (g++/ld/make → Türkçe açıklama + düzeltme)
+  coded.py      kodlu girdiler (codedFixedValue/Mixed, coded FO, coded fvOption): okuma/yazma, şablonlar,
+                deneme derlemesi ve #line tabanlı hata satırı eşleme
+  templates.py  vaka ve sözlük üreteçleri, rol→BC eşlemesi, türbülans ve y+ hesapları
+  cases.py      vaka yönetimi, dosya ağacı, yedek geçmişi, tutorial indeksi, postProcessing tabloları
+web/
+  index.html, css/, js/main.js (kabuk), js/panels/*.js (18 panel),
+  js/viewer3d.js (WebGL2), js/plot.js, js/editor.js, js/logview.js,
+  js/blcalc.js (BL / y+ tasarımcısı, duvar analizi, mesh sonrası y+ raporu kartı, blockMesh kademelendirme),
+  js/coded.js (kodlu nesne C++ penceresi), js/panels/dev.js (Derleyici paneli),
+  js/cad/kernel.js (BSP-CSG boolean, dönüşümler, kapalı üçgenleme, çok bölgeli STL),
+  js/cad/model.js (primitifler, özellik ağacı, önbellekli değerlendirme), js/panels/cad.js (CAD paneli)
+tools/
+  launcher/Launcher.cs   Windows başlatıcısı (myFoam.exe kaynak kodu, C# 5 / .NET Framework 4):
+                         WSL denetimi/kurulumu, gömülü çalışma ortamı kurma/kaldırma, --plan kuru çalıştırma
+  build_exe.ps1          exe derleme betiği (uygulamayı zip'leyip gömer, ikon üretir)
+  build_release.ps1      dağıtım klasörü + zip (exe, çalışma ortamı, lisanslar, KURULUM.txt)
+  distro/build_distro.ps1, distro/provision.sh   gömülü OpenFOAM v2606 WSL dağıtım paketini üretir
+tests/          ayrıştırıcı, mesh okuyucu, şablon→gerçek çözücü ve uçtan uca API testleri
+```
+
+## Testler
+
+```
+python3 tests/test_foamdict_unit.py          # sözlük düzenleme birim testleri
+python3 tests/test_foamdict_tutorials.py     # tüm tutorial sözlükleri: ayrıştır→yaz→ayrıştır (+ --foam: foamDictionary ile doğrula)
+bash tests/make_testcases.sh && python3 tests/test_polymesh.py   # ascii/binary mesh ve alan okuma
+python3 tests/test_templates_run.py          # 24 çözücü/model şablonunu gerçekten çalıştırır
+python3 tests/test_api_smoke.py              # uçtan uca API: vaka, sözlük, 3B, iş, teşhis, düzeltme, paralel
+python3 tests/test_meshops.py                # seçim önizlemesi = gerçek topoSet sonucu, zone okuma, duvar/y+ analizi
+python3 tests/test_bccheck.py                # kasıtlı bozuk BC'ler doğru uyarıları üretmeli (hiçbiri hata değil)
+python3 tests/test_devtools.py               # derleyici: foamNewBC/FO, BC ve çözücü klonu gerçekten derlenir, tip keşfi,
+                                             # derleme hatası teşhisi + Make/options düzeltmesi, libs ön kontrolü,
+                                             # kodlu BC/FO/fvOption derlemesi ve hata satırı eşleme, Host/Origin denetimi
+                                             # (--quick: çözücü klonu hariç, --keep: üretilenleri silme)
+python3 tests/test_cad_yplus.py              # mesh sonrası y+ raporu (log, elle hesapla karşılaştırma, U önceliği),
+                                             # CAD API'si, CAD çekirdeği + fuzz (node varsa), surfaceCheck "closed",
+                                             # locationInMesh (otomatik / tıklama / kontrol) ve gerçek snappyHexMesh ile
+                                             # yama adları = CAD bölge adları (inlet/outlet patch, walls wall)
+node tests/cad/test_kernel.mjs [klasör]      # CAD çekirdeği: primitif/boolean hacimleri, kapalılık, bölgeler (+ STL yazar)
+node tests/cad/fuzz_kernel.mjs 300 7         # rastgele boolean zincirleri: hepsi kapalı ve manifold olmalı
+node tests/cad/test_features.mjs             # dirsek, kısmi döndürme, akış alanı, grup adları, boolean notları
+node tests/cad/bench_kernel.mjs              # boolean hız bütçeleri (60 bin üçgenli STL dahil)
+python3 tests/test_cad_a1.py                 # CAD sürüm geçmişi, çoklu dışa aktarma, yüzey yedeği + node testleri
+python3 tests/test_mesh_diag.py              # snappy log ayrıştırma, yanlış bölge/sızıntı, hücre tahmini, paralel snappy, checkMesh kümeleri
+python3 tests/test_setup_rules.py            # mutlak basınç, Boussinesq açık sınırlar, scalarTransport, rol tahmini, D_h
+python3 tests/test_setup_switch.py           # çözücü değiştirme zinciri (simple → pimple → buoyantPimple → rhoPimple → simple), her adımda kısa çalıştırma
+python3 tests/test_results_convergence.py    # yakınsama kararı, log önbelleği
+python3 tests/test_results_eng.py            # mühendislik özeti: debi dengesi, Cd (numpy = OpenFOAM forces)
+python3 tests/test_results_parallel_stop.py  # paralel yaz-ve-durdur → birleştir, devam, ikinci iş reddi
+python3 tests/test_results_restart.py        # sunucu çökmesinden sonra çalışan çözücüye yeniden bağlanma
+python3 tests/test_results_diag_unit.py      # FATAL'siz çökmeler (çıkış kodu 3, 0xC0000094…)
+python3 tests/test_results_perf.py           # 1M hücre: çizgi grafiği / prob / kırpma süre bütçeleri
+python3 tests/test_security.py               # CSRF / DNS rebinding / symlink / sahte iş dosyası / --host
+```
+
+Yerli Windows'ta testler ve geliştirme sunucusu, dağıtım klasöründeki çalışma ortamıyla çalışır: `tools\dev-native.cmd [port]` sunucuyu bu kaynak ağacından başlatır. `tools\test-native.ps1 -Sandbox <klasör> -Port <port> tests\test_x.py …` testleri ayrı bir ev klasöründe (vakalar, ayarlar, testcases) ve ayrı portta çalıştırır; böylece birden çok test takımı paralel koşabilir. `-Serve` aynı yalıtımla geliştirme sunucusu açar.
+
+## Hakkında
+
+myFoam, **Salih Said ÇATALBAŞ** tarafından üretilmiştir. İletişim: saidcatalbas@gmail.com
+
+**Lisans:** myFoam'un kendi kodu kamu malıdır ([The Unlicense](../LICENSE)). Yazarın koyduğu bir lisans ya da koşul yoktur: herkes dilediği gibi indirebilir, kullanabilir, değiştirebilir, kendi adıyla yayımlayabilir ve dağıtabilir. Yazılım olduğu gibi, hiçbir garanti olmadan sunulur. Windows paketindeki üçüncü taraf bileşenler (OpenFOAM, Python, numpy, MS-MPI, MSYS2/GCC) kendi lisanslarına tabidir; ayrıntılar [NOTICE.md](../NOTICE.md) dosyasında.
+
+Bu yazılım OpenCFD Limited tarafından onaylanmamış veya desteklenmemiştir. OpenCFD Limited, OpenFOAM yazılımının üreticisi ve dağıtıcısı (www.openfoam.com) ile OPENFOAM® ve OpenCFD® ticari markalarının sahibidir.

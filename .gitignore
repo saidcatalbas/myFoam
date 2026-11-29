@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Build outputs (attach the Windows package to a GitHub Release instead of committing it)
+/myFoam.exe
+*.zip
+/dist/
+/runtime/
+tools/launcher/obj/
+
+# Local tooling, editors, cloud-sync leftovers
+.claude/
+.vscode/
+.idea/
+node_modules/
+.tmp.driveupload/
+.tmp.drivedownload/
+desktop.ini
+Thumbs.db
+.DS_Store
+~$*.docx

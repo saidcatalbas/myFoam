@@ -1,0 +1,195 @@
+/* myFoam — logview.css (component: js/logview.js, prefix lv-). Uses theme.css variables only. */
+
+.lv-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--lv-bg, var(--bg-elev));
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  --lv-lh: 18px; /* overwritten by JS from the font size */
+  --lv-gw: 5ch;  /* line-number column, overwritten by JS */
+}
+
+.lv-scroller {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.lv-scroller:focus-visible { box-shadow: inset 0 0 0 1px var(--accent-soft); }
+.lv-scroller::-webkit-scrollbar { width: 10px; height: 10px; }
+.lv-scroller::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }
+.lv-scroller::-webkit-scrollbar-corner { background: transparent; }
+
+.lv-sizer {
+  position: relative;
+  min-width: 100%;
+}
+
+.lv-row {
+  position: absolute;
+  left: 0;
+  min-width: 100%;
+  height: var(--lv-lh);
+  box-sizing: border-box;
+  padding: 0 14px 0 calc(var(--lv-gw) + 22px);
+  line-height: var(--lv-lh);
+  white-space: pre;
+  tab-size: 8;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  cursor: text;
+}
+/* line numbers: generated content is never part of a copied selection */
+.lv-row::before {
+  content: attr(data-ln);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--lv-gw);
+  padding: 0 10px 0 6px;
+  text-align: right;
+  color: var(--text-faint);
+  border-right: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.lv-row:hover { background-color: color-mix(in srgb, var(--text) 4%, transparent); }
+.lv-row::selection,
+.lv-row *::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+
+/* ---------- line kinds ---------- */
+.lv-err { color: var(--danger); background-color: var(--danger-soft); font-weight: 600; }
+.lv-errc { color: color-mix(in srgb, var(--danger) 70%, var(--text)); background-color: var(--danger-soft); }
+.lv-warn { color: var(--warn); background-color: var(--warn-soft); }
+.lv-warnc { color: color-mix(in srgb, var(--warn) 65%, var(--text)); background-color: var(--warn-soft); }
+.lv-time {
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.lv-time .lv-t-time { font-weight: 600; }
+.lv-solve { color: var(--text-dim); }
+.lv-t-field { color: var(--syn-key); }
+.lv-t-num { color: var(--syn-num); }
+.lv-ok { color: var(--ok); background-color: var(--ok-soft); font-weight: 600; }
+.lv-dim { color: var(--text-faint); }
+.lv-trunc { color: var(--text-faint); font-style: italic; }
+
+mark.lv-hit {
+  color: inherit;
+  background: color-mix(in srgb, var(--warn) 38%, transparent);
+  border-radius: 2px;
+}
+
+/* ---------- marks (diagnostics) ---------- */
+.lv-mk-error { box-shadow: inset 3px 0 0 var(--danger); background-color: var(--danger-soft); }
+.lv-mk-warning { box-shadow: inset 3px 0 0 var(--warn); background-color: var(--warn-soft); }
+.lv-mk-info { box-shadow: inset 3px 0 0 var(--info); background-color: var(--accent-soft); }
+.lv-mk-error::before,
+.lv-mk-warning::before,
+.lv-mk-info::before { font-weight: 600; }
+.lv-mk-error::before { color: var(--danger); }
+.lv-mk-warning::before { color: var(--warn); }
+.lv-mk-info::before { color: var(--info); }
+
+.lv-flash { animation: lv-flash 1.6s ease-out; }
+@keyframes lv-flash {
+  0%, 25% { background-color: color-mix(in srgb, var(--accent) 38%, transparent); }
+}
+
+/* Ctrl+A "select all" (virtual: the whole log, not just the rendered rows) */
+.lv-allsel .lv-row { background-color: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+/* ---------- overlays ---------- */
+.lv-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  pointer-events: none;
+}
+.lv-empty[hidden] { display: none; }
+
+.lv-toolbar {
+  position: absolute;
+  top: 4px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 2px 2px 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-family: var(--font);
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 2;
+}
+.lv-root:hover .lv-toolbar,
+.lv-toolbar:focus-within { opacity: 1; pointer-events: auto; }
+.lv-count { margin-right: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lv-btn {
+  padding: 3px 7px;
+  font: inherit;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.lv-btn:hover { color: var(--text); background: var(--panel-3); }
+.lv-btn:focus-visible { outline: 1px solid var(--accent); }
+
+.lv-pill {
+  position: absolute;
+  right: 22px;
+  bottom: 16px;
+  z-index: 2;
+  padding: 4px 12px;
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.lv-pill:hover { filter: brightness(1.1); }
+.lv-pill[hidden] { display: none; }
+
+.lv-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 3;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  background: var(--panel-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+.lv-toast[hidden] { display: none; }

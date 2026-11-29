@@ -1,0 +1,176 @@
+/* myFoam — plot.css (component: js/plot.js, prefix plt-). Uses theme.css variables only. */
+
+/* Series palette: 10 distinct colours, tuned per theme for contrast on --panel. */
+:root {
+  --plt-c0: #4c9eff;
+  --plt-c1: #ff9f43;
+  --plt-c2: #3ecf72;
+  --plt-c3: #ff6b6b;
+  --plt-c4: #b392f0;
+  --plt-c5: #d4b26a;
+  --plt-c6: #f78fc8;
+  --plt-c7: #a0a8b4;
+  --plt-c8: #c3d84a;
+  --plt-c9: #3ccfd8;
+}
+:root[data-theme="light"] {
+  --plt-c0: #1f6fd1;
+  --plt-c1: #d9730d;
+  --plt-c2: #1e8e3e;
+  --plt-c3: #d1242f;
+  --plt-c4: #7c4dd6;
+  --plt-c5: #9a6b00;
+  --plt-c6: #c23f8b;
+  --plt-c7: #5f6876;
+  --plt-c8: #6f8a00;
+  --plt-c9: #0b8f9a;
+}
+
+.plt-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  box-sizing: border-box;
+  background: var(--plt-bg, var(--panel));
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.plt-root.plt-fixed-h { min-height: 0; }
+
+.plt-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.plt-canvas,
+.plt-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.plt-overlay { cursor: crosshair; touch-action: none; }
+.plt-overlay.plt-panning { cursor: grabbing; }
+
+/* Toolbar: top-right, appears on hover */
+.plt-toolbar {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 2;
+}
+.plt-root:hover .plt-toolbar,
+.plt-toolbar:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+.plt-btn {
+  font: inherit;
+  font-size: var(--fs-xs);
+  line-height: 1;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 4px 7px;
+  cursor: pointer;
+}
+.plt-btn:hover { color: var(--text); background: var(--panel-3); }
+.plt-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 0; }
+.plt-btn.plt-active { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-soft); }
+
+/* Hover tooltip */
+.plt-tooltip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  min-width: 120px;
+  max-width: 280px;
+  padding: 6px 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.plt-tooltip[hidden] { display: none; }
+.plt-tt-head {
+  color: var(--text-dim);
+  margin-bottom: 4px;
+  font-family: var(--mono);
+}
+.plt-tt-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.55;
+}
+.plt-tt-row.plt-tt-far { opacity: 0.5; }
+.plt-tt-name { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; color: var(--text-dim); }
+.plt-tt-val { font-family: var(--mono); color: var(--text); margin-left: 12px; }
+.plt-tt-more { color: var(--text-faint); margin-top: 2px; }
+
+/* Legend (below the plot area) */
+.plt-legend {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 6px;
+  padding: 0 8px 4px;
+  max-height: 30%;
+  overflow: auto;
+}
+.plt-legend[hidden] { display: none; }
+.plt-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  font: inherit;
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.plt-leg-item:hover { color: var(--text); background: var(--panel-2); }
+.plt-leg-item:focus-visible { outline: 1px solid var(--accent); }
+.plt-leg-item.plt-off { opacity: 0.45; }
+.plt-leg-item.plt-off .plt-leg-name { text-decoration: line-through; }
+
+.plt-sw {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 0;
+  border-top: 2px solid var(--plt-sw, var(--text-dim));
+  border-radius: 1px;
+}
+.plt-sw.plt-sw-dash { border-top-style: dashed; }
+.plt-tooltip .plt-sw { width: 10px; border-top-width: 3px; }

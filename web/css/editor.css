@@ -1,0 +1,290 @@
+/* myFoam — editor.css (component: js/editor.js, prefix ed-). Uses theme.css variables only.
+ * IMPORTANT: .ed-input (textarea) and .ed-l (highlighted lines) must share font metrics exactly;
+ * do not add bold/italic/letter-spacing to token classes. */
+
+.ed-root {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--ed-bg, var(--bg-elev));
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs);
+  --ed-lh: 20px; /* overwritten by JS from the font size */
+}
+
+/* ---------- gutter ---------- */
+.ed-gutter {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: var(--ed-bg, var(--bg-elev));
+  border-right: 1px solid var(--border);
+  color: var(--text-faint);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+.ed-gutter-in {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  will-change: transform;
+}
+.ed-g {
+  position: relative;
+  height: var(--ed-lh);
+  line-height: var(--ed-lh);
+  padding: 0 10px 0 18px;
+  text-align: right;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ed-g:hover { color: var(--text-dim); }
+.ed-g-act { color: var(--text); }
+.ed-g-error,
+.ed-g-warning,
+.ed-g-info { cursor: help; }
+.ed-g-error::before,
+.ed-g-warning::before,
+.ed-g-info::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+}
+.ed-g-error::before { background: var(--danger); }
+.ed-g-warning::before { background: var(--warn); border-radius: 1px; transform: rotate(45deg) scale(0.85); }
+.ed-g-info::before { background: var(--info); }
+.ed-g-error { color: var(--danger); }
+.ed-g-warning { color: var(--warn); }
+
+/* ---------- text area + highlight layer ---------- */
+.ed-main {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.ed-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ed-hl,
+.ed-deco {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.ed-hl { min-width: 100%; box-sizing: border-box; }
+
+.ed-l,
+.ed-input,
+.ed-measure {
+  font-family: var(--mono);
+  font-size: var(--fs);
+  line-height: var(--ed-lh);
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: 0;
+  word-spacing: 0;
+  tab-size: 4;
+  -moz-tab-size: 4;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  text-rendering: auto;
+}
+.ed-l {
+  height: var(--ed-lh);
+  white-space: pre;
+  color: var(--text);
+}
+
+.ed-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 6px 16px 6px 10px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--text);
+  white-space: pre;
+  overflow: auto;
+  overflow-wrap: normal;
+  word-wrap: normal;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.ed-input::selection {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.ed-input::-webkit-scrollbar { width: 10px; height: 10px; }
+.ed-input::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }
+.ed-input::-webkit-scrollbar-corner { background: transparent; }
+.ed-ro .ed-input { caret-color: var(--text-dim); }
+
+.ed-measure {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  white-space: pre;
+}
+
+/* ---------- tokens ---------- */
+.ed-k { color: var(--syn-key); }
+.ed-s { color: var(--syn-str); }
+.ed-n { color: var(--syn-num); }
+.ed-c { color: var(--syn-com); }
+.ed-d { color: var(--syn-dir); }
+.ed-m { color: var(--syn-macro); }
+.ed-p { color: var(--syn-punc); }
+.ed-b { color: var(--accent-2); }
+.ed-dm { color: var(--syn-num); background: color-mix(in srgb, var(--syn-num) 10%, transparent); border-radius: 2px; }
+.ed-v { color: var(--text); }
+.ed-verb { background: color-mix(in srgb, var(--syn-dir) 7%, transparent); } /* lines inside #{ ... #} */
+
+/* ---------- line states / decorations ---------- */
+.ed-hdr { opacity: 0.55; }
+.ed-act { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.ed-mk-error { background: var(--danger-soft); }
+.ed-mk-warning { background: var(--warn-soft); }
+.ed-mk-info { background: var(--accent-soft); }
+.ed-fm { background: color-mix(in srgb, var(--warn) 28%, transparent); border-radius: 2px; }
+.ed-fm-cur { background: color-mix(in srgb, var(--warn) 55%, transparent); outline: 1px solid var(--warn); }
+.ed-bm { background: color-mix(in srgb, var(--accent) 22%, transparent); outline: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); }
+.ed-bm-bad { background: var(--danger-soft); outline: 1px solid var(--danger); }
+.ed-flash {
+  position: absolute;
+  left: 0;
+  height: var(--ed-lh);
+  background: var(--accent);
+  opacity: 0;
+  animation: ed-flash 1.6s ease-out;
+}
+@keyframes ed-flash {
+  0% { opacity: 0.4; }
+  100% { opacity: 0; }
+}
+
+/* ---------- find / replace bar ---------- */
+.ed-find {
+  position: absolute;
+  top: 0;
+  right: 18px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-strong);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+.ed-find[hidden],
+.ed-find-row[hidden] { display: none; }
+.ed-find-row { display: flex; align-items: center; gap: 2px; }
+.ed-find input {
+  width: 190px;
+  min-width: 0;
+  padding: 3px 6px;
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+.ed-find input:focus { border-color: var(--accent); }
+.ed-find-none .ed-find-q { border-color: var(--danger); }
+.ed-find-count {
+  min-width: 66px;
+  padding: 0 4px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+.ed-find-none .ed-find-count { color: var(--danger); }
+.ed-find-sp { width: 22px; flex: 0 0 auto; }
+.ed-fbtn {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.ed-fbtn:hover { color: var(--text); background: var(--panel-3); }
+.ed-fbtn:focus-visible { outline: 1px solid var(--accent); }
+.ed-fbtn:disabled { opacity: 0.4; cursor: default; }
+.ed-fbtn.ed-on { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-soft); }
+.ed-fbtn-txt { font-family: var(--font); padding: 0 8px; }
+.ed-find-tg { transition: transform 0.12s ease; }
+.ed-find-repl .ed-find-tg { transform: rotate(90deg); }
+
+/* ---------- marker tooltip ---------- */
+.ed-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  max-width: min(460px, 80%);
+  padding: 6px 9px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text);
+  white-space: pre-wrap;
+  pointer-events: none;
+}
+.ed-tip[hidden] { display: none; }
+.ed-tip-item + .ed-tip-item { margin-top: 4px; }
+.ed-tip-sev {
+  margin-right: 8px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.ed-tip-error .ed-tip-sev { color: var(--danger); }
+.ed-tip-warning .ed-tip-sev { color: var(--warn); }
+.ed-tip-info .ed-tip-sev { color: var(--info); }

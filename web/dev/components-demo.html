@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>myFoam components demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/plot.css">
+<link rel="stylesheet" href="../css/editor.css">
+<link rel="stylesheet" href="../css/logview.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: var(--fs); }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 16px; background: var(--bg-elev); border-bottom: 1px solid var(--border);
+  }
+  header h1 { font-size: 15px; font-weight: 600; margin: 0; }
+  header .sp { flex: 1; }
+  .meta { color: var(--text-dim); font-size: var(--fs-sm); font-family: var(--mono); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .card { display: flex; flex-direction: column; min-width: 0; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .card.wide { grid-column: 1 / -1; }
+  .card-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--panel-2); }
+  .card-h h2 { font-size: var(--fs); font-weight: 600; margin: 0 8px 0 0; }
+  .card-b { position: relative; flex: 1 1 auto; min-height: 0; }
+  .h-plot { height: 340px; }
+  .h-edit { height: 520px; }
+  button.b, select.b, input.b {
+    font: inherit; font-size: var(--fs-sm); color: var(--text); background: var(--panel-3);
+    border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 3px 8px; cursor: pointer;
+  }
+  input.b { cursor: text; width: 140px; }
+  button.b:hover { border-color: var(--accent); }
+  button.b.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  label.c { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-sm); color: var(--text-dim); }
+  .status { font-size: var(--fs-sm); color: var(--text-dim); font-family: var(--mono); margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+  .dirty { color: var(--warn); }
+  #tests { padding: 8px 12px; font-family: var(--mono); font-size: var(--fs-sm); max-height: 320px; overflow: auto; }
+  #tests .ok { color: var(--ok); }
+  #tests .fail { color: var(--danger); }
+  #tests .sum { font-weight: 600; margin-bottom: 6px; }
+  #scratch { position: absolute; left: -20000px; top: 0; width: 600px; height: 400px; }
+  #scratch > div { width: 600px; height: 400px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>myFoam &middot; components demo</h1>
+  <span class="meta">plot.js &middot; editor.js &middot; logview.js</span>
+  <span class="sp"></span>
+  <span class="meta" id="perf"></span>
+  <button class="b" id="themeBtn" type="button">Light theme</button>
+</header>
+
+<main>
+  <section class="card">
+    <div class="card-h">
+      <h2>Live residuals</h2>
+      <button class="b on" id="resRun" type="button">Pause</button>
+      <button class="b" id="resDiverge" type="button">Diverge</button>
+      <button class="b" id="resClear" type="button">Clear</button>
+      <span class="status" id="resStatus"></span>
+    </div>
+    <div class="card-b h-plot" id="plotRes"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>Probe, 3 &times; 100k points</h2>
+      <button class="b" id="probeRegen" type="button">Regenerate</button>
+      <button class="b" id="probeZoom" type="button">Zoom t&isin;[2,2.5]</button>
+      <span class="status" id="probeStatus"></span>
+    </div>
+    <div class="card-b h-plot" id="plotProbe"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>Editor</h2>
+      <select class="b" id="edLang"><option value="foam">foam</option><option value="shell">shell</option><option value="plain">plain</option></select>
+      <label class="c"><input type="checkbox" id="edRo"> read-only</label>
+      <input class="b" id="edGoto" type="number" min="1" placeholder="go to line" style="width:90px">
+      <button class="b" id="edFind" type="button">Find "Gauss"</button>
+      <button class="b" id="edMarks" type="button">Markers</button>
+      <button class="b" id="edBig" type="button">Load 50k lines</button>
+      <button class="b" id="edSample" type="button">Sample</button>
+      <span class="status" id="edStatus"></span>
+    </div>
+    <div class="card-b h-edit" id="editor"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>Log</h2>
+      <input class="b" id="lvFilter" type="search" placeholder="filter text">
+      <select class="b" id="lvLevel"><option value="all">all</option><option value="warn">warn+</option><option value="error">error</option></select>
+      <label class="c"><input type="checkbox" id="lvFollow" checked> follow</label>
+      <button class="b" id="lvLive" type="button">Live append</button>
+      <button class="b" id="lvMark" type="button">Mark lines</button>
+      <button class="b" id="lvFatal" type="button">Go to FATAL</button>
+      <span class="status" id="lvStatus"></span>
+    </div>
+    <div class="card-b h-edit" id="logview"></div>
+  </section>
+
+  <section class="card wide">
+    <div class="card-h"><h2>Self-tests</h2><button class="b" id="rerun" type="button">Re-run</button></div>
+    <div id="tests">running&hellip;</div>
+  </section>
+</main>
+<div id="scratch"></div>
+
+<script type="text/plain" id="sampleFoam">/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+#include "include/initialConditions"
+
+ddtSchemes
+{
+    default         steadyState;
+}
+
+gradSchemes
+{
+    default         Gauss linear;
+    grad(U)         cellLimited Gauss linear 1;
+    grad(k)         cellLimited Gauss linear 1;
+}
+
+divSchemes
+{
+    default         none;
+    div(phi,U)      bounded Gauss linearUpwind grad(U)
+    div(phi,k)      bounded Gauss upwind;
+    div(phi,omega)  bounded Gauss upwind;
+    div((nuEff*dev2(T(grad(U))))) Gauss linear;
+}
+
+laplacianSchemes
+{
+    default         Gauss linear corrected;
+}
+
+wallDist
+{
+    method          meshWave;
+}
+
+transportModel  Newtonian;
+nu              [0 2 -1 0 0 0 0] 1.5e-05;
+Uinlet          (20 0 0);
+inletValue      uniform $Uinlet;
+pRef            ${pRefValue};
+
+halfAngle 45.0;
+radHalfAngle    #calc "degToRad($halfAngle)";
+
+// ************************************************************************* //
+// snappyHexMeshDict (excerpt)
+
+castellatedMesh true;
+snap            true;
+addLayers       false;
+
+geometry
+{
+    motorBike.obj
+    {
+        type triSurfaceMesh;
+        name motorBike;
+    }
+
+    refinementBox
+    {
+        type box;
+        min  (-1.0 -0.7 0.0);
+        max  ( 8.0  0.7 2.5);
+    }
+}
+
+castellatedMeshControls
+{
+    maxLocalCells       100000;
+    maxGlobalCells      2000000;
+    minRefinementCells  10;
+    nCellsBetweenLevels 1;
+
+    features
+    (
+        { file "motorBike.eMesh"; level 6; }
+    );
+
+    refinementSurfaces
+    {
+        motorBike
+        {
+            level (5 6);
+            patchInfo { type wall; inGroups (motorBikeGroup); }
+        }
+    }
+
+    locationInMesh (3.0001 3.0001 0.43);
+    allowFreeStandingZoneFaces true;
+}
+
+/* a block comment
+   spanning several lines with "quotes" and 1e-5 */
+setRefPoint
+{
+    code
+    #{
+        // verbatim C++ with a $macro
+        const scalar x = $halfAngle*2.0;
+        os  << "refPoint " << x << ";";
+    #};
+}
+
+#includeEtc "caseDicts/mesh/generation/meshQualityDict"
+#includeFunc streamlines
+</script>
+
+<script type="module">
+import { Plot } from '../js/plot.js';
+import { CodeEditor } from '../js/editor.js';
+import { LogView } from '../js/logview.js';
+
+const $ = (id) => document.getElementById(id);
+
+/* ------------------------------------------------------------------ theme */
+const themeBtn = $('themeBtn');
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === 'light' ? 'Dark theme' : 'Light theme';
+}
+themeBtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
+const qsTheme = new URLSearchParams(location.search).get('theme');
+if (qsTheme === 'light' || qsTheme === 'dark') setTheme(qsTheme);
+
+/* ------------------------------------------------------------------ helpers */
+function gauss() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function fmtFoam(v) {
+  if (v !== 0 && (Math.abs(v) < 1e-4 || Math.abs(v) >= 1e6)) {
+    return v.toExponential(5).replace(/\.?0+e/, 'e').replace(/e([+-])(\d)$/, 'e$10$2');
+  }
+  return String(Number(v.toPrecision(6)));
+}
+
+/* ------------------------------------------------------------------ 1) live residual plot */
+const FIELDS = ['Ux', 'Uy', 'Uz', 'p', 'k'];
+const RP = {
+  Ux: { a: 1.0, tau: 160, fl: 3e-6, w: 0.071 },
+  Uy: { a: 0.8, tau: 190, fl: 6e-6, w: 0.053 },
+  Uz: { a: 0.9, tau: 210, fl: 9e-6, w: 0.061 },
+  p:  { a: 1.0, tau: 260, fl: 4e-5, w: 0.037 },
+  k:  { a: 0.6, tau: 150, fl: 1.5e-6, w: 0.083 },
+};
+const resPlot = new Plot($('plotRes'), { title: 'Residuals (simpleFoam)', xLabel: 'Iteration', yLabel: 'Initial residual', logY: true });
+let it = 0, divergeAt = 0, resTimer = 0;
+function resStep(n = 1) {
+  const xs = {}, ys = {};
+  for (const f of FIELDS) { xs[f] = []; ys[f] = []; }
+  for (let s = 0; s < n; s++) {
+    it++;
+    for (const f of FIELDS) {
+      const p = RP[f];
+      let r = p.a * Math.exp(-it / p.tau) * (1 + 0.25 * Math.sin(it * p.w)) + p.fl;
+      r *= Math.exp(0.12 * gauss());
+      if (divergeAt) r *= Math.exp((it - divergeAt) * 0.09);
+      xs[f].push(it); ys[f].push(Math.min(r, 1e4));
+    }
+  }
+  for (const f of FIELDS) resPlot.append(f, xs[f], ys[f]);
+  $('resStatus').textContent = `iter ${it}`;
+}
+resStep(400);
+function resRun(on) {
+  clearInterval(resTimer); resTimer = 0;
+  if (on) resTimer = setInterval(() => resStep(1), 50);
+  $('resRun').textContent = on ? 'Pause' : 'Run';
+  $('resRun').classList.toggle('on', on);
+}
+resRun(true);
+$('resRun').onclick = () => resRun(!resTimer);
+$('resDiverge').onclick = () => { if (!divergeAt) { divergeAt = it; resPlot.addVLine(it, 'diverged here'); } };
+$('resClear').onclick = () => { resPlot.clear(); it = 0; divergeAt = 0; resStep(1); };
+
+/* ------------------------------------------------------------------ 2) 100k-point plot */
+const probePlot = new Plot($('plotProbe'), { title: 'Probe p @ (0.1 0 0)', xLabel: 'Time [s]', yLabel: 'p [m\u00b2/s\u00b2]', xIsTime: true });
+function genProbe() {
+  const N = 100000;
+  const t = new Float64Array(N), p = new Float64Array(N), pm = new Float64Array(N), ux = new Float64Array(N);
+  let acc = 0;
+  for (let i = 0; i < N; i++) {
+    const ti = i * 5e-5;
+    t[i] = ti;
+    const ramp = Math.min(1, ti / 0.8);
+    p[i] = ramp * (120 * Math.sin(2 * Math.PI * 7.5 * ti) + 35 * Math.sin(2 * Math.PI * 61 * ti)) + 15 * gauss() + (i % 20000 < 400 ? 220 * gauss() : 0);
+    acc += p[i];
+    if (i >= 400) acc -= p[i - 400];
+    pm[i] = acc / Math.min(i + 1, 400);
+    ux[i] = 60 + 40 * ramp * Math.cos(2 * Math.PI * 3.1 * ti) + 6 * gauss();
+  }
+  const t0 = performance.now();
+  probePlot.setSeries([
+    { name: 'p', x: t, y: p, width: 1 },
+    { name: 'p (moving avg)', x: t, y: pm, dash: [6, 4], width: 1.5 },
+    { name: 'Ux \u00d7 1', x: t, y: ux, width: 1 },
+  ]);
+  probePlot.clearAnnotations();
+  probePlot.addVLine(0.8, 'inlet ramp done', 'var(--ok)');
+  return performance.now() - t0;
+}
+const setMs = genProbe();
+$('probeRegen').onclick = () => genProbe();
+$('probeZoom').onclick = () => { probePlot.setXRange(2, 2.5); probePlot.setYRange(null, null); };
+probePlot.on('hover', (h) => { $('probeStatus').textContent = h ? `t=${h.x.toFixed(5)}  ${h.points.map((q) => `${q.name}=${q.y.toFixed(2)}`).join('  ')}` : ''; });
+
+/* ------------------------------------------------------------------ 3) editor */
+const SAMPLE = $('sampleFoam').textContent;
+const edStatus = $('edStatus');
+const editor = new CodeEditor($('editor'), {
+  value: SAMPLE,
+  language: 'foam',
+  onChange: () => updEdStatus(),
+  onSave: (v) => { editor.markClean(); edStatus.textContent = `saved ${v.length.toLocaleString()} chars (Ctrl+S)`; setTimeout(updEdStatus, 1500); },
+});
+function updEdStatus() {
+  const c = editor.getCursor();
+  edStatus.innerHTML = `Ln ${c.line}, Col ${c.col}${editor.isDirty() ? ' <span class="dirty">&bull; modified</span>' : ''}`;
+}
+editor.root.addEventListener('keyup', updEdStatus);
+editor.root.addEventListener('mouseup', updEdStatus);
+function lineOfText(text, needle) { const i = text.indexOf(needle); return i < 0 ? 1 : text.slice(0, i).split('\n').length; }
+function sampleMarkers() {
+  const v = editor.getValue();
+  editor.setMarkers([
+    { line: lineOfText(v, 'div(phi,U)'), severity: 'error', message: "Missing ';' at end of entry 'div(phi,U)'.\nFOAM FATAL IO ERROR: keyword div(phi,k) is undefined in dictionary divSchemes" },
+    { line: lineOfText(v, 'nCellsBetweenLevels'), severity: 'warning', message: 'nCellsBetweenLevels 1 gives abrupt refinement transitions; 3 is recommended.' },
+  ]);
+}
+sampleMarkers();
+updEdStatus();
+$('edLang').onchange = (e) => editor.setLanguage(e.target.value);
+$('edRo').onchange = (e) => editor.setReadOnly(e.target.checked);
+$('edGoto').onchange = (e) => { editor.gotoLine(+e.target.value); updEdStatus(); };
+$('edFind').onclick = () => { const n = editor.find('Gauss'); edStatus.textContent = `find "Gauss": ${n} matches`; };
+let marksOn = true;
+$('edMarks').onclick = () => { marksOn = !marksOn; if (marksOn) sampleMarkers(); else editor.clearMarkers(); };
+$('edSample').onclick = () => { $('edLang').value = 'foam'; editor.setLanguage('foam'); editor.setValue(SAMPLE); sampleMarkers(); updEdStatus(); };
+function bigField(n) {
+  const out = [
+    '/*--------------------------------*- C++ -*----------------------------------*\\',
+    '  =========                 |',
+    '  \\\\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox',
+    '   \\\\    /   O peration     | Version:  v2606',
+    '    \\\\  /    A nd           | Website:  www.openfoam.com',
+    '     \\\\/     M anipulation  |',
+    '\\*---------------------------------------------------------------------------*/',
+    'FoamFile', '{', '    version     2.0;', '    format      ascii;', '    arch        "LSB;label=32;scalar=64";',
+    '    class       volVectorField;', '    location    "1000";', '    object      U;', '}',
+    '// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //', '',
+    'dimensions      [0 1 -1 0 0 0 0];', '', `internalField   nonuniform List<vector> ${n}`, '(',
+  ];
+  for (let i = 0; i < n; i++) out.push(`(${fmtFoam(20 + 3 * Math.sin(i * 0.01) + gauss() * 0.1)} ${fmtFoam(0.2 * gauss())} ${fmtFoam(1e-5 * gauss())})`);
+  out.push(')', ';', '', 'boundaryField', '{', '    inlet', '    {', '        type            fixedValue;', '        value           uniform (20 0 0);', '    }',
+    '    outlet', '    {', '        type            inletOutlet;', '        inletValue      uniform (0 0 0);', '        value           $internalField;', '    }', '}', '',
+    '// ************************************************************************* //', '');
+  return out.join('\n');
+}
+$('edBig').onclick = () => {
+  const text = bigField(50000);
+  const t0 = performance.now();
+  editor.setValue(text);
+  editor.clearMarkers();
+  edStatus.textContent = `${editor.getValue().split('\n').length.toLocaleString()} lines loaded in ${(performance.now() - t0).toFixed(0)} ms`;
+};
+
+/* ------------------------------------------------------------------ 4) log view */
+function logHeader() {
+  return [
+    '/*---------------------------------------------------------------------------*\\',
+    '  =========                 |',
+    '  \\\\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox',
+    '   \\\\    /   O peration     | Version:  2606',
+    '    \\\\  /    A nd           | Website:  www.openfoam.com',
+    '     \\\\/     M anipulation  |',
+    '\\*---------------------------------------------------------------------------*/',
+    'Build  : _5a1d6e2b-20260612 OPENFOAM=2606 version=v2606',
+    'Arch   : "LSB;label=32;scalar=64"',
+    'Exec   : simpleFoam -parallel',
+    'Date   : Nov 24 2026',
+    'Time   : 09:41:07',
+    'Host   : node042',
+    'PID    : 48213',
+    'I/O    : uncollated',
+    'Case   : /home/cfd/run/motorBike',
+    'nProcs : 8',
+    'trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).',
+    'fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)',
+    'allowSystemOperations : Allowing user-supplied system call operations',
+    '',
+    '// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //',
+    'Create time', '', 'Create mesh for time = 0', '', '',
+    'SIMPLE solution', '', 'Reading field p', '', 'Reading field U', '', 'Reading/calculating face flux field phi', '',
+    'Selecting incompressible transport model Newtonian',
+    'Selecting turbulence model type RAS',
+    'Selecting RAS turbulence model kOmegaSST',
+    'RAS', '{', '    model           kOmegaSST;', '    turbulence      on;', '    printCoeffs     on;', '}', '',
+    'No MRF models present', '', 'No finite volume options present',
+    'SIMPLE: convergence criteria', '    field p	 tolerance 1e-05', '    field U	 tolerance 1e-05', '', '',
+    'Starting time loop', '',
+  ];
+}
+let logIt = 0, logClock = 0;
+const LR = { r: { Ux: 1, Uy: 1, Uz: 1, p: 1, omega: 0.02, k: 1 } };
+function logIteration() {
+  logIt++;
+  logClock += 0.31 + 0.02 * Math.random();
+  const out = [`Time = ${logIt}`, ''];
+  const sol = (solver, f, scale, nIt) => {
+    const r = LR.r[f] = Math.max(1e-7, LR.r[f] * (0.985 + 0.012 * Math.random()));
+    const ini = r * scale;
+    out.push(`${solver}:  Solving for ${f}, Initial residual = ${fmtFoam(ini)}, Final residual = ${fmtFoam(ini * (0.02 + 0.06 * Math.random()))}, No Iterations ${nIt}`);
+  };
+  sol('smoothSolver', 'Ux', 1, 2 + (logIt % 3));
+  sol('smoothSolver', 'Uy', 0.9, 2 + (logIt % 2));
+  sol('smoothSolver', 'Uz', 1.1, 3);
+  sol('GAMG', 'p', 1, 4 + (logIt % 6));
+  const sl = 1e-4 * LR.r.p * Math.random();
+  out.push(`time step continuity errors : sum local = ${fmtFoam(sl)}, global = ${fmtFoam((Math.random() - 0.5) * sl * 0.1)}, cumulative = ${fmtFoam((Math.random() - 0.5) * 1e-6)}`);
+  sol('smoothSolver', 'omega', 1, 3);
+  if (logIt % 97 === 0) out.push(`bounding omega, min: -${fmtFoam(Math.random() * 30)} max: ${fmtFoam(1e5 + Math.random() * 1e4)} average: ${fmtFoam(400 + Math.random() * 50)}`);
+  sol('smoothSolver', 'k', 1, 3);
+  out.push(`ExecutionTime = ${logClock.toFixed(2)} s  ClockTime = ${Math.round(logClock + 1)} s`, '');
+  if (logIt === 1234) {
+    out.push('--> FOAM Warning : ', '    From void Foam::functionObjects::forceCoeffs::calcForcesMoments()',
+      '    in file forces/forceCoeffs/forceCoeffs.C at line 412.',
+      '    Reference area Aref is zero; force coefficients will be inf', '');
+  }
+  return out;
+}
+function fatalBlock() {
+  return [
+    'Time = ' + (logIt + 1), '',
+    'smoothSolver:  Solving for Ux, Initial residual = 0.9341, Final residual = 0.0731, No Iterations 1000',
+    'GAMG:  Solving for p, Initial residual = 1, Final residual = 0.8842, No Iterations 1000',
+    '', '',
+    '--> FOAM FATAL ERROR: (openfoam-2606)',
+    'Maximum number of iterations exceeded: 1000',
+    '',
+    '    From Foam::label Foam::GAMGSolver::solve(Foam::scalarField&, const Foam::scalarField&, Foam::direction) const',
+    '    in file matrices/lduMatrix/solvers/GAMG/GAMGSolverSolve.C at line 120.',
+    '',
+    'FOAM aborting',
+    '',
+    '#0  Foam::error::printStack(Foam::Ostream&) at ??:?',
+    '#1  Foam::error::exiting(int, bool) at ??:?',
+    '#2  Foam::GAMGSolver::solve(Foam::Field<double>&, Foam::Field<double> const&, unsigned char) const at ??:?',
+    '#3  Foam::fvMatrix<double>::solveSegregated(Foam::dictionary const&) at ??:?',
+    '#4  ? in /opt/openfoam2606/platforms/linux64GccDPInt32Opt/bin/simpleFoam',
+    '#5  __libc_start_main in /lib64/libc.so.6',
+    '[node042:48213] *** Process received signal ***',
+    '[node042:48213] Signal: Floating point exception (8)',
+    'MPI_ABORT was invoked on rank 3 in communicator MPI_COMM_WORLD with errorcode 1.',
+  ];
+}
+function genLog(target) {
+  logIt = 0; logClock = 0; LR.r = { Ux: 1, Uy: 1, Uz: 1, p: 1, omega: 0.02, k: 1 };
+  const lines = logHeader();
+  while (lines.length < target - 30) { const b = logIteration(); for (const l of b) lines.push(l); }
+  for (const l of fatalBlock()) lines.push(l);
+  return lines.join('\n') + '\n';
+}
+const logView = new LogView($('logview'), { follow: true });
+const t0log = performance.now();
+const LOG = genLog(50000);
+logView.setText(LOG);
+const lvStatus = $('lvStatus');
+lvStatus.textContent = `${logView.getLineCount().toLocaleString()} lines in ${(performance.now() - t0log).toFixed(0)} ms`;
+logView.on('lineClick', (n, text) => { lvStatus.textContent = `line ${n}: ${text.slice(0, 60)}`; });
+logView.on('follow', (b) => { $('lvFollow').checked = b; });
+let filterTimer = 0;
+$('lvFilter').oninput = (e) => { clearTimeout(filterTimer); filterTimer = setTimeout(() => logView.setFilter({ text: e.target.value }), 120); };
+$('lvLevel').onchange = (e) => logView.setFilter({ level: e.target.value });
+$('lvFollow').onchange = (e) => logView.setFollow(e.target.checked);
+function findLine(pred) { for (let n = logView.getLineCount(); n >= 1; n--) { const t = logView.getLine(n); if (t !== undefined && pred(t)) return n; } return 0; }
+$('lvFatal').onclick = () => { const n = findLine((t) => t.includes('FOAM FATAL')); if (n) logView.gotoLine(n); };
+$('lvMark').onclick = () => {
+  const fatal = findLine((t) => t.includes('FOAM FATAL'));
+  const bnd = findLine((t) => t.startsWith('bounding'));
+  const warn = findLine((t) => t.includes('FOAM Warning'));
+  logView.markLines([
+    { line: fatal + 1, severity: 'error', message: 'GAMG did not converge: p solver hit maxIter (diagnostics)' },
+    { line: bnd, severity: 'warning', message: 'omega bounded: check mesh quality near the wheel' },
+    { line: warn, severity: 'info', message: 'Aref is zero in forceCoeffs' },
+  ]);
+  lvStatus.textContent = `marked lines ${fatal + 1}, ${bnd}, ${warn}`;
+};
+let liveTimer = 0, pending = '';
+$('lvLive').onclick = () => {
+  if (liveTimer) { clearInterval(liveTimer); liveTimer = 0; $('lvLive').classList.remove('on'); $('lvLive').textContent = 'Live append'; return; }
+  $('lvLive').classList.add('on'); $('lvLive').textContent = 'Stop live';
+  let n = 0;
+  liveTimer = setInterval(() => {
+    // emit random-sized chunks so lines are split across appends (partial-line handling)
+    if (pending.length < 400) {
+      n++;
+      pending += (n % 40 === 0 ? 'End\n\nFinalising parallel run\n' : logIteration().join('\n') + '\n');
+    }
+    const k = 1 + Math.floor(Math.random() * Math.min(pending.length, 260));
+    logView.append(pending.slice(0, k));
+    pending = pending.slice(k);
+  }, 40);
+};
+
+/* ------------------------------------------------------------------ perf readout */
+let frames = 0, lastT = performance.now();
+(function fpsLoop(now) {
+  frames++;
+  if (now - lastT >= 1000) {
+    $('perf').textContent = `${Math.round(frames * 1000 / (now - lastT))} fps \u00b7 residual draw ${resPlot.lastDrawMs.toFixed(1)} ms \u00b7 100k draw ${probePlot.lastDrawMs.toFixed(1)} ms`;
+    frames = 0; lastT = now;
+  }
+  requestAnimationFrame(fpsLoop);
+})(performance.now());
+$('probeStatus').textContent = `setSeries ${setMs.toFixed(1)} ms`;
+
+/* ------------------------------------------------------------------ self-tests */
+// All components render synchronously where the tests look (resize(), setValue(), gotoLine()),
+// so the tests never wait on rAF/timers (both are throttled or paused in hidden tabs).
+const nextFrame = () => Promise.resolve();
+async function runTests() {
+  const results = [];
+  const T = async (name, fn) => {
+    const t0 = performance.now();
+    try { const r = await fn(); results.push({ name, ok: r !== false, info: typeof r === 'string' ? r : '', ms: performance.now() - t0 }); }
+    catch (e) { results.push({ name, ok: false, info: String(e && e.stack || e), ms: performance.now() - t0 }); }
+  };
+  const eq = (a, b, what = '') => { if (a !== b) throw new Error(`${what} expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); };
+  const scratch = $('scratch');
+  const box = () => { const d = document.createElement('div'); scratch.appendChild(d); return d; };
+
+  // ---------------- Plot
+  await T('Plot: append creates series, CSV on union of x', async () => {
+    const p = new Plot(box(), { title: 'csv', xLabel: 'Iter' });
+    p.append('A', [1, 2, 3], [10, 20, 30]);
+    p.append('B', [2, 3, 4], [0.5, 0.25, 1e-5]);
+    p.append('A', 4, 40);
+    eq(p.getSeriesNames().join(), 'A,B', 'names');
+    const csv = p.toCSV().trim().split('\n');
+    eq(csv[0], 'Iter,A,B', 'header'); eq(csv[1], '1,10,', 'row1'); eq(csv[4], '4,40,0.00001', 'row4'); eq(csv.length, 5, 'rows');
+    p.setSeriesVisible('B', false);
+    eq(p.toCSV().split('\n')[0], 'Iter,A', 'hidden series excluded');
+    p.dispose();
+  });
+  await T('Plot: draws, log axis, zoom/reset, view API', async () => {
+    const p = new Plot(box(), { logY: true });
+    p.setSeries([{ name: 'r', x: [1, 2, 3, 4], y: [1, 1e-2, 1e-4, 1e-6] }]);
+    p.resize();
+    const v = p.getView();
+    if (!(v.y0 < 1e-6 && v.y1 > 1)) throw new Error('log autoscale range ' + JSON.stringify(v));
+    p.setXRange(2, 3); p.resize();
+    const v2 = p.getView();
+    eq(v2.x0, 2, 'x0'); eq(v2.xAuto, false, 'xAuto');
+    if (!(v2.y0 < 1e-4 && v2.y0 > 1e-6)) throw new Error('y autoscale within x window ' + v2.y0);
+    p.resetZoom(); p.resize();
+    eq(p.getView().xAuto, true, 'reset');
+    p.setLogY(false); p.resize();
+    if (!(p.getView().y0 < 0)) throw new Error('linear padding expected below 0');
+    p.dispose();
+  });
+  await T('Plot: toPNG returns a PNG blob', async () => {
+    const p = new Plot(box(), { title: 'png' });
+    p.append('s', [0, 1, 2], [0, 1, 4]);
+    const b = await p.toPNG();
+    eq(b.type, 'image/png', 'type');
+    if (!(b.size > 500)) throw new Error('size ' + b.size);
+    p.dispose();
+    return `${b.size} bytes`;
+  });
+  await T('Plot: 10 series x 100k live appends stay fast', async () => {
+    const p = new Plot(box(), { logY: true });
+    const t0 = performance.now();
+    for (let k = 0; k < 100; k++) {
+      for (let s = 0; s < 10; s++) {
+        const xs = new Float64Array(1000), ys = new Float64Array(1000);
+        for (let i = 0; i < 1000; i++) { xs[i] = k * 1000 + i; ys[i] = Math.exp(-(k * 1000 + i) / 3e4) * (1 + Math.random()); }
+        p.append('f' + s, xs, ys);
+      }
+    }
+    const tAppend = performance.now() - t0;
+    p.resize();
+    const tDraw = p.lastDrawMs;
+    p.dispose();
+    // generous bound: timings are only meaningful in a foreground tab (background tabs are CPU-throttled)
+    if (tDraw > 300) throw new Error(`draw ${tDraw.toFixed(1)} ms`);
+    return `append 1M pts ${tAppend.toFixed(0)} ms, draw ${tDraw.toFixed(1)} ms`;
+  });
+
+  // ---------------- Editor
+  await T('Editor: value round-trip, dirty tracking', async () => {
+    const e = new CodeEditor(box(), { value: 'a {\r\n    b 1;\r\n}\r\n' });
+    eq(e.getValue(), 'a {\n    b 1;\n}\n', 'CRLF normalised');
+    eq(e.isDirty(), false, 'clean after setValue');
+    const ta = e.root.querySelector('textarea');
+    ta.value += 'c 2;'; ta.dispatchEvent(new Event('input'));
+    eq(e.isDirty(), true, 'dirty after edit');
+    e.markClean(); eq(e.isDirty(), false, 'markClean');
+    e.dispose();
+  });
+  await T('Editor: OpenFOAM highlighting tokens', async () => {
+    const tall = box();
+    tall.style.height = '3400px'; // render the whole sample at once
+    const e = new CodeEditor(tall, { value: SAMPLE });
+    await nextFrame();
+    const txt = (sel) => [...e.root.querySelectorAll(sel)].map((n) => n.textContent);
+    const keys = txt('.ed-k'), dirs = txt('.ed-d'), macros = txt('.ed-m'), dims = txt('.ed-dm'), nums = txt('.ed-n'), b = txt('.ed-b'), strs = txt('.ed-s');
+    for (const k of ['FoamFile', 'ddtSchemes', 'default', 'grad(U)', 'div(phi,U)', 'div((nuEff*dev2(T(grad(U)))))', 'nu']) if (!keys.includes(k)) throw new Error('missing key ' + k);
+    if (keys.includes('Gauss') || keys.includes('linear')) throw new Error('value word coloured as key');
+    for (const k of ['#include', '#calc']) if (!dirs.includes(k)) throw new Error('missing directive ' + k);
+    for (const k of ['$Uinlet', '${pRefValue}']) if (!macros.includes(k)) throw new Error('missing macro ' + k);
+    if (!dims.includes('[0 2 -1 0 0 0 0]')) throw new Error('dimension set');
+    if (!nums.includes('1.5e-05') || !nums.includes('-0.7')) throw new Error('numbers ' + nums.slice(0, 20));
+    if (!b.includes('uniform')) throw new Error('builtin uniform');
+    if (!strs.includes('"include/initialConditions"')) throw new Error('string');
+    if (!e.root.querySelector('.ed-hdr')) throw new Error('FoamFile header not dimmed');
+    e.dispose();
+    return `${keys.length} keys, ${nums.length} numbers in view`;
+  });
+  await T('Editor: block comment / verbatim state across lines', async () => {
+    const e = new CodeEditor(box(), { value: 'a 1;\n/* x\ny 2;\n*/\nb 3;\ncode\n#{\n    int q = 1;\n#};\nc 4;' });
+    await nextFrame();
+    const lines = [...e.root.querySelectorAll('.ed-l')];
+    eq(lines[2].querySelector('.ed-c')?.textContent, 'y 2;', 'line inside comment');
+    eq(lines[4].querySelector('.ed-k')?.textContent, 'b', 'after comment');
+    eq(lines[7].querySelector('.ed-v')?.textContent, '    int q = 1;', 'verbatim');
+    eq(lines[8].querySelector('.ed-d')?.textContent, '#}', 'verbatim end');
+    eq(lines[9].querySelector('.ed-k')?.textContent, 'c', 'after verbatim');
+    e.dispose();
+  });
+  await T('Editor: find, gotoLine, markers', async () => {
+    const e = new CodeEditor(box(), { value: SAMPLE });
+    const n = e.find('Gauss');
+    eq(n, SAMPLE.split('Gauss').length - 1, 'match count');
+    e.closeFind();
+    e.gotoLine(40);
+    eq(e.getCursor().line, 40, 'cursor line');
+    e.setMarkers([{ line: 40, severity: 'error', message: 'x' }, { line: 41, severity: 'warning', message: 'y' }]);
+    await nextFrame();
+    if (!e.root.querySelector('.ed-mk-error') || !e.root.querySelector('.ed-g-warning')) throw new Error('marker classes');
+    e.dispose();
+  });
+  await T('Editor: markers follow inserted/deleted lines', async () => {
+    const NL = String.fromCharCode(10);
+    const e = new CodeEditor(box(), { value: ['a 1;', 'b 2;', 'c 3;', 'd 4;', ''].join(NL) });
+    e.setMarkers([{ line: 3, severity: 'error', message: 'c' }]);
+    const ta = e.root.querySelector('textarea');
+    ta.value = 'x 0;' + NL + ta.value; ta.dispatchEvent(new Event('input'));          // insert a line above
+    await nextFrame();
+    const ln = () => Number(e.root.querySelector('.ed-g-error')?.dataset.line) + 1;
+    eq(ln(), 4, 'after insert above');
+    ta.value = ta.value.replace('a 1;' + NL + 'b 2;' + NL, ''); ta.dispatchEvent(new Event('input')); // delete two lines above
+    eq(ln(), 2, 'after delete above');
+    ta.value = ta.value.replace('c 3;' + NL, ''); ta.dispatchEvent(new Event('input'));       // delete the marked line
+    eq(e.root.querySelector('.ed-g-error'), null, 'marker removed with its line');
+    e.dispose();
+  });
+  await T('Editor: 50k lines render quickly (virtualised)', async () => {
+    const e = new CodeEditor(box(), { value: '' });
+    const big = bigField(50000);
+    const t0 = performance.now();
+    e.setValue(big);
+    const t1 = performance.now() - t0;
+    const rows = e.root.querySelectorAll('.ed-l').length;
+    const t2s = performance.now();
+    e.gotoLine(49000);
+    const t2 = performance.now() - t2s;
+    e.dispose();
+    if (rows > 200) throw new Error('not virtualised: ' + rows + ' rows');
+    return `setValue ${t1.toFixed(0)} ms, ${rows} DOM lines, goto 49000 ${t2.toFixed(0)} ms`;
+  });
+
+  // ---------------- LogView
+  await T('LogView: partial lines and CR handling', async () => {
+    const l = new LogView(box());
+    l.append('abc'); l.append('def\nghi'); l.append('\r\nprogress 10%\rprogress 20%\n');
+    eq(l.getLineCount(), 3, 'count'); eq(l.getLine(1), 'abcdef', 'joined'); eq(l.getLine(2), 'ghi', 'crlf'); eq(l.getLine(3), 'progress 20%', 'cr overwrite');
+    l.dispose();
+  });
+  await T('LogView: classification + filter', async () => {
+    const l = new LogView(box(), { follow: false });
+    l.setText(genLog(3000));
+    const fatal = (() => { for (let n = l.getLineCount(); n > 0; n--) if (l.getLine(n)?.includes('FOAM FATAL')) return n; return 0; })();
+    l.gotoLine(fatal, { flash: false });
+    await nextFrame();
+    const row = (n) => l.root.querySelector(`.lv-row[data-ln="${n}"]`);
+    if (!row(fatal)?.classList.contains('lv-err')) throw new Error('fatal row class');
+    if (!row(fatal + 1)?.classList.contains('lv-errc')) throw new Error('fatal context class');
+    l.setFilter({ level: 'error' });
+    const shown = l.getText(true).split('\n');
+    if (!shown.every((t) => !t.startsWith('Time ='))) throw new Error('error filter leaks normal lines');
+    if (!shown.some((t) => t.includes('Floating point exception'))) throw new Error('error filter misses FPE');
+    l.setFilter({ level: 'all', text: 'solving for p,' });
+    const p = l.getText(true).split('\n');
+    if (!p.length || !p.every((t) => t.includes('Solving for p,'))) throw new Error('text filter');
+    l.dispose();
+    return `fatal at line ${fatal}, ${shown.length} error lines, ${p.length} p lines`;
+  });
+  await T('LogView: maxLines trimming keeps original numbering', async () => {
+    const l = new LogView(box(), { maxLines: 1000 });
+    let s = '';
+    for (let i = 1; i <= 5000; i++) s += `line ${i}\n`;
+    l.append(s);
+    eq(l.getLineCount(), 5000, 'count');
+    eq(l.getLine(1), undefined, 'trimmed');
+    eq(l.getLine(5000), 'line 5000', 'last');
+    l.dispose();
+  });
+  await T('LogView: DOM stays virtualised for 50k lines', async () => {
+    const n = $('logview').querySelectorAll('.lv-row').length;
+    if (n > 200) throw new Error(n + ' rows');
+    return `${n} rows in DOM for ${logView.getLineCount().toLocaleString()} lines`;
+  });
+
+  const pass = results.filter((r) => r.ok).length;
+  $('tests').innerHTML = `<div class="sum ${pass === results.length ? 'ok' : 'fail'}">${pass} / ${results.length} passed</div>`
+    + results.map((r) => `<div class="${r.ok ? 'ok' : 'fail'}">${r.ok ? 'PASS' : 'FAIL'} ${r.name} [${r.ms.toFixed(0)} ms]${r.info ? ` <span style="color:var(--text-dim)">(${r.info.replace(/</g, '&lt;')})</span>` : ''}</div>`).join('');
+  window.__testResults = results;
+  for (const r of results) if (!r.ok) console.warn('TEST FAIL', r.name, r.info);
+  console.info(`self-tests: ${pass}/${results.length} passed`);
+  return results;
+}
+$('rerun').onclick = runTests;
+// ?notests skips the automatic self-test run (they are also available via the Re-run button)
+if (!new URLSearchParams(location.search).has('notests')) window.addEventListener('load', () => { runTests(); });
+else $('tests').textContent = 'Skipped (?notests). Click Re-run.';
+window.__demo = { resPlot, probePlot, editor, logView, runTests, setTheme };
+</script>
+</body>
+</html>

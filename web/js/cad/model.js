@@ -1,0 +1,606 @@
+// myFoam CAD modeli: parametrik özellik ağacı (primitifler, profil çekme/döndürme, içe aktarma, boolean, dizi)
+// ve önbellekli değerlendirme. DOM'dan bağımsızdır (node ile test edilir).
+import {
+  polygon, union, subtract, intersect, transform, trs, translation, axisRotation, mul, retag,
+  triangulate2d, area2, selfIntersects, toMesh, toSTL, bounds, planeOf,
+} from './kernel.js';
+
+export const KINDS = {
+  box: { label: 'Kutu', icon: 'box', faces: ['xmin', 'xmax', 'ymin', 'ymax', 'zmin', 'zmax'] },
+  cylinder: { label: 'Silindir', icon: 'cylinder', faces: ['bottom', 'top', 'side'] },
+  cone: { label: 'Koni', icon: 'cone', faces: ['bottom', 'top', 'side'] },
+  sphere: { label: 'Küre', icon: 'sphere', faces: ['surface'] },
+  torus: { label: 'Simit (torus)', icon: 'torus', faces: ['surface'] },
+  tube: { label: 'Boru', icon: 'tube', faces: ['bottom', 'top', 'outer', 'inner'] },
+  wedge: { label: 'Kama', icon: 'wedge', faces: ['bottom', 'back', 'slope', 'left', 'right'] },
+  bend: { label: 'Dirsek', icon: 'tube', faces: ['inlet', 'outlet', 'wall'] },
+  extrude: { label: 'Profil çekme', icon: 'extrude', faces: null },
+  revolve: { label: 'Döndürme', icon: 'revolve', faces: null },
+  import: { label: 'STL içe aktarma', icon: 'upload', faces: null },
+  boolean: { label: 'Boolean', icon: 'union', faces: [] },
+  pattern: { label: 'Dizi', icon: 'pattern', faces: [] },
+};
+
+export const OPS = { union: 'Birleştir (∪)', subtract: 'Çıkar (−)', intersect: 'Kesiştir (∩)' };
+
+export const FACE_LABELS = {
+  xmin: 'x min', xmax: 'x maks', ymin: 'y min', ymax: 'y maks', zmin: 'z min (alt)', zmax: 'z maks (üst)',
+  bottom: 'alt kapak', top: 'üst kapak', side: 'yan yüzey', surface: 'yüzey', outer: 'dış yüzey', inner: 'iç yüzey',
+  back: 'arka', slope: 'eğik yüz', left: 'sol', right: 'sağ', inlet: 'giriş ucu', outlet: 'çıkış ucu', wall: 'duvar',
+  capA: 'başlangıç kapağı', capB: 'bitiş kapağı',
+};
+
+export const DEFAULTS = {
+  box: { size: [1, 1, 1] },
+  cylinder: { r: 0.25, h: 1, n: 48 },
+  cone: { r1: 0.3, r2: 0.1, h: 0.6, n: 48 },
+  sphere: { r: 0.5, n: 48 },
+  torus: { R: 0.5, r: 0.15, n: 48, m: 24 },
+  tube: { ro: 0.25, ri: 0.2, h: 1, n: 48 },
+  wedge: { size: [1, 0.5, 0.5] },
+  bend: { R: 0.5, r: 0.1, angle: 90, n: 48, m: 24 },
+  extrude: { pts: [[0, 0], [1, 0], [1, 0.5], [0.5, 0.8], [0, 0.5]], h: 0.3 },
+  revolve: { pts: [[0, 0], [0.4, 0], [0.4, 0.2], [0.15, 0.5], [0.15, 1], [0, 1]], n: 48, angle: 360 },
+};
+
+/** OpenFOAM kelimesi (yama/bölge adı) */
+export function word(s) {
+  let w = String(s || '').trim().replace(/[^A-Za-z0-9_]+/g, '_').replace(/^_+|_+$/g, '');
+  if (!w) w = 'region';
+  if (/^[0-9]/.test(w)) w = 'r' + w;
+  return w;
+}
+
+// ---------------------------------------------------------------------------
+// primitives (yerel koordinatlar; tag = yüz anahtarı)
+// ---------------------------------------------------------------------------
+const P = (v, tag, out) => { const p = polygon(v, tag); if (p) out.push(p); };
+const ring = (r, z, n) => Array.from({ length: n }, (_, i) => {
+  const a = (2 * Math.PI * i) / n;
+  return [r * Math.cos(a), r * Math.sin(a), z];
+});
+
+export function prim(kind, p) {
+  const out = [];
+  if (kind === 'box') {
+    const [x, y, z] = p.size.map((s) => Math.abs(s) / 2);
+    const c = (i) => [i & 1 ? x : -x, i & 2 ? y : -y, i & 4 ? z : -z];
+    for (const [ids, tag] of [[[0, 4, 6, 2], 'xmin'], [[1, 3, 7, 5], 'xmax'], [[0, 1, 5, 4], 'ymin'], [[2, 6, 7, 3], 'ymax'],
+      [[0, 2, 3, 1], 'zmin'], [[4, 5, 7, 6], 'zmax']]) P(ids.map(c), tag, out);
+  } else if (kind === 'cylinder' || kind === 'cone') {
+    const n = Math.max(3, Math.round(p.n || 32));
+    const r1 = kind === 'cylinder' ? Math.abs(p.r) : Math.abs(p.r1), r2 = kind === 'cylinder' ? Math.abs(p.r) : Math.abs(p.r2);
+    const h = Math.abs(p.h) / 2;
+    const b = ring(r1, -h, n), t = ring(r2, h, n);
+    if (r1 > 0) P(b.slice().reverse(), 'bottom', out);
+    if (r2 > 0) P(t, 'top', out);
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      if (r1 > 0 && r2 > 0) P([b[i], b[j], t[j], t[i]], 'side', out);
+      else if (r1 > 0) P([b[i], b[j], [0, 0, h]], 'side', out);
+      else if (r2 > 0) P([[0, 0, -h], t[j], t[i]], 'side', out);
+    }
+  } else if (kind === 'sphere') {
+    const n = Math.max(6, Math.round(p.n || 32));
+    const m = Math.max(3, Math.round(n / 2));
+    const r = Math.abs(p.r);
+    const pt = (i, j) => {
+      if (j === 0) return [0, 0, r];
+      if (j === m) return [0, 0, -r];
+      const th = (Math.PI * j) / m, ph = (2 * Math.PI * (i % n)) / n;
+      return [r * Math.sin(th) * Math.cos(ph), r * Math.sin(th) * Math.sin(ph), r * Math.cos(th)];
+    };
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < m; j++) {
+        if (j === 0) P([pt(i, 0), pt(i, 1), pt(i + 1, 1)], 'surface', out);
+        else if (j === m - 1) P([pt(i, j), pt(i, m), pt(i + 1, j)], 'surface', out);
+        else P([pt(i, j), pt(i, j + 1), pt(i + 1, j + 1), pt(i + 1, j)], 'surface', out);
+      }
+    }
+  } else if (kind === 'torus') {
+    const n = Math.max(6, Math.round(p.n || 32)), m = Math.max(3, Math.round(p.m || 16));
+    const R = Math.abs(p.R), r = Math.min(Math.abs(p.r), R * 0.999);
+    const pt = (i, j) => {
+      const u = (2 * Math.PI * (i % n)) / n, v = (2 * Math.PI * (j % m)) / m;
+      return [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)];
+    };
+    for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) P([pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)], 'surface', out);
+  } else if (kind === 'tube') {
+    const n = Math.max(3, Math.round(p.n || 32));
+    const ro = Math.abs(p.ro), ri = Math.min(Math.abs(p.ri), ro * 0.999), h = Math.abs(p.h) / 2;
+    const bo = ring(ro, -h, n), to = ring(ro, h, n), bi = ring(ri, -h, n), ti = ring(ri, h, n);
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      P([bo[i], bo[j], to[j], to[i]], 'outer', out);
+      P([bi[j], bi[i], ti[i], ti[j]], 'inner', out);
+      P([to[i], to[j], ti[j], ti[i]], 'top', out);
+      P([bo[j], bo[i], bi[i], bi[j]], 'bottom', out);
+    }
+  } else if (kind === 'wedge') {
+    // dik üçgen kesitli prizma: x boyunca uzunluk, y yükseklik, z genişlik (merkezli); eğik yüz +x+y tarafında
+    const [lx, ly, lz] = p.size.map((s) => Math.abs(s) / 2);
+    const a = [-lx, -ly], b = [lx, -ly], c = [-lx, ly];
+    const z0 = -lz, z1 = lz;
+    P([[a[0], a[1], z0], [c[0], c[1], z0], [b[0], b[1], z0]], 'left', out);
+    P([[a[0], a[1], z1], [b[0], b[1], z1], [c[0], c[1], z1]], 'right', out);
+    P([[a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1]], 'bottom', out);
+    P([[b[0], b[1], z0], [c[0], c[1], z0], [c[0], c[1], z1], [b[0], b[1], z1]], 'slope', out);
+    P([[c[0], c[1], z0], [a[0], a[1], z0], [a[0], a[1], z1], [c[0], c[1], z1]], 'back', out);
+  } else if (kind === 'bend') {
+    // boru dirseği: r yarıçaplı daire kesit, z ekseni etrafında R yarıçaplı yay boyunca süpürülür.
+    // Giriş ucu (R,0,0) merkezli, y=0 düzleminde; akış +y yönünde. Uç halkaları aynı n'li silindirle birebir örtüşür.
+    const n = Math.max(3, Math.round(p.n || 32)), m = Math.max(1, Math.round(p.m || 16));
+    const R = Math.abs(p.R), r = Math.min(Math.abs(p.r), R * 0.999);
+    const ang = Math.min(360, Math.max(1, Math.abs(p.angle ?? 90))) * Math.PI / 180;
+    const pt = (i, j) => {
+      const v = (2 * Math.PI * (i % n)) / n, u = (ang * j) / m;
+      return [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)];
+    };
+    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) P([pt(i, j), pt(i, j + 1), pt(i + 1, j + 1), pt(i + 1, j)], 'wall', out);
+    P(Array.from({ length: n }, (_, i) => pt(i, 0)), 'inlet', out);
+    P(Array.from({ length: n }, (_, i) => pt(n - 1 - i, m)), 'outlet', out);
+  } else if (kind === 'extrude') {
+    let pts = cleanProfile(p.pts);
+    if (pts.length < 3) throw new Error('Profil en az 3 nokta olmalı');
+    if (selfIntersects(pts)) throw new Error('Profil kendini kesiyor');
+    const rev = area2(pts) < 0, np = pts.length;
+    if (rev) pts = pts.slice().reverse();
+    // kenar k (ters çevrilmiş listede) = özgün listedeki kenar (np-2-k) mod np
+    const sideKey = (k) => `side${(rev ? (((np - 2 - k) % np) + np) % np : k) + 1}`;
+    const h = p.h;
+    const z0 = Math.min(0, h), z1 = Math.max(0, h);
+    for (const [i, j, k] of triangulate2d(pts)) {
+      P([[pts[i][0], pts[i][1], z1], [pts[j][0], pts[j][1], z1], [pts[k][0], pts[k][1], z1]], 'top', out);
+      P([[pts[k][0], pts[k][1], z0], [pts[j][0], pts[j][1], z0], [pts[i][0], pts[i][1], z0]], 'bottom', out);
+    }
+    for (let k = 0; k < pts.length; k++) {
+      const a = pts[k], b = pts[(k + 1) % pts.length];
+      P([[a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1]], sideKey(k), out);
+    }
+  } else if (kind === 'revolve') {
+    let pts = cleanProfile(p.pts).map((q) => [Math.max(0, q[0]), q[1]]);
+    if (pts.length < 3) throw new Error('Profil en az 3 nokta olmalı');
+    if (selfIntersects(pts)) throw new Error('Profil kendini kesiyor');
+    const n = Math.max(3, Math.round(p.n || 32));
+    const full = !(Number(p.angle) > 0 && Number(p.angle) < 360);
+    const ang = full ? 2 * Math.PI : (Number(p.angle) * Math.PI) / 180;
+    const nseg = full ? n : Math.max(1, Math.round((n * Number(p.angle)) / 360));
+    const keys = pts.map((_, k) => `seg${k + 1}`);
+    if (area2(pts) < 0) { pts = pts.slice().reverse(); keys.reverse(); keys.push(keys.shift()); }
+    const q = (pt, i) => {
+      if (pt[0] === 0) return [0, 0, pt[1]];
+      const a = full ? (2 * Math.PI * (i % n)) / n : (ang * i) / nseg;
+      return [pt[0] * Math.cos(a), pt[0] * Math.sin(a), pt[1]];
+    };
+    for (let k = 0; k < pts.length; k++) {
+      const a = pts[k], b = pts[(k + 1) % pts.length];
+      if (a[0] === 0 && b[0] === 0) continue;
+      for (let i = 0; i < nseg; i++) {
+        const v = [q(a, i), q(a, i + 1), q(b, i + 1), q(b, i)];
+        const vv = v.filter((x, s) => x !== v[(s + 1) % 4] && !(x[0] === v[(s + 1) % 4][0] && x[1] === v[(s + 1) % 4][1] && x[2] === v[(s + 1) % 4][2]));
+        if (vv.length >= 3) P(vv, keys[k], out);
+      }
+    }
+    if (!full) {
+      // kapaklar: profilin başlangıç ve bitiş açısındaki kopyaları (dışa bakacak şekilde yönlendirilir)
+      const tris = triangulate2d(pts);
+      for (const [cap, idx, want] of [['capA', 0, [0, -1, 0]], ['capB', nseg, [-Math.sin(ang), Math.cos(ang), 0]]]) {
+        for (const [i, j, k] of tris) {
+          let v = [q(pts[i], idx), q(pts[j], idx), q(pts[k], idx)];
+          const pl = planeOf(v);
+          if (pl && dot3(pl.n, want) < 0) v = v.reverse();
+          P(v, cap, out);
+        }
+      }
+    }
+  } else {
+    throw new Error(`bilinmeyen primitif ${kind}`);
+  }
+  return out;
+}
+
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+function cleanProfile(raw) {
+  const pts = (raw || []).map((q) => [Number(q[0]), Number(q[1])]).filter((q) => isFinite(q[0]) && isFinite(q[1]));
+  const out = [];
+  for (const q of pts) {
+    const l = out[out.length - 1];
+    if (!l || l[0] !== q[0] || l[1] !== q[1]) out.push(q);
+  }
+  while (out.length > 1 && out[0][0] === out[out.length - 1][0] && out[0][1] === out[out.length - 1][1]) out.pop();
+  return out;
+}
+
+/** "(x y) (x y) …" ya da satır başına "x y" → [[x,y],…] */
+export function parsePoints(text) {
+  const nums = String(text || '').match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi) || [];
+  const out = [];
+  for (let i = 0; i + 1 < nums.length; i += 2) out.push([Number(nums[i]), Number(nums[i + 1])]);
+  return out;
+}
+
+export function formatPoints(pts) { return (pts || []).map((q) => `(${q[0]} ${q[1]})`).join(' '); }
+
+/** Profil düğümlerinin yüz anahtarları (kenar başına). */
+export function facesOf(node, importInfo) {
+  const k = KINDS[node.kind];
+  if (k && k.faces) return k.faces;
+  if (node.kind === 'extrude') return ['bottom', 'top', ...cleanProfile(node.params.pts).map((_, i) => `side${i + 1}`)];
+  if (node.kind === 'revolve') {
+    const a = Number(node.params.angle);
+    return [...cleanProfile(node.params.pts).map((_, i) => `seg${i + 1}`), ...(a > 0 && a < 360 ? ['capA', 'capB'] : [])];
+  }
+  if (node.kind === 'import') return (importInfo && importInfo.regions) || [];
+  return [];
+}
+
+// ---------------------------------------------------------------------------
+// model
+// ---------------------------------------------------------------------------
+export function newModel(name = 'model') {
+  return { version: 1, name, nodes: [], seq: 0 };
+}
+
+export function newNode(model, kind, extra = {}) {
+  model.seq = (model.seq || 0) + 1;
+  const id = `n${model.seq}`;
+  const base = KINDS[kind] ? KINDS[kind].label : kind;
+  const used = new Set(model.nodes.map((n) => n.name));
+  const stem = word({ box: 'kutu', cylinder: 'silindir', cone: 'koni', sphere: 'kure', torus: 'simit', tube: 'boru', wedge: 'kama',
+    extrude: 'profil', revolve: 'donel', bend: 'dirsek', import: 'stl', boolean: 'govde', pattern: 'dizi' }[kind] || base);
+  let i = 1;
+  while (used.has(`${stem}${i}`)) i++;
+  const node = {
+    id, kind, name: `${stem}${i}`, params: JSON.parse(JSON.stringify(DEFAULTS[kind] || {})),
+    tf: { t: [0, 0, 0], r: [0, 0, 0], s: [1, 1, 1] }, split: false, regions: {}, hidden: false, ...extra,
+  };
+  if (kind === 'import') node.split = true;
+  model.nodes.push(node);
+  return node;
+}
+
+export function byId(model, id) { return model.nodes.find((n) => n.id === id); }
+
+/** children referans eden düğüm (boolean / dizi) */
+export function parentOf(model, id) {
+  return model.nodes.find((n) => (n.children || []).includes(id));
+}
+
+export function topLevel(model) {
+  const used = new Set();
+  for (const n of model.nodes) for (const c of n.children || []) used.add(c);
+  return model.nodes.filter((n) => !used.has(n.id));
+}
+
+export function descendants(model, id, acc = new Set()) {
+  const n = byId(model, id);
+  for (const c of (n && n.children) || []) { acc.add(c); descendants(model, c, acc); }
+  return acc;
+}
+
+/** Düğümü ve (başka yerde kullanılmayan) alt düğümlerini sil */
+export function removeNode(model, id) {
+  const del = descendants(model, id);
+  del.add(id);
+  for (const n of model.nodes) if (n.children) n.children = n.children.filter((c) => !del.has(c));
+  model.nodes = model.nodes.filter((n) => !del.has(n.id));
+  // içi boşalan boolean/diziler de silinir
+  for (const n of [...model.nodes]) {
+    if ((n.kind === 'boolean' && (!n.children || !n.children.length)) || (n.kind === 'pattern' && (!n.children || !n.children.length))) removeNode(model, n.id);
+  }
+}
+
+/** Boolean düğümünü çöz: işlenenler yeniden üst düzeye çıkar */
+export function dissolve(model, id) {
+  const n = byId(model, id);
+  if (!n || !n.children) return;
+  const parent = parentOf(model, id);
+  if (parent) parent.children.splice(parent.children.indexOf(id), 1, ...n.children);
+  model.nodes = model.nodes.filter((x) => x.id !== id);
+}
+
+/** Adlandırma grubu: profil/döndürme gövdelerinde yan yüzler ('@sides') ve kapaklar ('@caps'); '@all' hepsi. */
+export function groupOf(node, key) {
+  if (node.kind === 'extrude') return /^side\d+$/.test(key) ? '@sides' : '@caps';
+  if (node.kind === 'revolve') return /^seg\d+$/.test(key) ? '@sides' : '@caps';
+  return null;
+}
+
+export const GROUP_LABELS = { '@sides': 'Tüm yan yüzler (grup)', '@caps': 'Kapaklar (grup)', '@all': 'Hepsi (aksi belirtilmedikçe)' };
+
+export function regionName(node, key) {
+  const rg = node.regions || {};
+  const g = groupOf(node, key);
+  const over = rg[key] || (g && rg[g]) || rg['@all'];
+  if (over && String(over).trim()) return word(over);
+  if (node.kind === 'import') return node.split ? word(key) : word(node.name);
+  return node.split ? word(`${node.name}_${key}`) : word(node.name);
+}
+
+// ---------------------------------------------------------------------------
+// kaynak yüz etiketleri: çokgenler "düğümId|yüzAnahtarı" taşır; yama adı ancak dışa aktarırken / gösterirken
+// çözülür. Böylece 3B'de tıklanan üçgenin hangi gövdenin hangi yüzü olduğu bilinir ve yeniden adlandırma
+// boolean hesabını yeniden yaptırmaz.
+// ---------------------------------------------------------------------------
+export function srcTag(id, key) { return `${id}|${key}`; }
+
+export function parseTag(tag) {
+  const s = String(tag);
+  const i = s.indexOf('|');
+  return i < 0 ? { id: null, key: s } : { id: s.slice(0, i), key: s.slice(i + 1) };
+}
+
+/** Kaynak yüzün yama adı */
+export function tagName(model, tag) {
+  const { id, key } = parseTag(tag);
+  const n = id && byId(model, id);
+  return n ? regionName(n, key) : word(key);
+}
+
+/** "kutu1 · x min" gibi okunur yüz etiketi */
+export function faceLabel(model, tag) {
+  const { id, key } = parseTag(tag);
+  const n = id && byId(model, id);
+  return `${n ? n.name : '?'} · ${FACE_LABELS[key] || key}`;
+}
+
+/** Kaynak yüze ad ver (boş ad → varsayılana dön) */
+export function setFaceName(model, tag, name) {
+  const { id, key } = parseTag(tag);
+  const n = id && byId(model, id);
+  if (!n) return;
+  n.regions = n.regions || {};
+  if (name && String(name).trim()) n.regions[key] = word(name);
+  else delete n.regions[key];
+}
+
+/** toMesh sonucu (bölge = kaynak yüz) → yama adlarına göre gruplanmış ağ. faceTags/faceOf kaynak yüzleri korur. */
+export function namedMesh(model, me) {
+  const names = [];
+  const idx = new Map();
+  const map = new Int32Array(me.regions.length);
+  me.regions.forEach((tag, r) => {
+    const nm = tagName(model, tag);
+    if (!idx.has(nm)) { idx.set(nm, names.length); names.push(nm); }
+    map[r] = idx.get(nm);
+  });
+  const tags = new Int32Array(me.tags.length);
+  for (let t = 0; t < tags.length; t++) tags[t] = map[me.tags[t]];
+  return { ...me, regions: names, tags, faceTags: me.regions, faceOf: me.tags };
+}
+
+function nodeMatrix(n) {
+  const tf = n.tf || {};
+  return trs(tf.t || [0, 0, 0], tf.r || [0, 0, 0], tf.s || [1, 1, 1]);
+}
+
+// ---------------------------------------------------------------------------
+// evaluation (memoized by subtree hash)
+// ---------------------------------------------------------------------------
+function hash(s) {
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619);
+    h2 = Math.imul(h2 + c, 2246822519) ^ (h2 >>> 13);
+  }
+  return (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36) + s.length.toString(36);
+}
+
+export class Evaluator {
+  constructor() { this.cache = new Map(); this.imports = new Map(); this.errors = new Map(); this.notes = new Map(); this.meta = new Map(); this.resultMemo = null; }
+
+  /** import düğümleri için: path → {points: [[x,y,z]…], tris: [[i,j,k]…], regionIds, regions, version} */
+  setImport(path, data) { this.imports.set(path, data); }
+
+  key(model, id, seen = new Set()) {
+    const n = byId(model, id);
+    if (!n) return 'missing';
+    if (seen.has(id)) throw new Error('döngüsel referans');
+    seen.add(id);
+    // adlar geometriyi değiştirmez (etiketler kaynak yüz kimliğidir) → yeniden adlandırma önbelleği bozmaz
+    const { hidden, color, name, regions, split, ...rest } = n;
+    void hidden; void color; void name; void regions; void split;
+    const ch = (n.children || []).map((c) => this.key(model, c, new Set(seen)));
+    const imp = n.kind === 'import' ? (this.imports.get(n.params.path) || {}).version : '';
+    return hash(JSON.stringify(rest) + '|' + ch.join(',') + '|' + imp);
+  }
+
+  _applyMeta(id, k) {
+    const m = this.meta.get(k);
+    if (m && m.error) this.errors.set(id, m.error); else this.errors.delete(id);
+    if (m && m.note) this.notes.set(id, m.note); else this.notes.delete(id);
+  }
+
+  /** Düğümün dünya koordinatlarındaki çokgenleri */
+  solid(model, id) {
+    const k = this.key(model, id);
+    if (this.cache.has(k)) { const v = this.cache.get(k); this.cache.delete(k); this.cache.set(k, v); this._applyMeta(id, k); return v; }
+    const n = byId(model, id);
+    let polys;
+    this._note = null;
+    try {
+      polys = this._compute(model, n);
+      this.meta.set(k, { note: this._note });
+    } catch (e) {
+      this.meta.set(k, { error: e.message || String(e) });
+      polys = [];
+    }
+    this.cache.set(k, polys);
+    this._applyMeta(id, k);
+    while (this.cache.size > 400) { const old = this.cache.keys().next().value; this.cache.delete(old); this.meta.delete(old); }
+    return polys;
+  }
+
+  /** Tüm düğümler (ve sonuç) önbellekte mi? (evet → doRedraw anında, eşzamanlı çalışabilir) */
+  isCached(model) {
+    try {
+      for (const n of model.nodes) if (!this.cache.has(this.key(model, n.id))) return false;
+      return !!this.resultMemoFor(model);
+    } catch { return false; }
+  }
+
+  /** Çalışan (worker) tarafından hesaplanmış girdileri içeri al. */
+  inject(entries, metas, resultKey, result) {
+    for (const [k, polys] of entries) this.cache.set(k, polys);
+    for (const [k, m] of metas) this.meta.set(k, m);
+    if (resultKey && result) this.resultMemo = { key: resultKey, polys: result };
+  }
+
+  /** Worker'ın geri göndereceği paket: model düğümlerinin önbellek girdileri. */
+  exportEntries(model) {
+    const entries = [], metas = [];
+    for (const n of model.nodes) {
+      const k = this.key(model, n.id);
+      if (this.cache.has(k)) { entries.push([k, this.cache.get(k)]); metas.push([k, this.meta.get(k) || {}]); }
+    }
+    return { entries, metas };
+  }
+
+  _compute(model, n) {
+    const M = nodeMatrix(n);
+    if (n.kind === 'boolean') {
+      const kids = (n.children || []).map((c) => this.solid(model, c));
+      if (!kids.length) return [];
+      let acc = kids[0];
+      const notes = [];
+      (n.children || []).slice(1).forEach((cid, ix) => {
+        const b = kids[ix + 1];
+        const cn = byId(model, cid);
+        const nm = cn ? cn.name : '?';
+        if (!acc.length && n.op !== 'union') notes.push(`Hedef boş olduğundan "${nm}" işlenemedi`);
+        else if (!b.length) notes.push(`"${nm}" boş (hesaplanamadı ya da geometrisi yok)`);
+        const disjoint = acc.length && b.length && !boxesOverlap(bounds(acc), bounds(b));
+        if (disjoint && n.op === 'subtract') notes.push(`"${nm}" hedefle kesişmiyor: çıkarma etkisiz`);
+        else if (disjoint && n.op === 'intersect') notes.push(`"${nm}" hedefle kesişmiyor: kesişim boş`);
+        if (n.op === 'subtract') acc = subtract(acc, b);
+        else if (n.op === 'intersect') acc = intersect(acc, b);
+        else acc = union(acc, b);
+      });
+      if (!acc.length && !notes.length) notes.push('Sonuç boş: gövdeler tamamen birbirini siliyor');
+      else if (!acc.length) notes.push('Sonuç boş');
+      if (notes.length) this._note = notes.join('; ');
+      return transform(acc, M);
+    }
+    if (n.kind === 'pattern') {
+      const src = this.solid(model, (n.children || [])[0]);
+      if (!src.length) return [];
+      const p = n.params || {};
+      const cnt = Math.max(1, Math.min(500, Math.round(p.count || 2)));
+      let acc = src;
+      for (let i = 1; i < cnt; i++) {
+        let T;
+        if (p.mode === 'polar') {
+          const tot = Number(p.angle ?? 360);
+          const step = Math.abs(Math.abs(tot) - 360) < 1e-9 ? tot / cnt : tot / Math.max(1, cnt - 1);
+          T = axisRotation(axisVec(p.axis), step * i, p.centre || [0, 0, 0]);
+        } else {
+          const s = p.step || [1, 0, 0];
+          T = translation([s[0] * i, s[1] * i, s[2] * i]);
+        }
+        acc = union(acc, transform(src, T));
+      }
+      return transform(acc, M);
+    }
+    let local;
+    if (n.kind === 'import') {
+      const d = this.imports.get(n.params.path);
+      if (!d) throw new Error(`STL yüklenmedi: ${n.params.path}`);
+      local = [];
+      const names = d.regions || [];
+      for (let t = 0; t < d.tris.length; t++) {
+        const [i, j, k] = d.tris[t];
+        const pg = polygon([d.points[i], d.points[j], d.points[k]], names[d.regionIds ? d.regionIds[t] : 0] || 'surface');
+        if (pg) local.push(pg);
+      }
+    } else {
+      local = prim(n.kind, n.params || {});
+    }
+    local = retag(local, (key) => srcTag(n.id, key));
+    return transform(local, M);
+  }
+
+  /** Görünür üst düzey gövdeler (her biri ayrı ağ) */
+  bodies(model) {
+    return topLevel(model).filter((n) => !n.hidden).map((n) => ({ node: n, polys: this.solid(model, n.id) }));
+  }
+
+  /** Dışa aktarılacak tek katı: görünür üst düzey gövdelerin birleşimi */
+  resultMemoFor(model) {
+    const key = topLevel(model).filter((n) => !n.hidden).map((n) => this.key(model, n.id)).join('+');
+    return this.resultMemo && this.resultMemo.key === key ? this.resultMemo : null;
+  }
+
+  result(model) {
+    const key = topLevel(model).filter((n) => !n.hidden).map((n) => this.key(model, n.id)).join('+');
+    if (this.resultMemo && this.resultMemo.key === key) return this.resultMemo.polys;
+    let acc = [];
+    for (const b of this.bodies(model)) acc = union(acc, b.polys);
+    this.resultMemo = { key, polys: acc };
+    return acc;
+  }
+}
+
+function boxesOverlap(a, b) {
+  const tol = 1e-9 * Math.max(1e-12, ...a[1].map((x, i) => x - a[0][i]), ...b[1].map((x, i) => x - b[0][i]));
+  for (let k = 0; k < 3; k++) if (a[0][k] > b[1][k] + tol || b[0][k] > a[1][k] + tol) return false;
+  return true;
+}
+
+function axisVec(a) {
+  if (Array.isArray(a)) return a;
+  return { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }[a || 'z'] || [0, 0, 1];
+}
+
+/**
+ * Akış alanı (tünel) oluştur: seçili üst düzey gövdelerin sınır kutusuna göre bir kutu ekler ve gövdeleri ondan çıkarır.
+ * Akış +x yönündedir. Kutu adı "tunel", yüzeyleri: xmin=inlet, xmax=outlet, kalanlar walls / symmetry / ground.
+ * Dış akış: yukarı/aşağı akış gövde boyunun (L, x), yan/üst gövde genişliği (W, y) ve yüksekliğinin (H, z) katı.
+ * İç akış: tüm yönlerde L'nin `offset` katı kadar tek tip pay.
+ * opts: { mode:'external'|'internal', up, down, side, top, bottom, ground, symmetry, offset }
+ * @returns {{tunnel, bool}} oluşturulan düğümler (commit içinde çağrılmalıdır)
+ */
+export function addTunnel(model, ids, bb, opts = {}) {
+  const o = { mode: 'external', up: 3, down: 6, side: 2, top: 3, bottom: 3, ground: false, symmetry: false, offset: 0.1, ...opts };
+  const [mn, mx] = bb;
+  const L = Math.max(mx[0] - mn[0], 1e-9), W = Math.max(mx[1] - mn[1], 1e-9), H = Math.max(mx[2] - mn[2], 1e-9);
+  let lo, hi;
+  const regions = {};
+  if (o.mode === 'internal') {
+    const d = o.offset * Math.max(L, W, H);
+    lo = [mn[0] - d, mn[1] - d, mn[2] - d];
+    hi = [mx[0] + d, mx[1] + d, mx[2] + d];
+    regions.xmin = 'inlet'; regions.xmax = 'outlet';
+    for (const k of ['ymin', 'ymax', 'zmin', 'zmax']) regions[k] = 'walls';
+  } else {
+    const yc = (mn[1] + mx[1]) / 2;
+    lo = [mn[0] - o.up * L, o.symmetry ? yc : mn[1] - o.side * W, o.ground ? mn[2] : mn[2] - o.bottom * H];
+    hi = [mx[0] + o.down * L, mx[1] + o.side * W, mx[2] + o.top * H];
+    // far-field faces of a wind tunnel are NOT no-slip walls: "sides" → patch → slip wall role (templates.guess_role)
+    regions.xmin = 'inlet'; regions.xmax = 'outlet';
+    regions.ymin = o.symmetry ? 'symmetry' : 'sides';
+    regions.ymax = 'sides';
+    regions.zmin = o.ground ? 'ground' : 'sides';
+    regions.zmax = 'sides';
+  }
+  const tunnel = newNode(model, 'box', {
+    name: 'tunel', params: { size: hi.map((x, i) => x - lo[i]) }, split: true, regions,
+    tf: { t: hi.map((x, i) => (x + lo[i]) / 2), r: [0, 0, 0], s: [1, 1, 1] },
+  });
+  // aynı ad (tunel) varsa newNode "tunel1" yapar
+  const first = byId(model, ids[0]);
+  const bool = newNode(model, 'boolean', { op: 'subtract', children: [tunnel.id, ...ids] });
+  bool.params = {};
+  bool.name = word(`akis_alani_${first ? first.name : ''}`);
+  return { tunnel, bool };
+}
+
+/** Dışa aktarma ölçeği: model mm ise 0.001 ile çarpılmış kopya ağ (m cinsinden STL). */
+export function scaleMesh(me, f) {
+  if (!f || f === 1) return me;
+  const positions = Float64Array.from(me.positions, (x) => x * f);
+  return { ...me, positions, bounds: me.bounds ? me.bounds.map((v) => v.map((x) => x * f)) : me.bounds };
+}
+
+export { toMesh, toSTL, bounds, mul };

@@ -1,0 +1,59 @@
+# Changelog
+
+All notable changes to myFoam. Dates are in YYYY-MM-DD.
+
+## 1.5.2 — 2026-11-29
+
+- Results panel opens with an empty 3D view; a new **View** switch (Empty / Mesh / Result field) lets you choose
+  what to show. Slices, arrows and markers created there are removed when you leave the panel.
+- Leaving the Mesh panel removes its 3D helpers (blockMesh box, refinement boxes, locationInMesh marker).
+- Released into the public domain (The Unlicense); notices for third-party components and trademarks.
+- Security hardening from a code audit (see `SECURITY.md`).
+
+## 1.5.1 — 2026-11-29
+
+- Windows launcher finds the bundled runtime next to the exe, in extracted release folders (including
+  Explorer's "Extract all" nesting) and in remembered locations; if none is found it asks instead of silently
+  falling back to WSL.
+- `--plan` / `--selftest` check modes no longer collide with a running instance.
+
+## 1.5.0 — 2026-11-25
+
+- CAD: much faster booleans on large STL files (bounding-box prefilter, lazy BSP, hybrid classification),
+  calculation in a Web Worker, flow-domain (wind tunnel / channel) wizard, bend primitive, partial revolve,
+  face groups, model units and version history.
+- Mesh: snappyHexMesh log diagnostics (wrong region, leaks, layer collapse), cell-count estimate, mesh history,
+  parallel snappy, automatic internal-flow meshing of CAD flow domains.
+- Setup: solver/model switch keeps boundary conditions; absolute pressure for compressible and buoyant solvers.
+- Run and results: convergence verdict, engineering summary (flow balance, pressure drop, y+, Cd/Cl), job
+  re-attach after a server restart, log rotation, faster line plots and probes on large meshes.
+
+## 1.4.1 — 2026-11-25
+
+- Name CAD faces by clicking them in 3D (also on boolean results); names become snappyHexMesh patches.
+- Place `locationInMesh` by clicking a surface in 3D, with a live check of the chosen point.
+
+## 1.4.0 — 2026-11-25
+
+- CAD panel: parametric solids, boolean union / subtract / intersect, patterns, transforms, closed STL export.
+- Automatic mesh summary and y+ estimate after every meshing job.
+
+## 1.3.0 — 2026-11-25
+
+- Native Windows runtime: OpenFOAM v2606 (official mingw build), embedded Python + numpy, MS-MPI and
+  MSYS2/GCC bundled. No WSL, installation, admin rights or internet needed. Compiling own code works on Windows.
+
+## 1.2.0 — 2026-11-24
+
+- Compiler panel: wmake projects (own boundary conditions, function objects, solvers), coded entries with test
+  compilation and error mapping, user library discovery.
+
+## 1.1.0 — 2026-11-24
+
+- Boundary-layer / y+ designer, wall analysis, blockMesh grading, physics checks for boundary conditions,
+  zones and selection tools (topoSet preview, MRF, porosity, sources), Windows launcher `myFoam.exe`.
+
+## 1.0.0 — 2026-11-23
+
+- First version: web GUI for the whole OpenFOAM workflow (case, geometry, mesh, physics, boundary and initial
+  conditions, schemes, solution, run, results, plots, files) with its own diagnostics engine.

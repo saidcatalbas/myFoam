@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewer3D demo — myFoam</title>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/viewer3d.css">
+<style>
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: var(--fs) var(--font); }
+  body { display: flex; flex-direction: column; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--border); }
+  .bar h1 { font-size: 14px; margin: 0 8px 0 0; font-weight: 600; }
+  .grp { display: flex; align-items: center; gap: 4px; }
+  .grp > span { color: var(--text-dim); font-size: var(--fs-sm); margin-right: 2px; }
+  button, select, input[type=number] {
+    font: var(--fs-sm) var(--font); color: var(--text); background: var(--panel-2);
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 3px 7px; height: 26px; box-sizing: border-box;
+  }
+  input[type=number] { width: 84px; font-family: var(--mono); }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--border-strong); background: var(--panel-3); }
+  button.primary { background: var(--accent-soft); border-color: var(--accent); }
+  label { display: inline-flex; gap: 4px; align-items: center; font-size: var(--fs-sm); }
+  main { flex: 1; display: flex; min-height: 0; }
+  #view { flex: 1; position: relative; min-width: 0; }
+  aside { width: 300px; background: var(--panel); border-left: 1px solid var(--border); overflow: auto; padding: 10px 12px; box-sizing: border-box; }
+  aside h2 { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); margin: 14px 0 6px; font-weight: 600; }
+  aside h2:first-child { margin-top: 0; }
+  pre { font: var(--fs-xs)/1.45 var(--mono); background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 8px; margin: 0; white-space: pre-wrap; word-break: break-all; min-height: 18px; }
+  #shot { max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-top: 6px; display: none; }
+  .hint { color: var(--text-faint); font-size: var(--fs-xs); line-height: 1.5; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Viewer3D</h1>
+  <div class="grp"><span>Field</span>
+    <select id="field"><option value="p">p [Pa]</option><option value="U">|U| [m/s]</option></select>
+  </div>
+  <div class="grp"><span>Colormap</span>
+    <select id="cmap"></select><label><input type="checkbox" id="cmapRev">rev</label>
+  </div>
+  <div class="grp"><span>Bands</span>
+    <select id="bands"><option>0</option><option>6</option><option>10</option><option>16</option></select>
+  </div>
+  <div class="grp"><span>Range</span>
+    <label><input type="checkbox" id="autoRange" checked>auto</label>
+    <input type="number" id="rmin" step="any"><input type="number" id="rmax" step="any">
+  </div>
+  <div class="grp"><span>Object</span>
+    <select id="obj"></select>
+    <select id="rep"><option>surface</option><option>surfaceEdges</option><option>wireframe</option><option>points</option></select>
+    <select id="colorBy"><option>auto</option><option>solid</option><option>point</option><option>cell</option></select>
+    <input type="range" id="opacity" min="0" max="1" step="0.05" value="1" title="opacity">
+    <label><input type="checkbox" id="visible" checked>visible</label>
+  </div>
+  <div class="grp"><span>Clip</span>
+    <label><input type="checkbox" id="clipOn">on</label>
+    <select id="clipAxis"><option>x</option><option>y</option><option selected>z</option></select>
+    <input type="range" id="clipPos" min="-2" max="5" step="0.01" value="0">
+  </div>
+  <div class="grp"><span>View</span>
+    <button data-view="+x">+X</button><button data-view="-x">-X</button>
+    <button data-view="+y">+Y</button><button data-view="-y">-Y</button>
+    <button data-view="+z">+Z</button><button data-view="-z">-Z</button>
+    <button data-view="iso">Iso</button><button id="fit">Fit</button>
+    <select id="proj"><option value="perspective">persp</option><option value="orthographic">ortho</option></select>
+    <select id="up"><option value="y">Y up</option><option value="z">Z up</option></select>
+  </div>
+  <div class="grp">
+    <label><input type="checkbox" id="axes" checked>axes</label>
+    <label><input type="checkbox" id="bbox">bbox</label>
+    <label><input type="checkbox" id="legend" checked>legend</label>
+    <label><input type="checkbox" id="nan">NaN</label>
+    <button id="theme">Theme</button>
+  </div>
+  <div class="grp">
+    <button id="shot1">Screenshot</button><button id="shot2">×2</button>
+    <button id="camSave">Save cam</button><button id="camLoad">Restore cam</button>
+    <button id="lose">Lose context</button>
+    <button id="perf" class="primary">Perf: 1.5M tris</button>
+  </div>
+</div>
+<main>
+  <div id="view"></div>
+  <aside>
+    <h2>Pick (click)</h2>
+    <pre id="pickOut">click an object…</pre>
+    <h2>Hover</h2>
+    <pre id="hoverOut">—</pre>
+    <h2>Performance</h2>
+    <pre id="perfOut">—</pre>
+    <h2>Events / stats</h2>
+    <pre id="statsOut">—</pre>
+    <h2>Screenshot</h2>
+    <pre id="shotOut">—</pre>
+    <img id="shot" alt="screenshot preview">
+    <h2>Controls</h2>
+    <div class="hint">
+      Left drag: orbit (turntable) · Right / middle / Shift+left drag: pan · Ctrl+left drag: zoom ·
+      Wheel / pinch: zoom to cursor · Double-click: set rotation centre (empty space: reset) · Click: pick.
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+import { Viewer3D, COLORMAPS, formatNumber } from '../js/viewer3d.js';
+
+const $ = (id) => document.getElementById(id);
+const viewer = new Viewer3D($('view'), { colormap: 'coolwarm' });
+window.viewer = viewer; // for console debugging
+
+// ---------------------------------------------------------------------------
+// Synthetic CFD-like data: potential flow past a sphere (U along +x, R = 1)
+// ---------------------------------------------------------------------------
+const Uinf = 10, R = 1, rho = 1.2, pInf = 101325, q = 0.5 * rho * Uinf * Uinf;
+
+function velocity(x, y, z, out) {
+  const r2 = x * x + y * y + z * z, r = Math.sqrt(r2), r5 = r2 * r2 * r, R3 = R * R * R;
+  const a = 1 + R3 / (2 * r2 * r), b = (3 * R3 * x) / (2 * r5);
+  out[0] = Uinf * (a - b * x); out[1] = Uinf * (-b * y); out[2] = Uinf * (-b * z);
+  return out;
+}
+const bernoulli = (speed) => pInf + 0.5 * rho * (Uinf * Uinf - speed * speed);
+
+function makeSphere(nLat, nLon, rad, cx = 0, cy = 0, cz = 0) {
+  const nV = (nLat + 1) * (nLon + 1);
+  const pos = new Float32Array(nV * 3), p = new Float32Array(nV), u = new Float32Array(nV);
+  let k = 0;
+  for (let i = 0; i <= nLat; i++) {
+    const th = (i / nLat) * Math.PI;
+    for (let j = 0; j <= nLon; j++, k++) {
+      const ph = (j / nLon) * 2 * Math.PI;
+      const nx = Math.cos(th), ny = Math.sin(th) * Math.cos(ph), nz = Math.sin(th) * Math.sin(ph);
+      pos[3 * k] = cx + rad * nx; pos[3 * k + 1] = cy + rad * ny; pos[3 * k + 2] = cz + rad * nz;
+      const sin2 = 1 - nx * nx;                 // angle to the flow direction (x)
+      p[k] = pInf + q * (1 - 2.25 * sin2);      // potential-flow Cp on a sphere
+      u[k] = 1.5 * Uinf * Math.sqrt(sin2);
+    }
+  }
+  const idx = new Uint32Array(nLat * nLon * 6);
+  let t = 0;
+  for (let i = 0; i < nLat; i++) for (let j = 0; j < nLon; j++) {
+    const a = i * (nLon + 1) + j, b = a + nLon + 1;
+    idx[t++] = a; idx[t++] = b; idx[t++] = a + 1;
+    idx[t++] = a + 1; idx[t++] = b; idx[t++] = b + 1;
+  }
+  return { positions: pos, indices: idx, p, u };
+}
+
+// Box with per-face quad grids: per-triangle scalars + polygon (quad) edges.
+function makeBox(x0, x1, y0, y1, z0, z1, n) {
+  const pos = [], idx = [], edges = [], cp = [], cu = [];
+  const faces = [
+    [[x0, y0, z0], [0, y1 - y0, 0], [0, 0, z1 - z0]], [[x1, y0, z0], [0, 0, z1 - z0], [0, y1 - y0, 0]],
+    [[x0, y0, z0], [0, 0, z1 - z0], [x1 - x0, 0, 0]], [[x0, y1, z0], [x1 - x0, 0, 0], [0, 0, z1 - z0]],
+    [[x0, y0, z0], [x1 - x0, 0, 0], [0, y1 - y0, 0]], [[x0, y0, z1], [0, y1 - y0, 0], [x1 - x0, 0, 0]],
+  ];
+  for (const [o, a, b] of faces) {
+    const base = pos.length / 3;
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
+      pos.push(o[0] + a[0] * i / n + b[0] * j / n, o[1] + a[1] * i / n + b[1] * j / n, o[2] + a[2] * i / n + b[2] * j / n);
+    }
+    const v = (i, j) => base + i * (n + 1) + j;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      idx.push(v(i, j), v(i + 1, j), v(i + 1, j + 1), v(i, j), v(i + 1, j + 1), v(i, j + 1));
+      const cxp = o[0] + a[0] * (i + 0.5) / n + b[0] * (j + 0.5) / n;
+      const cyp = o[1] + a[1] * (i + 0.5) / n + b[1] * (j + 0.5) / n;
+      const czp = o[2] + a[2] * (i + 0.5) / n + b[2] * (j + 0.5) / n;
+      const pv = pInf + 45 * Math.sin(2.2 * cyp) * Math.cos(1.7 * czp) - 25 * (cxp - 3);
+      const uv = 6 + 4 * Math.cos(2.2 * cyp) * Math.sin(1.7 * czp + cxp);
+      cp.push(pv, pv); cu.push(uv, uv);
+    }
+    for (let i = 0; i <= n; i++) for (let j = 0; j < n; j++) { edges.push(v(i, j), v(i, j + 1)); edges.push(v(j, i), v(j + 1, i)); }
+  }
+  return { positions: new Float32Array(pos), indices: new Uint32Array(idx), edges: new Uint32Array(edges), p: new Float32Array(cp), u: new Float32Array(cu) };
+}
+
+function makeStreamlines() {
+  const pts = [], offs = [0], sp = [], su = [];
+  const v = [0, 0, 0], k1 = [0, 0, 0], k2 = [0, 0, 0];
+  for (let a = 0; a < 7; a++) for (let b = 0; b < 7; b++) {
+    const y = -1.5 + a * 0.5, z = -1.5 + b * 0.5;
+    if (Math.hypot(y, z) < 0.15 || Math.hypot(y, z) > 1.9) continue;
+    let x = -4, yy = y, zz = z;
+    for (let s = 0; s < 400 && x < 6.5; s++) {
+      velocity(x, yy, zz, v);
+      const speed = Math.hypot(v[0], v[1], v[2]);
+      pts.push(x, yy, zz); sp.push(bernoulli(speed)); su.push(speed);
+      const h = 0.06 / Math.max(1e-3, speed / Uinf);
+      velocity(x, yy, zz, k1);
+      velocity(x + 0.5 * h * k1[0] / Uinf, yy + 0.5 * h * k1[1] / Uinf, zz + 0.5 * h * k1[2] / Uinf, k2);
+      x += h * k2[0] / Uinf; yy += h * k2[1] / Uinf; zz += h * k2[2] / Uinf;
+    }
+    offs.push(pts.length / 3);
+  }
+  return { positions: new Float32Array(pts), polylines: new Uint32Array(offs), p: new Float32Array(sp), u: new Float32Array(su) };
+}
+
+function makeGlyphs() {
+  const pos = [], vec = [], sp = [], su = [], v = [0, 0, 0];
+  for (let x = -3; x <= 6.01; x += 0.45) for (let y = -2; y <= 2.01; y += 0.4) {
+    if (Math.hypot(x, y) < 1.15) continue;
+    if (x > 1.85 && x < 4.15 && y > -1.15 && y < 1.15) continue;
+    velocity(x, y, 0, v);
+    const speed = Math.hypot(v[0], v[1], v[2]);
+    pos.push(x, y, 0); vec.push(v[0], v[1], v[2]); sp.push(bernoulli(speed)); su.push(speed);
+  }
+  return { positions: new Float32Array(pos), vectors: new Float32Array(vec), p: new Float32Array(sp), u: new Float32Array(su) };
+}
+
+function makeProbes() {
+  const pos = [], sp = [], su = [], v = [0, 0, 0];
+  let s = 12345;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 300; i++) {
+    const th = rnd() * Math.PI * 2, ph = Math.acos(2 * rnd() - 1), r = 1.6 + rnd() * 0.3;
+    const x = -0.5 + r * Math.sin(ph) * Math.cos(th), y = r * Math.sin(ph) * Math.sin(th), z = r * Math.cos(ph);
+    velocity(x, y, z, v);
+    const speed = Math.hypot(v[0], v[1], v[2]);
+    pos.push(x, y, z); sp.push(bernoulli(speed)); su.push(speed);
+  }
+  return { positions: new Float32Array(pos), p: new Float32Array(sp), u: new Float32Array(su) };
+}
+
+const sphere = makeSphere(64, 128, R);
+const box = makeBox(2, 4, -1, 1, -1, 1, 6);
+const lines = makeStreamlines();
+const glyphs = makeGlyphs();
+const probes = makeProbes();
+const DATA = { sphere, box, streamlines: lines, glyphs, probes };
+
+viewer.addMesh('sphere', { name: 'sphere (wall)', group: 'patches', positions: sphere.positions, indices: sphere.indices, pointScalars: sphere.p });
+viewer.addMesh('box', { name: 'box (wall)', group: 'patches', positions: box.positions, indices: box.indices, cellScalars: box.p, edges: box.edges, representation: 'surfaceEdges' });
+viewer.addLines('streamlines', { name: 'streamlines', group: 'results', positions: lines.positions, polylines: lines.polylines, scalars: lines.p, width: 2 });
+viewer.addGlyphs('glyphs', { name: 'U glyphs (z=0)', group: 'results', positions: glyphs.positions, vectors: glyphs.vectors, scalars: glyphs.p, scale: 0.42 });
+viewer.addPoints('probes', { name: 'probes', group: 'results', positions: probes.positions, scalars: probes.p, size: 6, visible: false });
+viewer.addMarker('umax', { position: [0, 1, 0], label: 'max |U| = 15 m/s' });
+viewer.addMarker('lim', { position: [-2.5, 1.2, 0.8], label: 'locationInMesh', color: 'var(--warn)', pulse: true });
+viewer.setLegend({ title: 'p [Pa]' });
+
+// ---------------------------------------------------------------------------
+// UI wiring
+// ---------------------------------------------------------------------------
+for (const n of COLORMAPS) $('cmap').add(new Option(n, n, n === 'coolwarm', n === 'coolwarm'));
+for (const id of viewer.ids()) $('obj').add(new Option(viewer.get(id).name, id));
+
+const applyCmap = () => viewer.setColormap($('cmap').value + ($('cmapRev').checked ? '_r' : ''));
+$('cmap').onchange = applyCmap;
+$('cmapRev').onchange = applyCmap;
+$('bands').onchange = () => viewer.setBands(+$('bands').value);
+
+function syncRangeInputs() {
+  const r = viewer.getScalarRange();
+  if ($('autoRange').checked) { $('rmin').value = +r[0].toPrecision(6); $('rmax').value = +r[1].toPrecision(6); }
+}
+const applyRange = () => {
+  if ($('autoRange').checked) viewer.setScalarRange(null);
+  else viewer.setScalarRange(+$('rmin').value, +$('rmax').value);
+  syncRangeInputs();
+};
+$('autoRange').onchange = applyRange;
+$('rmin').onchange = () => { $('autoRange').checked = false; applyRange(); };
+$('rmax').onchange = () => { $('autoRange').checked = false; applyRange(); };
+
+function setField(f) {
+  const key = f === 'p' ? 'p' : 'u';
+  let p = DATA.sphere[key];
+  if ($('nan').checked) { p = p.slice(); for (let i = 0; i < 400; i++) p[i] = NaN; } // north-pole cap -> NaN colour
+  viewer.updateScalars('sphere', { pointScalars: p });
+  viewer.updateScalars('box', { cellScalars: DATA.box[key] });
+  viewer.updateScalars('streamlines', { scalars: DATA.streamlines[key] });
+  viewer.updateScalars('glyphs', { scalars: DATA.glyphs[key] });
+  viewer.updateScalars('probes', { scalars: DATA.probes[key] });
+  viewer.setLegend({ title: f === 'p' ? 'p [Pa]' : '|U| [m/s]' });
+  syncRangeInputs();
+}
+$('field').onchange = () => setField($('field').value);
+$('nan').onchange = () => setField($('field').value);
+
+function syncObj() {
+  const info = viewer.get($('obj').value);
+  if (!info) return;
+  $('rep').disabled = info.kind !== 'mesh';
+  if (info.representation) $('rep').value = info.representation;
+  $('colorBy').value = info.colorBy;
+  $('opacity').value = info.opacity;
+  $('visible').checked = info.visible;
+}
+$('obj').onchange = syncObj;
+$('rep').onchange = () => viewer.setRepresentation($('obj').value, $('rep').value);
+$('colorBy').onchange = () => { viewer.setColorBy($('obj').value, $('colorBy').value); syncRangeInputs(); };
+$('opacity').oninput = () => viewer.setOpacity($('obj').value, +$('opacity').value);
+$('visible').onchange = () => { viewer.setVisible($('obj').value, $('visible').checked); syncRangeInputs(); };
+syncObj();
+
+function applyClip() {
+  if (!$('clipOn').checked) { viewer.setClipPlane(null); return; }
+  const ax = $('clipAxis').value, v = +$('clipPos').value;
+  const n = [ax === 'x' ? 1 : 0, ax === 'y' ? 1 : 0, ax === 'z' ? 1 : 0];
+  viewer.setClipPlane({ origin: [n[0] * v, n[1] * v, n[2] * v], normal: n, enabled: true });
+}
+$('clipOn').onchange = applyClip;
+$('clipAxis').onchange = applyClip;
+$('clipPos').oninput = applyClip;
+
+document.querySelectorAll('[data-view]').forEach((b) => { b.onclick = () => viewer.setView(b.dataset.view); });
+$('fit').onclick = () => viewer.fitView();
+$('proj').onchange = () => viewer.setProjection($('proj').value);
+$('up').onchange = () => { viewer.setUp($('up').value); viewer.setView('iso'); };
+$('axes').onchange = () => viewer.showAxes($('axes').checked);
+$('bbox').onchange = () => viewer.showBoundingBox($('bbox').checked);
+$('legend').onchange = () => viewer.setLegend({ visible: $('legend').checked });
+$('theme').onclick = () => {
+  const r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === 'light' ? 'dark' : 'light';
+};
+
+let savedCam = null;
+$('camSave').onclick = () => { savedCam = viewer.getCamera(); stats.camSaved = true; showStats(); };
+$('camLoad').onclick = () => { if (savedCam) viewer.setCamera(savedCam); };
+
+$('lose').onclick = () => {
+  const ext = viewer.gl && viewer.gl.getExtension('WEBGL_lose_context');
+  if (!ext) return;
+  ext.loseContext();
+  setTimeout(() => ext.restoreContext(), 800);
+};
+
+let shotUrl = null;
+async function shot(scale) {
+  const t0 = performance.now();
+  const blob = await viewer.screenshot({ scale });
+  const ms = performance.now() - t0;
+  if (shotUrl) URL.revokeObjectURL(shotUrl);
+  shotUrl = URL.createObjectURL(blob);
+  const img = $('shot');
+  img.onload = () => {
+    $('shotOut').textContent = `${img.naturalWidth}×${img.naturalHeight} px, ${(blob.size / 1024).toFixed(0)} KB, ${ms.toFixed(0)} ms\n`;
+    const a = document.createElement('a');
+    a.href = shotUrl; a.download = 'myfoam-view.png'; a.textContent = 'save PNG';
+    $('shotOut').appendChild(a);
+  };
+  img.src = shotUrl;
+  img.style.display = 'block';
+}
+$('shot1').onclick = () => shot(1);
+$('shot2').onclick = () => shot(2);
+
+// ---------------------------------------------------------------------------
+// Events
+// ---------------------------------------------------------------------------
+const fmtV = (v) => (v === null || v === undefined ? '—' : formatNumber(v));
+const fmtP = (p) => p.map((c) => formatNumber(+c.toPrecision(5))).join(', ');
+function describe(hit) {
+  if (!hit) return 'nothing';
+  return `${hit.name}  (${hit.kind}, id=${hit.id})\npoint    ${fmtP(hit.point)}\n` +
+    (hit.triangle >= 0 ? `triangle ${hit.triangle}\n` : `index    ${hit.index}\n`) +
+    `scalar   ${fmtV(hit.scalar)}\ndistance ${formatNumber(+hit.distance.toPrecision(5))}`;
+}
+viewer.on('pick', (hit) => {
+  $('pickOut').textContent = describe(hit);
+  viewer.highlight(hit ? hit.id : null);
+  if (hit) { $('obj').value = hit.id; syncObj(); }
+});
+viewer.on('hover', (hit) => { $('hoverOut').textContent = hit ? `${hit.name}: ${fmtV(hit.scalar)}` : '—'; });
+
+const stats = { cameraEvents: 0, camSaved: false };
+function showStats() {
+  const s = viewer.stats();
+  $('statsOut').textContent = `camera events ${stats.cameraEvents}\nobjects ${s.objects}, triangles ${s.triangles.toLocaleString()}\n` +
+    `last frame (CPU submit) ${s.lastFrameMs.toFixed(2)} ms\nrange ${viewer.getScalarRange().map((v) => formatNumber(v)).join(' … ')}`;
+}
+viewer.on('camera', () => { stats.cameraEvents++; showStats(); });
+setTimeout(() => { syncRangeInputs(); showStats(); }, 50);
+
+// ---------------------------------------------------------------------------
+// Performance test: ~1.5M triangles (wavy torus with point scalars)
+// ---------------------------------------------------------------------------
+$('perf').onclick = async () => {
+  const out = $('perfOut');
+  if (viewer.has('perf')) {
+    viewer.remove('perf');
+    ['sphere', 'box', 'streamlines', 'glyphs'].forEach((id) => viewer.setVisible(id, true));
+    viewer.fitView();
+    out.textContent = 'perf mesh removed';
+    $('perf').textContent = 'Perf: 1.5M tris';
+    return;
+  }
+  out.textContent = 'generating…';
+  await new Promise((r) => setTimeout(r, 20));
+  const t0 = performance.now();
+  const nu = 1000, nv = 750, Rt = 3, rt = 1;
+  const nV = (nu + 1) * (nv + 1);
+  const pos = new Float32Array(nV * 3), sc = new Float32Array(nV), idx = new Uint32Array(nu * nv * 6);
+  let k = 0;
+  for (let i = 0; i <= nu; i++) {
+    const a = (i / nu) * 2 * Math.PI;
+    for (let j = 0; j <= nv; j++, k++) {
+      const b = (j / nv) * 2 * Math.PI;
+      const rr = rt * (1 + 0.08 * Math.sin(7 * a) * Math.sin(5 * b));
+      pos[3 * k] = (Rt + rr * Math.cos(b)) * Math.cos(a);
+      pos[3 * k + 1] = rr * Math.sin(b);
+      pos[3 * k + 2] = (Rt + rr * Math.cos(b)) * Math.sin(a);
+      sc[k] = pInf + 60 * Math.sin(3 * a) * Math.cos(2 * b);
+    }
+  }
+  let t = 0;
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+    const p0 = i * (nv + 1) + j, p1 = p0 + nv + 1;
+    idx[t++] = p0; idx[t++] = p1; idx[t++] = p0 + 1; idx[t++] = p0 + 1; idx[t++] = p1; idx[t++] = p1 + 1;
+  }
+  const tGen = performance.now() - t0;
+  ['sphere', 'box', 'streamlines', 'glyphs', 'probes'].forEach((id) => viewer.setVisible(id, false));
+  const t1 = performance.now();
+  viewer.addMesh('perf', { name: 'perf torus', positions: pos, indices: idx, pointScalars: sc });
+  viewer.fitView();
+  viewer.renderNow();
+  const tAdd = performance.now() - t1;
+  const ft = viewer.measureFrameTime(30);
+  // give the background (Web Worker) BVH build up to 8 s, then force it if still missing
+  out.textContent = 'waiting for background BVH build…';
+  for (let w = 0; w < 80 && !viewer.isPickIndexReady('perf'); w++) await new Promise((r) => setTimeout(r, 100));
+  const tBlock = performance.now();
+  const tb = viewer.buildPickIndex('perf');
+  const blockMs = performance.now() - tBlock;
+  const rect = $('view').getBoundingClientRect();
+  const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+  let picks = 0, tp = performance.now(), hits = 0;
+  for (let i = 0; i < 200; i++) {
+    const h = viewer.pick(cx + (i % 20) * 9 - 90, cy + Math.floor(i / 20) * 9 - 45);
+    picks++; if (h) hits++;
+  }
+  tp = (performance.now() - tp) / picks;
+  out.textContent =
+    `triangles  ${(idx.length / 3).toLocaleString()}\nvertices   ${nV.toLocaleString()}\n` +
+    `generate   ${tGen.toFixed(0)} ms\naddMesh+1st frame ${tAdd.toFixed(0)} ms\n` +
+    (ft ? `frame time ${ft.avg.toFixed(2)} ms avg (min ${ft.min.toFixed(2)}, max ${ft.max.toFixed(2)}, ${ft.frames} frames, GPU-synced)\n` : 'frame time n/a (viewer not visible)\n') +
+    `BVH build  ${tb.ms.toFixed(0)} ms ${tb.background ? '(Web Worker, off main thread)' : '(main thread)'}; main-thread block ${blockMs.toFixed(0)} ms\n` +
+    `pick       ${tp.toFixed(3)} ms avg (${picks} picks, ${hits} hits)`;
+  $('perf').textContent = 'Remove perf mesh';
+  showStats();
+};
+</script>
+</body>
+</html>
