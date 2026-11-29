@@ -1,0 +1,1812 @@
+[
+{
+"src": "Connection",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Foam",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Host",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Lref",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Origin",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "dikdörtgen",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "dışında",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "hazır",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "içinde",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "koşullarını",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "oluşturuldu",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Girişteki",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "ölçülen",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Allrun",
+"kind": "exact",
+"file": "server/cases.py"
+},
+{
+"src": "Aglomeratör",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Akı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Basınç",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Bileşenler",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Casson",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Curle",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Debi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Dikey",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Düzeltmesiz",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Düzleştirici",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Elektromanyetik",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Enstrofi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Euler",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Eşleme",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Faz",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Girdaplılık",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Histogram",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hız",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kuvvetler",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kübik",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Lagrangian",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Limit",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Lineer",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Minmod",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Nesneler",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ofset",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ortogonal",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Periyodik",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Poisson",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Referans",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Smagorinsky",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sıcaklık",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sıkıştırılabilir",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sıkıştırılamaz",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Uref",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yanma",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Zref",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ömür",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "İfade",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Coded",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "bulunamadı",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "adım",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "Detail",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Patch",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "tabanlı",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "uyarı",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Bilinmeyen",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Final",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "From",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Killed",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Phi",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Valid",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "kök",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Doc",
+"kind": "exact",
+"file": "server/foamdict.py"
+},
+{
+"src": "Bin",
+"kind": "exact",
+"file": "server/foamenv.py"
+},
+{
+"src": "Mingw",
+"kind": "exact",
+"file": "server/foamenv.py"
+},
+{
+"src": "Opt",
+"kind": "exact",
+"file": "server/foamenv.py"
+},
+{
+"src": "Infinity",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "Signal",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "Aborted",
+"kind": "exact",
+"file": "server/logparse.py"
+},
+{
+"src": "Surface",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Lsource",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "Usource",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "Scalar",
+"kind": "exact",
+"file": "server/polymesh.py"
+},
+{
+"src": "Tensor",
+"kind": "exact",
+"file": "server/polymesh.py"
+},
+{
+"src": "Out",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "Qin",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "Qout",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "Umag",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "Uvec",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "kullanıcı",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "Cells",
+"kind": "exact",
+"file": "server/surfaces.py"
+},
+{
+"src": "Lines",
+"kind": "exact",
+"file": "server/surfaces.py"
+},
+{
+"src": "Name",
+"kind": "exact",
+"file": "server/surfaces.py"
+},
+{
+"src": "Polys",
+"kind": "exact",
+"file": "server/surfaces.py"
+},
+{
+"src": "Aplus",
+"kind": "exact",
+"file": "server/templates.py"
+},
+{
+"src": "Cdelta",
+"kind": "exact",
+"file": "server/templates.py"
+},
+{
+"src": "Kurganov",
+"kind": "exact",
+"file": "server/templates.py"
+},
+{
+"src": "kaldır",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Gauss",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Schemes",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "çekirdek",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Değerlendirme",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Duvar",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Korelasyon",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Mutlak",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Uygula",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "düzgün",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "gövde",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Boolean",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Boru",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Dirsek",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Dizi",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Döndürme",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Kama",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Koni",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Kutu",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Küre",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Silindir",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "sağ",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "yüzey",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Alan",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Alanlar",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Kaydet",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Vazgeç",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Yama",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "kütüphaneler",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "yardımcı",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "üyeler",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Enter",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Escape",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Field",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Info",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Istream",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "List",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Ostream",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Perr",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Pout",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Slash",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Switch",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Tab",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Time",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Type",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Zero",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Urel",
+"kind": "exact",
+"file": "web/js/forms.js"
+},
+{
+"src": "End",
+"kind": "exact",
+"file": "web/js/logview.js"
+},
+{
+"src": "Home",
+"kind": "exact",
+"file": "web/js/logview.js"
+},
+{
+"src": "Insert",
+"kind": "exact",
+"file": "web/js/logview.js"
+},
+{
+"src": "Araçlar",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Ayarlar",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Başlangıç",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Derleyici",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Dosyalar",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Geometri",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Grafikler",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Hakkında",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Hazırlık",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Kapat",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Konsol",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Kurulum",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Mesh",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Paralel",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Sayısal",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Sonuçlar",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Sunucu",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Tema",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Teşhis",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Türkçe arayüz",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Vaka",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "hücre",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Çalıştır",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Çözücü",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Çözüm",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Öldür",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "İletişim",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Şemalar",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Rol",
+"kind": "exact",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "Statik",
+"kind": "exact",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "Toplam",
+"kind": "exact",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "Yamalar",
+"kind": "exact",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "kısıt",
+"kind": "exact",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "Öneri",
+"kind": "exact",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "Açı",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Aşağı",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Boyut",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bölgeler",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Dairesel",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Delete",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Dosya",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Doğrusal",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Döndür",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Eksen",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Gövde",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kapalılık",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kopyala",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kullanım",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Merkez",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Oluştur",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Pay",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Segment",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Sil",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Sonuç",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Süre",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Tür",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yarıçap",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yükseklik",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yüz",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "araç",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Öteleme",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Özellikler",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "İptal",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "İşlem",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "İşlemler",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "İşlenenler",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Akışkan",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Aç",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Klonla",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Laminer",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Taşı",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Temizle",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Tutorial",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Tümü",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Türbülans",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Vakalar",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Windows",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Yenile",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Zamanlar",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "geçici",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "kararlı",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "İndir",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Biçim",
+"kind": "exact",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "Ekle",
+"kind": "exact",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "Etkin",
+"kind": "exact",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "Hassasiyet",
+"kind": "exact",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "Kütüphaneler",
+"kind": "exact",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "Sıkıştırma",
+"kind": "exact",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "Uygulama",
+"kind": "exact",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "Yazma",
+"kind": "exact",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "İterasyon",
+"kind": "exact",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "Derle",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Düzenle",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Kaydedildi",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Kod",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Kopyalandı",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Make",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Temel",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "güncel",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "hatalı",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "kütüphane",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "tensör",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "yüklenemiyor",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Fizik",
+"kind": "exact",
+"file": "web/js/panels/diagnostics.js"
+},
+{
+"src": "Git",
+"kind": "exact",
+"file": "web/js/panels/diagnostics.js"
+},
+{
+"src": "Kontrol",
+"kind": "exact",
+"file": "web/js/panels/diagnostics.js"
+},
+{
+"src": "uygulandı",
+"kind": "exact",
+"file": "web/js/panels/diagnostics.js"
+},
+{
+"src": "yüklü",
+"kind": "exact",
+"file": "web/js/panels/diagnostics.js"
+},
+{
+"src": "Aref",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Büyüklük",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Değer",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "basınç",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "giriş",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "çıkış",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Bilgi",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "Birim",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "Göster",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "Silindi",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "açık",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "döndür",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "kapalı",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "Ölçekle",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "ölçek",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "ötele",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "üçgen",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "Eşle",
+"kind": "exact",
+"file": "web/js/panels/initial.js"
+},
+{
+"src": "Önizle",
+"kind": "exact",
+"file": "web/js/panels/initial.js"
+},
+{
+"src": "Ayar",
+"kind": "exact",
+"file": "web/js/panels/mesh-diag-ui.js"
+},
+{
+"src": "DIŞINDA",
+"kind": "exact",
+"file": "web/js/panels/mesh-diag-ui.js"
+},
+{
+"src": "Hücre",
+"kind": "exact",
+"file": "web/js/panels/mesh-diag-ui.js"
+},
+{
+"src": "Zaman",
+"kind": "exact",
+"file": "web/js/panels/mesh-diag-ui.js"
+},
+{
+"src": "dış",
+"kind": "exact",
+"file": "web/js/panels/mesh-diag-ui.js"
+},
+{
+"src": "iç",
+"kind": "exact",
+"file": "web/js/panels/mesh-diag-ui.js"
+},
+{
+"src": "İÇİNDE",
+"kind": "exact",
+"file": "web/js/panels/mesh-diag-ui.js"
+},
+{
+"src": "Adımlar",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Argümanlar",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Açıklık",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Dönüştürücü",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Gelişmiş",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kalite",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Katman",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Köşe",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Maks",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mesher",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mod",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Seviye",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Tip",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Tolerans",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yaz",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "dışarıda",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "içeride",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "sonuç",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "yüz",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Ölçek",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Sıra",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "Yöntem",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "Boussinesq",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Coeffs",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Geçici",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Hesapla",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Kararlı",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Model",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Newtonian",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Prandtl",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Prt",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Radyasyon",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Rejim",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Kaynaklar",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "Animasyon",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Birleştir",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Bitiş",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Boş",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Fonksiyon",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Konum",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Nokta",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Normal",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Otomatik",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Yön",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "değer",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Çiz",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Özel",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "işlemci",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "yakınsadı",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "yakınsamadı",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "çözücü",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "ıraksadı",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Önayarlar",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "İnterpolasyon",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Adlandır",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Aynala",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Devir",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kaynak",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Optimizasyon",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Porosity",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçim",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Ubar",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "başlangıç",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Diğer",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Gösterim",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Kaldır",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Kenarlar",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Kesit",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Kümeler",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Noktalar",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Odaklan",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Ortografik",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Perspektif",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Sahne",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Sürekli",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Sınırlar",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Vector",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Vektörler",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Vurgula",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Yardımcılar",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Yüzey",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "İzo",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Girdi",
+"kind": "exact",
+"file": "web/js/ui.js"
+},
+{
+"src": "Onay",
+"kind": "exact",
+"file": "web/js/ui.js"
+},
+{
+"src": "Tamam",
+"kind": "exact",
+"file": "web/js/ui.js"
+}
+]

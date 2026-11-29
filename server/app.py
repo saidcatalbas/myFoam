@@ -60,7 +60,7 @@ import meshdiag as MD  # noqa: E402
 import setupswitch as SW  # noqa: E402
 
 WEB = os.path.normpath(os.path.join(HERE, "..", "web"))
-VERSION = "1.5.2"
+VERSION = "1.6.0"
 
 INFO_FIELDS = {"cellLevel", "pointLevel", "nSurfaceLayers", "thickness", "thicknessFraction", "layerThickness", "cellZone",
                "processorID", "cellDist", "nonOrthoAngle", "skewness", "cellVolume", "cellAspectRatio", "faceWeight", "cellShapes",

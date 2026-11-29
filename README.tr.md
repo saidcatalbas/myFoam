@@ -25,6 +25,8 @@ Teknik başvuru: [docs/REFERANS.md](docs/REFERANS.md)
 | **Teşhis** | Kendi hata ayıklama motoru: log ve sözlükleri okur, hatayı sade Türkçe ile açıklar, dosyayı, satırı, yamayı ve 3B konumu gösterir, mümkünse tek tıkla düzeltir. |
 | **Derleyici** | Kendi sınır koşulunuzu, fonksiyon nesnenizi ve çözücünüzü (wmake projeleri) ve kodlu girdileri yazın — Windows'ta da; g++ hataları kendi kodunuzun satırına eşlenir. |
 
+Arayüz **Türkçe ve İngilizce** kullanılabilir: üst çubuktaki **EN** / **TR** düğmesi dili istediğiniz an değiştirir.
+
 Kayıpsız düzenleme: formlar OpenFOAM sözlüklerinde yalnızca değiştirdiğiniz girdiyi günceller; yorumlar,
 `#include` ve `$makro` satırları kalır; her dosya değiştirilmeden önce yedeklenir.
 

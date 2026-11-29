@@ -1,0 +1,3032 @@
+[
+{
+"src": "' koşulları '",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "' olarak ayarlandı",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "' pozitif bir sayı olmalı",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "' sayı olmalı",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "' yamasına kopyalandı:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "'$internalField' girdisi somut değere çevrildi",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "'Dh' pozitif olmalı",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "'Dh' sayı olmalı",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "'{0}' koşulları '{1}' yamasına kopyalandı:",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "'{0}' pozitif bir sayı olmalı",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "'{0}' sayı olmalı",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "(ikili dosya — metin olarak gösterilemiyor)",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "(ikili dosya)",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "-nokta",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": ".so ekleyin (BC panelinde tip seçildiğinde otomatik eklenir).",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "0.orig → 0 kopyalandı",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Alan yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Arayüz: http://localhost:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Arayüz: http://localhost:{0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Arka plan kutusu (tek bloklu, tekdüze blockMeshDict) yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Arka plan mesh'i veya geometri yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Bilinmeyen uç:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Bilinmeyen uç: {0} {1}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Bu isimde vaka var",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Bu klasör bir OpenFOAM vakası değil (system/ klasörü yok)",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Deneme günlüğü yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Derleme başlatıldı:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Derleme başlatıldı: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Değiştirilen/silinen dosyaların yedeği: Dosyalar → Geçmiş",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Düzenleme uygulanamadı:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Düzenleme uygulanamadı: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Eski mesh bilgi alanı yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Explorer açılamadı:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Explorer açılamadı: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Henüz derlenmedi",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Kesit (",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Klasör yok:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Klasör yok: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Kod derleme denemesi",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Kuvvet için en az bir duvar yaması seçin",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Make/files içinde LIB = … ya da EXE = … satırı yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Mesh yok — önce mesh oluşturun",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Only the local UI (same origin) and local non-browser tools may call the API.\n\n        Blocks DNS rebinding (Host), cross-site requests (Origin, incl. \"null\" from sandboxed iframes, file://\n        pages and redirects; Sec-Fetch-Site) and CSRF: a browser request that changes something must carry the\n        custom X-myFoam header, which other origins can only send after a preflight this server never grants.",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Referans değer eksik:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Referans değer eksik: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Role per patch from names/types (the one rule set; the boundary panel's 'Rolleri otomatik ata' uses it).",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "STL verisi yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "STL verisi yok:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Sec-Fetch-Mode",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Sec-Fetch-Site",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Seçim '",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Seçim '{0}' →",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Seçim (",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Seçim boş",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Seçim hesaplanamadı:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Seçim hesaplanamadı: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Silinecek bir şey yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Switch solver / turbulence model on an existing case.\n    - application, time block (steady <-> transient), schemes, solution and constant/ dictionaries are regenerated\n      (every replaced file is backed up first: Dosyalar -> Gecmis)\n    - missing fields are created from the roles/params read back from the existing 0/ fields (inlet U, I/L, T, p ...)\n    - p / p_rgh whose pressure class changed (kinematic <-> Pa) are regenerated, obsolete turbulence fields removed (backed up).",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Triangulated surface in full precision (for CAD 'STL içe aktarma' nodes).",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Tutorial bulunamadı",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Tıklanan yüzeyin",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "U sayı olmalı",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Uygulama bulunamadı:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Uygulama bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Uygun nokta bulunamadı",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Vaka bulunamadı:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Vaka bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Vaka klasörü:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Vaka klasörü: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Vektör alanı gerekli",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Yalnızca yerel arayüzden (localhost) erişilebilir",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] Kütüphane yeni bir çalışma-zamanı tipi eklemiyor (ya da yüklenemedi).",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] UYARI: kütüphane yüklenemedi:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] UYARI: kütüphane yüklenemedi: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] kullanıcı kütüphanesi taraması başarısız:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] kullanıcı kütüphanesi taraması başarısız: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] y+ raporu hesaplanamadı:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] y+ raporu hesaplanamadı: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] y+ raporu: constant/polyMesh yok (paralel mesh reconstructParMesh ile birleştirilince raporlanır)",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] y+ raporu: mesh okunamadı (",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] y+ raporu: mesh okunamadı ({0})",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] {0} hazır",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] {0} hazır. Kullanmak için vakada controlDict 'libs' listesine lib{1}.so ekleyin (BC panelinde tip seçildiğinde otomatik eklenir).",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "adım yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "alan dosyası güncellendi)",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "bilinmeyen düzeltme",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "bilinmeyen işlem",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "bilinmeyen işlem {0} / {1}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "bilinmeyen şablon",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "bilinmeyen şablon {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "controlDict application tanımlı değil",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "dosya yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "eski mesh bilgi alanlarını temizle",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "geçersiz model",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "hazır. Kullanmak için vakada controlDict 'libs' listesine lib",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "hedef dosya oluşmadı",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "kataloğunu miras aldı.",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "kaynak ve hedef ad gerekli",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "küme silindi:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "küme silindi: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "laplacian/snGrad sınırlı düzeltme + nNonOrthogonalCorrectors 2",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "libs listesinden kaldırıldı",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "mesh özeti ve y+ tahmini",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "model adı gerekli",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "model yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "myFoam yalnızca bu bilgisayardan (127.0.0.1) dinler; --host",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "myFoam yalnızca bu bilgisayardan (127.0.0.1) dinler; --host {0} reddedildi.",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "sürüm yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "sınırı → faceZone",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "tip keşfi / kayıt",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "uygun nokta bulunamadı (yüzey kapalı mı? arka plan kutusu geometriyi içeriyor mu?)",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "yalnızca constant/triSurface dosyaları",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "yama bulunamadı:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "yama bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "yamasına kopyala",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "yeni ad gerekli",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "{0} '$internalField' girdisi somut değere çevrildi",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "{0} koşullarını {1} yamasına kopyala",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "{0} sınırı → faceZone",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "{0} yok",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "{0} üçgen: CAD içe aktarma için çok büyük (en fazla 400 000)",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "{0} → {1} ({2} alan dosyası güncellendi)",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "{0}/{1} oluşturuldu",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Çalışan iş var",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "üçgen: CAD içe aktarma için çok büyük (en fazla 400 000)",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "İş yok",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Şemalar '",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Şemalar '{0}' olarak ayarlandı",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "— {0} kataloğunu miras aldı.",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "' bir duvar ama U=",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "' ile viskoz alt tabaka çözülür; bunun için y+ ≈ 1 (en fazla ~5) gerekir.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "' logaritmik bölgeyi (y+ ≳ 30) varsayar; y+ < 11'de duvar kayma gerilmesi hatalı hesaplanır. nutUSpaldingWallFunction tüm y+ aralığında geçerlidir; ya da ilk hücreyi büyütün.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "' symmetryPlane düzlemsel değil (sapma",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "' sınırında",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "' sınırında U '",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "' sınırında U (",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "' ve",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "' yamasının dış normali ≈ (",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "' yok",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "' yüzeyine paralel; bu sınırdan neredeyse hiç debi geçmez.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "': ikisi de gradyan koşulu. Bu sınırdan geçen akış belirsizdir; çıkış ise basıncı sabitleyin (fixedValue), giriş ise hızı verin. Duvar ise mesh tipini 'wall' ve U'yu noSlip yapın.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "'{0}' bir duvar ama U={1} yüzeyin normaline {2}° açıda; duvardan kütle girer/çıkar. Hareketli duvar için hız yüzeye teğet olmalı.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "'{0}' symmetryPlane düzlemsel değil (sapma {1}°)",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "'{0}' sınırında U '{1}' ve {2} '{3}': ikisi de gradyan koşulu. Bu sınırdan geçen akış belirsizdir; çıkış ise basıncı sabitleyin (fixedValue), giriş ise hızı verin. Duvar ise mesh tipini 'wall' ve U'yu noSlip yapın.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "'{0}' sınırında U ({1}) ve {2} ({3}) birlikte belirlenmiş. Sıkıştırılamaz akışta bir sınırda ya hız ya basınç belirlenir; ikisi birden aşırı tanımlıdır ve süreklilik hatasına/ıraksamaya yol açabilir.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": ") birlikte belirlenmiş. Sıkıştırılamaz akışta bir sınırda ya hız ya basınç belirlenir; ikisi birden aşırı tanımlıdır ve süreklilik hatasına/ıraksamaya yol açabilir.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ") ve",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "). Bu sınırdan akış girmez, çıkar. Hız vektörünün işaretini kontrol edin.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "). Sıkıştırılamaz akışta süreklilik sağlanamaz; basınç denklemi yakınsamaz. Bir sınırı basınç çıkışı yapın (p fixedValue, U zeroGradient/inletOutlet).",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ". Tipik aralık 1–100 (dış akışta 1–10). Çok büyük değer akışı aşırı sönümler; çok küçük değer türbülansı yok eder.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ". Tipik değerler %1–10 aralığındadır.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": basınç sabit sınırda U da sabit",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": duvar hızının normal bileşeni var",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": duvarda basınç sabitlenmiş (",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": giriş hızı alanın dışına bakıyor",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": giriş hızı sıfır",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": hem hız hem basınç sabit",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": hız yüzeye neredeyse teğet",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": komşu yama '",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": ne hız ne basınç belirli",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": noSlip ama mesh tipi 'patch'",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": surfaceNormalFixedValue pozitif (dışarı akış)",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": türbülans yoğunluğu ≈ %",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": yüz sayıları farklı (",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": çıkışta",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "; duvar fonksiyonları y+ ≲ 300 için geçerlidir. Duvar yakınını inceltin.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Akışı süren bir sınır görünmüyor",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "BL / y+ tasarımcısını aç",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Basınç çıkışında",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Basınç çıkışında hız genellikle zeroGradient/inletOutlet olur.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Basınç çıkışında {0} genellikle zeroGradient ya da inletOutlet olur; sabit değer çıkışta yapay sınır tabakası oluşturur.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "Debi dengesizliği: net",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Debi dengesizliği: net {0} m³/s ve basınç sınırı yok",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "Duvarda basınç genellikle zeroGradient (ya da kaldırma kuvvetli çözücülerde fixedFluxPressure) olur. Sabit basınçlı duvar fiziksel değildir ve akışı bozar.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Duvarda türbülans kinetik enerjisi sıfırdır: duvar fonksiyonu için kqRWallFunction, düşük-Re için fixedValue 0 kullanın.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Giriş olarak adlandırılmış yamada hız (0 0 0). Akış başka bir yerden sürülmüyorsa çözüm durgun kalır.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Girişteki {0} = {1} ile türbülans viskozite oranı νt/ν ≈ {2}. Tipik aralık 1–100 (dış akışta 1–10). Çok büyük değer akışı aşırı sönümler; çok küçük değer türbülansı yok eder.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "Hiçbir sınırda sıfırdan farklı hız, debi, basınç farkı ya da hareketli duvar yok. fvOptions/MRF ile sürülmüyorsa çözüm durgun kalır.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "K — geçersiz",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "OpenFOAM symmetryPlane yamalarının tamamen düzlemsel olmasını ister; aksi halde çözücü 'Symmetry plane ... is not planar' hatasıyla durur. Düzlemsel olmayan simetri için 'symmetry' tipini kullanın.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Pa verilmiş; termo paketi negatif/sıfır yoğunlukla ilk adımda çöker. Kinematik basınç (m²/s²) yalnızca sıkıştırılamaz çözücülerde kullanılır.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Pa — mutlak basınç olmalı",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Physics-level boundary condition suitability checks (non-blocking warnings).\n\nUses the mesh (patch normals, areas, first-cell wall distance) together with the field files to\nspot set-ups that are syntactically valid but physically questionable: inlet velocity pointing\nout of the domain, net mass imbalance without a pressure boundary, over/under-specified patches,\nwall-function / y+ mismatches, implausible inlet turbulence, non-planar symmetry planes ...\nEvery issue is a warning or info — never an error — so runs are not blocked.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Sıcaklık Kelvin cinsindendir ve pozitif olmalıdır (ör. 300 K). °C girilmiş olabilir.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Tüm açık sınırlarda hız belirlenmiş ama giren ve çıkan debi eşit değil (",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Tüm açık sınırlarda hız belirlenmiş ama giren ve çıkan debi eşit değil ({0}). Sıkıştırılamaz akışta süreklilik sağlanamaz; basınç denklemi yakınsamaz. Bir sınırı basınç çıkışı yapın (p fixedValue, U zeroGradient/inletOutlet).",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "Türbülans modelleri duvar mesafesini yalnızca 'wall' tipli yamalardan hesaplar; duvar fonksiyonları da 'wall' ister.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "U = {0} '{1}' yüzeyine paralel; bu sınırdan neredeyse hiç debi geçmez.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "U = {0} ama '{1}' yamasının dış normali ≈ ({2}). Bu sınırdan akış girmez, çıkar. Hız vektörünün işaretini kontrol edin.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "Viskoz bir duvarda hız genellikle noSlip olmalıdır. zeroGradient duvarı sürtünmesiz ve sızdıran bir sınır yapar.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Yönü çevir: uniform (",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Yönü çevir: uniform ({0})",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "Yüksek-Re k-ε modelleri duvarda epsilonWallFunction ister.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "ama '",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "cyclic eşlerin yüz sayısı aynı olmalı; farklı ise cyclicAMI kullanın.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "cyclic yamanın eşi mesh'te bulunamadı.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "empty yamaları 2B mesh ile tutarsız",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "empty yamalarında",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "empty yamalarında {0} yüz var; tek hücre kalınlığındaki 2B bir mesh'te bu sayı 2 × hücre sayısı = {1} olmalı. Mesh ilgili yönde birden fazla hücre içeriyor olabilir ya da empty yanlış yamaya atanmış.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "fixedValue 0 (basınç çıkışı)",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "genellikle zeroGradient ya da inletOutlet olur; sabit değer çıkışta yapay sınır tabakası oluşturur.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "ile türbülans viskozite oranı νt/ν ≈",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "in(let|flow)|giris",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "k = {0} ve |U| ≈ {1} m/s → I = √(2k/3)/|U| ≈ %{2}. Tipik değerler %1–10 aralığındadır.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "m olmalı.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "m; y+=1 için ≈",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "m³/s ve basınç sınırı yok",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "nutUSpaldingWallFunction (y+ bağımsız)",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "olmalı. Mesh ilgili yönde birden fazla hücre içeriyor olabilir ya da empty yanlış yamaya atanmış.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "omega duvarda çok büyük değer alır; omegaWallFunction hem düşük hem yüksek y+ için doğru değeri verir.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "surfaceNormalFixedValue yüzey normali (dışa doğru) yönündedir; giriş için refValue negatif olmalı.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "sıkıştırılabilir/ısı transferi çözücülerinde mutlak basınçtır (atmosfer ≈ 100000 Pa). '",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "tahmini (düz levha korelasyonu, U≈%.3g m/s)",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "tampon bölgede",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "ve |U| ≈",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "y+ 5–30 tampon bölgesi duvar modellemesi için en belirsiz aralıktır. nutUSpaldingWallFunction burada en güvenilir seçimdir.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "yüz var; tek hücre kalınlığındaki 2B bir mesh'te bu sayı 2 × hücre sayısı =",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "yüzeyin normaline",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0} fixedValue 0 (basınç çıkışı)",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0} ortalama y+ ≈ {1}. '{2}' ile viskoz alt tabaka çözülür; bunun için y+ ≈ 1 (en fazla ~5) gerekir.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0} ortalama y+ ≈ {1}. '{2}' logaritmik bölgeyi (y+ ≳ 30) varsayar; y+ < 11'de duvar kayma gerilmesi hatalı hesaplanır. nutUSpaldingWallFunction tüm y+ aralığında geçerlidir; ya da ilk hücreyi büyütün.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0} sıkıştırılabilir/ısı transferi çözücülerinde mutlak basınçtır (atmosfer ≈ 100000 Pa). '{1}' sınırında {2} {3} Pa verilmiş; termo paketi negatif/sıfır yoğunlukla ilk adımda çöker. Kinematik basınç (m²/s²) yalnızca sıkıştırılamaz çözücülerde kullanılır.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0} y+ ≈ {1}; duvar fonksiyonları y+ ≲ 300 için geçerlidir. Duvar yakınını inceltin.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0} → zeroGradient (hız girişi)",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0} ↔ {1}: yüz sayıları farklı ({2} / {3})",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: T = {1} K — geçersiz",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: basınç sabit sınırda U da sabit",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: duvar hızının normal bileşeni var",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: duvarda basınç sabitlenmiş ({1})",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: giriş hızı alanın dışına bakıyor",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: giriş hızı sıfır",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: hem hız hem basınç sabit",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: hız yüzeye neredeyse teğet",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: komşu yama '{1}' yok",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: ne hız ne basınç belirli",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: noSlip ama mesh tipi 'patch'",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: surfaceNormalFixedValue pozitif (dışarı akış)",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: türbülans yoğunluğu ≈ %{1}",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: y+ ≈ {1} tampon bölgede",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: y+ ≈ {1} — düşük-Re duvar yaklaşımı için çok yüksek",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: y+ ≈ {1} — log-law duvar fonksiyonu için çok düşük",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: y+ ≈ {1} — çok yüksek",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: {1} = {2} Pa — mutlak basınç olmalı",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: çıkışta {1} fixedValue",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "° açıda; duvardan kütle girer/çıkar. Hareketli duvar için hız yüzeye teğet olmalı.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "İlk hücre ≈",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "İlk hücre ≈ {0} m; y+=1 için ≈ {1} m olmalı.",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "— düşük-Re duvar yaklaşımı için çok yüksek",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "— log-law duvar fonksiyonu için çok düşük",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "— çok yüksek",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "→ zeroGradient (hız girişi)",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "0.orig yok",
+"kind": "exact",
+"file": "server/cases.py"
+},
+{
+"src": "Vaka dışına erişim engellendi",
+"kind": "exact",
+"file": "server/cases.py"
+},
+{
+"src": "Vaka dışını gösteren bağlantı (symlink) engellendi",
+"kind": "exact",
+"file": "server/cases.py"
+},
+{
+"src": "%75 linear + %25 linearUpwind – LES için",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "(VOF) alpha düzeltici",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "(VOF) alt döngü",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "(VOF) sıkıştırma",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "0-1 arası sınırlı (faz oranı/sıcaklık)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "1. derece örtük, sınırlı, sağlam",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "1. derece, çok kararlı, sayısal difüzyon yüksek",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "2. derece merkezi; LES/düşük Pe; kararsız olabilir",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "2. derece upwind (hız için önerilen)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "2. derece örtük, geri fark",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "2. derece; ψ=0.9 kararlılık için harmanlı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "2B/1B durumlarda çözülmeyen yön (yama tipi empty olmalı).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "4. derece en küçük kareler",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Adveksiyon-difüzyon",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Advektif yansımasız çıkış.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Aglomerasyonu önbellekle",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Akım çizgileri",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Akış yönü",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Alanlar (debi için phi + sum)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Alt sınır",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Aralıklılık γ",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Arka plan / blok mesh üretir (system/blockMeshDict).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Atmosfer (VOF açık üst)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Atmosferik sınır tabaka hız profili.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Açısal hız [rad/s]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Bant genişliğini azaltarak çözücüyü hızlandırır.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Basınç - ρgh",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Basınç [Pa]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Basınç belirlenen yamalarda hız: dışarı akışta zeroGradient, içeri akışta normal bileşenden.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Basınç düzeltici",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Basınç girişi (toplam)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Basınç girişinde hız akıdan hesaplanır.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Basınç gradyanını hız sınır koşuluna uyacak şekilde ayarlar (duvar/hız girişinde p_rgh için).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Basınç katsayısı / toplam basınç",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Basınç çıkışı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Başka alanlardan hesaplanır (nut, alphat, p gibi türetilmiş alanlar).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Başlangıç değeri",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Başlangıç zamanı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Bi-eşlenik gradyan – asimetrik",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Bir kez hesaplanır",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Birleştirme seviyeleri",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Bitki örtüsü/gözenekli ortam k-ε.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Boru hatlı PCG (çok çekirdekli ölçekleme)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Boru hatlı PCR",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Boussinesq yaklaşımı ile geçici doğal taşınım.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Boussinesq yaklaşımı ile kararlı doğal taşınım.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Boş (2B ön/arka)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Boş (2B/1B çözüm)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Bölgelere başlangıç değeri atar (system/setFieldsDict).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "C++ ile yazılmış özel sınır koşulu (derlenir).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Cebirsel çoklu ızgara – basınç için en hızlı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Courant sayısı alanı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Dalgalanma ölçeği",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Dağılım oranı ε",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Debi girişi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Debi girişi (hacimsel ya da massFlowRate + rhoInlet ile kütlesel).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Dengeli 2. derece (önerilen)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Derleme gerektirmeyen ifade tabanlı değer (ör. \"vector(pos().y()*2,0,0)\").",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Değer oranı (0-1)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Değer/gradyan karışımı.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Durbin v²-f; duvar yakını anizotropi.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Duvar (duvar fonksiyonları ve wall distance için gerekli)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Duvar (kaymaz)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Duvar fonksiyonu (y+ 30-300)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Duvar hızı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Duvar hızı [m/s]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Duvar kayma gerilmesi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Duvar sıcaklığı [K]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Duvar ısı akısı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Dönen duvar",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Dönen duvar.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Düzeltmesiz (ortogonal mesh)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Düzlemsel simetri",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Düzlemsel simetri (yama tipi symmetryPlane).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Düzleştirici tabanlı – taşınım denklemleri için hızlı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Düşük Re / duvara kadar (y+ ≈ 1)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Düşük-Re k-ε (y+≈1, duvara kadar çözüm).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Düşük-Re: nut=0 (y+≈1 mesh).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Dış düzeltici (1 = PISO modu)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Dış ısı akısı / güç / taşınım katsayısı (h, Ta) ile duvar sıcaklığı.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Eksenel simetrik kama (yama tipi wedge).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Elle (dosyadan)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "En kaba seviye hücre sayısı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "En küçük kareler – çarpık/tetra mesh için iyi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Enerji alanı için sabit değer (otomatik).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Eş-değer yüzeyi (VTK)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Eşlenmiş yama",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Fan eğrisi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Fan eğrisine bağlı basınç.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Faz oranı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Faz oranı (VOF)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Genel (düzlemsel olmayan) simetri (yama tipi symmetry).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Genel yama (giriş/çıkış)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Geri akış değeri",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Geri akış sıcaklığı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Gevşeme uzunluğu",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Geçiş Re_θt",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Girdap başına hücre",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Göreli tolerans (Final için 0)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Gözenekli ortam (Darcy-Forchheimer) içeren kararlı akış.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hacim değerleri",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hareketli duvar",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hareketli duvar (mesh hareketini hesaba katar).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hava (ψ-termo, yüksek hız)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hiyerarşik kartezyen bölme (n + order)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hücre sınırlı (aşma yok) – kararlı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hücre/yüz kümeleri ve bölgeleri oluşturur (system/topoSetDict).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hız alanı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hız girişi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hız tabanlı nut duvar fonksiyonu.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hız vektörü [m/s]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hızlı, yaklaşık (varsayılan)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Isı akısı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Isı akısı [W/m²]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Isı akısı [W/m²] (flux)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Isı iletimi / difüzyon denklemi (Laplace).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Isı transferi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Isıl koşul",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Jayatilleke termal duvar fonksiyonu (Boussinesq/kinematik).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Jayatilleke termal duvar fonksiyonu (sıkıştırılabilir).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "KaHIP graf bölme",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kaldırma kuvvetli, sıkıştırılabilir, geçici ısı transferi.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kaldırma kuvvetli, sıkıştırılabilir, kararlı ısı transferi (HVAC, soğutma).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kararlı (1. derece, ilk çözüm için)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kararlı (zaman türevi yok)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kararlı bi-eşlenik gradyan – asimetrik (U, k, ε, T) ve simetrik",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kartezyen bölme (n (nx ny nz))",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Karışım uzunluğu [m]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Katı mekaniği",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Katı mekaniğinde yüzey çekme/basınç.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kaymalı (sürtünmesiz) duvar.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kaymalı duvar / tünel yanı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kaymaz duvar (U = 0).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kaymazlık oranı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kesit düzlemi (VTK)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Klasik Smagorinsky alt-ızgara modeli.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Konum yaz",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Koşullu durdurma",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kuvvet katsayıları (Cd, Cl, Cm)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Köşegen (açık denklemler, rho)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Küçük şekil değiştirmeli lineer elastik katı (termal gerilme opsiyonel).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kısmi kayma.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "LES için sentetik girdap girişi (DFSEM).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Laminer, sıkıştırılamaz, geçici akış (PISO). Basit ve hızlı.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Langtry-Menter γ-Reθ geçiş modeli (laminer→türbülans geçişi).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Lien kübik doğrusal olmayan k-ε.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "METIS graf bölme",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Mach sayısı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Maks. iterasyon (boş=1000)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Menter k-ω SST. Ters basınç gradyanı ve ayrılma için en yaygın seçim; y+ bağımsız (wall functions ile).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Mesh araçları",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Mesh içe aktarma",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Mesh kalitesini denetler (ortogonalsizlik, çarpıklık, negatif hacim...).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Mesh oluşturma",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Mesh ve alanları paralel çalışma için böler.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Min/Maks (konumlu)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Nesne yaz",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Nokta interpolasyonlu Gauss",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Nokta komşulu en küçük kareler",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Normal bileşen sabit, teğetsel kaymalı.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Normal değer",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Normal hız (giriş için negatif)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Normal hız girişi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Orta nokta",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ortalama değer",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ortalamayı koru",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ortogonal olmayan düzeltmeli",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ortogonal olmayan düzeltmeli (mesh iyi ise, <70°)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Otomatik dengeli bölme (önerilen, ayar gerektirmez)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Paralel ayrıştırma sınırı (otomatik).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Paralel sonuçları birleştirir.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Periyodik (yama tipi cyclic).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Periyodik AMI / kayan arayüz",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Potansiyel akış; başlangıç alanı üretmek için idealdir (-writep -writephi).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Potansiyel akışla başlangıç hız/basınç alanı oluşturur.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Prob noktaları",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Pürüzlü duvar fonksiyonu.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Pürüzlülük yüksekliği [m]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "RNG k-ε. Ayrılma ve girdaplarda iyileştirilmiş.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Rastgele dalgalanmalı giriş.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Realizable k-ε. Dönmeli/ayrılmalı akışta k-ε'dan iyi.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Referans alan [m²]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Referans değer",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Referans hücre",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Referans hücre (kapalı alan)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Referans nokta",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Residual alanları yaz",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "SA tabanlı DES (hibrit RANS/LES).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "SA tabanlı gecikmeli DES.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "SA tabanlı iyileştirilmiş DDES.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "SIMPLEC tutarlı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "SST tabanlı DDES.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "SST tabanlı DES.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "SST tabanlı IDDES.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "STL etrafında hex-dominant mesh: castellated → snap → katman.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "STL kenar özelliklerini (.eMesh) çıkarır – snappy'nin keskin kenarları yakalaması için.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sabit değer (Dirichlet).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Serbest akış",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Serbest akış basıncı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Serbest akış basıncı (freestreamVelocity ile).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Serbest akış hızı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Serbest akış sınırı (freestreamPressure ile birlikte).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Serbest çıkış (zeroGradient)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Shih kuadratik doğrusal olmayan k-ε.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Son işleme",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Spalding (y+ bağımsız, 1-300)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Spalding sürekli duvar yasası (tüm y+).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Standart k-ε. Sağlam, yüksek Re, duvar fonksiyonu (y+ 30-300).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Statik basınç (kinematik veya Pa)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Statik basınç p",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Su (sabit yoğunluk)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Su hacim oranı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sıcaklık [K]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sıfır normal gradyan (Neumann).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sıkıştırılabilir alphat duvar fonksiyonu.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sıkıştırılabilir, geçici (PIMPLE), ses altı/transonik.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sıkıştırılabilir, kararlı, ses altı/transonik (SIMPLE).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sıkıştırılamaz, geçici (PIMPLE: büyük Courant toleransı, LES/URANS).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sıkıştırılamaz, geçici, PISO (Co<1 gerekir).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sıkıştırılamaz, türbülanslı, kararlı (SIMPLE/SIMPLEC). Dış/iç aerodinamiğin iş atı.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sınır tabaka kalınlığı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sınırlı (kötü mesh)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sınırlı 0.5",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sınırlı Euler (sıkıştırılamaz kararlıya yakın)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sınırlı düzeltme 0.5",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sınırlı düzeltme – yüksek ortogonalsizlik (70-80°)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sınırlı en küçük kareler",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sınırlı kübik",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "TVD Minmod (en difüzif TVD)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "TVD, sınırlı merkezi (türbülans için iyi)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Tahmini hız",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Tahmini hız (türbülans için)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Tamamen ortogonal varsayım",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Tarama sayısı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Tek denklemli alt-ızgara k modeli.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Tek denklemli; dış aerodinamik (kanat profili) için hızlı.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Tek dönen referans çerçevesinde geçici akış.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Tek dönen referans çerçevesinde kararlı akış (fan/pompa çarkı).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Temas açısı [°]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Temas açısı [°] (VOF, boş=yok)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Toplam basınç",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Toplam basınç (kinematik veya Pa)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Toplam basınç: giriş/atmosfer için. p = p0 - ½|U|² (içeri akışta).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Toplam sıcaklık",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Toplam sıcaklık girişi.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Transonik (sıkıştırılabilir)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Transonik/süpersonik laminer veya türbülanslı geçici akış.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Türbülans alanları",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Türbülans kinetik enerji",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Türbülans kinetik enerjisi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Türbülans uzunluk ölçeği [m]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Türbülans viskozitesi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Türbülans yoğunluğu",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Türbülans yoğunluğu (0.05 = %5)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Türbülans ısıl yayınımı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Türbülansı yalnızca son iterasyonda çöz",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Uyumsuz arayüzlü periyodik / kayan mesh.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Uzak alan",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Uzunluk ölçeği",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Uzunluk ölçeği [m]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "VOF arayüz sıkıştırma (alpha için)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "VOF duvar temas açısı.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "VOF giriş seviyesi.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "VOF: su seviyesine göre değişen debi girişi.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Vektör Gamma",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Vektör için limitedLinear (yön korumalı)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Vektör vanLeer",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Verilen hız alanında pasif skaler taşınımı.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "WALE: duvar yakınında doğru asimptotik davranış. Genel LES için önerilir.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Walters-Cokljat geçiş modeli.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Wilcox k-ω (1998). Serbest akış hassasiyeti yüksek.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yama değerleri (debi/ortalama)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yamalar (boş=tüm duvarlar)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yamanın ortalama değerini sabitler.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yansımasız (akustik) çıkış.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yarı sınırlı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yer değiştirme",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yerel zaman adımı (LTS) – kararlıya hızlı yakınsama",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yoğunluk tabanlı, Kurganov-Tadmor merkezi şeması; süpersonik/şoklu akış.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yoğunluk ρ∞",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yüksek doğruluk (iyi mesh)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yüz düzeltmeli",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yüz sınırlı (en kısıtlayıcı)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yüzey araçları",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yüzey çekmesi [Pa]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yüzeye dik hız [m/s]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yüzeye dik hız; içeri doğru için negatif değer.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Zaman ortalaması",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Zamana bağlı geri akış değeri",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Zamana bağlı inletOutlet.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Zamana bağlı tekdüze değer (Function1: table, sine, square, polynomial...).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "conditions { ... } sözlüğü",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "constant/boundaryData içinden zamana/konuma bağlı eşlenmiş değer.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "f duvar fonksiyonu.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "isoAdvector geometrik VOF ile keskin arayüz.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "k girişi türbülans yoğunluğundan.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "k için duvar fonksiyonu (zeroGradient benzeri).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "k tabanlı nut duvar fonksiyonu (y+ 30-300).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "m²/s² veya Pa",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "pMax faktörü",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "pMin faktörü",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "p_rgh için statik basınç çıkışı.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "p_rgh için toplam basınç.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "rho (sıkıştırılamazda rhoInf)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "v² duvar fonksiyonu.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Çizgi örnekleme",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Çok fazlı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Çok seviyeli",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Çok yönlü hücre sınırlı (daha az difüzif)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Çözücü bilgisi (residual dosyası)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Çıkış değeri",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Çıkışta akış dışarı ise zeroGradient, geri akışta inletValue. Çıkışlar için güvenli seçim.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ölçek uyarlamalı SST (SAS) - geçici hibrit.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ön işleme",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ön koşullayıcı",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ön koşullu eşlenik gradyan – yalnızca SİMETRİK matrisler (p, p_rgh, pcorr)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ön tarama",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Özgül dağılım ω",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Üst sınır",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "İki sıkıştırılamaz, karışmayan faz (VOF, MULES arayüz yakalama).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "İşlemci sınırı (otomatik)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "ε duvar fonksiyonu.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "ε girişi karışım uzunluğundan (≈0.07·D_h).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "κ yöntemi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "ω duvar fonksiyonu (y+ uyumlu karışım).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "ω girişi karışım uzunluğundan.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "// alan düzeltmesi yok",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "// kısıt yok",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Ad harfle başlamalı; yalnızca harf/rakam/_",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Bağlanacak kütüphaneler (Make/options LIB_LIBS gibi): -lmeshTools",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Başka bir alandan değer okuma (ör. T'ye bağlı)",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Bilinmeyen tür",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Denkleme kaynak ekler: eqn (fvMatrix) ve fieldi kullanılabilir. Hacimsel kaynak S için: eqn += S*mesh_.V() değil, eqn.source() -= S*V.",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Denklemi çözmeden önce kısıtlamak için (genellikle boş).",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Derleyici seçenekleri (Make/options EXE_INC gibi): -I$(LIB_SRC)/meshTools/lnInclude",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Hacim ortalamalı basınç",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Her adımda maksimum hızı yaz",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Her execute adımında (varsayılan: her zaman adımı) çalışır.",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Her yazma zamanında çalışır.",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Kodlu koşulu denemek için zaman dizini (0) gerekli — önce 0.orig → 0 kopyalayın.",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Merkez etrafında dönen akış (girdap girişi)",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Parabolik giriş profili (kanal/boru)",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Sabit hacimsel ısı kaynağı (h veya T denklemi)",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Sinüzoidal pulsasyon (skaler, ör. basınç)",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Sinüzoidal pulsasyon (vektör hız)",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Sözlük okunduğunda (başta ve değişiklikte) çalışır.",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Sınıf üyesi değişken bildirimleri (ör. scalar toplam_;).",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Yama debisi (phi toplamı)",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Yardımcı fonksiyonlar (sınıf dışında, ad alanı içinde).",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Yeni alan hesapla ve yaz (ör. |U|²)",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Zamana bağlı ısı kaynağı",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Zamanla rampa (yumuşak başlangıç)",
+"kind": "exact",
+"file": "server/coded.py"
+}
+]

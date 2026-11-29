@@ -391,7 +391,7 @@ export default async function render(root, ctx) {
         try {
           const d = await api.get('cad/surface', { case: S.case, path });
           ST.ev.setImport(path, d);
-          if (d.tris.length > 20000) toast(`${f}: ${d.tris.length.toLocaleString('tr')} üçgen — boolean işlemleri yavaş olabilir`, 'warn', 7000);
+          if (d.tris.length > 20000) toast(`${f}: ${d.tris.length.toLocaleString(mfLocale())} üçgen — boolean işlemleri yavaş olabilir`, 'warn', 7000);
           let node;
           commit((m) => { node = newNode(m, 'import', { name: word(f.split('.')[0]), params: { path } }); });
           setSel([node.id]);
@@ -483,7 +483,7 @@ export default async function render(root, ctx) {
     let dlg;
     for (const v of vs) {
       box.appendChild(h('div.hstack',
-        h('span.grow', new Date(v.time * 1000).toLocaleString('tr'), v.label ? h('b', ' · ' + v.label) : (v.checkpoint ? ' · kaydet noktası' : '')),
+        h('span.grow', new Date(v.time * 1000).toLocaleString(mfLocale()), v.label ? h('b', ' · ' + v.label) : (v.checkpoint ? ' · kaydet noktası' : '')),
         btn('Geri yükle', async () => {
           try {
             const r = await api.get('cad/history_model', { case: S.case, name: ST.name, id: v.id });
@@ -698,7 +698,7 @@ export default async function render(root, ctx) {
         set((x) => { x.params.path = v; });
       })));
       const d = ST.ev.imports.get(P.path);
-      if (d) f.appendChild(h('div.faint', `${d.tris.length.toLocaleString('tr')} üçgen · bölgeler: ${d.regions.join(', ')}`));
+      if (d) f.appendChild(h('div.faint', `${d.tris.length.toLocaleString(mfLocale())} üçgen · bölgeler: ${d.regions.join(', ')}`));
     } else if (n.kind === 'boolean') {
       f.appendChild(row('İşlem', select(Object.entries(OPS), n.op, (v) => set((x) => { x.op = v; }))));
       const lst = h('div.stack.cad-operands');
@@ -1098,7 +1098,7 @@ export default async function render(root, ctx) {
     const uf = m.unit === 'mm' ? 0.001 : 1;
     result.appendChild(h('div.kv',
       h('span', 'Gövde'), h('span', `${tops.length} üst düzey gövde${tops.length > 1 ? ' (dışa aktarımda birleştirilir)' : ''}`),
-      h('span', 'Üçgen / nokta'), h('span', `${me.nTriangles.toLocaleString('tr')} / ${me.nPoints.toLocaleString('tr')}`),
+      h('span', 'Üçgen / nokta'), h('span', `${me.nTriangles.toLocaleString(mfLocale())} / ${me.nPoints.toLocaleString(mfLocale())}`),
       h('span', 'Kapalılık'), h('span', closed ? h('span.badge.ok', 'kapalı, manifold ✓') : h('span.badge.error', `${me.nOpen} açık, ${me.nNonManifold} manifold-dışı kenar`)),
       h('span', 'Hacim / alan'), h('span', `${fmt(me.volume, 5)} ${U}³ / ${fmt(me.area, 5)} ${U}²`),
       h('span', 'Sınır kutusu'), h('span', `(${mn.map((x) => fmt(x, 4)).join(' ')}) – (${mx.map((x) => fmt(x, 4)).join(' ')})`),
@@ -1127,7 +1127,7 @@ export default async function render(root, ctx) {
           setStatus('kaydedildi');
           await refreshSummary().catch(() => {});
           const inf = r.info;
-          toast(`${r.path} yazıldı: ${inf.nTriangles.toLocaleString('tr')} üçgen, ${inf.closed ? 'kapalı ✓' : `${inf.openEdges} açık kenar`}, bölgeler: ${inf.regions.map((x) => x.name).join(', ')}`, inf.closed ? 'ok' : 'warn', 9000);
+          toast(`${r.path} yazıldı: ${inf.nTriangles.toLocaleString(mfLocale())} üçgen, ${inf.closed ? 'kapalı ✓' : `${inf.openEdges} açık kenar`}, bölgeler: ${inf.regions.map((x) => x.name).join(', ')}`, inf.closed ? 'ok' : 'warn', 9000);
           clear(after);
           after.append(h('div.ok-box', `${r.path} hazır. `),
             h('div.btn-row',

@@ -102,9 +102,9 @@ export function postMeshCard() {
       const rows = hist.slice().reverse();
       rows.forEach((r, i) => {
         const prev = rows[i + 1];
-        const when = new Date(r.ts * 1000).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        const when = new Date(r.ts * 1000).toLocaleString(mfLocale(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
         const s = r.settings || {};
-        t.appendChild(h('tr', h('td', when), h('td.num', r.cells.toLocaleString('tr-TR') + (prev ? delta(r.cells, prev.cells) : '')),
+        t.appendChild(h('tr', h('td', when), h('td.num', r.cells.toLocaleString(mfLocale()) + (prev ? delta(r.cells, prev.cells) : '')),
           h('td.num', r.maxNonOrtho != null ? fmt(r.maxNonOrtho, 3) + (prev ? delta(r.maxNonOrtho, prev.maxNonOrtho, false) : '') : '—'),
           h('td.num', r.maxSkewness != null ? fmt(r.maxSkewness, 3) : '—'),
           h('td.num', r.layers && r.layers.minPercent != null ? fmt(r.layers.minPercent, 3) : '—'),

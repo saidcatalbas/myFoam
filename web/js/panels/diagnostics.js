@@ -117,7 +117,7 @@ function healthSection() {
   add(true, `${env.nproc} çekirdek · ${env.numApps} OpenFOAM uygulaması`);
   if (S.summary) {
     add(!S.summary.onMntC ? true : null, S.summary.onMntC ? 'Vaka Windows diskinde (/mnt) — G/Ç yavaş olabilir' : env.native ? 'Yerli Windows çalışma ortamı (WSL gerekmez)' : 'Vaka Linux dosya sisteminde (hızlı)');
-    if (S.mesh && S.mesh.exists) add(true, `Mesh: ${S.mesh.nCells.toLocaleString('tr')} hücre, ${S.mesh.patches.length} yama${S.mesh.is2D ? ' (2B)' : ''}`);
+    if (S.mesh && S.mesh.exists) add(true, `Mesh: ${S.mesh.nCells.toLocaleString(mfLocale())} hücre, ${S.mesh.patches.length} yama${S.mesh.is2D ? ' (2B)' : ''}`);
     else add(false, 'Mesh yok');
   }
   add(env.paraview ? true : null, env.paraview ? 'ParaView mevcut' : 'ParaView yok (gerekmez — 3B görünüm yerleşik; dışa aktarmak için Sonuçlar → VTK)');

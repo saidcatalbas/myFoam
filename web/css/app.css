@@ -444,3 +444,4 @@ code.inline { background: var(--panel-3); padding: 1px 5px; border-radius: 3px; 
 .loc-status { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
 .loc-status .loc-line { display: flex; gap: 6px; align-items: baseline; font-size: var(--fs-sm); }
 .loc-status .loc-line .badge { flex: none; }
+.lang-btn { height: 26px; padding: 0 9px; font-weight: 600; font-size: var(--fs-xs); letter-spacing: .6px; }

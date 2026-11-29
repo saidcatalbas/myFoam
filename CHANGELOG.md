@@ -2,6 +2,15 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
+## 1.6.0 — 2026-11-29
+
+- English interface: an **EN** button in the top bar switches the whole interface (menus, panels, dialogs,
+  server messages and diagnostics, plot labels) to English; it then reads **TR** and switches back. The choice is
+  remembered. Translations live in `web/js/i18n/en.json`, built from the source strings by `tools/i18n`.
+- New user manuals (Turkish and English) written as plain academic documents, with English screenshots for the
+  English manual and README.
+- Numbers and dates are formatted for the selected interface language.
+
 ## 1.5.2 — 2026-11-29
 
 - Results panel opens with an empty 3D view; a new **View** switch (Empty / Mesh / Result field) lets you choose

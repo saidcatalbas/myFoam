@@ -1,0 +1,2907 @@
+[
+{
+"src": "'i katmanlandı",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "'ini dolduruyor: locationInMesh gövdenin İÇİNDE kalmış, arka plan yamaları (giriş/çıkış/yanlar) silinmiş. locationInMesh gövdenin DIŞINDA, kutunun içinde olmalı.",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "). Çözücü bu hücrelerde sorun çıkarabilir.",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": ". Kalınlık yerel hücre boyutundan büyük kalıyor ya da kalite kontrolleri tüm katmanları geri aldı.",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "90° köşelerde katman kaybı normaldir: featureAngle'ı 150-180, nBufferCellsNoExtrude'u 1 yapın",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Arka plan hücre sayısını artırın ya da yüzey seviyesini yükseltin",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Arka plan hücresini geometrinin en küçük ayrıntısından büyük olmayacak şekilde küçültün",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Düşük yamalar:",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Dış akış seçilmişti ama mesh arka plan kutusunun yalnızca %",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Dış akış seçilmişti ama mesh arka plan kutusunun yalnızca %{0}'ini dolduruyor: locationInMesh gövdenin İÇİNDE kalmış, arka plan yamaları (giriş/çıkış/yanlar) silinmiş. locationInMesh gövdenin DIŞINDA, kutunun içinde olmalı.",
+"kind": "pattern",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Geometri ile blockMesh kutusunun aynı birimde olduğunu doğrulayın",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Geometri panelinde yüzeyin kapalı olup olmadığını (surfaceCheck) kontrol edin",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Giriş/çıkış gibi açık uçları kapak yüzeyleriyle kapatın",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Kalite sekmesinde hatalı hücreleri 3B'de inceleyin",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Katman eklemeyi kapatıp yalnızca snap kalitesini deneyin",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Katman çöktü: hiç katman eklenmedi",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Konumu otomatik bul (dış akış)",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Konumu otomatik bul (iç akış)",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Küçük meshlerde seri çalıştırmak daha hızlıdır",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Mesh sekmesinde 'Paralel' seçiliyse güncel sürüm bunu otomatik yapar",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Mesh yalnızca geometrinin içini kapsıyor (dış akış seçili)",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Paralel mesh: 0/ alanları yeni yamalarla uyuşmuyor",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Son mesh kalite ayarlarını sağlamıyor (",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Son mesh kalite ayarlarını sağlamıyor ({0}). Çözücü bu hücrelerde sorun çıkarabilir.",
+"kind": "pattern",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Sınır tabakaları bölümünde yama adlarını (ör. \"model.*\" ya da yama adı) kontrol edin",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Sınır tabakası eklenmedi",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Sızıntı: mesh geometrinin dışına taşıyor (iç akış seçili)",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Yüzey inceltme seviyesini artırın (katman, hücreye göre ölçeklenir)",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Yüzey inceltmesi hiç hücre seçmedi",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Yüzey inceltmesi yalnızca",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Yüzey inceltmesi yalnızca {0} hücre seçti",
+"kind": "pattern",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Yüzey seviyesini (2 3) gibi bir değere yükseltin",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Yüzey seviyesini artırarak duvar hücrelerini küçültün",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Yüzey seviyesini artırarak ince boşlukları yakalayın",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "addLayers açık ama log'da katman tablosu yok: layers bölümü boş ya da yama adları eşleşmiyor.",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "decomposePar -force -copyZero çalıştır",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "decomposePar mesh'ten önce 0/ alanlarını da ayrıştırmaya çalıştı ve '",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "decomposePar mesh'ten önce 0/ alanlarını da ayrıştırmaya çalıştı ve '{0}' yaması için sınır koşulu bulamadı. Mesh üretirken alanlar gerekmez: decomposePar '-copyZero' ile yalnızca 0 klasörünü kopyalamalıdır.",
+"kind": "pattern",
+"file": "server/meshdiag.py"
+},
+{
+"src": "expansionRatio'yu 1.1-1.2 yapın",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "finalLayerThickness'ı 0.3'e, katman sayısını 2'ye düşürün",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "geçersiz yüz",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "hücre seçti",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "inlet|outlet|inflow|outflow|giris|cikis|farfield|atmosphere",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "istenen hücrelerin %",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "istenen hücrelerin %{0}'i eklendi",
+"kind": "pattern",
+"file": "server/meshdiag.py"
+},
+{
+"src": "kalınlık %",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "kalınlık %{0}",
+"kind": "pattern",
+"file": "server/meshdiag.py"
+},
+{
+"src": "maxThicknessToMedialRatio'yu 0.5'e çıkarın, nRelaxIter / nLayerIter'ı artırın",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "meshQualityControls 'relaxed' bloğunu kullanın",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "minRefinementCells (10) altında kalan seçim inceltmeyi durdurur; geometri arka plan hücresine göre çok küçük olabilir.",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "minThickness'ı azaltın (0.05)",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "mode external|internal olmalı",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "snapControls'ta nSolveIter / nRelaxIter'ı artırın",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "snappyHexMesh son kalite kontrolünde hatalı yüzler var",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "yüzlerin %",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "yüzlerin %{0}'i katmanlandı",
+"kind": "pattern",
+"file": "server/meshdiag.py"
+},
+{
+"src": "{0} geçersiz yüz",
+"kind": "pattern",
+"file": "server/meshdiag.py"
+},
+{
+"src": "İlk yüzey inceltme turunda hiçbir hücre seçilmedi: yüzey seviyesi (0 0) olabilir ya da geometri arka plan kutusunun dışında/çok küçük kalmıştır (arka plan hücresi yüzeyi görmüyor).",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "İç akış için mesh geometrinin sınır kutusunda kalmalıydı; mesh arka plan kutusunun tamamına yayılmış. Yüzey kapalı değil (delik/boşluk) ya da locationInMesh geometrinin dışında olabilir.",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Şu yamalarda katman oluşmadı:",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "(gövde)",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "(okunamadı:",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "(okunamadı: {0})",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "[myFoam] Mesh hazır:",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "[myFoam] Mesh hazır: {0} hücre, {1} yüz, {2} yama",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "[myFoam] Not: tahmin, çözüm öncesi düz levha korelasyonudur; gerçek y+ çözümden sonra Mesh → Kalite → 'y+ ölç' ile hesaplanır.",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "[myFoam] y+ tahmin edilemedi: 0/U içinde giriş hızı (uniform değer) yok. Duvar ilk hücre kalınlıkları:",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "[myFoam] y+ tahmini — U = {0} m/s{1}, ν = {2} m²/s, duvar başına düz levha (gövde) / kanal (alanı boydan boya geçen duvar) korelasyonu",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "[myFoam] y+: mesh'te 'wall' tipli yama yok (y+ yalnızca duvarlarda tanımlıdır).",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "alan okunamadı",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "bir cellSet değil (",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "duvar fonksiyonu için uygun (30–300)",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "duvar yamalarının boyu",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "düşük-Re (duvara kadar) çözüm için uygun (y+≈1)",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "düşük-Re için sınırda (≤1 hedeflenmeli)",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "düşük-Re için yüksek (y+≈1 gerekir) → ilk hücreyi küçültün ya da duvar fonksiyonu kullanın",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "geometri {0}",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "hücre,",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "kanal/boru yüksekliği (en küçük alan boyutu)",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "küme yok:",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "küme yok: {0}",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "log bölgesi (30–300): duvar fonksiyonu için uygun",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "log-law duvar fonksiyonu için düşük (≥30 olmalı) → nutUSpaldingWallFunction kullanın ya da ilk hücreyi büyütün",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "m²/s, duvar başına düz levha (gövde) / kanal (alanı boydan boya geçen duvar) korelasyonu",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "tampon bölge (5–30): nutUSpaldingWallFunction önerilir",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "tampon bölge (duvar fonksiyonu için sınırda)",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "y+≈1: viskoz alt tabaka çözülüyor (düşük-Re / SST için ideal)",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "yüz,",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "yüzey dosyası yok:",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "yüzey dosyası yok: {0}",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "{0}  Δy₁ ort {1} m (min {2} – maks {3})",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "{0} bir cellSet değil ({1})",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "{0}/{1} yok",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "çok yüksek (>300) → duvar yakınını inceltin",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "çok yüksek (>300): duvar yakınını inceltin",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "önizleme desteklenmiyor:",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "önizleme desteklenmiyor: {0}",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "Δy₁ ort",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "– maks",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "→  y+ ort",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "→  y+ ort {0} (min {1} – maks {2})",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "Alan bulunamadı:",
+"kind": "exact",
+"file": "server/polymesh.py"
+},
+{
+"src": "Alan bulunamadı: {0}/{1}",
+"kind": "pattern",
+"file": "server/polymesh.py"
+},
+{
+"src": "Mesh bulunamadı:",
+"kind": "exact",
+"file": "server/polymesh.py"
+},
+{
+"src": "Mesh bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/polymesh.py"
+},
+{
+"src": "Basınç kinematik (p/ρ). Pa için yoğunluğu girin.",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "Kuvvet kinematik (ρ=1 varsayıldı); katsayılar (Cd, Cl) bundan etkilenmez.",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "Yalnızca basınç kuvveti (ön izleme; viskoz kısım yok)",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "m²/s² (kinematik; Pa için ρ girin)",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "phi (kütlesel)",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": ".ac",
+"kind": "exact",
+"file": "server/surfaces.py"
+},
+{
+"src": "Desteklenmeyen yüzey formatı:",
+"kind": "exact",
+"file": "server/surfaces.py"
+},
+{
+"src": "Desteklenmeyen yüzey formatı: {0}",
+"kind": "pattern",
+"file": "server/surfaces.py"
+},
+{
+"src": "VTK dosyasında yüzey yok",
+"kind": "exact",
+"file": "server/surfaces.py"
+},
+{
+"src": "' tipi kullanılıyor, ama bu tipi içeren lib",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "(Function1, ör. constant 1 / table / sine)",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "(alan)",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "(isteğe bağlı, varsayılan",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "(isteğe bağlı, varsayılan {0})",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": ". 'undefined symbol' genellikle Make/options içinde LIB_LIBS (-l…) eksik olduğu anlamına gelir.",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": ".so başka OpenFOAM sürümü için derlenmiş (",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": ".so controlDict 'libs' listesinde yok. Çözücü 'Unknown … type' hatasıyla duracak.",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": ".so içindeki fonksiyon nesnesi",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": ".so kaynaktan eski",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": ".so yüklenemiyor",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": ".so yüklenmiyor (",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": ".so). Seçildiğinde controlDict 'libs' listesine eklenir.",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Derleyici paneline git",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Kendi derlediğiniz koşul (lib",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Kendi derlediğiniz koşul (lib{0}.so). Seçildiğinde controlDict 'libs' listesine eklenir.",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "Kendi derlediğiniz model (lib",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Kendi derlediğiniz model (lib{0}.so)",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "Kendi derlediğiniz uygulama (atası bilinmiyor; şablon yok).",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Kendi derlediğiniz çözücü —",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Kendi derlediğiniz çözücü — {0} tabanlı (şablonlar ve ön kontrol {1} gibi davranır).",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "Kütüphane bulunamadı:",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Kütüphane bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "Kütüphane yalnızca",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Kütüphane yalnızca {0} kullanıcı dizininde var; {1} ile çalışmaz (ABI farklı). Kaynağı bu sürümle yeniden derleyin.",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "LES türbülans modeli",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "OpenFOAM kütüphaneyi açamadı:",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "OpenFOAM kütüphaneyi açamadı: {0}. 'undefined symbol' genellikle Make/options içinde LIB_LIBS (-l…) eksik olduğu anlamına gelir.",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "Proje kaynak dosyaları son derlemeden sonra değişmiş; çalıştırma eski kodu kullanacak.",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Projeyi derle",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "RAS türbülans modeli",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Skaler sınır koşulu",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Vektör sınır koşulu",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "Yeniden derle",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "controlDict 'libs' içindeki",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "controlDict 'libs' içindeki {0} hiçbir kütüphane dizininde yok ($FOAM_USER_LIBBIN, $FOAM_SITE_LIBBIN, $FOAM_LIBBIN). Yazım hatası ya da derlenmemiş bir proje olabilir.",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "gibi davranır).",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "hiçbir kütüphane dizininde yok ($FOAM_USER_LIBBIN, $FOAM_SITE_LIBBIN, $FOAM_LIBBIN). Yazım hatası ya da derlenmemiş bir proje olabilir.",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "ile çalışmaz (ABI farklı). Kaynağı bu sürümle yeniden derleyin.",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "içinde kendi derlediğiniz '",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "kaynaktan eski",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "kullanıcı dizininde var;",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "lib{0}.so başka OpenFOAM sürümü için derlenmiş ({1})",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "lib{0}.so içindeki fonksiyon nesnesi",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "lib{0}.so kaynaktan eski",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "lib{0}.so yüklenemiyor",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "lib{0}.so yüklenmiyor ({1})",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "tabanlı (şablonlar ve ön kontrol",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "{0} içinde kendi derlediğiniz '{1}' tipi kullanılıyor, ama bu tipi içeren lib{2}.so controlDict 'libs' listesinde yok. Çözücü 'Unknown … type' hatasıyla duracak.",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "{0} kaldır",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "{0} kaynaktan eski",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "Çözücü kaynak dosyaları son derlemeden sonra değişmiş.",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "\"(h|e)\" yerine '{0}' yaz",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "' (ya da eşleşen regex) yok.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' alanını gerektiriyor ama",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' alanını oluştur",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' ayarlarını okur.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' bilinen sınır koşulu tipleri arasında yok; yazım hatası olabilir.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' için PCG kullanılamaz",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' için constant/triSurface/",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' için lineer çözücü yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' için sınır koşulu tanımlı ama mesh'te böyle bir yama yok (eski isim olabilir). Zararsızdır.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' için sınır koşulu yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' koşulu ama yama tipi '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' koşulu yalnızca mesh tipi '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' olan yamada kullanılabilir.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' sınır koşulu kullanmalı.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' terimi gerekli ama divSchemes içinde yok (default none).",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' yalnızca mesh tipi 'wall' olan yamalarda çalışır; '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' yamasını wall yap",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' yaz",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' ≠ yama tipi '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "'; bu kısıt tipinde tüm alanlar '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "'{0}' alanını oluştur",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "'{0}' bilinen sınır koşulu tipleri arasında yok; yazım hatası olabilir.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "'{0}' için PCG kullanılamaz",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "'{0}' için lineer çözücü yok",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "'{0}' için sınır koşulu tanımlı ama mesh'te böyle bir yama yok (eski isim olabilir). Zararsızdır.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "'{0}' koşulu yalnızca mesh tipi '{1}' olan yamada kullanılabilir.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "'{0}' yalnızca mesh tipi 'wall' olan yamalarda çalışır; '{1}' tipi '{2}'.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "'{0}' yamasını wall yap",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "'{0}' yamasının mesh tipi '{1}'; bu kısıt tipinde tüm alanlar '{2}' sınır koşulu kullanmalı.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "'{0}Final' çözücüsü yok",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "(endTime − startTime) / writeInterval = {0} tam sayı değil; endTime'daki sonuç yazılmaz.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": ") yaması",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "0 klasörü bulunamadı.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "0 klasörü yok (0.orig var)",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "0.orig → 0 kopyala",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": ": 'bounded' önerilir",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": ": başlangıç değeri sıfır",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": ": boyutlar hatalı",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": ": duvar fonksiyonu 'wall' olmayan yamada",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": ": fixedValue için 'value' yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": ": giriş değeri sıfır",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": ": inletOutlet için 'inletValue' yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": ": liste iç alan + '$internalField' makrosu",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": ": mesh'te olmayan yama '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": ": tanınmayan tip '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "=0 türbülans modelinde sıfıra bölmeye yol açar (çökme).",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Ayrıştırılmış mesh eski",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Basınç referansı yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Başlangıç alanları 0.orig içinde. Çalıştırmadan önce 0 klasörüne kopyalanmalı.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Başlangıç alanları yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Başlangıç alanı eksik:",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Başlangıç alanı eksik: {0}",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Bilinen kurulum hatası bulunamadı. Çalıştırmaya hazır.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Birden fazla düzenli ifadeli residualControl anahtarı (ör. \"(h|e)\" ve \"(k|omega)\") Windows çalışma ortamında çözücü bitişinde çökmeye ve uzun beklemeye yol açıyor (çıkış kodu 0xC0000374). Enerji için tek bir alan adı (h ya da e) yazın.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Bu Reynolds sayısında akış büyük olasılıkla türbülanslıdır. Bir RAS modeli (kOmegaSST) seçmeyi düşünün.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Disk ve süre maliyeti yüksek. writeInterval'ı artırın veya purgeWrite kullanın.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Eksik şema:",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Eksik şema: {0}",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Enerji (h/e) için çözücü yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Final ekle",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Final' çözücüsü yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Fiziksel çekirdekten fazla işlem verimsizdir.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Geometri dosyası yok:",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Geometri dosyası yok: {0}",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Gevşetme katsayıları yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Geçici çözücüde steadyState",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Her OpenFOAM vakası system/controlDict gerektirir.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Hiç 'wall' tipli yama yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Hiçbir sınırda basınç sabitlenmemiş (kapalı alan). fvSolution →",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Kararlı sıkıştırılamaz çözümlerde konveksiyon terimleri 'bounded Gauss ...' ile daha kararlıdır.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Kararlı çözücüde zaman şeması",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Kenar dosyası yok:",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Kenar dosyası yok: {0}",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Kendi kütüphane kontrolü yapılamadı",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Kinematik viskozite birimi m²/s'dir (hava ≈1.5e-5, su ≈1e-6). Dinamik viskozite (Pa·s) girilmiş olabilir.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Kısıt tipli yamalar için OpenFOAM v2606 koşulu otomatik oluşturur; yine de açıkça yazmak önerilir.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Makroları somut değere çevir",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Mesh okunamadı",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Mesh yamasını '{0}' yap",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Mesh'teki '{0}' ({1}) yaması {2}/{3} içinde tanımlı değil.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Model adı katalogda yok (yazım hatası olabilir).",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Nokta {0} blockMesh kutusunun [{1} – {2}] dışında.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "PCG yalnızca simetrik matrisler içindir; taşınım denklemleri asimetriktir.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Paralel çalıştırmadan önce decomposePar -force çalıştırın.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Re ≈ {0} ama akış laminer modelleniyor",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "SIMPLE algoritması gevşetme olmadan genellikle ıraksar.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Seri çalıştır (Çalıştır panelinde Paralel'i kapat)",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Son zaman adımı yazılmayacak",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Son zaman yazılmayacak",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Sözdizimi hatası:",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Sözdizimi hatası: {0}",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Sözdizimi hatası: {0}/{1}",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Sıkıştırılamaz çözücülerde p kinematiktir (m²/s²).",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Sınır koşulu fizik kontrolü yapılamadı",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Tahmini Courant sayısı yüksek (≈",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Tahmini Courant sayısı yüksek (≈{0})",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Tanınmayan RAS modeli:",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Tanınmayan RAS modeli: {0}",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Türbülans hesaplayıcıyla doldur",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Türbülans hesaplayıcıyı aç",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Türbülans modeli duvar mesafesi kullanır; duvar olması gereken yamaların mesh tipi 'wall' olmalı.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Türbülans modelleri fvSchemes içinde wallDist { method meshWave; } ister.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "U≈{0} m/s, Δt={1} s, tipik küçük hücre ≈{2} m. Önerilen Δt ≈ {3} s veya adjustTimeStep yes.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Viskozite tanımsız/sıfır",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Zaman adımı pozitif olmalı.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "] dışında.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "adım çözülecek ama sonuçlar her",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "adımda bir yazılıyor; son",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "adımın sonucu kaydedilmez (çözüm biter ama son durum diske yazılmaz).",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "alt bölge >",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "alt bölge için mesh küçük (",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "ama akış laminer modelleniyor",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "bounded ekle",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "bulunamadı.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "constant/polyMesh bulunamadı. Mesh panelinden blockMesh/snappyHexMesh çalıştırın ya da mesh içe aktarın.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "constant/polyMesh, processor* içindekinden daha yeni. Paralel çalıştırmadan önce yeniden decomposePar -force yapın.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "controlDict sözdizimi hatası",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "dosyası olmadan çözücü çalışmaz.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "fixedValue koşulu bir 'value' girdisi ister.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "fvSolution içinde",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "fvSolution içinde {0} sözlüğü yok",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "fvSolution → solvers içinde '{0}' (ya da eşleşen regex) yok.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "fvSolution → solvers içinde h veya e yok.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "geçici (transient) bir çözücü; ddtSchemes 'Euler' veya 'backward' olmalı.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "hücre → işlemci başına ≈",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "inletOutlet geri akış değeri (inletValue) ister.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "inletValue $internalField ekle",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "iç alanı 0. Türbülans modeli sıfıra bölme hatasıyla çöker.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "iç alanı nonuniform (liste) ve bazı sınır koşulları 'value $internalField;' kullanıyor. OpenFOAM v2606 bunu okurken 'compound has already been transferred' hatası verir (decomposePar/çözücü çöker).",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "için '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "için beklenen dimensions [",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "içinde pRefCell/pRefValue gerekli.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "içinde tanımlı değil.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "işlemci. Paralel çalıştıracaksanız numberOfSubdomains'i düşürün.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "kararlı bir çözücü; ddtSchemes default 'steadyState' olmalı (şu an '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "locationInMesh arka plan mesh'inin dışında",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "m. Önerilen Δt ≈",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "nu çok büyük (",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "nu çok büyük ({0} m²/s)",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "pRefCell 0; pRefValue ekle",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "processor klasörleri (",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "processor klasörleri ({0}) ≠ numberOfSubdomains ({1})",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "regex anahtarı",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "residualControl içinde",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "residualControl içinde {0} regex anahtarı",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "s veya adjustTimeStep yes.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "s, tipik küçük hücre ≈",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "snappyHexMeshDict → geometry '{0}' için constant/triSurface/{1} bulunamadı.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "son düzeltici adımında '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "system/controlDict yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "sözlüğü ekle",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "sözlüğü yok",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "tam sayı değil; endTime'daki sonuç yazılmaz.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "transportProperties içinde nu pozitif olmalı.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "value $internalField ekle",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "wallDist ekle",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "yok.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "{0} '{1}' ayarlarını okur.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} ({1}{2}) '{3}' alanını gerektiriyor ama {4}/{5} yok.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} + {1} için '{2}' terimi gerekli ama divSchemes içinde yok (default none).",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} adım çözülecek ama sonuçlar her {1} adımda bir yazılıyor; son {2} adımın sonucu kaydedilmez (çözüm biter ama son durum diske yazılmaz).",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} alt bölge > {1} çekirdek",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} alt bölge için mesh küçük ({1} hücre → işlemci başına ≈{2})",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} dosyası olmadan çözücü çalışmaz.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} ekle",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} geçici (transient) bir çözücü; ddtSchemes 'Euler' veya 'backward' olmalı.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} iç alanı 0. Türbülans modeli sıfıra bölme hatasıyla çöker.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} için beklenen dimensions [{1} 0 0], dosyada [{2} ...].",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} kararlı bir çözücü; ddtSchemes default 'steadyState' olmalı (şu an '{1}').",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} son düzeltici adımında '{1}Final' arar.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} sözlüğü ekle",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} {1} ekle",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0} çözücüsü ekle",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}/{1} iç alanı nonuniform (liste) ve bazı sınır koşulları 'value $internalField;' kullanıyor. OpenFOAM v2606 bunu okurken 'compound has already been transferred' hatası verir (decomposePar/çözücü çöker).",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}/{1}: '{2}' koşulu ama yama tipi '{3}'",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}/{1}: '{2}' ≠ yama tipi '{3}'",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}/{1}: duvar fonksiyonu 'wall' olmayan yamada",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}/{1}: fixedValue için 'value' yok",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}/{1}: giriş değeri sıfır",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}/{1}: inletOutlet için 'inletValue' yok",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}/{1}: tanınmayan tip '{2}'",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}: 'bounded' önerilir",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}: '{1}' için sınır koşulu yok",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}: başlangıç değeri sıfır",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}: boyutlar hatalı",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}: liste iç alan + '$internalField' makrosu",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}: mesh'te olmayan yama '{1}'",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}=0 türbülans modelinde sıfıra bölmeye yol açar (çökme).",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "{0}Final ekle",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Çok fazla sonuç yazılacak (~",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Çok fazla sonuç yazılacak (~{0})",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "Çözücü hiç adım atmadan bitecek.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Çözücü şablonu uygula",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Çözücü şablonunu uygula",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Ön kontrol temiz",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Önce surfaceFeatureExtract çalıştırılmalı (ya da features listesinden kaldırın).",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Önerilen gevşetmeyi ekle",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "çözücüsü ekle",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "İşlemci başına ~20-50 bin hücre altında iletişim maliyeti hesaptan büyük olur; paralel çalıştırma seriden yavaş kalabilir. Bu mesh için önerilen ≤",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "İşlemci başına ~20-50 bin hücre altında iletişim maliyeti hesaptan büyük olur; paralel çalıştırma seriden yavaş kalabilir. Bu mesh için önerilen ≤ {0} işlemci. Paralel çalıştıracaksanız numberOfSubdomains'i düşürün.",
+"kind": "pattern",
+"file": "server/validate.py"
+},
+{
+"src": "myFoam — OpenFOAM arayüzü",
+"kind": "exact",
+"file": "web/index.html"
+},
+{
+"src": "Bilinmeyen düzeltme tipi:",
+"kind": "exact",
+"file": "web/js/actions.js"
+},
+{
+"src": "Düzeltildi: {0}",
+"kind": "pattern",
+"file": "web/js/actions.js"
+},
+{
+"src": "Sorun bulundu: {0} — Teşhis paneline bakın",
+"kind": "pattern",
+"file": "web/js/actions.js"
+},
+{
+"src": "Sorunlu bölge",
+"kind": "exact",
+"file": "web/js/actions.js"
+},
+{
+"src": "Uygulandı: {0}",
+"kind": "pattern",
+"file": "web/js/actions.js"
+},
+{
+"src": "Vaka {0} parçaya yeniden ayrıştırılsın mı? (decomposePar -force)",
+"kind": "pattern",
+"file": "web/js/actions.js"
+},
+{
+"src": "Yama tipi değişti",
+"kind": "exact",
+"file": "web/js/actions.js"
+},
+{
+"src": "yakın: {0}",
+"kind": "pattern",
+"file": "web/js/actions.js"
+},
+{
+"src": "Ön kontrol temiz ✓",
+"kind": "exact",
+"file": "web/js/actions.js"
+},
+{
+"src": "Ön kontrol: {0} hata, {1} uyarı",
+"kind": "pattern",
+"file": "web/js/actions.js"
+},
+{
+"src": "Ön kontrol: {0} uyarı",
+"kind": "pattern",
+"file": "web/js/actions.js"
+},
+{
+"src": "ağ hatası",
+"kind": "exact",
+"file": "web/js/api.js"
+},
+{
+"src": "yükleme hatası",
+"kind": "exact",
+"file": "web/js/api.js"
+},
+{
+"src": "1 · Akış ve hedef y+",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "2 · Katman yığını",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "3 · snappyHexMeshDict'e uygula",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Akış tipi",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Ardışık katman kalınlık oranı. 1.1–1.25 önerilir; 1.3 üstü çözüm kalitesini düşürür.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Biliniyorsa doğrudan ilk hücre kalınlığını girin; diğer her şey buna göre hesaplanır.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Boyut modu",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Boş bırakılırsa tahmini sınır tabaka kalınlığı δ kullanılır.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Duvar fonksiyonu (y+ ≈ 50)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Duvar yaması yok (y+ hesaplanmadı).",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Duvar yönü ve ilk hücre kalınlığı girin. İlk hücre için y+ tasarımcısını kullanabilirsiniz (Δy₁).",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Düşük-Re (y+ ≈ 1)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Dış akış (düz levha korelasyonu)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Dış akışta gövde boyu (akış yönünde), iç akışta boru çapı / kanal yüksekliği.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Genişleme oranı r",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Genişleme oranı {0} yüksek (> 1.3): katmanlar arası ani büyüme çözüm doğruluğunu düşürür.",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Genişleme r",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Genişleme ≈ 1: katmanlar eşit kalınlıkta, hücre sayısı gereksiz artabilir.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Geçiş Δs / son katman",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Geçişe göre: son katman ≈ 0.4·Δs (snappy için önerilen)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Giriş sınır koşulunda uniform hız varsa o kullanılır; yoksa buraya girdiğiniz değer vakaya kaydedilir ve mesh sonrası raporda da kullanılır.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Göreli (relativeSizes true, ÷Δs)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Göreli (÷Δs)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Göreli mod için yüzey hücre boyutu Δs gerekli",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Her y+ (Spalding, ≈ 5)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Hesaplanıyor…",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Kademelendirmeyi uygula",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Katman sayısı N",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Katman sayısı ver → toplam kalınlığı hesapla",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Katmanlar BL'nin %{0}'ini kapsıyor; düşük-Re yaklaşımında BL'nin tamamını (T ≥ δ) kapsamak idealdir.",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Katmanların bittiği yerdeki çekirdek hücre: arka plan hücresi / 2^(yüzey min seviyesi). Geçişin yumuşaklığını ve göreli boyutları bulmak için kullanılır.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Mesh hazır: {0} hücre",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Mesh yok.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Mesh'te \"wall\" tipli yama yok — y+ yalnızca duvarlarda tanımlıdır.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Mesh'te \"wall\" tipli yama yok.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Mutlak (relativeSizes false) — y+ için önerilen",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Pozitif bir hız girin (m/s)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Referans hız U",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Referans hız U (y+ tahmini için)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Son (en dış) katmanın çekirdek hücreye oranı. snappy pratikte 0.3–0.6 aralığında güvenilir katman üretir; 1/r tam yumuşak geçiş verir ama çok kalın yığın ister.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Son katman çekirdek hücreden kalın (oran {0}): snappy katmanları sıkıştırır/atar. N'yi azaltın.",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Son katman çekirdek hücreden {0}× ince: ani geçiş. Katman sayısını/r'yi artırın ya da yüzey seviyesini yükseltin.",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Tahmin: U = {0} m/s{1}, ν = {2} m²/s; gövdeler için düz levha, alanı boydan boya geçen duvarlar için kanal korelasyonu. Gerçek y+ çözümden sonra Kalite sekmesinde ölçülür.",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Tahmin: U={0} m/s, ν={1} m²/s, {2} düz levha korelasyonu (duvar boyu ile Re).",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Tasarımcıya al",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Toplam kalınlık",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Toplam kalınlık + katman sayısı → genişleme oranını hesapla",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Toplam kalınlık T",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Toplam kalınlık ver (ör. δ) → katman sayısını hesapla",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Toplam kalınlık Δs'nin {0} katı: snappy bu kadar kalın katmanı genelde oluşturamaz (kapsama düşer).",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Türbülanslı: Cf = 0.026/Re^(1/7)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Türbülanslı: Schlichting",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Vakadan referans değer okunamadı — elle girin.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Yüzey hücre boyutu Δs",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Yüzey seviyesi",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "blockMeshDict yok",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "boş = δ",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "controlDict application yok",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "duvar: {0} maks",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "duvar: {0} min",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "dış akış",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "iki duvar (simetrik)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "ilk hücre Δ₁ [m]",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "iç akış",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "kOmegaSST / Spalart-Allmaras ile viskoz alt tabakayı çözmek için",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "kanal duvarı",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "katman kalınlıkları (1 → {0}){1}",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "kullanıcı girişi",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "nutUSpaldingWallFunction tüm y+ aralığında geçerlidir",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "r={0} > {1}: {2} hücre sayısı {3} önerilir",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "r={0} > {1}: {2} yönünde {3} hücre önerilir",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "son hücre {0} m, hücre oranı r={1} → simpleGrading {2}",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "y (hücre merkezi)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "y+ 5–30 tampon bölgede: duvar fonksiyonu olarak nutUSpaldingWallFunction kullanın.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "y+ girilirse ilk katman hesaplanır; ilk katman girilirse y+ hesaplanır (iki yönlü).",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "y+ hesaplanamadı — Teşhis paneline bakın",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "y+ hesaplandı; yalnızca duvarlar y+ ile renklendirildi (diğer yamalar sahne ağacından açılabilir)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "y+ ort. (min–maks)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "y+ tahmini için referans hız gerekli: 0/U içinde henüz giriş hızı yok. Aşağıya akış hızını girin (sınır koşulları tanımlanınca oradaki değer kullanılır).",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "y+ ölç (son zaman)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "y+ ölçülen (min/ort/maks)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "y+: giriş hızı bilinmiyor — Mesh panelinde U girerek hesaplayın. Δy₁ ort:",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "{0} (seviye {1} → {2} m)",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "{0} hücre",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "{0} hücre, merkezde {1} m, hücre oranı r={2} → {3}",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "{0} katman çok fazla (hücre sayısı ve snappy süresi). r'yi artırın ya da hedef y+'yı yeniden düşünün.",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "{0} yönü",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "·  sağdaki: çekirdek hücre Δs",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "· {0} yama",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Çözücüyü -postProcess -func yPlus ile son zamanda çalıştırır",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Ölçülen y+ eski mesh'e ait; yeni mesh ile çözüp tekrar ölçün.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Ölçülen: {0}{1}",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "çekirdek hücre Δs = {0} m",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "ölçülen {0} ({1}–{2})",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "ör. 2e-5",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "örn. 10",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "İlk katman",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "İlk katman Δs'nin {0} katı: snappy için çok ince; katman kapsaması düşebilir. relativeSizes false + yüzey seviyesini 1 artırmak yardımcı olur.",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "İlk katman Δy₁",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "İç akış (boru/kanal, L = çap/yükseklik)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Δy₁ min–maks",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Δy₁ ort.",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "— ESKİ (mesh bu ölçümden sonra değişti)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "… ve {0} duvar daha (Mesh → Kalite)",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "…ya da ilk katman Δy₁",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "\"{0}\" boş (hesaplanamadı ya da geometrisi yok)",
+"kind": "pattern",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "\"{0}\" hedefle kesişmiyor: kesişim boş",
+"kind": "pattern",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "\"{0}\" hedefle kesişmiyor: çıkarma etkisiz",
+"kind": "pattern",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Birleştir (∪)",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Hedef boş olduğundan \"{0}\" işlenemedi",
+"kind": "pattern",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Hepsi (aksi belirtilmedikçe)",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Kesiştir (∩)",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Profil en az 3 nokta olmalı",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Profil çekme",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "STL içe aktarma",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "STL yüklenmedi: {0}",
+"kind": "pattern",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Sonuç boş",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Sonuç boş: gövdeler tamamen birbirini siliyor",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Tüm yan yüzler (grup)",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "başlangıç kapağı",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "bitiş kapağı",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "döngüsel referans",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "dış yüzey",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "eğik yüz",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "giriş ucu",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "iç yüzey",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "x maks",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "y maks",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "yan yüzey",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "z maks (üst)",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Çıkar (−)",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "çıkış ucu",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "üst kapak",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "(+{0} başka kodlu girdide)",
+"kind": "pattern",
+"file": "web/js/coded.js"
+},
+{
+"src": "(T) veya (h) veya (U)",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Ad (dynamicCode kütüphane adı)",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Aynı kodu Derleyici → Yeni proje (sınır koşulu ya da fonksiyon nesnesi) ile derleyip kullanabilirsiniz;",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Ayrıntı günlükte:",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Başlangıç şablonu",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Bu sürümde güvenlik denetimi her kullanıcıyı \"yönetici\" sayar ve codedFixedValue / coded / codedSource girdilerini reddeder.",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Bu tür için şablon yok",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Derleme başarısız.",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Derlendi — kod hatasız. Çözücü bu derlenmiş kütüphaneyi yeniden kullanır.",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Kaydet ve derlemeyi dene",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Kaynak eklenecek denklemin alanı; vektör kaynak için (U).",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Kod derlendi,",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Kod kaydedildi",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Oluştur ve düzenle",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "OpenFOAM kodu derliyor… (ilk derleme 15-40 s sürebilir; kod değişmedikçe tekrar derlenmez)",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "OpenFOAM'un Windows sürümü kodlu girdileri çalıştırmıyor.",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Yeni kodlu fonksiyon nesnesi",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Yeni kodlu kaynak (fvOption)",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Yeni kodlu sınır koşulu",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "ama deneme çalıştırması durdu (çalışma zamanı hatası):",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "başka girdi: {0} → {1}",
+"kind": "pattern",
+"file": "web/js/coded.js"
+},
+{
+"src": "cellZone (boş = tüm hacim)",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "derleme seç.",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "kodlu girdiler WSL modunda (myFoam.ini: mode=wsl) da çalışır.",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "{0} derleme hatası",
+"kind": "pattern",
+"file": "web/js/coded.js"
+},
+{
+"src": "· ad: {0}",
+"kind": "pattern",
+"file": "web/js/coded.js"
+},
+{
+"src": "Çözücü -dry-run ile bir adım çalıştırılıyor (kod derlenir)…",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": "Şablon ekle",
+"kind": "exact",
+"file": "web/js/coded.js"
+},
+{
+"src": ".ed-tip",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "<div class=\"ed-tip-item ed-tip-{0}\"><span class=\"ed-tip-sev\">{1}</span>{2}</div>",
+"kind": "pattern",
+"file": "web/js/editor.js"
+},
+{
+"src": "'{0}': sayı bekleniyor",
+"kind": "pattern",
+"file": "web/js/forms.js"
+},
+{
+"src": "Basit giriş",
+"kind": "exact",
+"file": "web/js/forms.js"
+},
+{
+"src": "Ham giriş ($internalField, nonuniform, ...)",
+"kind": "exact",
+"file": "web/js/forms.js"
+},
+{
+"src": "Sayı bekleniyor",
+"kind": "exact",
+"file": "web/js/forms.js"
+},
+{
+"src": "varsayılan ({0})",
+"kind": "pattern",
+"file": "web/js/forms.js"
+},
+{
+"src": ".sec",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Ayarlar kaydedildi",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Bu işi teşhis et",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Bu yazılım OpenCFD Limited tarafından onaylanmamış veya desteklenmemiştir. OpenCFD Limited, OpenFOAM yazılımının üreticisi ve dağıtıcısı (www.openfoam.com) ile OPENFOAM® ve OpenCFD® ticari markalarının sahibidir.",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Bölgeler & İşlemler",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Dağıtım: {0} · Vaka klasörü Windows'ta:",
+"kind": "pattern",
+"file": "web/js/main.js"
+},
+{
+"src": "Durdur (yaz ve dur)",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Durduruldu: {0}",
+"kind": "pattern",
+"file": "web/js/main.js"
+},
+{
+"src": "Fizik & Model",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Hücre sayısı",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Kapalıyken (varsayılan) ön kontrol ve sınır koşulu uyarıları yalnızca bildirilir; çalıştırma durdurulmaz.",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Konsolu küçült/büyüt",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Kontrol & FO",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Kurulumu çalıştırmadan denetle",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "M hücre",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "OpenFOAM ortamı bulunamadı — Ayarlar'dan kurulumu seçin",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "OpenFOAM {0} için web arayüzü · sürüm {1}",
+"kind": "pattern",
+"file": "web/js/main.js"
+},
+{
+"src": "Panel yüklenemedi:",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Salih Said ÇATALBAŞ",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Son işlem",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Sunucu bağlantısı",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Sunucu: myFoam {0} · {1} OpenFOAM uygulaması · {2} çekirdek · MPI: {3}",
+"kind": "pattern",
+"file": "web/js/main.js"
+},
+{
+"src": "Sunucuya bağlanılamadı",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Sınır Koşulları",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Tamamlandı: {0}",
+"kind": "pattern",
+"file": "web/js/main.js"
+},
+{
+"src": "Tüm vakalar / yeni vaka…",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Vaka klasörü (WSL)",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Vaka seçilmedi",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Varsayılan çekirdek sayısı",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Yaz ve durdur",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Yazarın koyduğu bir lisans koşulu yoktur: herkes dilediği gibi indirebilir, kullanabilir, değiştirebilir ve dağıtabilir. Yazılım olduğu gibi, hiçbir garanti olmadan sunulur. Paketteki üçüncü taraf bileşenler (OpenFOAM, Python, MS-MPI, MSYS2/GCC) kendi lisanslarına tabidir.",
+"kind": "exact",
+"file": "web/js/main.js"
+}
+]

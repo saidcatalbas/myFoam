@@ -1,0 +1,15 @@
+{
+"<!doctype html><meta charset=\"utf-8\"><title>myFoam özet raporu</title><style>body{font:14px system-ui;margin:2em}table{border-collapse:collapse;margin:1em 0}td{border:1px solid #bbb;padding:3px 8px;text-align:right}tr:first-child td{font-weight:600;background:#eee}</style>": "<!doctype html><meta charset=\"utf-8\"><title>myFoam summary report</title><style>body{font:14px system-ui;margin:2em}table{border-collapse:collapse;margin:1em 0}td{border:1px solid #bbb;padding:3px 8px;text-align:right}tr:first-child td{font-weight:600;background:#eee}</style>",
+"<h1>myFoam mühendislik özeti</h1><p>Vaka: {0}<br>Zaman: {1}<br>Oluşturulma: {2}</p>{3}": "<h1>myFoam engineering summary</h1><p>Case: {0}<br>Time: {1}<br>Created: {2}</p>{3}",
+"<p>Not: Basınç birimi {0}. Kuvvet ön izlemesi yalnızca basınç kuvvetidir; viskoz kısım OpenFOAM forces sonucundadır.</p>": "<p>Note: pressure unit {0}. The force preview is the pressure force only; the viscous part is in the OpenFOAM forces result.</p>",
+"Hesapla / yenile": "Calculate / refresh",
+"Yazılmış alanlardan (U, p, phi, T, yPlus) hesaplanır; çözücüyü yeniden çalıştırmaya veya fonksiyon nesnesi eklemeye gerek yoktur.": "Calculated from the written fields (U, p, phi, T, yPlus); there is no need to run the solver again or to add a function object.",
+"Göster/gizle": "Show/hide",
+"Alan adı veya regex (ör. p, U, \"(k|omega)\")": "Field name or regex (e.g. p, U, \"(k|omega)\")",
+"Final kopyası oluştur": "Create Final copy",
+"Miras: {0} (üzerine yazılan değerler aşağıda)": "Inherits: {0} (overridden values below)",
+"PCG yalnızca simetrik matrisler (basınç) içindir. Bu alan için PBiCGStab veya smoothSolver kullanın.": "PCG is only for symmetric matrices (pressure). Use PBiCGStab or smoothSolver for this field.",
+"{0} (yakınsama kriteri — tüm alanlar sağlanınca çözüm durur)": "{0} (convergence criterion — the solution stops when all fields meet it)",
+"Hide": "Hide",
+"Show": "Show"
+}

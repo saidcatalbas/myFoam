@@ -424,7 +424,7 @@ export function meshReportCard(rep, o = {}) {
   const root = h('div.stack.yplus-card');
   if (!rep || !rep.exists) { root.appendChild(h('div.muted', 'Mesh yok.')); return root; }
   root.appendChild(h('div.hstack',
-    h('b', `${rep.nCells.toLocaleString('tr')} hücre`), h('span.muted', `· ${rep.nPatches} yama`),
+    h('b', `${rep.nCells.toLocaleString(mfLocale())} hücre`), h('span.muted', `· ${rep.nPatches} yama`),
     rep.model ? h('span.muted', `· ${rep.model}`) : rep.simulationType === 'laminar' ? h('span.muted', '· laminer') : null));
   if (!rep.walls.length) {
     root.appendChild(h('div.muted', 'Mesh\'te "wall" tipli yama yok — y+ yalnızca duvarlarda tanımlıdır.'));
@@ -467,7 +467,7 @@ export async function announceMeshReport() {
   try { rep = await api.get('meshreport', { case: S.case }); } catch { return null; }
   if (!rep || !rep.exists) return null;
   const walls = rep.walls || [];
-  const parts = [h('b', `Mesh hazır: ${rep.nCells.toLocaleString('tr')} hücre`)];
+  const parts = [h('b', `Mesh hazır: ${rep.nCells.toLocaleString(mfLocale())} hücre`)];
   if (!walls.length) parts.push(h('div', 'Duvar yaması yok (y+ hesaplanmadı).'));
   else if (!rep.U) parts.push(h('div', 'y+: giriş hızı bilinmiyor — Mesh panelinde U girerek hesaplayın. Δy₁ ort: ',
     walls.map((w) => `${w.patch} ${fmt(w.hMean, 3)} m`).join(', ')));

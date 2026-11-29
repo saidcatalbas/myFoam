@@ -969,6 +969,9 @@ function roundRect(ctx, x, y, w, h, r) {
  *  - 'hover'  (hit|null, PointerEvent) — throttled pointer move (only computed while listened to)
  *  - 'camera' (cameraState)            — after a frame in which the camera changed
  */
+// interface language (web/js/i18n.js sets globalThis.mfT)
+const tt = (s) => (globalThis.mfT ? globalThis.mfT(s) : s);
+
 export class Viewer3D {
   /**
    * @param {HTMLElement} container element the viewer fills (resizes with it)
@@ -989,6 +992,8 @@ export class Viewer3D {
    * @param {number} [opts.hoverDelay=50] ms throttle for 'hover'
    */
   constructor(container, opts = {}) {
+    this._onLang = () => this._invalidate && this._invalidate();
+    window.addEventListener('myfoam:lang', this._onLang);
     if (!container || container.nodeType !== 1) throw new TypeError('Viewer3D: container must be an HTMLElement');
     this.container = container;
     this.opts = Object.assign({}, DEFAULT_OPTS, opts);
@@ -2954,7 +2959,7 @@ export class Viewer3D {
       ctx.fillStyle = th.text;
       ctx.textBaseline = 'top';
       ctx.textAlign = 'left';
-      ctx.fillText(L.titleText, L.pad, L.pad);
+      ctx.fillText(tt(L.titleText), L.pad, L.pad);
     }
     const bx = L.w - L.pad - L.barW, by = L.barY;
     if (this._bands > 0) {
@@ -3030,7 +3035,7 @@ export class Viewer3D {
       ctx.stroke();
       if (m.label) {
         ctx.font = `${th.fsSm * s}px ${th.font}`;
-        const tw = ctx.measureText(m.label).width, ph = (th.fsSm + 6) * s, px = x + 10 * s, py = y - ph / 2;
+        const tw = ctx.measureText(tt(m.label)).width, ph = (th.fsSm + 6) * s, px = x + 10 * s, py = y - ph / 2;
         roundRect(ctx, px, py, tw + 12 * s, ph, 4 * s);
         ctx.globalAlpha = 0.92;
         ctx.fillStyle = th.panel;
@@ -3042,7 +3047,7 @@ export class Viewer3D {
         ctx.fillStyle = th.text;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText(m.label, px + 6 * s, y);
+        ctx.fillText(tt(m.label), px + 6 * s, y);
       }
     }
     ctx.restore();
@@ -3691,6 +3696,7 @@ export class Viewer3D {
 
   /** Release all GPU resources, observers and DOM nodes. The instance is unusable afterwards. */
   dispose() {
+    window.removeEventListener('myfoam:lang', this._onLang);
     if (this._disposed) return;
     if (this._raf) cancelAnimationFrame(this._raf);
     this._raf = 0;

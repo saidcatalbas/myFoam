@@ -1,390 +1,472 @@
-# Text of the user manuals (tools/manual/build_manual.py). Inline markup: **bold**, `code`.
-VERSION = "1.5.2"
-DATE = "2026-11-29"
+# Text of the user manuals (tools/manual/build_manual.py).
+# Inline markup: *italic* for interface labels, file names and terms. Block kinds: h1, h2, p, steps, fig, table, refs.
+VERSION = "1.6.0"
 AUTHOR = "Salih Said ÇATALBAŞ"
 CONTACT = "saidcatalbas@gmail.com"
 
 TR = {
     "file": "myFoam-Kilavuz-TR.docx",
+    "shots": "",
     "title": "myFoam Kullanım Kılavuzu",
-    "subtitle": "OpenFOAM v2606 için web arayüzü — Kullanım Kılavuzu",
-    "tagline": "Çizin, mesh'leyin, kurun, çözün, sonuçları inceleyin — tek pencereden.",
-    "version_line": "Sürüm **{v}** · {d}",
-    "license_short": "myFoam'un kendi kodu kamu malıdır (The Unlicense): dilediğiniz gibi kullanabilir, değiştirebilir ve "
-                     "dağıtabilirsiniz. Hiçbir garanti verilmez.",
-    "footer": "Kullanım Kılavuzu",
+    "subtitle": "OpenFOAM v2606 için Web Tabanlı Kullanıcı Arayüzü",
+    "doc_kind": "Kullanım Kılavuzu",
+    "version_line": "Sürüm {v}",
+    "date": "Kasım 2026",
     "toc": "İçindekiler",
-    "toc_hint": "İçindekiler listesi boş görünürse: listeye sağ tıklayın → Alanı Güncelleştir.",
+    "toc_empty": "İçindekiler listesini görmek için bu alana sağ tıklayıp Alanı Güncelleştir komutunu seçiniz.",
     "figure": "Şekil",
+    "table": "Tablo",
     "body": [
-        ("h1", "1. myFoam nedir?"),
-        ("p", "myFoam, açık kaynaklı CFD yazılımı OpenFOAM v2606'yı bir web arayüzünden kullanmanızı sağlar. Geometri "
-              "çizme, mesh oluşturma, fizik ve sınır koşullarını kurma, çözücüyü çalıştırma, sonuçları görselleştirme ve "
-              "hataları bulma adımlarının hepsi aynı pencerededir. Komut satırı ya da sözlük dosyası bilgisi gerekmez; "
-              "isteyen yine de her dosyayı arayüzdeki editörde açıp düzenleyebilir."),
-        ("bullets", [
-            "**Kurulumsuz:** Windows paketinde OpenFOAM, Python, MS-MPI ve derleyici hazır gelir; WSL, yönetici izni ya da "
-            "internet gerekmez.",
-            "**Kayıpsız düzenleme:** formlar sözlüklerde yalnızca değiştirdiğiniz satırı günceller, yorumlarınız kalır; "
-            "her değişiklikten önce dosya yedeklenir.",
-            "**Teşhis motoru:** bir çalıştırma başarısız olursa hata Türkçe açıklanır, ilgili dosya ve satır gösterilir, "
-            "çoğu durumda tek tıkla düzeltilir.",
-            "**Görsel geri bildirim:** sağdaki 3B görünüm her adımda geometriyi, mesh'i ya da sonucu gösterir.",
-        ]),
-        ("h2", "Sistem gereksinimleri"),
-        ("table", [
-            ["", "En az", "Önerilen"],
-            ["İşletim sistemi", "Windows 10 64 bit", "Windows 11 64 bit"],
-            ["Bellek (RAM)", "8 GB", "16 GB ve üstü (1 milyon hücre ≈ 1–2 GB)"],
-            ["İşlemci", "4 çekirdek", "8 çekirdek ve üstü (paralel çözüm)"],
-            ["Disk", "2 GB boş alan", "SSD, vakalar için ek alan"],
-            ["Tarayıcı", "Edge / Chrome (WebGL2)", "Güncel Edge ya da Chrome"],
-        ], [4.2, 5.4, 6.8]),
+        ("h1", "1. Giriş"),
+        ("h2", "1.1 Amaç ve kapsam"),
+        ("p", "myFoam, açık kaynaklı hesaplamalı akışkanlar dinamiği yazılımı OpenFOAM v2606 için geliştirilmiş, web "
+              "tarayıcısında çalışan bir kullanıcı arayüzüdür. Program, bir analizin geometri hazırlığından sonuçların "
+              "değerlendirilmesine kadar uzanan aşamalarını tek bir pencerede toplar: geometri oluşturma, hesaplama ağı "
+              "üretimi, fiziksel modelin ve sınır koşullarının tanımlanması, çözücünün yürütülmesi, sonuçların "
+              "görselleştirilmesi ve hataların incelenmesi. Arayüzün yaptığı her değişiklik OpenFOAM'ın kendi sözlük "
+              "dosyalarına yazılır; dolayısıyla myFoam ile hazırlanan bir vaka, komut satırından da aynı biçimde "
+              "çalıştırılabilir."),
+        ("p", "Bu kılavuz, programın kurulumunu ve temel kullanımını, araç gövdesi etrafındaki üç boyutlu dış akışı "
+              "konu alan bir örnek üzerinden anlatmaktadır. Okuyucunun sonlu hacimler yönteminin ve OpenFOAM vaka "
+              "yapısının temel kavramlarına aşina olduğu varsayılmıştır. OpenFOAM'ın kendisine ilişkin ayrıntılar için "
+              "kaynakçada verilen kullanıcı kılavuzuna başvurulmalıdır (OpenCFD, 2026)."),
+        ("h2", "1.2 Sistem gereksinimleri"),
+        ("p", "Windows paketi, OpenFOAM'ın resmî Windows derlemesini, gömülü bir Python yorumlayıcısını, paralel "
+              "hesaplama için Microsoft MPI kütüphanesini ve kullanıcı kodunun derlenmesi için MSYS2/GCC araçlarını "
+              "içerir. Bu nedenle ayrıca bir kurulum, yönetici izni ya da internet bağlantısı gerekmez. Önerilen donanım "
+              "Tablo 1'de verilmiştir. Kaynak koddan çalıştırıldığında program, OpenFOAM v2606 kurulu bir Linux "
+              "sisteminde ya da WSL ortamında da kullanılabilir."),
+        ("table", "Önerilen sistem özellikleri", [
+            ["Bileşen", "En az", "Önerilen"],
+            ["İşletim sistemi", "Windows 10, 64 bit", "Windows 11, 64 bit"],
+            ["Bellek", "8 GB", "16 GB ve üzeri"],
+            ["İşlemci", "4 çekirdek", "8 çekirdek ve üzeri"],
+            ["Disk alanı", "2 GB", "SSD üzerinde ek vaka alanı"],
+            ["Tarayıcı", "WebGL2 destekli Edge veya Chrome", "Güncel Edge veya Chrome"],
+        ], [4.0, 5.5, 6.5]),
+        ("p", "Bellek gereksinimi büyük ölçüde hücre sayısına bağlıdır. Bir milyon hücrelik bir hesaplama ağı için "
+              "yaklaşık 1–2 GB bellek ayrılması gerektiği kabul edilebilir."),
+        ("h2", "1.3 Yazım kuralları"),
+        ("p", "Metinde arayüzdeki düğme, panel ve alan adları ile dosya adları eğik yazı ile gösterilmiştir (örneğin "
+              "*Mesh oluştur* düğmesi, *system/controlDict* dosyası). Ekran görüntüleri arayüzün Türkçe sürümünden "
+              "alınmıştır."),
 
-        ("h1", "2. Kurulum ve ilk açılış"),
+        ("h1", "2. Kurulum ve ilk çalıştırma"),
+        ("p", "Program, *myFoam-1.6.0-windows.zip* adlı tek bir arşiv olarak dağıtılır. Kurulum aşağıdaki adımlardan "
+              "oluşur:"),
         ("steps", [
-            "`myFoam-1.5.2-windows.zip` dosyasını indirin ve istediğiniz bir klasöre açın. Yolunda boşluk olmayan bir klasör "
-            "(ör. `C:\\myFoam`) kendi kodunuzu derlerken sorun çıkarmaz.",
-            "Klasördeki `myFoam.exe` dosyasına çift tıklayın. Windows \"bilinmeyen yayımcı\" uyarısı gösterirse **Ek bilgi → "
-            "Yine de çalıştır** deyin (exe kod imzalı değildir).",
-            "İlk açılış, Windows Defender dosyaları ilk kez taradığı için 30–60 saniye sürebilir; sonraki açılışlar birkaç "
-            "saniyedir. Arayüz kendi penceresinde açılır.",
-            "Saatin yanındaki myFoam simgesi (tepsi simgesi) arayüzü yeniden açar, günlüğü gösterir ve programı kapatır.",
+            "Arşiv, yolunda boşluk bulunmayan bir klasöre (örneğin *C:\\myFoam*) açılır. Boşluk içermeyen bir yol, "
+            "kullanıcı kodunun derlenmesi sırasında oluşabilecek sorunları önler.",
+            "Klasördeki *myFoam.exe* çalıştırılır. Dosya kod imzalı olmadığından Windows bir uyarı gösterebilir; bu "
+            "durumda *Ek bilgi* ve ardından *Yine de çalıştır* seçilir.",
+            "İlk açılışta Windows Defender paket içeriğini taradığı için başlatma 30–60 saniye sürebilir. Sonraki "
+            "açılışlar birkaç saniye içinde tamamlanır ve arayüz kendi penceresinde açılır.",
         ]),
-        ("note", "**Verileriniz nerede?** Vakalar `%USERPROFILE%\\myFoam\\cases`, ayarlar `%USERPROFILE%\\.myfoam` "
-                 "klasöründedir. Programı kaldırmak için klasörü silmeniz yeterlidir; vakalarınız silinmez."),
+        ("p", "Vakalar *%USERPROFILE%\\myFoam\\cases*, program ayarları ise *%USERPROFILE%\\.myfoam* klasöründe saklanır. "
+              "Programı kaldırmak için kurulum klasörünü silmek yeterlidir; vaka klasörleri bu işlemden etkilenmez. "
+              "Sunucu yalnızca yerel bilgisayardan (127.0.0.1) erişilebilir; başka bir bilgisayar ya da bir web sitesi "
+              "programa komut gönderemez."),
 
-        ("h1", "3. Arayüz"),
-        ("p", "Ekran dört bölümden oluşur. **Sol menü** iş akışının adımlarını sırayla listeler (Hazırlık → Kurulum → "
-              "Sayısal → Çözüm → Son işlem → Araçlar); adımın yanındaki renkli nokta durumunu gösterir (yeşil: hazır, "
-              "turuncu: uyarı, kırmızı: hata). **Orta bölüm** seçili adımın formlarıdır. **Sağdaki 3B görünüm** fareyle "
-              "döndürülür (sol tuş), kaydırılır (sağ tuş) ve yakınlaştırılır (tekerlek); `F` tuşu görünümü sığdırır. "
-              "**Alttaki konsol** çalışan işin çıktısını canlı gösterir."),
-        ("bullets", [
-            "Üst çubukta açık vaka, çözücü, hücre sayısı ve zaman adımları; sağda **Ön kontrol** ve **Çalıştır** düğmeleri "
-            "bulunur.",
-            "3B görünümün araç çubuğunda yön görünümleri (+X, −Y, İzo…), gösterim modu, renk haritası, kırpma düzlemi ve "
-            "ekran görüntüsü vardır. **Sahne** listesinden nesneleri gizleyip gösterebilirsiniz.",
-            "Her alanın yanındaki **?** işareti o ayarın ne işe yaradığını açıklar.",
-        ]),
+        ("h1", "3. Arayüzün düzeni"),
+        ("p", "Ana pencere dört bölgeden oluşur. Sol kenardaki menü, bir analizin aşamalarını uygulanma sırasına göre "
+              "listeler: hazırlık (vaka, CAD, geometri, mesh, bölgeler), kurulum (fizik, sınır ve başlangıç koşulları), "
+              "sayısal ayarlar (şemalar, çözüm ayarları, kontrol), çözüm, son işlem ve araçlar. Her adımın yanındaki "
+              "işaret, o adımın durumunu belirtir: hazır, uyarı içeren ya da hatalı. Ortadaki bölümde seçilen adıma ait "
+              "formlar yer alır. Sağdaki üç boyutlu görünüm farenin sol tuşuyla döndürülür, sağ tuşuyla kaydırılır ve "
+              "tekerlekle yakınlaştırılır; *F* tuşu görünümü sahnedeki nesnelere sığdırır. Alttaki konsol, çalışan "
+              "işlerin çıktısını eş zamanlı olarak gösterir."),
+        ("p", "Üst çubukta açık vakanın adı, seçili çözücü, hücre sayısı ve kayıtlı zaman adımları görüntülenir. Aynı "
+              "çubuktaki *Ön kontrol* düğmesi kurulumu çözücüyü çalıştırmadan denetler; *Çalıştır* düğmesi ise çözüm "
+              "paneline geçer. Çubuğun sağındaki *EN* düğmesi arayüzü İngilizceye çevirir; düğme bu durumda *TR* "
+              "olarak görünür ve yeniden Türkçeye dönmek için kullanılır. Dil seçimi sonraki açılışlar için saklanır."),
+        ("p", "Formlardaki girdiler, OpenFOAM sözlüklerinde yalnızca ilgili satırı değiştirir. Dosyadaki açıklamalar, "
+              "*#include* yönergeleri ve makro tanımları korunur ve her değişiklikten önce dosyanın bir yedeği alınır. "
+              "Önceki sürümlere *Dosyalar* panelindeki *Geçmiş* bölümünden ulaşılabilir."),
 
-        ("h1", "4. Örnek: bir araç gövdesinin etrafındaki akış"),
-        ("p", "Bu bölümde, otomotiv aerodinamiğinde sık kullanılan bir test gövdesine benzeyen basit bir araç modelinin "
-              "etrafındaki akışı baştan sona kuracağız: 40 m/s hava, kOmegaSST türbülans modeli, yaklaşık 850 bin hücre."),
-        ("h2", "4.1 Vaka oluşturma"),
-        ("steps", [
-            "Sol menüden **Vaka** paneline gidin ve **Yeni vaka**'ya tıklayın.",
-            "Ad olarak `ahmed` yazın, çözücü olarak **simpleFoam** (sıkıştırılamaz, kararlı) ve türbülans modeli olarak "
-            "**kOmegaSST** seçin.",
-            "**Oluştur** dediğinizde `system`, `constant` ve `0` klasörleri hazır şablonlarla yazılır.",
-        ]),
-        ("h2", "4.2 Geometri: CAD paneli"),
-        ("p", "Harici bir CAD programına gerek yoktur. **CAD** panelinde **Profil çek** ile gövdenin yan profilini "
-              "(x–y noktaları) girin ve genişlik kadar çekin. Ardından gövdeyi seçip **Akış alanı…** ile çevresine bir "
-              "rüzgar tüneli kutusu ekleyin: myFoam kutudan gövdeyi çıkarır ve yüzleri hazır adlandırır (`inlet`, "
-              "`outlet`, `sides`, gövdenin kendi adı)."),
-        ("img", "01-cad.png", "CAD paneli — tünel içindeki gövde ve yüz adları (yamalar)"),
-        ("bullets", [
-            "**Sınırlar** bölümünde **Yüz seçerek adlandır**'a basıp 3B görünümde yüzlere tıklayarak ad verebilirsiniz. "
-            "Aynı adı taşıyan yüzler tek bir mesh yaması olur.",
-            "Bu örnekte zemin yüzüne `ground` adı verildi; böylece gövde zeminin hemen üstünde durur.",
-            "**triSurface'e kaydet** modeli kapalı bir STL olarak `constant/triSurface` klasörüne yazar.",
-        ]),
-        ("h2", "4.3 Mesh: snappyHexMesh sihirbazı"),
-        ("p", "**Mesh → snappyHexMesh** sekmesindeki sihirbaz, STL'yi tanır ve iç akış (akış alanı) olarak mesh'ler. "
-              "Arka plan kutusunu (blockMesh) kendisi yazar ve akışkan bölgesinin içinde bir `locationInMesh` noktası seçer. "
-              "Noktayı 3B görünümde bir yüzeye tıklayarak da koyabilirsiniz."),
-        ("img", "02-snappy-wizard.png", "snappyHexMesh sihirbazı — tahmini hücre sayısı, y+ tablosu ve mesh sonrası denetim"),
-        ("steps", [
-            "**Yüzey seviyesi**'ni `(4 5)`, **Kenar seviyesi**'ni `6` yapın.",
-            "**Hedef y+** için *y+ ≈ 30 (duvar fonksiyonu)* seçin, akış hızına `40`, referans uzunluğa `1.044` yazın. "
-            "İlk katman kalınlığı korelasyondan hesaplanır.",
-            "Sihirbaz, çalıştırmadan önce tahmini hücre sayısını gösterir (burada ~600 bin). **Oluştur** ve ardından "
-            "**Paralel** açıkken **Mesh oluştur**'a basın.",
-        ]),
-        ("p", "Mesh bittiğinde her duvarın ilk hücre kalınlığı ve tahmini y+ değeri panelin üstünde listelenir; "
-              "**Kalite** sekmesi checkMesh raporunu ve hatalı hücreleri gösterir."),
-        ("img", "03-mesh-yplus.png", "Mesh kalitesi ve gövde üzerindeki yüzey mesh'i"),
-        ("h2", "4.4 Fizik ve sınır koşulları"),
-        ("p", "**Sınır Koşulları** panelinde **Rolleri otomatik ata** her yamaya bir rol verir: `inlet` hız girişi, "
-              "`outlet` basınç çıkışı, `sides` kaymalı duvar, `ground` ve `ahmed` duvar. Rol, o yamadaki bütün alanların "
-              "(U, p, k, omega, nut) koşullarını birlikte üretir."),
-        ("img", "04-boundary.png", "Sınır koşulları — rol atama ve alan bazında koşullar"),
-        ("steps", [
-            "Listeden `inlet` yamasını seçin, hız vektörüne `40 0 0`, türbülans yoğunluğuna `0.01` yazıp **Rolü uygula**'ya "
-            "basın.",
-            "**Başlangıç** panelinde iç alanı girişle aynı yapın (U = 40 m/s, k ve omega türbülans hesaplayıcıdan).",
-            "Sağ üstteki **Ön kontrol** düğmesi kurulumu çalıştırmadan denetler; eksik bir şema ya da uyumsuz bir koşul varsa "
-            "Teşhis panelinde gösterir.",
-        ]),
-        ("h2", "4.5 Çalıştırma"),
-        ("p", "**Çalıştır** paneli vakanın durumuna göre adımları önerir. Bu örnekte potentialFoam (başlangıç alanı) ve "
-              "simpleFoam seçildi, **Paralel çalıştır** açıldı ve işlemci sayısı 8 yapıldı. myFoam mesh'i kendisi ayrıştırır "
-              "(decomposePar) ve bitince birleştirir (reconstructPar)."),
-        ("img", "05-run.png", "Canlı izleme — residual grafiği, Cd/Cl takibi ve yakınsama durumu"),
-        ("bullets", [
-            "**Yaz ve durdur** çözümü güvenle durdurur ve o anki sonucu yazar; **Öldür** hemen keser.",
-            "İzlenen büyüklükler (Cd, Cl) oturduğunda yeşil *oturdu* etiketi görünür.",
-            "Kalan süre ve ilerleme çubuğu controlDict'teki bitiş zamanına göre hesaplanır.",
-        ]),
-        ("h2", "4.6 Sonuçlar"),
-        ("p", "**Sonuçlar** paneli açıldığında 3B görünüm boştur; neyi göreceğinizi üstteki **Görünüm** seçimiyle "
-              "belirlersiniz: **Mesh** (yüzeyler ve hücre kenarları) ya da **Sonuç (alan)** (seçili alanla renklendirilmiş "
-              "yüzeyler). Alan listesinden U, p, k gibi bir alan seçmek de görünümü Sonuç'a geçirir."),
-        ("img", "06-results.png", "Orta düzlemde hız büyüklüğü — eğik arka yüzde akış ayrılması ve iz bölgesi"),
-        ("bullets", [
-            "**Kesit:** düzlem, hücre (crinkle) ya da kırpma; konum kaydırıcısıyla canlı taşınır.",
-            "**Vektör okları:** kesit düzleminde ya da tüm hacimde.",
-            "**OpenFOAM son işlem:** akım çizgileri ve eş-yüzeyler OpenFOAM'ın kendi fonksiyonlarıyla hesaplanır; akım "
-            "çizgisi başlangıç çizgisi 3B'de seçilebilir.",
-            "**Analiz:** min/maks konumu, noktada değer (prob), iki nokta arasında çizgi grafiği.",
-        ]),
-        ("img", "07-streamlines.png", "Gövde etrafındaki akım çizgileri (hıza göre renkli)"),
-        ("p", "**Mühendislik özeti** çözücüyü yeniden çalıştırmadan yazılmış alanlardan hesaplanır: yama başına debi ve "
-              "giren/çıkan dengesi, basınç düşümü, duvar başına y+ ve sürükleme/kaldırma katsayıları (Cd, Cl). Sonuçlar CSV "
-              "ya da HTML rapor olarak indirilebilir. **Grafikler** paneli postProcessing tablolarını (ör. forceCoeffs) çizer."),
-        ("img", "08-engineering.png", "Mühendislik özeti — debi dengesi, basınç düşümü, y+ ve Cd/Cl; gövde üzerinde basınç"),
+        ("h1", "4. Örnek uygulama: Ahmed gövdesi etrafında akış"),
+        ("h2", "4.1 Problemin tanımı"),
+        ("p", "Ahmed gövdesi, taşıt aerodinamiğinde iz bölgesi yapısını ve arka yüz eğiminin sürükleme kuvvetine "
+              "etkisini incelemek için yaygın olarak kullanılan basitleştirilmiş bir araç modelidir (Ahmed vd., 1984). "
+              "Bu bölümde boyu 1,044 m, genişliği 0,389 m ve yüksekliği 0,288 m olan, ön köşeleri 0,1 m yarıçapla "
+              "yuvarlatılmış ve arka üst yüzü 25° eğimli bir gövde ele alınmıştır. Gövde zeminden 0,05 m yukarıdadır; "
+              "orijinal deney modelindeki taşıyıcı ayaklar sadelik için modele eklenmemiştir."),
+        ("p", "Serbest akış hızı, Lienhart ve Becker (2003) deneylerinde olduğu gibi 40 m/s alınmıştır. Havanın "
+              "kinematik viskozitesi 1,5 × 10⁻⁵ m²/s kabul edildiğinde, gövde boyuna dayalı Reynolds sayısı yaklaşık "
+              "2,8 × 10⁶ olur. Akış sıkıştırılamaz ve zamandan bağımsız kabul edilmiş, türbülans k-ω SST modeliyle "
+              "(Menter, 1994) ve duvar fonksiyonları kullanılarak modellenmiştir. Hesaplamada OpenFOAM'ın *simpleFoam* "
+              "çözücüsü kullanılmıştır."),
+        ("h2", "4.2 Vakanın oluşturulması"),
+        ("p", "Yeni bir vaka *Vaka* panelindeki *Yeni vaka* komutuyla oluşturulur. Vakaya *ahmed* adı verilir, çözücü "
+              "olarak *simpleFoam*, türbülans modeli olarak *kOmegaSST* seçilir. Program bu seçimlere uygun *system*, "
+              "*constant* ve *0* klasörlerini hazır şablonlardan oluşturur."),
+        ("h2", "4.3 Geometrinin hazırlanması"),
+        ("p", "Gövde, *CAD* panelinde parametrik olarak çizilmiştir. Yan profil, köşe noktaları x–y düzleminde verilerek "
+              "*Profil çek* komutuyla tanımlanmış ve gövde genişliği kadar çekilmiştir. Ardından gövdenin çevresine "
+              "uzunluğu 7,3 m, genişliği 2,4 m ve yüksekliği 1,15 m olan bir rüzgâr tüneli kutusu yerleştirilmiş ve "
+              "gövde bu kutudan çıkarılmıştır. Bu işlem, hesaplama ağının üretileceği akış hacmini doğrudan verir. "
+              "Gövde ön alanının tünel kesitine oranı yaklaşık %4'tür."),
+        ("fig", "01-cad.png", "CAD panelinde tünel içindeki gövde ve yüzlere verilen yama adları."),
+        ("p", "Yüzlerin adları, *Sınırlar* bölümündeki *Yüz seçerek adlandır* komutuyla üç boyutlu görünümde yüzlere "
+              "tıklanarak verilir. Aynı adı taşıyan yüzler, hesaplama ağında tek bir yama oluşturur. Bu örnekte giriş "
+              "yüzü *inlet*, çıkış yüzü *outlet*, zemin *ground*, tünelin yan ve üst yüzleri *sides*, gövde yüzeyleri "
+              "ise *ahmed* olarak adlandırılmıştır. *triSurface'e kaydet* komutu modeli kapalı ve çok bölgeli bir STL "
+              "dosyası olarak *constant/triSurface* klasörüne yazar."),
+        ("h2", "4.4 Hesaplama ağının oluşturulması"),
+        ("p", "Hesaplama ağı *snappyHexMesh* ile üretilmiştir. *Mesh* panelindeki sihirbaz, giriş ve çıkış yüzleri "
+              "bulunan kapalı bir STL dosyasını iç akış hacmi olarak tanır, arka plan kutusunu (*blockMeshDict*) yazar ve "
+              "akışkan bölgesinin içinde bir *locationInMesh* noktası belirler. Gövde yüzeyleri için inceltme seviyeleri "
+              "4 ve 5, keskin kenarlar için 6 seçilmiştir. Duvar fonksiyonu kullanıldığından ilk hücre kalınlığı, hedef "
+              "y+ değeri 30 olacak biçimde korelasyondan hesaplanmış ve gövde ile zemin üzerine üç sınır tabakası "
+              "eklenmiştir. Sihirbaz, işlem başlamadan önce hücre sayısını tahmin eder; bu örnek için tahmin yaklaşık "
+              "600 bin hücredir."),
+        ("fig", "02-snappy-wizard.png", "snappyHexMesh sihirbazı: tahmini hücre sayısı, duvarlara ait y+ tahmini ve "
+                                        "hesaplama ağı sonrası denetim."),
+        ("p", "Hesaplama ağı sekiz işlemcide paralel olarak yaklaşık dört dakikada üretilmiştir. Ortaya çıkan ağın "
+              "özellikleri Tablo 2'de, gövde üzerindeki yüzey ağı ise Şekil 3'te gösterilmiştir. *checkMesh* tüm "
+              "denetimlerden geçmiştir."),
+        ("table", "Hesaplama ağının özellikleri", [
+            ["Özellik", "Değer"],
+            ["Hücre sayısı", "844 822"],
+            ["Altı yüzlü / prizma / çok yüzlü hücre", "780 262 / 1 474 / 63 070"],
+            ["En büyük ortogonal olmama açısı", "64,7°"],
+            ["Ortalama ortogonal olmama açısı", "7,4°"],
+            ["En büyük çarpıklık", "2,39"],
+            ["Gövde üzerindeki ortalama ilk hücre kalınlığı", "3,2 mm"],
+        ], [9.5, 6.5]),
+        ("fig", "03-mesh-yplus.png", "Hesaplama ağının kalite raporu ve gövde üzerindeki yüzey ağı."),
+        ("h2", "4.5 Fiziksel model ve sınır koşulları"),
+        ("p", "Sınır koşulları, her yamaya bir rol atanarak tanımlanır. Rol, o yamadaki bütün alanların (U, p, k, ω, "
+              "νt) sınır koşullarını birbiriyle tutarlı biçimde üretir. *Sınır Koşulları* panelindeki *Rolleri otomatik "
+              "ata* komutu yama adlarından ve tiplerinden yararlanarak Tablo 3'teki atamayı önermiştir."),
+        ("table", "Yamalara atanan roller", [
+            ["Yama", "Rol", "Hız koşulu"],
+            ["inlet", "Hız girişi", "Sabit hız, 40 m/s"],
+            ["outlet", "Basınç çıkışı", "inletOutlet"],
+            ["sides", "Kaymalı duvar", "slip"],
+            ["ground, ahmed", "Duvar", "noSlip"],
+        ], [4.0, 5.0, 7.0]),
+        ("fig", "04-boundary.png", "Sınır koşulları paneli: yama listesi, rol ataması ve alanlara ait koşullar."),
+        ("p", "Girişte türbülans yoğunluğu %1 alınmış, uzunluk ölçeği giriş kesitinin hidrolik çapının 0,07 katı olarak "
+              "hesaplanmıştır. İç alan başlangıç değerleri giriş koşullarıyla aynı seçilmiştir. Bu ayarların ardından "
+              "*Ön kontrol* komutu ile kurulum denetlenmiş ve bir sonraki bölümde ele alınan eksik şema uyarısı "
+              "dışında bir sorun bulunmamıştır."),
+        ("h2", "4.6 Çözümün yürütülmesi"),
+        ("p", "*Çalıştır* paneli, vakanın durumuna göre uygun adımları önerir. Bu örnekte başlangıç alanını oluşturmak "
+              "için *potentialFoam*, ardından *simpleFoam* seçilmiş ve çözüm sekiz işlemcide paralel olarak "
+              "yürütülmüştür. Program hesaplama ağını *decomposePar* ile ayrıştırır ve çözüm sonunda sonuçları "
+              "*reconstructPar* ile birleştirir. Çözüm boyunca artıklar, Courant sayısı ve sürükleme katsayısı gibi "
+              "izlenen büyüklükler eş zamanlı olarak çizilir (Şekil 5)."),
+        ("fig", "05-run.png", "Çözüm sırasında artıkların ve kuvvet katsayılarının eş zamanlı izlenmesi."),
+        ("p", "Çözüm 400 iterasyon sürdürülmüştür. Hız ve türbülans büyüklüklerinin artıkları başlangıç değerlerine "
+              "göre bir ila iki buçuk mertebe azalmıştır; basınç artığı ise *potentialFoam* ile oluşturulan başlangıç "
+              "alanı sayesinde zaten düşük bir değerden başlamıştır. Sürükleme katsayısı son 50 iterasyonda 0,55'ten "
+              "0,53'e inerek değişmeye devam etmiş, kaldırma katsayısı ise periyodik olarak salınmıştır; bu durum iz bölgesindeki "
+              "zamana bağlı yapıların kararlı çözümle tam olarak bastırılamadığını göstermektedir. Bu nedenle çözüm tam olarak yakınsamış sayılmamalı, nicel "
+              "karşılaştırmalar için daha uzun bir çözüm yürütülmelidir. *Yaz ve durdur* komutu, çözümü güvenli "
+              "biçimde sonlandırarak o anki alanları diske yazar."),
+        ("h2", "4.7 Sonuçların incelenmesi"),
+        ("p", "*Sonuçlar* paneli üç boyutlu görünüm boş olarak açılır. Görüntülenecek içerik paneldeki *Görünüm* "
+              "seçimiyle belirlenir: *Mesh* seçeneği yüzeyleri hücre kenarlarıyla, *Sonuç (alan)* seçeneği ise seçili "
+              "alanla renklendirilmiş yüzeyleri gösterir. Şekil 6'da simetri düzlemindeki hız büyüklüğü verilmiştir. "
+              "Eğik arka yüzde akışın ayrıldığı ve gövdenin arkasında düşük hızlı bir iz bölgesi oluştuğu "
+              "görülmektedir."),
+        ("fig", "06-results.png", "Simetri düzleminde hız büyüklüğü; eğik arka yüzde akış ayrılması ve iz bölgesi."),
+        ("p", "Akım çizgileri ve eş değer yüzeyleri OpenFOAM'ın kendi fonksiyon nesneleriyle hesaplanır. Şekil 7'deki akım "
+              "çizgileri, gövdenin önüne yerleştirilen bir tohum çizgisinden başlatılmıştır; arka köşelerden ayrılan "
+              "ve iz bölgesinde birbirine sarılan iki girdap açıkça izlenebilmektedir."),
+        ("fig", "07-streamlines.png", "Gövde etrafındaki akım çizgileri (hız büyüklüğüne göre renklendirilmiş)."),
+        ("p", "Mühendislik özeti, yazılmış alanlardan çözücüyü yeniden çalıştırmadan hesaplanır. Özet; yamalardan geçen "
+              "debiyi ve giriş–çıkış dengesini, basınç düşümünü, duvar başına y+ değerlerini ve kuvvet katsayılarını "
+              "içerir. Bu örnekte süreklilik hatası %0,006 olarak bulunmuştur. Sürükleme katsayısı yalnızca basınç "
+              "kuvvetinden 0,50, OpenFOAM'ın *forceCoeffs* fonksiyon nesnesiyle viskoz kuvvet de dahil edilerek 0,53 "
+              "olarak hesaplanmıştır."),
+        ("fig", "08-engineering.png", "Mühendislik özeti ve gövde üzerindeki basınç dağılımı."),
+        ("p", "Hesaplanan sürükleme katsayısı, 25° eğimli gövde için deneylerde bildirilen yaklaşık 0,29 değerinin "
+              "(Ahmed vd., 1984) belirgin biçimde üzerindedir. Bu fark beklenmedik değildir; örnek, yöntemin "
+              "gösterilmesi amacıyla görece kaba bir ağ ve kısa bir çözüm süresiyle hazırlanmıştır. Farkın başlıca "
+              "nedenleri; duvar fonksiyonlarının ayrılmış akıştaki sınırlı doğruluğu, zeminin hareketsiz ve kaymaz "
+              "kabul edilmesi, taşıyıcı ayakların modellenmemesi ve iz bölgesinde ağın yeterince inceltilmemesidir. "
+              "Doğrulama amaçlı bir çalışmada ağ bağımsızlığı incelenmeli, iz bölgesi ayrıca inceltilmeli ve deney "
+              "koşullarına uygun zemin koşulu kullanılmalıdır."),
 
-        ("h1", "5. Hata çözme: Teşhis paneli"),
-        ("p", "Bir iş başarısız olursa myFoam logu okur ve **Teşhis** panelinde sorunu açıklar: hangi dosya, hangi satır, "
-              "hangi yama; neden olduğu ve ne yapılması gerektiği. Düzeltme biliniyorsa mavi düğmeyle tek tıkla uygulanır."),
-        ("img", "09-diagnostics.png", "Teşhis — eksik ayrıklaştırma şeması, dosya/satır bilgisi ve tek tık düzeltme"),
-        ("p", "Örnekte potentialFoam, `system/fvSchemes` içinde `div(div(phi,U))` terimi olmadığı için durdu. Teşhis "
-              "satır numarasını ve önerilen girdiyi (`Gauss linear`) gösterdi; düğmeye basınca girdi eklendi ve çözüm yeniden "
-              "başlatıldı."),
-        ("bullets", [
-            "**Ön kontrol**, aynı türden sorunları çalıştırmadan önce yakalar (eksik şema, uyumsuz sınır koşulu, eski "
-            "ayrıştırma…).",
-            "**Log seç…** ile eski bir logu da inceletebilirsiniz.",
-            "Çözüm ıraksarsa (residual patlaması, Courant sayısı) sorunlu bölgenin 3B konumu işaretlenir.",
+        ("h1", "5. Hataların incelenmesi"),
+        ("p", "Bir iş başarısız olduğunda myFoam ilgili log dosyasını okur ve *Teşhis* panelinde sorunun nedenini "
+              "açıklar. Açıklamada sorunun bulunduğu dosya, sözlük yolu, satır numarası ve varsa yama adı yer alır; "
+              "çözümü bilinen durumlarda düzeltme tek bir komutla uygulanabilir. *Ön kontrol*, aynı türden sorunları "
+              "çözücü çalıştırılmadan önce de yakalar."),
+        ("fig", "09-diagnostics.png", "Teşhis paneli: eksik ayrıklaştırma şeması, dosya ve satır bilgisi ile önerilen "
+                                      "düzeltme."),
+        ("p", "Örnek uygulamada *potentialFoam*, basınç alanını hesaplarken *system/fvSchemes* dosyasında "
+              "*div(div(phi,U))* terimi için bir şema bulamadığından durmuştur. Teşhis paneli eksik girdiyi ve "
+              "önerilen değeri (*Gauss linear*) göstermiş, düzeltme uygulandıktan sonra çözüm sorunsuz biçimde "
+              "yeniden başlatılmıştır. Iraksayan çözümlerde, artıkların hızla büyüdüğü ya da Courant sayısının "
+              "yükseldiği bölgenin konumu üç boyutlu görünümde işaretlenir."),
+
+        ("h1", "6. Kullanıcı kodu: derleyici paneli"),
+        ("p", "*Derleyici* paneli, OpenFOAM şablonlarından yeni bir sınır koşulu, fonksiyon nesnesi ya da çözücü "
+              "projesi başlatmayı veya var olan bir çözücüyü kopyalayarak değiştirmeyi sağlar. Kaynak kod panelin "
+              "düzenleyicisinde değiştirilir ve *Derle* komutuyla *wmake* çalıştırılır. Derleyici hataları açıklamalı "
+              "olarak listelenir ve kullanıcının kodundaki ilgili satıra eşlenir. Derlenen kütüphaneler sınır koşulu "
+              "listelerinde kendiliğinden görünür. Bu işlevler Windows üzerinde de çalışır."),
+        ("fig", "10-compiler.png", "Derleyici paneli: yeni bir sınır koşulu projesi ve C++ düzenleyicisi."),
+
+        ("h1", "7. Lisans ve atıf"),
+        ("p", "myFoam'un kendi kaynak kodu kamu malı olarak yayımlanmıştır (The Unlicense). Yazar bu yazılım için bir "
+              "lisans koşulu öne sürmez; yazılım dilendiği gibi indirilebilir, kullanılabilir, değiştirilebilir ve "
+              "dağıtılabilir. Yazılım olduğu gibi, hiçbir garanti verilmeksizin sunulmaktadır ve hesaplama sonuçları "
+              "mühendislik kararlarında kullanılmadan önce doğrulanmalıdır."),
+        ("p", "Windows paketinde yer alan OpenFOAM (GPL v3), Python, numpy, Microsoft MPI ve MSYS2/GCC bileşenleri "
+              "kendi lisanslarına tabidir; lisans metinleri paketteki *lisanslar* klasöründedir. Bu yazılım OpenCFD "
+              "Limited tarafından onaylanmamış veya desteklenmemiştir. OPENFOAM® ve OpenCFD®, OpenFOAM yazılımının "
+              "üreticisi ve dağıtıcısı olan OpenCFD Limited'in ticari markalarıdır."),
+        ("p", f"İletişim: {AUTHOR}, {CONTACT}"),
+
+        ("h1", "Kaynakça"),
+        ("refs", [
+            "Ahmed, S. R., Ramm, G. ve Faltin, G. (1984). Some salient features of the time-averaged ground vehicle "
+            "wake. *SAE Technical Paper 840300*.",
+            "Lienhart, H. ve Becker, S. (2003). Flow and turbulence structure in the wake of a simplified car model. "
+            "*SAE Technical Paper 2003-01-0656*.",
+            "Menter, F. R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications. "
+            "*AIAA Journal*, 32(8), 1598–1605.",
+            "OpenCFD Ltd. (2026). *OpenFOAM User Guide, v2606*. https://www.openfoam.com",
+            "Weller, H. G., Tabor, G., Jasak, H. ve Fureby, C. (1998). A tensorial approach to computational "
+            "continuum mechanics using object-oriented techniques. *Computers in Physics*, 12(6), 620–631.",
         ]),
-
-        ("h1", "6. Derleyici: kendi kodunuz"),
-        ("p", "**Derleyici** panelinde OpenFOAM'ın kendi şablonlarından yeni bir sınır koşulu, fonksiyon nesnesi ya da "
-              "çözücü projesi başlatabilir, var olan bir çözücüyü klonlayabilirsiniz. Kod editörde düzenlenir, **Derle** ile "
-              "wmake çalışır; g++ hataları Türkçe açıklanır ve sizin satırınıza eşlenir. Derlenen kütüphaneler sınır "
-              "koşulu listelerinde otomatik görünür. Bu özellik Windows'ta da çalışır."),
-        ("img", "10-compiler.png", "Derleyici — yeni bir sınır koşulu projesi ve C++ editörü"),
-
-        ("h1", "7. İpuçları ve sık sorulanlar"),
-        ("bullets", [
-            "**Mesh çok mu büyük?** Sihirbazdaki tahmin 2 milyon hücreyi aşıyorsa seviyeyi bir azaltın; hücre sayısı "
-            "4–8 kat düşer.",
-            "**Paralel ne zaman?** Yaklaşık 500 bin hücrenin üstünde paralel çözüm ve paralel mesh kazandırır; küçük "
-            "vakalarda seri daha hızlıdır.",
-            "**Sonuç görünmüyor mu?** Sonuçlar panelinde **Görünüm**'ü *Mesh* ya da *Sonuç (alan)* yapın.",
-            "**Bir ayarı geri almak:** **Dosyalar → Geçmiş** her dosyanın önceki sürümlerini tutar.",
-            "**ParaView'da açmak:** Sonuçlar → Dışa aktar (VTK/EnSight).",
-            "**Güvenlik:** myFoam yalnızca bu bilgisayardan (127.0.0.1) erişilebilir; başka web siteleri onu çağıramaz. "
-            "İnternetten indirdiğiniz vakalardaki kodlu girdiler (`#codeStream`, `coded…`) çalıştırdığınızda kod "
-            "çalıştırır; yalnızca güvendiğiniz vakaları çalıştırın.",
-        ]),
-
-        ("h1", "8. Lisans"),
-        ("p", "myFoam'un kendi kodu **kamu malıdır** (The Unlicense). Yazar bu yazılımı lisanslamaz ve hiçbir koşul "
-              "koymaz: herkes dilediği gibi indirebilir, kullanabilir, değiştirebilir ve dağıtabilir; kaynak belirtmek "
-              "zorunlu değildir. Yazılım olduğu gibi, hiçbir garanti olmadan sunulur; CFD sonuçları önemli kararlardan önce "
-              "doğrulanmalıdır."),
-        ("p", "Windows paketindeki OpenFOAM (GPL v3), Python, numpy, MS-MPI ve MSYS2/GCC kendi lisanslarına tabidir; "
-              "metinleri paketteki `lisanslar` klasöründedir. Bu yazılım OpenCFD Limited tarafından onaylanmamış veya "
-              "desteklenmemiştir. OPENFOAM® ve OpenCFD®, OpenCFD Limited'in ticari markalarıdır."),
-        ("p", f"İletişim: {AUTHOR} — {CONTACT}"),
     ],
 }
 
 EN = {
     "file": "myFoam-Manual-EN.docx",
+    "shots": "en",
     "title": "myFoam User Manual",
-    "subtitle": "A web interface for OpenFOAM v2606 — User Manual",
-    "tagline": "Draw, mesh, set up, solve and review results — from one window.",
-    "version_line": "Version **{v}** · {d}",
-    "license_short": "myFoam's own code is in the public domain (The Unlicense): use, change and share it as you like. "
-                     "No warranty.",
-    "footer": "User Manual",
+    "subtitle": "A Web-Based User Interface for OpenFOAM v2606",
+    "doc_kind": "User Manual",
+    "version_line": "Version {v}",
+    "date": "November 2026",
     "toc": "Contents",
-    "toc_hint": "If the list of contents is empty: right-click it → Update Field.",
+    "toc_empty": "To display the table of contents, right-click here and choose Update Field.",
     "figure": "Figure",
+    "table": "Table",
     "body": [
-        ("h1", "1. What is myFoam?"),
-        ("p", "myFoam lets you use the open-source CFD software OpenFOAM v2606 from a web interface. Drawing the geometry, "
-              "meshing, setting up physics and boundary conditions, running the solver, visualising results and finding "
-              "errors all happen in the same window. You do not need the command line or to know the dictionary files — "
-              "but every file can still be opened and edited in the built-in editor."),
-        ("bullets", [
-            "**No installation:** the Windows package brings OpenFOAM, Python, MS-MPI and a compiler; no WSL, admin rights "
-            "or internet needed.",
-            "**Lossless editing:** forms change only the line you edit in a dictionary and keep your comments; every file "
-            "is backed up before it is changed.",
-            "**Diagnostics engine:** when a run fails, the error is explained, the file and line are shown, and most "
-            "problems can be fixed with one click.",
-            "**Visual feedback:** the 3D view on the right shows the geometry, the mesh or the results at every step.",
-        ]),
-        ("p", "The user interface is in Turkish; this manual names each button the way it appears on screen and gives "
-              "its meaning in English."),
-        ("h2", "System requirements"),
-        ("table", [
-            ["", "Minimum", "Recommended"],
+        ("h1", "1. Introduction"),
+        ("h2", "1.1 Purpose and scope"),
+        ("p", "myFoam is a browser-based user interface for OpenFOAM v2606, the open-source computational fluid dynamics "
+              "software. It brings the stages of an analysis together in a single window, from the preparation of the "
+              "geometry to the evaluation of the results: geometry modelling, mesh generation, the definition of the "
+              "physical model and the boundary conditions, running the solver, visualising the results and examining "
+              "errors. Every change made in the interface is written to OpenFOAM's own dictionary files, so a case "
+              "prepared with myFoam can equally be run from the command line."),
+        ("p", "This manual describes the installation and basic use of the program by means of an example, the "
+              "three-dimensional external flow around a vehicle body. The reader is assumed to be familiar with the "
+              "basic concepts of the finite-volume method and with the structure of an OpenFOAM case. For details of "
+              "OpenFOAM itself, the user guide listed in the references should be consulted (OpenCFD, 2026)."),
+        ("h2", "1.2 System requirements"),
+        ("p", "The Windows package contains the official Windows build of OpenFOAM, an embedded Python interpreter, the "
+              "Microsoft MPI library for parallel computation and the MSYS2/GCC tools for compiling user code. No "
+              "separate installation, administrator rights or internet connection are therefore required. The "
+              "recommended hardware is given in Table 1. When run from the source code, the program can also be used "
+              "on a Linux system or under WSL with OpenFOAM v2606 installed."),
+        ("table", "Recommended system configuration", [
+            ["Component", "Minimum", "Recommended"],
             ["Operating system", "Windows 10, 64-bit", "Windows 11, 64-bit"],
-            ["Memory (RAM)", "8 GB", "16 GB or more (1 million cells ≈ 1–2 GB)"],
-            ["Processor", "4 cores", "8 cores or more (parallel runs)"],
-            ["Disk", "2 GB free", "SSD, extra space for cases"],
-            ["Browser", "Edge / Chrome (WebGL2)", "Current Edge or Chrome"],
-        ], [4.2, 5.4, 6.8]),
+            ["Memory", "8 GB", "16 GB or more"],
+            ["Processor", "4 cores", "8 cores or more"],
+            ["Disk space", "2 GB", "Additional space for cases on an SSD"],
+            ["Browser", "Edge or Chrome with WebGL2", "Current Edge or Chrome"],
+        ], [4.0, 5.5, 6.5]),
+        ("p", "The memory requirement depends mainly on the number of cells. Roughly 1–2 GB of memory should be allowed "
+              "for a mesh of one million cells."),
+        ("h2", "1.3 Conventions"),
+        ("p", "Names of buttons, panels and fields in the interface, as well as file names, are set in italics (for "
+              "example the *Generate mesh* button or the *system/controlDict* file). The screenshots were taken from the "
+              "English version of the interface."),
 
         ("h1", "2. Installation and first start"),
+        ("p", "The program is distributed as a single archive named *myFoam-1.6.0-windows.zip*. Installation consists "
+              "of the following steps:"),
         ("steps", [
-            "Download `myFoam-1.5.2-windows.zip` and extract it to any folder. A path without spaces (e.g. `C:\\myFoam`) "
-            "avoids problems when you compile your own code.",
-            "Double-click `myFoam.exe`. If Windows shows an \"unknown publisher\" warning, choose **More info → Run anyway** "
-            "(the exe is not code-signed).",
-            "The first start can take 30–60 seconds while Windows Defender scans the files for the first time; later starts "
-            "take a few seconds. The interface opens in its own window.",
-            "The myFoam tray icon next to the clock reopens the interface, shows the log and quits the program.",
+            "Extract the archive into a folder whose path contains no spaces (for example *C:\\myFoam*). A path without "
+            "spaces avoids problems when user code is compiled.",
+            "Run *myFoam.exe* in that folder. Because the file is not code-signed, Windows may show a warning; in that "
+            "case choose *More info* and then *Run anyway*.",
+            "On the first start, Windows Defender scans the contents of the package, so start-up may take 30–60 "
+            "seconds. Later starts take a few seconds, and the interface opens in its own window.",
         ]),
-        ("note", "**Where is your data?** Cases are in `%USERPROFILE%\\myFoam\\cases`, settings in "
-                 "`%USERPROFILE%\\.myfoam`. To uninstall, delete the folder; your cases stay."),
+        ("p", "Cases are stored in *%USERPROFILE%\\myFoam\\cases* and the program settings in *%USERPROFILE%\\.myfoam*. "
+              "To remove the program, it is sufficient to delete the installation folder; the case folders are not "
+              "affected. The server can only be reached from the local computer (127.0.0.1); neither another computer "
+              "nor a web site can send commands to the program."),
 
-        ("h1", "3. The interface"),
-        ("p", "The screen has four parts. The **left menu** lists the workflow steps in order (Hazırlık = preparation, "
-              "Kurulum = setup, Sayısal = numerics, Çözüm = solve, Son işlem = post-processing, Araçlar = tools); the "
-              "coloured dot next to a step shows its state (green: ready, orange: warning, red: error). The **middle part** "
-              "holds the forms of the selected step. The **3D view** on the right rotates with the left mouse button, pans "
-              "with the right button and zooms with the wheel; `F` fits the view. The **console** at the bottom shows the "
-              "output of the running job live."),
-        ("bullets", [
-            "The top bar shows the open case, the solver, the cell count and the time steps, plus the **Ön kontrol** "
-            "(pre-flight check) and **Çalıştır** (run) buttons.",
-            "The 3D toolbar has view directions (+X, −Y, İzo = isometric…), display mode, colour map, clipping plane and "
-            "screenshot. The **Sahne** (scene) list shows and hides objects.",
-            "The **?** next to a field explains what the setting does.",
-        ]),
+        ("h1", "3. Layout of the interface"),
+        ("p", "The main window consists of four areas. The menu on the left lists the stages of an analysis in the order "
+              "in which they are carried out: preparation (case, CAD, geometry, mesh, zones), setup (physics, boundary "
+              "and initial conditions), numerics (schemes, solution settings, control), solution, post-processing and "
+              "tools. The mark next to each stage indicates its state: ready, with warnings, or with errors. The centre "
+              "area holds the forms of the selected stage. The three-dimensional view on the right is rotated with the "
+              "left mouse button, panned with the right button and zoomed with the wheel; the *F* key fits the view to "
+              "the objects in the scene. The console at the bottom shows the output of running jobs as it is produced."),
+        ("p", "The top bar displays the name of the open case, the selected solver, the number of cells and the stored "
+              "time steps. Its *Pre-flight check* button checks the setup without running the solver, and the *Run* "
+              "button opens the solution panel. The *EN* button on the right of the bar switches the interface to "
+              "English; the button then reads *TR* and switches back to Turkish. The choice of language is kept for "
+              "later sessions."),
+        ("p", "Entries made in the forms change only the corresponding line of an OpenFOAM dictionary. Comments, "
+              "*#include* directives and macro definitions in the file are preserved, and a backup of the file is taken "
+              "before every change. Earlier versions are available under *History* in the *Files* panel."),
 
-        ("h1", "4. Example: flow around a car body"),
-        ("p", "This chapter sets up the flow around a simple car-like body — similar to a classic automotive test body — "
-              "from start to finish: air at 40 m/s, the kOmegaSST turbulence model, about 850 thousand cells."),
-        ("h2", "4.1 Create a case"),
-        ("steps", [
-            "Open the **Vaka** (case) panel and click **Yeni vaka** (new case).",
-            "Enter the name `ahmed`, pick the solver **simpleFoam** (incompressible, steady) and the turbulence model "
-            "**kOmegaSST**.",
-            "**Oluştur** (create) writes the `system`, `constant` and `0` folders from templates.",
-        ]),
-        ("h2", "4.2 Geometry: the CAD panel"),
-        ("p", "No external CAD program is needed. In the **CAD** panel, use **Profil çek** (extrude profile) to enter the "
-              "side profile of the body as x–y points and extrude it by its width. Then select the body and use **Akış "
-              "alanı…** (flow domain) to put a wind-tunnel box around it: myFoam subtracts the body from the box and names "
-              "the faces for you (`inlet`, `outlet`, `sides` and the body's own name)."),
-        ("img", "01-cad.png", "CAD panel — the body inside the tunnel and the face names (patches)"),
-        ("bullets", [
-            "In the **Sınırlar** (boundaries) section, **Yüz seçerek adlandır** (name faces by picking) lets you click "
-            "faces in 3D and name them. Faces with the same name become one mesh patch.",
-            "In this example the floor is named `ground`, so the body sits just above the ground.",
-            "**triSurface'e kaydet** (save to triSurface) writes the model as a closed STL to `constant/triSurface`.",
-        ]),
-        ("h2", "4.3 Mesh: the snappyHexMesh wizard"),
-        ("p", "The wizard in **Mesh → snappyHexMesh** recognises the STL and meshes it as an internal flow (flow domain). "
-              "It writes the background box (blockMesh) itself and picks a `locationInMesh` point inside the fluid. You "
-              "can also place that point by clicking a surface in the 3D view."),
-        ("img", "02-snappy-wizard.png", "snappyHexMesh wizard — estimated cell count, y+ table and post-mesh audit"),
-        ("steps", [
-            "Set **Yüzey seviyesi** (surface level) to `(4 5)` and **Kenar seviyesi** (edge level) to `6`.",
-            "For **Hedef y+** (target y+) pick *y+ ≈ 30 (wall functions)*, enter `40` as the flow speed and `1.044` as the "
-            "reference length. The first layer thickness is calculated from a correlation.",
-            "The wizard shows the estimated cell count before running (here ~600 thousand). Click **Oluştur** (create), "
-            "then **Mesh oluştur** (generate mesh) with **Paralel** switched on.",
-        ]),
-        ("p", "When the mesh is done, the first-cell thickness and the estimated y+ of every wall are listed at the top of "
-              "the panel; the **Kalite** (quality) tab shows the checkMesh report and the bad cells."),
-        ("img", "03-mesh-yplus.png", "Mesh quality and the surface mesh on the body"),
-        ("h2", "4.4 Physics and boundary conditions"),
-        ("p", "In the **Sınır Koşulları** (boundary conditions) panel, **Rolleri otomatik ata** (assign roles) gives every "
-              "patch a role: `inlet` velocity inlet, `outlet` pressure outlet, `sides` slip wall, `ground` and `ahmed` "
-              "walls. A role writes the conditions of all fields on that patch (U, p, k, omega, nut) together."),
-        ("img", "04-boundary.png", "Boundary conditions — role assignment and per-field conditions"),
-        ("steps", [
-            "Select the `inlet` patch, enter `40 0 0` as the velocity and `0.01` as the turbulence intensity, then click "
-            "**Rolü uygula** (apply role).",
-            "In the **Başlangıç** (initial conditions) panel, set the internal field like the inlet (U = 40 m/s; k and "
-            "omega from the turbulence calculator).",
-            "**Ön kontrol** (pre-flight check) at the top right checks the setup without running; a missing scheme or "
-            "an inconsistent condition is shown in the diagnostics panel.",
-        ]),
-        ("h2", "4.5 Run"),
-        ("p", "The **Çalıştır** (run) panel suggests the steps that fit the state of the case. In this example potentialFoam "
-              "(initial field) and simpleFoam are selected, **Paralel çalıştır** (run in parallel) is on with 8 "
-              "processes. myFoam decomposes the mesh (decomposePar) and reconstructs the results at the end "
-              "(reconstructPar)."),
-        ("img", "05-run.png", "Live monitoring — residual plot, Cd/Cl tracking and convergence state"),
-        ("bullets", [
-            "**Yaz ve durdur** (write and stop) stops the solver safely and writes the current result; **Öldür** (kill) "
-            "stops it at once.",
-            "When a monitored quantity (Cd, Cl) settles, a green *oturdu* (settled) tag appears.",
-            "The remaining time and the progress bar follow the end time in controlDict.",
-        ]),
-        ("h2", "4.6 Results"),
-        ("p", "The **Sonuçlar** (results) panel opens with an empty 3D view; you choose what to show with the **Görünüm** "
-              "(view) switch at the top: **Mesh** (surfaces and cell edges) or **Sonuç (alan)** (surfaces coloured by "
-              "the selected field). Picking a field such as U, p or k also switches the view to the result."),
-        ("img", "06-results.png", "Velocity magnitude on the mid-plane — flow separation at the slanted rear and the wake"),
-        ("bullets", [
-            "**Kesit** (slice): plane, cell (crinkle) or clip; the position slider moves it live.",
-            "**Vektör okları** (arrows): on the slice plane or in the whole volume.",
-            "**OpenFOAM post-processing:** streamlines and iso-surfaces are calculated by OpenFOAM's own functions; the "
-            "streamline seed line can be picked in 3D.",
-            "**Analysis:** location of min/max, value at a point (probe), line plot between two points.",
-        ]),
-        ("img", "07-streamlines.png", "Streamlines around the body (coloured by speed)"),
-        ("p", "The **engineering summary** is calculated from the written fields without running the solver again: flow "
-              "rate per patch and inflow/outflow balance, pressure drop, y+ per wall and the drag/lift coefficients "
-              "(Cd, Cl). Results can be downloaded as CSV or an HTML report. The **Grafikler** (plots) panel draws the "
-              "postProcessing tables (e.g. forceCoeffs)."),
-        ("img", "08-engineering.png", "Engineering summary — flow balance, pressure drop, y+ and Cd/Cl; pressure on the body"),
+        ("h1", "4. Worked example: flow around the Ahmed body"),
+        ("h2", "4.1 Problem definition"),
+        ("p", "The Ahmed body is a simplified vehicle model widely used in vehicle aerodynamics to study the structure "
+              "of the wake and the effect of the rear slant on the drag force (Ahmed et al., 1984). This chapter "
+              "considers a body 1.044 m long, 0.389 m wide and 0.288 m high, with the front edges rounded with a radius "
+              "of 0.1 m and the upper rear surface inclined at 25°. The body stands 0.05 m above the ground; the "
+              "supporting stilts of the original experimental model were omitted for simplicity."),
+        ("p", "As in the experiments of Lienhart and Becker (2003), the free-stream velocity is 40 m/s. With a kinematic "
+              "viscosity of air of 1.5 × 10⁻⁵ m²/s, the Reynolds number based on the body length is about 2.8 × 10⁶. The "
+              "flow is treated as incompressible and steady, and turbulence is modelled with the k-ω SST model (Menter, "
+              "1994) using wall functions. The computation uses OpenFOAM's *simpleFoam* solver."),
+        ("h2", "4.2 Creating the case"),
+        ("p", "A new case is created with the *New case* command in the *Case* panel. The case is named *ahmed*, "
+              "*simpleFoam* is chosen as the solver and *kOmegaSST* as the turbulence model. The program then creates the "
+              "*system*, *constant* and *0* folders from templates that match these choices."),
+        ("h2", "4.3 Preparing the geometry"),
+        ("p", "The body was drawn parametrically in the *CAD* panel. The side profile was defined with the *Extrude "
+              "profile* command by entering its corner points in the x–y plane, and extruded by the width of the body. A "
+              "wind-tunnel box 7.3 m long, 2.4 m wide and 1.15 m high was then placed around the body, and the body was "
+              "subtracted from the box. This operation directly yields the fluid volume in which the mesh is generated. "
+              "The ratio of the frontal area of the body to the tunnel cross-section is about 4%."),
+        ("fig", "01-cad.png", "The body inside the tunnel in the CAD panel, with the patch names given to the faces."),
+        ("p", "Faces are named with the *Name faces by picking* command in the *Boundaries* section, by clicking the "
+              "faces in the three-dimensional view. Faces with the same name form one patch of the mesh. In this example "
+              "the inlet face is named *inlet*, the outlet face *outlet*, the floor *ground*, the side and top walls of "
+              "the tunnel *sides*, and the surfaces of the body *ahmed*. The *Save to triSurface* command writes the "
+              "model as a closed, multi-region STL file to the *constant/triSurface* folder."),
+        ("h2", "4.4 Generating the mesh"),
+        ("p", "The mesh was generated with *snappyHexMesh*. The wizard in the *Mesh* panel recognises a closed STL file "
+              "with inlet and outlet faces as an internal flow volume, writes the background box (*blockMeshDict*) and "
+              "places a *locationInMesh* point inside the fluid region. Refinement levels 4 and 5 were chosen for the "
+              "surfaces of the body and level 6 for sharp edges. Since wall functions are used, the first cell "
+              "thickness was calculated from a correlation for a target y+ of 30, and three boundary layers were added "
+              "on the body and the ground. Before it starts, the wizard estimates the number of cells, which for this "
+              "example is about 600 thousand."),
+        ("fig", "02-snappy-wizard.png", "The snappyHexMesh wizard: estimated cell count, estimated y+ of the walls and "
+                                        "the post-mesh audit."),
+        ("p", "The mesh was generated in parallel on eight processes in about four minutes. Its properties are listed "
+              "in Table 2, and the surface mesh on the body is shown in Figure 3. *checkMesh* passed all checks."),
+        ("table", "Properties of the mesh", [
+            ["Property", "Value"],
+            ["Number of cells", "844,822"],
+            ["Hexahedra / prisms / polyhedra", "780,262 / 1,474 / 63,070"],
+            ["Maximum non-orthogonality", "64.7°"],
+            ["Average non-orthogonality", "7.4°"],
+            ["Maximum skewness", "2.39"],
+            ["Average first-cell thickness on the body", "3.2 mm"],
+        ], [9.5, 6.5]),
+        ("fig", "03-mesh-yplus.png", "Quality report of the mesh and the surface mesh on the body."),
+        ("h2", "4.5 Physical model and boundary conditions"),
+        ("p", "Boundary conditions are defined by assigning a role to each patch. A role generates mutually consistent "
+              "boundary conditions for all fields on that patch (U, p, k, ω, νt). The *Assign roles automatically* "
+              "command in the *Boundary Conditions* panel proposed the assignment in Table 3 from the names and types of "
+              "the patches."),
+        ("table", "Roles assigned to the patches", [
+            ["Patch", "Role", "Velocity condition"],
+            ["inlet", "Velocity inlet", "Fixed velocity, 40 m/s"],
+            ["outlet", "Pressure outlet", "inletOutlet"],
+            ["sides", "Slip wall", "slip"],
+            ["ground, ahmed", "Wall", "noSlip"],
+        ], [4.0, 5.0, 7.0]),
+        ("fig", "04-boundary.png", "The boundary conditions panel: list of patches, role assignment and the conditions "
+                                   "of the fields."),
+        ("p", "At the inlet a turbulence intensity of 1% was used, and the length scale was calculated as 0.07 times the "
+              "hydraulic diameter of the inlet cross-section. The initial values of the internal field were set equal "
+              "to the inlet conditions. The setup was then checked with the *Pre-flight check* command, which found no "
+              "problem apart from the missing scheme discussed in the following chapter."),
+        ("h2", "4.6 Running the solution"),
+        ("p", "The *Run* panel suggests the steps that suit the state of the case. In this example *potentialFoam* was "
+              "selected to create the initial field, followed by *simpleFoam*, and the solution was run in parallel on "
+              "eight processes. The program decomposes the mesh with *decomposePar* and reconstructs the results with "
+              "*reconstructPar* at the end. During the run, the residuals, the Courant number and monitored quantities "
+              "such as the drag coefficient are plotted as they are computed. After the run, the same histories can be examined "
+              "in the *Plots* panel; Figure 5 shows the history of the force coefficients."),
+        ("fig", "05-run.png", "History of the force coefficients of the run in the Plots panel."),
+        ("p", "The solution was continued for 400 iterations. The residuals of the velocity and turbulence quantities "
+              "fell by one to two and a half orders of magnitude relative to their initial values; the pressure "
+              "residual started from an already low value thanks to the initial field produced by *potentialFoam*. Over "
+              "the last 50 iterations the drag coefficient was still changing, decreasing from 0.55 to 0.53, and the lift "
+              "coefficient oscillated periodically, which shows that the unsteady structures of the wake cannot be fully "
+              "suppressed by a steady solution. The solution should therefore not be regarded as fully converged, and a longer run is needed for "
+              "quantitative comparisons. The *Write and stop* command ends the solution safely and writes the current "
+              "fields to disk."),
+        ("h2", "4.7 Examining the results"),
+        ("p", "The *Results* panel opens with an empty three-dimensional view. What is displayed is chosen with the "
+              "*View* switch in the panel: *Mesh* shows the surfaces with their cell edges, *Result (field)* shows the "
+              "surfaces coloured by the selected field. Figure 6 shows the velocity magnitude on the symmetry plane. The "
+              "flow separates on the slanted rear surface, and a low-velocity wake forms behind the body."),
+        ("fig", "06-results.png", "Velocity magnitude on the symmetry plane; flow separation on the slanted rear "
+                                  "surface and the wake."),
+        ("p", "Streamlines and iso-surfaces are computed with OpenFOAM's own function objects. The streamlines in "
+              "Figure 7 were started from a seed line placed in front of the body; the two vortices that separate from "
+              "the rear corners and wind around each other in the wake can be followed clearly."),
+        ("fig", "07-streamlines.png", "Streamlines around the body, coloured by velocity magnitude."),
+        ("p", "The engineering summary is computed from the stored fields without running the solver again. It "
+              "contains the flow rate through each patch and the inflow–outflow balance, the pressure drop, the y+ "
+              "values of each wall and the force coefficients. In this example the continuity error is 0.006%. The drag "
+              "coefficient is 0.50 from the pressure force alone and 0.53 when the viscous force is included through "
+              "OpenFOAM's *forceCoeffs* function object."),
+        ("fig", "08-engineering.png", "The engineering summary and the pressure distribution on the body."),
+        ("p", "The computed drag coefficient is clearly above the value of about 0.29 reported in experiments for the "
+              "25° body (Ahmed et al., 1984). The difference is not unexpected: the example was prepared with a "
+              "relatively coarse mesh and a short run in order to demonstrate the method. The main reasons for the "
+              "difference are the limited accuracy of wall functions in separated flow, the stationary no-slip ground, "
+              "the omission of the stilts and the lack of additional refinement in the wake. A validation study should "
+              "examine mesh independence, refine the wake region separately and use a ground condition that matches the "
+              "experiment."),
 
-        ("h1", "5. Troubleshooting: the diagnostics panel"),
-        ("p", "When a job fails, myFoam reads the log and explains the problem in the **Teşhis** (diagnostics) panel: "
-              "which file, which line, which patch; why it happened and what to do. When the fix is known, the blue button "
-              "applies it with one click."),
-        ("img", "09-diagnostics.png", "Diagnostics — missing discretisation scheme, file/line and one-click fix"),
-        ("p", "In the example, potentialFoam stopped because the term `div(div(phi,U))` was missing in `system/fvSchemes`. "
-              "The diagnostics showed the line number and the suggested entry (`Gauss linear`); one click added it and the "
-              "run was started again."),
-        ("bullets", [
-            "**Ön kontrol** (pre-flight check) catches the same kind of problems before running (missing scheme, "
-            "inconsistent boundary condition, stale decomposition…).",
-            "**Log seç…** (choose log) analyses an older log.",
-            "If the solution diverges (residual blow-up, Courant number), the 3D location of the problem area is marked.",
+        ("h1", "5. Examining errors"),
+        ("p", "When a job fails, myFoam reads the corresponding log file and explains the cause of the problem in the "
+              "*Diagnostics* panel. The explanation names the file, the dictionary path, the line number and, where "
+              "applicable, the patch concerned; when the remedy is known, it can be applied with a single command. The "
+              "*Pre-flight check* catches the same kinds of problems before the solver is run."),
+        ("fig", "09-diagnostics.png", "The diagnostics panel: missing discretisation scheme, file and line information "
+                                      "and the suggested fix."),
+        ("p", "In the worked example *potentialFoam* stopped while computing the pressure field because no scheme was "
+              "given for the term *div(div(phi,U))* in *system/fvSchemes*. The diagnostics panel showed the missing entry "
+              "and the suggested value (*Gauss linear*); after the fix was applied, the solution was restarted without "
+              "further problems. For diverging solutions, the location of the region where the residuals grow rapidly "
+              "or the Courant number rises is marked in the three-dimensional view."),
+
+        ("h1", "6. User code: the compiler panel"),
+        ("p", "The *Compiler* panel makes it possible to start a new boundary condition, function object or solver "
+              "project from the OpenFOAM templates, or to copy and modify an existing solver. The source code is edited "
+              "in the panel's editor, and the *Build* command runs *wmake*. Compiler errors are listed with explanations "
+              "and mapped to the corresponding line of the user's code. Compiled libraries appear in the "
+              "boundary-condition lists automatically. These functions also work on Windows."),
+        ("fig", "10-compiler.png", "The compiler panel: a new boundary-condition project and the C++ editor."),
+
+        ("h1", "7. Licence and attribution"),
+        ("p", "The source code of myFoam itself is released into the public domain (The Unlicense). The author sets no "
+              "licence conditions for this software; it may be downloaded, used, modified and distributed freely. The "
+              "software is provided as is, without any warranty, and computational results should be verified before "
+              "they are used in engineering decisions."),
+        ("p", "The OpenFOAM (GPL v3), Python, numpy, Microsoft MPI and MSYS2/GCC components of the Windows package are "
+              "subject to their own licences; the licence texts are in the *lisanslar* folder of the package. This "
+              "offering is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM "
+              "software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks."),
+        ("p", f"Contact: {AUTHOR}, {CONTACT}"),
+
+        ("h1", "References"),
+        ("refs", [
+            "Ahmed, S. R., Ramm, G. and Faltin, G. (1984). Some salient features of the time-averaged ground vehicle "
+            "wake. *SAE Technical Paper 840300*.",
+            "Lienhart, H. and Becker, S. (2003). Flow and turbulence structure in the wake of a simplified car model. "
+            "*SAE Technical Paper 2003-01-0656*.",
+            "Menter, F. R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications. "
+            "*AIAA Journal*, 32(8), 1598–1605.",
+            "OpenCFD Ltd. (2026). *OpenFOAM User Guide, v2606*. https://www.openfoam.com",
+            "Weller, H. G., Tabor, G., Jasak, H. and Fureby, C. (1998). A tensorial approach to computational continuum "
+            "mechanics using object-oriented techniques. *Computers in Physics*, 12(6), 620–631.",
         ]),
-
-        ("h1", "6. Compiler: your own code"),
-        ("p", "In the **Derleyici** (compiler) panel you can start a new boundary condition, function object or solver "
-              "project from OpenFOAM's own templates, or clone an existing solver. The code is edited in the editor; "
-              "**Derle** (build) runs wmake; g++ errors are explained and mapped to your line. Compiled libraries appear "
-              "in the boundary-condition lists automatically. This also works on Windows."),
-        ("img", "10-compiler.png", "Compiler — a new boundary-condition project and the C++ editor"),
-
-        ("h1", "7. Tips and FAQ"),
-        ("bullets", [
-            "**Mesh too big?** If the wizard's estimate is above 2 million cells, lower the level by one; the cell count "
-            "drops 4–8 times.",
-            "**When to run in parallel?** Above roughly 500 thousand cells parallel solving and meshing pay off; small "
-            "cases are faster in serial.",
-            "**Results not visible?** In the results panel set **Görünüm** (view) to *Mesh* or *Sonuç (alan)*.",
-            "**Undo a setting:** **Dosyalar → Geçmiş** (files → history) keeps the earlier versions of every file.",
-            "**Open in ParaView:** Results → export (VTK/EnSight).",
-            "**Security:** myFoam can only be reached from this computer (127.0.0.1); other web sites cannot call it. "
-            "Coded entries in downloaded cases (`#codeStream`, `coded…`) run code when you start a solver — only run "
-            "cases you trust.",
-        ]),
-
-        ("h1", "8. Licence"),
-        ("p", "myFoam's own code is in the **public domain** (The Unlicense). The author does not license it and sets no "
-              "conditions: anyone may download, use, modify and redistribute it as they wish; attribution is not required. "
-              "The software is provided as is, without any warranty; check CFD results before important decisions."),
-        ("p", "OpenFOAM (GPL v3), Python, numpy, MS-MPI and MSYS2/GCC in the Windows package keep their own licences; the "
-              "texts are in the package's `lisanslar` folder. This offering is not approved or endorsed by OpenCFD "
-              "Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the "
-              "OPENFOAM® and OpenCFD® trade marks."),
-        ("p", f"Contact: {AUTHOR} — {CONTACT}"),
     ],
 }
 

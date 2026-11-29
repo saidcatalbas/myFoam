@@ -1,0 +1,1147 @@
+[
+{
+"src": "-postProcess (kuvvetler t=",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "2B kanal",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Zaten ekli",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] silindi:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] silindi: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "bilinmeyen aksiyon",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "bilinmeyen aksiyon {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "case parametresi gerekli",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "dest gerekli",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "point (x y z) gerekli",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "{0} -postProcess (kuvvetler t={1})",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "' → symmetry (mesh + alanlar)",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "'{0}' → symmetry (mesh + alanlar)",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": ": duvarda U '",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": duvarda epsilon zeroGradient",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": duvarda k =",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": ": duvarda omega '",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "ortalama y+ ≈",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: duvarda U '{1}'",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: duvarda epsilon zeroGradient",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: duvarda k = {1}",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "{0}: duvarda omega '{1}'",
+"kind": "pattern",
+"file": "server/bccheck.py"
+},
+{
+"src": "3. derece QUICK",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "ANSYS Fluent 3B (poli mesh, binary destekli)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "C++ kodu",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Deardorff diferansiyel gerilme modeli.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Dinamik k denklemli model.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Filtreli lineer (LES)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Fonksiyon (constant/table/sine/...)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Genel simetri",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hacimsel debi [m³/s]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hava (Sutherland viskozitesi)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hava (ideal gaz)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kama (eksenel simetri)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kendini filtreleyen merkezi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Kinematik viskozite [m²/s]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Lagrangian dinamik Smagorinsky.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Laminer kinetik enerji",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Min. iterasyon",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Moment merkezi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Momentum tahmini",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Mutlak tolerans",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Normal gradyan",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Poisson denklemi",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Profili ekstrapole et",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Q-kriteri (girdap)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Rastgele (test)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Referans gradyan",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Referans uzunluk [m]",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Reynolds gerilmesi modeli (RSM).",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Sabit normal gradyan.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Son tarama",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Standart, 2. derece",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "TVD SuperBee (keskin)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Yunuslama ekseni",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "inletOutlet'in tersi.",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "λ2 girdap kriteri",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "τ0 (ν cinsinden)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Hacim kuvveti (U denklemi, vectorCodedSource)",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "kodlu BC derlemesi",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "kodlu FO derlemesi",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": ", hedef",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": ".H\" eklemeyi deneyin.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Bunu mu demek istediniz:",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Bunu mu demek istediniz: {0}?",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "Sembol lib",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "' girdisi",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' girdisi bozuk",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' mesh tipini wall yap",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' parametresi eksik",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' mesh tipini wall yap",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": ", fakat mpirun -np",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bilinmeyen fonksiyon nesnesi:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bilinmeyen fonksiyon nesnesi: {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bilinmeyen {0}: {1}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bunu mu demek istediniz: {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Tipi '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Tipi '{0}' yap",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "controlDict girdisi eksik:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "controlDict girdisi eksik: {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "fvSolution girdisi eksik:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "fvSolution girdisi eksik: {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "konumu (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "libs listesine lib",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "tipinde '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "tipini '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0} / {1}: '{2}' parametresi eksik",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0}/{1} tipini '{2}' yap",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Fazladan '}' bulundu",
+"kind": "exact",
+"file": "server/foamdict.py"
+},
+{
+"src": "Windows (yerli)",
+"kind": "exact",
+"file": "server/foamenv.py"
+},
+{
+"src": "[myFoam] $ {0}\n[myFoam] dizin: {1}",
+"kind": "pattern",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] dizin:",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "'i eklendi",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "ortalama {0}/{1} katman",
+"kind": "pattern",
+"file": "server/meshdiag.py"
+},
+{
+"src": ", laminer",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "[myFoam] y+ tahmini — U =",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "viskoz alt tabaka (y+<5)",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "· hedef Δy₁: y+≈1 →",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "· hedef Δy₁: y+≈1 → {0} m, y+≈30 → {1} m",
+"kind": "pattern",
+"file": "server/meshops.py"
+},
+{
+"src": "N/ρ (kinematik)",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "Kendi derlediklerim",
+"kind": "exact",
+"file": "server/userlibs.py"
+},
+{
+"src": "{0} (kendi)",
+"kind": "pattern",
+"file": "server/userlibs.py"
+},
+{
+"src": "\"(h|e)\" yerine '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "' tipi '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "0 0], dosyada [",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Final' arar.",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Mesh'teki '",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "blockMesh kutusunun [",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "wallDist eksik",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "myFoam JavaScript gerektirir.",
+"kind": "exact",
+"file": "web/index.html"
+},
+{
+"src": "Analiz et",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Hedef y+",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Hesap modu",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Katman eklenecek yamalar",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Katmanlar: {0} × ilk {1} m, r={2} → snappyHexMeshDict",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Kinematik viskozite ν",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Laminer: Blasius",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Referans uzunluk L",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Son katman",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Son katman / Δs hedefi",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "U bilinmiyor",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "arka plan h₀ = {0} m",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "hedef y+",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "hedef Δy₁: y+≈1 → {0} m · y+≈30 → {1} m",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "katman {0}: {1} m",
+"kind": "pattern",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "y+ tahmini",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "· laminer",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "δ (tahmini BL)",
+"kind": "exact",
+"file": "web/js/blcalc.js"
+},
+{
+"src": "Kapaklar (grup)",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Profil kendini kesiyor",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "alt kapak",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "bilinmeyen primitif {0}",
+"kind": "pattern",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "C++ kodu — {0}",
+"kind": "pattern",
+"file": "web/js/coded.js"
+},
+{
+"src": "ed-root ed-lang-{0}",
+"kind": "pattern",
+"file": "web/js/editor.js"
+},
+{
+"src": "OpenFOAM kurulumu",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "{0} · {1} uygulama",
+"kind": "pattern",
+"file": "web/js/main.js"
+},
+{
+"src": "(kinematik, m²/s²)",
+"kind": "exact",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "+ parametre",
+"kind": "exact",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "Alanlar — {0}",
+"kind": "pattern",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "Mesh paneline git",
+"kind": "exact",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "Regex/grup girdisinden geliyor",
+"kind": "exact",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "controlDict 'libs' listesine lib{0}.so eklendi",
+"kind": "pattern",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "{0} eksik",
+"kind": "pattern",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "0 → sivri koni",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "90 → dik dirsek",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Adet (kaynak dahil)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Dizi tipi",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Hedef yap",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Model birimi",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Profil (r z)…",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Profil (x y)…",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "STL indir",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Zemin (ground)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "metre (m)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "{0} ekseninde ayna ({1} → −{2})",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "{0} kenarlar",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kurulum (system, constant, 0)",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Fonksiyon nesneleri ({0})",
+"kind": "pattern",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "{0} eklendi",
+"kind": "pattern",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "{0} ≈ {1} · yazma ≈ {2} kez",
+"kind": "pattern",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "· adaptif Δt (maxCo {0})",
+"kind": "pattern",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "· tahmini disk ≈ {0} MB",
+"kind": "pattern",
+"file": "web/js/panels/control.js"
+},
+{
+"src": "Fonksiyon nesnesi",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Fonksiyon nesnesi (foamNewFunctionObject)",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Kodlu fonksiyon nesnesi",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Kodlu kaynak (fvOption)",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Kodlu nesneler",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Temizle (wclean)",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Vakada kullan",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "controlDict libs: lib{0}.so eklendi",
+"kind": "pattern",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "derlendi {0}",
+"kind": "pattern",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "kaynak: {0}",
+"kind": "pattern",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "lib{0}.so eklendi",
+"kind": "pattern",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "skaler (p, T, k…)",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "skaler BC",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "· derlendi {0}",
+"kind": "pattern",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "· uygulamalar →",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "ParaView mevcut",
+"kind": "exact",
+"file": "web/js/panels/diagnostics.js"
+},
+{
+"src": "Debi Q [m³/s]",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "HTML rapor",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Kuvvetler —",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Moment merkezi CofR",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Referans uzunluk lRef [m]",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Yamalar (t={0})",
+"kind": "pattern",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "debi giren",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "dp statik",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Kopya yolu",
+"kind": "exact",
+"file": "web/js/panels/files.js"
+},
+{
+"src": "· salt okunur",
+"kind": "exact",
+"file": "web/js/panels/files.js"
+},
+{
+"src": "Temizle (surfaceClean)",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "metre (OpenFOAM SI)",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "Katman min %",
+"kind": "exact",
+"file": "web/js/panels/mesh-diag-ui.js"
+},
+{
+"src": "(+ arka plan blockMeshDict)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kama (eksenel simetrik)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Katman iterasyonu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kaynak yamalar",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mevcut blockMeshDict",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min hacim",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Referans uzunluk",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Silindir (searchableCylinder)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "checkMesh raporu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "min hacim",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "tetMesh (tetra)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Dinamik mesh",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Ek modeller (MRF, fvOptions, dinamik mesh, radyasyon…)",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "fvOptions (kaynak terimleri)",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "{0}  Gerekli alanlar: {1}",
+"kind": "pattern",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Min konumu ({0})",
+"kind": "pattern",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "mesafe [m]",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "({0} dekad)",
+"kind": "pattern",
+"file": "web/js/panels/run.js"
+},
+{
+"src": ", hedef {0}",
+"kind": "pattern",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Residual / hedef:",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "hedef {0} {1}",
+"kind": "pattern",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "· kalan ≈",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Gradyan (grad)",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Konveksiyon / diverjans (div)",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Aynala (mirrorMesh)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Birim hacim (specific)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Eksen sonu",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Hacim modu",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kaynak terimleri ({0})",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Mevcut cellSet",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Mevcut cellZone",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Mevcut faceSet",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Mevcut faceZone",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Silindir / halka",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Tolerans (1−cos)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "d (viskoz)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "f (atalet)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "· hacim {0} m³ (%{1})",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+}
+]

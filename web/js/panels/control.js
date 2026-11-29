@@ -22,7 +22,7 @@ export default async function render(root) {
     const wc = data.writeControl || 'timeStep';
     const steps = (et - st) / dt;
     const writes = wc === 'timeStep' ? steps / wi : (et - st) / wi;
-    info.textContent = `${steady ? 'İterasyon' : 'Zaman adımı'} ≈ ${isFinite(steps) ? Math.round(steps).toLocaleString('tr') : '?'} · yazma ≈ ${isFinite(writes) ? Math.round(writes) : '?'} kez` +
+    info.textContent = `${steady ? 'İterasyon' : 'Zaman adımı'} ≈ ${isFinite(steps) ? Math.round(steps).toLocaleString(mfLocale()) : '?'} · yazma ≈ ${isFinite(writes) ? Math.round(writes) : '?'} kez` +
       (S.mesh && S.mesh.nCells && isFinite(writes) ? ` · tahmini disk ≈ ${fmt(writes * S.mesh.nCells * 8 * 8 / 1e6, 3)} MB` : '') +
       (isTrue(data.adjustTimeStep) ? ` · adaptif Δt (maxCo ${data.maxCo || '?'})` : '');
   };

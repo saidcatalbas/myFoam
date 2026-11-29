@@ -5,6 +5,7 @@ import { h, icon, iconBtn, btn, toast, modal, menu, splitter, clear, select, inp
 import { initScene, loadBoundary, scene } from './scene.js';
 import { LogView } from './logview.js';
 import { navigate, validateCase, diagnoseJob } from './actions.js';
+import { initI18n, setLang, getLang } from './i18n.js';
 
 const PANELS = [
   { id: 'case', label: 'Vaka', icon: 'folder', group: 'Hazırlık' },
@@ -37,6 +38,7 @@ let consoleJob = null;
 async function boot() {
   const theme = localStorage.getItem('myfoam.theme') || 'dark';
   document.documentElement.dataset.theme = theme;
+  await initI18n();
   buildLayout();
   try {
     const [env, cat] = await Promise.all([api.get('env'), api.get('catalog')]);
@@ -242,6 +244,12 @@ function renderTopbar() {
     S.case ? btn(run ? 'Çalışıyor…' : 'Çalıştır', () => showPanel('run'), { icon: 'play', small: true, primary: !run, cls: run ? 'running' : '' }) : null,
     run ? iconBtn('stop', 'Durdur (yaz ve dur)', () => api.post('jobs/stop', { id: run.id, mode: 'write' })) : null,
     h('span#conn.conn', { title: 'Sunucu bağlantısı', class: S.connected ? 'on' : '' }),
+    // language switch: shows the language you switch TO (EN while Turkish is on, TR while English is on)
+    h('button.btn.sm.lang-btn', {
+      type: 'button', dataset: { i18nSkip: '' },
+      title: getLang() === 'en' ? 'Türkçe arayüz' : 'English interface',
+      onclick: async () => { await setLang(getLang() === 'en' ? 'tr' : 'en'); renderTopbar(); },
+    }, getLang() === 'en' ? 'TR' : 'EN'),
     iconBtn(document.documentElement.dataset.theme === 'light' ? 'moon' : 'sun', 'Tema', () => {
       const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;

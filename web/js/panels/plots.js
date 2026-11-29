@@ -23,7 +23,7 @@ export default async function render(root) {
   const groups = {};
   for (const it of data) (groups[it.fo] = groups[it.fo] || []).push(it);
   for (const [fo, items] of Object.entries(groups)) {
-    list.appendChild(h('div.form-heading', fo));
+    list.appendChild(h('div.form-heading', { lang: 'en' }, fo));   // a path: English upper-casing (no Turkish dotted İ)
     for (const it of items) {
       const el = h('div.item', { class: lastSel === it.path ? 'active' : '' }, icon('chart', 14),
         h('div.item-main', h('div.item-title', it.file), h('div.item-sub', `t=${it.time ?? '-'} · ${bytes(it.size)} · ${ago(it.mtime)}`)));

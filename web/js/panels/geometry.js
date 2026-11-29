@@ -104,7 +104,7 @@ async function surfaceCard(f) {
   );
   const [mn, mx] = info.bounds;
   body.appendChild(h('div.kv',
-    h('span', 'Üçgen / nokta'), h('span', `${info.nTriangles.toLocaleString('tr')} / ${info.nPoints.toLocaleString('tr')}`),
+    h('span', 'Üçgen / nokta'), h('span', `${info.nTriangles.toLocaleString(mfLocale())} / ${info.nPoints.toLocaleString(mfLocale())}`),
     h('span', 'Sınır kutusu'), h('span', `(${mn.map((x) => fmt(x)).join(' ')}) – (${mx.map((x) => fmt(x)).join(' ')})`),
     h('span', 'Boyut'), h('span', info.size.map((x) => fmt(x)).join(' × ') + ' m'),
     h('span', 'Alan / hacim'), h('span', `${fmt(info.area)} m² / ${info.volume != null ? fmt(info.volume) + ' m³' : '— (açık yüzey)'}`),

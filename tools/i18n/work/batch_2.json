@@ -1,0 +1,2192 @@
+[
+{
+"src": "codedMixed: taşınım (Robin) koşulu",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "fvOption denemesi için controlDict application gerekli",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "kodlu fvOption derlemesi (-dry-run, 1 adım)",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "updateCoeffs() içinde her adımda çalışır. Değeri operator==(…) ile atayın (codedMixed: refValue(), refGrad(), valueFraction()).",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "{0}: {1} bulunamadı",
+"kind": "pattern",
+"file": "server/coded.py"
+},
+{
+"src": "Çalıştırma bittiğinde bir kez çalışır.",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Çözümden sonra alanı düzeltmek için (genellikle boş).",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "({0} dekad düştü)",
+"kind": "pattern",
+"file": "server/convergence.py"
+},
+{
+"src": "(çıkış kodu",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "(çıkış kodu {0})",
+"kind": "pattern",
+"file": "server/convergence.py"
+},
+{
+"src": "(≥3 dekad iyi bir işarettir).",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": ", en yüksek residual",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": ", en yüksek residual {0} = {1}",
+"kind": "pattern",
+"file": "server/convergence.py"
+},
+{
+"src": "Geçici (transient) çözüm: residual yakınsama ölçütü değildir.",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "Residual hedefleri sağlandı (son değerler hedefin altında).",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "Residual verisi yok.",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "Residual'lar son aşamada düşmüyor (durağan).",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "Yakınsadı: residualControl ölçütleri",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "Yakınsadı: residualControl ölçütleri {0} iterasyonda sağlandı.",
+"kind": "pattern",
+"file": "server/convergence.py"
+},
+{
+"src": "Yakınsamadı:",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "Yakınsamadı: {0} residual'ı {1}, hedef {2}.",
+"kind": "pattern",
+"file": "server/convergence.py"
+},
+{
+"src": "dekad düştü",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "dekad düştü)",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "henüz oturmadı:",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "hâlâ değişiyor:",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "iterasyonda sağlandı.",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "residual'ı",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "residualControl tanımlı değil; residual en çok",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "residualControl tanımlı değil; residual en çok {0} dekad düştü",
+"kind": "pattern",
+"file": "server/convergence.py"
+},
+{
+"src": "Çalışıyor —",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "Çalışıyor — {0} adım",
+"kind": "pattern",
+"file": "server/convergence.py"
+},
+{
+"src": "Çözücü ıraksadı veya çöktü",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "İzlenen büyüklükler",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "İzlenen büyüklükler oturmuş görünüyor.",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "— Teşhis panelindeki nedenlere bakın.",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "— yeterli görünmüyor.",
+"kind": "exact",
+"file": "server/convergence.py"
+},
+{
+"src": "' OpenFOAM'da",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "' adında bir proje zaten var.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "' dosyası projede yok (yeniden adlandırılmış ya da silinmiş olabilir).",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "' ne projede ne de $FOAM_SRC lnInclude dizinlerinde var; adı kontrol edin.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "' sınıfı",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "'{0}' OpenFOAM'da {1} modülünde (lib{2}.so). Make/options'a {3} eklenmeli.",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "'{0}' adında bir proje zaten var.",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "'{0}' ne projede ne de $FOAM_SRC lnInclude dizinlerinde var; adı kontrol edin.",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "({0} uyarı)",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": ", {0} uyarı",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": ".H içinde (",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": ".so hiçbir kütüphane dizininde yok.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": ".so içinde.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": ": fonksiyon nesnesi (foamNewFunctionObject şablonu)",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Ad yalnızca harf, rakam ve _ içerebilir ve harfle başlamalı (ör. parabolicInlet).",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Atama sol tarafı değiştirilebilir değil (ör. const referansa atama).",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Aynı şey iki kez tanımlanmış (aynı .C iki kez derleniyor ya da başlıkta fonksiyon gövdesi var).",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Bağlayıcı (linker) bu sembolün tanımını bulamadı: tanımlayan kütüphane Make/options içinde LIB_LIBS/EXE_LIBS listesinde (-l…) eksik.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Başlık dosyası bulunamadı. Make/options içindeki EXE_INC'te ilgili modülün lnInclude dizini eksik ya da dosya adı yanlış.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Bilinmeyen proje tipi:",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Bilinmeyen proje tipi: {0}",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "Bu çağrıya uyan fonksiyon imzası yok: argüman tipleri/sayısı yanlış ya da const uyuşmazlığı var.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Derleme başarılı",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Derleme bitmedi ya da hata ayrıştırılamadı — günlüğe bakın.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Dosya proje dışında",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Erişim hatası: sınıfın özel/korumalı üyesine dışarıdan erişiliyor.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Geçersiz temel/alan tipi",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Make/files içinde listelenen '",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Make/files içinde listelenen '{0}' dosyası projede yok (yeniden adlandırılmış ya da silinmiş olabilir).",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "Make/options: -l{0} ekle",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "Make/options: {0} ekle",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "Noktalı virgül eksik (çoğunlukla bir önceki satırın sonunda).",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Parantez/ifade hatası: eksik ya da fazla parantez, virgül veya operatör.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Proje kök dizin dışında:",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Proje kök dizin dışında: {0}",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "Proje yok:",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Proje yok: {0}",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "Sembol lib{0}.so içinde.",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "Soyut sınıftan nesne oluşturulamaz: tüm saf sanal fonksiyonları (ör. clone, updateCoeffs) uygulamalısınız.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Sınıfta böyle bir üye yok. Yazım hatası ya da OpenFOAM sürümleri arasında API değişikliği (ör. lookup → get<T>) olabilir.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Tip uyuşmazlığı: skaler/vektör/alan tipleri birbirine karıştırılmış olabilir (ör. vector yerine scalar).",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "başarısız:",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "bir şey",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "const doğruluğu: const bir nesne üzerinde const olmayan fonksiyon çağrılıyor.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "kaynak kodu bulunamadı ($FOAM_SOLVERS içinde).",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "kaynağı bulunamadı.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "koşulu (foamNewBC şablonu)",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "koşulunun kopyası",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "lib{0}.so hiçbir kütüphane dizininde yok.",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "modülünde (lib",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "uyarı)",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "{0} başarısız: {1}",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "{0} kaynak kodu bulunamadı ($FOAM_SOLVERS içinde).",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "{0} kaynağı bulunamadı.",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "{0}: fonksiyon nesnesi (foamNewFunctionObject şablonu)",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "{0}: {1} koşulunun kopyası",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "{0}: {1} tabanlı {2} koşulu (foamNewBC şablonu)",
+"kind": "pattern",
+"file": "server/devtools.py"
+},
+{
+"src": "{VAR: (start, end, tokens)} for `VAR = a \\ b` style assignments (continuations joined).",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Üretici proje dizinini oluşturmadı.",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "çıkış kodu (-?\\d+)",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "çıkış kodu 0\\b",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "$internalField girdilerini somut değere çevir",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' adlı bir yama var ama",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' alanı bulunamadı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' alanı için çözücü ayarı yok.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' alanı yok ya da yüklenmedi. postProcess fonksiyonları için alanlar '-fields (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' alanında negatif değerler oluşuyor ve OpenFOAM bunları kırpıyor (bounding). Son: min",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' alanını şablondan oluştur",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' altında).",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' bekleniyordu ama yok.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' bu terim için geçerli değil.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' denklemi çözülüyordu.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' değerini bekliyor ('",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' ekle",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' eksik. Seçilen çözücü/türbülans modeli bu alanı gerektiriyor.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' geçerli bir",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' girdisi bulunamadı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' için",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' için gevşetme katsayısını 0.5-0.7'ye düşürün",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' için lib",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' için lineer çözücü tanımlı değil",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' kısıt koşulu kullanılmış. Kısıt koşulları (empty, symmetryPlane, wedge, cyclic) mesh yama tipiyle birebir eşleşmeli. 2B durumlarda ön/arka yamaların mesh tipi 'empty' olmalıdır.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' nesnesi bulunamadı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' nesnesine erişilmeye çalışıldı ama bellekte yok.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' olarak düzelt",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' parametresini istiyor. Bu tip için gerekli tüm parametreleri girin.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' residual'ı t=",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' sizin derlediğiniz lib",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' sınırlandırılıyor (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' tanımlanmalı.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' terimi için bir şema arıyor fakat system/fvSchemes →",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' tipi bu çözücü/alan için tanınmıyor. Yazım hatası olabilir veya bu tip ilgili kütüphane yüklenmeden kullanılamaz.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' tipine çevir (boundary)",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' yalnızca simetrik matrisler (basınç denklemi) için kullanılabilir. Hız, türbülans ve enerji denklemleri asimetrik matris üretir; bunlar için PBiCGStab, smoothSolver veya GAMG kullanın.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' yaması için sınır koşulu yok",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' yamasında (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' yamasındaki sınır koşulu '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' yamasının mesh tipi '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "' çözücüsünü ekle",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "', ama",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}  {1}' ekle",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' alanı bulunamadı",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' alanında negatif değerler oluşuyor ve OpenFOAM bunları kırpıyor (bounding). Son: min {1}. Başlangıçta birkaç kez normaldir; sürekli oluyorsa türbülans çözümü sağlıksızdır.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' alanını şablondan oluştur",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' geçerli bir {1} değil.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' girdisi bulunamadı",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' girdisi {1}. satırda başlıyor ama {2}. satıra kadar düzgün bitmiyor. Büyük olasılıkla ';' eksik ya da parantez/süslü parantez dengesiz.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' için gevşetme katsayısını 0.5-0.7'ye düşürün",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' için lib{1}.so yüklenmemiş",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' için lineer çözücü tanımlı değil",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' için {1} ekle ({2})",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' nesnesi bulunamadı",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' olarak düzelt",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' sizin derlediğiniz lib{1}.so içinde; kütüphane 'libs' ile yüklenmeden kullanılamaz.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' sizin derlediğiniz lib{1}.so kütüphanesinde tanımlı, ama controlDict 'libs' listesinde yok; çözücü bu tipi tanımıyor.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' sınırlandırılıyor ({1} kez)",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' yalnızca simetrik matrisler (basınç denklemi) için kullanılabilir. Hız, türbülans ve enerji denklemleri asimetrik matris üretir; bunlar için PBiCGStab, smoothSolver veya GAMG kullanın.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' yamasında ({1}) '{2}' tipi bu çözücü/alan için tanınmıyor. Yazım hatası olabilir veya bu tip ilgili kütüphane yüklenmeden kullanılamaz.{3}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' yamasındaki sınır koşulu '{1}' parametresini istiyor. Bu tip için gerekli tüm parametreleri girin.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' yamasının mesh tipi '{1}', ama {2} alanında '{3}' kısıt koşulu kullanılmış. Kısıt koşulları (empty, symmetryPlane, wedge, cyclic) mesh yama tipiyle birebir eşleşmeli. 2B durumlarda ön/arka yamaların mesh tipi 'empty' olmalıdır.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "'{0}' çözücüsünü ekle",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "(dosya:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "(dosya: {0})",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": ") yüksek. Basınç denklemi yeterince çözülmüyor.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ")' ile önceden yüklenmelidir; ayrıca seçilen zaman klasöründe dosyanın varlığını kontrol edin (paralel çözümde reconstructPar yapılmamış olabilir).",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "); logda hata mesajı yok.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ", hücre",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ". Başlangıçta birkaç kez normaldir; sürekli oluyorsa türbülans çözümü sağlıksızdır.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ". satıra kadar düzgün bitmiyor. Büyük olasılıkla ';' eksik ya da parantez/süslü parantez dengesiz.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ". satırda başlıyor ama",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ".so ekle",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ".so içinde; kütüphane 'libs' ile yüklenmeden kullanılamaz.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ".so kütüphanesinde tanımlı, ama controlDict 'libs' listesinde yok; çözücü bu tipi tanımıyor.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ".so yüklenmemiş",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "0.orig klasöründen geri yükle",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "0.orig → 0 kopyala (alanları sıfırla)",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "3B görünümde işaretli konuma bakın: bu bölgedeki hücre kalitesini (checkMesh) ve yakındaki sınır koşulunu kontrol edin.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "70° üzeri için: laplacian 'Gauss linear limited corrected 0.5', snGrad 'limited corrected 0.5', nNonOrthogonalCorrectors 1-2 önerilir.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "80° üzeri ortogonalsizlik çözümü kararsız kılar. Mesh'i iyileştirin; olmuyorsa laplacian/snGrad şemalarını 'limited corrected 0.33' yapın ve nNonOrthogonalCorrectors 2-3 kullanın.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ": '$internalField' makrosu liste (nonuniform) iç alanla kullanılmış",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ": alan boyutu mesh ile uyuşmuyor (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ": pRefCell 0; pRefValue 0 ekle",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": ": value ekle",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Alanı uniform bir değerle yeniden oluşturun ya da mapFields ile yeni mesh'e aktarın.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Ayrıştırma sayısı uyuşmuyor",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Basınç referansı gerekli (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Basınç referansı gerekli ({0})",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Basınç toleransını küçültün (1e-6..1e-7)",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Başlangıç alanı '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Başlangıç alanı '{0}' eksik. Seçilen çözücü/türbülans modeli bu alanı gerektiriyor.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Başlangıç ve sınır koşullarını (özellikle k, epsilon/omega, nut, T, p) ve birimlerini kontrol edin.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bilinmeyen hata",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bilinmeyen sınır koşulu tipi:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bilinmeyen sınır koşulu tipi: {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bilinmeyen şema:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bilinmeyen şema: {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bir iç döngü (ör. lineer çözücü veya MULES) azami iterasyona ulaştı; büyük olasılıkla çözüm ıraksıyor.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Blok köşe sıralaması (sağ el kuralı) ya da yüz tanımları tutarsız. Köşeler alt yüzde saat yönünün tersine, sonra üst yüzde aynı sırayla verilmelidir; ortak yüzler aynı köşe numaralarını kullanmalıdır.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Boyut (birim) uyumsuzluğu",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bu araç (ör. reconstructPar) işlenecek bir zaman klasörü bulamadı. Genellikle çözücü yeni bir sonuç yazmadığında olur: endTime, writeInterval'ın tam katı değilse son durum diske yazılmaz. reconstructPar ayrıca varsayılan olarak 0 zamanını atlar.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; silinmesi güvenlidir.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; çözüm için gerekli değildir, silinebilir.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Courant sayısı yüksek (maks",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Courant sayısı yüksek (maks {0})",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Derleyici → Yeni proje → Sınır koşulu (foamNewBC) ya da Fonksiyon nesnesi: kodu oraya taşıyın, derleyin; myFoam kütüphaneyi controlDict 'libs' listesine ekler ve tipi Sınır Koşulları panelinde 'Kendi derlediklerim' altında gösterir.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Dosya bulunamadı:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Dosya bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Duvar fonksiyonu duvar olmayan yamada:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Duvar fonksiyonu duvar olmayan yamada: {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Duvar fonksiyonu tipindeki sınır koşulları (nutkWallFunction, epsilonWallFunction, ...) yalnızca mesh tipi 'wall' olan yamalarda kullanılabilir.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Eksik ayrıklaştırma şeması:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Eksik ayrıklaştırma şeması: {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Enerji (h/e) için gevşetme katsayısını 0.5-0.7'ye çekin",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Enerjiden sıcaklığa dönüşüm yakınsamadı: çözüm ıraksıyor ya da negatif/çok büyük sıcaklıklar oluştu. Genellikle çok büyük zaman adımı, kötü başlangıç alanı ya da hatalı enerji sınır koşulundan kaynaklanır.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Fonksiyon nesnesi (ör. forces) yanlış çözücüyle ya da eksik rho ayarıyla çalışıyor olabilir: sıkıştırılamazda rho rhoInf; rhoInf 1.225; kullanın.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Geometri panelinden STL yükleyin ya da snappyHexMeshDict → geometry içindeki dosya adını düzeltin.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Gerekli bir dosya eksik.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Gevşetme katsayılarını ve şemaları gözden geçirin",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Geçerli seçenekler:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Giriş k/ε/ω değerlerini türbülans hesaplayıcıyla kontrol edin",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Hiçbir sınırda basınç sabitlenmemiş (kapalı alan ya da tüm sınırlar hız/duvar). Bu durumda basınç seviyesi belirsizdir; fvSolution içinde bir referans hücre ve değer verilmelidir.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Kararlı (1. derece) şemalara geç",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Kararlı (steady) çözümlerde konveksiyon terimleri için 'bounded' önekini kullanın.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Kararlı çözümde 1. derece (upwind) şemalarla başlayın",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Kararlı çözümde gevşetme katsayılarını düşürün (U 0.5-0.7, p 0.3)",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Kenar özellik dosyası (.eMesh) yok: önce surfaceFeatureExtract çalıştırılmalı.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Kodlu (coded) girdi Windows'ta çalıştırılamıyor",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Kodlu girdiler WSL modunda (myFoam.ini: mode=wsl) Linux'taki gibi çalışır.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Kontrol panelinde writeInterval'ı endTime'ın böleni yapın",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Konumu 3B görünümde göster",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Konumu otomatik bul",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Kuvvet/debi gibi büyüklüklerin oturup oturmadığını grafikten izleyin",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Kütüphane yüklenemedi:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Kütüphane yüklenemedi: {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Mesh bilgi alanlarını (cellLevel, nSurfaceLayers…) sil",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Mesh bulunamadı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Mesh geçersiz: negatif hacimli hücreler var. Mesh yeniden oluşturulmalı (blockMesh köşe sırası, snappy kalite ayarları).",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Mesh kalitesini (çarpıklık, ortogonalsizlik) kontrol edin",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Mesh kontrolü başarılı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Mesh yamasını '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Mesh yamasını '{0}' tipine çevir (boundary)",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Mesh'te '{0}' adlı bir yama var ama {1} dosyasının boundaryField bölümünde karşılığı yok. Mesh yeniden oluşturulduğunda (snappy/import) yama adları değişmiş olabilir.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Negatif sıcaklık / yoğunluk",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Negatif/sıfır hacimli hücre",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "OpenFOAM uyarısı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "OpenFOAM ölümcül hata",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "OpenFOAM'un Windows sürümü, kodlu sınır koşullarını, fonksiyon nesnelerini ve fvOption'ları (codedFixedValue, coded, codedSource …) ve systemCall'u her kullanıcı için güvenlik gerekçesiyle reddeder: bu sürümde 'yönetici mi?' denetimi her zaman 'evet' döner. Aynı kodu derlenmiş bir kütüphane olarak kullanabilirsiniz.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "PIMPLE'da nCorrectors'ı artırın",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "PIMPLE/PISO çözücüleri son düzeltici için '<alan>Final' girdisi ister.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Paralel çalıştırma için vaka ayrıştırılmamış (processor* klasörleri yok ya da eksik).",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Residual'lar hızla büyüyor — çözüm ıraksama eğiliminde.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Son Courant sayısı maks =",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Son Courant sayısı maks = {0}.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sorunlu bölge:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sorunlu bölge: {0} = {1}, hücre {2} konumu ({3})",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sorunlu hücre/yüz kümeleri yazıldı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sözdizimi hatası",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sözdizimi hatası: '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sözdizimi hatası: '{0}' girdisi bozuk",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sözlük dosyası okunamadı (parantez, ';' veya tırnak hatası). Belirtilen satırın çevresini kontrol edin.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Süreklilik hatası yüksek",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Süreç SIGKILL ile öldürüldü. WSL/Linux bellek yetersizliğinde (OOM) bunu yapar. Hücre sayısını azaltın, paralel çalıştırın ya da WSL bellek sınırını (.wslconfig) artırın.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Süreç dışarıdan sonlandırıldı (bellek yetersizliği olabilir). Hücre sayısını azaltın ya da diğer programları kapatın.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sıcaklık hesaplanamadı (enerji denklemi ıraksadı)",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sıkıştırılamaz/Boussinesq çözücülerde 'alphatJayatillekeWallFunction', sıkıştırılabilirde 'compressible::alphatWallFunction' kullanılır.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sınır Koşulları panelinde yamaya bir rol atayın — tüm alanlar otomatik doldurulur.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sınır tabakası hücrelerinde normaldir; çekirdek akış bölgesinde ise çözümü yavaşlatır.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Sınır tabakası kapsaması düşük",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "T sınır koşullarını ve başlangıç değerini kontrol edin",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Türbülans alanı eksik ya da türbülans modeli bu alanı oluşturmuyor (ör. laminer çözümde k istenmesi).",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Türbülans modeli duvar mesafesine ihtiyaç duyuyor ama fvSchemes içinde 'wallDist { method ...; }' yok.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Türbülans terimleri için 'bounded Gauss upwind' ile başlayın",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "U, k, epsilon, omega, T, h için: solver PBiCGStab; preconditioner DILU;  ya da  solver smoothSolver; smoother symGaussSeidel;",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Vaka zaten ayrıştırılmış",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Vaka {0} parçaya ayrılmış ama {1} işlemciyle çalıştırılıyor.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Windows'ta bu genellikle kayan nokta istisnasıdır (sıfıra bölme / taşma): başlangıç alanları veya sınır koşulları fiziksel değil (sıfır k/ε/ω, sıfır uzunluk ölçeği, uyumsuz değer).",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Yama/BC tip uyumsuzluğu:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Yama/BC tip uyumsuzluğu: {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Yinelemeli işlem yakınsamadı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Yüksek en-boy oranı (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Yüksek en-boy oranı ({0})",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Yüksek hızlı bölgedeki küçük hücreleri kontrol edin",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Yüksek ortogonalsizlik (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Yüksek ortogonalsizlik ({0}°)",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Yüksek çarpıklık (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Yüksek çarpıklık ({0})",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Zaman adımı süreklilik hatası (sum local =",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Zaman adımı süreklilik hatası (sum local = {0}) yüksek. Basınç denklemi yeterince çözülmüyor.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Zaman adımını / maxCo'yu düşürün",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Zaman adımını küçültün / maxCo'yu 0.5'e düşürün.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "adjustTimeStep yes; maxCo 0.5-0.9; kullanın",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "alanında '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "altında tutulmalı. Yüksek Courant ıraksamaya ve doğruluk kaybına yol açar.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "blockMesh blok tanımı hatalı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "checkMesh ile mesh kalitesini denetleyin; yüksek ortogonalsizlikte laplacian 'limited corrected 0.33' kullanın",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "checkMesh sorunlu elemanları kümeler halinde yazdı; Mesh panelinde 3B olarak görüntüleyebilirsiniz:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "checkMesh tüm testleri geçti.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "civarında patladı (değer",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "constant/polyMesh içinde mesh yok. Önce mesh oluşturun (blockMesh / snappyHexMesh) veya bir mesh içe aktarın.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "controlDict → functions içinde tanımsız bir fonksiyon nesnesi tipi var ya da gerekli kütüphane 'libs' ile yüklenmemiş.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "decomposePar -force ({0} parça)",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "decomposePar -force çalıştır",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "decomposePar'ı -force ile çalıştırın.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "decomposeParDict {0} parça, çalıştırma {1} işlemci",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "deltaT'yi azaltın",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "deltaT'yi yarıya indir",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "değer içeriyor ama mesh",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "değil.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "dosyasında bir sınır koşulu 'value $internalField;' kullanıyor, fakat iç alan 'nonuniform List<...>' (setFields, mapFields, potentialFoam veya mesh aracı tarafından yazılmış). OpenFOAM bir liste değerini makroyla iki kez kopyalayamaz ve bu hatayı verir. Makroyu somut bir değerle ('uniform 0') değiştirmek yeterlidir; çözücü bu değeri ilk adımda zaten yeniden hesaplar.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "dosyasının boundaryField bölümünde karşılığı yok. Mesh yeniden oluşturulduğunda (snappy/import) yama adları değişmiş olabilir.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "ekle (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "endTime'a ulaşıldı ama residualControl kriterleri sağlanmadı. En yüksek son residual:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "endTime'a ulaşıldı ama residualControl kriterleri sağlanmadı. En yüksek son residual: {0} = {1}.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "endTime'ı artırıp latestTime'dan devam edin",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "featureAngle'ı artırın (ör. 120-180)",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "fvSchemes içindeki '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "fvSchemes içindeki '{0}' bu terim için geçerli değil.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "fvSolution → solvers içinde '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "fvSolution → solvers içinde '{0}' alanı için çözücü ayarı yok.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "ile başlatıldı. İkisi aynı olmalı ve decomposePar bu sayıyla yeniden çalıştırılmalı.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "için Courant sayısı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "içinde bulunamadı (ve 'default none' olduğu için varsayılan da yok). Bu, seçilen çözücü/türbülans modeli ile şemalar uyumsuz olduğunda olur.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "içindeki liste",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "işlemciyle çalıştırılıyor.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "k, epsilon/omega başlangıç ve giriş değerlerinin sıfırdan büyük olduğundan emin olun (türbülans hesaplayıcı).",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "libs (...) içindeki kütüphane adı yanlış ya da kurulu değil.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "libs listesine lib{0}.so ekle",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "locationInMesh mesh dışında",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "maxThicknessToMedialRatio'yu 0.5'e çıkarın",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "meshQualityControls'u (relaxed) gevşetin",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "minThickness'ı azaltın",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "nNonOrthogonalCorrectors 1-2 yapın (kötü mesh)",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "nRelaxIter ve nLayerIter'ı artırın",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "parça)",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "parça, çalıştırma",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "parçaya ayrılmış ama",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "parçaya yeniden ayrıştır",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "potentialFoam ile başlangıç alanı oluşturun",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "reconstructPar çalıştır",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "relativeSizes true ile finalLayerThickness 0.3-0.5 deneyin",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "snappyHexMesh şu yamalarda istenen katmanları büyük ölçüde ekleyemedi:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "snappyHexMesh/surfaceFeatureExtract'in istediği geometri dosyası constant/triSurface içinde yok.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "snappyHexMeshDict → locationInMesh noktası arka plan (blockMesh) kutusunun dışında ya da bir yüzün/kenarın tam üzerinde. Nokta akışkan bölgesinin içinde ve bir hücre yüzeyine denk gelmeyecek şekilde (ör. 0.0123 gibi rastgele ofsetle) seçilmeli.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "surfaceFeatureExtract çalıştır",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "system/controlDict içinde '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "system/controlDict içinde '{0}' tanımlanmalı.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "system/decomposeParDict numberOfSubdomains = {0}, fakat mpirun -np {1} ile başlatıldı. İkisi aynı olmalı ve decomposePar bu sayıyla yeniden çalıştırılmalı.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "sözlüğünde '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "wallDist yöntemi eksik",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "wallDist { method meshWave; } ekle",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "zamanında çöktü (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "zamanında, logda hata mesajı yok. Windows'ta bu genellikle kayan nokta istisnasıdır, yani çözüm ıraksamıştır.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0} OpenFOAM uyarısı",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0} dosyasında bir sınır koşulu 'value $internalField;' kullanıyor, fakat iç alan 'nonuniform List<...>' (setFields, mapFields, potentialFoam veya mesh aracı tarafından yazılmış). OpenFOAM bir liste değerini makroyla iki kez kopyalayamaz ve bu hatayı verir. Makroyu somut bir değerle ('uniform 0') değiştirmek yeterlidir; çözücü bu değeri ilk adımda zaten yeniden hesaplar.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0} için Courant sayısı {1} altında tutulmalı. Yüksek Courant ıraksamaya ve doğruluk kaybına yol açar.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0} parçaya yeniden ayrıştır",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0} sözlüğünde '{1}' bekleniyordu ama yok.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0} tipinde '{1}' nesnesine erişilmeye çalışıldı ama bellekte yok.{2}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0}/{1} = {2} ekle",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0}: '$internalField' makrosu liste (nonuniform) iç alanla kullanılmış",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0}: '{1}' yaması için sınır koşulu yok",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0}: alan boyutu mesh ile uyuşmuyor ({1} ≠ {2})",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0}: pRefCell 0; pRefValue 0 ekle",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "{0}: value ekle",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çalışırken 'Yaz ve durdur' ile sonucu kaydedin",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çarpık hücreler interpolasyon hatası üretir. Gradyan şeması olarak 'cellLimited Gauss linear 1' kullanın; snappy'de maxInternalSkewness/maxBoundarySkewness değerlerini sıkılaştırın.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çok yüksek ortogonalsizlik (",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çok yüksek ortogonalsizlik ({0}°)",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çökme basınç denklemi çözülürken oldu.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çökme termofiziksel hesaplamada oldu (negatif T/ρ).",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çökme türbülans modeli içinde oldu (çoğunlukla k/ε/ω'nın sıfır veya negatif olması → sıfıra bölme).",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çökmeden hemen önce '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çökmeden hemen önce '{0}' denklemi çözülüyordu.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözücü '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözücü '{0}' terimi için bir şema arıyor fakat system/fvSchemes → {1} içinde bulunamadı (ve 'default none' olduğu için varsayılan da yok). Bu, seçilen çözücü/türbülans modeli ile şemalar uyumsuz olduğunda olur.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözücü beklenmedik şekilde çöktü (çıkış kodu",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözücü beklenmedik şekilde çöktü (çıkış kodu {0})",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözücü beklenmedik şekilde çöktü (çıkış kodu {0}) — {1} zamanında, logda hata mesajı yok. Windows'ta bu genellikle kayan nokta istisnasıdır, yani çözüm ıraksamıştır.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözücü fvSolution içinde '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözücü fvSolution içinde '{0}' değerini bekliyor ('{1}' altında).",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözücü ilk zaman adımı tamamlanmadan çöktü (çıkış kodu",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözücü ilk zaman adımı tamamlanmadan çöktü (çıkış kodu {0}); logda hata mesajı yok.",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözücü {0} zamanında çöktü ({1}).",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözüm fiziksel olmayan değerlere ulaştı (ıraksama).",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözüm yakınsadı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözüm yakınsamadan bitti",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çözüm ıraksadı",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Çıkış varsa, çıkışa basınç (fixedValue) koşulu vermek daha doğrudur.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Ön kontrol/Teşhis panelindeki sınır koşulu uyarılarına bakın; gerekirse potentialFoam ile başlayın.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Önce 1. derece (upwind) şemalarla başlayıp sonra 2. dereceye geçin (Şemalar → 'Kararlı' preset)",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Önerilen:",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Önerilen: {0}  {1};",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "çıkış kodu",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "çıkış kodu {0}",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "İki terimin fiziksel boyutları uyuşmuyor. En sık neden: sıkıştırılamaz çözücülerde p kinematiktir [0 2 -2 0 0 0 0] (Pa/ρ), sıkıştırılabilir/buoyant çözücülerde ise Pa'dır [1 -1 -2 0 0 0 0]. Ayrıca alphat, nut gibi alanların dimensions satırını kontrol edin.",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "İlk sapma: '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "İlk sapma: '{0}' residual'ı t={1} civarında patladı (değer {2}).",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "İstenen zamanda '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "İstenen zamanda '{0}' alanı yok ya da yüklenmedi. postProcess fonksiyonları için alanlar '-fields ({1})' ile önceden yüklenmelidir; ayrıca seçilen zaman klasöründe dosyanın varlığını kontrol edin (paralel çözümde reconstructPar yapılmamış olabilir).",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "İşlem sonlandırıldı (bellek yetersiz olabilir)",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "İşlenecek zaman bulunamadı (No times selected)",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Şemaları kötü mesh'e uyarla",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "— en yakın sınır '",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "— en yakın sınır '{0}' ({1} m).",
+"kind": "pattern",
+"file": "server/diagnose.py"
+},
+{
+"src": "' girdisi ';' ile bitmiyor (eksik noktalı virgül?)",
+"kind": "exact",
+"file": "server/foamdict.py"
+},
+{
+"src": "' sözlüğü kapanmamış ('}' eksik)",
+"kind": "exact",
+"file": "server/foamdict.py"
+},
+{
+"src": "'{0}' girdisi ';' ile bitmiyor (eksik noktalı virgül?)",
+"kind": "pattern",
+"file": "server/foamdict.py"
+},
+{
+"src": "'{0}' sözlüğü kapanmamış ('}' eksik)",
+"kind": "pattern",
+"file": "server/foamdict.py"
+},
+{
+"src": "(satır",
+"kind": "exact",
+"file": "server/foamdict.py"
+},
+{
+"src": "Liste kapanmamış (')' eksik)",
+"kind": "exact",
+"file": "server/foamdict.py"
+},
+{
+"src": "{0} (satır {1})",
+"kind": "pattern",
+"file": "server/foamdict.py"
+},
+{
+"src": "). İkinci bir çözücü başlatılmaz: önce 'Yaz ve durdur' veya 'Öldür' ile durdurun.",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "): yeniden ayrıştırma atlandı, kaldığı yerden devam edilecek",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "); işlem sonlandırılıyor",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "Bu vakada zaten çalışan bir iş var (",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "Bu vakada zaten çalışan bir iş var ({0}{1}{2}). İkinci bir çözücü başlatılmaz: önce 'Yaz ve durdur' veya 'Öldür' ile durdurun.",
+"kind": "pattern",
+"file": "server/jobs.py"
+},
+{
+"src": "Sunucu yeniden başlatıldı / süreç beklenmedik şekilde sonlandı; iş yarıda kaldı.",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "Sunucu yeniden başlatılmıştı; iş bağımsız tamamlandı. Kalan adımlar (ör. reconstructPar) çalıştırılmadı.",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] HATA:",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] HATA: {0}",
+"kind": "pattern",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] controlDict'te önceki oturumdan kalan 'stopAt writeNow' bulundu → endTime yapıldı",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] decomposeParDict güncellenemedi:",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] decomposeParDict güncellenemedi: {0}",
+"kind": "pattern",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] decomposeParDict oluşturuldu (",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] decomposeParDict oluşturuldu ({0} parça, scotch)",
+"kind": "pattern",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] stopAt writeNow ayarlandı — çözücü bir sonraki adımda yazıp duracak...",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] writeNow ayarlanamadı (",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] writeNow ayarlanamadı ({0}); işlem sonlandırılıyor",
+"kind": "pattern",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] {0} bitti (çıkış kodu {1}, {2} s)",
+"kind": "pattern",
+"file": "server/jobs.py"
+},
+{
+"src": "[myFoam] {0} bölme sayıları ({1}) {2} ile uyuşmuyor → method scotch yapıldı",
+"kind": "pattern",
+"file": "server/jobs.py"
+},
+{
+"src": "bilinmeyen işlem {0}",
+"kind": "pattern",
+"file": "server/jobs.py"
+},
+{
+"src": "bitti (çıkış kodu",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "bölme sayıları (",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "ile uyuşmuyor → method scotch yapıldı",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "parça, scotch)",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "processor* içinde t=",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "processor* içinde t={0} var (birleştirilmiş en son zaman: {1}): yeniden ayrıştırma atlandı, kaldığı yerden devam edilecek",
+"kind": "pattern",
+"file": "server/jobs.py"
+},
+{
+"src": "var (birleştirilmiş en son zaman:",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "— önceki sunucudan kalma",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "' yaması için sınır koşulu bulamadı. Mesh üretirken alanlar gerekmez: decomposePar '-copyZero' ile yalnızca 0 klasörünü kopyalamalıdır.",
+"kind": "exact",
+"file": "server/meshdiag.py"
+}
+]

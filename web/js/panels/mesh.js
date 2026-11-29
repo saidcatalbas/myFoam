@@ -171,7 +171,7 @@ async function blockTab(root) {
     root.appendChild(section('Mevcut blockMeshDict', {}, h('div.kv',
       h('span', 'Köşe / blok'), h('span', `${info.nVerts} / ${info.blocks.length}`),
       h('span', 'Sınırlar'), h('span', `${vstr(info.mn)} – ${vstr(info.mx)}`),
-      h('span', 'Hücre (yaklaşık)'), h('span', info.cells.toLocaleString('tr')),
+      h('span', 'Hücre (yaklaşık)'), h('span', info.cells.toLocaleString(mfLocale())),
       h('span', 'Ölçek'), h('span', String(info.scale))),
     h('div.btn-row', { style: { marginTop: '8px' } },
       btn('Önizle', () => { addBoxOutline('blockMesh', info.mn, info.mx); scene.v.fitView(); }, { small: true, icon: 'eye' }),
@@ -186,7 +186,7 @@ async function blockTab(root) {
     const L = st.mx.map((x, i) => x - st.mn[i]);
     const dx = L.map((l, i) => l / Math.max(1, st.cells[i]));
     const total = st.cells[0] * st.cells[1] * (st.two ? 1 : st.cells[2]);
-    sizeInfo.textContent = `Hücre boyutu: ${dx.map((x) => fmt(x, 3)).join(' × ')} m · toplam ≈ ${total.toLocaleString('tr')} hücre · en-boy oranı ${fmt(Math.max(...dx) / Math.max(1e-30, Math.min(...dx)), 3)}`;
+    sizeInfo.textContent = `Hücre boyutu: ${dx.map((x) => fmt(x, 3)).join(' × ')} m · toplam ≈ ${total.toLocaleString(mfLocale())} hücre · en-boy oranı ${fmt(Math.max(...dx) / Math.max(1e-30, Math.min(...dx)), 3)}`;
     if (user) touched = true;
     if (touched) addBoxOutline('blockMesh', st.mn, st.mx);
   };
@@ -1073,13 +1073,13 @@ async function qualityTab(root) {
   }
   const [mn, mx] = m.bounds;
   root.appendChild(h('div.stat-grid',
-    stat(m.nCells.toLocaleString('tr'), 'hücre'), stat(m.nFaces.toLocaleString('tr'), 'yüz'), stat(m.nPoints.toLocaleString('tr'), 'nokta'),
+    stat(m.nCells.toLocaleString(mfLocale()), 'hücre'), stat(m.nFaces.toLocaleString(mfLocale()), 'yüz'), stat(m.nPoints.toLocaleString(mfLocale()), 'nokta'),
     stat(m.patches.length, 'yama'), stat(m.is2D ? '2B' : '3B', 'boyut'),
     stat(`${m.faceSizes.quad}/${m.faceSizes.tri}/${m.faceSizes.poly}`, 'dörtgen/üçgen/poli yüz')));
   root.appendChild(h('div.muted', `Sınırlar: (${mn.map((x) => fmt(x)).join(' ')}) – (${mx.map((x) => fmt(x)).join(' ')})  ·  boyut ${mx.map((x, i) => fmt(x - mn[i])).join(' × ')} m`));
   const t = h('table.tbl', h('tr', h('th', 'Yama'), h('th', 'Tip'), h('th', 'Yüz'), h('th', '')));
   for (const p of m.patches) {
-    t.appendChild(h('tr', h('td.mono', p.name), h('td', h('span.badge', p.type)), h('td.num', p.nFaces.toLocaleString('tr')),
+    t.appendChild(h('tr', h('td.mono', p.name), h('td', h('span.badge', p.type)), h('td.num', p.nFaces.toLocaleString(mfLocale())),
       h('td', iconBtn('target', 'Vurgula', () => highlightPatch(p.name)))));
   }
   root.appendChild(section('Yamalar', {}, t));

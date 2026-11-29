@@ -1,0 +1,3237 @@
+[
+{
+"src": "Arka plan hücresi h₀ ≈ {0} m",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Arka plan kutusunu (blockMesh) da oluştur",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Arka plan kutusunun ({0}) dışında: snappyHexMesh \"not inside the mesh\" hatası verir.",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Arka plan kutusunun ({0}) içinde.",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Açık kenar yakalama (.eMesh)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Açığa çıkan yama adı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Bant genişliğini azaltır, çözücüyü hızlandırır",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Birleştirme toleransı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Bu açıdan keskin köşelerde katman durdurulur. Kapsama düşükse 120-180 deneyin.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Bu rapor mevcut mesh'ten eski. Yeniden çalıştırın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Bu sözlük çok bloklu; aşağıdaki kutu oluşturucu dosyanın üzerine tek bloklu bir kutu yazar. Çok bloklu düzenleme için \"Dosyayı düzenle\"yi kullanın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Bölge (region) seviyesi ekle",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Bölge inceltme ekle",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Bölgesel inceltme (refinementRegions: {0})",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Castellated (hücre inceltme)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Castellated ayarları",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Dar boşluk seviyesi (gapLevel)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Değerler {0} dosyasından da okunuyor; buradaki girdiler onları geçersiz kılar.",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Dosya (boşsa anahtar)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Dosyayı düzenle",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Duvar ilk hücreleri ve y+ (tahmini / ölçülen)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Duvar kademelendirmesi (ilk hücre → grading)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Duvara dik yönde ilk hücre kalınlığını verin; hücre büyüme oranı ve blockMesh simpleGrading hesaplanır. Δy₁ için aşağıdaki y+ tasarımcısını kullanın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Döndürme (roll pitch yaw °)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Düzlemsel açı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Dış akış (rüzgar tüneli: önde 2L, arkada 5L)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Dış akış — gövdenin etrafı tutulur",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Dış akışta gövde boyu, iç akışta kanal çapı (en küçük boyut) alınır.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Ek argümanlar",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Ekstrüde et",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "En dıştaki katman (göreli veya mutlak). firstLayerThickness ile birlikte kullanmayın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "En yakın yüzeye {0} m{1}{2}",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Genişleme oranı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Geometri ({0})",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Geometri yok",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Geometri: {0}",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Geometride bir yüzeye tıklayın; nokta otomatik olarak doğru tarafa yerleştirilir",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Geometriden hesapla",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Geometrinin DIŞI (dış akış: gövde etrafı)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Geometrinin bir yüzeyine tıklayın: nokta, tıkladığınız duvarın arkasındaki iç hacmin ortasına konur (Esc: iptal)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Geometrinin bir yüzeyine tıklayın: nokta, yüzeyle arka plan kutusu arasındaki akışkan bölgesine konur (Esc: iptal)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Geometrinin İÇİ (iç akış: boru / kanal içi)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Gevşetilmiş iterasyon",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Gevşetilmiş maks ortogonalsizlik",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Gevşetme iterasyonu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Göreli boyutlar",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Gövdenin arkasında (2 boy) yüzey min seviyesinin bir altıyla inceltilir. Daha ince iz için kutuyu snappyHexMesh sekmesindeki bölge inceltmesinden yükseltin.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Hedef y+ (boş = göreli katman)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Hedef y+ girilirse katman sayısı otomatik hesaplanır.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Hedef y+ ≈ {0} (U = {1} m/s, L = {2} m, ν = 1.5e-5): ilk katman Δy₁ = {3} m, {4} katman, büyüme oranı {5}",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Herhangi bir OpenFOAM uygulaması",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Hücre (yaklaşık)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Hücre boyutu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Hücre boyutu: {0} m · toplam ≈ {1} hücre · en-boy oranı {2}",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Hücre kümesi / bölgesi (topoSet)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Hücre/yüz kümeleri ({0})",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kademelendirme hazır; Yaz ile kaydedin",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kademelendirme yok (düzgün hücreler)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kalınlık / açı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kalınlık yumuşatma",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kapalı (göreli katman kalınlığı)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kapalı olmayan yüzey:",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kayma açısı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kaynak yama",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kaynak yama seçin",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kenar dosyası (.eMesh) yok. Geometri panelinde surfaceFeatureExtract çalıştırın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kenar inceltme (features: {0})",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kenar seviyesi",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kenar yakalama iterasyonu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kutu (searchableBox)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kutu geometriye göre ayarlandı (snappy için arka plan)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kutu maks",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kutu min",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kutu modu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kutu oluşturucu (tek blok)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Kutuları göster",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Köşe / blok",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Küre (searchableSphere)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Lineer: kalınlık [m]; kama: toplam açı [°]",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Log'u aç",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "MRF, gözeneklilik (porosity) ve fvOptions için cellZone gerekir.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Maks hücre boyutu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Maks iç çarpıklık",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Maks içbükeylik",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Maks işlemci başına hücre",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Maks kalınlık/medial oran",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Maks ortogonalsizlik",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Maks sınır çarpıklığı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Maks toplam hücre",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Maks yüz/kalınlık oranı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mesh dosyası seçin / sürükleyin",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mesh dönüştür (transformPoints)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mesh hazır. Kalite sekmesine bakın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mesh içe aktar",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mesh içe aktarıldı. Sınır Koşulları panelinde yamaların rollerini atayın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mesh oluştur",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mesh yok. blockMesh / snappyHexMesh çalıştırın ya da mesh içe aktarın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mesh’teki gerçek ilk hücre kalınlıkları, tahmini y+ ve çözümden ölçülen y+. Ölçülen y+ hedeften farklıysa önerilen Δy₁ tasarımcıya aktarılabilir.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mevcut mesh ve y+ (tahmini)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Mevcut mesh: duvar ilk hücreleri ve y+",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min alan",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min hacim oranı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min hücre boyutu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min inceltme hücresi",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min kalınlık",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min medial açı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min yüz ağırlığı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min üçgen burulması",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Nokta (x y z)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Nokta 1",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Nokta 2",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Nokta bir arka plan hücre yüzüne denk geliyor; snappy bunu reddedebilir. Değeri biraz değiştirin.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Nokta geometrinin DIŞINDA: snappy gövdenin etrafındaki hacmi tutar, gövdenin içini siler.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Nokta geometrinin İÇİNDE ({0}): snappy yüzeyin içindeki hacmi tutar, dışını siler.",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Noktanın yüzeye çekilme mesafesi (yerel kenar uzunluğu katı).",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Normaller arası açı bunu aşarsa maks seviyeye inceltilir.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Normaller içe bakıyor:",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Onar (Geometri paneli)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Optimizasyon ve inceltme",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Otomatik bul",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Paralel yalnızca ~500 bin+ hücrede kazandırır; küçük meshlerde seri daha hızlı.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "STL bölge (solid) adı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Serbest zone yüzlerine izin",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Seviye (min maks)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Seviye geçişlerinin yumuşaklığı (1-4). Büyük değer daha yumuşak ama daha çok hücre.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Seviyeler ((mesafe seviye) ...)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Seviyeler arası hücre",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Seçili akışkan bölgesinde duvarlardan en uzak noktayı bulur",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Seçili akışkan bölgesiyle ({0} akış) uyuşmuyor — \"Otomatik bul\" ya da \"3B'de yüzeye tıkla\" ile yeniden yerleştirin.",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Seçilirse ilk katman kalınlığı akış hızından düz levha/kanal korelasyonuyla hesaplanıp mutlak boyutla yazılır (firstLayerThickness).",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Snap (yüzeye yapıştırma)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Snap ayarları",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Son katman kalınlığı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Sıkı (her yönde %10 pay)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Sınır hücre boyutu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Sınır tabakaları (addLayersControls)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Sınır tabakası / y+ tasarımcısı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Sınır tabakası ekleme",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Sınır tabakası sayısı (0 = yok)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Sınırlar: ({0}) – ({1})  ·  boyut {2} m",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Tampon hücre",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Tüm hücreler her yönde ikiye bölünecek (hücre sayısı ×8). Devam?",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Uzak alan yüzleri (sides/symmetry, inlet, outlet) arka plan çözünürlüğünde kalır; gövde yüzeyleri inceltilir ve katman alır.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Verilen boyuta göre hücre sayılarını hesaplar (snappy arka planı için kübik hücre önerilir).",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yalnızca bazı dönüştürücüler -scale destekler; desteklemiyorsa içe aktarma sonrası Araçlar → transformPoints kullanın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yalnızca castellated (hızlı önizleme)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yama başına katman sayısı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yama tipi",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yama yumuşatma iterasyonu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yamalar (STL bölgeleri, adlarıyla):",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yamaları birleştir / yeniden adlandır (createPatch)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yaz + blockMesh",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yeni yama adı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yeniden oluştur…",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yer değiştirme çözüm iterasyonu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yine de devam et",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yük dengesizliği",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yükle ve dönüştür",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yüz yamaları (aynı ad = aynı yama)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yüzey dosyası",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yüzey inceltme (refinementSurfaces)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yüzey normali yumuşatma",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yüzey seviyesi (min maks)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Yüzeyi kesen hücreler en az \"min\" seviyeye, resolveFeatureAngle'dan keskin bölgeler \"maks\" seviyeye inceltilir. Her seviye hücre boyutunu yarıya böler.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "bl-sec",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "blockMesh çalıştır",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "blockMeshDict yazıldı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "blockMeshDict yok — arka plan mesh için blockMesh sekmesini kullanın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "blockMeshDict yok. Açıkken geometriyi saran kutu otomatik yazılır (dış akışta rüzgar tüneli, iç akışta %2 pay).",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "blockMeshDict yok: arka plan kutusu tanımlı değil (blockMesh sekmesi ya da sihirbaz oluşturur).",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "boş = geometriden",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "bölge:",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "cellZone da oluştur",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "cfMesh (cartesianMesh / tetMesh / pMesh) bu çalışma ortamında kurulu değil; hex-dominant mesh için snappyHexMesh sihirbazını ya da blockMesh kullanın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "cfMesh, domain sınırını yüzeyin kendisi olarak alır (iç akış). Dış akış için kutu + nesneyi tek bir kapalı STL'de birleştirin.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "checkMesh henüz çalıştırılmadı.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "checkMesh sorunlu hücre/yüzleri buraya yazar. Kırmızı ile gösterilir; sınırlar yarı saydam yapılır.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "checkMesh çalıştır",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "constant/triSurface içinde geometri yok. Önce Geometri panelinden STL yükleyin ya da CAD panelinde çizin.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "dörtgen/üçgen/poli yüz",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "dış bölge",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "faceZone (iç yüzey)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "geometrinin dışında (dış akış)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "geometrinin içinde (iç akış)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "inlet/outlet adlı olanlar \"patch\", diğerleri \"wall\" olur. Adları CAD panelindeki Sınırlar bölümünden değiştirebilirsiniz.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "inside/outside: ((1E15 3)); distance: ((0.1 4) (0.5 3)) — mesafeler büyükten küçüğe değil, küçükten büyüğe.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "iç hacim",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "kümeleri yaz",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "locationInMesh (tutulacak bölge)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "locationInMesh bu seçime göre otomatik konur; sonra snappyHexMesh sekmesinde 3B görünümde yüzeye tıklayarak değiştirebilirsiniz.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "locationInMesh bulunamadı:",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "locationInMesh tanımlı değil.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "maks en-boy",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "maks ortogonalsizlik",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "maks çarpıklık",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "ort. ortogonalsizlik",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "refineMesh -overwrite (tümü)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "snappyHexMesh -dry-run: ayarları ve geometriyi kontrol eder",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "snappyHexMesh bu noktanın bulunduğu bölgeyi tutar, geri kalanını siler.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "snappyHexMeshDict oluşturuldu{0}. locationInMesh = {1} {2}",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "snappyHexMeshDict sihirbazı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "snappyHexMeshDict silinip sihirbazla yeniden oluşturulsun mu? (eski hali geçmişe yedeklenir)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "triSurface içinde kullanılmayan yüzeyler: {0}",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "true: kalınlıklar yerel hücre boyutuna oranla; false: metre cinsinden mutlak.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "var(--ok)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "y+ hedefi için mutlak boyutla (relativeSizes false) kullanın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "y+ → ilk hücre (Δy₁) hesaplayıcı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "y+ ≈ 1 (duvarı çöz)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "y+ ≈ 30 (duvar fonksiyonu)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "{0} için yüzey inceltme yok",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "{0} kapalı bir akış alanı (inlet/outlet yüzeyleri var): akışkan geometrinin İÇİNDE, bu yüzden \"İç akış\" seçildi.",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "{0} kapalı değil: içi/dışı ayrımı güvenilmez (CAD panelinden ya da Geometri panelindeki onarım araçlarıyla kapatın).",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "{0} kapalı değil: onarın ya da \"Yine de devam et\"i açın",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Çok bölgeli kenar yakalama",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Ölçek (-scale)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Örtük kenar yakalama",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Özellik açısı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "ör. -2D 0.1  (fluentMeshToFoam)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "ör. 0.001 (mm → m)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "ör. 0.05",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "İlk katman duvar hücresinden büyük: yüzey seviyesini artırın ya da hedef y+ değerini yükseltin; aksi halde katman çöker.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "İlk katman kalınlığı",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "İlkel ekle (kutu/küre/silindir)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "İnceltme bu sayıya ulaşınca durur.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "İz bölgesi inceltme kutusu (dış akış)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "İç akış (%2 pay)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "İç akış — geometrinin içi tutulur (boru, kanal, CAD akış alanı)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "İç normal yumuşatma",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "İçe aktar",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "İçe aktar {0}",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "İçe aktarılan mesh constant/polyMesh içine yazılır (mevcut mesh değişir). Yama tipleri çoğunlukla \"patch\" gelir; duvarları Sınır Koşulları panelinde \"wall\" yapmayı unutmayın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Δy₁ = {0} m aktarıldı — duvar yönünü seçin",
+"kind": "pattern",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Δy₁’i kademelendirmeye aktar",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "— snappyHexMesh sekmesinde 3B görünümde yüzeye tıklayarak seçin",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "— çok yakın: inceltmeden sonra duvar hücresine düşebilir; biraz uzaklaştırın.",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "…ya da hücre boyutu",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "(mevcut mesh: {0} hücre → önerilen ≤ {1} işlemci)",
+"kind": "pattern",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "Alt bölge sayısı",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "Ayrıştırılmış zamanlar",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "Birleşik zamanlar",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "Bu makinede {0} mantıksal çekirdek var. Fiziksel çekirdek sayısını aşmamak genellikle en hızlısıdır.",
+"kind": "pattern",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "Durum ve işlemler",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "Her işlemciye en az ~20-50 bin hücre düşmesi verimlidir{0}.",
+"kind": "pattern",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "decomposeParDict yok.",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "processor klasörleri",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "processor* sil",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "reconstructPar (son zaman)",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "reconstructPar (tümü)",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "Çalıştır panelinde \"Paralel\" seçildiğinde decomposePar → çözücü (mpirun -np N) → reconstructPar adımları otomatik eklenir ve numberOfSubdomains senkronlanır.",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "Çarpımı numberOfSubdomains olmalı, ör. (2 2 1).",
+"kind": "exact",
+"file": "web/js/panels/parallel.js"
+},
+{
+"src": "(mevcut sınır koşullarından türetildi).",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Bu sözlükler serbest biçimlidir; şablon örnek içerir. cellZone gerekenler için Mesh → Araçlar → topoSet kullanın.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Bu çözücü için ayrıntılı şablon yok; tüm ayarlar sözlük panellerinden ve Dosyalar'dan düzenlenebilir.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Değiştir…",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Difüzyon katsayısı DT",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Duvar yaklaşımı (yeni alanlar için)",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Eski dosyaların yedeği: Dosyalar → Geçmiş.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Filtre genişliği (delta)",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Genellikle (0 -9.81 0) veya (0 0 -9.81). Mesh'inizin \"yukarı\" yönüne göre seçin.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Gözeneklilik (porousSimpleFoam)",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Hava (20°C) ≈ 1.5e-05, su ≈ 1.0e-06. Dinamik viskozite μ = ρν.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Hazır akışkan:",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Isıl genleşme β",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "JANAF / polinom katsayıları için dosyayı doğrudan düzenleyin.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Kaldırıldı:",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Kaydedildi ama sözdizimi sorunu var: {0}",
+"kind": "pattern",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Laminer akış: türbülans modeli yok.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "MRF (dönen referans bölgesi)",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Model ayrıntıları",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Model katsayılarını değiştirmek için",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Mol ağırlığı",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Newtonian dışındaki modeller için parametreler <model>Coeffs alt sözlüğüne yazılır.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Referans sıcaklık",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "SRF (tek dönen çerçeve)",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Taşınım modeli",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Taşınım özellikleri (transportProperties)",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Termofiziksel özellikler",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Türbülans Prandtl",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Türbülans modeli güncellendi",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Yeni alanlar:",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Yeni model için gerekli div(phi,k)... şemaları ve lineer çözücüleri ekler. Kapalıysa yalnızca turbulenceProperties ve eksik alanlar oluşturulur.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Yeniden oluşturuldu:",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Yerçekimi (constant/g)",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Yüzey gerilimi σ",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Zaman ayarları (deltaT, endTime, adjustTimeStep) çözücü sınıfına göre sıfırlandı.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "alt sözlüğünü Dosyalar panelinden ekleyin.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "constant/g oluştur",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "g vektörü",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "thermophysicalProperties \"{0}\" ile değiştirilsin mi?",
+"kind": "pattern",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "türbülans modelli",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Çözücü değiştirildi",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Çözücü seç",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Şablonlu çözücüye geçişte fvSchemes/fvSolution yeniden üretilir (eski hali geçmişe yedeklenir), eksik alan ve özellik dosyaları oluşturulur; mevcut sınır koşulları korunur.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Şablonsuz: yalnızca application değişir; gerekli dosyaları tutorial'dan alın.",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Şema/çözüm sözlüklerini de güncelle",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "μ ve ρ girin",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "μ ve ρ'dan ν:",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Bu logu teşhis et",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "Courant grafiği",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "Henüz veri yok. Çözücüyü çalıştırın veya fonksiyon nesnesi ekleyin.",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "Loglar (residual geçmişi)",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "Residual grafiği",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "Tablo boş/okunamadı",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "Tüm çalıştırmalar ({0} parça, zamana göre birleşik)",
+"kind": "pattern",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "Yalnızca son çalıştırma",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "başlangıç residual",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "iterasyon / zaman",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "süre {0} s",
+"kind": "pattern",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "yakınsadı ✓",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "{0} adım",
+"kind": "pattern",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "{0} satır · son değerler:",
+"kind": "pattern",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "· parçalar:",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "çöktü ✗",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "3B görünümde hiçbir şey gösterme",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "3B'den seç",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Akım çizgileri (streamLine)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Akım çizgisi oluştur",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Alan istatistikleri",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Alan-ort.",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Analiz (istatistik, prob, çizgi grafiği)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Bu zamanda gösterilecek alan yok",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Değerini görmek istediğiniz noktaya tıklayın",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Düzgün (nokta interpolasyonu)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Düzlem kesiti (interpolasyonlu)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Dışa aktar",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Ekran görüntüsü",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Eş-değer yüzeyi (isoSurface)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Eş-yüzey oluştur",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Görünüm — 3B görünüm boş açılır; ne göstereceğinizi seçin:",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Hücre kesiti (crinkle, mesh görünür)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Kapalıyken hücre değerleri düz renkle gösterilir (ParaView \"Cell Data\").",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Kapalıysa tüm hacimden rastgele örneklenir.",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Kesit düzleminde",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Kesit göster",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Kırpma (yarım hacim)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Maks konumu ({0})",
+"kind": "pattern",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Maks ok sayısı",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Mesh kenarları",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Nokta sayısı",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Nokta sorgula",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "OpenFOAM son işlem (akım çizgisi, eş-yüzey, fonksiyonlar)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Renk aralığı",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Seçili alanla renklendirilmiş yüzeyler",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Son sonuç (t={0}) yalnızca processor* klasörlerinde; burada gösterilen en son zaman {1}. Görselleştirmek için birleştirin:",
+"kind": "pattern",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Sonuç (alan)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Sonuçları zip indir",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Sınır yüzeyleri ve mesh kenarları (düz renk)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Sınırları gizle",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Tamamlandı — yeni alanlar alan listesinde",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Tohum sayısı",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Tohum çizgisi başlangıç",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Tohum çizgisi bitiş",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Toplam debi",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Türbülans modeli gerektirenler (yPlus, wallShearStress…) çözücüyle \"-postProcess\" kipinde çalıştırılır.",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "VTK (son zaman)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "VTK (tüm zamanlar)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "VTK/EnSight çıktıları vaka klasöründe VTK/ ve EnSight/ altına yazılır; Windows'taki ParaView ile açılabilir (Vaka → Explorer'da aç).",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Vektör okları",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Yalnızca seçili zaman",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Zamanları yenile",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "maks {0} = {1}",
+"kind": "pattern",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "ortalama (hücre)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "postProcess fonksiyonları",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "var(--info)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "{0} (merkez uzaklığı {1} m)",
+"kind": "pattern",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "|büyüklük|",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Çizgi boyunca (t={0})",
+"kind": "pattern",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Çizgi grafiği",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Çizgi grafiği (en yakın hücre değeri)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Çıktı bulunamadı (log'a bakın)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "— (geometri) —",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "0 dışındaki tüm zaman klasörleri, processor* ve postProcessing silinecek. Devam?",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Adım seçilmedi",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Başlangıç alanlarını 0.orig'den kopyalar",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Canlı izleme",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Courant sayısı",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Geçmiş işler",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Henüz iş yok.",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Kaldığı yerden devam (latestTime)",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Kurulum hatalarını ve uygunsuz sınır koşullarını çalıştırmadan önce bulur ve bildirir; çalıştırmayı durdurmaz (Ayarlar’dan değiştirilebilir).",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Paralel çalıştır",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Residual (başlangıç)",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Sil ve başlat",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Son çalıştırmadaki ön kontrol bildirimleri",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Temiz başlat (eski zamanları sil)",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Yine de çalıştır",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Yine de çalıştırılsın mı? (Teşhis panelinde tek tıkla düzeltme önerileri var)",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "controlDict'e göre",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "decomposePar → mpirun -np N → reconstructPar otomatik eklenir. snappyHexMesh de paralel çalışır.",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "hedefler sağlandı",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "hücre {0} @ ({1})",
+"kind": "pattern",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "yakınsadı · t={0} (endTime {1})",
+"kind": "pattern",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "yarıda kaldı",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "yeniden bağlandı",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "{0}: son pencere ortalaması {1}, önceki pencereye göre değişim %{2}",
+"kind": "pattern",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Çalıştırma bu bildirimler nedeniyle durdurulmadı. Çözüm ıraksarsa ilk bakılacak yerler bunlardır.",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Ön kontrol {0} hata buldu:",
+"kind": "pattern",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Ön kontrol: {0} hata, {1} uyarı — çalıştırma sürüyor (ayrıntı: Çalıştır / Teşhis paneli)",
+"kind": "pattern",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Önce ön kontrol yap",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Önceki sunucu oturumundan kalan çözücü yeniden bağlandı",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Önerileri yenile",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "İzlenen büyüklükler:",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "İş yok.",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "↕ değişiyor",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Diğer (wallDist, fluxRequired, …)",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Gerekli ama tanımsız",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Gerilme terimleri (dev2/dev) için",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Iraksayan bir çözümde önce \"Kararlı\" ile başlayıp birkaç yüz iterasyon sonra \"Dengeli\"ye geçmek yaygın bir stratejidir.",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Laplasyen (difüzyon)",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Terim ekle",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Tüm grad/div/laplacian/snGrad şemaları \"{0}\" ile güncellensin mi? (mevcut hali geçmişe yedeklenir)",
+"kind": "pattern",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Türbülans modelleri duvar mesafesi için wallDist ister.",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Yüzey-normal gradyan (snGrad)",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Zaman türevi (ddt)",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "eksik — çözücü bu terimi istiyor",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "girdi yok",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "system/fvSchemes yok.",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "wallDist yöntemi",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "{0} içine eklenecek anahtar (ör. {1})",
+"kind": "pattern",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": "Şablondan oluştur",
+"kind": "exact",
+"file": "web/js/panels/schemes.js"
+},
+{
+"src": ">1 ise PIMPLE modu: büyük Courant sayılarında kararlılık sağlar.",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "Alan adı veya regex (ör. T, \"(U|k|omega)\", p_rghFinal)",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "Alan/denklem adı veya regex (ör. U, p, \".*\")",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "Gevşetme katsayıları (relaxationFactors)",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "Kapalı alanlarda (hiçbir sınırda basınç sabit değilse) basınç seviyesini sabitler.",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "Lineer çözücüler ({0})",
+"kind": "pattern",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "Ortogonal olmayan düzeltici",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "SIMPLE (consistent no): p 0.3, U 0.7 klasik değerlerdir. SIMPLEC (consistent yes): p gevşetmesiz, U 0.9. Geçici çözümlerde genellikle 1.",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "SIMPLEC: genellikle daha hızlı yakınsar; p için gevşetme gerekmez (U 0.9 yeterli).",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "equations (denklem gevşetme: U, k, ε, h…)",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "fields (alan gevşetme: p, rho)",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "fvSolution çözücü ve türbülans modeline göre yeniden üretilsin mi? (mevcut hali geçmişe yedeklenir)",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "system/fvSolution yok.",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "{0} {1} sözlüğü bekliyor ama yok.",
+"kind": "pattern",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "Şablondan yeniden üret…",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "'{0}' faceZone'u iki taraflı iç yamaya (baffle) çevrilecek: {1}_master / {2}_slave.",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "'{0}' oluşturuldu",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "(MRF/fvOptions bu bölgeye başvuruyorsa güncelleyin)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "+ Ekle",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "+ alan değeri",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "-rotateFields: U gibi alanlar mesh ile birlikte döner.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "0.001 ya da (1 1 2)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Akış yönü e1",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Akışkan ρ / ν",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Alan (vektörde |büyüklük|)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Alan değeri aralığı",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Alan değeri ata (setFields)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Atalet (Δp ∝ U², filtre/ızgara)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Az komşulu hücreler",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Baffle yamaları oluşturuldu — Sınır Koşulları panelinde koşullarını kontrol edin",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Bant genişliğini azaltır, lineer çözücüleri hızlandırır",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Başka bir mesh ile birleştir (mergeMeshes)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Bu tip için form yok — Dosyalar panelinde düzenleyin.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Bölge fiziği",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Bölge içinde duran yamalar, ör. (shaft stator)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Bölgeye (zone) dönüştür",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Canlı önizleme",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Dik yön direnç katı",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Diğer vaka yolu",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Diğer vakanın mesh'i bu vakaya eklenir (yamalar ayrı kalır). Ortak yüzleri birleştirmek için ardından stitchMesh gerekir.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Döndürme ekseni",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Döndürülmüş kutu",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Dönen referans çerçevesi (MRF)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Dönmeyen yamalar",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Düzlem noktası",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Düzlem normali",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Düzlemin üstü (yarım uzay)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Eksen başı",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Eksen noktası",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Eksen noktası = {0}",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Eksen yönü",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "En fazla komşu",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Gözenekli bölge (Darcy-Forchheimer), ısı kaynağı, momentum kaynağı / ortalama hız sürücüsü.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Gözenekli bölge ekle",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Gözenekli bölge yap",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Gözenekli kalınlık L",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Hava ≈ 1.2 / 1.5e-5, su ≈ 1000 / 1e-6",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Hedef ortalama hız",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Hücre bölgeleri (cellZones)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Hücre seçimi (cellSet / cellZone)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Isı / momentum kaynağı ekle",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kapalı STL içindeki yüzler",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kapalı STL yüzeyinin içi",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kapalı yüzey",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Katman sayısı",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kaynak ekle",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kaynak terimi S = −(ν·d + ½|U|·f)·U (kinematik). d ve f akışkandan bağımsız malzeme sabitleridir; ölçülen Δp onları belirler.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kayıp tipi",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kenar i",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kenar j",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kenar k",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kutu içindeki yüzler",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Köşe (origin)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kümeler (sets)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Kümeye (set) dönüştür",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Küre / küresel kabuk",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Küre içindeki yüzler",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "MRF (dönen bölge) yap",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "MRF ekle",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "MRF, gözenekli bölge, fvOptions kaynakları ve çok bölgeli (CHT) çözümler cellZone kullanır.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "MRF, gözeneklilik, fvOptions ve splitMeshRegions için.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Mesh cellZone'lara göre ayrı bölgelere bölünecek. Devam?",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Mesh değiştiren işlemler",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Mesh düzleme göre aynalanır ve orijinalle birleştirilir (simetrik yarım modelden tam model). Düzlemdeki yama yüzleri birleşir.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Mesh işlemleri",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Mesh sınırlarına yay",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Mesh yok — önce Mesh panelinden mesh oluşturun ya da içe aktarın.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Mesh'te cellZone yok. Önce \"Seçim oluştur\" ile bir bölge tanımlayın (ör. rotoru saran silindir) ya da snappy refinementSurfaces → cellZone kullanın.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Nokta bölgeleri (pointZones)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Normal (seçilen taraf)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Normali belli yönde olanlar",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Ortalama hız sürücüsü (periyodik kanal)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçilen hücreler her yönde ikiye bölünür (2B mesh'te yalnızca düzlem içi). Her kez hücre sayısı ≈ ×8 (2B: ×4).",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçilen sınır yüzleri mevcut yamalarından alınıp yeni yamaya taşınır (yama bölme). Ardından Sınır Koşulları panelinde koşul atayın.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçim ({0})",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçim boş — parametreleri kontrol edin.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçim dışındaki hücreler silinir; açıkta kalan yüzler verilen yamaya atanır.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçim oluştur",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçim oluşturucuda kullan",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçimi büyüt (komşu katman)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçimi incelt (refineMesh)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçimi system/topoSetDict olarak kaydeder; çalıştırmaz",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçimin dış yüzlerinden yönlendirilmiş faceZone (iç arayüz, baffle, akı ölçümü).",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Seçimle ne yapılsın?",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Silindir içindeki yüzler",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Son zaman adımındaki değerler kullanılır.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Sıkıştırılabilir/ısı çözücülerinde h (veya e); sıkıştırılamaz skaler taşınımda T.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Sınır yüzlerinden yeni yama (createPatch)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Sınırından faceZone",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Sınırından faceZone oluştur",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Sıra: merkeze alma → öteleme → döndürme → ölçek (OpenFOAM transformPoints sırası).",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Taşı / döndür / ölçekle (transformPoints)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Tek parça içe aktarılmış sınırları keskin kenarlardan ayrı yamalara böler (auto0, auto1, ...). Bölge bazlı kontrol için \"Seçim oluştur → Yüz seçimi → yeni yama\" kullanın.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Tek sayı (eşit) ya da vektör. mm → m için 0.001.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Toplam (absolute)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Tüm sınır yüzleri",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Uygulanamadı — konsol/teşhis panelinde ayrıntı",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Vaka yolu girin",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Vektör alanlarını da döndür",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Viskoz (Δp ∝ U, köpük/lifli)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "W (toplam)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yalnızca iç yüzler için (internalFacesOnly).",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yalnızca seçimi tut (subsetMesh)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yalnızca topoSetDict yaz",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yamaları birleştir (createPatch)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yamanın yüzleri",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yamaya komşu hücreler",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yamayı kenarlardan böl (autoPatch)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yamayı yeniden adlandır",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yeni MRF bölgesi",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yeni gözenekli bölge (Darcy-Forchheimer)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yeni ısı / skaler kaynağı",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yok. \"Seçim oluştur\" sekmesinden ya da snappy refinementSurfaces → cellZone ile oluşturun.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yön e1",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yön e3",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yüz bölgeleri (faceZones)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yüz seçimi (faceSet / faceZone / yama)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Yüzey kapalı (su geçirmez) olmalı; hücre merkezi içerideyse seçilir.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "absolute (toplam, W / N)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "açığa çıkan yüzlerin yaması",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "bölge merkezi",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "cellZone oluştur",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "constant/MRFProperties — simpleFoam/pimpleFoam/rhoSimpleFoam vb. okur. Bölgedeki hücreler eksen etrafında döner gibi çözülür (pervane, karıştırıcı, fan).",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "constant/polyMesh/boundary ve 0 klasöründeki tüm alan dosyalarında yama adı değiştirilir.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "createBaffles ile faceZone iki taraflı duvara dönüşür (ince levha/perde).",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "createBaffles çalıştır",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "cyclic sınırlı kanal/boru akışında basınç gradyanını ayarlayarak ortalama hızı korur.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "değer: 1 ya da (1 0 0)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "e1 ile dik bir yön. Dik yönlerde direnç anizotropi katsayısı ile büyütülür.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "faceZone oluştur",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "her zaman: constant/polyMesh/sets/{0}",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "i, j, k sağ el sistemi oluşturmalı ((i×j)·k > 0), aksi halde hiçbir hücre seçilmez.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "meanVelocityForce ekle",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "rpm × 2π / 60. Yön sağ el kuralına göre eksen etrafında.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "seçimin tersi alınır",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "specific (birim hacim başına)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "splitMeshRegions -cellZones: her cellZone ayrı bir bölge (region) mesh'i olur (constant/<bölge>/polyMesh). chtMultiRegionFoam vakaları için.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "system/topoSetDict yazıldı (önceki sürüm geçmişte)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "sınırlar {0} – {1}",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "ters çevir",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "topoSet / checkMesh / snappy tarafından constant/polyMesh/sets altına yazılan hücre, yüz ve nokta kümeleri.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "wall (ince duvar)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "yama adı",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "{0} silinsin mi?{1}",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "{0} yüz",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "{0}: 3B görünümde bir noktaya tıklayın",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "{0}: başarısız — konsol/teşhis panelinde ayrıntı var",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "· alan {0} m² · sınırda {1}",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Çok bölgeli mesh (CHT)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Ölçülen basınç düşümü Δp",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Önce merkeze al (-recentre)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "ör. h (1000 0); — (açık kısım, örtük katsayı)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "İç duvar (baffle) yap — createBaffles",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "İç yarıçap (halka)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "İç yarıçap (kabuk)",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "İç yüzeyler: baffle, fan, AMI arayüzleri, akı ölçümü.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "İşlem başarısız — konsolu kontrol edin",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "İşlemler sırayla uygulanır (topoSet ile aynı mantık). Önizleme hücre merkezlerine göre OpenFOAM ile birebir aynı seçimi verir.",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Δp/L = {0} Pa/m → d = {1} 1/m², f = {2} 1/m (akış yönü); dik yönler ×{3}",
+"kind": "pattern",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "— seçin —",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "…bu hızda",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "…ve baffle (iç duvar) yap",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "…ve baffle yap",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "− çıkar",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "∩ Kesişim",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "∩ kesişim",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "var(--plt-c{0}, {1})",
+"kind": "pattern",
+"file": "web/js/plot.js"
+},
+{
+"src": "3B görünümde bir noktaya tıklayın (Esc: iptal)",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Alana göre renk",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Bantlı (12)",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Boş sahne",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Düz renk",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Ekran görüntüsü (PNG)",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Eksenler aç/kapa",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Grubu göster/gizle",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Grubu kaldır",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Görünüm {0}",
+"kind": "pattern",
+"file": "web/js/scene.js"
+},
+{
+"src": "Kırpma düzlemi",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Kırpmayı kapat",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Opaklık %100",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Opaklık %20",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Opaklık %50",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Renk haritası",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Sınır kutusu aç/kapa",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Sığdır (F)",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Ters çevir",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "X normalli kırp",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Y normalli kırp",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Yardımcıları temizle",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Yukarı: Y",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Yukarı: Z",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Yüzey + kenarlar",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Z normalli kırp",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "var(--danger)",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "var(--warn)",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "yükleniyor…",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "İşaretçileri temizle",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "Başlatıldı: {0}",
+"kind": "pattern",
+"file": "web/js/store.js"
+},
+{
+"src": "Vaka açık değil",
+"kind": "exact",
+"file": "web/js/store.js"
+},
+{
+"src": "✓ kaydedildi:",
+"kind": "exact",
+"file": "web/js/store.js"
+},
+{
+"src": "(özel)",
+"kind": "exact",
+"file": "web/js/ui.js"
+},
+{
+"src": ".sec-actions",
+"kind": "exact",
+"file": "web/js/ui.js"
+},
+{
+"src": "az önce",
+"kind": "exact",
+"file": "web/js/ui.js"
+},
+{
+"src": "dk önce",
+"kind": "exact",
+"file": "web/js/ui.js"
+},
+{
+"src": "gün önce",
+"kind": "exact",
+"file": "web/js/ui.js"
+},
+{
+"src": "sa önce",
+"kind": "exact",
+"file": "web/js/ui.js"
+},
+{
+"src": "440154 482878 3e4a89 31688e 26828e 1f9e89 35b779 6dcd59 b4de2c fde725",
+"kind": "exact",
+"file": "web/js/viewer3d.js"
+}
+]

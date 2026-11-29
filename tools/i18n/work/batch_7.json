@@ -1,0 +1,67 @@
+[
+{
+"src": "<!doctype html><meta charset=\"utf-8\"><title>myFoam özet raporu</title><style>body{font:14px system-ui;margin:2em}table{border-collapse:collapse;margin:1em 0}td{border:1px solid #bbb;padding:3px 8px;text-align:right}tr:first-child td{font-weight:600;background:#eee}</style>",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "<h1>myFoam mühendislik özeti</h1><p>Vaka: {0}<br>Zaman: {1}<br>Oluşturulma: {2}</p>{3}",
+"kind": "pattern",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "<p>Not: Basınç birimi {0}. Kuvvet ön izlemesi yalnızca basınç kuvvetidir; viskoz kısım OpenFOAM forces sonucundadır.</p>",
+"kind": "pattern",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Hesapla / yenile",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Yazılmış alanlardan (U, p, phi, T, yPlus) hesaplanır; çözücüyü yeniden çalıştırmaya veya fonksiyon nesnesi eklemeye gerek yoktur.",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Göster/gizle",
+"kind": "exact",
+"file": "web/js/panels/geometry.js"
+},
+{
+"src": "Alan adı veya regex (ör. p, U, \"(k|omega)\")",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "Final kopyası oluştur",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "Miras: {0} (üzerine yazılan değerler aşağıda)",
+"kind": "pattern",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "PCG yalnızca simetrik matrisler (basınç) içindir. Bu alan için PBiCGStab veya smoothSolver kullanın.",
+"kind": "exact",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "{0} (yakınsama kriteri — tüm alanlar sağlanınca çözüm durur)",
+"kind": "pattern",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "Hide",
+"kind": "exact",
+"file": "web/js/plot.js"
+},
+{
+"src": "Show",
+"kind": "exact",
+"file": "web/js/plot.js"
+}
+]

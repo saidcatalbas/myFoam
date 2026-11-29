@@ -6,10 +6,10 @@ CFD cases from one window. On Windows it runs out of the box: no WSL, no OpenFOA
 [Türkçe](README.tr.md) · [Changelog](CHANGELOG.md) · [Notices](NOTICE.md) · [Security](SECURITY.md) ·
 User manual: [English](docs/manual/myFoam-Manual-EN.docx) / [Türkçe](docs/manual/myFoam-Kilavuz-TR.docx)
 
-![CAD panel: Ahmed body in a wind tunnel](docs/screenshots/01-cad.png)
+![CAD panel: Ahmed body in a wind tunnel](docs/screenshots/en/01-cad.png)
 
-> The user interface is in Turkish. The code, comments and this documentation are open for anyone to translate
-> or adapt.
+> The interface is available in **Turkish and English**: the **EN** / **TR** button in the top bar switches the
+> language at any time.
 
 ## What it does
 
@@ -33,10 +33,10 @@ Lossless editing: forms change only the entry you edit inside OpenFOAM dictionar
 
 | | |
 |---|---|
-| ![snappyHexMesh wizard](docs/screenshots/02-snappy-wizard.png) | ![Mesh and y+ report](docs/screenshots/03-mesh-yplus.png) |
-| ![Boundary conditions](docs/screenshots/04-boundary.png) | ![Live run](docs/screenshots/05-run.png) |
-| ![Pressure and velocity](docs/screenshots/06-results.png) | ![Streamlines](docs/screenshots/07-streamlines.png) |
-| ![Engineering summary](docs/screenshots/08-engineering.png) | ![Diagnostics](docs/screenshots/09-diagnostics.png) |
+| ![snappyHexMesh wizard](docs/screenshots/en/02-snappy-wizard.png) | ![Mesh and y+ report](docs/screenshots/en/03-mesh-yplus.png) |
+| ![Boundary conditions](docs/screenshots/en/04-boundary.png) | ![Live run](docs/screenshots/en/05-run.png) |
+| ![Pressure and velocity](docs/screenshots/en/06-results.png) | ![Streamlines](docs/screenshots/en/07-streamlines.png) |
+| ![Engineering summary](docs/screenshots/en/08-engineering.png) | ![Diagnostics](docs/screenshots/en/09-diagnostics.png) |
 
 ## Download and run (Windows 10/11, 64-bit)
 

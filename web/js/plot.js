@@ -208,6 +208,9 @@ function downloadBlob(blob, filename) {
  * Plot
  * ---------------------------------------------------------------------------------------------- */
 
+// interface language (web/js/i18n.js sets globalThis.mfT); plots stay usable without it
+const tt = (s) => (globalThis.mfT ? globalThis.mfT(s) : s);
+
 export class Plot {
   /**
    * @param {HTMLElement} container
@@ -215,6 +218,8 @@ export class Plot {
    *          height?:number|string, xIsTime?:boolean}} [options]
    */
   constructor(container, options = {}) {
+    this._onLang = () => this._requestDraw();
+    window.addEventListener('myfoam:lang', this._onLang);
     if (!container) throw new TypeError('Plot: container element is required');
     const o = options || {};
     this.container = container;
@@ -488,7 +493,7 @@ export class Plot {
     const rows = [];
     let row = [], rowW = 0;
     for (const s of items) {
-      const w = 20 + mctx.measureText(s.name).width + 16;
+      const w = 20 + mctx.measureText(tt(s.name)).width + 16;
       if (row.length && rowW + w > W0 - 16) { rows.push({ row, rowW }); row = []; rowW = 0; }
       row.push({ s, w }); rowW += w;
     }
@@ -516,7 +521,7 @@ export class Plot {
         ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 14, y); ctx.stroke();
         ctx.setLineDash([]);
         ctx.fillStyle = th.dim;
-        ctx.fillText(s.name, x + 20, y);
+        ctx.fillText(tt(s.name), x + 20, y);
         x += w;
       }
       y += rowH;
@@ -583,6 +588,7 @@ export class Plot {
   }
 
   dispose() {
+    window.removeEventListener('myfoam:lang', this._onLang);
     if (this._disposed) return;
     this._disposed = true;
     if (this._raf) cancelAnimationFrame(this._raf);
@@ -881,7 +887,7 @@ export class Plot {
     if (this._xLabel) {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
-      ctx.fillText(this._xLabel, left + W / 2, H0 - 3);
+      ctx.fillText(tt(this._xLabel), left + W / 2, H0 - 3);
     }
     if (this._yLabel) {
       ctx.save();
@@ -889,7 +895,7 @@ export class Plot {
       ctx.rotate(-Math.PI / 2);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(this._yLabel, 0, 0);
+      ctx.fillText(tt(this._yLabel), 0, 0);
       ctx.restore();
     }
     if (this._title) {
@@ -897,7 +903,7 @@ export class Plot {
       ctx.fillStyle = th.text;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(this._title, left, top / 2 + 1);
+      ctx.fillText(tt(this._title), left, top / 2 + 1);
     }
 
     // ---- series + annotations (clipped to the plot area)
@@ -927,7 +933,7 @@ export class Plot {
           ctx.fillStyle = colh;
           ctx.textAlign = 'right';
           ctx.textBaseline = 'bottom';
-          ctx.fillText(a.label, left + W - 4, yy - 2);
+          ctx.fillText(tt(a.label), left + W - 4, yy - 2);
         }
         continue;
       }
@@ -942,7 +948,7 @@ export class Plot {
       ctx.setLineDash([]);
       if (a.label) {
         ctx.font = fontTick;
-        const tw = ctx.measureText(a.label).width;
+        const tw = ctx.measureText(tt(a.label)).width;
         const bh = th.fsXs + 6;
         let lx = px + 5;
         if (lx + tw + 8 > left + W) lx = px - 5 - tw - 8;
@@ -957,7 +963,7 @@ export class Plot {
         ctx.fillStyle = col;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText(a.label, lx + 4, ly + bh / 2 + 0.5);
+        ctx.fillText(tt(a.label), lx + 4, ly + bh / 2 + 0.5);
       }
       ai++;
     }

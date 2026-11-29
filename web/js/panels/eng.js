@@ -2,6 +2,7 @@
 import { api } from '../api.js';
 import { S, runSteps, waitJob } from '../store.js';
 import { h, btn, section, toast, row, input, toggle, clear, fmt } from '../ui.js';
+import { t } from '../i18n.js';
 
 const E = { refs: {}, data: null, busy: false };
 
@@ -141,9 +142,9 @@ export function engSection(getTime) {
     // every value that may come from the case (folder/patch names, units) is escaped: the report is opened from disk
     const esc = (x) => String(x).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
     const tbl = (rows) => `<table>${rows.map((r) => `<tr>${r.map((c) => `<td>${c == null ? '' : typeof c === 'number' ? +c.toPrecision(6) : esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
-    const html = `<!doctype html><meta charset="utf-8"><title>myFoam özet raporu</title><style>body{font:14px system-ui;margin:2em}table{border-collapse:collapse;margin:1em 0}td{border:1px solid #bbb;padding:3px 8px;text-align:right}tr:first-child td{font-weight:600;background:#eee}</style>` +
-      `<h1>myFoam mühendislik özeti</h1><p>Vaka: ${esc(S.case)}<br>Zaman: ${esc(E.data.time)}<br>Oluşturulma: ${new Date().toLocaleString('tr')}</p>${tbl(rowsFor(E.data).slice(4))}` +
-      `<p>Not: Basınç birimi ${esc(E.data.pUnit)}. Kuvvet ön izlemesi yalnızca basınç kuvvetidir; viskoz kısım OpenFOAM forces sonucundadır.</p>`;
+    const html = t(`<!doctype html><meta charset="utf-8"><title>myFoam özet raporu</title><style>body{font:14px system-ui;margin:2em}table{border-collapse:collapse;margin:1em 0}td{border:1px solid #bbb;padding:3px 8px;text-align:right}tr:first-child td{font-weight:600;background:#eee}</style>`) +
+      t(`<h1>myFoam mühendislik özeti</h1><p>Vaka: ${esc(S.case)}<br>Zaman: ${esc(E.data.time)}<br>Oluşturulma: ${new Date().toLocaleString(mfLocale())}</p>${tbl(rowsFor(E.data).slice(4))}`) +
+      t(`<p>Not: Basınç birimi ${esc(E.data.pUnit)}. Kuvvet ön izlemesi yalnızca basınç kuvvetidir; viskoz kısım OpenFOAM forces sonucundadır.</p>`);
     download(`myFoam-rapor-t${E.data.time}.html`, html, 'text/html;charset=utf-8');
   };
 

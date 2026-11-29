@@ -122,7 +122,7 @@ export default async function render(root, ctx) {
     if (!r.versions.length) body.appendChild(h('div.muted', 'Bu dosyanın kayıtlı eski sürümü yok. (myFoam her değişiklikten önce otomatik yedek alır.)'));
     const m = modal({ title: `Geçmiş: ${current}`, body });
     for (const v of r.versions) {
-      body.appendChild(h('div.item', icon('clock', 14), h('div.item-main', h('div.item-title', new Date(v.time * 1000).toLocaleString('tr-TR')), h('div.item-sub', bytes(v.size))),
+      body.appendChild(h('div.item', icon('clock', 14), h('div.item-main', h('div.item-title', new Date(v.time * 1000).toLocaleString(mfLocale())), h('div.item-sub', bytes(v.size))),
         btn('Geri yükle', async () => {
           await api.post('history/restore', { case: S.case, path: current, id: v.id });
           invalidateDicts(current);

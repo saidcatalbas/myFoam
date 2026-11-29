@@ -28,8 +28,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("myFoam")]
 [assembly: AssemblyCompany("Salih Said ÇATALBAŞ")]
 [assembly: AssemblyCopyright("Salih Said ÇATALBAŞ — kamu malı (The Unlicense), serbestçe kullanılabilir ve değiştirilebilir")]
-[assembly: AssemblyVersion("1.5.2.0")]
-[assembly: AssemblyFileVersion("1.5.2.0")]
+[assembly: AssemblyVersion("1.6.0.0")]
+[assembly: AssemblyFileVersion("1.6.0.0")]
 
 namespace MyFoam
 {

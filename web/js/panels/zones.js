@@ -290,7 +290,7 @@ async function zonesTab(root) {
 
 function zoneRow(kind, z) {
   const ico = kind === 'cellZones' ? 'cube' : kind === 'faceZones' ? 'layers' : kind === 'pointZones' ? 'dots' : (z.class === 'cellSet' ? 'cube' : z.class === 'faceSet' ? 'layers' : 'dots');
-  const sub = kind === 'sets' ? `${z.class} · ${z.n.toLocaleString('tr')}` : `${z.n.toLocaleString('tr')} ${kind === 'cellZones' ? 'hücre' : kind === 'faceZones' ? 'yüz' : 'nokta'}`;
+  const sub = kind === 'sets' ? `${z.class} · ${z.n.toLocaleString(mfLocale())}` : `${z.n.toLocaleString(mfLocale())} ${kind === 'cellZones' ? 'hücre' : kind === 'faceZones' ? 'yüz' : 'nokta'}`;
   const info = h('span.faint');
   const el = h('div.item', icon(ico, 14), h('div.item-main', h('div.item-title.mono', z.name), h('div.item-sub', sub, ' ', info)),
     iconBtn('eye', '3B\'de göster', async () => {
@@ -396,10 +396,10 @@ async function selectTab(root) {
       info.className = 'sel-info' + (m.n ? '' : ' empty');
       clear(info);
       if (B.kind === 'cell') {
-        info.append(h('b', `${m.n.toLocaleString('tr')} hücre`), ` (%${fmt(100 * m.n / Math.max(m.total, 1), 3)})`,
+        info.append(h('b', `${m.n.toLocaleString(mfLocale())} hücre`), ` (%${fmt(100 * m.n / Math.max(m.total, 1), 3)})`,
           ` · hacim ${fmt(m.volume, 3)} m³ (%${fmt(100 * m.volume / Math.max(m.totalVolume, 1e-300), 3)})`, h('span.faint', ` · ${m.ms} ms`));
       } else {
-        info.append(h('b', `${m.n.toLocaleString('tr')} yüz`), ` · alan ${fmt(m.area, 3)} m² · sınırda ${m.nBoundary}`,
+        info.append(h('b', `${m.n.toLocaleString(mfLocale())} yüz`), ` · alan ${fmt(m.area, 3)} m² · sınırda ${m.nBoundary}`,
           m.patches && Object.keys(m.patches).length ? h('div.faint', 'yamalar: ' + Object.entries(m.patches).map(([k, v]) => `${k} ${v}`).join(', ')) : null);
       }
       if (m.bounds) info.appendChild(h('div.faint', `sınırlar ${vstr(m.bounds[0])} – ${vstr(m.bounds[1])}`));

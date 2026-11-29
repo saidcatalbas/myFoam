@@ -12,7 +12,7 @@ export default async function render(root) {
   const d = await loadDict(F, true);
   const nproc = S.env.nproc;
   root.appendChild(h('div.info-box', `Bu makinede ${nproc} mantıksal çekirdek var. Fiziksel çekirdek sayısını aşmamak genellikle en hızlısıdır. `,
-    `Her işlemciye en az ~20-50 bin hücre düşmesi verimlidir${S.mesh && S.mesh.nCells ? ` (mevcut mesh: ${S.mesh.nCells.toLocaleString('tr')} hücre → önerilen ≤ ${Math.max(1, Math.min(nproc, Math.round(S.mesh.nCells / 30000)))} işlemci)` : ''}.`));
+    `Her işlemciye en az ~20-50 bin hücre düşmesi verimlidir${S.mesh && S.mesh.nCells ? ` (mevcut mesh: ${S.mesh.nCells.toLocaleString(mfLocale())} hücre → önerilen ≤ ${Math.max(1, Math.min(nproc, Math.round(S.mesh.nCells / 30000)))} işlemci)` : ''}.`));
   if (!d.exists) {
     root.appendChild(empty('decomposeParDict yok.', 'layers', btn('Oluştur', async () => {
       await api.post('template/dict', { case: S.case, kind: 'decomposePar', params: { n: S.env.settings.default_np || 4, method: 'scotch' } });

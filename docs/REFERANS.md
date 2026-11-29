@@ -55,8 +55,8 @@ Kendi **hata ayıklama motoru** var: sorunu dosya, sözlük yolu, satır, yama, 
 **Paketi üretmek (geliştirici; internet + bir kez WSL/Linux gerekir):**
 
 ```
-powershell -ExecutionPolicy Bypass -File tools\native\build_runtime.ps1 -Work C:\mf-work -Out C:\mf-dist\myFoam-1.5.2\runtime
-py -3 tools\native\prune_long_paths.py C:\mf-dist\myFoam-1.5.2\runtime 150
+powershell -ExecutionPolicy Bypass -File tools\native\build_runtime.ps1 -Work C:\mf-work -Out C:\mf-dist\myFoam-1.6.0\runtime
+py -3 tools\native\prune_long_paths.py C:\mf-dist\myFoam-1.6.0\runtime 150
 powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-dist
 ```
 
@@ -112,6 +112,8 @@ Notlar:
 | **Dosyalar** | Ağaç görünüm ve sözdizimi renklendirmeli editör (bul/değiştir, Ctrl+S). OpenFOAM'ın kendi ayrıştırıcısıyla doğrulama (`foamDictionary`). Geçmiş sürümler, log görüntüleyici. |
 | **Derleyici** | Kendi sınır koşulu, fonksiyon nesnesi ve çözücünüz (wmake projeleri), kodlu nesneler (codedFixedValue/codedMixed, coded FO, coded fvOption) ve kütüphane yönetimi. Vaka açmadan da kullanılır; ayrıntı aşağıda. |
 | **Teşhis** | Ön kontrol, iş ve log teşhisi, sistem sağlığı. Windows'ta logda hata mesajı bırakmadan çöken çözücüler (çıkış kodu 3, 0xC0000094 …) ıraksama olarak teşhis edilir. |
+
+Üst çubuktaki **EN** düğmesi arayüzü İngilizceye çevirir (menüler, paneller, sunucu mesajları, teşhis metinleri ve grafik etiketleri); düğme o zaman **TR** olur ve Türkçeye döndürür. Seçim saklanır. Çeviriler `web/js/i18n/en.json` dosyasındadır; kaynak metinlerden `tools/i18n` betikleriyle üretilir.
 
 3B görünüm her zaman sağda açıktır. Araç çubuğunda yön görünümleri, sığdırma, gösterim modu, renk haritası, kırpma düzlemi ve ekran görüntüsü bulunur. Sahne ağacından nesneler gösterilip gizlenebilir, opaklıkları ayarlanabilir. Bir yamaya tıklamak değerini gösterir. `F` tuşu görünümü sığdırır.
 
