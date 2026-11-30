@@ -1,6 +1,6 @@
 // Sınır koşulları paneli
 import { api } from '../api.js';
-import { S, loadDict, invalidateDicts, refreshMesh, setDict, dictOps, scope, getIn, solvedFields } from '../store.js';
+import { S, loadDict, invalidateDicts, refreshMesh, setDict, dictOps, scope, getIn, solvedFields, R, isMultiRegion, regionMesh, regionInfo, regionKind, caseFamily } from '../store.js';
 import { h, btn, icon, iconBtn, section, toast, row, select, input, toggle, vecInput, clear, confirmDialog, promptDialog, empty, flash, unq } from '../ui.js';
 import { uniformInput, fieldIsVector, specToField, control } from '../forms.js';
 import { highlightPatch, loadBoundary } from '../scene.js';
@@ -21,15 +21,35 @@ function zeroDir() {
   return t[0] || '0';
 }
 
+// current mesh of the panel: the active region's mesh in a multi-region (CHT) case, else the global mesh
+let curMesh = null;
+
 export default async function render(root, ctx) {
   const sc = scope();
-  const mesh = S.mesh && S.mesh.exists ? S.mesh : await refreshMesh();
+  const multi = isMultiRegion();
+  const mesh = multi ? await regionMesh(S.region, true) : (S.mesh && S.mesh.exists ? S.mesh : await refreshMesh());
+  curMesh = mesh;
+  if (multi && (!mesh || !mesh.exists)) {
+    root.appendChild(empty(`'${S.region}' bölgesinin mesh'i yok. Çok Bölge panelinde "Bölgelere ayır" çalıştırın.`, 'layers',
+      btn('Çok Bölge paneline git', () => navigate('regions'), { small: true })));
+    return;
+  }
   if (!mesh || !mesh.exists) {
     root.appendChild(empty('Mesh yok — önce mesh oluşturun.', 'grid', btn('Mesh paneline git', () => navigate('mesh'), { small: true })));
     return;
   }
   const zdir = zeroDir();
-  const fields = solvedFields(S.summary.fields0 || []).map((f) => f.name);
+  const fields = solvedFields((multi ? (regionInfo() || {}).fields0 : S.summary.fields0) || []).map((f) => f.name);
+  if (multi) {
+    loadBoundary({ region: S.region }).catch(() => {});
+    root.appendChild(h('div.info-box', `Bölge: ${S.region} (${regionKind() === 'solid' ? 'katı' : 'akışkan'}). `,
+      'Başka bölgenin sınır koşulları için üst çubuktaki "Bölge" seçimini değiştirin. Bölgeler arası yamalar (', h('span.mono', `${S.region}_to_…`),
+      ') ısıl olarak bağlıdır.'));
+    if (!fields.length) {
+      root.appendChild(h('div.warn-box', 'Bu bölgede başlangıç alanı yok. ',
+        btn('Alanları oluştur', async () => { await api.post('action', { case: S.case, action: 'chtFields' }); invalidateDicts(); navigate('boundary'); }, { small: true, primary: true })));
+    }
+  }
   if (!S.summary.times.includes('0') && S.summary.has0orig) {
     root.appendChild(h('div.warn-box', 'Başlangıç alanları 0.orig içinde düzenleniyor. Çalıştırmadan önce 0.orig → 0 kopyalanmalı (Çalıştır panelinde otomatik önerilir).'));
   }
@@ -59,12 +79,15 @@ export default async function render(root, ctx) {
     clear(list);
     for (const p of patches) {
       const u = getIn(docs.U?.data, ['boundaryField', p.name, 'type']) || '';
-      const pr = getIn(docs.p?.data || docs.p_rgh?.data, ['boundaryField', p.name, 'type']) || '';
+      const pr = getIn(docs.p_rgh?.data || docs.p?.data, ['boundaryField', p.name, 'type']) || '';
+      const tt = getIn(docs.T?.data, ['boundaryField', p.name, 'type']) || '';
+      const solid = regionKind() === 'solid';
       const missing = fields.filter((f) => !bcOf(docs[f], p.name)).length;
       const it = h('div.item.patch-item', { class: p.name === selected ? 'active' : '' },
         h('span.role-icon', roleGlyph(p, u, pr)),
         h('div.item-main', h('div.item-title', p.name),
-          h('div.item-sub', [u && `U: ${u}`, pr && `p: ${pr}`].filter(Boolean).join(' · ') || '—')),
+          h('div.item-sub', (solid ? [tt && `T: ${tt}`] : [u && `U: ${u}`, pr && `${docs.p_rgh ? 'p_rgh' : 'p'}: ${pr}`, isMultiRegion() && tt && `T: ${tt}`])
+            .filter(Boolean).join(' · ') || '—')),
         missing ? h('span.badge.error', { title: 'Eksik sınır koşulu' }, `${missing} eksik`) : null,
         (() => {
           const n = bcIssues.filter((i) => i.where && i.where.patch === p.name && i.severity !== 'info').length;
@@ -116,7 +139,7 @@ export default async function render(root, ctx) {
   };
   const recheck = debounce(async () => {
     try {
-      bcIssues = (await api.post('bc/check', { case: S.case })).issues || [];
+      bcIssues = (await api.post('bc/check', { case: S.case, ...R() })).issues || [];
     } catch { bcIssues = []; }
     drawList(); drawDetailIssues(); drawGlobal();
   }, 400);
@@ -144,12 +167,13 @@ function bcOf(doc, patch) {
       try { if (new RegExp('^(?:' + k.slice(1, -1) + ')$').test(patch)) return v; } catch { /* ignore */ }
     }
   }
-  const p = (S.mesh.patches || []).find((x) => x.name === patch);
+  const p = ((curMesh || S.mesh).patches || []).find((x) => x.name === patch);
   if (p && p.inGroups) for (const g of p.inGroups) if (bf[g]) return bf[g];
   return null;
 }
 
 function roleGlyph(p, u, pr) {
+  if (p.type.startsWith('mapped')) return '⇄';
   if (p.type === 'empty') return '▢';
   if (p.type === 'wedge') return '◿';
   if (p.type.startsWith('symmetry')) return '⫽';
@@ -167,18 +191,26 @@ function roleSection(p, fields) {
   const sec = section(`Yama: ${p.name}`, {});
   const typeSel = select(Object.entries(cat.PATCH_TYPES).filter(([k]) => k !== 'processor').map(([k, d]) => [k, `${k} — ${d}`]), p.type, async (v) => {
     if (!await confirmDialog(`'${p.name}' yamasının mesh tipi '${p.type}' → '${v}' yapılsın mı? (constant/polyMesh/boundary değişir)`)) { typeSel.value = p.type; return; }
-    await api.post('action', { case: S.case, action: 'patchType', params: { patch: p.name, type: v } });
+    await api.post('action', { case: S.case, action: 'patchType', params: { patch: p.name, type: v }, ...R() });
     if (['empty', 'wedge', 'symmetryPlane', 'symmetry', 'cyclic'].includes(v)) {
       for (const f of fields) await setDict(`${zeroDir()}/${f}`, ['boundaryField', p.name], { type: v }, { silent: true });
     }
     invalidateDicts();
     await refreshMesh();
-    loadBoundary({}).catch(() => {});
+    loadBoundary({ region: S.region }).catch(() => {});
     toast(`${p.name} → ${v}`, 'ok');
     navigate('boundary');
   });
   sec.body.appendChild(row('Mesh yama tipi', typeSel, 'Duvar fonksiyonları "wall", 2B ön/arka "empty", simetri "symmetryPlane" tipi gerektirir.'));
-  const roles = Object.entries(cat.ROLES);
+  // multi-region: solid regions get the solid roles, every region the interface role; single-region cases only the
+  // classic roles (roles without a scope)
+  const kind = isMultiRegion() ? regionKind() : null;
+  const roles = Object.entries(cat.ROLES).filter(([, r]) => {
+    if (!kind) return !r.scope;                        // single-region case: classic roles only
+    if (r.scope === 'cht') return true;                // region interface: every region
+    if (kind === 'solid') return r.scope === 'solid' || ['symmetryPlane', 'empty', 'wedge'].includes(r.patchType);
+    return !r.scope;                                   // fluid region: classic roles
+  });
   const st = { role: guessRole(p), params: {} };
   const paramBox = h('div.form');
   const drawParams = () => {
@@ -188,7 +220,7 @@ function roleSection(p, fields) {
     for (let spec of r.params) {
       let [k, kind, def, label] = spec;
       // compressible / buoyant solvers take ABSOLUTE pressure [Pa]: a "0" default would crash the thermo package
-      if ((k === 'p' || k === 'p0') && ['comp', 'buoy'].includes(((cat.SOLVERS || {})[S.summary && S.summary.application] || {}).family)) {
+      if ((k === 'p' || k === 'p0') && ['comp', 'buoy'].includes(caseFamily())) {
         def = '100000';
         label = (k === 'p' ? 'Statik' : 'Toplam') + ' basınç — mutlak [Pa]';
       } else if ((k === 'p' || k === 'p0') && !/Kinematik/.test(label)) {
@@ -237,7 +269,7 @@ function roleSection(p, fields) {
     row('Rol', roleSel),
     paramBox,
     h('div.btn-row.end', btn('Rolü uygula', async () => {
-      const r = await api.post('template/roles', { case: S.case, roles: { [p.name]: st.role }, params: { [p.name]: st.params } });
+      const r = await api.post('template/roles', { case: S.case, roles: { [p.name]: st.role }, params: { [p.name]: st.params }, ...R() });
       invalidateDicts();
       await refreshMesh();
       toast(`${p.name}: ${cat.ROLES[st.role].label} → ${r.updated.length} alan güncellendi`, 'ok');
@@ -250,17 +282,19 @@ function roleSection(p, fields) {
 // Role guesses and the inlet hydraulic diameter come from the server (one rule set: templates.guess_role)
 let serverInfo = { case: null, roles: {}, dh: null };
 async function loadServerInfo() {
-  if (serverInfo.case === S.case && serverInfo.roles) return;
-  serverInfo = { case: S.case, roles: {}, dh: null };
-  try { serverInfo.roles = (await api.get('template/guessroles', { case: S.case })).roles || {}; } catch { /* fall back to 'wall' */ }
-  try { const r = await api.get('calc/hydraulic', { case: S.case }); if (r.found) serverInfo.dh = r; } catch { /* optional */ }
+  const key = S.case + '|' + (S.region || '');
+  if (serverInfo.case === key && serverInfo.roles) return;
+  serverInfo = { case: key, roles: {}, dh: null };
+  try { serverInfo.roles = (await api.get('template/guessroles', { case: S.case, ...R() })).roles || {}; } catch { /* fall back to 'wall' */ }
+  if (regionKind() === 'solid') return;
+  try { const r = await api.get('calc/hydraulic', { case: S.case, ...R() }); if (r.found) serverInfo.dh = r; } catch { /* optional */ }
 }
 
 function guessRole(p) {
   if (p.type === 'empty') return 'empty';
   if (p.type === 'wedge') return 'wedge';
   if (p.type.startsWith('symmetry')) return 'symmetry';
-  return serverInfo.roles[p.name] || 'wall';
+  return serverInfo.roles[p.name] || (regionKind() === 'solid' ? 'solidAdiabatic' : 'wall');
 }
 
 async function autoRoles(patches) {
@@ -273,7 +307,7 @@ async function autoRoles(patches) {
   }
   const lines = Object.entries(roles).map(([k, v]) => `${k} → ${S.catalog.ROLES[v].label}`).join('\n');
   if (!await confirmDialog(h('div', h('p', 'Şu roller uygulanacak (tüm alanlarda sınır koşulları yeniden yazılır):'), h('pre.evidence', lines)))) return;
-  const r = await api.post('template/roles', { case: S.case, roles });
+  const r = await api.post('template/roles', { case: S.case, roles, ...R() });
   invalidateDicts();
   await refreshMesh();
   toast(`${r.updated.length} alan güncellendi. Giriş hızı ve basınç değerlerini kontrol edin!`, 'ok', 6000);

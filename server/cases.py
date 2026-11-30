@@ -85,13 +85,26 @@ def summary(case, jobs=None):
     s["surfaces"] = sorted(f for f in os.listdir(tri) if not f.startswith(".")) if os.path.isdir(tri) else []
     s["dicts"] = {rel: os.path.exists(os.path.join(case, rel)) for rel in (
         "system/blockMeshDict", "system/snappyHexMeshDict", "system/surfaceFeatureExtractDict", "system/setFieldsDict",
-        "system/decomposeParDict", "system/topoSetDict", "system/meshDict", "system/extrudeMeshDict", "system/createPatchDict",
+        "system/decomposeParDict", "system/topoSetDict", "system/topoSetDict.cht", "system/meshDict", "system/extrudeMeshDict", "system/createPatchDict",
         "constant/transportProperties", "constant/thermophysicalProperties", "constant/turbulenceProperties",
         "constant/g", "constant/dynamicMeshDict", "constant/MRFProperties", "constant/fvOptions", "system/fvOptions",
         "constant/porosityProperties", "constant/radiationProperties", "constant/SRFProperties")}
     s["logs"] = list_logs(case)
+    s["scripts"] = sorted(f for f in os.listdir(case) if re.fullmatch(r"(Allrun|Allclean)([.\-][A-Za-z0-9_-]+)?", f)
+                          and os.path.isfile(os.path.join(case, f)))
     s["regions"] = [d for d in os.listdir(os.path.join(case, "constant")) if os.path.isdir(os.path.join(case, "constant", d, "polyMesh"))] \
         if os.path.isdir(os.path.join(case, "constant")) else []
+    try:
+        import cht as CH
+        if CH.is_multi_region(case) or CH.is_cht_app(s.get("application")):
+            zd = "0" if os.path.isdir(os.path.join(case, "0")) or not s["has0orig"] else "0.orig"
+            last = s["times"][-1] if s["times"] else None
+            s["cht"] = {"regions": [dict(r, split=pm.exists(os.path.join(case, "constant", r["name"], "polyMesh", "owner")),
+                                         fields0=pm.field_names(case, f"{zd}/{r['name']}"),
+                                         fields=pm.field_names(case, f"{last}/{r['name']}") if last else [])
+                                    for r in CH.regions(case)]}
+    except Exception:  # noqa
+        pass
     from foamenv import win_path
     s["winPath"] = win_path(case)
     if s["times"]:

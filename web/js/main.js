@@ -1,6 +1,6 @@
 // myFoam — application shell
 import { api, connectEvents } from './api.js';
-import { S, on, emit, openCase, refreshSummary, refreshMesh, runningJob } from './store.js';
+import { S, on, emit, openCase, refreshSummary, refreshMesh, runningJob, regions, setRegion, isMultiRegion } from './store.js';
 import { h, icon, iconBtn, btn, toast, modal, menu, splitter, clear, select, input, badge, flash, duration, fmt, ago, toggle as toggleCtl } from './ui.js';
 import { initScene, loadBoundary, scene } from './scene.js';
 import { LogView } from './logview.js';
@@ -13,6 +13,7 @@ const PANELS = [
   { id: 'geometry', label: 'Geometri', icon: 'cube', group: 'Hazırlık' },
   { id: 'mesh', label: 'Mesh', icon: 'grid', group: 'Hazırlık' },
   { id: 'zones', label: 'Bölgeler & İşlemler', icon: 'target', group: 'Hazırlık' },
+  { id: 'regions', label: 'Çok Bölge (CHT)', icon: 'layers', group: 'Kurulum', cht: true },
   { id: 'physics', label: 'Fizik & Model', icon: 'flask', group: 'Kurulum' },
   { id: 'boundary', label: 'Sınır Koşulları', icon: 'boundary', group: 'Kurulum' },
   { id: 'initial', label: 'Başlangıç', icon: 'drop', group: 'Kurulum' },
@@ -28,6 +29,8 @@ const PANELS = [
   { id: 'diagnostics', label: 'Teşhis', icon: 'bug', group: 'Araçlar' },
 ];
 const NEEDS_CASE = new Set(PANELS.map((p) => p.id).filter((x) => x !== 'case' && x !== 'dev'));
+// panels that work on the active region of a multi-region (CHT) case: re-rendered when the region changes
+const REGION_PANELS = new Set(['regions', 'physics', 'boundary', 'initial', 'schemes', 'solution']);
 const MESH_APPS = /^(blockMesh|snappyHexMesh|.*ToFoam|transformPoints|renumberMesh|createPatch|extrudeMesh|refineMesh|mirrorMesh|splitMeshRegions|cartesianMesh|cartesian2DMesh|tetMesh|pMesh|stitchMesh|mergeMeshes|subsetMesh|createBaffles|polyDualMesh|collapseEdges|refineHexMesh|reconstructParMesh|rotateMesh|checkMesh|setsToZones|topoSet|autoPatch|extrude2DMesh|moveMesh|PDRblockMesh|foamyHexMesh)$/;
 
 let current = null;
@@ -109,6 +112,7 @@ function buildLayout() {
   on('navigate', ({ panel, focus }) => showPanel(panel, focus));
   on('case', () => { renderTopbar(); updateNav(); loadBoundary({ field: null }).catch(() => {}); });
   on('summary', () => { renderTopbar(); updateNav(); });
+  on('region', () => { renderTopbar(); if (REGION_PANELS.has(current)) showPanel(current); });
   on('mesh', updateNav);
   on('issues', updateNav);
 }
@@ -148,8 +152,10 @@ function updateNav() {
       if (id === 'geometry') st = sm.surfaces && sm.surfaces.length ? 'ok' : '';
       if (id === 'physics') st = sm.application ? 'ok' : 'todo';
       if (id === 'results') st = sm.times && sm.times.length > 1 ? 'ok' : '';
+      if (id === 'regions') st = regions().length && regions().every((r) => r.split) ? 'ok' : 'todo';
     }
     dot.className = 'nav-dot ' + st;
+    if (PANELS.find((p) => p.id === id)?.cht) el.hidden = !(sm && (sm.cht || /^chtMultiRegion/.test(sm.application || '')));
     el.classList.toggle('disabled', !S.case && NEEDS_CASE.has(id));
   }
   const all = [...S.issues.validate, ...S.issues.diagnose];
@@ -237,6 +243,7 @@ function renderTopbar() {
     h('div.brand', h('span.logo', '◈'), h('span', 'myFoam'), h('span.ver', `OpenFOAM ${env.version || '?'}`)),
     caseBtn,
     sm && sm.application ? h('span.chip', { title: 'Çözücü' }, icon('flask', 13), sm.application) : null,
+    isMultiRegion() ? regionChip() : null,
     sm && sm.mesh && sm.mesh.nCells ? h('span.chip', { title: 'Hücre sayısı' }, icon('grid', 13), fmtCells(sm.mesh.nCells)) : null,
     sm && sm.times && sm.times.length ? h('span.chip', { title: 'Zaman klasörleri' }, icon('clock', 13), `${sm.times.length} zaman · son ${sm.times[sm.times.length - 1]}`) : null,
     h('div.tb-spacer'),
@@ -280,6 +287,19 @@ function openAbout() {
       h('span', 'Sunucu'), h('span', `myFoam ${env.serverVersion || '?'} · ${env.nproc || '?'} çekirdek${env.distro ? ' · ' + env.distro : ''}`)),
     h('p.faint.about-tm', 'Bu yazılım OpenCFD Limited tarafından onaylanmamış veya desteklenmemiştir. OpenCFD Limited, OpenFOAM yazılımının üreticisi ve dağıtıcısı (www.openfoam.com) ile OPENFOAM® ve OpenCFD® ticari markalarının sahibidir.'));
   modal({ title: 'Hakkında', body, width: '480px', actions: [{ label: 'Kapat', primary: true }] });
+}
+
+/** Active region of a multi-region (CHT) case: the setup panels show and edit this region's files. */
+function regionChip() {
+  const cur = regions().find((r) => r.name === S.region);
+  const kindLabel = (k) => (k === 'solid' ? 'katı' : 'akışkan');
+  const b = h('button.chip.region-chip', { type: 'button', title: 'Etkin bölge: Fizik, Sınır Koşulları, Başlangıç, Şemalar ve Çözüm Ayarları bu bölgenin dosyalarını gösterir' },
+    icon('layers', 13), h('span', 'Bölge: '), h('b', cur ? cur.name : '—'), cur ? h('span.faint', ` (${kindLabel(cur.kind)})`) : null, icon('chevD', 12));
+  b.addEventListener('click', () => menu(b, regions().map((r) => ({
+    label: r.name, hint: kindLabel(r.kind) + (r.split ? '' : ' · mesh yok'), icon: r.name === S.region ? 'check' : (r.kind === 'solid' ? 'cube' : 'drop'),
+    onClick: () => setRegion(r.name),
+  }))));
+  return b;
 }
 
 function fmtCells(n) {

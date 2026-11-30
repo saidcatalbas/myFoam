@@ -152,7 +152,11 @@ function openPathDialog() {
 // ---------------------------------------------------------------------------
 export function newCaseWizard(mode = 'template') {
   const st = { name: '', mode, solver: 'simpleFoam', simType: 'RAS', model: 'kOmegaSST', wall: 'wallFunction', preset: 'balanced',
-    thermo: 'air', nu: '1.5e-05', box: false, two: false, min: '(0 0 0)', max: '(1 0.2 0.1)', cells: '(50 10 5)', tutorial: null };
+    thermo: 'air', nu: '1.5e-05', box: false, two: false, min: '(0 0 0)', max: '(1 0.2 0.1)', cells: '(50 10 5)', tutorial: null,
+    // CHT (chtMultiRegion*): regions and the quick "channel + solid blocks" set-up
+    regions: [{ name: 'fluid', kind: 'fluid', material: 'air' },
+      { name: 'solid', kind: 'solid', material: 'aluminium', power: '0', min: '(0.3 0 0)', max: '(0.4 0.05 0.1)' }],
+    gravity: '(0 -9.81 0)' };
   const body = h('div.stack');
   const content = h('div.stack');
   const nameInp = input('', (v) => { st.name = v; }, { placeholder: 'vaka adı (ör. kanat_profil)', live: 50 });
@@ -169,15 +173,27 @@ export function newCaseWizard(mode = 'template') {
       const body2 = { name, mode: st.mode, solver: st.solver, simType: st.simType, model: st.model, wall: st.wall, preset: st.preset,
         thermo: st.thermo, nu: st.nu, tutorial: st.tutorial };
       if (st.mode === 'tutorial' && !st.tutorial) { toast('Bir tutorial seçin', 'warn'); return false; }
+      const pv = (s) => (String(s).match(/-?[\d.]+(?:e[-+]?\d+)?/gi) || []).map(Number);
       if (st.mode === 'template' && st.box) {
-        const pv = (s) => (s.match(/-?[\d.]+(?:e[-+]?\d+)?/gi) || []).map(Number);
         body2.box = { min: pv(st.min), max: pv(st.max), cells: pv(st.cells).map((x) => Math.max(1, Math.round(x))) };
         if (st.two) { body2.box.cells[2] = 1; body2.box.patches = { zmin: ['frontAndBack', 'empty'], zmax: ['frontAndBack', 'empty'] }; }
+      }
+      const isCht = st.mode === 'template' && (S.catalog.SOLVERS[st.solver] || {}).family === 'cht';
+      if (isCht) {
+        body2.regions = st.regions.map((r) => ({ name: r.name.trim(), kind: r.kind, material: r.material, power: Number(r.power) || 0 }));
+        body2.gravity = st.gravity;
+        if (st.box) {
+          // closed channel: inlet/outlet in x, walls elsewhere (front/back empty in 2D)
+          body2.box.patches = Object.assign({ ymin: ['bottom', 'wall'], ymax: ['top', 'wall'], zmin: ['front', 'wall'], zmax: ['back', 'wall'] }, body2.box.patches || {});
+          body2.solidBoxes = {};
+          for (const r of st.regions) if (r.kind === 'solid' && r.min && r.max) body2.solidBoxes[r.name.trim()] = { min: pv(r.min), max: pv(r.max) };
+        }
       }
       const r = await api.post('cases/create', body2);
       await openCase(r.path);
       toast(`Vaka oluşturuldu: ${r.path}`, 'ok');
-      navigate(st.mode === 'tutorial' ? 'case' : (st.box ? 'mesh' : 'geometry'));
+      const chtCase = st.mode === 'template' && (S.catalog.SOLVERS[st.solver] || {}).family === 'cht';
+      navigate(st.mode === 'tutorial' ? 'case' : chtCase ? 'regions' : (st.box ? 'mesh' : 'geometry'));
     } }],
   });
 }
@@ -200,6 +216,7 @@ function drawTemplate(root, st) {
     })));
   }
   const s = cat.SOLVERS[st.solver];
+  if (s.family === 'cht') { root.append(section('Çözücü', {}, solverBox), chtForm(root, st)); return; }
   const models = st.simType === 'RAS' ? Object.entries(cat.RAS_MODELS) : Object.entries(cat.LES_MODELS);
   const turb = h('div.form',
     s.turb ? row('Akış rejimi', select([['laminar', 'Laminer'], ['RAS', 'RANS (RAS)'], ['LES', 'LES / DES']], st.simType, (v) => {
@@ -220,6 +237,50 @@ function drawTemplate(root, st) {
     st.box ? row('2B (z: 1 hücre, ön/arka empty)', toggle(st.two, (v) => { st.two = v; })) : null,
   );
   root.append(section('Çözücü', {}, solverBox), section('Model ve ayarlar', {}, turb));
+}
+
+/** New CHT case: flow model of the fluid regions, the region list and an optional channel + solid blocks mesh. */
+function chtForm(root, st) {
+  const cat = S.catalog;
+  const redraw = () => drawTemplate(clear(root), st);
+  const models = st.simType === 'RAS' ? Object.entries(cat.RAS_MODELS) : Object.entries(cat.LES_MODELS);
+  const flow = h('div.form',
+    row('Akış rejimi (akışkan bölgeler)', select([['laminar', 'Laminer'], ['RAS', 'RANS (RAS)'], ['LES', 'LES / DES']], st.simType, (v) => {
+      st.simType = v; st.model = v === 'RAS' ? 'kOmegaSST' : v === 'LES' ? 'WALE' : null; redraw();
+    })),
+    st.simType !== 'laminar' ? row('Türbülans modeli', select(models.map(([k, m]) => [k, k, m.desc]), st.model, (v) => { st.model = v; })) : null,
+    row('Şema önayarı', select(Object.entries(cat.SCHEME_PRESETS).map(([k, p]) => [k, p.label]), st.preset, (v) => { st.preset = v; })),
+    row('Yerçekimi', select([['(0 -9.81 0)', '−y yönünde (0 −9.81 0)'], ['(0 0 -9.81)', '−z yönünde (0 0 −9.81)'], ['(0 0 0)', 'Yok (kaldırma kuvveti yok)']],
+      st.gravity, (v) => { st.gravity = v; }), 'Doğal taşınım varsa mesh\'in "yukarı" yönüne göre seçin; yalnız zorlanmış taşınımda etkisi küçüktür.'));
+  const regs = h('div.stack');
+  const mats = (k) => Object.entries(k === 'solid' ? Object.fromEntries(Object.entries(cat.SOLID_MATERIALS).map(([a, m]) => [a, m.label])) : cat.CHT_FLUIDS);
+  st.regions.forEach((r, i) => {
+    regs.appendChild(h('div.cht-row.cht-wiz',
+      input(r.name, (v) => { r.name = v; }, { cls: 'mono' }),
+      select([['fluid', 'akışkan'], ['solid', 'katı']], r.kind, (v) => { r.kind = v; r.material = v === 'solid' ? 'aluminium' : 'air'; redraw(); }),
+      select(mats(r.kind), r.material, (v) => { r.material = v; }),
+      r.kind === 'solid' ? input(String(r.power || '0'), (v) => { r.power = v; }, { cls: 'num', placeholder: 'W' }) : h('span.faint', '—'),
+      iconBtn('trash', 'Kaldır', () => { st.regions.splice(i, 1); redraw(); })));
+    if (st.box && r.kind === 'solid') {
+      regs.appendChild(h('div.hstack.cht-box', h('span.faint', `${r.name || 'katı'} bloğu:`), input(r.min || '', (v) => { r.min = v; }, { cls: 'mono', placeholder: 'min (x y z)' }),
+        input(r.max || '', (v) => { r.max = v; }, { cls: 'mono', placeholder: 'maks (x y z)' })));
+    }
+  });
+  const uniq = (b) => { let n = b; let k = 2; while (st.regions.some((r) => r.name === n)) n = b + k++; return n; };
+  regs.appendChild(h('div.hstack',
+    btn('Akışkan', () => { st.regions.push({ name: uniq('fluid'), kind: 'fluid', material: 'air' }); redraw(); }, { small: true, icon: 'plus' }),
+    btn('Katı', () => { st.regions.push({ name: uniq('solid'), kind: 'solid', material: 'aluminium', power: '0', min: '', max: '' }); redraw(); }, { small: true, icon: 'plus' })));
+  regs.appendChild(h('div.faint', 'Sütunlar: ad · tür · malzeme · ısı üretimi [W] (yalnız katı). İlk akışkan bölge, hiçbir hücre bölgesine girmeyen hücreleri alır.'));
+  const meshForm = h('div.form',
+    row('Kanal mesh\'i + katı bloklar (blockMesh + topoSet)', toggle(st.box, (v) => { st.box = v; redraw(); }),
+      'Hızlı kurulum: dikdörtgen bir kanal (x yönünde giriş/çıkış) ve içinde kutu biçimli katı bölgeler. Karmaşık geometride bunu kapatıp CAD/STL + snappyHexMesh kullanın; her bölgeye "Çok Bölge" panelinden bir nokta verin.'),
+    st.box ? row('Kanal min köşe', input(st.min, (v) => { st.min = v; }), null, { unit: 'm' }) : null,
+    st.box ? row('Kanal maks köşe', input(st.max, (v) => { st.max = v; }), null, { unit: 'm' }) : null,
+    st.box ? row('Hücre sayısı (nx ny nz)', input(st.cells, (v) => { st.cells = v; })) : null,
+    st.box ? row('2B (z: 1 hücre, ön/arka empty)', toggle(st.two, (v) => { st.two = v; })) : null);
+  return h('div.stack',
+    h('div.info-box', 'Katı–akışkan eşlenik ısı transferi: her bölge (akışkan ya da katı) kendi mesh\'i ve alanlarıyla çözülür; bölgelerin değdiği yüzeylerde sıcaklık ve ısı akısı süreklidir. Vaka oluşunca "Çok Bölge" paneli açılır.'),
+    section('Akış modeli', {}, flow), section('Bölgeler', {}, regs), section('Mesh', {}, meshForm));
 }
 
 async function drawTutorials(root, st) {
@@ -245,5 +306,5 @@ async function drawTutorials(root, st) {
     if (items.length > 300) list.appendChild(h('div.faint', `+${items.length - 300} daha… aramayı daraltın`));
   };
   draw();
-  root.appendChild(h('div.info-box', 'Tutorial kopyalandıktan sonra çoğu zaman bir "Allrun" betiği adımlarını takip etmek gerekir (ör. 0.orig → 0 kopyalama, surfaceFeatureExtract, blockMesh, snappyHexMesh). Çalıştır panelinde bu adımlar otomatik önerilir.'));
+  root.appendChild(h('div.info-box', 'Tutorial kopyalandıktan sonra çoğu zaman bir "Allrun" betiği adımlarını takip etmek gerekir (ör. 0.orig → 0 kopyalama, surfaceFeatureExtract, blockMesh, snappyHexMesh). Çalıştır panelinde bu adımlar otomatik önerilir; tutorial\'ın kendi Allrun.pre betiği varsa (ör. çok bölgeli CHT örnekleri) ilk adım olarak o önerilir.'));
 }

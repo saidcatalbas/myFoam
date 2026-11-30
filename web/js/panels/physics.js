@@ -1,6 +1,6 @@
 // Fizik & Model paneli
 import { api } from '../api.js';
-import { S, loadDict, invalidateDicts, refreshSummary, setDict, dictOps, solverInfo, getIn, scope } from '../store.js';
+import { S, loadDict, invalidateDicts, refreshSummary, setDict, dictOps, solverInfo, getIn, scope, R, isMultiRegion, regionKind, regionPath } from '../store.js';
 import { h, btn, icon, section, toast, modal, input, row, select, confirmDialog, toggle, clear, tabs, menu, unq } from '../ui.js';
 import { bindFields } from '../forms.js';
 import { CodeEditor } from '../editor.js';
@@ -22,10 +22,17 @@ export default async function render(root) {
   );
   if (sinfo) solSec.body.appendChild(h('div.faint', `${sinfo.steady ? 'Kararlı' : 'Geçici'} · algoritma ${sinfo.algo} · ${sinfo.turb ? 'türbülans modelli' : 'laminer'}`));
   root.appendChild(solSec);
+  const multi = isMultiRegion();
+  const solid = multi && regionKind() === 'solid';
+  if (multi) {
+    root.appendChild(h('div.info-box', `Bölge: ${S.region} (${solid ? 'katı' : 'akışkan'}). Aşağıdaki ayarlar bu bölgenin dosyalarına yazılır `,
+      h('span.mono', `(constant/${S.region}/…)`), '. Bölge listesi, malzeme ön ayarları ve ısı kaynakları: ',
+      btn('Çok Bölge', () => navigate('regions'), { small: true, icon: 'layers' })));
+  }
 
   // ---- turbulence
   const tp = await loadDict('constant/turbulenceProperties', true);
-  if (tp.exists || (sinfo && sinfo.turb)) root.appendChild(turbulenceSection(tp, sinfo));
+  if (!solid && (tp.exists || (sinfo && sinfo.turb))) root.appendChild(turbulenceSection(tp, sinfo));
 
   // ---- transport
   const tr = await loadDict('constant/transportProperties', true);
@@ -33,7 +40,8 @@ export default async function render(root) {
 
   // ---- thermo
   const th = await loadDict('constant/thermophysicalProperties', true);
-  if (th.exists) root.appendChild(thermoSection(th.data || {}));
+  if (th.exists && solid) root.appendChild(solidSection(th.data || {}));
+  else if (th.exists) root.appendChild(thermoSection(th.data || {}, multi));
 
   // ---- gravity
   const g = await loadDict('constant/g', true);
@@ -82,7 +90,7 @@ function turbulenceSection(tp, sinfo) {
     h('div.btn-row.end', btn('Uygula', async () => {
       if (st.sim === sim && st.model === model) { toast('Değişiklik yok', 'info'); return; }
       const r = await api.post('template/solver', { case: S.case, solver: S.summary.application, simType: st.sim, model: st.model || 'kOmegaSST',
-        wall: st.wall, regenerate: st.regen });
+        wall: st.wall, regenerate: st.regen, ...R() });
       invalidateDicts();
       await refreshSummary();
       toast(switchSummary('Türbülans modeli güncellendi', r), 'ok', 9000);
@@ -156,15 +164,17 @@ function transportSection(d, sinfo) {
   return sec;
 }
 
-function thermoSection(d) {
+function thermoSection(d, multi = false) {
   const F = 'constant/thermophysicalProperties';
   const cat = S.catalog;
   const tt = d.thermoType || {};
   const sec = section('Termofiziksel özellikler', {});
+  // a CHT fluid region takes the constant-property fluids (hConst + sensibleEnthalpy)
+  const presets = Object.entries(cat.THERMO_PRESETS).filter(([k]) => !multi || (cat.CHT_FLUIDS || {})[k]);
   sec.body.appendChild(h('div.hstack', h('span.muted.grow', 'Hazır akışkan:'),
-    ...Object.entries(cat.THERMO_PRESETS).map(([k, p]) => btn(p.label, async () => {
+    ...presets.map(([k, p]) => btn(p.label, async () => {
       if (!await confirmDialog(`thermophysicalProperties "${p.label}" ile değiştirilsin mi?`)) return;
-      await api.post('template/dict', { case: S.case, kind: 'thermophysicalProperties', params: { preset: k } });
+      await api.post('template/dict', { case: S.case, kind: 'thermophysicalProperties', params: { preset: k }, ...R() });
       invalidateDicts(F);
       navigate('physics');
     }, { small: true }))));
@@ -186,6 +196,33 @@ function thermoSection(d) {
   sec.body.appendChild(bindFields(F, d, fields, { base: ['mixture'] }));
   if (tt.thermo === 'janaf' || tt.transport === 'polynomial') sec.body.appendChild(h('div.info-box', 'JANAF / polinom katsayıları için dosyayı doğrudan düzenleyin.', btn('Dosyayı düzenle', () => navigate('files', { file: F }), { small: true })));
   void mix;
+  return sec;
+}
+
+/** CHT solid region: heSolidThermo with constant isotropic conductivity. */
+function solidSection(d) {
+  const F = 'constant/thermophysicalProperties';
+  const cat = S.catalog;
+  const sec = section('Katı malzeme', {});
+  const mats = cat.SOLID_MATERIALS || {};
+  sec.body.appendChild(h('div.stack', h('span.muted', 'Hazır malzeme (k, Cp ve ρ değerlerini yazar):'),
+    h('div.hstack.wrap', ...Object.entries(mats).map(([k, m]) => btn(m.label, async () => {
+      await api.post('template/dict', { case: S.case, kind: 'thermophysicalProperties', params: { material: k }, ...R() });
+      invalidateDicts(F);
+      toast(`${S.region}: ${m.label} (k=${m.kappa} W/(m·K), Cp=${m.Cp} J/(kg·K), ρ=${m.rho} kg/m³)`, 'ok', 6000);
+      navigate('physics');
+    }, { small: true, title: `k=${m.kappa} · Cp=${m.Cp} · ρ=${m.rho}` })))));
+  const tt = d.thermoType || {};
+  if (tt.transport && tt.transport !== 'constIso') {
+    sec.body.appendChild(h('div.warn-box', `Taşınım modeli ${tt.transport}: değerleri Dosyalar panelinden düzenleyin.`));
+    return sec;
+  }
+  sec.body.appendChild(bindFields(F, d, [
+    { k: 'kappa', path: ['transport', 'kappa'], label: 'Isıl iletkenlik k', type: 'num', unit: 'W/(m·K)' },
+    { k: 'Cp', path: ['thermodynamics', 'Cp'], label: 'Özgül ısı Cp', type: 'num', unit: 'J/(kg·K)' },
+    { k: 'rho', path: ['equationOfState', 'rho'], label: 'Yoğunluk ρ', type: 'num', unit: 'kg/m³' },
+  ], { base: ['mixture'] }));
+  sec.body.appendChild(h('div.faint', 'Kararlı çözümde yalnızca k sonucu etkiler; Cp ve ρ geçici (chtMultiRegionFoam) çözümde ısınma hızını belirler.'));
   return sec;
 }
 
@@ -292,11 +329,14 @@ rpmCoeffs
 function extrasSection() {
   const sec = section('Ek modeller (MRF, fvOptions, dinamik mesh, radyasyon…)', { open: false });
   const ds = S.summary.dicts || {};
-  for (const ex of EXTRAS) {
-    const exists = ds[ex.file];
+  const multi = isMultiRegion();
+  for (const ex0 of EXTRAS) {
+    // multi-region: MRF, fvOptions, radiation… belong to the active region (constant/<region>/, system/<region>/)
+    const ex = multi ? { ...ex0, file: regionPath(ex0.file) } : ex0;
+    const exists = multi ? null : ds[ex.file];
     sec.body.appendChild(h('div.hstack', { style: { marginBottom: '4px' } },
-      icon(exists ? 'check' : 'plus', 14), h('span.grow', ex.label), h('span.faint.mono', ex.file),
-      btn(exists ? 'Düzenle' : 'Ekle', () => editExtra(ex, exists), { small: true })));
+      icon(exists ? 'check' : (multi ? 'file' : 'plus'), 14), h('span.grow', ex.label), h('span.faint.mono', ex.file),
+      btn(multi ? 'Aç' : (exists ? 'Düzenle' : 'Ekle'), () => editExtra(ex, exists), { small: true })));
   }
   sec.body.appendChild(h('div.muted', 'Bu sözlükler serbest biçimlidir; şablon örnek içerir. cellZone gerekenler için Mesh → Araçlar → topoSet kullanın.'));
   return sec;
@@ -304,8 +344,10 @@ function extrasSection() {
 
 async function editExtra(ex, exists) {
   let text;
-  if (exists) text = (await api.get('file', { case: S.case, path: ex.file })).text;
-  else {
+  if (exists === null) {   // unknown (multi-region): open the file if it is there, else start from the template
+    try { text = (await api.get('file', { case: S.case, path: ex.file })).text; } catch { text = null; }
+  } else if (exists) text = (await api.get('file', { case: S.case, path: ex.file })).text;
+  if (text == null) {
     const obj = ex.file.split(/[\\/]/).pop();
     text = `/*--------------------------------*- C++ -*----------------------------------*\\
 | =========                 |                                                 |
@@ -319,7 +361,7 @@ FoamFile
     version     2.0;
     format      ascii;
     class       dictionary;
-    location    "${ex.file.split('/')[0]}";
+    location    "${ex.file.split('/').slice(0, -1).join('/')}";
     object      ${obj};
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
@@ -375,7 +417,7 @@ function solverDialog(current) {
       if (st.solver === current) return;
       const s = cat.SOLVERS[st.solver];
       if (s && s.template !== false) {
-        const r = await api.post('template/solver', { case: S.case, solver: st.solver, simType: st.sim, model: st.model });
+        const r = await api.post('template/solver', { case: S.case, solver: st.solver, simType: st.sim, model: st.model, ...R() });
         toast(switchSummary('Çözücü değiştirildi', r), 'ok', 10000);
       } else {
         await setDict('system/controlDict', ['application'], st.solver);

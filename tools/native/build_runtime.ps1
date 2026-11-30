@@ -135,4 +135,7 @@ if (-not (Test-Path (Join-Path $of 'platforms\tools\win64Mingw\wmkdepend.exe')))
 
 Write-Host '[10/10] 260 karakter sınırı: çok derin tutorial/kaynak klasörleri ayıklanıyor'
 & (Join-Path $py 'python.exe') -X utf8 (Join-Path $here 'prune_long_paths.py') $Out 150
+# the Windows package keeps the tutorials' symlinks as empty files (multi-region/CHT tutorials break): refill them
+Write-Host 'Tutorial bağlantıları: boş kalan dosyalar kardeş dosyalardan dolduruluyor'
+& (Join-Path $py 'python.exe') -X utf8 (Join-Path $here '..\..\server\tutorialfix.py') (Join-Path $of 'tutorials') | Select-Object -Last 1 | Out-Host
 Write-Host ("Hazır — runtime: {0}" -f $Out)

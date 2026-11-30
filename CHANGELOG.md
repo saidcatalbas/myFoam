@@ -2,6 +2,26 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
+## 1.7.0 — 2026-11-30
+
+- **Conjugate heat transfer (CHT)**: `chtMultiRegionSimpleFoam` (steady) and `chtMultiRegionFoam` (transient) are now
+  full templates. The new-case wizard defines fluid and solid regions with materials and heat sources, optionally
+  with a ready "channel + solid blocks" mesh.
+- New **Multi-Region (CHT)** panel: region list, solid materials (aluminium, copper, steel, FR-4…), volumetric heat
+  sources, the cell zones of the mesh, one-click *split into regions* (`splitMeshRegions`), interface overview and
+  snappyHexMesh seed points per region (`locationsInMesh`).
+- Region scope: a **Region** selector in the top bar; Physics, Boundary Conditions, Initial Conditions, Schemes and
+  Solution Settings show and edit the selected region's files. Region interfaces are coupled thermally
+  (`turbulentTemperatureRadCoupledMixed`); solid regions get their own roles (adiabatic, fixed temperature, heat flux,
+  external convection) and optional contact resistance on interfaces.
+- Results: all regions on one colour scale (boundaries and slices), probes and line plots that run through solid and
+  fluid, a per-region temperature summary. Parallel runs decompose and reconstruct every region.
+- Pre-flight checks for multi-region cases (missing region meshes, fields, uncoupled interfaces, stale split).
+- OpenFOAM tutorials on native Windows: the package's lost symbolic links (empty files, mostly in the CHT tutorials)
+  are refilled when a tutorial is copied; a tutorial's own `Allrun.pre` is offered as the first run step; shell
+  scripts get clean (CR-free) output from OpenFOAM utilities; `changeDictionary` regex keys are expanded so the
+  Windows build does not crash. The `multiRegionHeater` tutorial runs as is.
+
 ## 1.6.0 — 2026-11-29
 
 - English interface: an **EN** button in the top bar switches the whole interface (menus, panels, dialogs,

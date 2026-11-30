@@ -1,6 +1,6 @@
 // Şemalar paneli (fvSchemes)
 import { api } from '../api.js';
-import { S, loadDict, setDict, invalidateDicts, scope, lookup, solverInfo } from '../store.js';
+import { S, loadDict, setDict, invalidateDicts, scope, lookup, solverInfo, R, isMultiRegion, regionKind } from '../store.js';
 import { h, btn, icon, iconBtn, section, toast, row, input, clear, confirmDialog, promptDialog, empty } from '../ui.js';
 import { navigate, validateCase } from '../actions.js';
 
@@ -33,9 +33,12 @@ function options(kind, key, steady) {
 export default async function render(root, ctx) {
   const sc = scope();
   const d = await loadDict(F, true);
+  if (isMultiRegion()) {
+    root.appendChild(h('div.info-box', `Bölge: ${S.region} (${regionKind() === 'solid' ? 'katı' : 'akışkan'}) — system/${S.region}/fvSchemes. Diğer bölgeler için üst çubuktaki "Bölge" seçimini değiştirin.`));
+  }
   if (!d.exists) {
     root.appendChild(empty('system/fvSchemes yok.', 'sigma', btn('Şablondan oluştur', async () => {
-      await api.post('template/dict', { case: S.case, kind: 'fvSchemes', params: { solver: S.summary.application, simType: S.summary.simulationType, model: S.summary.model } });
+      await api.post('template/dict', { case: S.case, ...R(), kind: 'fvSchemes', params: { solver: S.summary.application, simType: S.summary.simulationType, model: S.summary.model } });
       invalidateDicts(F);
       navigate('schemes');
     }, { small: true })));
@@ -48,7 +51,7 @@ export default async function render(root, ctx) {
   root.appendChild(section('Önayarlar', {},
     h('div.btn-row', Object.entries(presets).map(([k, p]) => btn(p.label, async () => {
       if (!await confirmDialog(`Tüm grad/div/laplacian/snGrad şemaları "${p.label}" ile güncellensin mi? (mevcut hali geçmişe yedeklenir)`)) return;
-      const r = await api.post('action', { case: S.case, action: 'schemesPreset', params: { preset: k } });
+      const r = await api.post('action', { case: S.case, ...R(), action: 'schemesPreset', params: { preset: k } });
       toast(r.message, 'ok');
       invalidateDicts(F);
       navigate('schemes');

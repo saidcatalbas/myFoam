@@ -18,6 +18,7 @@ Teknik başvuru: [docs/REFERANS.md](docs/REFERANS.md)
 | **Geometri** | STL/OBJ/VTK içe aktarma, kapalılık ve normal denetimi, birim dönüştürme, surfaceCheck / surfaceFeatureExtract. |
 | **Mesh** | blockMesh ve snappyHexMesh sihirbazları (inceltme seviyeleri, hedef y+'dan katmanlar, `locationInMesh`'i 3B'de tıklayarak koyma), Fluent/Gmsh/STAR/… mesh içe aktarma, kötü hücreleri 3B'de gösteren checkMesh, mesh'ten önce hücre sayısı tahmini, her mesh işinden sonra otomatik **y+ raporu**. |
 | **Fizik** | 20+ çözücü şablonu, laminer/RAS/LES modeller, taşınım ve termofiziksel özellikler, MRF, gözeneklilik, fvOptions. Çözücü ya da model değiştirmek sınır koşullarınızı korur. |
+| **Eşlenik ısı transferi (CHT)** | Akışkan ve katı bölgeler birlikte çözülür (`chtMultiRegionSimpleFoam`, `chtMultiRegionFoam`): malzeme ve ısı kaynağıyla bölge listesi; topoSet, snappyHexMesh bölge noktaları ya da içe aktarılan mesh'ten hücre bölgeleri; tek tıkla bölgelere ayırma; ısıl olarak bağlı arayüzler; her kurulum panelinde bölge seçimi; tüm bölgelerde tek renk ölçeğinde sıcaklık. OpenFOAM'un CHT örnekleri olduğu gibi çalışır. |
 | **Sınır / başlangıç koşulları** | Yamaya rol verin (hız girişi, basınç çıkışı, duvar, kaymalı duvar, simetri…), tüm alanların koşulları üretilir; 65 BC tipi; tek tıkla düzeltilen fizik denetimleri; türbülans hesaplayıcı. |
 | **Sayısal ayarlar / kontrol** | Açıklamalı fvSchemes / fvSolution düzenleyicileri ve önayarlar, 28 fonksiyon nesnesi şablonu, paralel ayrıştırma. |
 | **Çalıştırma** | Seri ya da MPI ile paralel çözüm; canlı residual, Courant sayısı ve kalan süre; ön kontrol; "yaz ve durdur"; yakınsama kararı. |
@@ -95,6 +96,7 @@ docs/        kılavuzlar ve ekran görüntüleri
 python3 tests/make_testcases.py      # birkaç OpenFOAM tutorial'ını ~/myFoam/testcases altına kopyalar
 python3 tests/test_foamdict_unit.py
 python3 tests/test_api_smoke.py      # kendi sunucusunu başlatır
+python3 tests/test_cht.py            # eşlenik ısı transferi uçtan uca (kendi sunucusunu başlatır)
 node tests/cad/test_kernel.mjs
 ```
 

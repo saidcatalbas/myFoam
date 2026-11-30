@@ -19,6 +19,7 @@ User manual: [English](docs/manual/myFoam-Manual-EN.docx) / [Türkçe](docs/manu
 | **Geometry** | STL/OBJ/VTK import, closedness and normal checks, unit conversion, surfaceCheck / surfaceFeatureExtract. |
 | **Mesh** | blockMesh and snappyHexMesh wizards (refinement levels, layers from a target y+, `locationInMesh` by clicking in 3D), mesh import from Fluent/Gmsh/STAR/…, checkMesh with bad cells shown in 3D, cell-count estimate before meshing, automatic **y+ report** after every meshing job. |
 | **Physics** | 20+ solver templates, laminar/RAS/LES models, transport and thermophysical properties, MRF, porosity, fvOptions. Switching solver or model keeps your boundary conditions. |
+| **Conjugate heat transfer (CHT)** | Fluid and solid regions solved together (`chtMultiRegionSimpleFoam`, `chtMultiRegionFoam`): region list with materials and heat sources, cell zones from topoSet / snappyHexMesh seed points / imported meshes, one-click split into regions, thermally coupled interfaces, a region selector for every setup panel, temperature across all regions on one colour scale. OpenFOAM's CHT tutorials run as is. |
 | **Boundary / initial conditions** | Assign roles (velocity inlet, pressure outlet, wall, slip, symmetry…) and every field's BCs are generated; 65 BC types; physics checks with one-click fixes; turbulence calculator. |
 | **Numerics / control** | Annotated fvSchemes / fvSolution editors with presets, 28 function-object templates, parallel decomposition. |
 | **Run** | Serial or MPI-parallel runs with live residuals, Courant number and remaining time; pre-flight check; "write and stop"; convergence verdict. |
@@ -96,6 +97,7 @@ A detailed technical reference (in Turkish) is in [docs/REFERANS.md](docs/REFERA
 python3 tests/make_testcases.py      # copies a few OpenFOAM tutorials into ~/myFoam/testcases
 python3 tests/test_foamdict_unit.py
 python3 tests/test_api_smoke.py      # starts its own server
+python3 tests/test_cht.py            # conjugate heat transfer end to end (starts its own server)
 node tests/cad/test_kernel.mjs
 ```
 

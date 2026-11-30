@@ -42,6 +42,7 @@ sys.path.insert(0, HERE)
 
 import cases as CS  # noqa: E402
 import catalog as C  # noqa: E402
+import cht as CH  # noqa: E402
 import diagnose as DG  # noqa: E402
 import foamdict as fd  # noqa: E402
 import foamenv  # noqa: E402
@@ -60,11 +61,11 @@ import meshdiag as MD  # noqa: E402
 import setupswitch as SW  # noqa: E402
 
 WEB = os.path.normpath(os.path.join(HERE, "..", "web"))
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 
 INFO_FIELDS = {"cellLevel", "pointLevel", "nSurfaceLayers", "thickness", "thicknessFraction", "layerThickness", "cellZone",
                "processorID", "cellDist", "nonOrthoAngle", "skewness", "cellVolume", "cellAspectRatio", "faceWeight", "cellShapes",
-               "minPyrVolume", "minTetVolume", "cellDeterminant", "cellRegion", "wallDistance", "refinementLevel"}
+               "minPyrVolume", "minTetVolume", "cellDeterminant", "cellRegion", "wallDistance", "refinementLevel", "cellToRegion"}
 
 FE = foamenv.FoamEnv()
 JM = JB.JobManager(FE)
@@ -96,6 +97,14 @@ def need_case(q):
     if not os.path.isdir(c):
         raise ApiError(404, f"Vaka bulunamadı: {c}")
     return c
+
+
+def need_region(c, q):
+    """Region of a multi-region (CHT) request: '' (global) or a region listed in constant/regionProperties."""
+    try:
+        return CH.check_region(c, str((q or {}).get("region") or ""))
+    except CH.ChtError as e:
+        raise ApiError(400, str(e))
 
 
 def remember(case):
@@ -263,6 +272,10 @@ def api_case_create(q, body):
         if not os.path.isdir(src):
             raise ApiError(404, "Tutorial bulunamadı")
         CS.copy_tree(src, path)
+        import tutorialfix     # lost symlinks (empty files) of the Windows package: refill from sibling files
+        tutorialfix.repair(path)
+        if foamenv.WINDOWS:    # native runtime: two regex keys in one dictionary crash changeDictionary
+            tutorialfix.expand_interface_regex(path)
     elif mode == "clone":
         src = os.path.normpath(body["source"])
         CS.copy_tree(src, path, include_results=bool(body.get("withResults")))
@@ -271,6 +284,19 @@ def api_case_create(q, body):
         T.write_case(path, body.get("solver", "simpleFoam"), body.get("simType", "RAS"), body.get("model", "kOmegaSST"),
                      body.get("wall", "wallFunction"), body.get("preset", "balanced"), body.get("thermo", "air"),
                      body.get("nu", "1.5e-05"), None, overwrite=True, np_=FE.settings.get("default_np", 4))
+    elif CH.is_cht_app(body.get("solver")):
+        regs = body.get("regions") or [{"name": "fluid", "kind": "fluid", "material": "air"},
+                                        {"name": "solid", "kind": "solid", "material": "aluminium"}]
+        try:
+            CH.normalise_regions(regs)
+        except CH.ChtError as e:
+            raise ApiError(400, str(e))
+        CS.create_blank(path)
+        sim = body.get("simType", "RAS")
+        CH.write_case(path, body["solver"], regs, sim, body.get("model") if sim != "laminar" else None,
+                      body.get("preset", "balanced"), rest=body.get("rest"), gravity=T.vec(body.get("gravity") or "(0 -9.81 0)"),
+                      np_=FE.settings.get("default_np", 4), box=body.get("box"),
+                      solid_boxes={k: (v["min"], v["max"]) for k, v in (body.get("solidBoxes") or {}).items()})
     else:
         CS.create_blank(path)
         T.write_case(path, body.get("solver", "simpleFoam"), body.get("simType", "RAS"), body.get("model", "kOmegaSST"),
@@ -595,13 +621,15 @@ def api_template_solver(q, body):
     - p / p_rgh whose pressure class changed (kinematic <-> Pa) are regenerated, obsolete turbulence fields removed (backed up)."""
     c = need_case(body)
     solver = body["solver"]
+    old_app = DG.case_app(c)
+    if CH.is_cht_app(solver) or CH.is_cht_app(old_app) or CH.is_multi_region(c):
+        return _cht_template_solver(c, body, solver, old_app, need_region(c, body))
     sim = body.get("simType", "RAS")
     model = body.get("model", "kOmegaSST")
     s = C.SOLVERS.get(solver, {})
     if not s.get("turb"):
         sim = "laminar"
     new_fam = s.get("family")
-    old_app = DG.case_app(c)
     plan = SW.switch_plan(c, old_app, solver, None)
     zdir = "0" if os.path.isdir(os.path.join(c, "0")) or not os.path.isdir(os.path.join(c, "0.orig")) else "0.orig"
     patches = _patches(c) or []
@@ -686,10 +714,114 @@ def api_template_solver(q, body):
             "note": "Değiştirilen/silinen dosyaların yedeği: Dosyalar → Geçmiş"}
 
 
+def _cht_template_solver(c, body, solver, cur, region):
+    """CHT: switch steady <-> transient, or change the turbulence model of one fluid region."""
+    if not CH.is_cht_app(solver):
+        raise ApiError(400, "Çok bölgeli (CHT) bir vaka tek bölgeli bir çözücüye çevrilemez; yeni bir vaka oluşturun.")
+    if not CH.is_multi_region(c):
+        raise ApiError(400, "Bu vaka tek bölgeli. CHT için Yeni vaka → chtMultiRegion… şablonuyla bölgeli bir vaka oluşturun.")
+    bk = lambda rel: CS.backup(c, rel)  # noqa: E731
+    preset = body.get("preset", "balanced")
+    out = {"changed": [], "created": [], "replaced": [], "removed": [], "kept": [], "timeBlockReset": False}
+    if solver != cur:
+        ch = CH.switch_solver(c, solver, backup=bk, preset=preset)
+        out["changed"] += ch
+        out["replaced"] += ch
+        out["timeBlockReset"] = True
+    if region and CH.kind_of(c, region) == "fluid" and body.get("simType"):
+        sim = body["simType"]
+        model = None if sim == "laminar" else (body.get("model") or ("kOmegaSST" if sim == "RAS" else "WALE"))
+        try:
+            r = CH.set_turbulence(c, region, sim, model, backup=bk, preset=preset)
+        except CH.ChtError as e:
+            raise ApiError(400, str(e))
+        out["changed"] += r["changed"]
+        rep = r["fields"].get(region) or {}
+        zdir = CH.zero_dir(c)
+        out["created"] += [f"{zdir}/{region}/{f}" for f in rep.get("created", [])]
+        out["removed"] += [f"{zdir}/{region}/{f}" for f in rep.get("removed", [])]
+    CACHE.invalidate(c)
+    out["note"] = "Değiştirilen/silinen dosyaların yedeği: Dosyalar → Geçmiş"
+    return out
+
+
+def _cht_roles(c, region, body):
+    """template/roles for one region of a CHT case."""
+    kind = CH.kind_of(c, region) or "fluid"
+    roles = body.get("roles", {})
+    params = {k: dict(v or {}) for k, v in (body.get("params") or {}).items()}
+    sim, model = CH.sim_model(c, region) if kind == "fluid" else ("laminar", None)
+    wall = body.get("wall", "wallFunction")
+    zdir = body.get("time") or CH.zero_dir(c)
+    others = [n for n in CH.region_names(c) if n != region]
+    rel_b = f"constant/{region}/polyMesh/boundary"
+    bpath = os.path.join(c, rel_b)
+    patches = CH.region_boundary(c, region) or []
+    ptype = {b["name"]: b["type"] for b in patches}
+    # a coupling patch stays a coupling patch whatever the request says
+    for pn in list(roles):
+        if CH.is_interface(pn, ptype.get(pn, ""), region, others):
+            roles[pn] = "chtInterface"
+    if os.path.exists(bpath):
+        bdoc = fd.load(bpath)
+        changed = False
+        for patch, role in roles.items():
+            want = (C.ROLES.get(role) or {}).get("patchType")
+            cur = bdoc.get(["__list__", "@" + patch, "type"])
+            if not want or not cur or cur == want or cur.startswith("mapped"):
+                continue
+            if want == "patch" and cur == "wall" and role == "velocityInlet":
+                continue
+            if want == "symmetryPlane" and cur == "symmetry":
+                continue
+            bdoc.set(["__list__", "@" + patch, "type"], want)
+            if bdoc.get(["__list__", "@" + patch, "inGroups"]) is not None:
+                bdoc.delete(["__list__", "@" + patch, "inGroups"])
+            changed = True
+        if changed:
+            CS.backup(c, rel_b)
+            fd.save(bdoc)
+            CACHE.invalidate(c)
+    updated = []
+    for f in pm.field_names(c, f"{zdir}/{region}"):
+        name = f["name"]
+        if name in INFO_FIELDS:
+            continue
+        rel = f"{zdir}/{region}/{name}"
+        doc = fd.load(os.path.join(c, rel))
+        ops = []
+        for patch, role in roles.items():
+            if role not in C.ROLES:
+                continue
+            ops.append({"op": "set", "path": ["boundaryField", patch],
+                        "value": CH.bc(kind, role, name, params.get(patch), sim, model, wall)})
+        if body.get("fillMissing", True):
+            bf = doc.get(["boundaryField"]) or {}
+            for b in patches:
+                if b["name"] in roles or b["type"] == "processor":
+                    continue
+                if isinstance(bf, dict) and (b["name"] in bf or any(fd.key_matches(k, b["name"]) for k in bf)):
+                    continue
+                ops.append({"op": "set", "path": ["boundaryField", b["name"]],
+                            "value": CH._patch_bc(kind, b, name, region, others, sim, model, {}, {})})
+        if ops:
+            internal = doc.value_head(["internalField"]) or ""
+            for op in ops:
+                op["value"] = concretize_macros(op["value"], internal, "Vector" in f["class"])
+            CS.backup(c, rel)
+            doc.apply(ops)
+            fd.save(doc)
+            updated.append(name)
+    return {"updated": updated, "region": region}
+
+
 @route("POST", "/api/template/roles")
 def api_template_roles(q, body):
     """Apply patch roles to every field in 0/ (or given time) and adapt mesh patch types."""
     c = need_case(body)
+    region = need_region(c, body)
+    if region:
+        return _cht_roles(c, region, body)
     roles = body.get("roles", {})
     params = body.get("params", {})
     app = DG.case_app(c) or "simpleFoam"
@@ -788,6 +920,8 @@ def api_template_dict(q, body):
                                 P.get("features"), P.get("regions"), P.get("layers"), add_layers=P.get("addLayers", False),
                                 layer_params=P.get("layerParams"))
         rel, obj = "system/snappyHexMeshDict", "snappyHexMeshDict"
+        if CH.is_multi_region(c):      # CHT: one seed point per region instead of a single locationInMesh
+            CH.apply_locations(content, CH.load_meta(c))
     elif kind == "surfaceFeatureExtract":
         content = T.feature_extract_dict(P.get("files", []), P.get("angle", 150))
         rel, obj = "system/surfaceFeatureExtractDict", "surfaceFeatureExtractDict"
@@ -826,12 +960,36 @@ def api_template_dict(q, body):
         rel, obj = "system/meshDict", "meshDict"
     else:
         raise ApiError(400, f"bilinmeyen şablon {kind}")
+    region = need_region(c, body)
+    if region and kind in ("fvSchemes", "fvSolution", "thermophysicalProperties", "turbulenceProperties"):
+        content, rel = _cht_dict(c, region, kind, P)
     p = os.path.join(c, rel)
     if os.path.exists(p):
         CS.backup(c, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     fd.write_text(p, fd.new_file_text(obj, content, location=os.path.dirname(rel)))
     return {"ok": True, "path": rel}
+
+
+def _cht_dict(c, region, kind, P):
+    """Region versions of the generated dictionaries (template/dict with a region)."""
+    rk = CH.kind_of(c, region) or "fluid"
+    app = DG.case_app(c) or "chtMultiRegionSimpleFoam"
+    sim, model = CH.sim_model(c, region) if rk == "fluid" else ("laminar", None)
+    preset = P.get("preset", "balanced")
+    if kind == "fvSchemes":
+        return (CH.fluid_schemes(app, sim, model, preset) if rk == "fluid" else CH.solid_schemes(app)), f"system/{region}/fvSchemes"
+    if kind == "fvSolution":
+        return (CH.fluid_solution(app, sim, model) if rk == "fluid" else CH.solid_solution(app)), f"system/{region}/fvSolution"
+    if kind == "turbulenceProperties":
+        return T.turbulence_properties(P.get("simType", sim), P.get("model", model)), f"constant/{region}/turbulenceProperties"
+    mat = P.get("material") or P.get("preset") or ("air" if rk == "fluid" else "aluminium")
+    if (rk == "fluid" and mat not in C.CHT_FLUIDS) or (rk == "solid" and mat not in C.SOLID_MATERIALS):
+        raise ApiError(400, f"{region}: bu bölge türü için bilinmeyen malzeme '{mat}'")
+    meta = CH.load_meta(c)
+    meta.setdefault("regions", {}).setdefault(region, {})["material"] = mat
+    CH.save_meta(c, meta)
+    return (CH.fluid_thermo(mat) if rk == "fluid" else CH.solid_thermo(mat)), f"constant/{region}/thermophysicalProperties"
 
 
 @route("POST", "/api/calc/turbulence")
@@ -886,11 +1044,12 @@ def api_calc_hydraulic(q, body):
     """Hydraulic diameter of the inlet (patch with the largest inflow velocity / first inlet-like patch) from its area and
     the extent of its points: Dh = 4A/P for a rectangular section, sqrt(4A/pi) for a round one. L = 0.07 Dh."""
     c = need_case(q)
-    mesh = CACHE.mesh(c)
+    region = need_region(c, q)
+    mesh = CACHE.mesh(c, None, region)
     zdir = "0" if os.path.isdir(os.path.join(c, "0")) else "0.orig"
     cand = None
     try:
-        ub = fd.load(os.path.join(c, zdir, "U")).to_json().get("boundaryField") or {}
+        ub = fd.load(os.path.join(c, zdir, region, "U")).to_json().get("boundaryField") or {}
     except Exception:  # noqa
         ub = {}
     for b in mesh.boundary:
@@ -910,7 +1069,16 @@ def api_calc_hydraulic(q, body):
 def api_guess_roles(q, body):
     """Role per patch from names/types (the one rule set; the boundary panel's 'Rolleri otomatik ata' uses it)."""
     c = need_case(q)
+    region = need_region(c, q)
     out = {}
+    if region:
+        kind = CH.kind_of(c, region) or "fluid"
+        others = [n for n in CH.region_names(c) if n != region]
+        for b in CH.region_boundary(c, region) or []:
+            if b["type"] == "processor" or b["type"] in C.CONSTRAINT_TYPES or b["type"].startswith("cyclic"):
+                continue
+            out[b["name"]] = CH.guess_role(kind, b["name"], b["type"], region, others)
+        return {"roles": out}
     for b in _patches(c) or []:
         if b["type"] == "processor" or b["type"] in C.CONSTRAINT_TYPES or b["type"].startswith("cyclic"):
             continue
@@ -961,13 +1129,15 @@ def api_checkmesh(q, body):
 @route("GET", "/api/fields")
 def api_fields(q, body):
     c = need_case(q)
+    region = need_region(c, q)
+    sub = (lambda t: f"{t}/{region}") if region else (lambda t: t)
     times = pm.time_dirs(c)
-    out = {"times": times, "fields": {}}
+    out = {"times": times, "fields": {}, "region": region}
     for t in ([times[0], times[-1]] if len(times) > 1 else times):
-        out["fields"][t] = pm.field_names(c, t)
+        out["fields"][t] = pm.field_names(c, sub(t))
     t = q.get("time")
     if t and t not in out["fields"]:
-        out["fields"][t] = pm.field_names(c, t)
+        out["fields"][t] = pm.field_names(c, sub(t))
     return out
 
 
@@ -1245,54 +1415,104 @@ def api_eng_forces(q, body):
                                  "name": f"{app_name} -postProcess (kuvvetler t={t})"}, "ref": r}
 
 
+def _probe_regions(c, q):
+    """Regions a point query looks in: the requested one, every split region of a multi-region case, or the global mesh."""
+    r = str(q.get("region") or "")
+    if r and r != "all":
+        return [need_region(c, {"region": r})]
+    if CH.is_multi_region(c):
+        regs = [n for n in CH.region_names(c) if pm.exists(os.path.join(c, "constant", n, "polyMesh", "owner"))]
+        if regs:
+            return regs
+    return [""]
+
+
 @route("GET", "/api/probe")
 def api_probe(q, body):
     c = need_case(q)
     t = resolve_time(c, q.get("time"))
-    mesh = CACHE.mesh(c, t)
     p = np.asarray(parse_vec3(q["point"]), float)
+    best = None
+    for r in _probe_regions(c, q):
+        try:
+            m = CACHE.mesh(c, t, r)
+        except FileNotFoundError:
+            continue
+        ii, dd = m.nearest_cells(p)
+        if best is None or float(dd[0]) < best[2]:
+            best = (r, m, float(dd[0]), int(ii[0]))
+    if best is None:
+        raise ApiError(404, "Mesh bulunamadı")
+    region, mesh, dist, i = best
     cc = mesh.cell_centres()
-    ii, dd = mesh.nearest_cells(p)
-    i = int(ii[0])
-    d = {i: float(dd[0]) ** 2}
     vals = {}
     for f in (q.get("fields") or "").split(","):
         if not f:
             continue
-        fld = load_field(c, t, f, mesh)
+        try:
+            fld = load_field(c, t, f, mesh, region)
+        except Exception:  # noqa  (field not in this region)
+            continue
         if fld is not None and fld.internal is not None and len(fld.internal) == mesh.nCells:
             v = fld.internal[i]
             vals[f] = v.tolist() if hasattr(v, "tolist") else float(v)
-    return {"cell": i, "centre": cc[i].tolist(), "distance": float(math.sqrt(d[i])), "values": vals}
+    return {"cell": i, "centre": cc[i].tolist(), "distance": dist, "values": vals, "region": region}
 
 
 @route("GET", "/api/lineplot")
 def api_lineplot(q, body):
+    """Field values along a line. In a multi-region case every sample takes the region whose nearest cell centre is
+    closest, so one profile runs through solid and fluid alike (e.g. T across a heated wall)."""
     c = need_case(q)
     t = resolve_time(c, q.get("time"))
-    mesh = CACHE.mesh(c, t)
     a = np.asarray(parse_vec3(q["start"]), float)
     b = np.asarray(parse_vec3(q["end"]), float)
     n = min(int(q.get("n", 200)), 2000)
     pts = a + np.linspace(0, 1, n)[:, None] * (b - a)
-    idx, dist = mesh.nearest_cells(pts)      # grid-binned exact nearest cell centre (was O(n * nCells))
-    # discard points outside domain (far from any cell centre)
-    mn, mx = mesh.bounds()
-    h = (np.prod(np.maximum(np.array(mx) - np.array(mn), 1e-12)) / max(mesh.nCells, 1)) ** (1 / 3)
-    inside = dist < 3 * h
+    regs = []
+    for r in _probe_regions(c, q):
+        try:
+            m = CACHE.mesh(c, t, r)
+        except FileNotFoundError:
+            continue
+        idx, dist = m.nearest_cells(pts)      # grid-binned exact nearest cell centre
+        mn, mx = m.bounds()
+        h = (np.prod(np.maximum(np.array(mx) - np.array(mn), 1e-12)) / max(m.nCells, 1)) ** (1 / 3)
+        regs.append((r, m, idx, np.asarray(dist, float), h))
+    if not regs:
+        raise ApiError(404, "Mesh bulunamadı")
+    D = np.vstack([x[3] for x in regs])
+    who = np.argmin(D, axis=0)
+    best = D[who, np.arange(n)]
+    H = np.array([x[4] for x in regs])[who]
+    inside = best < 3 * H                    # discard points outside the domain (far from any cell centre)
     s_arr = np.linalg.norm(pts - a, axis=1)
     out = {"s": s_arr.tolist(), "inside": inside.tolist(), "fields": {}}
+    if len(regs) > 1:
+        out["regions"] = [regs[k][0] for k in who.tolist()]
     for f in (q.get("fields") or "U").split(","):
-        fld = load_field(c, t, f, mesh)
-        if fld is None or fld.internal is None or len(fld.internal) != mesh.nCells:
-            continue
-        v = fld.internal[idx]
-        if v.ndim == 2:
-            out["fields"][f + "_mag"] = np.linalg.norm(v, axis=1).tolist()
-            for k, ax in enumerate("xyz"[:v.shape[1]]):
-                out["fields"][f + "_" + ax] = v[:, k].tolist()
-        else:
-            out["fields"][f] = v.tolist()
+        cols = {}
+        for k, (r, m, idx, _d, _h) in enumerate(regs):
+            sel = who == k
+            if not sel.any():
+                continue
+            try:
+                fld = load_field(c, t, f, m, r)
+            except Exception:  # noqa  (field not in this region)
+                continue
+            if fld is None or fld.internal is None or len(fld.internal) != m.nCells:
+                continue
+            v = fld.internal[idx]
+            if v.ndim == 2:
+                mag = np.linalg.norm(v, axis=1)
+                parts = [(f + "_mag", mag)] + [(f + "_" + ax, v[:, j]) for j, ax in enumerate("xyz"[:v.shape[1]])]
+            else:
+                parts = [(f, v)]
+            for key, arr in parts:
+                col = cols.setdefault(key, np.full(n, np.nan))
+                col[sel] = arr[sel]
+        for key, col in cols.items():
+            out["fields"][key] = [None if not np.isfinite(x) else float(x) for x in col]
     return out
 
 
@@ -1684,6 +1904,16 @@ def api_run(q, body):
     if not steps:
         raise ApiError(400, "adım yok")
     for s in steps:
+        if s.get("script"):
+            # a tutorial's own run script (Allrun.pre sets up multi-region cases with changeDictionary…), run by the
+            # bundled bash; only the case's top-level Allrun*/Allclean files are accepted
+            name = str(s.pop("script"))
+            if not re.fullmatch(r"(Allrun|Allclean)([.\-][A-Za-z0-9_-]+)?", name) or not os.path.isfile(os.path.join(c, name)):
+                raise ApiError(400, f"Betik bulunamadı: {name}")
+            s["app"] = os.path.join(c, name)
+            s.setdefault("name", name)
+            s.setdefault("log", f"log.{name}")
+            continue
         if s.get("app") and s["app"] not in FE.apps() and s["app"] not in ("foamDictionary",) and not FE.which(s["app"]):
             raise ApiError(400, f"Uygulama bulunamadı: {s['app']}")
     # a fresh mesh invalidates mesher info fields (cellLevel, nSurfaceLayers...) left in 0/ by an earlier
@@ -1806,6 +2036,8 @@ def api_action(q, body):
     c = need_case(body)
     a = body.get("action")
     P = body.get("params") or {}
+    region = need_region(c, dict(P, **body))
+    rsys = (lambda n: f"system/{region}/{n}") if region else (lambda n: f"system/{n}")
     if a == "restore0":
         CS.restore0(c)
         return {"ok": True, "message": "0.orig → 0 kopyalandı"}
@@ -1822,6 +2054,13 @@ def api_action(q, body):
             raise ApiError(400, str(e))
         job = _dev_build_job(p, "build")
         return {"ok": True, "message": f"Derleme başlatıldı: {os.path.basename(p)}", "job": job.info()}
+    if a == "createField" and region:
+        rep = CH.setup_fields(c, only=[region], backup=lambda rel: CS.backup(c, rel)).get(region) or {}
+        return {"ok": True, "message": f"{region}: " + (", ".join(rep.get("created", []) + rep.get("completed", [])) or "eksik alan yok")}
+    if a == "chtFields":
+        rep = CH.setup_fields(c, backup=lambda rel: CS.backup(c, rel))
+        return {"ok": True, "message": "; ".join(f"{k}: {len(v.get('created', []))} yeni, {len(v.get('completed', []))} tamamlandı"
+                                                 for k, v in rep.items() if "skipped" not in v) or "bölge mesh'i yok", "report": rep}
     if a == "createField":
         f = P.get("field") or body.get("field")
         app = DG.case_app(c) or "simpleFoam"
@@ -1848,8 +2087,8 @@ def api_action(q, body):
         return {"ok": True, "message": f"{zdir}/{f} oluşturuldu"}
     if a == "schemesPreset":
         app = DG.case_app(c)
-        p = os.path.join(c, "system/fvSchemes")
-        CS.backup(c, "system/fvSchemes")
+        p = os.path.join(c, rsys("fvSchemes"))
+        CS.backup(c, rsys("fvSchemes"))
         preset = P.get("preset") or body.get("preset", "robust")
         Pr = C.SCHEME_PRESETS[preset]
         doc = fd.load(p)
@@ -1880,23 +2119,24 @@ def api_action(q, body):
         fd.save(doc)
         return {"ok": True, "message": f"deltaT = {dt / 2:g}"}
     if a == "nonOrthoFix":
-        p = os.path.join(c, "system/fvSchemes")
-        CS.backup(c, "system/fvSchemes")
+        p = os.path.join(c, rsys("fvSchemes"))
+        CS.backup(c, rsys("fvSchemes"))
         doc = fd.load(p)
         doc.apply([{"op": "set", "path": ["laplacianSchemes", "default"], "value": "Gauss linear limited corrected 0.33"},
                    {"op": "set", "path": ["snGradSchemes", "default"], "value": "limited corrected 0.33"}])
         fd.save(doc)
-        sp = os.path.join(c, "system/fvSolution")
+        sp = os.path.join(c, rsys("fvSolution"))
         sdoc = fd.load(sp)
         for algo in ("SIMPLE", "PIMPLE", "PISO"):
             if sdoc.get([algo]) is not None:
                 sdoc.set([algo, "nNonOrthogonalCorrectors"], "2")
-        CS.backup(c, "system/fvSolution")
+        CS.backup(c, rsys("fvSolution"))
         fd.save(sdoc)
         return {"ok": True, "message": "laplacian/snGrad sınırlı düzeltme + nNonOrthogonalCorrectors 2"}
     if a == "patchType":
-        bp = os.path.join(c, "constant/polyMesh/boundary")
-        CS.backup(c, "constant/polyMesh/boundary")
+        brel = f"constant/{region}/polyMesh/boundary" if region else "constant/polyMesh/boundary"
+        bp = os.path.join(c, brel)
+        CS.backup(c, brel)
         doc = fd.load(bp)
         patch = P.get("patch") or body.get("patch")
         typ = P.get("type") or body.get("type")
@@ -1907,6 +2147,8 @@ def api_action(q, body):
         CACHE.invalidate(c)
         if (P.get("syncFields") or body.get("syncFields")) and typ in C.CONSTRAINT_TYPES:
             zdir = "0" if os.path.isdir(os.path.join(c, "0")) else "0.orig"
+            if region:
+                zdir = f"{zdir}/{region}"
             for f in pm.field_names(c, zdir):
                 fp = os.path.join(c, zdir, f["name"])
                 try:
@@ -1959,7 +2201,18 @@ def api_action(q, body):
     if a == "regenerate":
         what = P.get("what") or body.get("what")
         app = DG.case_app(c) or "simpleFoam"
-        if what == "system/fvSchemes":
+        m = re.match(r"^system/([A-Za-z][\w]*)/(fvSchemes|fvSolution)$", what or "")
+        if m and CH.kind_of(c, m.group(1)):
+            content, rel = _cht_dict(c, m.group(1), m.group(2), P)
+            CS.backup(c, rel) if os.path.exists(os.path.join(c, rel)) else None
+            os.makedirs(os.path.dirname(os.path.join(c, rel)), exist_ok=True)
+            fd.write_text(os.path.join(c, rel), fd.new_file_text(m.group(2), content, location=os.path.dirname(rel)))
+            return {"ok": True}
+        if what == "system/fvSchemes" and CH.is_cht_app(app):
+            content = CH.root_schemes()
+        elif what == "system/fvSolution" and CH.is_cht_app(app):
+            content = CH.root_solution(app)
+        elif what == "system/fvSchemes":
             content = T.fv_schemes(app)
         elif what == "system/fvSolution":
             content = T.fv_solution(app)
@@ -2018,6 +2271,59 @@ def _mesh_or_404(c, time_=None):
         return CACHE.mesh(c, time_)
     except FileNotFoundError:
         raise ApiError(404, "Mesh yok — önce mesh oluşturun")
+
+
+@route("GET", "/api/cht")
+def api_cht(q, body):
+    """Multi-region (CHT) status: regions, cellZones of the global mesh, split state, interfaces."""
+    c = need_case(q)
+    zones, ncells = None, None
+    try:
+        m = CACHE.mesh(c)
+        zones = MO.list_zones_sets(m)["cellZones"]
+        ncells = int(m.nCells)
+    except Exception:  # noqa  (no global mesh yet)
+        pass
+    st = CH.status(c, zones, ncells)
+    st["application"] = DG.case_app(c)
+    st["isChtApp"] = CH.is_cht_app(st["application"])
+    return st
+
+
+@route("POST", "/api/cht/regions")
+def api_cht_regions(q, body):
+    """Save the region list: regionProperties, per-region dictionaries of new regions, materials, heat sources."""
+    c = need_case(body)
+    app = DG.case_app(c)
+    if not CH.is_cht_app(app):
+        raise ApiError(400, "Bu vaka bir CHT çözücüsü kullanmıyor (chtMultiRegionSimpleFoam / chtMultiRegionFoam).")
+    try:
+        written = CH.update_regions(c, app, body.get("regions") or [], body.get("rest"), backup=lambda rel: CS.backup(c, rel))
+    except CH.ChtError as e:
+        raise ApiError(400, str(e))
+    CACHE.invalidate(c)
+    return dict(api_cht({"case": c}, None), written=written)
+
+
+@route("POST", "/api/cht/fields")
+def api_cht_fields(q, body):
+    """Create/complete the fields of every split region (interfaces coupled, other patches by role)."""
+    c = need_case(body)
+    rep = CH.setup_fields(c, backup=lambda rel: CS.backup(c, rel))
+    return {"ok": True, "report": rep}
+
+
+def _fn_cht_fields(case, spec, out):
+    rep = CH.setup_fields(case, backup=lambda rel: CS.backup(case, rel))
+    for n, r in rep.items():
+        if "skipped" in r:
+            out(f"[myFoam] {n}: {r['skipped']}")
+            continue
+        out(f"[myFoam] {n}: yeni {', '.join(r['created']) or '-'}; tamamlanan {', '.join(r['completed']) or '-'}")
+    CACHE.invalidate(case)
+
+
+JM.register_fn("chtFields", _fn_cht_fields)
 
 
 @route("GET", "/api/zones")
@@ -2351,6 +2657,10 @@ def api_mesh_report(q, body):
 def api_bc_check(q, body):
     """Fast physics-level BC checks for the boundary panel (warnings only)."""
     c = need_case(body)
+    if CH.is_multi_region(c):
+        region = need_region(c, body)
+        return {"issues": [i for i in CH.validate(c) if (i.get("where") or {}).get("region") in (region, None)
+                           and i["id"] in ("cht-uncoupled", "cht-missing-bc")]}
     try:
         mesh = CACHE.mesh(c)
     except FileNotFoundError:

@@ -37,6 +37,17 @@ body.resizing #viewport canvas { pointer-events: none; }
 .case-btn:hover { border-color: var(--border-strong); }
 .chip { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-sm); color: var(--text-dim); background: var(--panel-2); border: 1px solid var(--border); border-radius: 20px; padding: 2px 9px; white-space: nowrap; }
 .tb-spacer { flex: 1; }
+button.region-chip { cursor: pointer; font: inherit; font-size: var(--fs-sm); color: var(--text); border-color: var(--accent); }
+button.region-chip b { color: var(--accent); font-weight: 600; }
+button.region-chip:hover { background: var(--panel-3, var(--panel-2)); }
+/* CHT regions table */
+.cht-row { display: grid; grid-template-columns: minmax(70px, 1.3fr) 82px minmax(90px, 1.4fr) 62px 62px minmax(70px, auto) 26px; gap: 6px; align-items: center; }
+.cht-row .inp { min-width: 0; width: 100%; }
+.cht-head { font-size: var(--fs-sm); color: var(--text-faint); }
+.cht-row .badge { justify-self: start; white-space: nowrap; }
+.cht-row.cht-wiz { grid-template-columns: minmax(70px, 1.2fr) 92px minmax(100px, 1.5fr) 70px 26px; }
+.cht-box { padding-left: 12px; }
+.cht-box .inp { min-width: 0; flex: 1; }
 .conn { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); margin: 0 4px; }
 .conn.on { background: var(--ok); }
 

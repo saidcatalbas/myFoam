@@ -65,12 +65,17 @@ function patchColor(name, type) {
 // loaders
 // ---------------------------------------------------------------------------
 
-/** Load boundary patches (optionally coloured by a field). */
+/** Load boundary patches (optionally coloured by a field).
+ * opts.region: one region of a multi-region (CHT) case ('' = global mesh, the default);
+ * opts.regions: several regions shown together (ids "patch:<region>/<patch>", one colour scale). Neither is kept in
+ * scene.state, so a panel that does not ask for a region always gets the global mesh. */
 export async function loadBoundary(opts = {}) {
   if (!S.case) return;
-  const st = Object.assign(scene.state, opts);
-  const params = { case: S.case, time: st.field ? st.time : (opts.time || 'latest'), field: st.field || '', comp: st.comp,
-    smooth: st.smooth ? 1 : 0, edges: 1 };
+  const { region = '', regions: many, ...rest } = opts;
+  const st = Object.assign(scene.state, rest);
+  if (many && many.length) return loadBoundaryRegions(st, many);
+  const params = { case: S.case, time: st.field ? st.time : (rest.time || 'latest'), field: st.field || '', comp: st.comp,
+    smooth: st.smooth ? 1 : 0, edges: 1, region };
   let pkg;
   try {
     pkg = await withLoading(api.get('viz/boundary', params));
@@ -107,6 +112,54 @@ export async function loadBoundary(opts = {}) {
   refreshTree();
   emit('scene-boundary', pkg.meta);
   return pkg.meta;
+}
+
+/** Several regions at once (CHT results: solid and fluid temperatures on one scale). A region without the field is
+ * drawn uncoloured. */
+async function loadBoundaryRegions(st, regions) {
+  const keep = new Map();
+  for (const id of scene.v.ids('patches')) keep.set(id, scene.v.get(id));
+  const hadPatches = keep.size > 0;
+  const pkgs = await withLoading(Promise.all(regions.map(async (r) => {
+    const params = { case: S.case, time: st.field ? st.time : 'latest', field: st.field || '', comp: st.comp, smooth: st.smooth ? 1 : 0, edges: 1, region: r };
+    try { return [r, await api.get('viz/boundary', params)]; } catch {
+      try { return [r, await api.get('viz/boundary', { ...params, field: '' })]; } catch { return [r, null]; }
+    }
+  })));
+  scene.v.clear('patches');
+  let meta = null;
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const [r, pkg] of pkgs) {
+    if (!pkg) continue;
+    meta = meta || { ...pkg.meta };
+    if (pkg.meta && pkg.meta.range) { lo = Math.min(lo, pkg.meta.range[0]); hi = Math.max(hi, pkg.meta.range[1]); }
+    for (const o of pkg.objects) {
+      const id = `patch:${r}/${o.name}`;
+      const prev = keep.get(id);
+      scene.patchInfo.set(`${r}/${o.name}`, { type: o.patchType, nFaces: o.nFaces });
+      const colored = Boolean(st.field && (o.pointScalars || o.cellScalars));
+      scene.v.addMesh(id, {
+        positions: o.positions, indices: o.indices, edges: o.edges, pointScalars: o.pointScalars, cellScalars: o.cellScalars,
+        color: patchColor(o.name, o.patchType), opacity: prev ? prev.opacity : 1, visible: prev ? prev.visible : true,
+        name: `${r} · ${o.name}`, group: 'patches', representation: st.rep === 'auto' ? (st.field ? 'surface' : 'surfaceEdges') : st.rep,
+        colorBy: colored ? 'auto' : 'solid',
+      });
+    }
+  }
+  if (!meta) { refreshTree(); return null; }
+  if (isFinite(lo) && isFinite(hi)) meta.range = [lo, hi];
+  if (st.field) {
+    const title = st.field + (meta.class && meta.class.includes('Vector') ? (st.comp === 'mag' ? ' |mag|' : ' ' + st.comp) : '');
+    scene.v.setLegend({ title: `${title}  (t=${meta.time})`, visible: true });
+    applyRange();   // automatic range = all visible objects, i.e. one scale for every region
+  } else {
+    scene.v.setLegend({ visible: hasScalars() });
+  }
+  if (!hadPatches) scene.v.fitView();
+  refreshTree();
+  emit('scene-boundary', meta);
+  return meta;
 }
 
 function hasScalars() {
@@ -147,14 +200,25 @@ export function removeByPrefix(prefix) {
 
 export async function loadSlice(p) {
   const st = scene.state;
-  const pkg = await withLoading(api.get('viz/slice', { case: S.case, time: st.time, field: st.field || '', comp: st.comp,
-    origin: p.origin.join(','), normal: p.normal.join(','), mode: p.mode || 'slice', smooth: st.smooth ? 1 : 0 }));
+  // p.regions: slice every region of a multi-region case (one plane through solid and fluid)
+  const regs = p.regions && p.regions.length ? p.regions : [p.region || ''];
+  const q = { case: S.case, time: st.time, field: st.field || '', comp: st.comp,
+    origin: p.origin.join(','), normal: p.normal.join(','), mode: p.mode || 'slice', smooth: st.smooth ? 1 : 0 };
+  const pkgs = await withLoading(Promise.all(regs.map(async (r) => {
+    try { return [r, await api.get('viz/slice', { ...q, region: r })]; } catch (e) {
+      if (regs.length === 1) throw e;
+      try { return [r, await api.get('viz/slice', { ...q, field: '', region: r })]; } catch { return [r, null]; }
+    }
+  })));
+  for (const id of scene.v.ids('slice')) scene.v.remove(id);
   scene.v.remove('slice');
-  const o = pkg.objects[0];
-  if (o) {
-    scene.v.addMesh('slice', { positions: o.positions, indices: o.indices, edges: o.edges, pointScalars: o.pointScalars,
-      cellScalars: o.cellScalars, color: [0.8, 0.82, 0.86], name: o.name, group: 'slice',
-      representation: p.showEdges ? 'surfaceEdges' : 'surface', colorBy: st.field ? 'auto' : 'solid' });
+  for (const [r, pkg] of pkgs) {
+    const o = pkg && pkg.objects[0];
+    if (!o) continue;
+    const id = regs.length > 1 ? `slice:${r}` : 'slice';
+    scene.v.addMesh(id, { positions: o.positions, indices: o.indices, edges: o.edges, pointScalars: o.pointScalars,
+      cellScalars: o.cellScalars, color: [0.8, 0.82, 0.86], name: regs.length > 1 ? `${r} · ${o.name}` : o.name, group: 'slice',
+      representation: p.showEdges ? 'surfaceEdges' : 'surface', colorBy: st.field && (o.pointScalars || o.cellScalars) ? 'auto' : 'solid' });
   }
   applyRange();
   refreshTree();
@@ -164,7 +228,7 @@ export async function loadSlice(p) {
 export async function loadGlyphs(p) {
   const st = scene.state;
   const pkg = await withLoading(api.get('viz/glyphs', { case: S.case, time: st.time, field: p.field || 'U',
-    origin: p.origin ? p.origin.join(',') : '', normal: p.normal ? p.normal.join(',') : '', max: p.max || 3000 }));
+    origin: p.origin ? p.origin.join(',') : '', normal: p.normal ? p.normal.join(',') : '', max: p.max || 3000, region: p.region || '' }));
   scene.v.remove('glyphs');
   const o = pkg.objects[0];
   if (p.origin && p.normal) {
@@ -185,7 +249,7 @@ export async function loadGlyphs(p) {
     scale: (pkg.meta.scale || 1) * 1.6 * (p.scale || 1), name: 'Vektörler', group: 'glyphs',
     color: document.documentElement.dataset.theme === 'light' ? [0.08, 0.08, 0.1] : [0.06, 0.06, 0.08] });
   // on a coloured slice, solid arrows read much better than colour-mapped ones
-  if (p.origin && scene.v.has('slice')) scene.v.setColorBy('glyphs', 'solid');
+  if (p.origin && scene.v.ids('slice').length) scene.v.setColorBy('glyphs', 'solid');
   refreshTree();
 }
 

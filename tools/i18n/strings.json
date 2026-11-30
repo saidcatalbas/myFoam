@@ -126,6 +126,20 @@
 ]
 },
 {
+"src": ": bu bölge türü için bilinmeyen malzeme '",
+"kind": "exact",
+"files": [
+"server/app.py"
+]
+},
+{
+"src": ": yeni",
+"kind": "exact",
+"files": [
+"server/app.py"
+]
+},
+{
 "src": "Alan yok",
 "kind": "exact",
 "files": [
@@ -161,6 +175,20 @@
 ]
 },
 {
+"src": "Betik bulunamadı:",
+"kind": "exact",
+"files": [
+"server/app.py"
+]
+},
+{
+"src": "Betik bulunamadı: {0}",
+"kind": "pattern",
+"files": [
+"server/app.py"
+]
+},
+{
 "src": "Bilinmeyen uç:",
 "kind": "exact",
 "files": [
@@ -183,6 +211,20 @@
 },
 {
 "src": "Bu klasör bir OpenFOAM vakası değil (system/ klasörü yok)",
+"kind": "exact",
+"files": [
+"server/app.py"
+]
+},
+{
+"src": "Bu vaka bir CHT çözücüsü kullanmıyor (chtMultiRegionSimpleFoam / chtMultiRegionFoam).",
+"kind": "exact",
+"files": [
+"server/app.py"
+]
+},
+{
+"src": "Bu vaka tek bölgeli. CHT için Yeni vaka → chtMultiRegion… şablonuyla bölgeli bir vaka oluşturun.",
 "kind": "exact",
 "files": [
 "server/app.py"
@@ -329,6 +371,14 @@
 "kind": "exact",
 "files": [
 "server/app.py"
+]
+},
+{
+"src": "Mesh bulunamadı",
+"kind": "exact",
+"files": [
+"server/app.py",
+"server/diagnose.py"
 ]
 },
 {
@@ -654,6 +704,13 @@
 ]
 },
 {
+"src": "[myFoam] {0}: yeni {1}; tamamlanan {2}",
+"kind": "pattern",
+"files": [
+"server/app.py"
+]
+},
+{
 "src": "adım yok",
 "kind": "exact",
 "files": [
@@ -718,6 +775,13 @@
 ]
 },
 {
+"src": "bölge mesh'i yok",
+"kind": "exact",
+"files": [
+"server/app.py"
+]
+},
+{
 "src": "case parametresi gerekli",
 "kind": "exact",
 "files": [
@@ -754,6 +818,13 @@
 },
 {
 "src": "dışında",
+"kind": "exact",
+"files": [
+"server/app.py"
+]
+},
+{
+"src": "eksik alan yok",
 "kind": "exact",
 "files": [
 "server/app.py"
@@ -798,7 +869,8 @@
 "src": "içinde",
 "kind": "exact",
 "files": [
-"server/app.py"
+"server/app.py",
+"server/cht.py"
 ]
 },
 {
@@ -914,6 +986,13 @@
 ]
 },
 {
+"src": "tamamlandı",
+"kind": "exact",
+"files": [
+"server/app.py"
+]
+},
+{
 "src": "tip keşfi / kayıt",
 "kind": "exact",
 "files": [
@@ -957,6 +1036,13 @@
 },
 {
 "src": "yeni ad gerekli",
+"kind": "exact",
+"files": [
+"server/app.py"
+]
+},
+{
+"src": "yeni,",
 "kind": "exact",
 "files": [
 "server/app.py"
@@ -1020,7 +1106,28 @@
 ]
 },
 {
+"src": "{0}: bu bölge türü için bilinmeyen malzeme '{1}'",
+"kind": "pattern",
+"files": [
+"server/app.py"
+]
+},
+{
+"src": "{0}: {1} yeni, {2} tamamlandı",
+"kind": "pattern",
+"files": [
+"server/app.py"
+]
+},
+{
 "src": "Çalışan iş var",
+"kind": "exact",
+"files": [
+"server/app.py"
+]
+},
+{
+"src": "Çok bölgeli (CHT) bir vaka tek bölgeli bir çözücüye çevrilemez; yeni bir vaka oluşturun.",
 "kind": "exact",
 "files": [
 "server/app.py"
@@ -2203,6 +2310,13 @@
 ]
 },
 {
+"src": "Alüminyum",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Aralıklılık γ",
 "kind": "exact",
 "files": [
@@ -2232,6 +2346,13 @@
 },
 {
 "src": "Açısal hız [rad/s]",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Bakır",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -2336,6 +2457,13 @@
 ]
 },
 {
+"src": "Beton",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Bi-eşlenik gradyan – asimetrik",
 "kind": "exact",
 "files": [
@@ -2413,6 +2541,13 @@
 ]
 },
 {
+"src": "Bölge arayüzü (ısıl bağlı)",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Bölgelere başlangıç değeri atar (system/setFieldsDict).",
 "kind": "exact",
 "files": [
@@ -2428,6 +2563,13 @@
 },
 {
 "src": "C++ kodu",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Cam",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -2693,6 +2835,13 @@
 ]
 },
 {
+"src": "Dış taşınım (h, T∞)",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Dış ısı akısı / güç / taşınım katsayısı (h, Ta) ile duvar sıcaklığı.",
 "kind": "exact",
 "files": [
@@ -2753,6 +2902,7 @@
 "kind": "exact",
 "files": [
 "server/catalog.py",
+"server/cht.py",
 "server/templates.py",
 "server/validate.py"
 ]
@@ -2773,6 +2923,13 @@
 },
 {
 "src": "Eşlenmiş yama",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "FR-4 (devre kartı)",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -3045,7 +3202,21 @@
 ]
 },
 {
+"src": "Isı akısı [W/m²] (pozitif: katıya giren)",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Isı iletimi / difüzyon denklemi (Laplace).",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Isı taşınım katsayısı [W/(m²·K)]",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -3129,6 +3300,13 @@
 ]
 },
 {
+"src": "Karbon çeliği",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Kartezyen bölme (n (nx ny nz))",
 "kind": "exact",
 "files": [
@@ -3151,6 +3329,20 @@
 },
 {
 "src": "Katı mekaniğinde yüzey çekme/basınç.",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Katı–akışkan eşlenik ısı transferi (CHT), geçici (ısınma/soğuma süreci).",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Katı–akışkan eşlenik ısı transferi (CHT), kararlı. Akışkan ve katı bölgeler birlikte çözülür.",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -3528,6 +3720,13 @@
 ]
 },
 {
+"src": "Ortam sıcaklığı [K]",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Ortogonal",
 "kind": "exact",
 "files": [
@@ -3564,6 +3763,13 @@
 },
 {
 "src": "Paralel sonuçları birleştirir.",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Paslanmaz çelik",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -3829,6 +4035,13 @@
 ]
 },
 {
+"src": "Sabit sıcaklık",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Serbest akış",
 "kind": "exact",
 "files": [
@@ -3872,6 +4085,13 @@
 },
 {
 "src": "Shih kuadratik doğrusal olmayan k-ε.",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Silisyum",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -4179,6 +4399,20 @@
 ]
 },
 {
+"src": "Temas katmanı kalınlığı [m] (boş = yok)",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Temas katmanı ısıl iletkenliği [W/(m·K)]",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Toplam basınç",
 "kind": "exact",
 "files": [
@@ -4404,6 +4638,13 @@
 ]
 },
 {
+"src": "Yalıtılmış (adyabatik)",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Yama değerleri (debi/ortalama)",
 "kind": "exact",
 "files": [
@@ -4503,6 +4744,13 @@
 },
 {
 "src": "Yüzey araçları",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Yüzey sıcaklığı [K]",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -4842,6 +5090,468 @@
 "kind": "exact",
 "files": [
 "server/catalog.py"
+]
+},
+{
+"src": "' (harf ile başlamalı; harf, rakam, _)",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "' bölge adı olarak kullanılamaz",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "' için",
+"kind": "exact",
+"files": [
+"server/cht.py",
+"server/diagnose.py"
+]
+},
+{
+"src": "'{0}' bölge adı olarak kullanılamaz",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": ". Genel mesh'teki hücre bölgeleri (cellZone) splitMeshRegions ile ayrı mesh'lere bölünmeli.",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": ": arayüz",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": ": başlangıç alanı eksik:",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": ": bilinmeyen akışkan '",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": ": bilinmeyen malzeme '",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": ": bölgesiz hücreler",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": ": nokta üç bileşenli olmalı (x y z)",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": ": tür 'fluid' ya da 'solid' olmalı",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "; bölgeler arası ısı geçişi için compressible::turbulentTemperatureRadCoupledMixed olmalı.",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Akışkan bölgeleri yerçekimi vektörünü constant/g dosyasından okur (kaldırma kuvveti istenmiyorsa (0 0 0) yazın).",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Bölge adı iki kez kullanılmış:",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Bölge adı iki kez kullanılmış: {0}",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Bölge bulunamadı:",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Bölge bulunamadı: {0}",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Bölge mesh'leri eski",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Bölge tanımı yok",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Bölgeler paneline git",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Coupled",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Eksik alan/koşulları oluştur",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "En az bir bölge gerekli",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Fizik paneline git",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Genel mesh bölgeler ayrıldıktan sonra yeniden oluşturulmuş; çözücü eski bölge mesh'lerini kullanır.",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Genel mesh, bölge mesh'lerinden yeni: bölgelere yeniden ayırın.",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Geçersiz bölge adı:",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Geçersiz bölge adı: '",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Geçersiz bölge adı: '{0}' (harf ile başlamalı; harf, rakam, _)",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Geçersiz bölge adı: {0}",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Mesh bölgelere ayrılmamış",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Mesh'te hücre bölgesi (cellZone) olmayan bölgeler:",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Okunamadı: {0}",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Phi",
+"kind": "exact",
+"files": [
+"server/cht.py",
+"server/diagnose.py",
+"server/templates.py",
+"server/validate.py"
+]
+},
+{
+"src": "Sözdizimi hatası:",
+"kind": "exact",
+"files": [
+"server/cht.py",
+"server/validate.py"
+]
+},
+{
+"src": "Sözdizimi hatası: {0}",
+"kind": "pattern",
+"files": [
+"server/cht.py",
+"server/validate.py"
+]
+},
+{
+"src": "T sınır koşulu",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "T sınır koşulu {0}; bölgeler arası ısı geçişi için compressible::turbulentTemperatureRadCoupledMixed olmalı.",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Tnbr",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "bir akışkan bölgesi değil",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "bölgesi çözülemez.",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "constant/g yok",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "constant/regionProperties yok ya da boş. CHT çözücüsü hangi bölgelerin akışkan, hangilerinin katı olduğunu bu dosyadan okur.",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "mesh yok (splitMeshRegions çalıştırılmadı)",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "sınır koşulu yok",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "yaması tanımlı değil.",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "yok.",
+"kind": "exact",
+"files": [
+"server/cht.py",
+"server/validate.py"
+]
+},
+{
+"src": "{0} bir akışkan bölgesi değil",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0} içinde {1} yaması tanımlı değil.",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0} olmadan {1} bölgesi çözülemez.",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0} yok.",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0}: '{1}' için {2} sınır koşulu yok",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0}: arayüz {1} ısıl olarak bağlı değil",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0}: başlangıç alanı eksik: {1}",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0}: bilinmeyen akışkan '{1}'",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0}: bilinmeyen malzeme '{1}'",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0}: bölgesiz hücreler",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0}: nokta üç bileşenli olmalı (x y z)",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0}: tür 'fluid' ya da 'solid' olmalı",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "{0}: {1} yok",
+"kind": "pattern",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Önce genel mesh'i oluşturun (blockMesh / snappyHexMesh), sonra bölgelere ayırın.",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "ısıl olarak bağlı değil",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Şu bölgelerin mesh'i yok:",
+"kind": "exact",
+"files": [
+"server/cht.py"
+]
+},
+{
+"src": "Şu bölgelerin mesh'i yok: {0}. Genel mesh'teki hücre bölgeleri (cellZone) splitMeshRegions ile ayrı mesh'lere bölünmeli.",
+"kind": "pattern",
+"files": [
+"server/cht.py"
 ]
 },
 {
@@ -5940,13 +6650,6 @@
 ]
 },
 {
-"src": "' için",
-"kind": "exact",
-"files": [
-"server/diagnose.py"
-]
-},
-{
 "src": "' için gevşetme katsayısını 0.5-0.7'ye düşürün",
 "kind": "exact",
 "files": [
@@ -6600,6 +7303,13 @@
 ]
 },
 {
+"src": "Bölge alanlarını tamamla (arayüzler ısıl bağlı)",
+"kind": "exact",
+"files": [
+"server/diagnose.py"
+]
+},
+{
 "src": "Courant sayısı yüksek (maks",
 "kind": "exact",
 "files": [
@@ -6856,13 +7566,6 @@
 ]
 },
 {
-"src": "Mesh bulunamadı",
-"kind": "exact",
-"files": [
-"server/diagnose.py"
-]
-},
-{
 "src": "Mesh geçersiz: negatif hacimli hücreler var. Mesh yeniden oluşturulmalı (blockMesh köşe sırası, snappy kalite ayarları).",
 "kind": "exact",
 "files": [
@@ -6959,15 +7662,6 @@
 "kind": "exact",
 "files": [
 "server/diagnose.py"
-]
-},
-{
-"src": "Phi",
-"kind": "exact",
-"files": [
-"server/diagnose.py",
-"server/templates.py",
-"server/validate.py"
 ]
 },
 {
@@ -10541,20 +11235,6 @@
 ]
 },
 {
-"src": "Sözdizimi hatası:",
-"kind": "exact",
-"files": [
-"server/validate.py"
-]
-},
-{
-"src": "Sözdizimi hatası: {0}",
-"kind": "pattern",
-"files": [
-"server/validate.py"
-]
-},
-{
 "src": "Sözdizimi hatası: {0}/{1}",
 "kind": "pattern",
 "files": [
@@ -11018,13 +11698,6 @@
 },
 {
 "src": "wallDist eksik",
-"kind": "exact",
-"files": [
-"server/validate.py"
-]
-},
-{
-"src": "yok.",
 "kind": "exact",
 "files": [
 "server/validate.py"
@@ -12204,6 +12877,7 @@
 "files": [
 "web/js/blcalc.js",
 "web/js/panels/case.js",
+"web/js/panels/regions.js",
 "web/js/panels/zones.js"
 ]
 },
@@ -12783,7 +13457,8 @@
 "web/js/coded.js",
 "web/js/main.js",
 "web/js/panels/dev.js",
-"web/js/panels/physics.js"
+"web/js/panels/physics.js",
+"web/js/panels/regions.js"
 ]
 },
 {
@@ -13228,6 +13903,13 @@
 ]
 },
 {
+"src": "Bölge:",
+"kind": "exact",
+"files": [
+"web/js/main.js"
+]
+},
+{
 "src": "Bölgeler & İşlemler",
 "kind": "exact",
 "files": [
@@ -13266,6 +13948,13 @@
 {
 "src": "Durduruldu: {0}",
 "kind": "pattern",
+"files": [
+"web/js/main.js"
+]
+},
+{
+"src": "Etkin bölge: Fizik, Sınır Koşulları, Başlangıç, Şemalar ve Çözüm Ayarları bu bölgenin dosyalarını gösterir",
+"kind": "exact",
 "files": [
 "web/js/main.js"
 ]
@@ -13383,6 +14072,7 @@
 "web/js/main.js",
 "web/js/panels/case.js",
 "web/js/panels/diagnostics.js",
+"web/js/panels/regions.js",
 "web/js/panels/results.js",
 "server/logparse.py"
 ]
@@ -13578,6 +14268,21 @@
 ]
 },
 {
+"src": "akışkan",
+"kind": "exact",
+"files": [
+"web/js/main.js",
+"web/js/panels/boundary.js",
+"web/js/panels/case.js",
+"web/js/panels/initial.js",
+"web/js/panels/physics.js",
+"web/js/panels/regions.js",
+"web/js/panels/results.js",
+"web/js/panels/schemes.js",
+"web/js/panels/solution.js"
+]
+},
+{
 "src": "hücre",
 "kind": "exact",
 "files": [
@@ -13598,6 +14303,21 @@
 "kind": "exact",
 "files": [
 "web/js/main.js"
+]
+},
+{
+"src": "katı",
+"kind": "exact",
+"files": [
+"web/js/main.js",
+"web/js/panels/boundary.js",
+"web/js/panels/case.js",
+"web/js/panels/initial.js",
+"web/js/panels/physics.js",
+"web/js/panels/regions.js",
+"web/js/panels/results.js",
+"web/js/panels/schemes.js",
+"web/js/panels/solution.js"
 ]
 },
 {
@@ -13648,6 +14368,13 @@
 ]
 },
 {
+"src": "· mesh yok",
+"kind": "exact",
+"files": [
+"web/js/main.js"
+]
+},
+{
 "src": "Çalıştır",
 "kind": "exact",
 "files": [
@@ -13661,6 +14388,13 @@
 },
 {
 "src": "Çalışıyor…",
+"kind": "exact",
+"files": [
+"web/js/main.js"
+]
+},
+{
+"src": "Çok Bölge (CHT)",
 "kind": "exact",
 "files": [
 "web/js/main.js"
@@ -13742,6 +14476,13 @@
 ]
 },
 {
+"src": "'{0}' bölgesinin mesh'i yok. Çok Bölge panelinde \"Bölgelere ayır\" çalıştırın.",
+"kind": "pattern",
+"files": [
+"web/js/panels/boundary.js"
+]
+},
+{
 "src": "'{0}' yamasının mesh tipi '{1}' → '{2}' yapılsın mı? (constant/polyMesh/boundary değişir)",
 "kind": "pattern",
 "files": [
@@ -13763,6 +14504,13 @@
 ]
 },
 {
+"src": ") ısıl olarak bağlıdır.",
+"kind": "exact",
+"files": [
+"web/js/panels/boundary.js"
+]
+},
+{
 "src": "+ parametre",
 "kind": "exact",
 "files": [
@@ -13778,7 +14526,28 @@
 ]
 },
 {
+"src": "Alanları oluştur",
+"kind": "exact",
+"files": [
+"web/js/panels/boundary.js"
+]
+},
+{
+"src": "Başka bölgenin sınır koşulları için üst çubuktaki \"Bölge\" seçimini değiştirin. Bölgeler arası yamalar (",
+"kind": "exact",
+"files": [
+"web/js/panels/boundary.js"
+]
+},
+{
 "src": "Başlangıç alanları 0.orig içinde düzenleniyor. Çalıştırmadan önce 0.orig → 0 kopyalanmalı (Çalıştır panelinde otomatik önerilir).",
+"kind": "exact",
+"files": [
+"web/js/panels/boundary.js"
+]
+},
+{
+"src": "Bu bölgede başlangıç alanı yok.",
 "kind": "exact",
 "files": [
 "web/js/panels/boundary.js"
@@ -13801,6 +14570,13 @@
 {
 "src": "Bu yama için koşul tanımlı değil — yukarıdan tip seçin ya da rol uygulayın.",
 "kind": "exact",
+"files": [
+"web/js/panels/boundary.js"
+]
+},
+{
+"src": "Bölge: {0} ({1}).",
+"kind": "pattern",
 "files": [
 "web/js/panels/boundary.js"
 ]
@@ -13859,6 +14635,7 @@
 "kind": "exact",
 "files": [
 "web/js/panels/boundary.js",
+"web/js/panels/regions.js",
 "web/js/panels/zones.js"
 ]
 },
@@ -14037,6 +14814,13 @@
 {
 "src": "{0}: {1} → {2} alan güncellendi",
 "kind": "pattern",
+"files": [
+"web/js/panels/boundary.js"
+]
+},
+{
+"src": "Çok Bölge paneline git",
+"kind": "exact",
 "files": [
 "web/js/panels/boundary.js"
 ]
@@ -14398,7 +15182,9 @@
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js",
+"web/js/panels/case.js",
 "web/js/panels/geometry.js",
+"web/js/panels/regions.js",
 "web/js/panels/zones.js"
 ]
 },
@@ -15244,6 +16030,8 @@
 "files": [
 "web/js/panels/cad.js",
 "web/js/panels/control.js",
+"web/js/panels/regions.js",
+"web/js/panels/results.js",
 "web/js/panels/zones.js"
 ]
 },
@@ -15838,7 +16626,21 @@
 ]
 },
 {
+"src": "Akış modeli",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
 "src": "Akış rejimi",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "Akış rejimi (akışkan bölgeler)",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -15862,7 +16664,8 @@
 "src": "Aç",
 "kind": "exact",
 "files": [
-"web/js/panels/case.js"
+"web/js/panels/case.js",
+"web/js/panels/physics.js"
 ]
 },
 {
@@ -15895,6 +16698,13 @@
 },
 {
 "src": "Bu çözücü laminer/türbülanssız çalışır.",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "Doğal taşınım varsa mesh'in \"yukarı\" yönüne göre seçin; yalnız zorlanmış taşınımda etkisi küçüktür.",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -15941,6 +16751,48 @@
 "files": [
 "web/js/panels/case.js",
 "web/js/panels/mesh.js"
+]
+},
+{
+"src": "Hızlı kurulum: dikdörtgen bir kanal (x yönünde giriş/çıkış) ve içinde kutu biçimli katı bölgeler. Karmaşık geometride bunu kapatıp CAD/STL + snappyHexMesh kullanın; her bölgeye \"Çok Bölge\" panelinden bir nokta verin.",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "Kanal maks köşe",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "Kanal mesh'i + katı bloklar (blockMesh + topoSet)",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "Kanal min köşe",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "Katı",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "Katı–akışkan eşlenik ısı transferi: her bölge (akışkan ya da katı) kendi mesh'i ve alanlarıyla çözülür; bölgelerin değdiği yüzeylerde sıcaklık ve ısı akısı süreklidir. Vaka oluşunca \"Çok Bölge\" paneli açılır.",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
 ]
 },
 {
@@ -16029,6 +16881,13 @@
 ]
 },
 {
+"src": "Sütunlar: ad · tür · malzeme · ısı üretimi [W] (yalnız katı). İlk akışkan bölge, hiçbir hücre bölgesine girmeyen hücreleri alır.",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
 "src": "Taşı",
 "kind": "exact",
 "files": [
@@ -16051,7 +16910,7 @@
 ]
 },
 {
-"src": "Tutorial kopyalandıktan sonra çoğu zaman bir \"Allrun\" betiği adımlarını takip etmek gerekir (ör. 0.orig → 0 kopyalama, surfaceFeatureExtract, blockMesh, snappyHexMesh). Çalıştır panelinde bu adımlar otomatik önerilir.",
+"src": "Tutorial kopyalandıktan sonra çoğu zaman bir \"Allrun\" betiği adımlarını takip etmek gerekir (ör. 0.orig → 0 kopyalama, surfaceFeatureExtract, blockMesh, snappyHexMesh). Çalıştır panelinde bu adımlar otomatik önerilir; tutorial'ın kendi Allrun.pre betiği varsa (ör. çok bölgeli CHT örnekleri) ilk adım olarak o önerilir.",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -16162,7 +17021,8 @@
 "src": "Yeni vaka",
 "kind": "exact",
 "files": [
-"web/js/panels/case.js"
+"web/js/panels/case.js",
+"web/js/panels/regions.js"
 ]
 },
 {
@@ -16182,6 +17042,20 @@
 "web/js/panels/files.js",
 "web/js/panels/geometry.js",
 "web/js/panels/plots.js"
+]
+},
+{
+"src": "Yerçekimi",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "Yok (kaldırma kuvveti yok)",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
 ]
 },
 {
@@ -16221,6 +17095,13 @@
 ]
 },
 {
+"src": "maks (x y z)",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
 "src": "mesh yok",
 "kind": "exact",
 "files": [
@@ -16244,6 +17125,13 @@
 {
 "src": "vaka adı (ör. kanat_profil)",
 "kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "{0} bloğu:",
+"kind": "pattern",
 "files": [
 "web/js/panels/case.js"
 ]
@@ -16322,6 +17210,20 @@
 },
 {
 "src": "Şema önayarı",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "−y yönünde (0 −9.81 0)",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "−z yönünde (0 0 −9.81)",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -17058,7 +17960,8 @@
 "src": "Sınır koşulu",
 "kind": "exact",
 "files": [
-"web/js/panels/dev.js"
+"web/js/panels/dev.js",
+"web/js/panels/regions.js"
 ]
 },
 {
@@ -17615,6 +18518,7 @@
 "kind": "exact",
 "files": [
 "web/js/panels/diagnostics.js",
+"server/cht.py",
 "server/validate.py"
 ]
 },
@@ -18625,7 +19529,8 @@
 "src": "Okunamadı:",
 "kind": "exact",
 "files": [
-"web/js/panels/geometry.js"
+"web/js/panels/geometry.js",
+"server/cht.py"
 ]
 },
 {
@@ -18951,8 +19856,22 @@
 ]
 },
 {
+"src": "Bu bölgenin alanları yok: önce Çok Bölge panelinde mesh'i bölgelere ayırın.",
+"kind": "exact",
+"files": [
+"web/js/panels/initial.js"
+]
+},
+{
 "src": "Bölge ekle",
 "kind": "exact",
+"files": [
+"web/js/panels/initial.js"
+]
+},
+{
+"src": "Bölge: {0} ({1}) — değerler {2}/{3}/ içindeki alanlara yazılır. Diğer bölgeler için üst çubuktaki \"Bölge\" seçimini değiştirin.",
+"kind": "pattern",
 "files": [
 "web/js/panels/initial.js"
 ]
@@ -19116,6 +20035,14 @@
 "kind": "exact",
 "files": [
 "web/js/panels/initial.js"
+]
+},
+{
+"src": "Çok Bölge",
+"kind": "exact",
+"files": [
+"web/js/panels/initial.js",
+"web/js/panels/physics.js"
 ]
 },
 {
@@ -19363,6 +20290,13 @@
 },
 {
 "src": "süre: {0} s (inceltme {1}, snap {2}, katman {3})",
+"kind": "pattern",
+"files": [
+"web/js/panels/mesh-diag-ui.js"
+]
+},
+{
+"src": "{0} milyon",
 "kind": "pattern",
 "files": [
 "web/js/panels/mesh-diag-ui.js"
@@ -21524,6 +22458,13 @@
 ]
 },
 {
+"src": ". Bölge listesi, malzeme ön ayarları ve ısı kaynakları:",
+"kind": "exact",
+"files": [
+"web/js/panels/physics.js"
+]
+},
+{
 "src": "Boussinesq",
 "kind": "exact",
 "files": [
@@ -21541,6 +22482,13 @@
 {
 "src": "Bu çözücü için ayrıntılı şablon yok; tüm ayarlar sözlük panellerinden ve Dosyalar'dan düzenlenebilir.",
 "kind": "exact",
+"files": [
+"web/js/panels/physics.js"
+]
+},
+{
+"src": "Bölge: {0} ({1}). Aşağıdaki ayarlar bu bölgenin dosyalarına yazılır",
+"kind": "pattern",
 "files": [
 "web/js/panels/physics.js"
 ]
@@ -21638,14 +22586,29 @@
 ]
 },
 {
-"src": "Hesapla",
+"src": "Hazır malzeme (k, Cp ve ρ değerlerini yazar):",
 "kind": "exact",
 "files": [
 "web/js/panels/physics.js"
 ]
 },
 {
+"src": "Hesapla",
+"kind": "exact",
+"files": [
+"web/js/panels/physics.js",
+"web/js/panels/results.js"
+]
+},
+{
 "src": "Isıl genleşme β",
+"kind": "exact",
+"files": [
+"web/js/panels/physics.js"
+]
+},
+{
+"src": "Isıl iletkenlik k",
 "kind": "exact",
 "files": [
 "web/js/panels/physics.js"
@@ -21667,6 +22630,20 @@
 },
 {
 "src": "Kararlı",
+"kind": "exact",
+"files": [
+"web/js/panels/physics.js"
+]
+},
+{
+"src": "Kararlı çözümde yalnızca k sonucu etkiler; Cp ve ρ geçici (chtMultiRegionFoam) çözümde ısınma hızını belirler.",
+"kind": "exact",
+"files": [
+"web/js/panels/physics.js"
+]
+},
+{
+"src": "Katı malzeme",
 "kind": "exact",
 "files": [
 "web/js/panels/physics.js"
@@ -21791,6 +22768,13 @@
 ]
 },
 {
+"src": "Taşınım modeli {0}: değerleri Dosyalar panelinden düzenleyin.",
+"kind": "pattern",
+"files": [
+"web/js/panels/physics.js"
+]
+},
+{
 "src": "Taşınım özellikleri (transportProperties)",
 "kind": "exact",
 "files": [
@@ -21842,6 +22826,13 @@
 },
 {
 "src": "Yerçekimi (constant/g)",
+"kind": "exact",
+"files": [
+"web/js/panels/physics.js"
+]
+},
+{
+"src": "Yoğunluk ρ",
 "kind": "exact",
 "files": [
 "web/js/panels/physics.js"
@@ -21919,6 +22910,13 @@
 },
 {
 "src": "Çözücü seç",
+"kind": "exact",
+"files": [
+"web/js/panels/physics.js"
+]
+},
+{
+"src": "Özgül ısı Cp",
 "kind": "exact",
 "files": [
 "web/js/panels/physics.js"
@@ -22080,6 +23078,372 @@
 ]
 },
 {
+"src": "(2) snappyHexMesh ile her bölgeye aşağıdaki \"Snappy bölge noktaları\"ndan bir nokta vermek, (3) zone'lu bir mesh içe aktarmak (Fluent, STAR…).",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "(bir akışkan bölgeye atanmalı)",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "(yok — her hücre bir zone'da)",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "({0} dosya)",
+"kind": "pattern",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Akışkan bölge",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Başlangıç, Şemalar ve Çözüm Ayarları panellerinin hangi bölgeyi gösterdiğini belirler.",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Bu vaka tek bölgeli. Katı–akışkan ısı transferi için Vaka → Yeni vaka → chtMultiRegionSimpleFoam / chtMultiRegionFoam şablonuyla bölgeli bir vaka oluşturun.",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Bölge arayüzleri",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Bölge mesh'lerine göre 0/<bölge>/ alanlarını oluşturur/tamamlar (mevcut koşullar korunur)",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Bölge özeti",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Bölgede düzgün dağılmış toplam ısı üretimi (fvOptions)",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Bölgeler birbirine değmiyor (arayüz yaması yok).",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Bölgeler kaydedildi{0}",
+"kind": "pattern",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Bölgelere ayır",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js",
+"server/cht.py"
+]
+},
+{
+"src": "Bölgeyi listeden çıkar (dosyaları silinmez)",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Eksik alanları oluştur",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Genel mesh yok. Önce blockMesh / snappyHexMesh ile mesh oluşturun.",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Genel mesh'te hücre bölgesi (cellZone) yok.",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Genel mesh'teki hücre bölgeleri",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Hiçbir hücre bölgesine (cellZone) girmeyen hücreler bu akışkan bölgeye katılır (ör. kanal içindeki hava).",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Hücre bölgesi oluşturmanın yolları: (1) blockMesh + \"Bölgeler & İşlemler\" panelinde kutu/silindir seçip cellZone yapmak,",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Isı [W]",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Katı bölge",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Katı–akışkan eşlenik ısı transferinde her bölgenin kendi mesh'i, alanları ve ayarları vardır. Akış: genel mesh'i oluşturun →",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Malzeme",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Mesh bölgelere ayrıldı; arayüzler ısıl olarak bağlandı",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Mesh oluştur ve bölgelere ayır",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Mesh oluşturuldu ve bölgelere ayrıldı. Sıradaki adım: sınır koşulları.",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Mesh ve bölgelere ayırma",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Noktaları kaydet",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Seç",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Snappy bölge noktaları",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Temas direnci (ör. termal macun, oksit tabakası) için arayüz yamasında katman kalınlığı ve iletkenliği girin.",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Yeniden bölgelere ayır",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js",
+"server/cht.py"
+]
+},
+{
+"src": "Zone'suz hücre: {0}{1}",
+"kind": "pattern",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Zone'suz hücreler →",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "akışkan ekle",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "ayrıldı",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "blockMesh → topoSet (katı bloklar) → bölgelere ayır → bölge alanları",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "bölge",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "bölgelere ayır",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "her bölge bir hücre bölgesi (cellZone) olsun → \"Bölgelere ayır\" → sınır koşulları. Üst çubuktaki \"Bölge\" seçimi Fizik, Sınır Koşulları,",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "kalan hücreler",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "katı ekle",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "mesh + bölgeler",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "snappyHexMesh her noktadan ulaşılabilen hücreleri o bölgenin zone'una koyar (locationsInMesh). Nokta, bölgenin içinde ve bir hücre yüzeyinin üstünde olmamalı. Kaydedince snappyHexMeshDict güncellenir; Mesh panelindeki sihirbaz da bu noktaları kullanır.",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "topoSet (zone'suz hücreler) → splitMeshRegions -cellZonesOnly → bölge alanları",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "x y z (boş = yok)",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "zone yok",
+"kind": "exact",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "{0} yama · alanlar: {1}{2}",
+"kind": "pattern",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "{0} · {1}_to_{2} — sıcaklık ve ısı akısı sürekli (turbulentTemperatureRadCoupledMixed)",
+"kind": "pattern",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "· ısı kaynağı {0} W",
+"kind": "pattern",
+"files": [
+"web/js/panels/regions.js"
+]
+},
+{
 "src": "3B görünümde hiçbir şey gösterme",
 "kind": "exact",
 "files": [
@@ -22167,6 +23531,20 @@
 ]
 },
 {
+"src": "Bölge",
+"kind": "exact",
+"files": [
+"web/js/panels/results.js"
+]
+},
+{
+"src": "Bölge sıcaklık özeti",
+"kind": "exact",
+"files": [
+"web/js/panels/results.js"
+]
+},
+{
 "src": "Değerini görmek istediğiniz noktaya tıklayın",
 "kind": "exact",
 "files": [
@@ -22245,6 +23623,13 @@
 },
 {
 "src": "Kapalıysa tüm hacimden rastgele örneklenir.",
+"kind": "exact",
+"files": [
+"web/js/panels/results.js"
+]
+},
+{
+"src": "Katı–akışkan vakasında her bölgenin ayrı mesh'i var. \"Tüm bölgeler\" sıcaklığı katı ve akışkan boyunca tek ölçekle gösterir.",
 "kind": "exact",
 "files": [
 "web/js/panels/results.js"
@@ -22402,6 +23787,20 @@
 ]
 },
 {
+"src": "T maks [K]",
+"kind": "exact",
+"files": [
+"web/js/panels/results.js"
+]
+},
+{
+"src": "T ort. [K]",
+"kind": "exact",
+"files": [
+"web/js/panels/results.js"
+]
+},
+{
 "src": "Tamamlandı — yeni alanlar alan listesinde",
 "kind": "exact",
 "files": [
@@ -22434,6 +23833,13 @@
 },
 {
 "src": "Toplam debi",
+"kind": "exact",
+"files": [
+"web/js/panels/results.js"
+]
+},
+{
+"src": "Tüm bölgeler (ortak renk ölçeği)",
 "kind": "exact",
 "files": [
 "web/js/panels/results.js"
@@ -22512,6 +23918,13 @@
 ]
 },
 {
+"src": "maks {0} = {1} ({2})",
+"kind": "pattern",
+"files": [
+"web/js/panels/results.js"
+]
+},
+{
 "src": "mesafe [m]",
 "kind": "exact",
 "files": [
@@ -22533,6 +23946,13 @@
 ]
 },
 {
+"src": "t = {0}. Ortalama, hücre değerlerinin ağırlıksız ortalamasıdır. Yüzeylerden geçen ısı için postProcess fonksiyonu \"wallHeatFlux\" kullanılabilir (seçili bölgede çalışır).",
+"kind": "pattern",
+"files": [
+"web/js/panels/results.js"
+]
+},
+{
 "src": "var(--info)",
 "kind": "exact",
 "files": [
@@ -22541,6 +23961,13 @@
 },
 {
 "src": "{0} (merkez uzaklığı {1} m)",
+"kind": "pattern",
+"files": [
+"web/js/panels/results.js"
+]
+},
+{
+"src": "{0} hiçbir bölgede yok",
 "kind": "pattern",
 "files": [
 "web/js/panels/results.js"
@@ -22625,6 +24052,13 @@
 },
 {
 "src": "Adım seçilmedi",
+"kind": "exact",
+"files": [
+"web/js/panels/run.js"
+]
+},
+{
+"src": "Allrun.pre — tutorial hazırlık betiği (mesh, bölgeler, koşullar)",
 "kind": "exact",
 "files": [
 "web/js/panels/run.js"
@@ -22736,6 +24170,14 @@
 ]
 },
 {
+"src": "bölge alanları ve arayüz koşulları",
+"kind": "exact",
+"files": [
+"web/js/panels/run.js",
+"server/cht.py"
+]
+},
+{
 "src": "controlDict'e göre",
 "kind": "exact",
 "files": [
@@ -22776,6 +24218,13 @@
 "files": [
 "web/js/panels/run.js",
 "server/diagnose.py"
+]
+},
+{
+"src": "topoSet (zone'suz hücreler → akışkan bölge)",
+"kind": "exact",
+"files": [
+"web/js/panels/run.js"
 ]
 },
 {
@@ -22902,6 +24351,13 @@
 "kind": "exact",
 "files": [
 "web/js/panels/run.js"
+]
+},
+{
+"src": "Bölge: {0} ({1}) — system/{2}/fvSchemes. Diğer bölgeler için üst çubuktaki \"Bölge\" seçimini değiştirin.",
+"kind": "pattern",
+"files": [
+"web/js/panels/schemes.js"
 ]
 },
 {
@@ -23043,6 +24499,7 @@
 "files": [
 "web/js/panels/schemes.js",
 "web/js/panels/solution.js",
+"server/cht.py",
 "server/validate.py"
 ]
 },
@@ -23070,6 +24527,13 @@
 {
 "src": "Alan/denklem adı veya regex (ör. U, p, \".*\")",
 "kind": "exact",
+"files": [
+"web/js/panels/solution.js"
+]
+},
+{
+"src": "Bölge: {0} ({1}) — system/{2}/fvSolution. Diğer bölgeler için üst çubuktaki \"Bölge\" seçimini değiştirin.",
+"kind": "pattern",
 "files": [
 "web/js/panels/solution.js"
 ]
@@ -24683,6 +26147,7 @@
 "files": [
 "web/js/scene.js",
 "web/js/panels/boundary.js",
+"web/js/panels/case.js",
 "web/js/panels/control.js",
 "web/js/panels/initial.js",
 "web/js/panels/mesh.js",

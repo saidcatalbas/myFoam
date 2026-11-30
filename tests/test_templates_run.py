@@ -93,8 +93,8 @@ def main():
     sel = [a for a in sys.argv[1:] if not a.startswith("--")]
     combos = []
     for name, s in C.SOLVERS.items():
-        if s.get("template") is False:
-            continue
+        if s.get("template") is False or s.get("multiRegion"):
+            continue          # multi-region (CHT) templates need regions: tests/test_cht.py covers them
         if sel and name not in sel:
             continue
         if s.get("turb"):

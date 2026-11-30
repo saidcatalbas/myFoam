@@ -56,6 +56,9 @@ def validate(case, mesh_cache):
     s = C.SOLVERS.get(app, {})
     fam = s.get("family", "other")
     steady = s.get("steady")
+    if fam == "cht":
+        import cht   # multi-region: fields, BCs and numerics live per region
+        return out + cht.validate(case)
 
     # ---- syntax of main dicts
     docs = {}

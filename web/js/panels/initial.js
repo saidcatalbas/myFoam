@@ -1,6 +1,6 @@
 // Başlangıç koşulları paneli
 import { api } from '../api.js';
-import { S, loadDict, invalidateDicts, setDict, dictOps, runSteps, waitJob, refreshSummary, getIn, scope, solvedFields } from '../store.js';
+import { S, loadDict, invalidateDicts, setDict, dictOps, runSteps, waitJob, refreshSummary, getIn, scope, solvedFields, R, isMultiRegion, regionInfo, regionKind } from '../store.js';
 import { h, btn, icon, iconBtn, section, toast, row, select, input, vecInput, clear, confirmDialog, fmt, empty, toggle } from '../ui.js';
 import { uniformInput, fieldIsVector } from '../forms.js';
 import { addBoxOutline, scene } from '../scene.js';
@@ -18,13 +18,21 @@ function zeroDir() {
 export default async function render(root) {
   const sc = scope();
   const zdir = zeroDir();
-  const fields = solvedFields(S.summary.fields0 || []).map((f) => f.name);
+  const multi = isMultiRegion();
+  const fields = solvedFields((multi ? (regionInfo() || {}).fields0 : S.summary.fields0) || []).map((f) => f.name);
+  if (multi) {
+    root.appendChild(h('div.info-box', `Bölge: ${S.region} (${regionKind() === 'solid' ? 'katı' : 'akışkan'}) — değerler ${zdir}/${S.region}/ içindeki alanlara yazılır. Diğer bölgeler için üst çubuktaki "Bölge" seçimini değiştirin.`));
+    if (!fields.length) {
+      root.appendChild(empty('Bu bölgenin alanları yok: önce Çok Bölge panelinde mesh\'i bölgelere ayırın.', 'layers', btn('Çok Bölge', () => navigate('regions'), { small: true })));
+      return () => sc.dispose();
+    }
+  }
   if (!fields.length) {
     root.appendChild(empty('Başlangıç alanı yok. Fizik panelinden çözücü şablonunu uygulayın.', 'drop', btn('Fizik', () => navigate('physics'), { small: true })));
     return;
   }
   // ---- internal fields
-  const isec = section(`İç alan değerleri (${zdir}/ internalField)`, {});
+  const isec = section(`İç alan değerleri (${multi ? `${zdir}/${S.region}` : zdir}/ internalField)`, {});
   for (const f of fields) {
     const d = await loadDict(`${zdir}/${f}`, true);
     const v = d.data ? d.data.internalField : '';
@@ -35,8 +43,8 @@ export default async function render(root) {
     fi ? `${fi.label} [${fi.unit}]` : null, { focus: `${zdir}/${f}:internalField` }));
   }
   root.appendChild(isec);
-  root.appendChild(turbCalc(zdir, fields));
-  root.appendChild(await setFieldsSection());
+  if (regionKind() !== 'solid') root.appendChild(turbCalc(zdir, fields));
+  if (!multi) root.appendChild(await setFieldsSection());
   root.appendChild(initSection(zdir));
   return () => sc.dispose();
 }
@@ -59,7 +67,7 @@ function turbCalc(zdir, fields) {
   const dhNote = h('div.muted', dhText);
   const fromDh = async () => {
     try {
-      const r = await api.get('calc/hydraulic', { case: S.case });
+      const r = await api.get('calc/hydraulic', { case: S.case, ...R() });
       if (!r.found) { toast('Giriş yaması bulunamadı', 'warn'); return; }
       st.L = dhL = +r.L.toPrecision(3);
       dhText = dhNote.textContent = `${r.patch}: D_h ≈ ${+r.Dh.toPrecision(3)} m (${r.shape}) → ℓ = 0.07·D_h = ${st.L} m`;

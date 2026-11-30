@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import threading
 
 HOME = os.path.expanduser("~")
@@ -183,6 +184,9 @@ def _win_env(bashrc):
     if tools and os.path.isfile(os.path.join(tools, "usr", "bin", "bash.exe")):
         env["MYFOAM_BASH"] = os.path.join(tools, "usr", "bin", "bash.exe")
         env["MYFOAM_RUNSH"] = os.path.join(tools, "myfoam-run.sh")
+        # myfoam-run.sh routes tutorial changeDictionary calls through server/tutorialfix.py (regex workaround)
+        env["MYFOAM_PYTHON"] = sys.executable
+        env["MYFOAM_SERVER"] = os.path.dirname(os.path.abspath(__file__))
     else:
         tools = ""
     sys_path = [p for p in os.environ.get("PATH", "").split(os.pathsep) if p]

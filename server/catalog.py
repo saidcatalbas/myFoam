@@ -64,6 +64,10 @@ SOLVERS = {
                               desc="Kaldırma kuvvetli, sıkıştırılabilir, kararlı ısı transferi (HVAC, soğutma)."),
     "buoyantPimpleFoam": dict(cat="Isı transferi", family="buoy", steady=False, algo="PIMPLE", turb=True,
                               desc="Kaldırma kuvvetli, sıkıştırılabilir, geçici ısı transferi."),
+    "chtMultiRegionSimpleFoam": dict(cat="Isı transferi", family="cht", steady=True, algo="SIMPLE", turb=True, multiRegion=True,
+                                     desc="Katı–akışkan eşlenik ısı transferi (CHT), kararlı. Akışkan ve katı bölgeler birlikte çözülür."),
+    "chtMultiRegionFoam": dict(cat="Isı transferi", family="cht", steady=False, algo="PIMPLE", turb=True, multiRegion=True,
+                               desc="Katı–akışkan eşlenik ısı transferi (CHT), geçici (ısınma/soğuma süreci)."),
     "buoyantBoussinesqSimpleFoam": dict(cat="Isı transferi", family="boussinesq", steady=True, algo="SIMPLE", turb=True,
                                         desc="Boussinesq yaklaşımı ile kararlı doğal taşınım."),
     "buoyantBoussinesqPimpleFoam": dict(cat="Isı transferi", family="boussinesq", steady=False, algo="PIMPLE", turb=True,
@@ -403,7 +407,32 @@ ROLES = {
     "empty": {"label": "Boş (2B ön/arka)", "icon": "▢", "patchType": "empty", "params": []},
     "wedge": {"label": "Kama (eksenel simetri)", "icon": "◿", "patchType": "wedge", "params": []},
     "outflow": {"label": "Serbest çıkış (zeroGradient)", "icon": "↦", "patchType": "patch", "params": []},
+    # --- multi-region (CHT). scope: "cht" = any region of a multi-region case, "solid" = solid regions only
+    "chtInterface": {"label": "Bölge arayüzü (ısıl bağlı)", "icon": "⇄", "patchType": None, "scope": "cht",
+                     "params": [["thicknessLayers", "scalar", "", "Temas katmanı kalınlığı [m] (boş = yok)"],
+                                ["kappaLayers", "scalar", "", "Temas katmanı ısıl iletkenliği [W/(m·K)]"]]},
+    "solidAdiabatic": {"label": "Yalıtılmış (adyabatik)", "icon": "▥", "patchType": "wall", "scope": "solid", "params": []},
+    "solidFixedT": {"label": "Sabit sıcaklık", "icon": "T", "patchType": "wall", "scope": "solid",
+                    "params": [["T", "scalar", "350", "Yüzey sıcaklığı [K]"]]},
+    "solidHeatFlux": {"label": "Isı akısı", "icon": "⇣", "patchType": "wall", "scope": "solid",
+                      "params": [["q", "scalar", "1000", "Isı akısı [W/m²] (pozitif: katıya giren)"]]},
+    "solidConvection": {"label": "Dış taşınım (h, T∞)", "icon": "≈", "patchType": "wall", "scope": "solid",
+                        "params": [["h", "scalar", "10", "Isı taşınım katsayısı [W/(m²·K)]"], ["Ta", "scalar", "300", "Ortam sıcaklığı [K]"]]},
 }
+
+# CHT solid materials (constant/<region>/thermophysicalProperties: heSolidThermo, constIso, rhoConst)
+SOLID_MATERIALS = {
+    "aluminium": {"label": "Alüminyum", "rho": 2700, "Cp": 900, "kappa": 205, "molWeight": 26.98},
+    "copper": {"label": "Bakır", "rho": 8960, "Cp": 385, "kappa": 398, "molWeight": 63.55},
+    "steel": {"label": "Karbon çeliği", "rho": 7850, "Cp": 490, "kappa": 50, "molWeight": 55.85},
+    "stainless": {"label": "Paslanmaz çelik", "rho": 8000, "Cp": 500, "kappa": 16, "molWeight": 55.85},
+    "silicon": {"label": "Silisyum", "rho": 2330, "Cp": 705, "kappa": 148, "molWeight": 28.09},
+    "fr4": {"label": "FR-4 (devre kartı)", "rho": 1850, "Cp": 1100, "kappa": 0.3, "molWeight": 50},
+    "glass": {"label": "Cam", "rho": 2500, "Cp": 840, "kappa": 1.0, "molWeight": 60},
+    "plastic": {"label": "Plastik (ABS)", "rho": 1050, "Cp": 1400, "kappa": 0.17, "molWeight": 50},
+    "concrete": {"label": "Beton", "rho": 2300, "Cp": 880, "kappa": 1.4, "molWeight": 50},
+}
+CHT_FLUIDS = {"air": "Hava (ideal gaz)", "water": "Su (sabit yoğunluk)"}
 
 # ---------------------------------------------------------------------------
 # Schemes

@@ -310,7 +310,10 @@ def analyze_fatal(case, fatal_text, app=None, log_line=None):
         fld = (file_rel or "").split("/")[-1] if file_rel else None
         role = T.guess_role(patch, "wall" if "wall" in patch.lower() else "patch") or "wall"
         fixes = []
-        if fld:
+        if fld and len((file_rel or "").split("/")) == 3 and os.path.exists(os.path.join(case, "constant", "regionProperties")):
+            # multi-region (0/<region>/<field>): complete every region; coupling patches get the thermal coupling
+            fixes.append({"label": "Bölge alanlarını tamamla (arayüzler ısıl bağlı)", "kind": "action", "action": "chtFields"})
+        elif fld:
             fam = T.family(case_app(case) or "simpleFoam")
             bc = T.bc_for_role(role, fld, fam)
             fixes.append({"label": f"'{patch}' için {bc['type']} ekle ({C.ROLES.get(role, {}).get('label', role)})", "kind": "dict",

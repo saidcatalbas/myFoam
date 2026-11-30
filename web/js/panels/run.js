@@ -14,6 +14,9 @@ function suggest() {
   const sm = S.summary;
   const has = (f) => sm.dicts && sm.dicts[f];
   const meshOk = S.mesh && S.mesh.exists;
+  // multi-region (CHT): the global mesh is split into region meshes after meshing (zones → splitMeshRegions → fields)
+  const cht = Boolean(sm.cht && sm.cht.regions && sm.cht.regions.length);
+  const chtNeed = cht && (!meshOk || !sm.cht.regions.every((r) => r.split));
   const steps = [];
   if (!sm.times.includes('0') && sm.has0orig) steps.push({ key: 'restore0', fn: 'restore0', name: '0.orig → 0', on: true });
   if (has('system/surfaceFeatureExtractDict')) steps.push({ key: 'sfe', app: 'surfaceFeatureExtract', on: !meshOk });
@@ -21,11 +24,23 @@ function suggest() {
   if (has('system/snappyHexMeshDict')) steps.push({ key: 'shm', app: 'snappyHexMesh', args: ['-overwrite'], on: !meshOk, meshPar: true });
   if (has('system/meshDict') && S.env.apps.includes('cartesianMesh')) steps.push({ key: 'cf', app: 'cartesianMesh', on: false });
   steps.push({ key: 'cm', app: 'checkMesh', on: !meshOk, allowFail: true });
-  if (has('system/topoSetDict')) steps.push({ key: 'ts', app: 'topoSet', on: false });
+  if (has('system/topoSetDict')) steps.push({ key: 'ts', app: 'topoSet', on: chtNeed });
+  if (cht) {
+    if (has('system/topoSetDict.cht')) steps.push({ key: 'chtRest', app: 'topoSet', args: ['-dict', 'system/topoSetDict.cht'], name: 'topoSet (zone\'suz hücreler → akışkan bölge)', on: chtNeed });
+    steps.push({ key: 'split', app: 'splitMeshRegions', args: ['-cellZonesOnly', '-overwrite'], on: chtNeed });
+    steps.push({ key: 'chtFields', fn: 'chtFields', name: 'bölge alanları ve arayüz koşulları', on: chtNeed });
+  }
   if (has('system/setFieldsDict')) steps.push({ key: 'sf', app: 'setFields', on: !(sm.times.length > 1) });
   const si = solverInfo();
   if (si && ['inc', 'comp'].includes(si.family) && si.steady) steps.push({ key: 'pf', app: 'potentialFoam', args: ['-writep', '-writephi'], on: false });
   if (sm.application) steps.push({ key: 'solver', app: sm.application, solver: true, on: true });
+  // a copied tutorial prepares itself (mesh, regions, changeDictionary…) with Allrun.pre: offer it first and let it
+  // replace the generic mesh steps
+  if ((sm.scripts || []).includes('Allrun.pre')) {
+    const pre = { key: 'allrunPre', script: 'Allrun.pre', name: 'Allrun.pre — tutorial hazırlık betiği (mesh, bölgeler, koşullar)', on: !meshOk || chtNeed };
+    if (pre.on) for (const x of steps) if (x.key !== 'solver') x.on = false;
+    steps.unshift(pre);
+  }
   return steps;
 }
 
@@ -255,9 +270,10 @@ async function start() {
   }
   const out = [];
   const par = opts.parallel && opts.np > 1;
+  const allR = S.summary.cht ? ['-allRegions'] : [];   // multi-region: every region is decomposed / reconstructed
   let decomposed = false;
   for (const s of steps) {
-    const st = { app: s.app, fn: s.fn, args: s.args ? [...s.args] : [], name: s.name, allowFail: s.allowFail };
+    const st = { app: s.app, fn: s.fn, script: s.script, args: s.args ? [...s.args] : [], name: s.name, allowFail: s.allowFail };
     if (par && s.meshPar) {
       out.push({ app: 'blockMesh' }); // background mesh must exist before decomposition
       out.push({ app: 'decomposePar', args: ['-force'], np: opts.np });
@@ -266,16 +282,16 @@ async function start() {
       continue;
     }
     if (par && s.solver) {
-      if (!decomposed) out.push({ app: 'decomposePar', args: ['-force'], np: opts.np, smart: true }); // server skips it when processor* is ahead (resume)
+      if (!decomposed) out.push({ app: 'decomposePar', args: ['-force', ...allR], np: opts.np, smart: true }); // server skips it when processor* is ahead (resume)
       decomposed = true;
       out.push({ ...st, parallel: true, np: opts.np });
-      out.push({ app: 'reconstructPar', args: opts.reconstruct === 'latest' ? ['-latestTime'] : [] });
+      out.push({ app: 'reconstructPar', args: [...allR, ...(opts.reconstruct === 'latest' ? ['-latestTime'] : [])] });
       continue;
     }
     if (st.app === 'blockMesh' && par && steps.some((x) => x.meshPar)) continue; // added above
     out.push(st);
   }
-  for (const s of out) { if (!s.fn) delete s.fn; if (!s.app) delete s.app; if (!s.name) delete s.name; }
-  await runSteps(out, out.map((s) => s.app || s.fn).filter((x) => !['checkMesh'].includes(x)).join(' → '));
+  for (const s of out) { if (!s.fn) delete s.fn; if (!s.app) delete s.app; if (!s.script) delete s.script; if (!s.name) delete s.name; }
+  await runSteps(out, out.map((s) => s.script || s.app || s.fn).filter((x) => !['checkMesh'].includes(x)).join(' → '));
   navigate('run');
 }

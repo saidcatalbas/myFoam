@@ -1,6 +1,6 @@
 // Çözüm ayarları paneli (fvSolution)
 import { api } from '../api.js';
-import { S, loadDict, setDict, dictOps, invalidateDicts, scope, solverInfo, getIn } from '../store.js';
+import { S, loadDict, setDict, dictOps, invalidateDicts, scope, solverInfo, getIn, R, isMultiRegion, regionKind } from '../store.js';
 import { h, btn, icon, iconBtn, section, toast, row, input, select, clear, promptDialog, empty, confirmDialog } from '../ui.js';
 import { bindFields, control, specToField } from '../forms.js';
 import { navigate } from '../actions.js';
@@ -10,9 +10,12 @@ const F = 'system/fvSolution';
 export default async function render(root) {
   const sc = scope();
   const d = await loadDict(F, true);
+  if (isMultiRegion()) {
+    root.appendChild(h('div.info-box', `Bölge: ${S.region} (${regionKind() === 'solid' ? 'katı' : 'akışkan'}) — system/${S.region}/fvSolution. Diğer bölgeler için üst çubuktaki "Bölge" seçimini değiştirin.`));
+  }
   if (!d.exists) {
     root.appendChild(empty('system/fvSolution yok.', 'cpu', btn('Şablondan oluştur', async () => {
-      await api.post('template/dict', { case: S.case, kind: 'fvSolution', params: { solver: S.summary.application, simType: S.summary.simulationType, model: S.summary.model } });
+      await api.post('template/dict', { case: S.case, ...R(), kind: 'fvSolution', params: { solver: S.summary.application, simType: S.summary.simulationType, model: S.summary.model } });
       invalidateDicts(F);
       navigate('solution');
     }, { small: true })));
@@ -92,7 +95,7 @@ export default async function render(root) {
   root.appendChild(h('div.btn-row', btn('Ham dosyayı düzenle', () => navigate('files', { file: F }), { small: true, icon: 'file' }),
     btn('Şablondan yeniden üret…', async () => {
       if (!await confirmDialog('fvSolution çözücü ve türbülans modeline göre yeniden üretilsin mi? (mevcut hali geçmişe yedeklenir)')) return;
-      await api.post('template/dict', { case: S.case, kind: 'fvSolution', params: { solver: S.summary.application, simType: S.summary.simulationType || 'laminar', model: S.summary.model || 'kOmegaSST' } });
+      await api.post('template/dict', { case: S.case, ...R(), kind: 'fvSolution', params: { solver: S.summary.application, simType: S.summary.simulationType || 'laminar', model: S.summary.model || 'kOmegaSST' } });
       invalidateDicts(F);
       navigate('solution');
     }, { small: true, icon: 'refresh' })));
