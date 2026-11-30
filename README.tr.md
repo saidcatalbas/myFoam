@@ -39,6 +39,7 @@ Kayıpsız düzenleme: formlar OpenFOAM sözlüklerinde yalnızca değiştirdiğ
 | ![Sınır koşulları](docs/screenshots/04-boundary.png) | ![Canlı çözüm](docs/screenshots/05-run.png) |
 | ![Basınç ve hız](docs/screenshots/06-results.png) | ![Akım çizgileri](docs/screenshots/07-streamlines.png) |
 | ![Mühendislik özeti](docs/screenshots/08-engineering.png) | ![Teşhis](docs/screenshots/09-diagnostics.png) |
+| ![Eşlenik ısı transferi: hava kanalında ısıtılan blok](docs/screenshots/11-cht.png) | ![Derleyici](docs/screenshots/10-compiler.png) |
 
 ## İndirme ve çalıştırma (Windows 10/11, 64 bit)
 

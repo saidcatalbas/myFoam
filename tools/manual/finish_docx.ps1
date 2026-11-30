@@ -2,6 +2,7 @@
 #   powershell -ExecutionPolicy Bypass -File tools\manual\finish_docx.ps1 docs\manual\*.docx
 # Tip: work on a copy outside cloud-synced folders (OneDrive/Google Drive may hold the file while uploading),
 # then copy it back. PDF export is optional (-PdfDir); on some machines Word blocks on it.
+[CmdletBinding(PositionalBinding = $false)]   # positional arguments are files, never -PdfDir
 param(
     [string]$PdfDir = '',
     [Parameter(ValueFromRemainingArguments = $true)][string[]]$Files

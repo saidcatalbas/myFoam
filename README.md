@@ -38,6 +38,7 @@ Lossless editing: forms change only the entry you edit inside OpenFOAM dictionar
 | ![Boundary conditions](docs/screenshots/en/04-boundary.png) | ![Live run](docs/screenshots/en/05-run.png) |
 | ![Pressure and velocity](docs/screenshots/en/06-results.png) | ![Streamlines](docs/screenshots/en/07-streamlines.png) |
 | ![Engineering summary](docs/screenshots/en/08-engineering.png) | ![Diagnostics](docs/screenshots/en/09-diagnostics.png) |
+| ![Conjugate heat transfer: heated block in an air channel](docs/screenshots/en/11-cht.png) | ![Compiler](docs/screenshots/en/10-compiler.png) |
 
 ## Download and run (Windows 10/11, 64-bit)
 

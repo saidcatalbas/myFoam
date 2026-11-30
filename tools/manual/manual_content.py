@@ -1,6 +1,6 @@
 # Text of the user manuals (tools/manual/build_manual.py).
 # Inline markup: *italic* for interface labels, file names and terms. Block kinds: h1, h2, p, steps, fig, table, refs.
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 AUTHOR = "Salih Said ÇATALBAŞ"
 CONTACT = "saidcatalbas@gmail.com"
 
@@ -52,7 +52,7 @@ TR = {
               "alınmıştır."),
 
         ("h1", "2. Kurulum ve ilk çalıştırma"),
-        ("p", "Program, *myFoam-1.6.0-windows.zip* adlı tek bir arşiv olarak dağıtılır. Kurulum aşağıdaki adımlardan "
+        ("p", "Program, *myFoam-1.7.0-windows.zip* adlı tek bir arşiv olarak dağıtılır. Kurulum aşağıdaki adımlardan "
               "oluşur:"),
         ("steps", [
             "Arşiv, yolunda boşluk bulunmayan bir klasöre (örneğin *C:\\myFoam*) açılır. Boşluk içermeyen bir yol, "
@@ -202,7 +202,62 @@ TR = {
               "yeniden başlatılmıştır. Iraksayan çözümlerde, artıkların hızla büyüdüğü ya da Courant sayısının "
               "yükseldiği bölgenin konumu üç boyutlu görünümde işaretlenir."),
 
-        ("h1", "6. Kullanıcı kodu: derleyici paneli"),
+        ("h1", "6. Katı–akışkan eşlenik ısı transferi"),
+        ("p", "Eşlenik ısı transferi (CHT) problemlerinde akışkan bölgelerdeki taşınımla katı bölgelerdeki iletim aynı "
+              "anda çözülür; örnekler arasında elektronik soğutma, ısı değiştiricileri ve cidar ısıl yüklemeleri sayılabilir. "
+              "OpenFOAM bu problemler için kararlı durumda *chtMultiRegionSimpleFoam*, zamana bağlı durumda "
+              "*chtMultiRegionFoam* çözücülerini sağlar. Bu çözücülerde her bölgenin kendi hesaplama ağı, alanları "
+              "(*0/<bölge>*), fiziksel özellikleri (*constant/<bölge>*) ve sayısal ayarları (*system/<bölge>*) bulunur; "
+              "bölgelerin türleri *constant/regionProperties* dosyasında listelenir. Bölgelerin temas ettiği yüzeylerde "
+              "sıcaklık ve ısı akısının sürekliliği *turbulentTemperatureRadCoupledMixed* sınır koşuluyla sağlanır."),
+        ("h2", "6.1 Bölgelerin tanımlanması"),
+        ("p", "Yeni bir CHT vakası, *Yeni vaka* sihirbazında bu iki çözücüden biri seçilerek oluşturulur. Sihirbazda her "
+              "bölgenin adı, türü (akışkan ya da katı), malzemesi ve katı bölgeler için hacimsel ısı üretimi girilir. "
+              "Program bölgelerin özellik ve ayar dosyalarını oluşturur ve vakayı *Çok Bölge (CHT)* panelinde açar. "
+              "Hesaplama ağı önce tek parça olarak üretilir; her bölge bu ağda bir hücre bölgesine (*cellZone*) karşılık "
+              "gelmelidir. Hücre bölgeleri üç yoldan elde edilebilir:"),
+        ("steps", [
+            "*blockMesh* ile oluşturulan bir ağda kutu, silindir gibi seçimlerle (*topoSet*). Sihirbazın *Kanal mesh'i "
+            "+ katı bloklar* seçeneği, dikdörtgen bir kanal ve içindeki kutu biçimli katı bölgeler için bunu hazır yazar.",
+            "*snappyHexMesh* ile, her bölgenin içinde bir nokta verilerek (*locationsInMesh*). Katı parçaların ve akış "
+            "hacminin yüzeyleri bölgeleri birbirinden ayırır.",
+            "Hücre bölgeleri tanımlı olarak içe aktarılan bir ağ ile (örneğin Fluent veya STAR-CCM+ ağları).",
+        ]),
+        ("p", "Hiçbir hücre bölgesine girmeyen hücreler, seçilen bir akışkan bölgeye katılır. *Bölgelere ayır* komutu "
+              "*splitMeshRegions* aracını çalıştırır, her bölgenin ağını ayrı olarak yazar, bölge alanlarını oluşturur ve "
+              "bölgeler arasındaki yamaları (*<a>_to_<b>*) ısıl olarak bağlar. Üst çubuktaki *Bölge* seçimi, *Fizik*, "
+              "*Sınır Koşulları*, *Başlangıç*, *Şemalar* ve *Çözüm Ayarları* panellerinin hangi bölgenin dosyalarını "
+              "gösterdiğini belirler. Katı bölgelerde dış yüzeyler yalıtılmış, sabit sıcaklıklı, ısı akısı verilmiş ya da "
+              "dış taşınımlı olarak tanımlanabilir; arayüzlere temas direnci eklenebilir."),
+        ("h2", "6.2 Örnek: kanal içinde ısıtılan alüminyum blok"),
+        ("p", "Örnek vakada 0,2 m uzunluğunda, 0,04 m yüksekliğinde ve 0,02 m genişliğinde bir hava kanalının tabanında "
+              "0,03 × 0,01 × 0,02 m boyutlarında bir alüminyum blok bulunmaktadır. Blokta 1 W ısı üretilmekte, hava kanala "
+              "1 m/s hız ve 300 K sıcaklıkla girmektedir. Hidrolik çapa dayalı Reynolds sayısı yaklaşık 1700 olduğundan "
+              "akış laminer kabul edilmiştir. Kanalın duvarları ve bloğun dış yüzeyleri yalıtılmıştır; ısı yalnızca "
+              "blok–hava arayüzünden havaya geçebilir. Vaka, sihirbazın kanal ve katı blok seçeneğiyle oluşturulmuştur."),
+        ("table", "Isıtılan blok örneğinin parametreleri", [
+            ["Parametre", "Değer"],
+            ["Çözücü", "chtMultiRegionSimpleFoam (laminer)"],
+            ["Bölgeler", "hava (akışkan), blok (katı, alüminyum)"],
+            ["Hücre sayısı (toplam / blok)", "20 000 / 750"],
+            ["Giriş hızı ve sıcaklığı", "1 m/s, 300 K"],
+            ["Isı üretimi", "1 W"],
+            ["Alüminyumun ısıl iletkenliği", "205 W/(m·K)"],
+            ["İterasyon sayısı / çözüm süresi", "2000 / yaklaşık 5 dakika"],
+        ], [7.5, 8.5]),
+        ("fig", "11-cht.png", "Isıtılan blok örneği: katı ve akışkan bölgelerinde ortak renk ölçeğiyle sıcaklık "
+                              "dağılımı (z = 0,01 m kesiti) ve bölge sıcaklık özeti."),
+        ("p", "Çözüm sonunda blok sıcaklığı 375,3–375,4 K aralığındadır; alüminyumun yüksek ısıl iletkenliği nedeniyle "
+              "blok içindeki sıcaklık farkı 0,1 K'nin altında kalmıştır. Son 1000 iterasyonda blok sıcaklığındaki değişim "
+              "0,2 K'dir. 1 W'lık ısı, kütle debisi yaklaşık 9,3 × 10⁻⁴ kg/s olan havanın ortalama sıcaklığını yaklaşık "
+              "1,1 K yükseltir; Şekil 10'da bloğun arkasındaki sıcak iz bölgesi açıkça görülmektedir. Blok ile hava "
+              "arasındaki 75 K'lik sıcaklık farkı, yaklaşık 10⁻³ m²'lik arayüz alanı üzerinden 13 W/(m²·K) mertebesinde "
+              "bir ortalama ısı taşınım katsayısına karşılık gelir. Bu örnek, iş akışını göstermek amacıyla kaba bir ağla "
+              "hazırlanmıştır; mühendislik amaçlı bir çalışmada ağ bağımsızlığı incelenmelidir."),
+        ("p", "OpenFOAM'ın kendi CHT örnekleri (*Vaka → Tutorial*, örneğin *multiRegionHeater*) de kullanılabilir. Bu "
+              "örneklerin hazırlık betiği (*Allrun.pre*) *Çalıştır* panelinde ilk adım olarak önerilir."),
+
+        ("h1", "7. Kullanıcı kodu: derleyici paneli"),
         ("p", "*Derleyici* paneli, OpenFOAM şablonlarından yeni bir sınır koşulu, fonksiyon nesnesi ya da çözücü "
               "projesi başlatmayı veya var olan bir çözücüyü kopyalayarak değiştirmeyi sağlar. Kaynak kod panelin "
               "düzenleyicisinde değiştirilir ve *Derle* komutuyla *wmake* çalıştırılır. Derleyici hataları açıklamalı "
@@ -210,7 +265,7 @@ TR = {
               "listelerinde kendiliğinden görünür. Bu işlevler Windows üzerinde de çalışır."),
         ("fig", "10-compiler.png", "Derleyici paneli: yeni bir sınır koşulu projesi ve C++ düzenleyicisi."),
 
-        ("h1", "7. Lisans ve atıf"),
+        ("h1", "8. Lisans ve atıf"),
         ("p", "myFoam'un kendi kaynak kodu kamu malı olarak yayımlanmıştır (The Unlicense). Yazar bu yazılım için bir "
               "lisans koşulu öne sürmez; yazılım dilendiği gibi indirilebilir, kullanılabilir, değiştirilebilir ve "
               "dağıtılabilir. Yazılım olduğu gibi, hiçbir garanti verilmeksizin sunulmaktadır ve hesaplama sonuçları "
@@ -283,7 +338,7 @@ EN = {
               "English version of the interface."),
 
         ("h1", "2. Installation and first start"),
-        ("p", "The program is distributed as a single archive named *myFoam-1.6.0-windows.zip*. Installation consists "
+        ("p", "The program is distributed as a single archive named *myFoam-1.7.0-windows.zip*. Installation consists "
               "of the following steps:"),
         ("steps", [
             "Extract the archive into a folder whose path contains no spaces (for example *C:\\myFoam*). A path without "
@@ -436,7 +491,65 @@ EN = {
               "further problems. For diverging solutions, the location of the region where the residuals grow rapidly "
               "or the Courant number rises is marked in the three-dimensional view."),
 
-        ("h1", "6. User code: the compiler panel"),
+        ("h1", "6. Conjugate heat transfer"),
+        ("p", "In conjugate heat transfer (CHT) problems, convection in the fluid regions and conduction in the solid "
+              "regions are solved together; examples include electronics cooling, heat exchangers and the thermal loading "
+              "of walls. OpenFOAM provides the *chtMultiRegionSimpleFoam* solver for steady problems and "
+              "*chtMultiRegionFoam* for transient ones. With these solvers every region has its own mesh, fields "
+              "(*0/<region>*), physical properties (*constant/<region>*) and numerical settings (*system/<region>*); the "
+              "kinds of the regions are listed in *constant/regionProperties*. On the surfaces where regions meet, the "
+              "continuity of temperature and heat flux is ensured by the *turbulentTemperatureRadCoupledMixed* boundary "
+              "condition."),
+        ("h2", "6.1 Defining the regions"),
+        ("p", "A new CHT case is created by choosing one of these two solvers in the *New case* wizard. The wizard asks "
+              "for the name, kind (fluid or solid) and material of every region and, for solid regions, the volumetric "
+              "heat generation. The program creates the property and settings files of the regions and opens the case in "
+              "the *Multi-Region (CHT)* panel. The mesh is first generated as one piece; every region must correspond to a "
+              "cell zone (*cellZone*) of this mesh. Cell zones can be obtained in three ways:"),
+        ("steps", [
+            "On a *blockMesh* mesh, with box, cylinder and similar selections (*topoSet*). The wizard's *Channel mesh + "
+            "solid blocks* option writes this ready-made for a rectangular channel with box-shaped solid regions.",
+            "With *snappyHexMesh*, by giving one point inside every region (*locationsInMesh*). The surfaces of the solid "
+            "parts and of the flow volume separate the regions.",
+            "With an imported mesh that already defines cell zones (for example Fluent or STAR-CCM+ meshes).",
+        ]),
+        ("p", "Cells that belong to no cell zone are added to a chosen fluid region. The *Split into regions* command runs "
+              "*splitMeshRegions*, writes the mesh of every region separately, creates the region fields and couples the "
+              "patches between regions (*<a>_to_<b>*) thermally. The *Region* selector in the top bar determines which "
+              "region's files the *Physics*, *Boundary Conditions*, *Initial Conditions*, *Schemes* and *Solution "
+              "settings* panels show. The outer surfaces of solid regions can be insulated, held at a fixed temperature, "
+              "given a heat flux or an external convection condition; a contact resistance can be added to interfaces."),
+        ("h2", "6.2 Example: a heated aluminium block in a channel"),
+        ("p", "In the example case, an aluminium block of 0.03 × 0.01 × 0.02 m lies on the floor of an air channel that "
+              "is 0.2 m long, 0.04 m high and 0.02 m wide. The block generates 1 W of heat, and the air enters the channel "
+              "at 1 m/s and 300 K. As the Reynolds number based on the hydraulic diameter is about 1700, the flow is "
+              "treated as laminar. The channel walls and the outer surfaces of the block are insulated, so heat can only "
+              "pass into the air through the block–air interface. The case was created with the wizard's channel and "
+              "solid block option."),
+        ("table", "Parameters of the heated block example", [
+            ["Parameter", "Value"],
+            ["Solver", "chtMultiRegionSimpleFoam (laminar)"],
+            ["Regions", "hava (fluid), blok (solid, aluminium)"],
+            ["Number of cells (total / block)", "20,000 / 750"],
+            ["Inlet velocity and temperature", "1 m/s, 300 K"],
+            ["Heat generation", "1 W"],
+            ["Thermal conductivity of aluminium", "205 W/(m·K)"],
+            ["Iterations / run time", "2000 / about 5 minutes"],
+        ], [7.5, 8.5]),
+        ("fig", "11-cht.png", "Heated block example: temperature in the solid and fluid regions on a common colour "
+                              "scale (slice at z = 0.01 m) and the region temperature summary."),
+        ("p", "At the end of the run the block temperature lies between 375.3 and 375.4 K; owing to the high thermal "
+              "conductivity of aluminium, the temperature difference within the block stays below 0.1 K. Over the last "
+              "1000 iterations the block temperature changes by 0.2 K. The 1 W of heat raises the mean temperature of the "
+              "air, whose mass flow rate is about 9.3 × 10⁻⁴ kg/s, by about 1.1 K; the hot wake behind the block is "
+              "clearly visible in Figure 10. The temperature difference of 75 K between the block and the air, over an "
+              "interface area of about 10⁻³ m², corresponds to a mean heat transfer coefficient of the order of "
+              "13 W/(m²·K). The example uses a coarse mesh to demonstrate the workflow; an engineering study should "
+              "examine mesh independence."),
+        ("p", "OpenFOAM's own CHT tutorials (*Case → Tutorial*, for example *multiRegionHeater*) can be used as well. "
+              "Their setup script (*Allrun.pre*) is offered as the first step in the *Run* panel."),
+
+        ("h1", "7. User code: the compiler panel"),
         ("p", "The *Compiler* panel makes it possible to start a new boundary condition, function object or solver "
               "project from the OpenFOAM templates, or to copy and modify an existing solver. The source code is edited "
               "in the panel's editor, and the *Build* command runs *wmake*. Compiler errors are listed with explanations "
@@ -444,7 +557,7 @@ EN = {
               "boundary-condition lists automatically. These functions also work on Windows."),
         ("fig", "10-compiler.png", "The compiler panel: a new boundary-condition project and the C++ editor."),
 
-        ("h1", "7. Licence and attribution"),
+        ("h1", "8. Licence and attribution"),
         ("p", "The source code of myFoam itself is released into the public domain (The Unlicense). The author sets no "
               "licence conditions for this software; it may be downloaded, used, modified and distributed freely. The "
               "software is provided as is, without any warranty, and computational results should be verified before "
