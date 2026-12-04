@@ -1,0 +1,815 @@
+[
+ {
+  "k": ": bilinmeyen malzeme '",
+  "en": ": unknown material '"
+ },
+ {
+  "k": ": ışınım alanı eksik ya da eksik koşullu:",
+  "en": ": radiation field is missing or has missing conditions:"
+ },
+ {
+  "k": "Fizik paneline git",
+  "en": "Go to the Physics panel"
+ },
+ {
+  "k": "dosyasını her sınırda ışınım koşuluyla ister.",
+  "en": "file with a radiation condition on every boundary."
+ },
+ {
+  "k": "ışınım modeli",
+  "en": "radiation model"
+ },
+ {
+  "k": "/T yok",
+  "en": "/T is missing"
+ },
+ {
+  "k": ": Sp terimi (sıcaklığa bağlı kaynak) dengeye katılmadı",
+  "en": ": Sp term (temperature-dependent source) not included in the balance"
+ },
+ {
+  "k": ": hacme göre (specific) kaynak, seçili hücreler için hesaplanamadı",
+  "en": ": specific (per-volume) source could not be calculated for the selected cells"
+ },
+ {
+  "k": ": thermophysicalProperties okunamadı",
+  "en": ": thermophysicalProperties could not be read"
+ },
+ {
+  "k": ": ısıl iletkenlik okunamadı (desteklenmeyen taşınım modeli), bu bölgenin akıları eksik",
+  "en": ": thermal conductivity could not be read (unsupported transport model), fluxes for this region are missing"
+ },
+ {
+  "k": "Bölge mesh'i yok (bölgelere ayrılmamış)",
+  "en": "No region mesh (not split into regions)"
+ },
+ {
+  "k": "için sıcaklık alanı yok",
+  "en": "has no temperature field"
+ },
+ {
+  "k": "termodinamiği için Cp sabit kabul edildi",
+  "en": "thermodynamics: Cp assumed constant"
+ },
+ {
+  "k": "/qr (silindi)",
+  "en": "/qr (deleted)"
+ },
+ {
+  "k": ": bölge mesh'i yok (önce bölgelere ayırın)",
+  "en": ": no region mesh (split into regions first)"
+ },
+ {
+  "k": ": yayıcılık 0 ile 1 arasında olmalı",
+  "en": ": emissivity must be between 0 and 1"
+ },
+ {
+  "k": ": yayıcılık sayı olmalı",
+  "en": ": emissivity must be a number"
+ },
+ {
+  "k": "Alüminyum, eloksallı",
+  "en": "Aluminum, anodized"
+ },
+ {
+  "k": "Alüminyum, parlak",
+  "en": "Aluminum, polished"
+ },
+ {
+  "k": "Bakır, oksitli",
+  "en": "Copper, oxidized"
+ },
+ {
+  "k": "Bakır, parlak",
+  "en": "Copper, polished"
+ },
+ {
+  "k": "Bilinmeyen ışınım modeli:",
+  "en": "Unknown radiation model:"
+ },
+ {
+  "k": "Isı geçirmeyen (zeroGradient) duvarlar:",
+  "en": "Adiabatic (zeroGradient) walls:"
+ },
+ {
+  "k": "Kara cisim",
+  "en": "Black body"
+ },
+ {
+  "k": "Mat siyah boya",
+  "en": "Matte black paint"
+ },
+ {
+  "k": "P1 modeli soğurucu bir ortam ister: soğurma katsayısı > 0 olmalı (saydam hava için fvDOM kullanın)",
+  "en": "The P1 model requires an absorbing medium: absorption coefficient must be > 0 (use fvDOM for transparent air)"
+ },
+ {
+  "k": "P1 optik olarak kalın (soğurucu) ortamlar içindir. Hava gibi saydam akışkanlarda ve yüksek yayıcılıklı ısıtılan yüzeylerde fiziksel olmayan sonuç verebilir: fvDOM kullanın ve çözümden sonra enerji dengesini kontrol edin.",
+  "en": "P1 is meant for optically thick (absorbing) media. In transparent fluids such as air and with heated surfaces of high emissivity it can give unphysical results: use fvDOM and check the energy balance after solving."
+ },
+ {
+  "k": "Plastik",
+  "en": "Plastic"
+ },
+ {
+  "k": "Sayısal ışınım ayarı geçersiz",
+  "en": "Invalid numerical radiation setting"
+ },
+ {
+  "k": "Soğurma katsayısı ≥ 0, nPhi/nTheta ≥ 1 olmalı",
+  "en": "Absorption coefficient must be ≥ 0 and nPhi/nTheta ≥ 1"
+ },
+ {
+  "k": "yok: ışınım ayarını yeniden uygulayın",
+  "en": "is missing: reapply the radiation setup"
+ },
+ {
+  "k": "— bu duvarlara düşen ışınım ısısı modelden çıkar (enerji dengesinde 'ışınım' kaybı olarak görünür).",
+  "en": "— radiation heat falling on these walls leaves the model (it appears as a 'radiation' loss in the energy balance)."
+ },
+ {
+  "k": "Iraksama belirtisi",
+  "en": "Sign of divergence"
+ },
+ {
+  "k": "Bu vaka çok bölgeli (CHT) değil",
+  "en": "This case is not multi-region (CHT)"
+ },
+ {
+  "k": "Isı akısı için bir sonuç zamanı gerekli",
+  "en": "A result time is required for heat flux"
+ },
+ {
+  "k": "L pozitif olmalı",
+  "en": "L must be positive"
+ },
+ {
+  "k": "Sonuç zamanı yok",
+  "en": "No result time"
+ },
+ {
+  "k": "için bölge sıcaklık alanı yok",
+  "en": "has no region temperature field"
+ },
+ {
+  "k": "region gerekli",
+  "en": "region is required"
+ },
+ {
+  "k": "sayı olmalı",
+  "en": "must be a number"
+ },
+ {
+  "k": "Beklenmeyen simge '",
+  "en": "Unexpected token '"
+ },
+ {
+  "k": "Barotropik model (thermodynamicProperties)",
+  "en": "Barotropic model (thermodynamicProperties)"
+ },
+ {
+  "k": "Fazlar (phaseProperties)",
+  "en": "Phases (phaseProperties)"
+ },
+ {
+  "k": "' verildi",
+  "en": "' was given"
+ },
+ {
+  "k": "indirme adresi",
+  "en": "download URL"
+ },
+ {
+  "k": "Analitik: 6η(1−η)",
+  "en": "Analytical: 6η(1−η)"
+ },
+ {
+  "k": "C_L spektrumu",
+  "en": "C_L spectrum"
+ },
+ {
+  "k": "genlik (normalize)",
+  "en": "amplitude (normalized)"
+ },
+ {
+  "k": "max |T − T_analitik| / (T₁ − T₂)",
+  "en": "max |T − T_analytical| / (T₁ − T₂)"
+ },
+ {
+  "k": "max |u − u_analitik| / u_max",
+  "en": "max |u − u_analytical| / u_max"
+ },
+ {
+  "k": "|T_ara − T_analitik| / (T₁ − T₂)",
+  "en": "|T_interface − T_analytical| / (T₁ − T₂)"
+ },
+ {
+  "k": "Akışla taşınan",
+  "en": "Carried by flow"
+ },
+ {
+  "k": "Akışla çıkan [W]",
+  "en": "Leaving with flow [W]"
+ },
+ {
+  "k": "Arayüz",
+  "en": "Interface"
+ },
+ {
+  "k": "Arayüzden geçen ısı iki taraftan ayrı ayrı hesaplanır ve eşit olmalıdır; büyük fark, bölgeler arası bağlantının henüz yakınsamadığını gösterir. Yön: katıdan akışkana.",
+  "en": "Heat passing through the interface is calculated separately from both sides and the two must be equal; a large difference means the region coupling has not converged yet. Direction: solid to fluid."
+ },
+ {
+  "k": "Arayüzlerden geçen ısı",
+  "en": "Heat through interfaces"
+ },
+ {
+  "k": "Artık [W]",
+  "en": "Residual [W]"
+ },
+ {
+  "k": "Bu zamanda bölgeler arasında ya da sınırlardan anlamlı bir ısı geçişi yok.",
+  "en": "There is no significant heat transfer between regions or through boundaries at this time."
+ },
+ {
+  "k": "Bölge sıcaklıkları",
+  "en": "Region temperatures"
+ },
+ {
+  "k": "Büyük fark: çözüm yakınsamamış ya da kurulumda bir sorun var (sınır koşulları, ışınım, ısı kaynakları). Sonuçlara güvenmeden önce nedenini bulun.",
+  "en": "Large difference: the solution has not converged or there is a problem in the setup (boundary conditions, radiation, heat sources). Find the cause before trusting the results."
+ },
+ {
+  "k": "Duvar ve arayüz ısı akısı, ısı taşınım katsayısı (h) ve Nusselt sayısı",
+  "en": "Wall and interface heat flux, heat transfer coefficient (h) and Nusselt number"
+ },
+ {
+  "k": "Dış sınır",
+  "en": "External boundary"
+ },
+ {
+  "k": "En sıcak nokta",
+  "en": "Hot spot"
+ },
+ {
+  "k": "Fark [%]",
+  "en": "Difference [%]"
+ },
+ {
+  "k": "Fark [W]",
+  "en": "Difference [W]"
+ },
+ {
+  "k": "Giren taraf [W]",
+  "en": "Incoming side [W]"
+ },
+ {
+  "k": "Giren ve çıkan ısı arasında fark var. Çözüm henüz yakınsamamış olabilir: daha fazla iterasyon çalıştırın ve artıkların düştüğünü kontrol edin.",
+  "en": "There is a difference between incoming and outgoing heat. The solution may not have converged yet: run more iterations and check that the residuals are dropping."
+ },
+ {
+  "k": "Giren ve çıkan ısı birbirini tutuyor: çözüm enerji açısından tutarlı.",
+  "en": "Incoming and outgoing heat match: the solution is energetically consistent."
+ },
+ {
+  "k": "Giren ısı [W]",
+  "en": "Heat in [W]"
+ },
+ {
+  "k": "Her bölge için <zaman>/<bölge>/qWall alanını yazar ve yüzeyleri duvar ısı akısıyla renklendirir",
+  "en": "Writes the <time>/<region>/qWall field for each region and colors the surfaces by wall heat flux"
+ },
+ {
+  "k": "Isı akısına göre renklendir",
+  "en": "Color by heat flux"
+ },
+ {
+  "k": "Isı akışı yok",
+  "en": "No heat flow"
+ },
+ {
+  "k": "Isı dengesi ve bölge sıcaklıkları",
+  "en": "Heat balance and region temperatures"
+ },
+ {
+  "k": "Isı kaynağı",
+  "en": "Heat source"
+ },
+ {
+  "k": "Isı kaynağı [W]",
+  "en": "Heat source [W]"
+ },
+ {
+  "k": "Işınım [W]",
+  "en": "Radiation [W]"
+ },
+ {
+  "k": "Kalem",
+  "en": "Item"
+ },
+ {
+  "k": "Kalemler (+ sisteme giren, − çıkan)",
+  "en": "Items (+ entering the system, − leaving)"
+ },
+ {
+  "k": "Karakteristik uzunluk L",
+  "en": "Characteristic length L"
+ },
+ {
+  "k": "Kaynak [W]",
+  "en": "Source [W]"
+ },
+ {
+  "k": "Nu = h·L / k_akışkan. Boş bırakılırsa giriş kesitinin hidrolik çapı (4·Alan / Çevre) kullanılır. Kanal ya da boru için hidrolik çap, düz levha için akış yönündeki uzunluk, silindir için çap uygundur.",
+  "en": "Nu = h·L / k_fluid. If left empty, the hydraulic diameter of the inlet cross-section (4·Area / Perimeter) is used. Hydraulic diameter suits a duct or pipe, streamwise length a flat plate, and diameter a cylinder."
+ },
+ {
+  "k": "Ortalama sıcaklık hücre hacmiyle ağırlıklıdır. \"En sıcak nokta\" düğmesi 3B görünümde en sıcak hücreyi işaretler.",
+  "en": "Mean temperature is weighted by cell volume. The \"Hot spot\" button marks the hottest cell in the 3D view."
+ },
+ {
+  "k": "Q ve q: pozitif = ısı o bölgeye giriyor, negatif = bölgeden çıkıyor. q maks, mutlak değerce en büyük yerel ısı akısıdır (işaretiyle). h ve Nu akışkan tarafında, yalnızca taşınımla geçen ısıdan (ışınım hariç) hesaplanır; ısı geçirmeyen duvarlarda boştur.",
+  "en": "Q and q: positive = heat enters the region, negative = heat leaves it. q max is the local heat flux with the largest absolute value (with its sign). h and Nu are computed on the fluid side, from convective heat only (radiation excluded); they are empty on adiabatic walls."
+ },
+ {
+  "k": "Referans sıcaklık Tref",
+  "en": "Reference temperature Tref"
+ },
+ {
+  "k": "Seçili zaman için ısı dengesini yeniden hesaplar",
+  "en": "Recalculates the heat balance for the selected time"
+ },
+ {
+  "k": "Sınırlardan giren [W]",
+  "en": "Entering through boundaries [W]"
+ },
+ {
+  "k": "Tw maks [K]",
+  "en": "Tw max [K]"
+ },
+ {
+  "k": "Tw ort. [K]",
+  "en": "Tw avg. [K]"
+ },
+ {
+  "k": "Yer",
+  "en": "Location"
+ },
+ {
+  "k": "Zamana bağlı çözüm: fark, bölgelerde depolanan ısıyı da içerir (önceki zaman olmadığından depolama hesaplanamadı).",
+  "en": "Transient solution: the difference also includes heat stored in the regions (storage could not be calculated because there is no previous time)."
+ },
+ {
+  "k": "akışkanın hacim ortalaması (giriş yok)",
+  "en": "volume average of the fluid (no inlet)"
+ },
+ {
+  "k": "alanın en küçük boyutu (giriş bulunamadı)",
+  "en": "smallest dimension of the domain (no inlet found)"
+ },
+ {
+  "k": "arayüz",
+  "en": "interface"
+ },
+ {
+  "k": "giriş/çıkış",
+  "en": "inlet/outlet"
+ },
+ {
+  "k": "girişteki akışkanın kütle ağırlıklı sıcaklığı",
+  "en": "mass-weighted temperature of the fluid at the inlet"
+ },
+ {
+  "k": "h = q / (Tw − Tref). Boş bırakılırsa girişteki akışkanın kütle ağırlıklı (bulk) sıcaklığı kullanılır. Bir ortam sıcaklığına göre h istiyorsanız o değeri girin.",
+  "en": "h = q / (Tw − Tref). If left empty, the mass-weighted (bulk) temperature of the fluid at the inlet is used. If you want h relative to an ambient temperature, enter that value."
+ },
+ {
+  "k": "kullanıcı değeri",
+  "en": "user value"
+ },
+ {
+  "k": "q maks [W/m²]",
+  "en": "q max [W/m²]"
+ },
+ {
+  "k": "q ort. [W/m²]",
+  "en": "q avg. [W/m²]"
+ },
+ {
+  "k": "qWall [W/m²] yazıldı: pozitif değer, ısının katıdan çıkıp akışkana girdiği yerdir. Arayüzün iki yüzü aynı değeri gösterir.",
+  "en": "qWall [W/m²] written: a positive value is where heat leaves the solid and enters the fluid. Both sides of an interface show the same value."
+ },
+ {
+  "k": "varsayılan",
+  "en": "default"
+ },
+ {
+  "k": "Çıkan taraf [W]",
+  "en": "Outgoing side [W]"
+ },
+ {
+  "k": "Çıkan ısı [W]",
+  "en": "Heat out [W]"
+ },
+ {
+  "k": "Mesh kalitesi (meshQualityControls)",
+  "en": "Mesh quality (meshQualityControls)"
+ },
+ {
+  "k": "Min tet kalitesi",
+  "en": "Min tet quality"
+ },
+ {
+  "k": "6 serbestlik dereceli cisim (6-DoF)",
+  "en": "6-degree-of-freedom body (6-DoF)"
+ },
+ {
+  "k": "Bindirmeli mesh (overset)",
+  "en": "Overset mesh (overset)"
+ },
+ {
+  "k": "Bindirmeli mesh (overset) + mesh deformasyonu",
+  "en": "Overset mesh (overset) + mesh deformation"
+ },
+ {
+  "k": "Spektrum (FFT)",
+  "en": "Spectrum (FFT)"
+ },
+ {
+  "k": "3B'de 4·nPhi·nTheta ışın yönü çözülür: 2×2 = 16 yön hızlıdır; daha fazla yön daha doğru ama daha yavaştır.",
+  "en": "In 3D, 4·nPhi·nTheta ray directions are solved: 2×2 = 16 directions is fast; more directions are more accurate but slower."
+ },
+ {
+  "k": "Akışkanın ışınımı soğurma katsayısı. Kuru hava pratikte saydamdır (0). P1 için 0'dan büyük olmalı (ör. 0.5).",
+  "en": "Absorption coefficient of the fluid for radiation. Dry air is practically transparent (0). For P1 it must be greater than 0 (e.g. 0.5)."
+ },
+ {
+  "k": "Bölgelere ayrılmış akışkan bölge yok.",
+  "en": "No fluid region split into regions."
+ },
+ {
+  "k": "Isıl ışınım",
+  "en": "Thermal radiation"
+ },
+ {
+  "k": "Isıl ışınım, sıcak yüzeylerin birbirine ve çevreye ışıma yoluyla ısı vermesidir. Doğal taşınımın zayıf olduğu ya da",
+  "en": "Thermal radiation is the heat that hot surfaces give to each other and to the surroundings by radiating. Where natural convection is weak or"
+ },
+ {
+  "k": "Işınım modeli",
+  "en": "Radiation model"
+ },
+ {
+  "k": "Işınımın kaç iterasyonda bir çözüleceği. 1 önerilir: daha seyrek çözüm, ısıtılan katılarda salınıma yol açabilir.",
+  "en": "How many iterations between radiation solves. 1 is recommended: solving less often can cause oscillation in heated solids."
+ },
+ {
+  "k": "P1 — soğurucu ortam",
+  "en": "P1 — absorbing medium"
+ },
+ {
+  "k": "Soğurma katsayısı a",
+  "en": "Absorption coefficient a"
+ },
+ {
+  "k": "Varsayılan",
+  "en": "Default"
+ },
+ {
+  "k": "Varsayılana döndür",
+  "en": "Reset to default"
+ },
+ {
+  "k": "Yayıcılık 0–1 arasıdır: parlak metal ≈ 0.05, oksitli/eloksallı metal 0.6–0.8, boya, plastik ve devre kartı ≈ 0.9. Arayüzlerde katının yüzeyi esas alınır (varsayılan, katının malzemesinden gelir). Açıklıklar (giriş/çıkış) kara cisim (1) sayılır: ışınım oradan dışarı çıkar.",
+  "en": "Emissivity is between 0 and 1: polished metal ≈ 0.05, oxidized/anodized metal 0.6–0.8, paint, plastic and circuit board ≈ 0.9. At interfaces the solid's surface is used (the default comes from the solid's material). Openings (inlet/outlet) are treated as a black body (1): radiation leaves through them."
+ },
+ {
+  "k": "Yayıcılık ε",
+  "en": "Emissivity ε"
+ },
+ {
+  "k": "Yok",
+  "en": "None"
+ },
+ {
+  "k": "Yön sayısı (nPhi × nTheta)",
+  "en": "Number of directions (nPhi × nTheta)"
+ },
+ {
+  "k": "Yükleniyor…",
+  "en": "Loading…"
+ },
+ {
+  "k": "Yüzey seç…",
+  "en": "Select surface…"
+ },
+ {
+  "k": "akışkan bölgede çözülür; katılar opaktır ve yüzey yayıcılıklarıyla hesaba katılır. Hava gibi saydam gazlarda fvDOM",
+  "en": "is solved in the fluid region; solids are opaque and are accounted for through their surface emissivities. For transparent gases such as air, fvDOM"
+ },
+ {
+  "k": "açıklık",
+  "en": "opening"
+ },
+ {
+  "k": "dengesiyle ısının nereye gittiğini kontrol edin.",
+  "en": "balance to check where the heat goes."
+ },
+ {
+  "k": "fvDOM ışınım yoğunluğunu belirli yönlerde çözer ve saydam havada doğrudur. P1 tek bir alan (G) çözer; yalnızca ışınımı soğuran ortamlarda (duman, yanma gazı) güvenilirdir.",
+  "en": "fvDOM solves the radiation intensity in discrete directions and is accurate in transparent air. P1 solves a single field (G); it is reliable only in media that absorb radiation (smoke, combustion gas)."
+ },
+ {
+  "k": "fvDOM — saydam gaz (önerilen)",
+  "en": "fvDOM — transparent gas (recommended)"
+ },
+ {
+  "k": "kullanın; P1 yalnızca soğurucu (optik olarak kalın) ortamlar içindir. Çözümden sonra Sonuçlar panelindeki enerji",
+  "en": "; P1 is only for absorbing (optically thick) media. After solving, use the energy"
+ },
+ {
+  "k": "radiationProperties, boundaryRadiationProperties, G/IDefault ve qr alanları ile arayüz koşullarını yazar",
+  "en": "Writes radiationProperties, boundaryRadiationProperties, the G/IDefault and qr fields, and the interface conditions"
+ },
+ {
+  "k": "yüzey sıcaklıklarının yüksek olduğu durumlarda toplam ısı kaybının büyük bir kısmı ışınımla olabilir. Işınım yalnızca",
+  "en": "when surface temperatures are high, a large part of the total heat loss can be by radiation. Radiation is solved only"
+ },
+ {
+  "k": "Çözüm sıklığı",
+  "en": "Solve frequency"
+ },
+ {
+  "k": "— akışkan bölge",
+  "en": "— fluid region"
+ },
+ {
+  "k": "MPI komutu",
+  "en": "MPI command"
+ },
+ {
+  "k": "· indirildi",
+  "en": "· downloaded"
+ },
+ {
+  "k": "frekans f [Hz]",
+  "en": "frequency f [Hz]"
+ },
+ {
+  "k": "periyot [s]",
+  "en": "period [s]"
+ },
+ {
+  "k": "✓ oturdu",
+  "en": "✓ settled"
+ },
+ {
+  "k": "Konsolda izle",
+  "en": "Watch in console"
+ },
+ {
+  "k": "Akışla taşınan ısı ṁ·cp·(T − Tref) ile hesaplanır (Tref = {0} K). Bölge başına artık: kaynak + sınırlardan giren − akışla çıkan; yakınsamış çözümde ≈ 0.",
+  "en": "Heat carried by the flow is calculated as ṁ·cp·(T − Tref) (Tref = {0} K). Residual per region: source + heat entering through boundaries − heat leaving with the flow; ≈ 0 in a converged solution.",
+  "pattern": true
+ },
+ {
+  "k": "Zamana bağlı çözüm: fark, bölgelerde depolanan ısıyı da içerir. {0} → {1} arasındaki depolama ≈ {2} W.",
+  "en": "Transient solution: the difference also includes heat stored in the regions. Storage between {0} → {1} ≈ {2} W.",
+  "pattern": true
+ },
+ {
+  "k": "{0}: ısıl iletkenlik okunamadı (desteklenmeyen taşınım modeli), bu bölgenin akıları eksik",
+  "en": "{0}: thermal conductivity could not be read (unsupported transport model), fluxes for this region are missing",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}: hacme göre (specific) kaynak, seçili hücreler için hesaplanamadı",
+  "en": "{0}/{1}: specific (per-volume) source could not be calculated for the selected cells",
+  "pattern": true
+ },
+ {
+  "k": "{0} ışınım modeli {1}/{2}/{3} dosyasını her sınırda ışınım koşuluyla ister.",
+  "en": "The {0} radiation model requires the {1}/{2}/{3} file with a radiation condition on every boundary.",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}: Sp terimi (sıcaklığa bağlı kaynak) dengeye katılmadı",
+  "en": "{0}/{1}: Sp term (temperature-dependent source) not included in the balance",
+  "pattern": true
+ },
+ {
+  "k": "{0}: üretilen {1} W, yüzeylerinden çıkan {2} W (fark %{3})",
+  "en": "{0}: generated {1} W, leaving through its surfaces {2} W (difference {3}%)",
+  "pattern": true
+ },
+ {
+  "k": "En sıcak katı: {0}, T maks = {1} K ({2} °C), konum ({3})",
+  "en": "Hottest solid: {0}, T max = {1} K ({2} °C), location ({3})",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} termodinamiği için Cp sabit kabul edildi",
+  "en": "{0}: Cp assumed constant for {1} thermodynamics",
+  "pattern": true
+ },
+ {
+  "k": "{0}: ışınım alanı eksik ya da eksik koşullu: {1}",
+  "en": "{0}: radiation field is missing or has missing conditions: {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: bölge mesh'i yok (önce bölgelere ayırın)",
+  "en": "{0}: no region mesh (split into regions first)",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}/{2} yok: ışınım ayarını yeniden uygulayın",
+  "en": "{0}/{1}/{2} is missing: reapply the radiation setup",
+  "pattern": true
+ },
+ {
+  "k": "{0}: thermophysicalProperties okunamadı",
+  "en": "{0}: thermophysicalProperties could not be read",
+  "pattern": true
+ },
+ {
+  "k": "{0}: yayıcılık 0 ile 1 arasında olmalı",
+  "en": "{0}: emissivity must be between 0 and 1",
+  "pattern": true
+ },
+ {
+  "k": "%{0} fark: çözüm yakınsamamış olabilir",
+  "en": "{0}% difference: the solution may not have converged",
+  "pattern": true
+ },
+ {
+  "k": "t={0} için bölge sıcaklık alanı yok",
+  "en": "No region temperature field for t={0}",
+  "pattern": true
+ },
+ {
+  "k": "giriş kesitinin hidrolik çapı ({0})",
+  "en": "hydraulic diameter of the inlet cross-section ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} malzemesinin ({1}) tipik değeri",
+  "en": "Typical value for material {0} ({1})",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} ışınımı ayarlandı ({2} dosya)",
+  "en": "{0}: {1} radiation set ({2} files)",
+  "pattern": true
+ },
+ {
+  "k": "t={0} için sıcaklık alanı yok",
+  "en": "No temperature field for t={0}",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen ışınım modeli: {0}",
+  "en": "Unknown radiation model: {0}",
+  "pattern": true
+ },
+ {
+  "k": "; k_akışkan(Tref) = {0} W/m·K",
+  "en": "; k_fluid(Tref) = {0} W/m·K",
+  "pattern": true
+ },
+ {
+  "k": "{0}: bilinmeyen malzeme '{1}'",
+  "en": "{0}: unknown material '{1}'",
+  "pattern": true
+ },
+ {
+  "k": "{0}: yayıcılık sayı olmalı",
+  "en": "{0}: emissivity must be a number",
+  "pattern": true
+ },
+ {
+  "k": "Genlik spektrumu — {0} ({1})",
+  "en": "Amplitude spectrum — {0} ({1})",
+  "pattern": true
+ },
+ {
+  "k": "Enerji dengesi (t = {0})",
+  "en": "Energy balance (t = {0})",
+  "pattern": true
+ },
+ {
+  "k": "Beklenmeyen simge '{0}'",
+  "en": "Unexpected token '{0}'",
+  "pattern": true
+ },
+ {
+  "k": "ω = {0} rad/s, periyot {1}",
+  "en": "ω = {0} rad/s, period {1}",
+  "pattern": true
+ },
+ {
+  "k": "en sıcak nokta: {0} {1} K",
+  "en": "hot spot: {0} {1} K",
+  "pattern": true
+ },
+ {
+  "k": "Genlik spektrumu — {0}",
+  "en": "Amplitude spectrum — {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: ışınım kapatıldı",
+  "en": "{0}: radiation turned off",
+  "pattern": true
+ },
+ {
+  "k": "Spektrum (FFT) — {0}",
+  "en": "Spectrum (FFT) — {0}",
+  "pattern": true
+ },
+ {
+  "k": "Dengede (fark %{0})",
+  "en": "Balanced (difference {0}%)",
+  "pattern": true
+ },
+ {
+  "k": "{0} · algoritma {1} · {2}",
+  "en": "{0} · algorithm {1} · {2}",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}/qr (silindi)",
+  "en": "{0}/{1}/qr (deleted)",
+  "pattern": true
+ },
+ {
+  "k": "Kare {0}/{1} (t = {2})",
+  "en": "Frame {0}/{1} (t = {2})",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}/{2} (silindi)",
+  "en": "{0}/{1}/{2} (deleted)",
+  "pattern": true
+ },
+ {
+  "k": "{0} sayı olmalı",
+  "en": "{0} must be a number",
+  "pattern": true
+ },
+ {
+  "k": "Algoritma ({0})",
+  "en": "Algorithm ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} (otomatik)",
+  "en": "{0} (auto)",
+  "pattern": true
+ },
+ {
+  "k": "Algoritma: {0}",
+  "en": "Algorithm: {0}",
+  "pattern": true
+ },
+ {
+  "k": "arayüz → {0}",
+  "en": "interface → {0}",
+  "pattern": true
+ },
+ {
+  "k": "ışınım {0} W",
+  "en": "radiation {0} W",
+  "pattern": true
+ },
+ {
+  "k": "Fazlar: {0}",
+  "en": "Phases: {0}",
+  "pattern": true
+ },
+ {
+  "k": "({0} dosya)",
+  "en": "({0} files)",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}/T yok",
+  "en": "{0}/{1}/T is missing",
+  "pattern": true
+ },
+ {
+  "k": "genlik {0}",
+  "en": "amplitude {0}",
+  "pattern": true
+ },
+ {
+  "k": "Kare {0}/{1}",
+  "en": "Frame {0}/{1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} kare",
+  "en": "{0} frames",
+  "pattern": true
+ }
+]

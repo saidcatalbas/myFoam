@@ -1,0 +1,1287 @@
+[
+{
+"src": "Çıkış basıncı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Ön karışımlı / kısmi ön karışımlı türbülanslı yanma (Weller b-Xi modeli).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "İki sıkıştırılamaz faz + faz değişimi (kavitasyon: Schnerr-Sauer, Kunz, Merkle).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "İç alan bu sıcaklıkla başlar; alev kendini sürdürür.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "${0} bir tam sayı olarak tanımlı değil ({1}); #calc/#eval ifadeleri ölçeklenemez. Hücre boyutunu belirleyen girdiyi (ör. cellWidth) 'Herhangi bir sözlük girdisi' parametresiyle değiştiren tek parametreli bir çalışma kurun; GCI o çalışmada da hesaplanabilir.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "' gerekli",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "' ölçeklenemiyor (yalnızca tam sayı veya $değişken)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "' — 'ham metin' biçimini kullanın",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "(OpenFOAM, basınç+viskoz)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": ") mesh'in dışında",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "). Daha hassas sonuç için mesh'i inceltin.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "). Mesh'i inceltin.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "): varyantta yeniden uygulanmaz",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "); #calc/#eval ifadeleri ölçeklenemez. Hücre boyutunu belirleyen girdiyi (ör. cellWidth) 'Herhangi bir sözlük girdisi' parametresiyle değiştiren tek parametreli bir çalışma kurun; GCI o çalışmada da hesaplanabilir.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "-postProcess (kuvvetler)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": ": dosya bulunamadı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": ": düzeltilemedi (",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": ": düzenlenecek dosya yok",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": ": ikili (binary) alan düzeltilemedi",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": ": nokta değeri okunamadı (",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "; 1'e yakın olmalı) — daha ince mesh'ler önerilir.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "< 1.3: Celik ve ark. (2008) r > 1.3 önerir.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Alan boyutları farklı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Asimptotik bölgede olmayabilir (oran",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Asimptotik bölgede olmayabilir (oran {0}; 1'e yakın olmalı) — daha ince mesh'ler önerilir.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Bilinmeyen değer biçimi:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Bilinmeyen değer biçimi: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Bilinmeyen parametre türü:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Bilinmeyen parametre türü: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Blok hücre sayısı üç değer olmalı: (",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Blok hücre sayısı üç değer olmalı: ({0})",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Bu vaka zaten bir çalışmanın varyantı; çalışmayı ana vaka üzerinde tanımlayın",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Bu vakanın mesh'i içe aktarılmış (blockMeshDict yok): sistematik olarak inceltilmiş mesh'ler otomatik üretilemez. Mesh'leri dış programda r ≥ 1.3 oranıyla üretip ayrı vakalar olarak çözün ve Karşılaştır panelini kullanın.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Bu çalışma zaten çalışıyor",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Cd (yalnız basınç)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Cl (yalnız basınç)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Debi dengesizliği",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Debi {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Değer listesi boş",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Değer sayısı 1–100 olmalı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Değer sıfır: bağıl hata tanımsız (mutlak fark kullanılmalı).",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "En az bir parametre tanımlayın",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "GCI hesaplanamadı:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "GCI hesaplanamadı: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "GCI için değeri olan en az üç tamamlanmış mesh gerekir",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "GCI için tam olarak üç mesh gerekir",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "GCI: değerlerden biri sayı değil (NaN/sonsuz)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "GCI: mesh'ler farklı boyutlarda olmalı (r > 1)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Giren debi",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Giren kütlesel debi",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Görünür mertebe hesaplanamadı (değişim mesh'le azalmıyor).",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Görünür mertebe p =",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Görünür mertebe p = {0} beklenenden yüksek; sonucu dikkatle yorumlayın.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Görünür mertebe p = {0} çok düşük.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Hücre bağlantıları farklı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Hücre sayısı '",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Hücre sayısı '{0}' ölçeklenemiyor (yalnızca tam sayı veya $değişken)",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Iraksama: mesh inceldikçe",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Iraksama: mesh inceldikçe {0} değişimi büyüyor (R = {1} ≥ 1). Mesh bağımsızlığı yok — mesh'ler asimptotik bölgenin dışında ya da çözümler yakınsamamış olabilir.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Isı gücü sayı olmalı:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Isı gücü sayı olmalı: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Isı kaynağı parametresi için katı bölge seçin",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Isı kaynağı {0} [W]",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Kaldırma (basınç)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Kaldırma kuvveti (OpenFOAM)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mesh bağımsızlığı sağlanmadı: GCI %",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mesh bağımsızlığı sağlanmadı: GCI %{0} (> %5, ±{1}). Mesh'i inceltin.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Mesh hücre çarpanı (her yönde)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mesh sayısı 3–5 olmalı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mesh çarpanları pozitif sayı olmalı:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mesh çarpanları pozitif sayı olmalı: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Mesh çarpanı pozitif olmalı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mesh'ler farklı:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mesh'ler farklı: {0} / {1} hücre",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Mevcut değer okunamadı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mevcut değerde sayı yok: '",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mevcut değerde sayı yok: '{0}' — 'ham metin' biçimini kullanın",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Mevcut değerde vektör yok:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mevcut değerde vektör yok: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Mevcut vektör sıfır: büyüklük değiştirilemez — bileşen (x/y/z) biçimini kullanın",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mod: factorial veya oat",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Mühendislik",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Nokta (",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Nokta ({0}) mesh'in dışında",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Nokta koordinatları farklı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Nokta ölçümü: koordinat okunamadı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Nokta ölçümü: üç koordinat gerekli",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Salınımlı yakınsama (ε32/ε21 < 0): GCI %",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Salınımlı yakınsama (ε32/ε21 < 0): GCI %{0} yaklaşık bir değerdir, güvenilirliği düşüktür (Celik ve ark. 2008). Daha ince bir mesh ekleyin.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Salınımlı ıraksama (R =",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Salınımlı ıraksama (R = {0} ≤ −1): {1} mesh'le salınarak uzaklaşıyor. Mesh bağımsızlığı yok; çözümlerin yakınsadığını denetleyin.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Sayı bekleniyordu:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Sayı bekleniyordu: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Sonuç zamanı yok (yalnızca 0/)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Sözlük parametresi için dosya ve anahtar yolu gerekli",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Sürükleme (basınç)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Sürükleme kuvveti (OpenFOAM)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Sınır koşulu parametresi için '",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Sınır koşulu parametresi için '{0}' gerekli",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "T maks. (tüm bölgeler)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "T ort. {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Temel mesh konumu: fine / medium / coarse",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Temel vaka geçerli bir OpenFOAM vakası değil",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Temel vakada ek mesh işlemleri var (",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Uyarı: bir yönde yalnızca",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Uyarı: bir yönde yalnızca {0} hücre kaldı",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Varyant klasörü zaten var:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Varyant klasörü zaten var: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Viskozite girdisi bulunamadı (transportProperties nu / thermophysicalProperties mu)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Yakınsama özeti çıkarılamadı:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Yakınsama özeti çıkarılamadı: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Zaman adımı / iterasyon",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "başarısız (çıkış kodu",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "beklenenden yüksek; sonucu dikkatle yorumlayın.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "bir sözlük; bir değer girdisi seçin",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "bir tam sayı olarak tanımlı değil (",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "blockMesh hücre sayısı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "blockMesh hücre sayısı {0} → {1} (×{2} her yönde)",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "blockMeshDict bloklarının",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "blockMeshDict bloklarının {0} tanesi çözümlenemedi (hücre sayısı/grading biçimi)",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "blockMeshDict içinde 'blocks' bulunamadı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "blockMeshDict yok: mesh içe aktarılmış ya da başka bir araçla üretilmiş",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "blockMeshDict'te hex blok yok",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "bu kopyada yok → startFrom latestTime",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "controlDict'te application tanımlı değil",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "controlDict: startTime {0} bu kopyada yok → startFrom latestTime",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "değeri yok",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "değerini veriyor: ince mesh yeterli (GCI ≈ 0); görünür mertebe hesaplanamadı.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "değişimi büyüyor (R =",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "her yönde)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "hücre kaldı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "için sayısal belirsizlik yaklaşık ±",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "katı bir bölge değil",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "maks.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "mesh'le salınarak uzaklaşıyor. Mesh bağımsızlığı yok; çözümlerin yakınsadığını denetleyin.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "mesh'ten bağımsız (GCI ≈ 0).",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "nonuniform değer ortalamayla değiştirildi (yeni mesh)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "p ort. {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "q(p) tanımsız",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "silindi (yüzey alanı, yeni mesh'le uyumsuz)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "study.json okunamadı:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "study.json okunamadı: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "tanesi çözümlenemedi (hücre sayısı/grading biçimi)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "varyant çok fazla (en çok",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "veri yetersiz",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "y+ ort. {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "yaklaşık bir değerdir, güvenilirliği düşüktür (Celik ve ark. 2008). Daha ince bir mesh ekleyin.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "{0} (OpenFOAM, basınç+viskoz)",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0} -postProcess (kuvvetler)",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0} başarısız (çıkış kodu {1})",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0} katı bir bölge değil",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0} maks.{1}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0} silindi (yüzey alanı, yeni mesh'le uyumsuz)",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0} varyant çok fazla (en çok {1})",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0} çıkış kodu {1}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0}: dosya bulunamadı",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0}: düzeltilemedi ({1})",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0}: düzenlenecek dosya yok",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0}: ikili (binary) alan düzeltilemedi",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0}: nokta değeri okunamadı ({1})",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0}: {1} bir sözlük; bir değer girdisi seçin",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0}: {1} içinde {2} değeri yok",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "{0}: {1} nonuniform değer ortalamayla değiştirildi (yeni mesh)",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Çalışma süresi",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Çalışma {0}: {1}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Çözücü logu yok",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Çözücü süresi (ClockTime)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Çözüm asimptotik bölgede (GCI32 / (r21^p·GCI21) =",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Çözüm asimptotik bölgede (GCI32 / (r21^p·GCI21) = {0} ≈ 1).",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Çıkan debi",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Üç mesh de aynı sonucu veriyor:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Üç mesh de aynı sonucu veriyor: {0} mesh'ten bağımsız (GCI ≈ 0).",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "çok düşük.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "İki ince mesh aynı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "İki ince mesh aynı sonucu veriyor; görünür mertebe hesaplanamaz.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "İki ince mesh aynı {0} değerini veriyor: ince mesh yeterli (GCI ≈ 0); görünür mertebe hesaplanamadı.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "İnce mesh kabul edilebilir: GCI %",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "İnce mesh kabul edilebilir: GCI %{0} (±{1}). Daha hassas sonuç için mesh'i inceltin.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "İnce mesh yeterli: GCI %",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "İnce mesh yeterli: GCI %{0} — {1} için sayısal belirsizlik yaklaşık ±{2}.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "İnceltme oranı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "İnceltme oranı 1.1–4 arasında olmalı (önerilen ≥ 1.3)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "İnceltme oranı {0} < 1.3: Celik ve ark. (2008) r > 1.3 önerir.",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Δp statik (giriş→çıkış)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Δp toplam (giriş→çıkış)",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Δp toplam, debi ağırlıklı",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "≥ 1). Mesh bağımsızlığı yok — mesh'ler asimptotik bölgenin dışında ya da çözümler yakınsamamış olabilir.",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "); eski sürüm geri alındı",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "); yeni myFoam.exe'yi elle indirip değiştirin",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "Accept",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "Bu sürüm yeni bir çalışma ortamı gerektiriyor: tam paketi (zip) indirin.",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "Bu sürümde ayrı bir myFoam.exe dosyası yok: tam paketi (zip) indirin.",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "Dosya boyutu bilinmiyor ya da geçersiz; otomatik kurulum yapılmaz.",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "Dosyanın SHA-256 özeti yayımlanmamış; güvenlik için otomatik kurulum yapılmaz.",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "Geliştirme modu: uygulama dosyaları exe'nin yanındaki kaynak klasöründen geliyor; git ile güncelleyin.",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "SHA-256 özeti uyuşmuyor: dosya bozuk ya da değiştirilmiş — kurulum yapılmadı",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "bayt) — kurulum yapılmadı",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "bağlanılamadı:",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "bağlanılamadı: {0}",
+"kind": "pattern",
+"file": "server/updater.py"
+},
+{
+"src": "döndürdü (",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "geçersiz",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "geçersiz {0}: {1}",
+"kind": "pattern",
+"file": "server/updater.py"
+},
+{
+"src": "indirilen dosya bir Windows programı değil — kurulum yapılmadı",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "indirilen dosya yayındaki boyuttan büyük — kurulum yapılmadı",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "indirilen dosyanın boyutu uyuşmuyor (",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "indirilen dosyanın boyutu uyuşmuyor ({0} / {1} bayt) — kurulum yapılmadı",
+"kind": "pattern",
+"file": "server/updater.py"
+},
+{
+"src": "kabul edilmedi (yalnızca https):",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "myFoam.exe bulunamadı.",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "myFoam.exe ile başlatılmadı (kaynak koddan ya da WSL): yeni sürümü elle kurun.",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "myFoam.exe'nin klasörüne yazılamıyor; yeni myFoam.exe'yi elle indirip değiştirin.",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "sunucu HTTP",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "sunucu HTTP {0} döndürdü ({1})",
+"kind": "pattern",
+"file": "server/updater.py"
+},
+{
+"src": "sürüm bilgisi beklenenden büyük",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "sürüm bilgisi okunamadı (JSON değil)",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "sürüm bilgisinde tag_name yok",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "yayında dosyanın SHA-256 özeti yok — güvenlik için kurulum yapılmadı",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "yayındaki dosya boyutu geçersiz — kurulum yapılmadı",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "yeni exe yerine konamadı (",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "yeni exe yerine konamadı ({0}); eski sürüm geri alındı",
+"kind": "pattern",
+"file": "server/updater.py"
+},
+{
+"src": "yönlendirme adresi",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "{0} kabul edilmedi (yalnızca https): {1}",
+"kind": "pattern",
+"file": "server/updater.py"
+},
+{
+"src": "çalışan exe yeniden adlandırılamadı (",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "çalışan exe yeniden adlandırılamadı ({0}); yeni myFoam.exe'yi elle indirip değiştirin",
+"kind": "pattern",
+"file": "server/updater.py"
+},
+{
+"src": "İndirme adresi https değil; otomatik kurulum yapılmaz.",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "(benzerlik değişkeni)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "), en büyük sapma",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": ", referans",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": ", referans {0}",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "0.001'den küçükse akış durağan kabul edilir",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "100 × 30 (3 000 hücre, 2B)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "120 × 60, duvara sıkıştırılmış (7 200 hücre, 2B)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "128 × 128 düzgün (16 384 hücre, 2B)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "1B, 50 + 20 hücre (iki bölge)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "2B RANS (k-ω SST, duvar fonksiyonu): basamak arkasındaki ayrılma kabarcığının yeniden tutunma uzunluğu, alt duvardaki kayma gerilmesinin işaret değiştirdiği noktadan bulunur.",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "2B laminer, durağan hâle gelen geçici çözüm. Kare kavitede dikey merkez çizgisindeki u ve yatay merkez çizgisindeki v hızları Ghia vd. (1982) çok ızgaralı çözümünün tablo değerleriyle karşılaştırılır (sayısal şema doğruluğu, basınç–hız bağlaşımı).",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "2B laminer, zamana bağlı: Kármán girdap yolu. forceCoeffs'in C_L geçmişinden Strouhal sayısı (sıfır geçişleri) ve ortalama C_D hesaplanır.",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "6 blok (16 320 hücre, 2B)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "64 × 64 düzgün (4 096 hücre, 2B)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": ": alanlar",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "; 15 iç nokta",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "; Williamson eğrisi St(100) =",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Alan bulunamadı: {0}/{1}{2}",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "Alt duvar sürtünme katsayısı (basamaktan sonra)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Alt duvarda geri akış bulunamadı (u hiç negatif olmadı).",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Analitik (seri dirençler)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Analitik gelişmiş akış: −12νU/H²·(x − L)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Analiz penceresi",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Arayüz sıcaklığı T_ara",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Aynı geometri Re = 1000'de: daha ince duvar tabakaları ve köşe girdapları; durağan SIMPLEC çözümü Ghia vd. (1982) Re = 1000 sütunlarıyla karşılaştırılır.",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Basınç gradyanı dp/dx (kinematik, p/ρ)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Bilinmeyen doğrulama vakası:",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Bilinmeyen doğrulama vakası: {0}",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "Blasius f″(0) (Python atış çözümü)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Cf: ortalama göreli sapma ≤ %3 geçti, ≤ %6 uyarı (x/L = 0.1–0.9); profil: max |Δ(u/U)| ≤ 0.02 geçti, ≤ 0.05 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "D = 1, U = 1, ν = 0.01; alan −15D…25D × ±15D; t = 150 D/U, son 60 D/U analiz edilir; t = 3–4 arası kısa bir yanal hız darbesi kopmayı başlatır",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Debi (profil integrali) / (U_ort·H)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Durağanlık: t =",
+"kind": "exact",
+"file": "server/validation.py"
+}
+]

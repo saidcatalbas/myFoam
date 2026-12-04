@@ -5,7 +5,8 @@ import { h, icon, iconBtn, btn, toast, modal, menu, splitter, clear, select, inp
 import { initScene, loadBoundary, scene } from './scene.js';
 import { LogView } from './logview.js';
 import { navigate, validateCase, diagnoseJob } from './actions.js';
-import { initI18n, setLang, getLang } from './i18n.js';
+import { initI18n, setLang, getLang, LANGS } from './i18n.js';
+import { tourButton } from './tour.js';
 
 const PANELS = [
   { id: 'case', label: 'Vaka', icon: 'folder', group: 'Hazırlık' },
@@ -22,13 +23,19 @@ const PANELS = [
   { id: 'control', label: 'Kontrol & FO', icon: 'clock', group: 'Sayısal' },
   { id: 'parallel', label: 'Paralel', icon: 'layers', group: 'Sayısal' },
   { id: 'run', label: 'Çalıştır', icon: 'play', group: 'Çözüm' },
+  { id: 'study', label: 'Parametrik Çalışma', icon: 'list', group: 'Çözüm' },
+  { id: 'remote', label: 'Uzak Çalıştırma', icon: 'link', group: 'Çözüm' },
   { id: 'results', label: 'Sonuçlar', icon: 'eye', group: 'Son işlem' },
   { id: 'plots', label: 'Grafikler', icon: 'chart', group: 'Son işlem' },
+  { id: 'compare', label: 'Karşılaştır', icon: 'copy', group: 'Son işlem' },
+  { id: 'report', label: 'Rapor', icon: 'download', group: 'Son işlem' },
   { id: 'files', label: 'Dosyalar', icon: 'file', group: 'Araçlar' },
+  { id: 'history', label: 'Geçmiş', icon: 'undo', group: 'Araçlar' },
+  { id: 'validation', label: 'Doğrulama Vakaları', icon: 'check', group: 'Araçlar' },
   { id: 'dev', label: 'Derleyici', icon: 'code', group: 'Araçlar' },
   { id: 'diagnostics', label: 'Teşhis', icon: 'bug', group: 'Araçlar' },
 ];
-const NEEDS_CASE = new Set(PANELS.map((p) => p.id).filter((x) => x !== 'case' && x !== 'dev'));
+const NEEDS_CASE = new Set(PANELS.map((p) => p.id).filter((x) => !['case', 'dev', 'validation'].includes(x)));
 // panels that work on the active region of a multi-region (CHT) case: re-rendered when the region changes
 const REGION_PANELS = new Set(['regions', 'physics', 'boundary', 'initial', 'schemes', 'solution']);
 const MESH_APPS = /^(blockMesh|snappyHexMesh|.*ToFoam|transformPoints|renumberMesh|createPatch|extrudeMesh|refineMesh|mirrorMesh|splitMeshRegions|cartesianMesh|cartesian2DMesh|tetMesh|pMesh|stitchMesh|mergeMeshes|subsetMesh|createBaffles|polyDualMesh|collapseEdges|refineHexMesh|reconstructParMesh|rotateMesh|checkMesh|setsToZones|topoSet|autoPatch|extrude2DMesh|moveMesh|PDRblockMesh|foamyHexMesh)$/;
@@ -250,13 +257,23 @@ function renderTopbar() {
     S.case ? btn('Ön kontrol', () => validateCase().then(() => showPanel('diagnostics')), { icon: 'check', small: true, title: 'Kurulumu çalıştırmadan denetle' }) : null,
     S.case ? btn(run ? 'Çalışıyor…' : 'Çalıştır', () => showPanel('run'), { icon: 'play', small: true, primary: !run, cls: run ? 'running' : '' }) : null,
     run ? iconBtn('stop', 'Durdur (yaz ve dur)', () => api.post('jobs/stop', { id: run.id, mode: 'write' })) : null,
+    tourButton(),
     h('span#conn.conn', { title: 'Sunucu bağlantısı', class: S.connected ? 'on' : '' }),
-    // language switch: shows the language you switch TO (EN while Turkish is on, TR while English is on)
+    // language menu: the button shows the active language; names are written in their own language
     h('button.btn.sm.lang-btn', {
       type: 'button', dataset: { i18nSkip: '' },
-      title: getLang() === 'en' ? 'Türkçe arayüz' : 'English interface',
-      onclick: async () => { await setLang(getLang() === 'en' ? 'tr' : 'en'); renderTopbar(); },
-    }, getLang() === 'en' ? 'TR' : 'EN'),
+      title: 'Dil / Language / Sprache / Idioma / 语言',
+      onclick: (e) => {
+        const m = menu(e.currentTarget, LANGS.map((l) => ({
+          label: l.name, icon: l.id === getLang() ? 'check' : null,
+          onClick: async () => {
+            try { await setLang(l.id); } catch (err) { toast(`Dil dosyası yüklenemedi: ${err.message}`, 'error'); }
+            renderTopbar();
+          },
+        })));
+        m.dataset.i18nSkip = '';
+      },
+    }, getLang() === 'zh' ? '中文' : getLang().toUpperCase()),
     iconBtn(document.documentElement.dataset.theme === 'light' ? 'moon' : 'sun', 'Tema', () => {
       const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
@@ -321,6 +338,7 @@ function openSettings() {
     h('div.info-box', h('div', `Sunucu: myFoam ${env.serverVersion} · ${env.numApps} OpenFOAM uygulaması · ${env.nproc} çekirdek · MPI: ${env.mpirun || 'yok'}`),
       h('div', `Dağıtım: ${env.distro || '-'} · Vaka klasörü Windows'ta: `, h('code', env.casesRootWin || ''))),
   );
+  import('./update.js').then((m) => body.append(m.updateBox())).catch(() => {});   // opt-in update check (no network until clicked)
   modal({
     title: 'Ayarlar', body, actions: [
       { label: 'Vazgeç' },

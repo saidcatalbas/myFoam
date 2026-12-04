@@ -1,7 +1,8 @@
-// myFoam — interface language. The source text of the UI (and of server messages) is Turkish; English comes from
-// web/js/i18n/en.json (built by tools/i18n: exact strings + patterns with {0} placeholders).
-// English is applied to the live DOM: text nodes and title/placeholder/aria-label attributes are translated as
-// they appear (MutationObserver), and restored when switching back to Turkish. No page reload is needed.
+// myFoam — interface language. The source text of the UI (and of server messages) is Turkish; other languages come
+// from web/js/i18n/<lang>.json (built by tools/i18n: exact strings + patterns with {0} placeholders). A language
+// other than English falls back to English for strings it doesn't have yet.
+// Translations are applied to the live DOM: text nodes and title/placeholder/aria-label attributes are translated
+// as they appear (MutationObserver), and restored when switching back to Turkish. No page reload is needed.
 
 const KEY = 'myfoam.lang';
 const ATTRS = ['title', 'placeholder', 'aria-label'];
@@ -10,8 +11,19 @@ const SKIP = 'textarea, script, style, pre, code, [contenteditable="true"], .ed-
 const TR_LETTERS = /[çğıöşüÇĞİÖŞÜ]/;
 const HAS_LETTER = /[A-Za-zçğıöşüÇĞİÖŞÜ]/;
 
+/** Interface languages: code, own name, number/date locale. */
+export const LANGS = [
+  { id: 'tr', name: 'Türkçe', locale: 'tr-TR' },
+  { id: 'en', name: 'English', locale: 'en-US' },
+  { id: 'de', name: 'Deutsch', locale: 'de-DE' },
+  { id: 'es', name: 'Español', locale: 'es-ES' },
+  { id: 'zh', name: '中文', locale: 'zh-CN' },
+];
+const known = (l) => LANGS.some((x) => x.id === l);
+
 let lang = 'tr';
-try { lang = localStorage.getItem(KEY) === 'en' ? 'en' : 'tr'; } catch { /* storage blocked */ }
+try { const l = localStorage.getItem(KEY); lang = known(l) ? l : 'tr'; } catch { /* storage blocked */ }
+let loaded = null;         // language whose dictionary is in exact/patterns
 
 let exact = null;          // Map  turkish -> english
 let patterns = [];         // [{ re, order, dst }]
@@ -22,16 +34,30 @@ const textState = new WeakMap();   // Text -> { o: original, t: translated }
 const attrState = new WeakMap();   // Element -> { [attr]: { o, t } }
 
 export function getLang() { return lang; }
-export function locale() { return lang === 'en' ? 'en-US' : 'tr-TR'; }
+export function locale() { return (LANGS.find((x) => x.id === lang) || LANGS[0]).locale; }
 globalThis.mfLocale = locale;
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const words = (s) => (s.toLocaleLowerCase('tr').match(/[\p{L}]{3,}/gu) || []);
 
-async function loadDict() {
-  if (exact) return;
-  const r = await fetch('/js/i18n/en.json', { cache: 'no-cache' });
-  const j = await r.json();
+async function fetchDict(l) {
+  const r = await fetch(`/js/i18n/${l}.json`, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`${l}.json: HTTP ${r.status}`);
+  return r.json();
+}
+
+async function loadDict(l) {
+  if (loaded === l && exact) return;
+  // the language's own entries first, English for whatever it doesn't have yet
+  const dicts = [await fetchDict(l)];
+  if (l !== 'en') { try { dicts.push(await fetchDict('en')); } catch { /* English is optional here */ } }
+  const j = { exact: {}, patterns: [] };
+  for (const d of dicts.slice().reverse()) Object.assign(j.exact, d.exact || {});
+  for (const d of dicts) j.patterns.push(...(d.patterns || []));
+  // letters that are Turkish but not part of the target language (German has ö/ü, Spanish ü)
+  TR_ALL = { de: /[çğışÇĞİŞ]/g, es: /[çğıöşÇĞİÖŞ]/g }[l] || /[çğıöşüÇĞİÖŞÜ]/g;
+  cache.clear();
+  loaded = l;
   exact = new Map(Object.entries(j.exact));
   patterns = [];
   byWord = new Map();
@@ -61,7 +87,7 @@ async function loadDict() {
 
 // How "Turkish" a result still is: leftover Turkish letters, plus Turkish words without special letters
 // ("ortalama", "katman") taken from the dictionary's Turkish side. Lower = better translation.
-const TR_ALL = /[çğıöşüÇĞİÖŞÜ]/g;
+let TR_ALL = /[çğıöşüÇĞİÖŞÜ]/g;
 let trWords = new Set();
 const badness = (s) => {
   let n = (s.match(TR_ALL) || []).length;
@@ -189,9 +215,9 @@ function replaceFragments(core) {
 
 globalThis.mfT = (s) => t(s);
 
-/** English for a Turkish UI string (or the string itself when there is none / Turkish is active). */
+/** The active language's text for a Turkish UI string (or the string itself when there is none / Turkish is active). */
 export function t(s) {
-  if (lang !== 'en' || !exact || typeof s !== 'string') return s;
+  if (lang === 'tr' || !exact || typeof s !== 'string') return s;
   const v = translate(s);
   return v === null ? s : v;
 }
@@ -276,20 +302,21 @@ function stop() {
 /** Call once at start-up (before the first render). */
 export async function initI18n() {
   document.documentElement.lang = lang;
-  if (lang === 'en') {
-    try { await loadDict(); start(); } catch (e) { console.warn('i18n', e); lang = 'tr'; }
+  if (lang !== 'tr') {
+    try { await loadDict(lang); start(); } catch (e) { console.warn('i18n', e); lang = 'tr'; document.documentElement.lang = 'tr'; }
   }
 }
 
 /** Switch the interface language in place. */
 export async function setLang(l) {
-  l = l === 'en' ? 'en' : 'tr';
+  l = known(l) ? l : 'tr';
   if (l === lang) return;
-  if (l === 'en') await loadDict();
+  if (l !== 'tr') await loadDict(l);
+  stop();                       // back to the Turkish originals, then translate again
   lang = l;
   try { localStorage.setItem(KEY, l); } catch { /* ignore */ }
   document.documentElement.lang = l;
-  if (l === 'en') start(); else stop();
+  if (l !== 'tr') start();
   window.dispatchEvent(new CustomEvent('myfoam:lang', { detail: l }));
 }
 

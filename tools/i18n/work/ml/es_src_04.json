@@ -1,0 +1,1322 @@
+[
+ {
+  "k": "' yamasını wall yap",
+  "en": "' → set patch to wall"
+ },
+ {
+  "k": "' yaz",
+  "en": "' (write it)"
+ },
+ {
+  "k": "' ≠ yama tipi '",
+  "en": "' ≠ patch type '"
+ },
+ {
+  "k": "'; bu kısıt tipinde tüm alanlar '",
+  "en": "'; for this constraint type all fields must use the '"
+ },
+ {
+  "k": ") yaması",
+  "en": ") patch is not defined in"
+ },
+ {
+  "k": "0 klasörü bulunamadı.",
+  "en": "0 folder not found."
+ },
+ {
+  "k": "0 klasörü yok (0.orig var)",
+  "en": "0 folder missing (0.orig exists)"
+ },
+ {
+  "k": "0.orig → 0 kopyala",
+  "en": "Copy 0.orig → 0"
+ },
+ {
+  "k": ": 'bounded' önerilir",
+  "en": ": 'bounded' is recommended"
+ },
+ {
+  "k": ": başlangıç değeri sıfır",
+  "en": ": initial value is zero"
+ },
+ {
+  "k": ": boyutlar hatalı",
+  "en": ": dimensions are wrong"
+ },
+ {
+  "k": ": duvar fonksiyonu 'wall' olmayan yamada",
+  "en": ": wall function on a non-'wall' patch"
+ },
+ {
+  "k": ": fixedValue için 'value' yok",
+  "en": ": no 'value' for fixedValue"
+ },
+ {
+  "k": ": giriş değeri sıfır",
+  "en": ": inlet value is zero"
+ },
+ {
+  "k": ": inletOutlet için 'inletValue' yok",
+  "en": ": no 'inletValue' for inletOutlet"
+ },
+ {
+  "k": ": liste iç alan + '$internalField' makrosu",
+  "en": ": list internal field + '$internalField' macro"
+ },
+ {
+  "k": ": mesh'te olmayan yama '",
+  "en": ": patch not in the mesh '"
+ },
+ {
+  "k": ": tanınmayan tip '",
+  "en": ": unrecognized type '"
+ },
+ {
+  "k": "=0 türbülans modelinde sıfıra bölmeye yol açar (çökme).",
+  "en": "=0 causes division by zero in the turbulence model (crash)."
+ },
+ {
+  "k": "Ayrıştırılmış mesh eski",
+  "en": "Decomposed mesh is outdated"
+ },
+ {
+  "k": "Basınç referansı yok",
+  "en": "No pressure reference"
+ },
+ {
+  "k": "Başlangıç alanları 0.orig içinde. Çalıştırmadan önce 0 klasörüne kopyalanmalı.",
+  "en": "Initial fields are in 0.orig. They must be copied to the 0 folder before running."
+ },
+ {
+  "k": "Başlangıç alanları yok",
+  "en": "No initial fields"
+ },
+ {
+  "k": "Başlangıç alanı eksik:",
+  "en": "Missing initial field:"
+ },
+ {
+  "k": "Bilinen kurulum hatası bulunamadı. Çalıştırmaya hazır.",
+  "en": "No known setup errors found. Ready to run."
+ },
+ {
+  "k": "Birden fazla düzenli ifadeli residualControl anahtarı (ör. \"(h|e)\" ve \"(k|omega)\") Windows çalışma ortamında çözücü bitişinde çökmeye ve uzun beklemeye yol açıyor (çıkış kodu 0xC0000374). Enerji için tek bir alan adı (h ya da e) yazın.",
+  "en": "Multiple regex residualControl keys (e.g. \"(h|e)\" and \"(k|omega)\") cause a crash and a long wait at solver exit in the Windows runtime (exit code 0xC0000374). Write a single field name for energy (h or e)."
+ },
+ {
+  "k": "Bu Reynolds sayısında akış büyük olasılıkla türbülanslıdır. Bir RAS modeli (kOmegaSST) seçmeyi düşünün.",
+  "en": "At this Reynolds number the flow is most likely turbulent. Consider choosing a RAS model (kOmegaSST)."
+ },
+ {
+  "k": "Disk ve süre maliyeti yüksek. writeInterval'ı artırın veya purgeWrite kullanın.",
+  "en": "High disk and time cost. Increase writeInterval or use purgeWrite."
+ },
+ {
+  "k": "Eksik şema:",
+  "en": "Missing scheme:"
+ },
+ {
+  "k": "Enerji (h/e) için çözücü yok",
+  "en": "No solver for energy (h/e)"
+ },
+ {
+  "k": "Final ekle",
+  "en": "Add Final"
+ },
+ {
+  "k": "Final' çözücüsü yok",
+  "en": "Final' solver missing"
+ },
+ {
+  "k": "Fiziksel çekirdekten fazla işlem verimsizdir.",
+  "en": "Using more processes than physical cores is inefficient."
+ },
+ {
+  "k": "Geometri dosyası yok:",
+  "en": "Geometry file missing:"
+ },
+ {
+  "k": "Gevşetme katsayıları yok",
+  "en": "No relaxation factors"
+ },
+ {
+  "k": "Geçici çözücüde steadyState",
+  "en": "steadyState in a transient solver"
+ },
+ {
+  "k": "Her OpenFOAM vakası system/controlDict gerektirir.",
+  "en": "Every OpenFOAM case requires system/controlDict."
+ },
+ {
+  "k": "Hiç 'wall' tipli yama yok",
+  "en": "No 'wall' type patch"
+ },
+ {
+  "k": "Hiçbir sınırda basınç sabitlenmemiş (kapalı alan). fvSolution →",
+  "en": "Pressure is not fixed at any boundary (closed domain). fvSolution →"
+ },
+ {
+  "k": "Kararlı sıkıştırılamaz çözümlerde konveksiyon terimleri 'bounded Gauss ...' ile daha kararlıdır.",
+  "en": "In steady incompressible solutions, convection terms are more stable with 'bounded Gauss ...'."
+ },
+ {
+  "k": "Kararlı çözücüde zaman şeması",
+  "en": "Time scheme in a steady solver"
+ },
+ {
+  "k": "Kenar dosyası yok:",
+  "en": "Edge file missing:"
+ },
+ {
+  "k": "Kendi kütüphane kontrolü yapılamadı",
+  "en": "Could not perform the own-library check"
+ },
+ {
+  "k": "Kinematik viskozite birimi m²/s'dir (hava ≈1.5e-5, su ≈1e-6). Dinamik viskozite (Pa·s) girilmiş olabilir.",
+  "en": "Kinematic viscosity has units of m²/s (air ≈1.5e-5, water ≈1e-6). Dynamic viscosity (Pa·s) may have been entered."
+ },
+ {
+  "k": "Kısıt tipli yamalar için OpenFOAM v2606 koşulu otomatik oluşturur; yine de açıkça yazmak önerilir.",
+  "en": "For constraint-type patches OpenFOAM v2606 creates the condition automatically; writing it explicitly is still recommended."
+ },
+ {
+  "k": "Makroları somut değere çevir",
+  "en": "Convert macros to concrete values"
+ },
+ {
+  "k": "Mesh okunamadı",
+  "en": "Could not read the mesh"
+ },
+ {
+  "k": "Model adı katalogda yok (yazım hatası olabilir).",
+  "en": "Model name is not in the catalog (may be a typo)."
+ },
+ {
+  "k": "PCG yalnızca simetrik matrisler içindir; taşınım denklemleri asimetriktir.",
+  "en": "PCG is only for symmetric matrices; transport equations are asymmetric."
+ },
+ {
+  "k": "Paralel çalıştırmadan önce decomposePar -force çalıştırın.",
+  "en": "Run decomposePar -force before running in parallel."
+ },
+ {
+  "k": "SIMPLE algoritması gevşetme olmadan genellikle ıraksar.",
+  "en": "The SIMPLE algorithm usually diverges without relaxation."
+ },
+ {
+  "k": "Seri çalıştır (Çalıştır panelinde Paralel'i kapat)",
+  "en": "Run serially (turn off Parallel in the Run panel)"
+ },
+ {
+  "k": "Son zaman adımı yazılmayacak",
+  "en": "The last time step will not be written"
+ },
+ {
+  "k": "Son zaman yazılmayacak",
+  "en": "The last time will not be written"
+ },
+ {
+  "k": "Sözdizimi hatası:",
+  "en": "Syntax error:"
+ },
+ {
+  "k": "Sıkıştırılamaz çözücülerde p kinematiktir (m²/s²).",
+  "en": "In incompressible solvers p is kinematic (m²/s²)."
+ },
+ {
+  "k": "Sınır koşulu fizik kontrolü yapılamadı",
+  "en": "Could not perform the boundary condition physics check"
+ },
+ {
+  "k": "Tahmini Courant sayısı yüksek (≈",
+  "en": "Estimated Courant number is high (≈"
+ },
+ {
+  "k": "Tanınmayan RAS modeli:",
+  "en": "Unrecognized RAS model:"
+ },
+ {
+  "k": "Türbülans hesaplayıcıyla doldur",
+  "en": "Fill with turbulence calculator"
+ },
+ {
+  "k": "Türbülans hesaplayıcıyı aç",
+  "en": "Open turbulence calculator"
+ },
+ {
+  "k": "Türbülans modeli duvar mesafesi kullanır; duvar olması gereken yamaların mesh tipi 'wall' olmalı.",
+  "en": "The turbulence model uses wall distance; patches that should be walls must have mesh type 'wall'."
+ },
+ {
+  "k": "Türbülans modelleri fvSchemes içinde wallDist { method meshWave; } ister.",
+  "en": "Turbulence models require wallDist { method meshWave; } in fvSchemes."
+ },
+ {
+  "k": "Viskozite tanımsız/sıfır",
+  "en": "Viscosity undefined/zero"
+ },
+ {
+  "k": "Zaman adımı pozitif olmalı.",
+  "en": "The time step must be positive."
+ },
+ {
+  "k": "] dışında.",
+  "en": "] — outside the box."
+ },
+ {
+  "k": "adım çözülecek ama sonuçlar her",
+  "en": "steps will be solved but results are written every"
+ },
+ {
+  "k": "adımda bir yazılıyor; son",
+  "en": "steps; the result of the last"
+ },
+ {
+  "k": "adımın sonucu kaydedilmez (çözüm biter ama son durum diske yazılmaz).",
+  "en": "steps is not saved (the solution finishes but the final state is not written to disk)."
+ },
+ {
+  "k": "alt bölge >",
+  "en": "subdomains >"
+ },
+ {
+  "k": "alt bölge için mesh küçük (",
+  "en": "subdomains: mesh is small ("
+ },
+ {
+  "k": "ama akış laminer modelleniyor",
+  "en": "but the flow is modeled as laminar"
+ },
+ {
+  "k": "bounded ekle",
+  "en": "Add bounded"
+ },
+ {
+  "k": "bulunamadı.",
+  "en": "not found."
+ },
+ {
+  "k": "constant/polyMesh bulunamadı. Mesh panelinden blockMesh/snappyHexMesh çalıştırın ya da mesh içe aktarın.",
+  "en": "constant/polyMesh not found. Run blockMesh/snappyHexMesh from the Mesh panel or import a mesh."
+ },
+ {
+  "k": "constant/polyMesh, processor* içindekinden daha yeni. Paralel çalıştırmadan önce yeniden decomposePar -force yapın.",
+  "en": "constant/polyMesh is newer than the one in processor*. Run decomposePar -force again before running in parallel."
+ },
+ {
+  "k": "controlDict sözdizimi hatası",
+  "en": "controlDict syntax error"
+ },
+ {
+  "k": "dosyası olmadan çözücü çalışmaz.",
+  "en": "file: the solver cannot run without it."
+ },
+ {
+  "k": "fixedValue koşulu bir 'value' girdisi ister.",
+  "en": "A fixedValue condition requires a 'value' entry."
+ },
+ {
+  "k": "fvSolution içinde",
+  "en": "In fvSolution:"
+ },
+ {
+  "k": "fvSolution → solvers içinde h veya e yok.",
+  "en": "No h or e in fvSolution → solvers."
+ },
+ {
+  "k": "geçici (transient) bir çözücü; ddtSchemes 'Euler' veya 'backward' olmalı.",
+  "en": "is a transient solver; ddtSchemes must be 'Euler' or 'backward'."
+ },
+ {
+  "k": "hücre → işlemci başına ≈",
+  "en": "cells → per processor ≈"
+ },
+ {
+  "k": "inletOutlet geri akış değeri (inletValue) ister.",
+  "en": "inletOutlet requires a backflow value (inletValue)."
+ },
+ {
+  "k": "inletValue $internalField ekle",
+  "en": "Add inletValue $internalField"
+ },
+ {
+  "k": "iç alanı 0. Türbülans modeli sıfıra bölme hatasıyla çöker.",
+  "en": "internal field is 0. The turbulence model crashes with a division-by-zero error."
+ },
+ {
+  "k": "iç alanı nonuniform (liste) ve bazı sınır koşulları 'value $internalField;' kullanıyor. OpenFOAM v2606 bunu okurken 'compound has already been transferred' hatası verir (decomposePar/çözücü çöker).",
+  "en": "internal field is nonuniform (list) and some boundary conditions use 'value $internalField;'. OpenFOAM v2606 raises a 'compound has already been transferred' error when reading this (decomposePar/solver crashes)."
+ },
+ {
+  "k": "için '",
+  "en": "for '"
+ },
+ {
+  "k": "için beklenen dimensions [",
+  "en": "expected dimensions ["
+ },
+ {
+  "k": "içinde pRefCell/pRefValue gerekli.",
+  "en": "needs pRefCell/pRefValue."
+ },
+ {
+  "k": "içinde tanımlı değil.",
+  "en": "."
+ },
+ {
+  "k": "işlemci. Paralel çalıştıracaksanız numberOfSubdomains'i düşürün.",
+  "en": "processors. If you will run in parallel, reduce numberOfSubdomains."
+ },
+ {
+  "k": "kararlı bir çözücü; ddtSchemes default 'steadyState' olmalı (şu an '",
+  "en": "is a steady solver; ddtSchemes default must be 'steadyState' (currently '"
+ },
+ {
+  "k": "locationInMesh arka plan mesh'inin dışında",
+  "en": "locationInMesh is outside the background mesh"
+ },
+ {
+  "k": "m. Önerilen Δt ≈",
+  "en": "m. Recommended Δt ≈"
+ },
+ {
+  "k": "nu çok büyük (",
+  "en": "nu is too large ("
+ },
+ {
+  "k": "pRefCell 0; pRefValue ekle",
+  "en": "Add pRefCell 0; pRefValue"
+ },
+ {
+  "k": "processor klasörleri (",
+  "en": "processor folders ("
+ },
+ {
+  "k": "regex anahtarı",
+  "en": "regex key"
+ },
+ {
+  "k": "residualControl içinde",
+  "en": "In residualControl:"
+ },
+ {
+  "k": "s veya adjustTimeStep yes.",
+  "en": "s or adjustTimeStep yes."
+ },
+ {
+  "k": "s, tipik küçük hücre ≈",
+  "en": "s, typical small cell ≈"
+ },
+ {
+  "k": "son düzeltici adımında '",
+  "en": "searches in the final corrector step for '"
+ },
+ {
+  "k": "system/controlDict yok",
+  "en": "system/controlDict missing"
+ },
+ {
+  "k": "sözlüğü ekle",
+  "en": "add dictionary"
+ },
+ {
+  "k": "sözlüğü yok",
+  "en": "dictionary missing"
+ },
+ {
+  "k": "tam sayı değil; endTime'daki sonuç yazılmaz.",
+  "en": "is not an integer; the result at endTime will not be written."
+ },
+ {
+  "k": "transportProperties içinde nu pozitif olmalı.",
+  "en": "nu must be positive in transportProperties."
+ },
+ {
+  "k": "value $internalField ekle",
+  "en": "Add value $internalField"
+ },
+ {
+  "k": "wallDist ekle",
+  "en": "Add wallDist"
+ },
+ {
+  "k": "yok.",
+  "en": "is missing."
+ },
+ {
+  "k": "Çok fazla sonuç yazılacak (~",
+  "en": "Too many results will be written (~"
+ },
+ {
+  "k": "Çözücü hiç adım atmadan bitecek.",
+  "en": "The solver will finish without taking any steps."
+ },
+ {
+  "k": "Çözücü şablonu uygula",
+  "en": "Apply solver template"
+ },
+ {
+  "k": "Çözücü şablonunu uygula",
+  "en": "Apply the solver template"
+ },
+ {
+  "k": "Ön kontrol temiz",
+  "en": "Pre-flight check clean"
+ },
+ {
+  "k": "Önce surfaceFeatureExtract çalıştırılmalı (ya da features listesinden kaldırın).",
+  "en": "surfaceFeatureExtract must be run first (or remove it from the features list)."
+ },
+ {
+  "k": "Önerilen gevşetmeyi ekle",
+  "en": "Add the recommended relaxation"
+ },
+ {
+  "k": "çözücüsü ekle",
+  "en": "solver (add)"
+ },
+ {
+  "k": "İşlemci başına ~20-50 bin hücre altında iletişim maliyeti hesaptan büyük olur; paralel çalıştırma seriden yavaş kalabilir. Bu mesh için önerilen ≤",
+  "en": "Below ~20-50k cells per processor the communication cost exceeds the computation; parallel running may be slower than serial. Recommended for this mesh: ≤"
+ },
+ {
+  "k": "myFoam — OpenFOAM arayüzü",
+  "en": "myFoam — OpenFOAM interface"
+ },
+ {
+  "k": "Bilinmeyen düzeltme tipi:",
+  "en": "Unknown fix type:"
+ },
+ {
+  "k": "Sorunlu bölge",
+  "en": "Problem area"
+ },
+ {
+  "k": "Yama tipi değişti",
+  "en": "Patch type changed"
+ },
+ {
+  "k": "Ön kontrol temiz ✓",
+  "en": "Pre-flight check clean ✓"
+ },
+ {
+  "k": "ağ hatası",
+  "en": "network error"
+ },
+ {
+  "k": "yükleme hatası",
+  "en": "load error"
+ },
+ {
+  "k": "1 · Akış ve hedef y+",
+  "en": "1 · Flow and target y+"
+ },
+ {
+  "k": "2 · Katman yığını",
+  "en": "2 · Layer stack"
+ },
+ {
+  "k": "3 · snappyHexMeshDict'e uygula",
+  "en": "3 · Apply to snappyHexMeshDict"
+ },
+ {
+  "k": "Akış tipi",
+  "en": "Flow type"
+ },
+ {
+  "k": "Ardışık katman kalınlık oranı. 1.1–1.25 önerilir; 1.3 üstü çözüm kalitesini düşürür.",
+  "en": "Ratio of successive layer thicknesses. 1.1–1.25 recommended; above 1.3 degrades solution quality."
+ },
+ {
+  "k": "Biliniyorsa doğrudan ilk hücre kalınlığını girin; diğer her şey buna göre hesaplanır.",
+  "en": "If known, enter the first cell thickness directly; everything else is calculated from it."
+ },
+ {
+  "k": "Boyut modu",
+  "en": "Size mode"
+ },
+ {
+  "k": "Boş bırakılırsa tahmini sınır tabaka kalınlığı δ kullanılır.",
+  "en": "If left empty, the estimated boundary layer thickness δ is used."
+ },
+ {
+  "k": "Duvar fonksiyonu (y+ ≈ 50)",
+  "en": "Wall function (y+ ≈ 50)"
+ },
+ {
+  "k": "Duvar yaması yok (y+ hesaplanmadı).",
+  "en": "No wall patch (y+ not calculated)."
+ },
+ {
+  "k": "Duvar yönü ve ilk hücre kalınlığı girin. İlk hücre için y+ tasarımcısını kullanabilirsiniz (Δy₁).",
+  "en": "Enter the wall direction and the first cell thickness. You can use the y+ designer for the first cell (Δy₁)."
+ },
+ {
+  "k": "Düşük-Re (y+ ≈ 1)",
+  "en": "Low-Re (y+ ≈ 1)"
+ },
+ {
+  "k": "Dış akış (düz levha korelasyonu)",
+  "en": "External flow (flat-plate correlation)"
+ },
+ {
+  "k": "Dış akışta gövde boyu (akış yönünde), iç akışta boru çapı / kanal yüksekliği.",
+  "en": "Body length (in flow direction) for external flow, pipe diameter / channel height for internal flow."
+ },
+ {
+  "k": "Genişleme oranı r",
+  "en": "Expansion ratio r"
+ },
+ {
+  "k": "Genişleme r",
+  "en": "Expansion r"
+ },
+ {
+  "k": "Genişleme ≈ 1: katmanlar eşit kalınlıkta, hücre sayısı gereksiz artabilir.",
+  "en": "Expansion ≈ 1: layers have equal thickness; the cell count may grow unnecessarily."
+ },
+ {
+  "k": "Geçiş Δs / son katman",
+  "en": "Transition Δs / last layer"
+ },
+ {
+  "k": "Geçişe göre: son katman ≈ 0.4·Δs (snappy için önerilen)",
+  "en": "By transition: last layer ≈ 0.4·Δs (recommended for snappy)"
+ },
+ {
+  "k": "Giriş sınır koşulunda uniform hız varsa o kullanılır; yoksa buraya girdiğiniz değer vakaya kaydedilir ve mesh sonrası raporda da kullanılır.",
+  "en": "If the inlet boundary condition has a uniform velocity, it is used; otherwise the value you enter here is saved to the case and also used in the post-mesh report."
+ },
+ {
+  "k": "Göreli (relativeSizes true, ÷Δs)",
+  "en": "Relative (relativeSizes true, ÷Δs)"
+ },
+ {
+  "k": "Göreli (÷Δs)",
+  "en": "Relative (÷Δs)"
+ },
+ {
+  "k": "Göreli mod için yüzey hücre boyutu Δs gerekli",
+  "en": "Surface cell size Δs is required for relative mode"
+ },
+ {
+  "k": "Her y+ (Spalding, ≈ 5)",
+  "en": "Every y+ (Spalding, ≈ 5)"
+ },
+ {
+  "k": "Hesaplanıyor…",
+  "en": "Calculating…"
+ },
+ {
+  "k": "Kademelendirmeyi uygula",
+  "en": "Apply grading"
+ },
+ {
+  "k": "Katman sayısı N",
+  "en": "Number of layers N"
+ },
+ {
+  "k": "Katman sayısı ver → toplam kalınlığı hesapla",
+  "en": "Give number of layers → calculate total thickness"
+ },
+ {
+  "k": "Katmanların bittiği yerdeki çekirdek hücre: arka plan hücresi / 2^(yüzey min seviyesi). Geçişin yumuşaklığını ve göreli boyutları bulmak için kullanılır.",
+  "en": "Core cell where the layers end: background cell / 2^(surface min level). Used to find the smoothness of the transition and relative sizes."
+ },
+ {
+  "k": "Mesh yok.",
+  "en": "No mesh."
+ },
+ {
+  "k": "Mesh'te \"wall\" tipli yama yok — y+ yalnızca duvarlarda tanımlıdır.",
+  "en": "No \"wall\" type patch in the mesh — y+ is defined only on walls."
+ },
+ {
+  "k": "Mesh'te \"wall\" tipli yama yok.",
+  "en": "No \"wall\" type patch in the mesh."
+ },
+ {
+  "k": "Mutlak (relativeSizes false) — y+ için önerilen",
+  "en": "Absolute (relativeSizes false) — recommended for y+"
+ },
+ {
+  "k": "Pozitif bir hız girin (m/s)",
+  "en": "Enter a positive velocity (m/s)"
+ },
+ {
+  "k": "Referans hız U",
+  "en": "Reference velocity U"
+ },
+ {
+  "k": "Referans hız U (y+ tahmini için)",
+  "en": "Reference velocity U (for y+ estimate)"
+ },
+ {
+  "k": "Son (en dış) katmanın çekirdek hücreye oranı. snappy pratikte 0.3–0.6 aralığında güvenilir katman üretir; 1/r tam yumuşak geçiş verir ama çok kalın yığın ister.",
+  "en": "Ratio of the last (outermost) layer to the core cell. In practice snappy produces reliable layers in the 0.3–0.6 range; 1/r gives a fully smooth transition but needs a very thick stack."
+ },
+ {
+  "k": "Tasarımcıya al",
+  "en": "Send to designer"
+ },
+ {
+  "k": "Toplam kalınlık",
+  "en": "Total thickness"
+ },
+ {
+  "k": "Toplam kalınlık + katman sayısı → genişleme oranını hesapla",
+  "en": "Total thickness + layer count → calculate expansion ratio"
+ },
+ {
+  "k": "Toplam kalınlık T",
+  "en": "Total thickness T"
+ },
+ {
+  "k": "Toplam kalınlık ver (ör. δ) → katman sayısını hesapla",
+  "en": "Give total thickness (e.g. δ) → calculate layer count"
+ },
+ {
+  "k": "Türbülanslı: Cf = 0.026/Re^(1/7)",
+  "en": "Turbulent: Cf = 0.026/Re^(1/7)"
+ },
+ {
+  "k": "Türbülanslı: Schlichting",
+  "en": "Turbulent: Schlichting"
+ },
+ {
+  "k": "Vakadan referans değer okunamadı — elle girin.",
+  "en": "Could not read the reference value from the case — enter it manually."
+ },
+ {
+  "k": "Yüzey hücre boyutu Δs",
+  "en": "Surface cell size Δs"
+ },
+ {
+  "k": "Yüzey seviyesi",
+  "en": "Surface level"
+ },
+ {
+  "k": "blockMeshDict yok",
+  "en": "No blockMeshDict"
+ },
+ {
+  "k": "boş = δ",
+  "en": "empty = δ"
+ },
+ {
+  "k": "controlDict application yok",
+  "en": "No application in controlDict"
+ },
+ {
+  "k": "dış akış",
+  "en": "external flow"
+ },
+ {
+  "k": "iki duvar (simetrik)",
+  "en": "two walls (symmetric)"
+ },
+ {
+  "k": "ilk hücre Δ₁ [m]",
+  "en": "first cell Δ₁ [m]"
+ },
+ {
+  "k": "iç akış",
+  "en": "internal flow"
+ },
+ {
+  "k": "kOmegaSST / Spalart-Allmaras ile viskoz alt tabakayı çözmek için",
+  "en": "to resolve the viscous sublayer with kOmegaSST / Spalart-Allmaras"
+ },
+ {
+  "k": "kanal duvarı",
+  "en": "channel wall"
+ },
+ {
+  "k": "kullanıcı girişi",
+  "en": "user input"
+ },
+ {
+  "k": "nutUSpaldingWallFunction tüm y+ aralığında geçerlidir",
+  "en": "nutUSpaldingWallFunction is valid over the whole y+ range"
+ },
+ {
+  "k": "y (hücre merkezi)",
+  "en": "y (cell center)"
+ },
+ {
+  "k": "y+ 5–30 tampon bölgede: duvar fonksiyonu olarak nutUSpaldingWallFunction kullanın.",
+  "en": "y+ is in the 5–30 buffer region: use nutUSpaldingWallFunction as the wall function."
+ },
+ {
+  "k": "y+ girilirse ilk katman hesaplanır; ilk katman girilirse y+ hesaplanır (iki yönlü).",
+  "en": "If y+ is entered, the first layer is calculated; if the first layer is entered, y+ is calculated (two-way)."
+ },
+ {
+  "k": "y+ hesaplanamadı — Teşhis paneline bakın",
+  "en": "Could not calculate y+ — see the Diagnostics panel"
+ },
+ {
+  "k": "y+ hesaplandı; yalnızca duvarlar y+ ile renklendirildi (diğer yamalar sahne ağacından açılabilir)",
+  "en": "y+ calculated; only walls are colored by y+ (other patches can be opened from the scene tree)"
+ },
+ {
+  "k": "y+ ort. (min–maks)",
+  "en": "y+ avg. (min–max)"
+ },
+ {
+  "k": "y+ tahmini için referans hız gerekli: 0/U içinde henüz giriş hızı yok. Aşağıya akış hızını girin (sınır koşulları tanımlanınca oradaki değer kullanılır).",
+  "en": "A reference velocity is required for the y+ estimate: there is no inlet velocity in 0/U yet. Enter the flow velocity below (once boundary conditions are defined, the value there is used)."
+ },
+ {
+  "k": "y+ ölç (son zaman)",
+  "en": "Measure y+ (last time)"
+ },
+ {
+  "k": "y+ ölçülen (min/ort/maks)",
+  "en": "y+ measured (min/avg/max)"
+ },
+ {
+  "k": "y+: giriş hızı bilinmiyor — Mesh panelinde U girerek hesaplayın. Δy₁ ort:",
+  "en": "y+: inlet velocity unknown — calculate by entering U in the Mesh panel. Δy₁ avg:"
+ },
+ {
+  "k": "·  sağdaki: çekirdek hücre Δs",
+  "en": "·  right: core cell Δs"
+ },
+ {
+  "k": "Çözücüyü -postProcess -func yPlus ile son zamanda çalıştırır",
+  "en": "Runs the solver with -postProcess -func yPlus at the last time"
+ },
+ {
+  "k": "Ölçülen y+ eski mesh'e ait; yeni mesh ile çözüp tekrar ölçün.",
+  "en": "The measured y+ belongs to an old mesh; solve with the new mesh and measure again."
+ },
+ {
+  "k": "ör. 2e-5",
+  "en": "e.g. 2e-5"
+ },
+ {
+  "k": "örn. 10",
+  "en": "e.g. 10"
+ },
+ {
+  "k": "İlk katman",
+  "en": "First layer"
+ },
+ {
+  "k": "İlk katman Δy₁",
+  "en": "First layer Δy₁"
+ },
+ {
+  "k": "İç akış (boru/kanal, L = çap/yükseklik)",
+  "en": "Internal flow (pipe/channel, L = diameter/height)"
+ },
+ {
+  "k": "Δy₁ min–maks",
+  "en": "Δy₁ min–max"
+ },
+ {
+  "k": "Δy₁ ort.",
+  "en": "Δy₁ avg."
+ },
+ {
+  "k": "— ESKİ (mesh bu ölçümden sonra değişti)",
+  "en": "— OUTDATED (mesh changed after this measurement)"
+ },
+ {
+  "k": "…ya da ilk katman Δy₁",
+  "en": "…or first layer Δy₁"
+ },
+ {
+  "k": "Birleştir (∪)",
+  "en": "Union (∪)"
+ },
+ {
+  "k": "Hepsi (aksi belirtilmedikçe)",
+  "en": "All (unless specified otherwise)"
+ },
+ {
+  "k": "Kesiştir (∩)",
+  "en": "Intersect (∩)"
+ },
+ {
+  "k": "Profil en az 3 nokta olmalı",
+  "en": "The profile must have at least 3 points"
+ },
+ {
+  "k": "Profil çekme",
+  "en": "Profile extrusion"
+ },
+ {
+  "k": "STL içe aktarma",
+  "en": "STL import"
+ },
+ {
+  "k": "Sonuç boş",
+  "en": "Result is empty"
+ },
+ {
+  "k": "Sonuç boş: gövdeler tamamen birbirini siliyor",
+  "en": "Result is empty: the bodies completely cancel each other"
+ },
+ {
+  "k": "Tüm yan yüzler (grup)",
+  "en": "All side faces (group)"
+ },
+ {
+  "k": "başlangıç kapağı",
+  "en": "start cap"
+ },
+ {
+  "k": "bitiş kapağı",
+  "en": "end cap"
+ },
+ {
+  "k": "döngüsel referans",
+  "en": "circular reference"
+ },
+ {
+  "k": "dış yüzey",
+  "en": "outer surface"
+ },
+ {
+  "k": "eğik yüz",
+  "en": "slanted face"
+ },
+ {
+  "k": "giriş ucu",
+  "en": "inlet end"
+ },
+ {
+  "k": "iç yüzey",
+  "en": "inner surface"
+ },
+ {
+  "k": "x maks",
+  "en": "x max"
+ },
+ {
+  "k": "y maks",
+  "en": "y max"
+ },
+ {
+  "k": "yan yüzey",
+  "en": "side surface"
+ },
+ {
+  "k": "z maks (üst)",
+  "en": "z max (top)"
+ },
+ {
+  "k": "Çıkar (−)",
+  "en": "Subtract (−)"
+ },
+ {
+  "k": "çıkış ucu",
+  "en": "outlet end"
+ },
+ {
+  "k": "üst kapak",
+  "en": "top cap"
+ },
+ {
+  "k": "(T) veya (h) veya (U)",
+  "en": "(T) or (h) or (U)"
+ },
+ {
+  "k": "Ad (dynamicCode kütüphane adı)",
+  "en": "Name (dynamicCode library name)"
+ },
+ {
+  "k": "Aynı kodu Derleyici → Yeni proje (sınır koşulu ya da fonksiyon nesnesi) ile derleyip kullanabilirsiniz;",
+  "en": "You can build and use the same code with Compiler → New project (boundary condition or function object);"
+ },
+ {
+  "k": "Ayrıntı günlükte:",
+  "en": "Details in the log:"
+ },
+ {
+  "k": "Başlangıç şablonu",
+  "en": "Starter template"
+ },
+ {
+  "k": "Bu sürümde güvenlik denetimi her kullanıcıyı \"yönetici\" sayar ve codedFixedValue / coded / codedSource girdilerini reddeder.",
+  "en": "In this version the security check treats every user as \"admin\" and rejects codedFixedValue / coded / codedSource entries."
+ },
+ {
+  "k": "Bu tür için şablon yok",
+  "en": "No template for this type"
+ },
+ {
+  "k": "Derleme başarısız.",
+  "en": "Build failed."
+ },
+ {
+  "k": "Derlendi — kod hatasız. Çözücü bu derlenmiş kütüphaneyi yeniden kullanır.",
+  "en": "Built — no code errors. The solver reuses this compiled library."
+ },
+ {
+  "k": "Kaydet ve derlemeyi dene",
+  "en": "Save and try building"
+ },
+ {
+  "k": "Kaynak eklenecek denklemin alanı; vektör kaynak için (U).",
+  "en": "Field of the equation the source is added to; (U) for a vector source."
+ },
+ {
+  "k": "Kod derlendi,",
+  "en": "Code compiled,"
+ },
+ {
+  "k": "Kod kaydedildi",
+  "en": "Code saved"
+ },
+ {
+  "k": "Oluştur ve düzenle",
+  "en": "Create and edit"
+ },
+ {
+  "k": "OpenFOAM kodu derliyor… (ilk derleme 15-40 s sürebilir; kod değişmedikçe tekrar derlenmez)",
+  "en": "OpenFOAM is compiling the code… (the first build can take 15-40 s; it is not rebuilt unless the code changes)"
+ },
+ {
+  "k": "OpenFOAM'un Windows sürümü kodlu girdileri çalıştırmıyor.",
+  "en": "The Windows build of OpenFOAM does not run coded entries."
+ },
+ {
+  "k": "Yeni kodlu fonksiyon nesnesi",
+  "en": "New coded function object"
+ },
+ {
+  "k": "Yeni kodlu kaynak (fvOption)",
+  "en": "New coded source (fvOption)"
+ },
+ {
+  "k": "Yeni kodlu sınır koşulu",
+  "en": "New coded boundary condition"
+ },
+ {
+  "k": "ama deneme çalıştırması durdu (çalışma zamanı hatası):",
+  "en": "but the trial run stopped (runtime error):"
+ },
+ {
+  "k": "cellZone (boş = tüm hacim)",
+  "en": "cellZone (empty = whole volume)"
+ },
+ {
+  "k": "derleme seç.",
+  "en": "select a build."
+ },
+ {
+  "k": "kodlu girdiler WSL modunda (myFoam.ini: mode=wsl) da çalışır.",
+  "en": "coded entries also work in WSL mode (myFoam.ini: mode=wsl)."
+ },
+ {
+  "k": "Çözücü -dry-run ile bir adım çalıştırılıyor (kod derlenir)…",
+  "en": "Running one step of the solver with -dry-run (the code is compiled)…"
+ },
+ {
+  "k": "Şablon ekle",
+  "en": "Add template"
+ },
+ {
+  "k": "Basit giriş",
+  "en": "Simple input"
+ },
+ {
+  "k": "Ham giriş ($internalField, nonuniform, ...)",
+  "en": "Raw input ($internalField, nonuniform, ...)"
+ },
+ {
+  "k": "Sayı bekleniyor",
+  "en": "Number expected"
+ },
+ {
+  "k": "Ayarlar kaydedildi",
+  "en": "Settings saved"
+ },
+ {
+  "k": "Bu işi teşhis et",
+  "en": "Diagnose this job"
+ },
+ {
+  "k": "Bu yazılım OpenCFD Limited tarafından onaylanmamış veya desteklenmemiştir. OpenCFD Limited, OpenFOAM yazılımının üreticisi ve dağıtıcısı (www.openfoam.com) ile OPENFOAM® ve OpenCFD® ticari markalarının sahibidir.",
+  "en": "This software is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software (www.openfoam.com) and owner of the OPENFOAM® and OpenCFD® trademarks."
+ },
+ {
+  "k": "Bölgeler & İşlemler",
+  "en": "Zones & Operations"
+ },
+ {
+  "k": "Durdur (yaz ve dur)",
+  "en": "Stop (write and stop)"
+ },
+ {
+  "k": "Fizik & Model",
+  "en": "Physics & Models"
+ },
+ {
+  "k": "Hücre sayısı",
+  "en": "Cell count"
+ },
+ {
+  "k": "Kapalıyken (varsayılan) ön kontrol ve sınır koşulu uyarıları yalnızca bildirilir; çalıştırma durdurulmaz.",
+  "en": "When off (default), pre-flight check and boundary condition warnings are only reported; the run is not stopped."
+ },
+ {
+  "k": "Konsolu küçült/büyüt",
+  "en": "Collapse/expand console"
+ },
+ {
+  "k": "Kontrol & FO",
+  "en": "Control & FOs"
+ },
+ {
+  "k": "Kurulumu çalıştırmadan denetle",
+  "en": "Check the setup without running"
+ },
+ {
+  "k": "M hücre",
+  "en": "M cells"
+ },
+ {
+  "k": "OpenFOAM ortamı bulunamadı — Ayarlar'dan kurulumu seçin",
+  "en": "OpenFOAM environment not found — select the installation in Settings"
+ },
+ {
+  "k": "Panel yüklenemedi:",
+  "en": "Could not load panel:"
+ },
+ {
+  "k": "Son işlem",
+  "en": "Post-processing"
+ },
+ {
+  "k": "Sunucu bağlantısı",
+  "en": "Server connection"
+ },
+ {
+  "k": "Sunucuya bağlanılamadı",
+  "en": "Could not connect to the server"
+ },
+ {
+  "k": "Sınır Koşulları",
+  "en": "Boundary Conditions"
+ },
+ {
+  "k": "Tüm vakalar / yeni vaka…",
+  "en": "All cases / new case…"
+ },
+ {
+  "k": "Vaka klasörü (WSL)",
+  "en": "Case folder (WSL)"
+ },
+ {
+  "k": "Vaka seçilmedi",
+  "en": "No case selected"
+ },
+ {
+  "k": "Varsayılan çekirdek sayısı",
+  "en": "Default core count"
+ },
+ {
+  "k": "Yaz ve durdur",
+  "en": "Write and stop"
+ },
+ {
+  "k": "Yazarın koyduğu bir lisans koşulu yoktur: herkes dilediği gibi indirebilir, kullanabilir, değiştirebilir ve dağıtabilir. Yazılım olduğu gibi, hiçbir garanti olmadan sunulur. Paketteki üçüncü taraf bileşenler (OpenFOAM, Python, MS-MPI, MSYS2/GCC) kendi lisanslarına tabidir.",
+  "en": "The author has set no license terms: anyone may download, use, modify and distribute it freely. The software is provided as is, without any warranty. Third-party components in the package (OpenFOAM, Python, MS-MPI, MSYS2/GCC) are subject to their own licenses."
+ },
+ {
+  "k": "Zaman klasörleri",
+  "en": "Time directories"
+ },
+ {
+  "k": "iş yok",
+  "en": "no jobs"
+ },
+ {
+  "k": "k hücre",
+  "en": "k cells"
+ },
+ {
+  "k": "tarafından üretilmiştir.",
+  "en": "generated by."
+ },
+ {
+  "k": "Çalışıyor…",
+  "en": "Running…"
+ },
+ {
+  "k": "Çözüm Ayarları",
+  "en": "Solution settings"
+ },
+ {
+  "k": "Ön kontrol",
+  "en": "Pre-flight check"
+ },
+ {
+  "k": "Ön kontrol hatasında çalıştırmayı sor",
+  "en": "Ask before running if pre-flight check fails"
+ },
+ {
+  "k": "Özgür yazılım — kamu malı (The Unlicense).",
+  "en": "Free software — public domain (The Unlicense)."
+ },
+ {
+  "k": "(büyük liste)",
+  "en": "(large list)"
+ },
+ {
+  "k": "Başlangıç alanları 0.orig içinde düzenleniyor. Çalıştırmadan önce 0.orig → 0 kopyalanmalı (Çalıştır panelinde otomatik önerilir).",
+  "en": "Initial fields are being edited in 0.orig. 0.orig → 0 must be copied before running (suggested automatically in the Run panel)."
+ },
+ {
+  "k": "Bu uyarılar çalıştırmayı durdurmaz; kurulumun fiziksel olarak tutarlı olup olmadığını bildirir.",
+  "en": "These warnings do not stop the run; they report whether the setup is physically consistent."
+ },
+ {
+  "k": "Bu yama bir regex/grup girdisiyle tanımlı. Düzenlemek için yamaya özel girdi oluşturun.",
+  "en": "This patch is defined by a regex/group entry. Create a patch-specific entry to edit it."
+ },
+ {
+  "k": "Bu yama için koşul tanımlı değil — yukarıdan tip seçin ya da rol uygulayın.",
+  "en": "No condition is defined for this patch — choose a type above or apply a role."
+ },
+ {
+  "k": "C++ kodunu düzenle, derlemeyi dene",
+  "en": "Edit C++ code, try building"
+ },
+ {
+  "k": "Dosyada aç",
+  "en": "Open in file"
+ },
+ {
+  "k": "Duvar fonksiyonları \"wall\", 2B ön/arka \"empty\", simetri \"symmetryPlane\" tipi gerektirir.",
+  "en": "Wall functions require type \"wall\", 2D front/back \"empty\", and symmetry \"symmetryPlane\"."
+ },
+ {
+  "k": "Eksik sınır koşulu",
+  "en": "Missing boundary condition"
+ },
+ {
+  "k": "Fiziksel uygunluk uyarısı (çalıştırmayı durdurmaz)",
+  "en": "Physical plausibility warning (does not stop the run)"
+ },
+ {
+  "k": "Genel sınır koşulu uyarıları",
+  "en": "General boundary condition warnings"
+ },
+ {
+  "k": "Mesh yama tipi",
+  "en": "Mesh patch type"
+ },
+ {
+  "k": "Mesh yok — önce mesh oluşturun.",
+  "en": "No mesh — create a mesh first."
+ },
+ {
+  "k": "Parametre adı (ör. value, inletValue, gradient)",
+  "en": "Parameter name (e.g. value, inletValue, gradient)"
+ },
+ {
+  "k": "Rol ata (tüm alanlar için sınır koşullarını üretir)",
+  "en": "Assign role (generates boundary conditions for all fields)"
+ },
+ {
+  "k": "Rolleri otomatik ata",
+  "en": "Auto-assign roles"
+ },
+ {
+  "k": "Rolü uygula",
+  "en": "Apply role"
+ },
+ {
+  "k": "Uzunluk ölçeği ℓ = 0.07·D_h [m] (D_h ≈",
+  "en": "Length scale ℓ = 0.07·D_h [m] (D_h ≈"
+ },
+ {
+  "k": "Yama adlarından (inlet, outlet, wall, sym, frontAndBack...) rol tahmin eder ve tüm alanlara uygular",
+  "en": "Infers roles from patch names (inlet, outlet, wall, sym, frontAndBack...) and applies them to all fields"
+ },
+ {
+  "k": "basınç — mutlak [Pa]",
+  "en": "pressure — absolute [Pa]"
+ },
+ {
+  "k": "Özel girdi oluştur",
+  "en": "Create custom entry"
+ },
+ {
+  "k": "Şu roller uygulanacak (tüm alanlarda sınır koşulları yeniden yazılır):",
+  "en": "The following roles will be applied (boundary conditions are rewritten in all fields):"
+ },
+ {
+  "k": "— tanımsız —",
+  "en": "— undefined —"
+ },
+ {
+  "k": "(dışa aktarımda birleştirilir)",
+  "en": "(merged on export)"
+ },
+ {
+  "k": "(r z) profilini z ekseni etrafında 360° döndürür",
+  "en": "Revolves the (r z) profile 360° about the z axis"
+ },
+ {
+  "k": "+ ekle",
+  "en": "+ add"
+ },
+ {
+  "k": ". Mesh sihirbazı bunu iç akış olarak meshler.",
+  "en": ". The mesh wizard meshes this as an internal flow."
+ },
+ {
+  "k": "2B profili (x y noktaları) z yönünde çeker",
+  "en": "Extrudes the 2D profile (x y points) along z"
+ },
+ {
+  "k": "360 = tam devir; daha küçük açı kapaklı (capA/capB) dilim verir — dirsek/kanal kıvrımları için",
+  "en": "360 = full revolution; a smaller angle gives a capped (capA/capB) slice — for elbows/duct bends"
+ },
+ {
+  "k": "360 → tam çevre eşit aralıklı",
+  "en": "360 → full circumference, evenly spaced"
+ },
+ {
+  "k": "3B görünümde bir yüze tıklayın (Ctrl+tık: birden çok yüz), sonra Sınırlar bölümünden ad verin. Esc: çıkış",
+  "en": "Click a face in the 3D view (Ctrl+click: multiple faces), then name it in the Boundaries section. Esc: exit"
+ },
+ {
+  "k": "3B görünümde bir yüze tıklayın. Ctrl+tık ile birden çok yüz seçip hepsine aynı adı verebilirsiniz (ör. dört yan yüz → walls). Aşağıdaki listede bir ada tıklamak o yamanın bütün yüzlerini seçer.",
+  "en": "Click a face in the 3D view. With Ctrl+click you can select multiple faces and give them all the same name (e.g. four side faces → walls). Clicking a name in the list below selects all faces of that patch."
+ },
+ {
+  "k": "3B görünümde yüzlere tıklayıp yama adı verin",
+  "en": "Click faces in the 3D view and assign a patch name"
+ },
+ {
+  "k": "Ad (bölge/yama adlarında kullanılır):",
+  "en": "Name (used in region/patch names):"
+ },
+ {
+  "k": "Ad ver",
+  "en": "Assign name"
+ },
+ {
+  "k": "Adım (dx dy dz)",
+  "en": "Step (dx dy dz)"
+ },
+ {
+  "k": "Akış +x yönündedir. Kutu x min = inlet, x maks = outlet olur; gövde yüzeyleri kendi adlarını korur.",
+  "en": "Flow is in the +x direction. Box x min = inlet, x max = outlet; body surfaces keep their own names."
+ },
+ {
+  "k": "Akış alanı oluştur",
+  "en": "Create flow domain"
+ },
+ {
+  "k": "Akış alanı oluşturuldu. Yama adları: inlet, outlet,",
+  "en": "Flow domain created. Patch names: inlet, outlet,"
+ }
+]

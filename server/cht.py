@@ -738,6 +738,14 @@ def setup_fields(case, only=None, prune=False, backup=None, roles=None, params=N
                     os.remove(os.path.join(ddir, f))
                     removed.append(f)
         report[n] = {"created": created, "completed": completed, "removed": removed}
+    # radiation (fluid regions with a radiation model): G / IDefault / qr and the qr coupling of the interfaces
+    import cht_radiation as RAD     # lazy: cht_radiation imports this module
+    for rel in RAD.sync(case, backup):
+        parts = rel.split()[0].split("/")
+        if len(parts) >= 3 and parts[1] in report and "created" in report[parts[1]] and not rel.endswith("(silindi)"):
+            lst = report[parts[1]]["created" if parts[2] in ("G", "IDefault", "qr") else "completed"]
+            if parts[2] not in lst:
+                lst.append(parts[2])
     return report
 
 
@@ -865,6 +873,19 @@ def validate(case):
         bnd = region_boundary(case, n)
         if bnd is None:
             continue
+        if k == "fluid":
+            import cht_radiation as RAD     # lazy: cht_radiation imports this module
+            rmod = RAD.read_model(case, n)["model"]
+            if rmod in RAD.FIELD:
+                fld = RAD.FIELD[rmod]
+                for f, ok in ((fld, RAD._complete(os.path.join(case, zdir, n, fld), case, n)),
+                              ("qr", os.path.exists(os.path.join(case, zdir, n, "qr")))):
+                    if not ok:
+                        need_fields = True
+                        add(issue("cht-missing-field", "error", f"{n}: ışınım alanı eksik ya da eksik koşullu: {f}",
+                                  f"{rmod} ışınım modeli {zdir}/{n}/{f} dosyasını her sınırda ışınım koşuluyla ister.",
+                                  {"stage": "setup", "panel": "regions", "file": f"{zdir}/{n}/{f}", "region": n,
+                                   "field": f}))
         sim, model = sim_model(case, n) if k == "fluid" else ("laminar", None)
         others = [x for x in names if x != n]
         for f in region_fields(k, sim, model):

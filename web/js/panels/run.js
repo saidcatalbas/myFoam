@@ -72,6 +72,7 @@ export default async function render(root) {
     row('Önce ön kontrol yap', toggle(opts.validate, (v) => { opts.validate = v; }), 'Kurulum hatalarını ve uygunsuz sınır koşullarını çalıştırmadan önce bulur ve bildirir; çalıştırmayı durdurmaz (Ayarlar’dan değiştirilebilir).'),
   ));
   const run = h('div.btn-row.end', { style: { marginTop: '8px' } },
+    btn('Uzakta çalıştır…', () => navigate('remote'), { icon: 'link', title: 'Vakayı SSH ile uzak bir makinede ya da kümede (SLURM / PBS) çalıştır' }),
     btn('Çalıştır', () => start(), { primary: true, icon: 'play' }));
   psec.body.appendChild(run);
   root.appendChild(psec);

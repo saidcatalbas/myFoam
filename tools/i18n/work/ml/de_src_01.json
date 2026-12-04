@@ -1,0 +1,1322 @@
+[
+ {
+  "k": "' koşulları '",
+  "en": "' conditions copied to patch '"
+ },
+ {
+  "k": "' olarak ayarlandı",
+  "en": "'"
+ },
+ {
+  "k": "' pozitif bir sayı olmalı",
+  "en": "' must be a positive number"
+ },
+ {
+  "k": "' sayı olmalı",
+  "en": "' must be a number"
+ },
+ {
+  "k": "' yamasına kopyalandı:",
+  "en": "':"
+ },
+ {
+  "k": "'$internalField' girdisi somut değere çevrildi",
+  "en": "'$internalField' entry converted to a concrete value"
+ },
+ {
+  "k": "'Dh' pozitif olmalı",
+  "en": "'Dh' must be positive"
+ },
+ {
+  "k": "'Dh' sayı olmalı",
+  "en": "'Dh' must be a number"
+ },
+ {
+  "k": "(ikili dosya — metin olarak gösterilemiyor)",
+  "en": "(binary file — cannot be shown as text)"
+ },
+ {
+  "k": "(ikili dosya)",
+  "en": "(binary file)"
+ },
+ {
+  "k": "-nokta",
+  "en": "-point"
+ },
+ {
+  "k": ".so ekleyin (BC panelinde tip seçildiğinde otomatik eklenir).",
+  "en": ".so to the case's controlDict 'libs' list (added automatically when a type is selected in the BC panel)."
+ },
+ {
+  "k": "0.orig → 0 kopyalandı",
+  "en": "0.orig → 0 copied"
+ },
+ {
+  "k": "Alan yok",
+  "en": "No fields"
+ },
+ {
+  "k": "Arayüz: http://localhost:",
+  "en": "UI: http://localhost:"
+ },
+ {
+  "k": "Arka plan kutusu (tek bloklu, tekdüze blockMeshDict) yok",
+  "en": "No background box (single-block, uniform blockMeshDict)"
+ },
+ {
+  "k": "Arka plan mesh'i veya geometri yok",
+  "en": "No background mesh or geometry"
+ },
+ {
+  "k": "Bilinmeyen uç:",
+  "en": "Unknown endpoint:"
+ },
+ {
+  "k": "Bu isimde vaka var",
+  "en": "A case with this name already exists"
+ },
+ {
+  "k": "Bu klasör bir OpenFOAM vakası değil (system/ klasörü yok)",
+  "en": "This folder is not an OpenFOAM case (no system/ folder)"
+ },
+ {
+  "k": "Deneme günlüğü yok",
+  "en": "No trial log"
+ },
+ {
+  "k": "Derleme başlatıldı:",
+  "en": "Build started:"
+ },
+ {
+  "k": "Değiştirilen/silinen dosyaların yedeği: Dosyalar → Geçmiş",
+  "en": "Backup of changed/deleted files: Files → History"
+ },
+ {
+  "k": "Düzenleme uygulanamadı:",
+  "en": "Edit could not be applied:"
+ },
+ {
+  "k": "Eski mesh bilgi alanı yok",
+  "en": "No old mesh info fields"
+ },
+ {
+  "k": "Explorer açılamadı:",
+  "en": "Could not open Explorer:"
+ },
+ {
+  "k": "Henüz derlenmedi",
+  "en": "Not built yet"
+ },
+ {
+  "k": "Kesit (",
+  "en": "Slice ("
+ },
+ {
+  "k": "Klasör yok:",
+  "en": "Folder not found:"
+ },
+ {
+  "k": "Kod derleme denemesi",
+  "en": "Code build trial"
+ },
+ {
+  "k": "Kuvvet için en az bir duvar yaması seçin",
+  "en": "Select at least one wall patch for force"
+ },
+ {
+  "k": "Make/files içinde LIB = … ya da EXE = … satırı yok",
+  "en": "No LIB = … or EXE = … line in Make/files"
+ },
+ {
+  "k": "Mesh yok — önce mesh oluşturun",
+  "en": "No mesh — generate a mesh first"
+ },
+ {
+  "k": "Referans değer eksik:",
+  "en": "Reference value missing:"
+ },
+ {
+  "k": "Role per patch from names/types (the one rule set; the boundary panel's 'Rolleri otomatik ata' uses it).",
+  "en": "Role per patch from names/types (the one rule set; the boundary panel's 'Auto-assign roles' uses it)."
+ },
+ {
+  "k": "STL verisi yok",
+  "en": "No STL data"
+ },
+ {
+  "k": "STL verisi yok:",
+  "en": "No STL data:"
+ },
+ {
+  "k": "Seçim '",
+  "en": "Selection '"
+ },
+ {
+  "k": "Seçim (",
+  "en": "Selection ("
+ },
+ {
+  "k": "Seçim boş",
+  "en": "Selection is empty"
+ },
+ {
+  "k": "Seçim hesaplanamadı:",
+  "en": "Could not compute selection:"
+ },
+ {
+  "k": "Silinecek bir şey yok",
+  "en": "Nothing to delete"
+ },
+ {
+  "k": "Switch solver / turbulence model on an existing case.\n    - application, time block (steady <-> transient), schemes, solution and constant/ dictionaries are regenerated\n      (every replaced file is backed up first: Dosyalar -> Gecmis)\n    - missing fields are created from the roles/params read back from the existing 0/ fields (inlet U, I/L, T, p ...)\n    - p / p_rgh whose pressure class changed (kinematic <-> Pa) are regenerated, obsolete turbulence fields removed (backed up).",
+  "en": "Switch solver / turbulence model on an existing case.\n    - application, time block (steady <-> transient), schemes, solution and constant/ dictionaries are regenerated\n      (every replaced file is backed up first: Files -> History)\n    - missing fields are created from the roles/params read back from the existing 0/ fields (inlet U, I/L, T, p ...)\n    - p / p_rgh whose pressure class changed (kinematic <-> Pa) are regenerated, obsolete turbulence fields removed (backed up)."
+ },
+ {
+  "k": "Triangulated surface in full precision (for CAD 'STL içe aktarma' nodes).",
+  "en": "Triangulated surface in full precision (for CAD 'STL import' nodes)."
+ },
+ {
+  "k": "Tutorial bulunamadı",
+  "en": "Tutorial not found"
+ },
+ {
+  "k": "Tıklanan yüzeyin",
+  "en": "The clicked surface's"
+ },
+ {
+  "k": "U sayı olmalı",
+  "en": "U must be a number"
+ },
+ {
+  "k": "Uygulama bulunamadı:",
+  "en": "Application not found:"
+ },
+ {
+  "k": "Uygun nokta bulunamadı",
+  "en": "No suitable point found"
+ },
+ {
+  "k": "Vaka bulunamadı:",
+  "en": "Case not found:"
+ },
+ {
+  "k": "Vaka klasörü:",
+  "en": "Case folder:"
+ },
+ {
+  "k": "Vektör alanı gerekli",
+  "en": "Vector field required"
+ },
+ {
+  "k": "Yalnızca yerel arayüzden (localhost) erişilebilir",
+  "en": "Accessible only from the local UI (localhost)"
+ },
+ {
+  "k": "[myFoam] Kütüphane yeni bir çalışma-zamanı tipi eklemiyor (ya da yüklenemedi).",
+  "en": "[myFoam] The library does not add a new runtime type (or failed to load)."
+ },
+ {
+  "k": "[myFoam] UYARI: kütüphane yüklenemedi:",
+  "en": "[myFoam] WARNING: library failed to load:"
+ },
+ {
+  "k": "[myFoam] kullanıcı kütüphanesi taraması başarısız:",
+  "en": "[myFoam] user library scan failed:"
+ },
+ {
+  "k": "[myFoam] y+ raporu hesaplanamadı:",
+  "en": "[myFoam] y+ report could not be computed:"
+ },
+ {
+  "k": "[myFoam] y+ raporu: constant/polyMesh yok (paralel mesh reconstructParMesh ile birleştirilince raporlanır)",
+  "en": "[myFoam] y+ report: no constant/polyMesh (reported once the parallel mesh is merged with reconstructParMesh)"
+ },
+ {
+  "k": "[myFoam] y+ raporu: mesh okunamadı (",
+  "en": "[myFoam] y+ report: mesh could not be read ("
+ },
+ {
+  "k": "adım yok",
+  "en": "no steps"
+ },
+ {
+  "k": "alan dosyası güncellendi)",
+  "en": "field files updated)"
+ },
+ {
+  "k": "bilinmeyen düzeltme",
+  "en": "unknown fix"
+ },
+ {
+  "k": "bilinmeyen işlem",
+  "en": "unknown operation"
+ },
+ {
+  "k": "bilinmeyen şablon",
+  "en": "unknown template"
+ },
+ {
+  "k": "controlDict application tanımlı değil",
+  "en": "application is not defined in controlDict"
+ },
+ {
+  "k": "dosya yok",
+  "en": "no file"
+ },
+ {
+  "k": "eski mesh bilgi alanlarını temizle",
+  "en": "clear old mesh info fields"
+ },
+ {
+  "k": "geçersiz model",
+  "en": "invalid model"
+ },
+ {
+  "k": "hazır. Kullanmak için vakada controlDict 'libs' listesine lib",
+  "en": "ready. To use it, add lib"
+ },
+ {
+  "k": "hedef dosya oluşmadı",
+  "en": "target file was not created"
+ },
+ {
+  "k": "kataloğunu miras aldı.",
+  "en": "catalog inherited."
+ },
+ {
+  "k": "kaynak ve hedef ad gerekli",
+  "en": "source and target name required"
+ },
+ {
+  "k": "küme silindi:",
+  "en": "cluster deleted:"
+ },
+ {
+  "k": "laplacian/snGrad sınırlı düzeltme + nNonOrthogonalCorrectors 2",
+  "en": "limited laplacian/snGrad correction + nNonOrthogonalCorrectors 2"
+ },
+ {
+  "k": "libs listesinden kaldırıldı",
+  "en": "removed from libs list"
+ },
+ {
+  "k": "mesh özeti ve y+ tahmini",
+  "en": "mesh summary and y+ estimate"
+ },
+ {
+  "k": "model adı gerekli",
+  "en": "model name required"
+ },
+ {
+  "k": "model yok",
+  "en": "no model"
+ },
+ {
+  "k": "myFoam yalnızca bu bilgisayardan (127.0.0.1) dinler; --host",
+  "en": "myFoam listens only on this computer (127.0.0.1); --host"
+ },
+ {
+  "k": "sürüm yok",
+  "en": "no version"
+ },
+ {
+  "k": "sınırı → faceZone",
+  "en": "boundary → faceZone"
+ },
+ {
+  "k": "tip keşfi / kayıt",
+  "en": "type discovery / registration"
+ },
+ {
+  "k": "uygun nokta bulunamadı (yüzey kapalı mı? arka plan kutusu geometriyi içeriyor mu?)",
+  "en": "no suitable point found (is the surface closed? does the background box contain the geometry?)"
+ },
+ {
+  "k": "yalnızca constant/triSurface dosyaları",
+  "en": "constant/triSurface files only"
+ },
+ {
+  "k": "yama bulunamadı:",
+  "en": "patch not found:"
+ },
+ {
+  "k": "yamasına kopyala",
+  "en": "copy to patch"
+ },
+ {
+  "k": "yeni ad gerekli",
+  "en": "new name required"
+ },
+ {
+  "k": "Çalışan iş var",
+  "en": "A job is running"
+ },
+ {
+  "k": "üçgen: CAD içe aktarma için çok büyük (en fazla 400 000)",
+  "en": "triangles: too large for CAD import (max 400 000)"
+ },
+ {
+  "k": "İş yok",
+  "en": "No job"
+ },
+ {
+  "k": "Şemalar '",
+  "en": "Schemes set to '"
+ },
+ {
+  "k": "' bir duvar ama U=",
+  "en": "' is a wall but U="
+ },
+ {
+  "k": "' ile viskoz alt tabaka çözülür; bunun için y+ ≈ 1 (en fazla ~5) gerekir.",
+  "en": "' resolves the viscous sublayer; this requires y+ ≈ 1 (at most ~5)."
+ },
+ {
+  "k": "' logaritmik bölgeyi (y+ ≳ 30) varsayar; y+ < 11'de duvar kayma gerilmesi hatalı hesaplanır. nutUSpaldingWallFunction tüm y+ aralığında geçerlidir; ya da ilk hücreyi büyütün.",
+  "en": "' assumes the log region (y+ ≳ 30); at y+ < 11 the wall shear stress is computed incorrectly. nutUSpaldingWallFunction is valid over the whole y+ range; or enlarge the first cell."
+ },
+ {
+  "k": "' symmetryPlane düzlemsel değil (sapma",
+  "en": "' symmetryPlane is not planar (deviation"
+ },
+ {
+  "k": "' sınırında",
+  "en": "' boundary"
+ },
+ {
+  "k": "' sınırında U '",
+  "en": "' boundary: U '"
+ },
+ {
+  "k": "' sınırında U (",
+  "en": "' boundary: U ("
+ },
+ {
+  "k": "' ve",
+  "en": "' and"
+ },
+ {
+  "k": "' yamasının dış normali ≈ (",
+  "en": "' patch outward normal ≈ ("
+ },
+ {
+  "k": "' yok",
+  "en": "' is missing"
+ },
+ {
+  "k": "' yüzeyine paralel; bu sınırdan neredeyse hiç debi geçmez.",
+  "en": "' is parallel to the surface; almost no flow passes through this boundary."
+ },
+ {
+  "k": "': ikisi de gradyan koşulu. Bu sınırdan geçen akış belirsizdir; çıkış ise basıncı sabitleyin (fixedValue), giriş ise hızı verin. Duvar ise mesh tipini 'wall' ve U'yu noSlip yapın.",
+  "en": "': both are gradient conditions. Flow through this boundary is undefined; for an outlet fix the pressure (fixedValue), for an inlet specify the velocity. For a wall, set the mesh type to 'wall' and U to noSlip."
+ },
+ {
+  "k": ") birlikte belirlenmiş. Sıkıştırılamaz akışta bir sınırda ya hız ya basınç belirlenir; ikisi birden aşırı tanımlıdır ve süreklilik hatasına/ıraksamaya yol açabilir.",
+  "en": ") are both specified. In incompressible flow either velocity or pressure is specified on a boundary; both together is over-specified and can cause a continuity error/divergence."
+ },
+ {
+  "k": ") ve",
+  "en": ") and"
+ },
+ {
+  "k": "). Bu sınırdan akış girmez, çıkar. Hız vektörünün işaretini kontrol edin.",
+  "en": "). Flow leaves through this boundary rather than entering. Check the sign of the velocity vector."
+ },
+ {
+  "k": "). Sıkıştırılamaz akışta süreklilik sağlanamaz; basınç denklemi yakınsamaz. Bir sınırı basınç çıkışı yapın (p fixedValue, U zeroGradient/inletOutlet).",
+  "en": "). Continuity cannot be satisfied in incompressible flow; the pressure equation will not converge. Make one boundary a pressure outlet (p fixedValue, U zeroGradient/inletOutlet)."
+ },
+ {
+  "k": ". Tipik aralık 1–100 (dış akışta 1–10). Çok büyük değer akışı aşırı sönümler; çok küçük değer türbülansı yok eder.",
+  "en": ". Typical range is 1–100 (1–10 for external flow). A very large value over-damps the flow; a very small value suppresses turbulence."
+ },
+ {
+  "k": ". Tipik değerler %1–10 aralığındadır.",
+  "en": ". Typical values are in the range of 1–10%."
+ },
+ {
+  "k": ": basınç sabit sınırda U da sabit",
+  "en": ": pressure is fixed on a boundary where U is also fixed"
+ },
+ {
+  "k": ": duvar hızının normal bileşeni var",
+  "en": ": wall velocity has a normal component"
+ },
+ {
+  "k": ": duvarda basınç sabitlenmiş (",
+  "en": ": pressure is fixed on a wall ("
+ },
+ {
+  "k": ": giriş hızı alanın dışına bakıyor",
+  "en": ": inlet velocity points out of the domain"
+ },
+ {
+  "k": ": giriş hızı sıfır",
+  "en": ": inlet velocity is zero"
+ },
+ {
+  "k": ": hem hız hem basınç sabit",
+  "en": ": both velocity and pressure are fixed"
+ },
+ {
+  "k": ": hız yüzeye neredeyse teğet",
+  "en": ": velocity is almost tangent to the surface"
+ },
+ {
+  "k": ": komşu yama '",
+  "en": ": neighbor patch '"
+ },
+ {
+  "k": ": ne hız ne basınç belirli",
+  "en": ": neither velocity nor pressure is specified"
+ },
+ {
+  "k": ": noSlip ama mesh tipi 'patch'",
+  "en": ": noSlip but mesh type is 'patch'"
+ },
+ {
+  "k": ": surfaceNormalFixedValue pozitif (dışarı akış)",
+  "en": ": surfaceNormalFixedValue is positive (outflow)"
+ },
+ {
+  "k": ": türbülans yoğunluğu ≈ %",
+  "en": ": turbulence intensity ≈ %"
+ },
+ {
+  "k": ": yüz sayıları farklı (",
+  "en": ": face counts differ ("
+ },
+ {
+  "k": ": çıkışta",
+  "en": ": at the outlet"
+ },
+ {
+  "k": "; duvar fonksiyonları y+ ≲ 300 için geçerlidir. Duvar yakınını inceltin.",
+  "en": "; wall functions are valid for y+ ≲ 300. Refine near the wall."
+ },
+ {
+  "k": "Akışı süren bir sınır görünmüyor",
+  "en": "No boundary appears to drive the flow"
+ },
+ {
+  "k": "BL / y+ tasarımcısını aç",
+  "en": "Open BL / y+ designer"
+ },
+ {
+  "k": "Basınç çıkışında",
+  "en": "At the pressure outlet"
+ },
+ {
+  "k": "Basınç çıkışında hız genellikle zeroGradient/inletOutlet olur.",
+  "en": "At a pressure outlet, velocity is usually zeroGradient/inletOutlet."
+ },
+ {
+  "k": "Debi dengesizliği: net",
+  "en": "Flow rate imbalance: net"
+ },
+ {
+  "k": "Duvarda basınç genellikle zeroGradient (ya da kaldırma kuvvetli çözücülerde fixedFluxPressure) olur. Sabit basınçlı duvar fiziksel değildir ve akışı bozar.",
+  "en": "At a wall, pressure is usually zeroGradient (or fixedFluxPressure for buoyant solvers). A wall with fixed pressure is unphysical and disturbs the flow."
+ },
+ {
+  "k": "Duvarda türbülans kinetik enerjisi sıfırdır: duvar fonksiyonu için kqRWallFunction, düşük-Re için fixedValue 0 kullanın.",
+  "en": "Turbulent kinetic energy is zero at a wall: use kqRWallFunction for wall functions, fixedValue 0 for low-Re."
+ },
+ {
+  "k": "Giriş olarak adlandırılmış yamada hız (0 0 0). Akış başka bir yerden sürülmüyorsa çözüm durgun kalır.",
+  "en": "Velocity is (0 0 0) on a patch named as an inlet. Unless the flow is driven elsewhere, the solution stays at rest."
+ },
+ {
+  "k": "Hiçbir sınırda sıfırdan farklı hız, debi, basınç farkı ya da hareketli duvar yok. fvOptions/MRF ile sürülmüyorsa çözüm durgun kalır.",
+  "en": "No nonzero velocity, flow rate, pressure difference or moving wall on any boundary. Unless driven by fvOptions/MRF, the solution stays at rest."
+ },
+ {
+  "k": "K — geçersiz",
+  "en": "K — invalid"
+ },
+ {
+  "k": "OpenFOAM symmetryPlane yamalarının tamamen düzlemsel olmasını ister; aksi halde çözücü 'Symmetry plane ... is not planar' hatasıyla durur. Düzlemsel olmayan simetri için 'symmetry' tipini kullanın.",
+  "en": "OpenFOAM requires symmetryPlane patches to be perfectly planar; otherwise the solver stops with the error 'Symmetry plane ... is not planar'. For non-planar symmetry, use the 'symmetry' type."
+ },
+ {
+  "k": "Pa verilmiş; termo paketi negatif/sıfır yoğunlukla ilk adımda çöker. Kinematik basınç (m²/s²) yalnızca sıkıştırılamaz çözücülerde kullanılır.",
+  "en": "Pa was given; the thermo package crashes in the first step with negative/zero density. Kinematic pressure (m²/s²) is used only in incompressible solvers."
+ },
+ {
+  "k": "Pa — mutlak basınç olmalı",
+  "en": "Pa — must be absolute pressure"
+ },
+ {
+  "k": "Sıcaklık Kelvin cinsindendir ve pozitif olmalıdır (ör. 300 K). °C girilmiş olabilir.",
+  "en": "Temperature is in Kelvin and must be positive (e.g., 300 K). °C may have been entered."
+ },
+ {
+  "k": "Tüm açık sınırlarda hız belirlenmiş ama giren ve çıkan debi eşit değil (",
+  "en": "Velocity is specified on all open boundaries but the inflow and outflow rates are not equal ("
+ },
+ {
+  "k": "Türbülans modelleri duvar mesafesini yalnızca 'wall' tipli yamalardan hesaplar; duvar fonksiyonları da 'wall' ister.",
+  "en": "Turbulence models compute wall distance only from patches of type 'wall'; wall functions also require 'wall'."
+ },
+ {
+  "k": "Viskoz bir duvarda hız genellikle noSlip olmalıdır. zeroGradient duvarı sürtünmesiz ve sızdıran bir sınır yapar.",
+  "en": "At a viscous wall, velocity should usually be noSlip. A zeroGradient wall makes the boundary frictionless and leaky."
+ },
+ {
+  "k": "Yönü çevir: uniform (",
+  "en": "Flip direction: uniform ("
+ },
+ {
+  "k": "Yüksek-Re k-ε modelleri duvarda epsilonWallFunction ister.",
+  "en": "High-Re k-ε models require epsilonWallFunction at the wall."
+ },
+ {
+  "k": "ama '",
+  "en": "but '"
+ },
+ {
+  "k": "cyclic eşlerin yüz sayısı aynı olmalı; farklı ise cyclicAMI kullanın.",
+  "en": "cyclic pairs must have the same face count; if they differ, use cyclicAMI."
+ },
+ {
+  "k": "cyclic yamanın eşi mesh'te bulunamadı.",
+  "en": "The cyclic patch's partner was not found in the mesh."
+ },
+ {
+  "k": "empty yamaları 2B mesh ile tutarsız",
+  "en": "empty patches inconsistent with 2D mesh"
+ },
+ {
+  "k": "empty yamalarında",
+  "en": "empty patches have"
+ },
+ {
+  "k": "fixedValue 0 (basınç çıkışı)",
+  "en": "fixedValue 0 (pressure outlet)"
+ },
+ {
+  "k": "genellikle zeroGradient ya da inletOutlet olur; sabit değer çıkışta yapay sınır tabakası oluşturur.",
+  "en": "is usually zeroGradient or inletOutlet; a fixed value at the outlet creates an artificial boundary layer."
+ },
+ {
+  "k": "ile türbülans viskozite oranı νt/ν ≈",
+  "en": "gives a turbulent viscosity ratio νt/ν ≈"
+ },
+ {
+  "k": "m olmalı.",
+  "en": "m for y+=1."
+ },
+ {
+  "k": "m; y+=1 için ≈",
+  "en": "m; should be ≈"
+ },
+ {
+  "k": "m³/s ve basınç sınırı yok",
+  "en": "m³/s and no pressure boundary"
+ },
+ {
+  "k": "nutUSpaldingWallFunction (y+ bağımsız)",
+  "en": "nutUSpaldingWallFunction (independent of y+)"
+ },
+ {
+  "k": "olmalı. Mesh ilgili yönde birden fazla hücre içeriyor olabilir ya da empty yanlış yamaya atanmış.",
+  "en": "(expected). The mesh may contain more than one cell in that direction, or empty may be assigned to the wrong patch."
+ },
+ {
+  "k": "omega duvarda çok büyük değer alır; omegaWallFunction hem düşük hem yüksek y+ için doğru değeri verir.",
+  "en": "omega takes very large values at the wall; omegaWallFunction gives the correct value for both low and high y+."
+ },
+ {
+  "k": "surfaceNormalFixedValue yüzey normali (dışa doğru) yönündedir; giriş için refValue negatif olmalı.",
+  "en": "surfaceNormalFixedValue points along the surface normal (outward); for an inlet, refValue must be negative."
+ },
+ {
+  "k": "sıkıştırılabilir/ısı transferi çözücülerinde mutlak basınçtır (atmosfer ≈ 100000 Pa). '",
+  "en": "is absolute pressure in compressible/heat-transfer solvers (atmosphere ≈ 100000 Pa). '"
+ },
+ {
+  "k": "tahmini (düz levha korelasyonu, U≈%.3g m/s)",
+  "en": "estimated (flat-plate correlation, U≈%.3g m/s)"
+ },
+ {
+  "k": "tampon bölgede",
+  "en": "in the buffer layer"
+ },
+ {
+  "k": "ve |U| ≈",
+  "en": "and |U| ≈"
+ },
+ {
+  "k": "y+ 5–30 tampon bölgesi duvar modellemesi için en belirsiz aralıktır. nutUSpaldingWallFunction burada en güvenilir seçimdir.",
+  "en": "The y+ 5–30 buffer layer is the most uncertain range for wall modeling. nutUSpaldingWallFunction is the most reliable choice here."
+ },
+ {
+  "k": "yüz var; tek hücre kalınlığındaki 2B bir mesh'te bu sayı 2 × hücre sayısı =",
+  "en": "faces; in a 2D mesh one cell thick this number must be 2 × cell count ="
+ },
+ {
+  "k": "yüzeyin normaline",
+  "en": "to the surface normal"
+ },
+ {
+  "k": "° açıda; duvardan kütle girer/çıkar. Hareketli duvar için hız yüzeye teğet olmalı.",
+  "en": "° off; mass enters/leaves through the wall. For a moving wall the velocity must be tangent to the surface."
+ },
+ {
+  "k": "İlk hücre ≈",
+  "en": "First cell ≈"
+ },
+ {
+  "k": "— düşük-Re duvar yaklaşımı için çok yüksek",
+  "en": "— too high for a low-Re wall approach"
+ },
+ {
+  "k": "— log-law duvar fonksiyonu için çok düşük",
+  "en": "— too low for a log-law wall function"
+ },
+ {
+  "k": "— çok yüksek",
+  "en": "— too high"
+ },
+ {
+  "k": "→ zeroGradient (hız girişi)",
+  "en": "→ zeroGradient (velocity inlet)"
+ },
+ {
+  "k": "0.orig yok",
+  "en": "0.orig missing"
+ },
+ {
+  "k": "Vaka dışına erişim engellendi",
+  "en": "Access outside the case blocked"
+ },
+ {
+  "k": "Vaka dışını gösteren bağlantı (symlink) engellendi",
+  "en": "Symlink pointing outside the case blocked"
+ },
+ {
+  "k": "%75 linear + %25 linearUpwind – LES için",
+  "en": "75% linear + 25% linearUpwind – for LES"
+ },
+ {
+  "k": "(VOF) alpha düzeltici",
+  "en": "(VOF) alpha corrector"
+ },
+ {
+  "k": "(VOF) alt döngü",
+  "en": "(VOF) sub-cycle"
+ },
+ {
+  "k": "(VOF) sıkıştırma",
+  "en": "(VOF) compression"
+ },
+ {
+  "k": "0-1 arası sınırlı (faz oranı/sıcaklık)",
+  "en": "Bounded between 0 and 1 (phase fraction/temperature)"
+ },
+ {
+  "k": "1. derece örtük, sınırlı, sağlam",
+  "en": "1st-order implicit, bounded, robust"
+ },
+ {
+  "k": "1. derece, çok kararlı, sayısal difüzyon yüksek",
+  "en": "1st-order, very stable, high numerical diffusion"
+ },
+ {
+  "k": "2. derece merkezi; LES/düşük Pe; kararsız olabilir",
+  "en": "2nd-order central; LES/low Pe; may be unstable"
+ },
+ {
+  "k": "2. derece upwind (hız için önerilen)",
+  "en": "2nd-order upwind (recommended for velocity)"
+ },
+ {
+  "k": "2. derece örtük, geri fark",
+  "en": "2nd-order implicit, backward difference"
+ },
+ {
+  "k": "2. derece; ψ=0.9 kararlılık için harmanlı",
+  "en": "2nd-order; ψ=0.9 blended for stability"
+ },
+ {
+  "k": "2B/1B durumlarda çözülmeyen yön (yama tipi empty olmalı).",
+  "en": "Direction not solved in 2D/1D cases (patch type must be empty)."
+ },
+ {
+  "k": "4. derece en küçük kareler",
+  "en": "4th-order least squares"
+ },
+ {
+  "k": "Adveksiyon-difüzyon",
+  "en": "Advection-diffusion"
+ },
+ {
+  "k": "Advektif yansımasız çıkış.",
+  "en": "Advective non-reflecting outlet."
+ },
+ {
+  "k": "Aglomerasyonu önbellekle",
+  "en": "Cache agglomeration"
+ },
+ {
+  "k": "Akım çizgileri",
+  "en": "Streamlines"
+ },
+ {
+  "k": "Akış yönü",
+  "en": "Flow direction"
+ },
+ {
+  "k": "Alanlar (debi için phi + sum)",
+  "en": "Fields (phi + sum for flow rate)"
+ },
+ {
+  "k": "Alt sınır",
+  "en": "Lower bound"
+ },
+ {
+  "k": "Aralıklılık γ",
+  "en": "Intermittency γ"
+ },
+ {
+  "k": "Arka plan / blok mesh üretir (system/blockMeshDict).",
+  "en": "Generates the background / block mesh (system/blockMeshDict)."
+ },
+ {
+  "k": "Atmosfer (VOF açık üst)",
+  "en": "Atmosphere (VOF open top)"
+ },
+ {
+  "k": "Atmosferik sınır tabaka hız profili.",
+  "en": "Atmospheric boundary layer velocity profile."
+ },
+ {
+  "k": "Açısal hız [rad/s]",
+  "en": "Angular velocity [rad/s]"
+ },
+ {
+  "k": "Bant genişliğini azaltarak çözücüyü hızlandırır.",
+  "en": "Speeds up the solver by reducing the bandwidth."
+ },
+ {
+  "k": "Basınç - ρgh",
+  "en": "Pressure - ρgh"
+ },
+ {
+  "k": "Basınç [Pa]",
+  "en": "Pressure [Pa]"
+ },
+ {
+  "k": "Basınç belirlenen yamalarda hız: dışarı akışta zeroGradient, içeri akışta normal bileşenden.",
+  "en": "Velocity on patches with specified pressure: zeroGradient for outflow, from the normal component for inflow."
+ },
+ {
+  "k": "Basınç düzeltici",
+  "en": "Pressure corrector"
+ },
+ {
+  "k": "Basınç girişi (toplam)",
+  "en": "Pressure inlet (total)"
+ },
+ {
+  "k": "Basınç girişinde hız akıdan hesaplanır.",
+  "en": "At a pressure inlet, velocity is computed from the flux."
+ },
+ {
+  "k": "Basınç gradyanını hız sınır koşuluna uyacak şekilde ayarlar (duvar/hız girişinde p_rgh için).",
+  "en": "Adjusts the pressure gradient to match the velocity boundary condition (for p_rgh at walls/velocity inlets)."
+ },
+ {
+  "k": "Basınç katsayısı / toplam basınç",
+  "en": "Pressure coefficient / total pressure"
+ },
+ {
+  "k": "Basınç çıkışı",
+  "en": "Pressure outlet"
+ },
+ {
+  "k": "Başka alanlardan hesaplanır (nut, alphat, p gibi türetilmiş alanlar).",
+  "en": "Computed from other fields (derived fields such as nut, alphat, p)."
+ },
+ {
+  "k": "Başlangıç değeri",
+  "en": "Initial value"
+ },
+ {
+  "k": "Başlangıç zamanı",
+  "en": "Start time"
+ },
+ {
+  "k": "Bi-eşlenik gradyan – asimetrik",
+  "en": "Bi-conjugate gradient – asymmetric"
+ },
+ {
+  "k": "Bir kez hesaplanır",
+  "en": "Computed once"
+ },
+ {
+  "k": "Birleştirme seviyeleri",
+  "en": "Merge levels"
+ },
+ {
+  "k": "Bitki örtüsü/gözenekli ortam k-ε.",
+  "en": "Vegetation/porous medium k-ε."
+ },
+ {
+  "k": "Boru hatlı PCG (çok çekirdekli ölçekleme)",
+  "en": "Pipelined PCG (multi-core scaling)"
+ },
+ {
+  "k": "Boru hatlı PCR",
+  "en": "Pipelined PCR"
+ },
+ {
+  "k": "Boussinesq yaklaşımı ile geçici doğal taşınım.",
+  "en": "Transient natural convection with the Boussinesq approximation."
+ },
+ {
+  "k": "Boussinesq yaklaşımı ile kararlı doğal taşınım.",
+  "en": "Steady natural convection with the Boussinesq approximation."
+ },
+ {
+  "k": "Boş (2B ön/arka)",
+  "en": "Empty (2D front/back)"
+ },
+ {
+  "k": "Boş (2B/1B çözüm)",
+  "en": "Empty (2D/1D solution)"
+ },
+ {
+  "k": "Bölgelere başlangıç değeri atar (system/setFieldsDict).",
+  "en": "Assigns initial values to regions (system/setFieldsDict)."
+ },
+ {
+  "k": "C++ ile yazılmış özel sınır koşulu (derlenir).",
+  "en": "Custom boundary condition written in C++ (compiled)."
+ },
+ {
+  "k": "Cebirsel çoklu ızgara – basınç için en hızlı",
+  "en": "Algebraic multigrid – fastest for pressure"
+ },
+ {
+  "k": "Courant sayısı alanı",
+  "en": "Courant number field"
+ },
+ {
+  "k": "Dalgalanma ölçeği",
+  "en": "Fluctuation scale"
+ },
+ {
+  "k": "Dağılım oranı ε",
+  "en": "Dissipation rate ε"
+ },
+ {
+  "k": "Debi girişi",
+  "en": "Flow rate inlet"
+ },
+ {
+  "k": "Debi girişi (hacimsel ya da massFlowRate + rhoInlet ile kütlesel).",
+  "en": "Flow rate inlet (volumetric, or mass flow with massFlowRate + rhoInlet)."
+ },
+ {
+  "k": "Dengeli 2. derece (önerilen)",
+  "en": "Balanced 2nd-order (recommended)"
+ },
+ {
+  "k": "Derleme gerektirmeyen ifade tabanlı değer (ör. \"vector(pos().y()*2,0,0)\").",
+  "en": "Expression-based value that needs no compilation (e.g., \"vector(pos().y()*2,0,0)\")."
+ },
+ {
+  "k": "Değer oranı (0-1)",
+  "en": "Value fraction (0-1)"
+ },
+ {
+  "k": "Değer/gradyan karışımı.",
+  "en": "Value/gradient mixture."
+ },
+ {
+  "k": "Durbin v²-f; duvar yakını anizotropi.",
+  "en": "Durbin v²-f; near-wall anisotropy."
+ },
+ {
+  "k": "Duvar (duvar fonksiyonları ve wall distance için gerekli)",
+  "en": "Wall (required for wall functions and wall distance)"
+ },
+ {
+  "k": "Duvar (kaymaz)",
+  "en": "Wall (no-slip)"
+ },
+ {
+  "k": "Duvar fonksiyonu (y+ 30-300)",
+  "en": "Wall function (y+ 30-300)"
+ },
+ {
+  "k": "Duvar hızı",
+  "en": "Wall velocity"
+ },
+ {
+  "k": "Duvar hızı [m/s]",
+  "en": "Wall velocity [m/s]"
+ },
+ {
+  "k": "Duvar kayma gerilmesi",
+  "en": "Wall shear stress"
+ },
+ {
+  "k": "Duvar sıcaklığı [K]",
+  "en": "Wall temperature [K]"
+ },
+ {
+  "k": "Duvar ısı akısı",
+  "en": "Wall heat flux"
+ },
+ {
+  "k": "Dönen duvar",
+  "en": "Rotating wall"
+ },
+ {
+  "k": "Dönen duvar.",
+  "en": "Rotating wall."
+ },
+ {
+  "k": "Düzeltmesiz (ortogonal mesh)",
+  "en": "Uncorrected (orthogonal mesh)"
+ },
+ {
+  "k": "Düzlemsel simetri",
+  "en": "Planar symmetry"
+ },
+ {
+  "k": "Düzlemsel simetri (yama tipi symmetryPlane).",
+  "en": "Planar symmetry (patch type symmetryPlane)."
+ },
+ {
+  "k": "Düzleştirici tabanlı – taşınım denklemleri için hızlı",
+  "en": "Smoother-based – fast for transport equations"
+ },
+ {
+  "k": "Düşük Re / duvara kadar (y+ ≈ 1)",
+  "en": "Low Re / down to the wall (y+ ≈ 1)"
+ },
+ {
+  "k": "Düşük-Re k-ε (y+≈1, duvara kadar çözüm).",
+  "en": "Low-Re k-ε (y+≈1, resolved to the wall)."
+ },
+ {
+  "k": "Düşük-Re: nut=0 (y+≈1 mesh).",
+  "en": "Low-Re: nut=0 (y+≈1 mesh)."
+ },
+ {
+  "k": "Dış düzeltici (1 = PISO modu)",
+  "en": "Outer corrector (1 = PISO mode)"
+ },
+ {
+  "k": "Dış ısı akısı / güç / taşınım katsayısı (h, Ta) ile duvar sıcaklığı.",
+  "en": "Wall temperature from external heat flux / power / convection coefficient (h, Ta)."
+ },
+ {
+  "k": "Eksenel simetrik kama (yama tipi wedge).",
+  "en": "Axisymmetric wedge (patch type wedge)."
+ },
+ {
+  "k": "Elle (dosyadan)",
+  "en": "Manual (from file)"
+ },
+ {
+  "k": "En kaba seviye hücre sayısı",
+  "en": "Coarsest-level cell count"
+ },
+ {
+  "k": "En küçük kareler – çarpık/tetra mesh için iyi",
+  "en": "Least squares – good for skewed/tet meshes"
+ },
+ {
+  "k": "Enerji alanı için sabit değer (otomatik).",
+  "en": "Constant value for the energy field (automatic)."
+ },
+ {
+  "k": "Eş-değer yüzeyi (VTK)",
+  "en": "Iso-surface (VTK)"
+ },
+ {
+  "k": "Eşlenmiş yama",
+  "en": "Coupled patch"
+ },
+ {
+  "k": "Fan eğrisi",
+  "en": "Fan curve"
+ },
+ {
+  "k": "Fan eğrisine bağlı basınç.",
+  "en": "Pressure from a fan curve."
+ },
+ {
+  "k": "Faz oranı",
+  "en": "Phase fraction"
+ },
+ {
+  "k": "Faz oranı (VOF)",
+  "en": "Phase fraction (VOF)"
+ },
+ {
+  "k": "Genel (düzlemsel olmayan) simetri (yama tipi symmetry).",
+  "en": "General (non-planar) symmetry (patch type symmetry)."
+ },
+ {
+  "k": "Genel yama (giriş/çıkış)",
+  "en": "General patch (inlet/outlet)"
+ },
+ {
+  "k": "Geri akış değeri",
+  "en": "Backflow value"
+ },
+ {
+  "k": "Geri akış sıcaklığı",
+  "en": "Backflow temperature"
+ },
+ {
+  "k": "Gevşeme uzunluğu",
+  "en": "Relaxation length"
+ },
+ {
+  "k": "Geçiş Re_θt",
+  "en": "Transition Re_θt"
+ },
+ {
+  "k": "Girdap başına hücre",
+  "en": "Cells per eddy"
+ },
+ {
+  "k": "Göreli tolerans (Final için 0)",
+  "en": "Relative tolerance (0 for Final)"
+ },
+ {
+  "k": "Gözenekli ortam (Darcy-Forchheimer) içeren kararlı akış.",
+  "en": "Steady flow with a porous medium (Darcy-Forchheimer)."
+ },
+ {
+  "k": "Hacim değerleri",
+  "en": "Volume values"
+ },
+ {
+  "k": "Hareketli duvar",
+  "en": "Moving wall"
+ },
+ {
+  "k": "Hareketli duvar (mesh hareketini hesaba katar).",
+  "en": "Moving wall (accounts for mesh motion)."
+ },
+ {
+  "k": "Hava (ψ-termo, yüksek hız)",
+  "en": "Air (ψ-thermo, high speed)"
+ },
+ {
+  "k": "Hiyerarşik kartezyen bölme (n + order)",
+  "en": "Hierarchical Cartesian decomposition (n + order)"
+ },
+ {
+  "k": "Hücre sınırlı (aşma yok) – kararlı",
+  "en": "Cell-limited (no overshoot) – stable"
+ },
+ {
+  "k": "Hücre/yüz kümeleri ve bölgeleri oluşturur (system/topoSetDict).",
+  "en": "Creates cell/face sets and zones (system/topoSetDict)."
+ },
+ {
+  "k": "Hız alanı",
+  "en": "Velocity field"
+ },
+ {
+  "k": "Hız girişi",
+  "en": "Velocity inlet"
+ },
+ {
+  "k": "Hız tabanlı nut duvar fonksiyonu.",
+  "en": "Velocity-based nut wall function."
+ },
+ {
+  "k": "Hız vektörü [m/s]",
+  "en": "Velocity vector [m/s]"
+ },
+ {
+  "k": "Hızlı, yaklaşık (varsayılan)",
+  "en": "Fast, approximate (default)"
+ },
+ {
+  "k": "Isı akısı",
+  "en": "Heat flux"
+ },
+ {
+  "k": "Isı akısı [W/m²]",
+  "en": "Heat flux [W/m²]"
+ },
+ {
+  "k": "Isı akısı [W/m²] (flux)",
+  "en": "Heat flux [W/m²] (flux)"
+ },
+ {
+  "k": "Isı iletimi / difüzyon denklemi (Laplace).",
+  "en": "Heat conduction / diffusion equation (Laplace)."
+ },
+ {
+  "k": "Isı transferi",
+  "en": "Heat transfer"
+ },
+ {
+  "k": "Isıl koşul",
+  "en": "Thermal condition"
+ },
+ {
+  "k": "Jayatilleke termal duvar fonksiyonu (Boussinesq/kinematik).",
+  "en": "Jayatilleke thermal wall function (Boussinesq/kinematic)."
+ },
+ {
+  "k": "Jayatilleke termal duvar fonksiyonu (sıkıştırılabilir).",
+  "en": "Jayatilleke thermal wall function (compressible)."
+ },
+ {
+  "k": "KaHIP graf bölme",
+  "en": "KaHIP graph partitioning"
+ },
+ {
+  "k": "Kaldırma kuvvetli, sıkıştırılabilir, geçici ısı transferi.",
+  "en": "Buoyant, compressible, transient heat transfer."
+ },
+ {
+  "k": "Kaldırma kuvvetli, sıkıştırılabilir, kararlı ısı transferi (HVAC, soğutma).",
+  "en": "Buoyant, compressible, steady heat transfer (HVAC, cooling)."
+ },
+ {
+  "k": "Kararlı (1. derece, ilk çözüm için)",
+  "en": "Steady (1st-order, for the initial solution)"
+ },
+ {
+  "k": "Kararlı (zaman türevi yok)",
+  "en": "Steady (no time derivative)"
+ },
+ {
+  "k": "Kararlı bi-eşlenik gradyan – asimetrik (U, k, ε, T) ve simetrik",
+  "en": "Stabilized bi-conjugate gradient – asymmetric (U, k, ε, T) and symmetric"
+ },
+ {
+  "k": "Kartezyen bölme (n (nx ny nz))",
+  "en": "Cartesian decomposition (n (nx ny nz))"
+ },
+ {
+  "k": "Karışım uzunluğu [m]",
+  "en": "Mixing length [m]"
+ },
+ {
+  "k": "Katı mekaniği",
+  "en": "Solid mechanics"
+ },
+ {
+  "k": "Katı mekaniğinde yüzey çekme/basınç.",
+  "en": "Surface traction/pressure in solid mechanics."
+ },
+ {
+  "k": "Kaymalı (sürtünmesiz) duvar.",
+  "en": "Slip (frictionless) wall."
+ },
+ {
+  "k": "Kaymalı duvar / tünel yanı",
+  "en": "Slip wall / tunnel side"
+ },
+ {
+  "k": "Kaymaz duvar (U = 0).",
+  "en": "No-slip wall (U = 0)."
+ },
+ {
+  "k": "Kaymazlık oranı",
+  "en": "No-slip fraction"
+ },
+ {
+  "k": "Kesit düzlemi (VTK)",
+  "en": "Slice plane (VTK)"
+ },
+ {
+  "k": "Klasik Smagorinsky alt-ızgara modeli.",
+  "en": "Classic Smagorinsky subgrid-scale model."
+ },
+ {
+  "k": "Konum yaz",
+  "en": "Write position"
+ },
+ {
+  "k": "Koşullu durdurma",
+  "en": "Conditional stop"
+ },
+ {
+  "k": "Kuvvet katsayıları (Cd, Cl, Cm)",
+  "en": "Force coefficients (Cd, Cl, Cm)"
+ },
+ {
+  "k": "Köşegen (açık denklemler, rho)",
+  "en": "Diagonal (explicit equations, rho)"
+ },
+ {
+  "k": "Küçük şekil değiştirmeli lineer elastik katı (termal gerilme opsiyonel).",
+  "en": "Linear elastic solid with small strains (thermal stress optional)."
+ },
+ {
+  "k": "Kısmi kayma.",
+  "en": "Partial slip."
+ },
+ {
+  "k": "LES için sentetik girdap girişi (DFSEM).",
+  "en": "Synthetic eddy inlet for LES (DFSEM)."
+ },
+ {
+  "k": "Laminer, sıkıştırılamaz, geçici akış (PISO). Basit ve hızlı.",
+  "en": "Laminar, incompressible, transient flow (PISO). Simple and fast."
+ },
+ {
+  "k": "Langtry-Menter γ-Reθ geçiş modeli (laminer→türbülans geçişi).",
+  "en": "Langtry-Menter γ-Reθ transition model (laminar→turbulent transition)."
+ },
+ {
+  "k": "Lien kübik doğrusal olmayan k-ε.",
+  "en": "Lien cubic nonlinear k-ε."
+ },
+ {
+  "k": "METIS graf bölme",
+  "en": "METIS graph partitioning"
+ },
+ {
+  "k": "Mach sayısı",
+  "en": "Mach number"
+ },
+ {
+  "k": "Maks. iterasyon (boş=1000)",
+  "en": "Max. iterations (empty = 1000)"
+ },
+ {
+  "k": "Menter k-ω SST. Ters basınç gradyanı ve ayrılma için en yaygın seçim; y+ bağımsız (wall functions ile).",
+  "en": "Menter k-ω SST. The most common choice for adverse pressure gradients and separation; independent of y+ (with wall functions)."
+ },
+ {
+  "k": "Mesh araçları",
+  "en": "Mesh tools"
+ },
+ {
+  "k": "Mesh içe aktarma",
+  "en": "Mesh import"
+ },
+ {
+  "k": "Mesh kalitesini denetler (ortogonalsizlik, çarpıklık, negatif hacim...).",
+  "en": "Checks mesh quality (non-orthogonality, skewness, negative volume...)."
+ },
+ {
+  "k": "Mesh oluşturma",
+  "en": "Mesh generation"
+ },
+ {
+  "k": "Mesh ve alanları paralel çalışma için böler.",
+  "en": "Splits the mesh and fields for parallel runs."
+ },
+ {
+  "k": "Min/Maks (konumlu)",
+  "en": "Min/Max (with location)"
+ }
+]

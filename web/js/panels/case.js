@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import { S, openCase, refreshSummary } from '../store.js';
 import { h, btn, icon, iconBtn, section, toast, modal, confirmDialog, promptDialog, input, select, tabs, row, toggle, ago, empty, clear, menu, fmt } from '../ui.js';
 import { navigate } from '../actions.js';
+import { drawStarters, createStarter } from './case_starters.js';
 
 export default async function render(root, ctx) {
   ctx.head.append(btn('Yeni vaka', () => newCaseWizard(), { icon: 'plus', primary: true, small: true }));
@@ -47,6 +48,7 @@ function welcome() {
     h('div.cards',
       card('rocket', 'Şablondan yeni vaka', 'Çözücü ve türbülans modeli seçin; tüm sözlükler hazırlanır.', () => newCaseWizard('template')),
       card('list', 'Tutorial\'dan başla', `${S.env.version} tutorial'larından birini kopyalayın.`, () => newCaseWizard('tutorial')),
+      card('layers', 'Hazır başlangıç vakası', 'Hareketli mesh, kayan arayüz, bindirmeli mesh… mesh\'i ve ayarlarıyla çalışmaya hazır vakalar.', () => newCaseWizard('starter')),
       card('folder', 'Mevcut vakayı aç', 'WSL veya Windows yolundaki bir vakayı açın.', openPathDialog),
     ));
 }
@@ -160,15 +162,19 @@ export function newCaseWizard(mode = 'template') {
   const body = h('div.stack');
   const content = h('div.stack');
   const nameInp = input('', (v) => { st.name = v; }, { placeholder: 'vaka adı (ör. kanat_profil)', live: 50 });
-  body.append(row('Vaka adı', nameInp), tabs([{ id: 'template', label: 'Çözücü şablonu', icon: 'rocket' }, { id: 'tutorial', label: 'Tutorial', icon: 'list' }],
+  body.append(row('Vaka adı', nameInp), tabs([{ id: 'template', label: 'Çözücü şablonu', icon: 'rocket' }, { id: 'tutorial', label: 'Tutorial', icon: 'list' },
+    { id: 'starter', label: 'Hazır başlangıç vakaları', icon: 'layers' }],
     mode, (m) => { st.mode = m; draw(); }), content);
   const draw = () => {
     clear(content);
-    if (st.mode === 'template') drawTemplate(content, st); else drawTutorials(content, st);
+    if (st.mode === 'template') drawTemplate(content, st);
+    else if (st.mode === 'starter') drawStarters(content, st);
+    else drawTutorials(content, st);
   };
   draw();
   modal({
     title: 'Yeni vaka', body, wide: true, actions: [{ label: 'Vazgeç' }, { label: 'Oluştur', primary: true, icon: 'plus', onClick: async () => {
+      if (st.mode === 'starter') return createStarter(st);
       const name = st.name.trim() || (st.mode === 'tutorial' && st.tutorial ? st.tutorial.split(/[\\/]/).pop() : st.solver + '_vaka');
       const body2 = { name, mode: st.mode, solver: st.solver, simType: st.simType, model: st.model, wall: st.wall, preset: st.preset,
         thermo: st.thermo, nu: st.nu, tutorial: st.tutorial };

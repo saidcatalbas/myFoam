@@ -6,6 +6,9 @@ import { Plot } from '../plot.js';
 import { scene, loadBoundary, loadSlice, loadGlyphs, loadVtk, marker, pickPoint, applyRange, addLine, refreshTree } from '../scene.js';
 import { navigate } from '../actions.js';
 import { engSection } from './eng.js';
+import { extraSections } from './results_extra.js';
+import { particlesSection } from './particles.js';
+import { chtSummarySection } from './cht_results.js';
 
 const R = {
   slice: { on: false, mode: 'slice', axis: 'z', normal: [0, 0, 1], pos: 0.5, edges: false, hidePatches: false },
@@ -210,6 +213,7 @@ export default async function render(root) {
     row('Ölçek', input(String(R.glyph.scale), (v) => { R.glyph.scale = +v || 1; scene.v.has('glyphs') && scene.v.setGlyphScale('glyphs', (scene.v.get('glyphs') ? 1 : 1) * R.glyph.scale); doGlyphs(); }, { cls: 'num' })),
   ));
   root.appendChild(gsec);
+  try { const ps = await particlesSection({ st, times }); if (ps) root.appendChild(ps); } catch (e) { console.error(e); }   // Lagrangian clouds (particles.js)
 
   // ---- OpenFOAM post
   root.appendChild(ofPostSection(() => st.time, vecFields));
@@ -218,7 +222,14 @@ export default async function render(root) {
   root.appendChild(analysisSection(() => st, () => flist));
 
   // ---- engineering summary (forces/pressure drop; a CHT case gets the per-region temperature summary instead)
-  root.appendChild(multi() ? chtSummarySection(() => st.time) : engSection(() => st.time));
+  root.appendChild(multi() ? chtSummarySection(() => st.time, async (f) => {   // cht_results.js: heat balance, h/Nu, hot spots
+    await refreshFields(); st.field = f; st.range = null; R.autoRange = true; drawFieldSel(); await setView('field');
+  }) : engSection(() => st.time));
+
+  // ---- extra tools (animation, surface Cp, signal spectrum …): results_extra.js
+  try {
+    for (const sec of await extraSections({ st, times, getFields: () => flist, update, multi: multi(), region: () => R.region, setView })) if (sec) root.appendChild(sec);
+  } catch (e) { console.error(e); }
 
   // ---- export
   root.appendChild(exportSection());
@@ -226,12 +237,16 @@ export default async function render(root) {
   // coalesced updates: while a (slow, large-mesh) update runs, further requests collapse into ONE follow-up run
   let updRunning = false;
   let updPending = false;
-  async function update() {
-    if (updRunning) { updPending = true; return; }
+  let updLoop = null;   // a coalesced call resolves when the follow-up run that covers it has finished
+  function update() {
+    if (updRunning) { updPending = true; return updLoop; }
     updRunning = true;
-    try {
-      do { updPending = false; await updateNow(); } while (updPending);
-    } finally { updRunning = false; }
+    updLoop = (async () => {
+      try {
+        do { updPending = false; await updateNow(); } while (updPending);
+      } finally { updRunning = false; }
+    })();
+    return updLoop;
   }
   async function updateNow() {
     if (R.view === 'none') {
@@ -423,25 +438,6 @@ async function regionStats(out, st) {
       btn(`Maks konumu (${hi[0]})`, () => marker('max', hi[1].maxAt.location, `maks ${st.field} = ${fmt(hi[1].max)} (${hi[0]})`, 'var(--danger)', true), { small: true, icon: 'pin' })));
 }
 
-/** CHT: temperature per region (instead of the force/pressure-drop summary of single-region cases). */
-function chtSummarySection(getTime) {
-  const sec = section('Bölge sıcaklık özeti', { open: true });
-  const out = h('div.stack');
-  const run = async () => {
-    const t = getTime();
-    const rows = await Promise.all(regions().filter((r) => r.split).map((r) => api.get('field/stats', { case: S.case, time: t, field: 'T', region: r.name })
-      .then((x) => [r, x]).catch(() => [r, null])));
-    clear(out);
-    out.appendChild(h('table.tbl', h('tr', h('th', 'Bölge'), h('th', 'Tür'), h('th', 'T min [K]'), h('th', 'T maks [K]'), h('th', 'T ort. [K]'), h('th', 'ΔT [K]')),
-      rows.map(([r, x]) => h('tr', h('td.mono', r.name), h('td', r.kind === 'solid' ? 'katı' : 'akışkan'),
-        h('td.num', x ? fmt(x.min, 5) : '—'), h('td.num', x ? fmt(x.max, 5) : '—'), h('td.num', x ? fmt(x.mean, 5) : '—'),
-        h('td.num', x ? fmt(x.max - x.min, 4) : '—')))));
-    out.appendChild(h('div.faint', `t = ${t}. Ortalama, hücre değerlerinin ağırlıksız ortalamasıdır. Yüzeylerden geçen ısı için postProcess fonksiyonu "wallHeatFlux" kullanılabilir (seçili bölgede çalışır).`));
-  };
-  sec.body.append(h('div.btn-row', btn('Hesapla', run, { small: true, icon: 'list' })), out);
-  run().catch(() => {});
-  return sec;
-}
 
 function exportSection() {
   const sec = section('Dışa aktar', { open: false });

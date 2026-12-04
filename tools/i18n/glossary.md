@@ -26,6 +26,14 @@ US English, short UI wording (sentence case for buttons and labels, like the Tur
 | Teşhis | Diagnostics |
 | Konsol | Console |
 | Sahne | Scene |
+| Parametrik Çalışma | Parametric Study |
+| Uzak Çalıştırma | Remote Run |
+| Karşılaştır | Compare |
+| Rapor | Report |
+| Geçmiş | History |
+| Doğrulama Vakaları | Validation Cases |
+| Çok Bölgeli (CHT) | Multi-Region (CHT) |
+| Hazır başlangıç vakaları | Starter cases |
 
 ## Common actions
 Kaydet = Save · Vazgeç = Cancel · Kapat = Close · Uygula = Apply · Sil = Delete · Yenile = Refresh ·
@@ -69,6 +77,17 @@ Yinele = Redo · Derle = Build · Temiz derle = Clean build · Aç = Open · Yen
 | kodlu nesne / kodlu girdi | coded object / coded entry |
 | kütüphane / proje | library / project |
 | Görünüm: Boş / Mesh / Sonuç (alan) | View: Empty / Mesh / Result (field) |
+| ağ bağımsızlığı | mesh independence |
+| varyant | variant |
+| hareketli mesh, kayan arayüz | moving mesh, sliding interface |
+| parçacık, bulut, parsel | particle, cloud, parcel |
+| yanma, kimya, alev | combustion, chemistry, flame |
+| kavitasyon, faz değişimi, yoğuşma, buharlaşma | cavitation, phase change, condensation, evaporation |
+| ısı dengesi, ısı taşınım katsayısı | heat balance, heat transfer coefficient |
+| ışınım | radiation |
+| anlık görüntü (geçmiş) | snapshot |
+| profil (bağlantı), iş kuyruğu | profile (connection), job queue |
+| referans, tolerans, karar (doğrulama) | reference, tolerance, verdict |
 
 ## Never translate
 OpenFOAM names and keywords (snappyHexMesh, blockMesh, controlDict, fvSchemes, locationInMesh, patch/BC types such

@@ -1,0 +1,1582 @@
+[
+{
+"src": "Allclean",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Allpre",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Anahtar dosyası bulunamadı: profildeki yolu denetleyin.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Anahtar kabul edilmedi: anahtar dosyasını ve sunucudaki ~/.ssh/authorized_keys'i denetleyin. myFoam parola sormaz; yalnızca anahtarla (parolasız ya da ssh-agent'a yüklenmiş) giriş yapılır.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Arşiv girdisi vaka dışına çıkıyor:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Arşiv girdisi vaka dışına çıkıyor: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Bağlantı komutu",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Bağlantı komutu başlatılamadı:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Bağlantı komutu başlatılamadı: {0} ({1})",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Bağlantı komutu geçersiz",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Bağlantı komutu çalıştırılamadı.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Bağlantı komutunda kapanmamış tırnak var",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Bağlantı kurulamadı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Bağlantı reddedildi: port yanlış ya da sunucuda SSH çalışmıyor.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Bağlantı zaman aşımı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Bağlantı zaman aşımına uğradı: adres, port, VPN ya da güvenlik duvarı.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Betik '",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Betik '{0}' satırı içeremez",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Bilinmeyen zamanlayıcı:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Bilinmeyen zamanlayıcı: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Bu uzak klasörde çalışan bir myFoam işi var; önce iptal edin ya da bitmesini bekleyin.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Dosyalar uzak makineye aktarılamadı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Ek toplu iş satırları",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz anahtar dosyası yolu",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz profil adı:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz profil adı: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz sunucu:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz sunucu: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz süre:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz süre: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz süreç numarası:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz süreç numarası: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz uzak iş numarası:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz uzak iş numarası: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz {0}: {1}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz çözücü adı:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Geçersiz çözücü adı: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Güvensiz arşiv girdisi reddedildi:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Güvensiz arşiv girdisi reddedildi: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "MPI komutu ayrıştırılamadı:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "MPI komutu ayrıştırılamadı: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "MPI komutu yalnızca basit sözcükler içerebilir:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "MPI komutu yalnızca basit sözcükler içerebilir: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "OpenFOAM bashrc bulunamadı:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "OpenFOAM bashrc bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "OpenFOAM bashrc yolu",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "OpenFOAM ortamı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "OpenFOAM ortamı yüklenmedi (WM_PROJECT_VERSION boş): bashrc yolunu ya da ön komutları (module load …) denetleyin.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Profil bir nesne olmalı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "SS:DD:ss, DD:ss ya da G-SS:DD:ss (ör. 02:00:00)",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Sunucu adresi (kullanıcı@sunucu) girilmemiş",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Sunucu adı çözülemedi: adresi (ve gerekiyorsa VPN'i) denetleyin.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Sunucu anahtarı tanınmıyor ya da değişmiş. İlk bağlantı için profilde 'Yeni sunucu anahtarını kabul et'i açın ya da bir kez terminalden ssh ile bağlanın. Anahtar DEĞİŞTİYSE known_hosts kaydını denetleyin.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak OpenFOAM sürümü",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak OpenFOAM sürümü {0}; myFoam vakaları v2606 için hazırlar.",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak arşiv akışı başlamadı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak arşiv akışı tanınamadı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak durum okunamadı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak iş kaydı yok:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak iş kaydı yok: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak klasör boş değil ve myFoam tarafından oluşturulmamış; üzerine yazılmaz. Başka bir uzak ad seçin.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak klasör hazırlanamadı:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak klasör oluşturulamadı (izin / disk).",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak klasörde indirilecek sonuç yok",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak komut",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak komut {0} s içinde yanıt vermedi",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak komut çalışmadı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak makinede bash yok; myFoam uzak tarafta bash ve tar bekler.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak makinede tar",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak makinede tar yok: dosya aktarımı için gerekir.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak profil bulunamadı:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak profil bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak vaka klasörü bulunamadı (silinmiş olabilir).",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak vaka klasörü bulunamadı:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak vaka klasörü bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak vaka klasörü yok: önce yükleyin",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak yolda klasör değil, bir dosya var.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak çalışma",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak çalışma klasörü oluşturulamadı ya da yazılamıyor:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak çalışma klasörü oluşturulamadı ya da yazılamıyor: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Uzak çalıştırma başlatılamadı (süreç numarası alınamadı)",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Windows: Ayarlar → Sistem → İsteğe bağlı özellikler → OpenSSH İstemcisi",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Yerelde dosya yerine bağlantı/klasör var:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Yerelde dosya yerine bağlantı/klasör var: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "Yerelde klasör yerine başka bir şey var:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Yerelde klasör yerine başka bir şey var: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "[uzak] UYARI: sonuçlar yalnızca processor* içinde (reconstructPar çalışmamış); birleştirilmiş zaman yok.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "[uzak] atlandı:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "[uzak] atlandı: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "[uzak] indirildi:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "[uzak] indirildi: {0} dosya, {1} ({2} s)",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "[uzak] indiriliyor:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "[uzak] indiriliyor: {0}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "[uzak] yüklendi:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "[uzak] yüklendi: {0} dosya, {1} ({2} s)",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "[uzak] {0} dosya ({1}) → {2}{3}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "arasında olmalı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "bağlantıyı ve sunucunun yükünü denetleyin",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "bilinmeyen hata",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "bir tamsayı olmalı:",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "boş olamaz",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "bölüm/kuyruk",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "dosya (",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "dosya,",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "echo \"[myFoam] $(date '+%F %T') bitti\"",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "echo \"[myFoam] $MF_STEP başarısız (çıkış kodu $rc):\"; tail -n 25 \"logs/log.$MF_STEP\"",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "echo \"[myFoam] HATA: \"",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "echo \"[myFoam] HATA: \"{0}\" bulunamadı: OpenFOAM ortamı yüklenmedi (bashrc / ön komutlar)\"",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "harf/rakamla başlayan, en çok 48 karakter",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "if [ $rc -ne 0 ]; then",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "if [ -f {0} ]; then . {1} > /dev/null 2>&1; else echo \"[myFoam] UYARI: OpenFOAM bashrc bulunamadı: \"{2}; fi",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "işi reddetti",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "kullanıcı@sunucu biçiminde yazın (ör. ali@hpc.ornek.edu.tr)",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "mpirun bulunamadı: paralel çalıştırma için MPI gerekir.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "qsub bulunamadı: PBS yüklü değil ya da ön komutlarda yüklenmesi gerekiyor.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "qsub çıktısında iş numarası yok",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "s içinde yanıt vermedi",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "sbatch bulunamadı: SLURM yüklü değil ya da ön komutlarda 'module load slurm' gerekiyor.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "sbatch çıktısında iş numarası yok",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "simpleFoam PATH'te değil: OpenFOAM ortamı eksik yüklenmiş olabilir.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "ssh istemcisi bulunamadı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "uzak tarafta bash gerekir",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "uzak vaka klasörü",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "uzak yol",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "uzak çalışma klasörü",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "{0} bir tamsayı olmalı: {1}",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "{0} boş olamaz",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "{0} gerekli",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "{0} işi reddetti",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "{0} {1}–{2} arasında olmalı",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "{0} çok uzun",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "{0}: '{1}' satırı kullanılamaz",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "{0}: geçersiz karakter",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "{0}: satır sonu / denetim karakteri içeremez",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "çok uzun",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "ör. 'mpirun -np {np}', 'srun -n {np}', 'mpirun --oversubscribe -np {np}'",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "İndirilecek geçersiz ad",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "İndirilen arşiv bozuk ya da yarım",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "İndirme tamamlanamadı",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "(log mesh'ten eski)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "2B mesh (empty yamalar)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "<!DOCTYPE html>\n<html lang=\"",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "<!DOCTYPE html>\n<html lang=\"{0}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Adım sayısı",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Alan dosyası yok.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Alan istatistikleri (hücre değerleri)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Assessment",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Ayrıklaştırma şemaları (fvSchemes)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Basınç düşümü (giriş → çıkış)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Basınç kinematiktir (p/ρ). Pa için raporda yoğunluk ρ girin.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Başlangıç residual'ları ({0}); kesik çizgiler residualControl hedefleridir.",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Boyutlar",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Bu bölüm oluşturulamadı: {0}",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Bölge: {0}",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Caption",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Case",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Category",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Contents",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Convergence",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Debi dengesi",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Dengesizlik",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Değerlendirilen zaman: {0}",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Ek modeller",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Extent",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Faces",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Fonksiyon nesneleri",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Generated",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Gevşetme katsayıları",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Geçici (transient) çözüm: residual tek başına yakınsama ölçütü değildir.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Giren debi Q",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Giren kütle debisi",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Girişler",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Heading",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Hücre tipleri",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Images",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Imbalance",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Inlets",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Isı üretimi [W]",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Kategori",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Kaynak: {0}",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Kind",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Kuvvet katsayıları ({0})",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Kuvvetler ve katsayılar",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Lineer çözücüler (fvSolution)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Log",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Material",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Muted",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Notes",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Oluşturulma",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "OpenFOAM forces/forceCoeffs (viskoz dahil)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "OpenFOAM sürümü",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Outlets",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Paralel ayrıştırma",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Parallel",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Patches",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Points",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Quantity",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Rapor tarihi",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Referans değerler",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Region",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Regions",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Residual geçmişi",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Results",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Reynolds sayısı Re = UL/ν",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Sayısal şemalar ve çözücü ayarları",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Scheme",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Series",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Seriler",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Seçili görüntü yok.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Solver",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Son Courant (ort / maks)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Son zaman",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Sonuç zamanı yok (yalnızca başlangıç koşulları).",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Spacer",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Steps",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Tahmini y+ (düz levha / kanal korelasyonu, U = {0} m/s)",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Tavg",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Taşınım",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Terim",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Term",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Title",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Transport",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Turbulence",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Uavg",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Yama ortalamaları",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Yatay eksen: zaman / iterasyon; dikey eksen: başlangıç residual (logaritmik).",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Yüz sayısı",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Yüz tipleri",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Zaman dizinleri",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Zaman ve yazma (controlDict)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "başlangıç residual (log)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "checkMesh logu yok (Mesh → Kalite → checkMesh).",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "debi ağırlıklı",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "duvar saati",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "düşük-Re için sınırda",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "düşük-Re için yüksek",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "düşüş [dekad]",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "en-US",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "hayır",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "iç alan",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "katsayı",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "kinematik (p/ρ)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "log bölgesi (30–300)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "log-law duvar fonksiyonu için düşük",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "maks Co",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "maks en-boy oranı",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "maks non-ortogonallik",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "myFoam sürümü",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "m²/s² (kinematik)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "ort.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "ort. non-ortogonallik",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "p ort.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "p_t ort.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "residualControl tanımlı değil; residual en çok {0} dekad düştü.",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "sağlandı",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "son pencere ort.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "tampon bölge (5–30)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "y+ (duvarlar)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "y+ min – maks",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "y+ ort.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "y+≈1: viskoz alt tabaka çözülüyor",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "{0} işlemci",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "{0} kontrol başarısız",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "|U| ort. [m/s]",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Çok bölgeli (CHT)",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Çözücü hâlâ çalışıyor ({0} adım).",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Çözücü logu yok — vaka henüz çalıştırılmamış.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Çözücü ıraksadı veya çöktü{0}.",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Çözüm süresi",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Çıkan debi Q",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Çıkışlar",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Ölçülen y+ ({0})",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Ön koşul / yumuşatıcı",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Özellik dosyası bulunamadı.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "İzlenen büyüklükler henüz oturmadı: {0}.",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "İzlenen büyüklükler oturdu.",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "İçindekiler",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Şekil {0}",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Şema",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Δy₁ ort. [m]",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Anlık görüntü bozuk (manifest okunamadı):",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Anlık görüntü bozuk (manifest okunamadı): {0}",
+"kind": "pattern",
+"file": "server/snapshots.py"
+},
+{
+"src": "Anlık görüntü bulunamadı:",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Anlık görüntü bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/snapshots.py"
+},
+{
+"src": "Bu klasör bir OpenFOAM vakası değil (system/ yok)",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Case history: snapshots of a case's set-up (Geçmiş panel).\n\nA snapshot is a copy of the set-up files of a case at one moment:\n  system/, constant/ (without polyMesh, triSurface and extendedFeatureEdgeMesh unless include_mesh),\n  0/ and 0.orig/ (without mesh-generated info fields such as cellLevel unless include_mesh) and .myfoam/*.json.\nIt lives in <case>/.myfoam/snapshots/<YYYYmmdd-HHMMSS-mmm>_<slug>/ as files/<rel> + manifest.json\n(label, time, reason, auto, files: {rel: {sha1, size}}). Files identical to the previous snapshot are hard links\n(no extra disk space); snapshots are never written after creation, restore always copies out of them.\n\n  create()   labelled snapshot            auto()     before a risky operation (debounced, never raises)\n  listing()  newest first (+ differences to the current state)\n  diff() / file_diff()   snapshot vs current or snapshot vs snapshot (per file + unified text diff)\n  restore()  all files or some files; first takes an automatic snapshot of the current state\n  delete() / update() / prune()   automatic snapshots beyond the last KEEP_AUTO are removed (pinned ones stay)\n\nPlain module: standard library only, no dependency on the server.",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Dosya iki tarafta da yok:",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Dosya iki tarafta da yok: {0}",
+"kind": "pattern",
+"file": "server/snapshots.py"
+},
+{
+"src": "Geri alma öncesi",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Geri yükleme öncesi",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Geri yüklenecek dosya seçilmedi",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Geçersiz anlık görüntü kimliği:",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Geçersiz anlık görüntü kimliği: {0}",
+"kind": "pattern",
+"file": "server/snapshots.py"
+},
+{
+"src": "Karşılaştırma için en az bir anlık görüntü seçin",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Label of a snapshot without the pre-restore/undo prefixes (\"Geri yükleme öncesi — X\" → \"X\").",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Mesh bu anlık görüntüden sonra değişti (",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Mesh bu anlık görüntüden sonra değişti ({0} → {1} hücre); geri yüklenen nonuniform alanlar yeni mesh ile uyumsuz olabilir.",
+"kind": "pattern",
+"file": "server/snapshots.py"
+},
+{
+"src": "Vaka zaten bu anlık görüntüyle aynı; değişiklik yapılmadı.",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Yalnızca .myfoam/*.json geri yüklenebilir",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "[snapshots] otomatik anlık görüntü alınamadı:",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "hücre); geri yüklenen nonuniform alanlar yeni mesh ile uyumsuz olabilir.",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "çok büyük",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "çğıöşüÇĞİÖŞÜ",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Şimdiki durum",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Bilinmeyen başlangıç vakası:",
+"kind": "exact",
+"file": "server/starters.py"
+},
+{
+"src": "Bilinmeyen başlangıç vakası: {0}",
+"kind": "pattern",
+"file": "server/starters.py"
+},
+{
+"src": "başlangıç vakası iki kez kaydedildi:",
+"kind": "exact",
+"file": "server/starters.py"
+},
+{
+"src": "başlangıç vakası iki kez kaydedildi: {0}",
+"kind": "pattern",
+"file": "server/starters.py"
+},
+{
+"src": "(kanat çapı ile). Rotor hücreleri 'rotor' cellZone'unda katı cisim olarak döner (constant/dynamicMeshDict: solidBody, rotatingMotion); rotor ile tank arasındaki AMI1/AMI2 yamaları cyclicAMI kayan arayüzüdür. Mesh",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": ", indirgenmiş hız U_r =",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": ", kütle oranı m* =",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "0 = sönümsüz; 0 … 2",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "2B karıştırma tankı:",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "2B karıştırma tankı: kanatlı rotor bölgesi katı cisim olarak döner, tankla arasındaki dairesel cyclicAMI arayüzünde kayar. Dönen makineler (pompa, fan, karıştırıcı) için temel kurgu.",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "2B karıştırma tankı: {0} kanatlı rotor {1} dev/dk (ω = {2} rad/s) ile döner; kanat ucu hızı {3} m/s, Re ≈ {4} (kanat çapı ile). Rotor hücreleri 'rotor' cellZone'unda katı cisim olarak döner (constant/dynamicMeshDict: solidBody, rotatingMotion); rotor ile tank arasındaki AMI1/AMI2 yamaları cyclicAMI kayan arayüzüdür. Mesh {5} hücre, laminer pimpleFoam; benzetim {6} tur = {7} s, her turda 12 kayıt. Sonuçlar'da zaman kaydırıcısı dönen mesh'i gösterir. Devir hızı ve dönme ekseni Fizik → Hareketli mesh bölümünden değiştirilebilir.",
+"kind": "pattern",
+"file": "server/starters_motion.py"
+}
+]

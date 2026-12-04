@@ -1,0 +1,1322 @@
+[
+ {
+  "k": "Vaka Windows diskinde (/mnt) — G/Ç yavaş olabilir",
+  "en": "Case is on the Windows disk (/mnt) — I/O may be slow"
+ },
+ {
+  "k": "Yeniden kontrol et",
+  "en": "Recheck"
+ },
+ {
+  "k": "Yerli Windows çalışma ortamı (WSL gerekmez)",
+  "en": "Native Windows runtime (no WSL required)"
+ },
+ {
+  "k": "alan:",
+  "en": "field:"
+ },
+ {
+  "k": "sorunlu bölge",
+  "en": "problem region"
+ },
+ {
+  "k": "yakın sınır:",
+  "en": "nearest boundary:"
+ },
+ {
+  "k": "yama:",
+  "en": "patch:"
+ },
+ {
+  "k": "yok — paralel çalıştırma yapılamaz",
+  "en": "none — parallel runs are not possible"
+ },
+ {
+  "k": "Çözüm ayarları",
+  "en": "Solution settings"
+ },
+ {
+  "k": "Ön kontrol (kurulum)",
+  "en": "Pre-flight check (setup)"
+ },
+ {
+  "k": "ön kontrol",
+  "en": "pre-flight check"
+ },
+ {
+  "k": "(otomatik)",
+  "en": "(auto)"
+ },
+ {
+  "k": "Alan [m²]",
+  "en": "Area [m²]"
+ },
+ {
+  "k": "Boş: kinematik basınç (p/ρ) gösterilir. Pa ve kg/s için girin (ör. hava 1.225, su 998).",
+  "en": "If empty: kinematic pressure (p/ρ) is shown. Enter for Pa and kg/s (e.g. air 1.225, water 998)."
+ },
+ {
+  "k": "Cd (basınç)",
+  "en": "Cd (pressure)"
+ },
+ {
+  "k": "Cl (basınç)",
+  "en": "Cl (pressure)"
+ },
+ {
+  "k": "Debi dengesi hesaplanamadı (U/phi yok).",
+  "en": "Flow balance could not be computed (no U/phi)."
+ },
+ {
+  "k": "Giriş yamasının ortalama hızı.",
+  "en": "Average velocity of the inlet patch."
+ },
+ {
+  "k": "Kaldırma kuvveti",
+  "en": "Lift force"
+ },
+ {
+  "k": "Kaldırma yönü",
+  "en": "Lift direction"
+ },
+ {
+  "k": "Kuvvet yamaları",
+  "en": "Force patches"
+ },
+ {
+  "k": "Kuvvetleri OpenFOAM ile hesapla (viskoz dahil)",
+  "en": "Calculate forces with OpenFOAM (including viscous)"
+ },
+ {
+  "k": "Mühendislik özeti (debi, basınç düşümü, y+, kuvvetler)",
+  "en": "Engineering summary (flow rate, pressure drop, y+, forces)"
+ },
+ {
+  "k": "OpenFOAM forces / forceCoeffs (basınç + viskoz)",
+  "en": "OpenFOAM forces / forceCoeffs (pressure + viscous)"
+ },
+ {
+  "k": "OpenFOAM kuvvet hesabı başarısız — Çalıştır panelindeki loga bakın",
+  "en": "OpenFOAM force calculation failed — see the log in the Run panel"
+ },
+ {
+  "k": "OpenFOAM kuvvet/katsayı hesabı tamamlandı",
+  "en": "OpenFOAM force/coefficient calculation completed"
+ },
+ {
+  "k": "Referans alan Aref [m²]",
+  "en": "Reference area Aref [m²]"
+ },
+ {
+  "k": "Serbest akım hızı |U∞| [m/s]",
+  "en": "Free-stream velocity |U∞| [m/s]"
+ },
+ {
+  "k": "Seçili duvarların sürükleme yönündeki izdüşüm alanı.",
+  "en": "Projected area of the selected walls in the drag direction."
+ },
+ {
+  "k": "Seçili duvarların sürükleme yönündeki uzunluğu.",
+  "en": "Length of the selected walls in the drag direction."
+ },
+ {
+  "k": "Sürükleme kuvveti",
+  "en": "Drag force"
+ },
+ {
+  "k": "Sürükleme yönü",
+  "en": "Drag direction"
+ },
+ {
+  "k": "T ort.",
+  "en": "T avg."
+ },
+ {
+  "k": "Varsayılan: giriş akış yönü.",
+  "en": "Default: inlet flow direction."
+ },
+ {
+  "k": "Yoğunluk ρ [kg/m³]",
+  "en": "Density ρ [kg/m³]"
+ },
+ {
+  "k": "basınç birimi",
+  "en": "pressure unit"
+ },
+ {
+  "k": "debi çıkan",
+  "en": "flow rate out"
+ },
+ {
+  "k": "dp toplam",
+  "en": "dp total"
+ },
+ {
+  "k": "dp toplam (debi ağırlıklı)",
+  "en": "dp total (flow-weighted)"
+ },
+ {
+  "k": "forces + forceCoeffs işlev nesnelerini kayıtlı sonuç üzerinde çözücüyle çalıştırır",
+  "en": "Runs the forces + forceCoeffs function objects with the solver on the saved result"
+ },
+ {
+  "k": "kuvvet (yalnız basınç)",
+  "en": "force (pressure only)"
+ },
+ {
+  "k": "myFoam mühendislik özeti",
+  "en": "myFoam engineering summary"
+ },
+ {
+  "k": "statik p (alan ort.)",
+  "en": "static p (area avg.)"
+ },
+ {
+  "k": "statik p (debi ağırlıklı)",
+  "en": "static p (flow-weighted)"
+ },
+ {
+  "k": "toplam basınç",
+  "en": "total pressure"
+ },
+ {
+  "k": "toplam basınç (alan ort.)",
+  "en": "total pressure (area avg.)"
+ },
+ {
+  "k": "toplam basınç (debi ağırlıklı)",
+  "en": "total pressure (flow-weighted)"
+ },
+ {
+  "k": "y+ (min / ort / maks)",
+  "en": "y+ (min / avg / max)"
+ },
+ {
+  "k": "y+ alanı yok: Sonuçlar → OpenFOAM son işlem → postProcess fonksiyonları → yPlus çalıştırın ya da blcalc panelinden hesaplayın.",
+  "en": "No y+ field: run Results → OpenFOAM post-processing → postProcess functions → yPlus, or calculate it from the blcalc panel."
+ },
+ {
+  "k": "|U| ort.",
+  "en": "|U| avg."
+ },
+ {
+  "k": "Özet hesaplanamadı:",
+  "en": "Could not calculate summary:"
+ },
+ {
+  "k": "— %1’in üzerinde: çözüm yakınsamamış ya da yama seçimi hatalı olabilir",
+  "en": "— above %1: solution may not have converged or the patch selection may be wrong"
+ },
+ {
+  "k": "— süreklilik sağlanmış",
+  "en": "— continuity satisfied"
+ },
+ {
+  "k": "(kısaltıldı)",
+  "en": "(truncated)"
+ },
+ {
+  "k": "Bu dosyanın kayıtlı eski sürümü yok. (myFoam her değişiklikten önce otomatik yedek alır.)",
+  "en": "This file has no saved earlier versions. (myFoam automatically backs up before every change.)"
+ },
+ {
+  "k": "Düzenlemek için bir dosya seçin. Değişiklikler kaydedilmeden önce otomatik yedeklenir.",
+  "en": "Select a file to edit. Changes are backed up automatically before saving."
+ },
+ {
+  "k": "Geri yüklendi",
+  "en": "Restored"
+ },
+ {
+  "k": "Geçmiş sürümler",
+  "en": "Previous versions"
+ },
+ {
+  "k": "Kopyala…",
+  "en": "Copy…"
+ },
+ {
+  "k": "OpenFOAM dosyayı sorunsuz okudu ✓",
+  "en": "OpenFOAM read the file without problems ✓"
+ },
+ {
+  "k": "OpenFOAM ile doğrula (foamDictionary)",
+  "en": "Validate with OpenFOAM (foamDictionary)"
+ },
+ {
+  "k": "Vaka dosyaları",
+  "en": "Case files"
+ },
+ {
+  "k": "Yeni dosya yolu (vaka içinde)",
+  "en": "New file path (within the case)"
+ },
+ {
+  "k": "Yeni dosya…",
+  "en": "New file…"
+ },
+ {
+  "k": "foamDictionary hatası",
+  "en": "foamDictionary error"
+ },
+ {
+  "k": "150: 30°'den keskin kenarlar. Daha küçük açı → daha az kenar.",
+  "en": "150: edges sharper than 30°. Smaller angle → fewer edges."
+ },
+ {
+  "k": "Alan / hacim",
+  "en": "Area / volume"
+ },
+ {
+  "k": "Bölgelere ayır (surfaceSplitByPatch)",
+  "en": "Split into regions (surfaceSplitByPatch)"
+ },
+ {
+  "k": "CAD panelinde çiz",
+  "en": "Draw in the CAD panel"
+ },
+ {
+  "k": "CAD programınız yok mu?",
+  "en": "Don't have a CAD program?"
+ },
+ {
+  "k": "Derece cinsinden x, y, z eksenleri etrafında",
+  "en": "In degrees about the x, y, z axes"
+ },
+ {
+  "k": "Değişiklik yok",
+  "en": "No changes"
+ },
+ {
+  "k": "Döndürme (roll pitch yaw)",
+  "en": "Rotation (roll pitch yaw)"
+ },
+ {
+  "k": "Dönüştür (ölçek/öteleme/döndürme)…",
+  "en": "Transform (scale/translate/rotate)…"
+ },
+ {
+  "k": "Dönüştürüldü (yedek alındı: İşlemler → Geri al)",
+  "en": "Transformed (backup made: Operations → Undo)"
+ },
+ {
+  "k": "Geometri milimetre biriminde ise \"Dönüştür → ölçek 0.001\" ile metreye çevirin. OpenFOAM SI birimleri kullanır.",
+  "en": "If the geometry is in millimeters, convert it to meters with \"Transform → scale 0.001\". OpenFOAM uses SI units."
+ },
+ {
+  "k": "Geri al (son yedek)",
+  "en": "Undo (last backup)"
+ },
+ {
+  "k": "Geri alınacak yedek yok",
+  "en": "No backup to undo"
+ },
+ {
+  "k": "Henüz geometri yok. STL/OBJ dosyası yükleyin.",
+  "en": "No geometry yet. Load an STL/OBJ file."
+ },
+ {
+  "k": "Kenar özellikleri (surfaceFeatureExtract)",
+  "en": "Edge features (surfaceFeatureExtract)"
+ },
+ {
+  "k": "Keskin kenarlar (yüzey normalleri arasındaki açı > 180° − includedAngle) .eMesh dosyasına çıkarılır; snappy bunları \"features\" ile yakalar.",
+  "en": "Sharp edges (angle between surface normals > 180° − includedAngle) are extracted to an .eMesh file; snappy captures them with \"features\"."
+ },
+ {
+  "k": "Kutu, silindir, küre… ve boolean işlemleriyle geometri oluşturup buraya kaydedin",
+  "en": "Build geometry with boxes, cylinders, spheres… and Boolean operations, then save it here"
+ },
+ {
+  "k": "Merkezi orijine taşı",
+  "en": "Move center to origin"
+ },
+ {
+  "k": "Normaller içe bakıyor — Yönlendirmeyi düzelt.",
+  "en": "Normals face inward — Fix orientation."
+ },
+ {
+  "k": "Okunamadı:",
+  "en": "Could not read:"
+ },
+ {
+  "k": "STL / OBJ / VTK sürükleyin",
+  "en": "Drag an STL / OBJ / VTK file"
+ },
+ {
+  "k": "Son yedek geri yüklendi (tekrar basarsanız işlem öncesine döner)",
+  "en": "Last backup restored (press again to return to the state before the operation)"
+ },
+ {
+  "k": "Sözlüğü düzenle",
+  "en": "Edit dictionary"
+ },
+ {
+  "k": "Sözlüğü oluştur ve çalıştır",
+  "en": "Generate dictionary and run"
+ },
+ {
+  "k": "Tabanı z=0'a oturt",
+  "en": "Rest base on z=0"
+ },
+ {
+  "k": "Yedek alınamadı:",
+  "en": "Could not back up:"
+ },
+ {
+  "k": "Yönlendirmeyi düzelt",
+  "en": "Fix orientation"
+ },
+ {
+  "k": "Yönlendirmeyi düzelt (surfaceOrient)",
+  "en": "Fix orientation (surfaceOrient)"
+ },
+ {
+  "k": "Yüzeyler (constant/triSurface)",
+  "en": "Surfaces (constant/triSurface)"
+ },
+ {
+  "k": "constant/triSurface/ içine kopyalanır",
+  "en": "Copied into constant/triSurface/"
+ },
+ {
+  "k": "inç → m",
+  "en": "inch → m"
+ },
+ {
+  "k": "mm → m için 0.001",
+  "en": "0.001 for mm → m"
+ },
+ {
+  "k": "snappyHexMesh \"inside/outside\" bölge inceltmesi ve locationInMesh için kapalı yüzey gerekir. CAD tarafında boşlukları kapatın.",
+  "en": "snappyHexMesh needs a closed surface for \"inside/outside\" region refinement and locationInMesh. Close the gaps on the CAD side."
+ },
+ {
+  "k": "snappyHexMesh, constant/triSurface içindeki kapalı (su geçirmez) yüzeylerle en iyi çalışır. Çok parçalı ASCII STL dosyalarındaki her \"solid\" ayrı bir bölge (region) olur ve ayrı yama olarak çıkarılabilir.",
+  "en": "snappyHexMesh works best with closed (watertight) surfaces in constant/triSurface. Each \"solid\" in a multi-part ASCII STL file becomes a separate region and can be output as a separate patch."
+ },
+ {
+  "k": "surfaceCheck çalıştır",
+  "en": "Run surfaceCheck"
+ },
+ {
+  "k": "ya da tıklayıp seçin",
+  "en": "or click to select"
+ },
+ {
+  "k": "Çıkarılan kenarlar",
+  "en": "Extracted edges"
+ },
+ {
+  "k": "Ölçek (sx sy sz)",
+  "en": "Scale (sx sy sz)"
+ },
+ {
+  "k": "Önce geometri yükleyin",
+  "en": "Load geometry first"
+ },
+ {
+  "k": "İşlem sırası: ölçek → döndürme → öteleme. Dosya yerinde değiştirilir.",
+  "en": "Order of operations: scale → rotate → translate. The file is modified in place."
+ },
+ {
+  "k": "— (açık yüzey)",
+  "en": "— (open surface)"
+ },
+ {
+  "k": "-consistent (aynı geometri/yamalar)",
+  "en": "-consistent (same geometry/patches)"
+ },
+ {
+  "k": "0 geri yüklendi",
+  "en": "0 restored"
+ },
+ {
+  "k": "0 klasörü 0.orig ile değiştirilsin mi?",
+  "en": "Replace the 0 directory with 0.orig?"
+ },
+ {
+  "k": "0.orig oluşturuldu",
+  "en": "0.orig created"
+ },
+ {
+  "k": "0.orig üzerine yazılsın mı?",
+  "en": "Overwrite 0.orig?"
+ },
+ {
+  "k": "0.orig → 0 geri yükle",
+  "en": "Restore 0.orig → 0"
+ },
+ {
+  "k": "Başlangıç alanı yok. Fizik panelinden çözücü şablonunu uygulayın.",
+  "en": "No initial fields. Apply the solver template from the Physics panel."
+ },
+ {
+  "k": "Başlatma araçları",
+  "en": "Initialization tools"
+ },
+ {
+  "k": "Bölge ekle",
+  "en": "Add region"
+ },
+ {
+  "k": "Bölgesel başlangıç (setFields)",
+  "en": "Regional initialization (setFields)"
+ },
+ {
+  "k": "D_h hesaplanamadı:",
+  "en": "Could not calculate D_h:"
+ },
+ {
+  "k": "D_h'den hesapla",
+  "en": "Calculate from D_h"
+ },
+ {
+  "k": "Düşük: 0.01 (dış akış), orta: 0.05, yüksek: 0.1 (karışık iç akış).",
+  "en": "Low: 0.01 (external flow), medium: 0.05, high: 0.1 (mixed internal flow)."
+ },
+ {
+  "k": "Giriş yaması bulunamadı",
+  "en": "Inlet patch not found"
+ },
+ {
+  "k": "Giriş yamasının alanı ve boyutlarından ℓ = 0.07·D_h",
+  "en": "ℓ = 0.07·D_h from the area and dimensions of the inlet patch"
+ },
+ {
+  "k": "Girişlere uygula",
+  "en": "Apply to inlets"
+ },
+ {
+  "k": "Kaynak vaka",
+  "en": "Source case"
+ },
+ {
+  "k": "Kaynak vaka seçin",
+  "en": "Select source case"
+ },
+ {
+  "k": "Potansiyel akış çözümüyle U ve p için gerçekçi başlangıç alanı üretir (dış aerodinamikte yakınsamayı hızlandırır).",
+  "en": "Generates a realistic initial field for U and p with a potential flow solution (speeds up convergence in external aerodynamics)."
+ },
+ {
+  "k": "Referans hız |U|",
+  "en": "Reference velocity |U|"
+ },
+ {
+  "k": "Türbülans hesaplayıcı",
+  "en": "Turbulence calculator"
+ },
+ {
+  "k": "Türbülans yoğunluğu I",
+  "en": "Turbulence intensity I"
+ },
+ {
+  "k": "U'da giriş tipi yama bulunamadı",
+  "en": "No inlet-type patch found in U"
+ },
+ {
+  "k": "Uzunluk ölçeği ℓ",
+  "en": "Length scale ℓ"
+ },
+ {
+  "k": "Varsayılan değerler",
+  "en": "Default values"
+ },
+ {
+  "k": "mapFields (başka vakadan alan eşleme)",
+  "en": "mapFields (map fields from another case)"
+ },
+ {
+  "k": "nonuniform (setFields/mapFields ile oluşturulmuş)",
+  "en": "nonuniform (created with setFields/mapFields)"
+ },
+ {
+  "k": "setFields 0/ klasöründeki alanları değiştirir. 0.orig kullanıyorsanız önce 0.orig → 0 kopyalanmalı.",
+  "en": "setFields modifies the fields in the 0/ directory. If you use 0.orig, copy 0.orig → 0 first."
+ },
+ {
+  "k": "setFields çalıştır",
+  "en": "Run setFields"
+ },
+ {
+  "k": "setFieldsDict oluştur",
+  "en": "Create setFieldsDict"
+ },
+ {
+  "k": "Örn. sönümleme (damBreak) için su bölgesi, sıcak bölge vb.",
+  "en": "E.g. the water region for a dam break (damBreak), a hot region, etc."
+ },
+ {
+  "k": "Örn: (volScalarFieldValue alpha.water 0 volVectorFieldValue U (0 0 0))",
+  "en": "E.g.: (volScalarFieldValue alpha.water 0 volVectorFieldValue U (0 0 0))"
+ },
+ {
+  "k": "İç akışta ≈ 0.07 × hidrolik çap; dış akışta sınır tabaka kalınlığı mertebesi.",
+  "en": "≈ 0.07 × hydraulic diameter for internal flow; on the order of the boundary layer thickness for external flow."
+ },
+ {
+  "k": "İç alanlar güncellendi:",
+  "en": "Internal fields updated:"
+ },
+ {
+  "k": "İç alanlara uygula",
+  "en": "Apply to internal fields"
+ },
+ {
+  "k": "— kaynak vaka —",
+  "en": "— source case —"
+ },
+ {
+  "k": "Bu boyutta mesh uzun sürer ve bol RAM ister; seviyeyi bir azaltmak hücre sayısını ~4-8 kat düşürür.",
+  "en": "A mesh of this size takes a long time and needs a lot of RAM; reducing the level by one cuts the cell count ~4-8×."
+ },
+ {
+  "k": "Düzelt (otomatik bul)",
+  "en": "Fix (find automatically)"
+ },
+ {
+  "k": "Hücre sayısı tahmin edilemedi:",
+  "en": "Could not estimate cell count:"
+ },
+ {
+  "k": "Kalınlık %",
+  "en": "Thickness %"
+ },
+ {
+  "k": "Katman (hedef / ort.)",
+  "en": "Layers (target / avg.)"
+ },
+ {
+  "k": "Maks ortog.",
+  "en": "Max non-orth."
+ },
+ {
+  "k": "Maks çarpıklık",
+  "en": "Max skewness"
+ },
+ {
+  "k": "Mesh gövdenin dışını (arka plan kutusunu) tutar.",
+  "en": "The mesh keeps the outside of the body (the background box)."
+ },
+ {
+  "k": "Mesh sonrası denetim ve önceki denemeler",
+  "en": "Post-mesh checks and previous attempts"
+ },
+ {
+  "k": "Mesh yalnızca gövdenin içini kapsar.",
+  "en": "The mesh covers only the inside of the body."
+ },
+ {
+  "k": "Sınır tabakası kapsaması (snappyHexMesh)",
+  "en": "Boundary layer coverage (snappyHexMesh)"
+ },
+ {
+  "k": "Önceki denemeler (en yeni üstte; parantez: bir önceki denemeye göre değişim)",
+  "en": "Previous attempts (newest first; parentheses: change relative to the previous attempt)"
+ },
+ {
+  "k": "İlk hücre (log)",
+  "en": "First cell (log)"
+ },
+ {
+  "k": "Δy₁ min – maks (mesh)",
+  "en": "Δy₁ min – max (mesh)"
+ },
+ {
+  "k": "(negatif hacim). Yüzey ters çevrilmiş görünüyor; Geometri panelinde normalleri çevirmeniz önerilir.",
+  "en": "(negative volume). The surface appears to be inverted; flip the normals in the Geometry panel."
+ },
+ {
+  "k": ") — \"Yaz\" ile blockMeshDict’e yazılır",
+  "en": ") — written to blockMeshDict with \"Write\""
+ },
+ {
+  "k": ". Mutlak boyutlar (relativeSizes false) yazılır.",
+  "en": ". Absolute sizes (relativeSizes false) are written."
+ },
+ {
+  "k": ". İçi/dışı ayrımı güvenilmez; snappyHexMesh sızıntı yapıp tüm kutuyu meshleyebilir.",
+  "en": ". Inside/outside separation is unreliable; snappyHexMesh may leak and mesh the whole box."
+ },
+ {
+  "k": ".msh hem Gmsh hem Fluent formatı olabilir. Gmsh dosyaları \"$MeshFormat\" ile başlar → gmshToFoam; Fluent ASCII → fluentMeshToFoam; Fluent poli/binary → fluent3DMeshToFoam.",
+  "en": ".msh can be either Gmsh or Fluent format. Gmsh files start with \"$MeshFormat\" → gmshToFoam; Fluent ASCII → fluentMeshToFoam; Fluent poly/binary → fluent3DMeshToFoam."
+ },
+ {
+  "k": "2B (z'de 1 hücre, ön/arka empty)",
+  "en": "2D (1 cell in z, front/back empty)"
+ },
+ {
+  "k": "2B / eksenel ekstrüzyon (extrudeMesh)",
+  "en": "2D / axial extrusion (extrudeMesh)"
+ },
+ {
+  "k": "3B'de yüzeye tıkla",
+  "en": "Click a surface in 3D"
+ },
+ {
+  "k": "Ad (name)",
+  "en": "Name (name)"
+ },
+ {
+  "k": "Akış hızı (hedef y+ için)",
+  "en": "Flow speed (for target y+)"
+ },
+ {
+  "k": "Akış tipi (tutulacak bölge)",
+  "en": "Flow type (region to keep)"
+ },
+ {
+  "k": "Akışkan bölgesi",
+  "en": "Fluid region"
+ },
+ {
+  "k": "Arka plan kutusunu (blockMesh) da oluştur",
+  "en": "Also create the background box (blockMesh)"
+ },
+ {
+  "k": "Açık kenar yakalama (.eMesh)",
+  "en": "Explicit feature edge capture (.eMesh)"
+ },
+ {
+  "k": "Açığa çıkan yama adı",
+  "en": "Exposed patch name"
+ },
+ {
+  "k": "Bant genişliğini azaltır, çözücüyü hızlandırır",
+  "en": "Reduces bandwidth, speeds up the solver"
+ },
+ {
+  "k": "Birleştirme toleransı",
+  "en": "Merge tolerance"
+ },
+ {
+  "k": "Bu açıdan keskin köşelerde katman durdurulur. Kapsama düşükse 120-180 deneyin.",
+  "en": "Layers are stopped at corners sharper than this angle. Try 120-180 if coverage is low."
+ },
+ {
+  "k": "Bu rapor mevcut mesh'ten eski. Yeniden çalıştırın.",
+  "en": "This report is older than the current mesh. Run it again."
+ },
+ {
+  "k": "Bu sözlük çok bloklu; aşağıdaki kutu oluşturucu dosyanın üzerine tek bloklu bir kutu yazar. Çok bloklu düzenleme için \"Dosyayı düzenle\"yi kullanın.",
+  "en": "This dictionary has multiple blocks; the box generator below overwrites the file with a single-block box. Use \"Edit file\" for multi-block editing."
+ },
+ {
+  "k": "Bölge (region) seviyesi ekle",
+  "en": "Add region level"
+ },
+ {
+  "k": "Bölge inceltme ekle",
+  "en": "Add region refinement"
+ },
+ {
+  "k": "Castellated (hücre inceltme)",
+  "en": "Castellated (cell refinement)"
+ },
+ {
+  "k": "Castellated ayarları",
+  "en": "Castellated settings"
+ },
+ {
+  "k": "Dar boşluk seviyesi (gapLevel)",
+  "en": "Narrow gap level (gapLevel)"
+ },
+ {
+  "k": "Dosya (boşsa anahtar)",
+  "en": "File (key if empty)"
+ },
+ {
+  "k": "Dosyayı düzenle",
+  "en": "Edit file"
+ },
+ {
+  "k": "Duvar ilk hücreleri ve y+ (tahmini / ölçülen)",
+  "en": "Wall first cells and y+ (estimated / measured)"
+ },
+ {
+  "k": "Duvar kademelendirmesi (ilk hücre → grading)",
+  "en": "Wall grading (first cell → grading)"
+ },
+ {
+  "k": "Duvara dik yönde ilk hücre kalınlığını verin; hücre büyüme oranı ve blockMesh simpleGrading hesaplanır. Δy₁ için aşağıdaki y+ tasarımcısını kullanın.",
+  "en": "Enter the first cell thickness in the wall-normal direction; the cell growth ratio and blockMesh simpleGrading are calculated. Use the y+ designer below for Δy₁."
+ },
+ {
+  "k": "Döndürme (roll pitch yaw °)",
+  "en": "Rotation (roll pitch yaw °)"
+ },
+ {
+  "k": "Düzlemsel açı",
+  "en": "Planar angle"
+ },
+ {
+  "k": "Dış akış (rüzgar tüneli: önde 2L, arkada 5L)",
+  "en": "External flow (wind tunnel: 2L upstream, 5L downstream)"
+ },
+ {
+  "k": "Dış akış — gövdenin etrafı tutulur",
+  "en": "External flow — the region around the body is kept"
+ },
+ {
+  "k": "Dış akışta gövde boyu, iç akışta kanal çapı (en küçük boyut) alınır.",
+  "en": "For external flow the body length is used; for internal flow the channel diameter (smallest dimension)."
+ },
+ {
+  "k": "Ek argümanlar",
+  "en": "Extra arguments"
+ },
+ {
+  "k": "Ekstrüde et",
+  "en": "Extrude"
+ },
+ {
+  "k": "En dıştaki katman (göreli veya mutlak). firstLayerThickness ile birlikte kullanmayın.",
+  "en": "Outermost layer (relative or absolute). Do not use together with firstLayerThickness."
+ },
+ {
+  "k": "Genişleme oranı",
+  "en": "Expansion ratio"
+ },
+ {
+  "k": "Geometri yok",
+  "en": "No geometry"
+ },
+ {
+  "k": "Geometride bir yüzeye tıklayın; nokta otomatik olarak doğru tarafa yerleştirilir",
+  "en": "Click a surface in the geometry; the point is placed on the correct side automatically"
+ },
+ {
+  "k": "Geometriden hesapla",
+  "en": "Calculate from geometry"
+ },
+ {
+  "k": "Geometrinin DIŞI (dış akış: gövde etrafı)",
+  "en": "OUTSIDE the geometry (external flow: around the body)"
+ },
+ {
+  "k": "Geometrinin bir yüzeyine tıklayın: nokta, tıkladığınız duvarın arkasındaki iç hacmin ortasına konur (Esc: iptal)",
+  "en": "Click a surface of the geometry: the point is placed at the middle of the interior volume behind the wall you clicked (Esc: cancel)"
+ },
+ {
+  "k": "Geometrinin bir yüzeyine tıklayın: nokta, yüzeyle arka plan kutusu arasındaki akışkan bölgesine konur (Esc: iptal)",
+  "en": "Click a surface of the geometry: the point is placed in the fluid region between the surface and the background box (Esc: cancel)"
+ },
+ {
+  "k": "Geometrinin İÇİ (iç akış: boru / kanal içi)",
+  "en": "INSIDE the geometry (internal flow: inside a pipe / duct)"
+ },
+ {
+  "k": "Gevşetilmiş iterasyon",
+  "en": "Relaxed iterations"
+ },
+ {
+  "k": "Gevşetilmiş maks ortogonalsizlik",
+  "en": "Relaxed max non-orthogonality"
+ },
+ {
+  "k": "Gevşetme iterasyonu",
+  "en": "Relaxation iterations"
+ },
+ {
+  "k": "Göreli boyutlar",
+  "en": "Relative sizes"
+ },
+ {
+  "k": "Gövdenin arkasında (2 boy) yüzey min seviyesinin bir altıyla inceltilir. Daha ince iz için kutuyu snappyHexMesh sekmesindeki bölge inceltmesinden yükseltin.",
+  "en": "Behind the body (2 lengths) the mesh is refined one level below the surface min level. For a finer wake, raise the box from the region refinement in the snappyHexMesh tab."
+ },
+ {
+  "k": "Hedef y+ (boş = göreli katman)",
+  "en": "Target y+ (empty = relative layer)"
+ },
+ {
+  "k": "Hedef y+ girilirse katman sayısı otomatik hesaplanır.",
+  "en": "If a target y+ is entered, the number of layers is calculated automatically."
+ },
+ {
+  "k": "Herhangi bir OpenFOAM uygulaması",
+  "en": "Any OpenFOAM application"
+ },
+ {
+  "k": "Hücre (yaklaşık)",
+  "en": "Cells (approx.)"
+ },
+ {
+  "k": "Hücre boyutu",
+  "en": "Cell size"
+ },
+ {
+  "k": "Hücre kümesi / bölgesi (topoSet)",
+  "en": "Cell set / zone (topoSet)"
+ },
+ {
+  "k": "Kademelendirme hazır; Yaz ile kaydedin",
+  "en": "Grading ready; save with Write"
+ },
+ {
+  "k": "Kademelendirme yok (düzgün hücreler)",
+  "en": "No grading (uniform cells)"
+ },
+ {
+  "k": "Kalınlık / açı",
+  "en": "Thickness / angle"
+ },
+ {
+  "k": "Kalınlık yumuşatma",
+  "en": "Thickness smoothing"
+ },
+ {
+  "k": "Kapalı (göreli katman kalınlığı)",
+  "en": "Off (relative layer thickness)"
+ },
+ {
+  "k": "Kapalı olmayan yüzey:",
+  "en": "Non-closed surface:"
+ },
+ {
+  "k": "Kayma açısı",
+  "en": "Slip angle"
+ },
+ {
+  "k": "Kaynak yama",
+  "en": "Source patch"
+ },
+ {
+  "k": "Kaynak yama seçin",
+  "en": "Select a source patch"
+ },
+ {
+  "k": "Kenar dosyası (.eMesh) yok. Geometri panelinde surfaceFeatureExtract çalıştırın.",
+  "en": "No edge file (.eMesh). Run surfaceFeatureExtract in the Geometry panel."
+ },
+ {
+  "k": "Kenar seviyesi",
+  "en": "Edge level"
+ },
+ {
+  "k": "Kenar yakalama iterasyonu",
+  "en": "Feature snap iterations"
+ },
+ {
+  "k": "Kutu (searchableBox)",
+  "en": "Box (searchableBox)"
+ },
+ {
+  "k": "Kutu geometriye göre ayarlandı (snappy için arka plan)",
+  "en": "Box fitted to the geometry (background for snappy)"
+ },
+ {
+  "k": "Kutu maks",
+  "en": "Box max"
+ },
+ {
+  "k": "Kutu min",
+  "en": "Box min"
+ },
+ {
+  "k": "Kutu modu",
+  "en": "Box mode"
+ },
+ {
+  "k": "Kutu oluşturucu (tek blok)",
+  "en": "Box generator (single block)"
+ },
+ {
+  "k": "Kutuları göster",
+  "en": "Show boxes"
+ },
+ {
+  "k": "Köşe / blok",
+  "en": "Corner / block"
+ },
+ {
+  "k": "Küre (searchableSphere)",
+  "en": "Sphere (searchableSphere)"
+ },
+ {
+  "k": "Lineer: kalınlık [m]; kama: toplam açı [°]",
+  "en": "Linear: thickness [m]; wedge: total angle [°]"
+ },
+ {
+  "k": "Log'u aç",
+  "en": "Open log"
+ },
+ {
+  "k": "MRF, gözeneklilik (porosity) ve fvOptions için cellZone gerekir.",
+  "en": "MRF, porosity and fvOptions require a cellZone."
+ },
+ {
+  "k": "Maks hücre boyutu",
+  "en": "Max cell size"
+ },
+ {
+  "k": "Maks iç çarpıklık",
+  "en": "Max internal skewness"
+ },
+ {
+  "k": "Maks içbükeylik",
+  "en": "Max concave"
+ },
+ {
+  "k": "Maks işlemci başına hücre",
+  "en": "Max cells per processor"
+ },
+ {
+  "k": "Maks kalınlık/medial oran",
+  "en": "Max thickness/medial ratio"
+ },
+ {
+  "k": "Maks ortogonalsizlik",
+  "en": "Max non-orthogonality"
+ },
+ {
+  "k": "Maks sınır çarpıklığı",
+  "en": "Max boundary skewness"
+ },
+ {
+  "k": "Maks toplam hücre",
+  "en": "Max total cells"
+ },
+ {
+  "k": "Maks yüz/kalınlık oranı",
+  "en": "Max face/thickness ratio"
+ },
+ {
+  "k": "Mesh dosyası seçin / sürükleyin",
+  "en": "Select / drag a mesh file"
+ },
+ {
+  "k": "Mesh dönüştür (transformPoints)",
+  "en": "Transform mesh (transformPoints)"
+ },
+ {
+  "k": "Mesh hazır. Kalite sekmesine bakın.",
+  "en": "Mesh ready. See the Quality tab."
+ },
+ {
+  "k": "Mesh içe aktar",
+  "en": "Import mesh"
+ },
+ {
+  "k": "Mesh içe aktarıldı. Sınır Koşulları panelinde yamaların rollerini atayın.",
+  "en": "Mesh imported. Assign patch roles in the Boundary Conditions panel."
+ },
+ {
+  "k": "Mesh oluştur",
+  "en": "Generate mesh"
+ },
+ {
+  "k": "Mesh yok. blockMesh / snappyHexMesh çalıştırın ya da mesh içe aktarın.",
+  "en": "No mesh. Run blockMesh / snappyHexMesh or import a mesh."
+ },
+ {
+  "k": "Mesh’teki gerçek ilk hücre kalınlıkları, tahmini y+ ve çözümden ölçülen y+. Ölçülen y+ hedeften farklıysa önerilen Δy₁ tasarımcıya aktarılabilir.",
+  "en": "Actual first cell thicknesses in the mesh, estimated y+, and y+ measured from the solution. If the measured y+ differs from the target, the suggested Δy₁ can be sent to the designer."
+ },
+ {
+  "k": "Mevcut mesh ve y+ (tahmini)",
+  "en": "Current mesh and y+ (estimated)"
+ },
+ {
+  "k": "Mevcut mesh: duvar ilk hücreleri ve y+",
+  "en": "Current mesh: wall first cells and y+"
+ },
+ {
+  "k": "Min alan",
+  "en": "Min area"
+ },
+ {
+  "k": "Min hacim oranı",
+  "en": "Min volume ratio"
+ },
+ {
+  "k": "Min hücre boyutu",
+  "en": "Min cell size"
+ },
+ {
+  "k": "Min inceltme hücresi",
+  "en": "Min refinement cells"
+ },
+ {
+  "k": "Min kalınlık",
+  "en": "Min thickness"
+ },
+ {
+  "k": "Min medial açı",
+  "en": "Min medial angle"
+ },
+ {
+  "k": "Min yüz ağırlığı",
+  "en": "Min face weight"
+ },
+ {
+  "k": "Min üçgen burulması",
+  "en": "Min triangle twist"
+ },
+ {
+  "k": "Nokta (x y z)",
+  "en": "Point (x y z)"
+ },
+ {
+  "k": "Nokta 1",
+  "en": "Point 1"
+ },
+ {
+  "k": "Nokta 2",
+  "en": "Point 2"
+ },
+ {
+  "k": "Nokta bir arka plan hücre yüzüne denk geliyor; snappy bunu reddedebilir. Değeri biraz değiştirin.",
+  "en": "The point lies on a background cell face; snappy may reject it. Change the value slightly."
+ },
+ {
+  "k": "Nokta geometrinin DIŞINDA: snappy gövdenin etrafındaki hacmi tutar, gövdenin içini siler.",
+  "en": "The point is OUTSIDE the geometry: snappy keeps the volume around the body and removes the inside of the body."
+ },
+ {
+  "k": "Noktanın yüzeye çekilme mesafesi (yerel kenar uzunluğu katı).",
+  "en": "Distance for snapping the point to the surface (multiple of the local edge length)."
+ },
+ {
+  "k": "Normaller arası açı bunu aşarsa maks seviyeye inceltilir.",
+  "en": "If the angle between normals exceeds this, the cell is refined to the max level."
+ },
+ {
+  "k": "Normaller içe bakıyor:",
+  "en": "Normals point inward:"
+ },
+ {
+  "k": "Onar (Geometri paneli)",
+  "en": "Repair (Geometry panel)"
+ },
+ {
+  "k": "Optimizasyon ve inceltme",
+  "en": "Optimization and refinement"
+ },
+ {
+  "k": "Otomatik bul",
+  "en": "Find automatically"
+ },
+ {
+  "k": "Paralel yalnızca ~500 bin+ hücrede kazandırır; küçük meshlerde seri daha hızlı.",
+  "en": "Parallel only pays off at ~500k+ cells; for small meshes serial is faster."
+ },
+ {
+  "k": "STL bölge (solid) adı",
+  "en": "STL region (solid) name"
+ },
+ {
+  "k": "Serbest zone yüzlerine izin",
+  "en": "Allow free zone faces"
+ },
+ {
+  "k": "Seviye (min maks)",
+  "en": "Level (min max)"
+ },
+ {
+  "k": "Seviye geçişlerinin yumuşaklığı (1-4). Büyük değer daha yumuşak ama daha çok hücre.",
+  "en": "Smoothness of level transitions (1-4). Larger values are smoother but add more cells."
+ },
+ {
+  "k": "Seviyeler ((mesafe seviye) ...)",
+  "en": "Levels ((distance level) ...)"
+ },
+ {
+  "k": "Seviyeler arası hücre",
+  "en": "Cells between levels"
+ },
+ {
+  "k": "Seçili akışkan bölgesinde duvarlardan en uzak noktayı bulur",
+  "en": "Finds the point farthest from the walls in the selected fluid region"
+ },
+ {
+  "k": "Seçilirse ilk katman kalınlığı akış hızından düz levha/kanal korelasyonuyla hesaplanıp mutlak boyutla yazılır (firstLayerThickness).",
+  "en": "If selected, the first layer thickness is computed from the flow velocity using a flat-plate/channel correlation and written as an absolute size (firstLayerThickness)."
+ },
+ {
+  "k": "Snap (yüzeye yapıştırma)",
+  "en": "Snap (fit to surface)"
+ },
+ {
+  "k": "Snap ayarları",
+  "en": "Snap settings"
+ },
+ {
+  "k": "Son katman kalınlığı",
+  "en": "Final layer thickness"
+ },
+ {
+  "k": "Sıkı (her yönde %10 pay)",
+  "en": "Tight (10% margin in each direction)"
+ },
+ {
+  "k": "Sınır hücre boyutu",
+  "en": "Boundary cell size"
+ },
+ {
+  "k": "Sınır tabakaları (addLayersControls)",
+  "en": "Boundary layers (addLayersControls)"
+ },
+ {
+  "k": "Sınır tabakası / y+ tasarımcısı",
+  "en": "Boundary layer / y+ designer"
+ },
+ {
+  "k": "Sınır tabakası ekleme",
+  "en": "Add boundary layers"
+ },
+ {
+  "k": "Sınır tabakası sayısı (0 = yok)",
+  "en": "Number of boundary layers (0 = none)"
+ },
+ {
+  "k": "Tampon hücre",
+  "en": "Buffer cells"
+ },
+ {
+  "k": "Tüm hücreler her yönde ikiye bölünecek (hücre sayısı ×8). Devam?",
+  "en": "All cells will be split in two in each direction (cell count ×8). Continue?"
+ },
+ {
+  "k": "Uzak alan yüzleri (sides/symmetry, inlet, outlet) arka plan çözünürlüğünde kalır; gövde yüzeyleri inceltilir ve katman alır.",
+  "en": "Far-field faces (sides/symmetry, inlet, outlet) stay at the background resolution; body surfaces are refined and get layers."
+ },
+ {
+  "k": "Verilen boyuta göre hücre sayılarını hesaplar (snappy arka planı için kübik hücre önerilir).",
+  "en": "Calculates cell counts from the given size (cubic cells are recommended for the snappy background)."
+ },
+ {
+  "k": "Yalnızca bazı dönüştürücüler -scale destekler; desteklemiyorsa içe aktarma sonrası Araçlar → transformPoints kullanın.",
+  "en": "Only some converters support -scale; if yours does not, use Tools → transformPoints after import."
+ },
+ {
+  "k": "Yalnızca castellated (hızlı önizleme)",
+  "en": "Castellated only (quick preview)"
+ },
+ {
+  "k": "Yama başına katman sayısı",
+  "en": "Layers per patch"
+ },
+ {
+  "k": "Yama tipi",
+  "en": "Patch type"
+ },
+ {
+  "k": "Yama yumuşatma iterasyonu",
+  "en": "Patch smoothing iterations"
+ },
+ {
+  "k": "Yamalar (STL bölgeleri, adlarıyla):",
+  "en": "Patches (STL regions, by name):"
+ },
+ {
+  "k": "Yamaları birleştir / yeniden adlandır (createPatch)",
+  "en": "Merge / rename patches (createPatch)"
+ },
+ {
+  "k": "Yaz + blockMesh",
+  "en": "Write + blockMesh"
+ },
+ {
+  "k": "Yeni yama adı",
+  "en": "New patch name"
+ },
+ {
+  "k": "Yeniden oluştur…",
+  "en": "Regenerate…"
+ },
+ {
+  "k": "Yer değiştirme çözüm iterasyonu",
+  "en": "Displacement solve iterations"
+ },
+ {
+  "k": "Yine de devam et",
+  "en": "Continue anyway"
+ },
+ {
+  "k": "Yük dengesizliği",
+  "en": "Load imbalance"
+ },
+ {
+  "k": "Yükle ve dönüştür",
+  "en": "Load and transform"
+ },
+ {
+  "k": "Yüz yamaları (aynı ad = aynı yama)",
+  "en": "Face patches (same name = same patch)"
+ },
+ {
+  "k": "Yüzey dosyası",
+  "en": "Surface file"
+ },
+ {
+  "k": "Yüzey inceltme (refinementSurfaces)",
+  "en": "Surface refinement (refinementSurfaces)"
+ },
+ {
+  "k": "Yüzey normali yumuşatma",
+  "en": "Surface normal smoothing"
+ },
+ {
+  "k": "Yüzey seviyesi (min maks)",
+  "en": "Surface level (min max)"
+ },
+ {
+  "k": "Yüzeyi kesen hücreler en az \"min\" seviyeye, resolveFeatureAngle'dan keskin bölgeler \"maks\" seviyeye inceltilir. Her seviye hücre boyutunu yarıya böler.",
+  "en": "Cells cut by the surface are refined to at least the \"min\" level, and regions sharper than resolveFeatureAngle to the \"max\" level. Each level halves the cell size."
+ },
+ {
+  "k": "blockMesh çalıştır",
+  "en": "Run blockMesh"
+ },
+ {
+  "k": "blockMeshDict yazıldı",
+  "en": "blockMeshDict written"
+ },
+ {
+  "k": "blockMeshDict yok — arka plan mesh için blockMesh sekmesini kullanın.",
+  "en": "No blockMeshDict — use the blockMesh tab for the background mesh."
+ },
+ {
+  "k": "blockMeshDict yok. Açıkken geometriyi saran kutu otomatik yazılır (dış akışta rüzgar tüneli, iç akışta %2 pay).",
+  "en": "No blockMeshDict. When enabled, a box wrapping the geometry is written automatically (wind tunnel for external flow, 2% margin for internal flow)."
+ },
+ {
+  "k": "blockMeshDict yok: arka plan kutusu tanımlı değil (blockMesh sekmesi ya da sihirbaz oluşturur).",
+  "en": "No blockMeshDict: background box is not defined (the blockMesh tab or the wizard creates it)."
+ },
+ {
+  "k": "boş = geometriden",
+  "en": "empty = from geometry"
+ },
+ {
+  "k": "bölge:",
+  "en": "region:"
+ },
+ {
+  "k": "cellZone da oluştur",
+  "en": "Also create cellZone"
+ },
+ {
+  "k": "cfMesh (cartesianMesh / tetMesh / pMesh) bu çalışma ortamında kurulu değil; hex-dominant mesh için snappyHexMesh sihirbazını ya da blockMesh kullanın.",
+  "en": "cfMesh (cartesianMesh / tetMesh / pMesh) is not installed in this runtime; for a hex-dominant mesh use the snappyHexMesh wizard or blockMesh."
+ },
+ {
+  "k": "cfMesh, domain sınırını yüzeyin kendisi olarak alır (iç akış). Dış akış için kutu + nesneyi tek bir kapalı STL'de birleştirin.",
+  "en": "cfMesh takes the domain boundary as the surface itself (internal flow). For external flow, merge the box + object into a single closed STL."
+ },
+ {
+  "k": "checkMesh henüz çalıştırılmadı.",
+  "en": "checkMesh has not been run yet."
+ },
+ {
+  "k": "checkMesh sorunlu hücre/yüzleri buraya yazar. Kırmızı ile gösterilir; sınırlar yarı saydam yapılır.",
+  "en": "checkMesh writes problem cells/faces here. They are shown in red; boundaries are made semi-transparent."
+ },
+ {
+  "k": "checkMesh çalıştır",
+  "en": "Run checkMesh"
+ }
+]

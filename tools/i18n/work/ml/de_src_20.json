@@ -1,0 +1,39 @@
+[
+ {
+  "k": "Kavitasyonlu venturi",
+  "en": "Cavitating venturi"
+ },
+ {
+  "k": "Trend giderme",
+  "en": "Detrending"
+ },
+ {
+  "k": "Tebrikler!",
+  "en": "Congratulations!"
+ },
+ {
+  "k": "Denetleniyor…",
+  "en": "Checking…"
+ },
+ {
+  "k": "UYARI",
+  "en": "WARN"
+ },
+ {
+  "k": "KALDI",
+  "en": "FAIL"
+ },
+ {
+  "k": "dev/dk",
+  "en": "rpm"
+ },
+ {
+  "k": "tur",
+  "en": "rev"
+ },
+ {
+  "k": "Kaydedilemedi ({0}): {1}",
+  "en": "Could not save ({0}): {1}",
+  "pattern": true
+ }
+]

@@ -1,0 +1,1935 @@
+[
+ {
+  "k": "Arka plan kutu mesh'i",
+  "en": "Background box mesh"
+ },
+ {
+  "k": "Aynı pencerede \"Model ve ayarlar\" altındaki \"Arka plan kutu mesh'i oluştur\" seçeneğini açın: myFoam köşe noktaları ve hücre sayılarından bir blockMeshDict yazar. Basit bir kanal için min (0 0 0), maks (1 0.2 0.1) yeterlidir. Sonra \"Oluştur\"a basın.",
+  "en": "In the same window, turn on \"Create background box mesh\" under \"Model and settings\": myFoam writes a blockMeshDict from the corner points and cell counts. For a simple channel, min (0 0 0) and max (1 0.2 0.1) are enough. Then press \"Generate\"."
+ },
+ {
+  "k": "Bir şeyler ters giderse",
+  "en": "If something goes wrong"
+ },
+ {
+  "k": "Bu bölüm yalnızca bir CHT vakası açıkken görünür.",
+  "en": "This section is visible only when a CHT case is open."
+ },
+ {
+  "k": "Bu panel yalnızca bir CHT vakası (chtMultiRegion… çözücüsü) açıkken görünür. Önce önceki adımdaki gibi bir CHT vakası oluşturun.",
+  "en": "This panel is visible only when a CHT case (chtMultiRegion… solver) is open. First create a CHT case as in the previous step."
+ },
+ {
+  "k": "Bu rehber bir OpenFOAM vakasını baştan sona kurmayı gösterir: şablondan vaka → blockMesh ile mesh → sınır koşulu rolleri → çalıştırma → sonuçlar.\nRehber yalnızca gösterir ve açıklar; düğmelere siz basarsınız. Kapat ile istediğiniz an çıkabilir, üst çubuktaki Rehber düğmesinden kaldığınız yerden devam edebilirsiniz.",
+  "en": "This guide shows how to set up an OpenFOAM case from start to finish: case from template → mesh with blockMesh → boundary condition roles → run → results.\nThe guide only shows and explains; you press the buttons yourself. You can leave at any time with Close, and resume where you left off from the Guide button in the top bar."
+ },
+ {
+  "k": "Bu rehber çözülmüş bir vakanın sonuçlarını incelemeyi gösterir. En iyisi, zaman klasörleri olan (çalıştırılmış) bir vaka açıkken başlatmak.",
+  "en": "This guide shows how to examine the results of a solved case. It is best started with a case that has time directories (one that has been run) open."
+ },
+ {
+  "k": "Bu seçenek dikdörtgen bir kanal ve içinde kutu biçimli katı bloklar için blockMesh + topoSet sözlüklerini hazırlar. Karmaşık geometride kapatıp CAD/STL + snappyHexMesh kullanın; her bölgeye Çok Bölge panelinden bir nokta verin.",
+  "en": "This option prepares blockMesh + topoSet dictionaries for a rectangular channel with box-shaped solid blocks inside. For complex geometry, turn it off and use CAD/STL + snappyHexMesh; give each region a point from the Multi-Region panel."
+ },
+ {
+  "k": "Bölge listesi",
+  "en": "Region list"
+ },
+ {
+  "k": "Bölge listesi yalnızca bir CHT vakası açıkken görünür.",
+  "en": "The region list is visible only when a CHT case is open."
+ },
+ {
+  "k": "Bölge seçici yalnızca çok bölgeli bir vaka açıkken görünür.",
+  "en": "The region selector is visible only when a multi-region case is open."
+ },
+ {
+  "k": "Bölge sınır koşulları",
+  "en": "Region boundary conditions"
+ },
+ {
+  "k": "Bölgelere ayırın",
+  "en": "Split into regions"
+ },
+ {
+  "k": "Bölgelerin değdiği yüzeylerin listesi; gerekirse temas direnci (katman kalınlığı ve iletkenliği) buradan verilir.",
+  "en": "List of the surfaces where regions touch; if needed, contact resistance (layer thickness and conductivity) is given here."
+ },
+ {
+  "k": "CHT vakası açıkken sol menüde bu panel görünür: bölge listesi, hücre bölgeleri, bölgelere ayırma ve arayüzler buradadır.",
+  "en": "When a CHT case is open, this panel appears in the left menu: the region list, cell zones, splitting into regions, and interfaces are here."
+ },
+ {
+  "k": "CHT vakası oluşturun",
+  "en": "Create a CHT case"
+ },
+ {
+  "k": "Düzlem kesiti, crinkle ya da kırpma (clip) iç akışı görmeyi sağlar; düzlemin konumu ve normali ayarlanabilir.",
+  "en": "A plane slice, crinkle, or clip lets you see the internal flow; the plane's position and normal can be adjusted."
+ },
+ {
+  "k": "Dışa aktarma",
+  "en": "Export"
+ },
+ {
+  "k": "Etkin bölge",
+  "en": "Active region"
+ },
+ {
+  "k": "Eşlenik ısı transferi (CHT)",
+  "en": "Conjugate heat transfer (CHT)"
+ },
+ {
+  "k": "Geometri denetimi",
+  "en": "Geometry check"
+ },
+ {
+  "k": "Görünüm",
+  "en": "View"
+ },
+ {
+  "k": "Görünüm, zaman/alan, kesit, oklar, akım çizgisi, analiz, mühendislik özeti, grafikler",
+  "en": "View, time/field, slice, arrows, streamlines, analysis, engineering summary, plots"
+ },
+ {
+  "k": "Görünür gövdeler kapalı, çok bölgeli bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve bölgeleri gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin.",
+  "en": "The visible bodies are written to constant/triSurface as a closed, multi-region STL; the panel shows closedness, volume, and regions. Then go to the mesh step with the \"snappyHexMesh wizard\" button."
+ },
+ {
+  "k": "Gövdeler ve işlemler",
+  "en": "Bodies and operations"
+ },
+ {
+  "k": "Gövdeler → boolean → akış alanı → yüz adları → STL → snappyHexMesh",
+  "en": "Bodies → boolean → flow domain → face names → STL → snappyHexMesh"
+ },
+ {
+  "k": "Harici bir CAD programı olmadan geometri çizip snappyHexMesh ile mesh oluşturmayı gösterir: gövdeler → boolean işlemler → akış alanı → yüz adları (yamalar) → STL → snappyHexMesh sihirbazı.\nCAD paneli açık bir vaka ister; yoksa önce Vaka panelinden boş bir vaka oluşturun.",
+  "en": "Shows how to draw geometry without an external CAD program and build a mesh with snappyHexMesh: bodies → boolean operations → flow domain → face names (patches) → STL → snappyHexMesh wizard.\nThe CAD panel needs an open case; if there is none, first create an empty case from the Case panel."
+ },
+ {
+  "k": "Hedef y+ değerinden ilk katman kalınlığını hesaplayın; katman sayısı ve büyüme oranı tek tıkla sözlüğe yazılır. Mesh bitince her duvar için gerçek ilk hücre kalınlığı ve tahmini y+ raporlanır.",
+  "en": "Calculate the first layer thickness from the target y+ value; the number of layers and the growth ratio are written to the dictionary with one click. When the mesh is done, the actual first cell thickness and the estimated y+ are reported for each wall."
+ },
+ {
+  "k": "Her bölgenin türü (akışkan/katı), malzemesi (hava, su, alüminyum, bakır…), başlangıç sıcaklığı ve katılarda ısı üretimi. constant/regionProperties her zaman bu listeyle eşleşir.",
+  "en": "The type of each region (fluid/solid), its material (air, water, aluminium, copper…), initial temperature, and heat generation for solids. constant/regionProperties always matches this list."
+ },
+ {
+  "k": "Her gövde ve işlem burada durur; sonradan düzenlenebilir, gizlenebilir ya da sırası değiştirilebilir. Ctrl+Z / Ctrl+Y ile geri alıp yineleyin.",
+  "en": "Every body and operation is kept here; later you can edit it, hide it, or reorder it. Undo and redo with Ctrl+Z / Ctrl+Y."
+ },
+ {
+  "k": "Her yamaya bir rol verin: hız girişi, basınç çıkışı, duvar, simetri… Rol seçildiğinde bütün alanların (U, p, k, omega…) sınır koşulları birlikte yazılır. Listede bir yamaya tıklamak onu 3B görünümde vurgular.",
+  "en": "Give each patch a role: velocity inlet, pressure outlet, wall, symmetry… When you select a role, the boundary conditions of all fields (U, p, k, omega…) are written together. Clicking a patch in the list highlights it in the 3D view."
+ },
+ {
+  "k": "Hız gibi vektör alanlarını oklarla gösterir; ok sayısı ve ölçeği ayarlanabilir.",
+  "en": "Shows vector fields such as velocity as arrows; the number and scale of the arrows can be adjusted."
+ },
+ {
+  "k": "Hızlı kurulum: kanal + katı bloklar",
+  "en": "Quick setup: channel + solid blocks"
+ },
+ {
+  "k": "Kanal mesh'i + katı bloklar",
+  "en": "Channel mesh + solid blocks"
+ },
+ {
+  "k": "Katı ve akışkan bölgeler birlikte çözülür (chtMultiRegionSimpleFoam / chtMultiRegionFoam): her bölgenin kendi mesh'i ve alanları vardır; bölgelerin değdiği yüzeylerde sıcaklık ve ısı akısı süreklidir.",
+  "en": "Solid and fluid regions are solved together (chtMultiRegionSimpleFoam / chtMultiRegionFoam): each region has its own mesh and fields; temperature and heat flux are continuous on the surfaces where regions touch."
+ },
+ {
+  "k": "Katı ve akışkan bölgeler: vaka → bölgeler → bölgelere ayırma → arayüzler → çözüm → sıcaklık",
+  "en": "Solid and fluid regions: case → regions → split into regions → interfaces → solution → temperature"
+ },
+ {
+  "k": "Kutu oluşturucu",
+  "en": "Box builder"
+ },
+ {
+  "k": "Kutu, silindir, küre, koni, boru, dirsek; profil çekme ve döndürme. Gövdeleri Ctrl+tık ile seçip ∪ birleştir, − çıkar, ∩ kesiştir uygulayın. Sayı kutuları 0.5/2 gibi ifadeleri kabul eder.",
+  "en": "Box, cylinder, sphere, cone, pipe, elbow; profile extrusion and revolve. Select bodies with Ctrl+click and apply ∪ union, − subtract, ∩ intersect. Number fields accept expressions like 0.5/2."
+ },
+ {
+  "k": "Köşeleri, hücre sayılarını ve yüz yamalarının adlarını (inlet, outlet, walls…) kontrol edin; sonra \"Yaz + blockMesh\" ile sözlüğü yazıp mesh'i oluşturun. Mesh hazır olunca 3B görünümde belirir ve hücre sayısı ile y+ özeti gösterilir.",
+  "en": "Check the corners, cell counts, and face patch names (inlet, outlet, walls…); then write the dictionary and generate the mesh with \"Write + blockMesh\". When the mesh is ready, it appears in the 3D view and the cell count and y+ summary are shown."
+ },
+ {
+  "k": "Mesh adımı",
+  "en": "Mesh step"
+ },
+ {
+  "k": "Mesh hazır olunca CAD'de verdiğiniz yüz adları yama olarak gelir; Sınır Koşulları panelindeki \"Rolleri otomatik ata\" bu adlardan rolleri tahmin eder. Devamı için \"İlk vakanız\" rehberine bakın.",
+  "en": "When the mesh is ready, the face names you gave in CAD come in as patches; \"Auto-assign roles\" in the Boundary Conditions panel guesses the roles from these names. For what comes next, see the \"Your first case\" guide."
+ },
+ {
+  "k": "Mesh paneli açık bir vaka ister: önce Vaka panelinden bir vaka oluşturun.",
+  "en": "The Mesh panel needs an open case: first create a case from the Case panel."
+ },
+ {
+  "k": "Mesh'i oluşturun",
+  "en": "Generate the mesh"
+ },
+ {
+  "k": "Mesh'in hangi tarafta tutulacağını belirler: dış akışta gövdenin dışı, iç akışta içi. Noktayı otomatik bulun, koordinat yazın ya da 3B görünümde yüzeye tıklayın; altındaki satır noktanın doğru yerde olup olmadığını söyler.",
+  "en": "Determines which side of the mesh is kept: the outside of the body in external flow, the inside in internal flow. Find the point automatically, type coordinates, or click the surface in the 3D view; the line below tells you whether the point is in the right place."
+ },
+ {
+  "k": "Mühendislik özeti",
+  "en": "Engineering summary"
+ },
+ {
+  "k": "OpenFOAM son işlem",
+  "en": "OpenFOAM post-processing"
+ },
+ {
+  "k": "Residual ve Courant geçmişi ile postProcessing tabloları (forceCoeffs, probes, fieldMinMax…): sütun seçin, yakınlaştırın, PNG ya da CSV alın. Yeniden başlatılan çalıştırmalar tek grafikte birleşir.",
+  "en": "Residual and Courant history and postProcessing tables (forceCoeffs, probes, fieldMinMax…): select columns, zoom, and get a PNG or CSV. Restarted runs are merged into a single plot."
+ },
+ {
+  "k": "STL olarak dışa aktarın",
+  "en": "Export as STL"
+ },
+ {
+  "k": "Seçili gövdeyi bir rüzgar tüneli ya da kanal kutusuyla çevreleyip çıkarır. Yamalar hazırdır: x min = inlet, x maks = outlet, diğer yüzler sides; gövde yüzeyleri kendi adlarıyla.",
+  "en": "Surrounds the selected body with a wind tunnel or channel box and subtracts it. The patches are ready: x min = inlet, x max = outlet, the other faces are sides; the body surfaces keep their own names."
+ },
+ {
+  "k": "Sihirbaz arka plan kutusunu, yüzey inceltme seviyelerini ve sınır tabakalarını tek ekranda hazırlar; çalıştırmadan önce tahmini hücre sayısını gösterir. CAD'in akış alanı STL'i iç akış olarak tanınır.",
+  "en": "The wizard prepares the background box, surface refinement levels, and boundary layers on one screen; it shows the estimated cell count before running. The CAD flow domain STL is recognized as internal flow."
+ },
+ {
+  "k": "Sol tuşla döndürün, sağ ya da orta tuşla kaydırın, tekerlekle yakınlaştırın; F tuşu görünümü sığdırır. Bir yüzeye tıklamak o noktadaki değeri gösterir.",
+  "en": "Rotate with the left button, pan with the right or middle button, zoom with the wheel; the F key fits the view. Clicking a surface shows the value at that point."
+ },
+ {
+  "k": "Sonuçlar için önce mesh ve çözüm gerekir.",
+  "en": "Results need a mesh and a solution first."
+ },
+ {
+  "k": "Sonuçlar paneli için mesh gerekir.",
+  "en": "The Results panel needs a mesh."
+ },
+ {
+  "k": "Sonuçları inceleme",
+  "en": "Examining results"
+ },
+ {
+  "k": "Sıcaklık sonuçları",
+  "en": "Temperature results"
+ },
+ {
+  "k": "Sınır koşulları için önce bir mesh gerekir (önceki adım).",
+  "en": "Boundary conditions need a mesh first (previous step)."
+ },
+ {
+  "k": "Sınır koşulları için önce bir mesh gerekir.",
+  "en": "Boundary conditions need a mesh first."
+ },
+ {
+  "k": "Sınır koşulları: roller",
+  "en": "Boundary conditions: roles"
+ },
+ {
+  "k": "Sınır tabakaları",
+  "en": "Boundary layers"
+ },
+ {
+  "k": "Sınır tabakaları ve y+",
+  "en": "Boundary layers and y+"
+ },
+ {
+  "k": "Sınır tabakası / y+",
+  "en": "Boundary layer / y+"
+ },
+ {
+  "k": "Sınırlar (yüzey adları",
+  "en": "Boundaries (surface names"
+ },
+ {
+  "k": "Sırada sınır koşulları var",
+  "en": "Next up: boundary conditions"
+ },
+ {
+  "k": "Tek tıkla: mesh → topoSet → splitMeshRegions → bölge alanları. Bölgeler arası yamalar (<a>_to_<b>) sıcaklık için ısıl olarak bağlanır.",
+  "en": "With one click: mesh → topoSet → splitMeshRegions → region fields. Patches between regions (<a>_to_<b>) are thermally coupled for temperature."
+ },
+ {
+  "k": "VTK ya da EnSight (ParaView için), ekran görüntüsü ve sonuçların zip olarak indirilmesi.",
+  "en": "VTK or EnSight (for ParaView), screenshots, and downloading the results as a zip."
+ },
+ {
+  "k": "Vaka oluşunca myFoam sizi Mesh paneline götürür. Sol menüdeki noktalar her adımın durumunu gösterir: yeşil tamam, kırmızı hata, boş halka yapılacak iş.",
+  "en": "Once the case is created, myFoam takes you to the Mesh panel. The dots in the left menu show the status of each step: green is done, red is an error, an empty ring is work to do."
+ },
+ {
+  "k": "Yama adları anlamlıysa (inlet, outlet, wall, frontAndBack…) bu düğme rolleri adlardan tahmin edip tüm alanlara uygular. Giriş hızını ve diğer değerleri yamanın kartından ayarlayın.",
+  "en": "If the patch names are meaningful (inlet, outlet, wall, frontAndBack…), this button guesses the roles from the names and applies them to all fields. Set the inlet velocity and other values from the patch's card."
+ },
+ {
+  "k": "Yama başına debi ve giren/çıkan dengesi, giriş → çıkış basınç düşümü, duvar başına y+ ve Cd/Cl: çözücüyü yeniden çalıştırmadan, yazılmış alanlardan. CSV ve HTML rapor alınabilir.",
+  "en": "Flow rate and inflow/outflow balance per patch, inlet → outlet pressure drop, y+ and Cd/Cl per wall: from the written fields, without rerunning the solver. CSV and HTML reports can be exported."
+ },
+ {
+  "k": "Yüzeyin kapalı olup olmadığı, normallerin yönü ve birimler (mm → m) burada denetlenir. surfaceFeatureExtract keskin kenarları çıkarır; snappyHexMesh bunları kenar inceltmesinde kullanır.",
+  "en": "Here you check whether the surface is closed, the direction of the normals, and the units (mm → m). surfaceFeatureExtract extracts sharp edges; snappyHexMesh uses them for edge refinement."
+ },
+ {
+  "k": "Yüzleri adlandırın",
+  "en": "Name the faces"
+ },
+ {
+  "k": "Zaman listesi ya da kaydırıcıyla zamanı seçin, ▶ ile animasyon oynatın. Alan ve bileşen (büyüklük, x, y, z), hücre ya da düzgün renklendirme ve renk aralığı buradan ayarlanır.",
+  "en": "Pick the time from the time list or the slider, and play the animation with ▶. Field and component (magnitude, x, y, z), cell or smooth coloring, and the color range are set here."
+ },
+ {
+  "k": "Zaman ve alan",
+  "en": "Time and field"
+ },
+ {
+  "k": "Zaman ve alan seçin (ör. U ya da p): yüzeyler 3B görünümde renklendirilir. Kesit, vektör okları, akım çizgileri ve mühendislik özeti (debi, basınç düşümü, y+) aşağıdaki bölümlerde.",
+  "en": "Pick a time and a field (e.g. U or p): surfaces are colored in the 3D view. Slice, vector arrows, streamlines, and the engineering summary (flow rate, pressure drop, y+) are in the sections below."
+ },
+ {
+  "k": "blockMesh sekmesi",
+  "en": "blockMesh tab"
+ },
+ {
+  "k": "blockMesh sekmesi blok yapılı (altı yüzlü hücreli) mesh içindir: mevcut blockMeshDict'in özeti ve \"Kutu oluşturucu\" burada.",
+  "en": "The blockMesh tab is for structured (hexahedral-cell) meshes: a summary of the existing blockMeshDict and the \"Box builder\" are here."
+ },
+ {
+  "k": "myFoam vakanın durumuna göre adımları önerir (ör. 0.orig → 0, çözücü). Paralel çalıştırma, kaldığı yerden devam ya da temiz başlatma burada seçilir; ön kontrol kurulumu çalıştırmadan önce denetler.",
+  "en": "myFoam suggests steps based on the case state (e.g. 0.orig → 0, solver). Parallel run, resume, or clean start is chosen here; the pre-flight check inspects the setup before running."
+ },
+ {
+  "k": "Çalışan her işin çıktısı alttaki konsolda akar. Bir iş hata verirse myFoam logu okuyup sorunu Teşhis panelinde açıklar ve çoğu zaman tek tıkla düzeltir.",
+  "en": "The output of every running job streams to the console below. If a job fails, myFoam reads the log, explains the problem in the Diagnostics panel, and can often fix it with one click."
+ },
+ {
+  "k": "Çalıştır: adım hattı",
+  "en": "Run: step pipeline"
+ },
+ {
+  "k": "Çalıştırma için açık bir vaka gerekir.",
+  "en": "Running needs an open case."
+ },
+ {
+  "k": "Çalıştırın",
+  "en": "Run it"
+ },
+ {
+  "k": "Çok Bölge (CHT) paneli",
+  "en": "Multi-Region (CHT) panel"
+ },
+ {
+  "k": "Çözücüyü çalıştırın. Paralel çalıştırmada decomposePar ve reconstructPar bütün bölgeler için (-allRegions) otomatik eklenir.",
+  "en": "Run the solver. In a parallel run, decomposePar and reconstructPar are added automatically for all regions (-allRegions)."
+ },
+ {
+  "k": "Çözüm ıraksadıysa ya da sonuçlar beklenmedikse Teşhis paneli logları ve kurulumu inceler, sorunlu hücrenin konumunu 3B görünümde gösterir.",
+  "en": "If the solution diverged or the results are unexpected, the Diagnostics panel examines the logs and the setup and shows the location of the problem cell in the 3D view."
+ },
+ {
+  "k": "Üst çubuktaki \"Bölge\" seçimi Fizik, Sınır Koşulları, Başlangıç, Şemalar ve Çözüm Ayarları panellerinin hangi bölgenin dosyalarını gösterdiğini belirler.",
+  "en": "The \"Region\" selector in the top bar decides which region's files the Physics, Boundary Conditions, Initial Conditions, Schemes, and Solution Settings panels show."
+ },
+ {
+  "k": "İlk vakanız",
+  "en": "Your first case"
+ },
+ {
+  "k": "İlk vakanızın bütün adımlarını gördünüz. Kurulumu değiştirirken çekinmeyin: myFoam riskli işlemlerden önce anlık görüntü alır; \"Geçmiş\" panelinden tek tıkla önceki hâline dönebilirsiniz.",
+  "en": "You have seen all the steps of your first case. Don't hesitate to change the setup: myFoam takes a snapshot before risky operations, and from the \"History\" panel you can go back to the previous state with one click."
+ },
+ {
+  "k": "Şablondan vaka → blockMesh → sınır koşulu rolleri → çalıştırma → sonuçlar",
+  "en": "Case from template → blockMesh → boundary condition roles → run → results"
+ },
+ {
+  "k": "Bu kurulumda otomatik güncelleme yapılamaz.",
+  "en": "Automatic update is not possible in this installation."
+ },
+ {
+  "k": "Güncellemeler",
+  "en": "Updates"
+ },
+ {
+  "k": "Güncellemeleri denetle",
+  "en": "Check for updates"
+ },
+ {
+  "k": "Sunucu yeniden başlamadı: myFoam'u kendiniz açın.",
+  "en": "The server did not restart: open myFoam yourself."
+ },
+ {
+  "k": "Yayın sayfasını aç",
+  "en": "Open release page"
+ },
+ {
+  "k": "myFoam kendiliğinden internete bağlanmaz. Yalnızca bu düğmeye bastığınızda GitHub'daki son sürüm bilgisi sorgulanır.",
+  "en": "myFoam never connects to the internet on its own. Only when you press this button is the latest version info queried from GitHub."
+ },
+ {
+  "k": "myFoam yeniden başlatılıyor…",
+  "en": "Restarting myFoam…"
+ },
+ {
+  "k": "myFoam'u kapatıp yeniden açın.",
+  "en": "Close myFoam and open it again."
+ },
+ {
+  "k": "İndir ve kur",
+  "en": "Download and install"
+ },
+ {
+  "k": "Şimdi yeniden başlat",
+  "en": "Restart now"
+ },
+ {
+  "k": "Kanal akışında yaya bağlı silindir (D = {0} m) yalnızca akışa dik (y) yönde serbest; hareketi akış kuvvetlerinden 6 serbestlik dereceli katı cisim denklemiyle (sixDoFRigidBodyMotion) hesaplanır, dönme ve x yönü kısıtlıdır. Re = {1}, kütle oranı m* = {2}, indirgenmiş hız U_r = {3} → doğal frekans f_n = {4} Hz (yay katılığı {5} N/m; ρ = 1 kg/m³ ve {6} m kalınlığındaki 2B dilim için); girdap kopma frekansı (St ≈ 0.2) yaklaşık {7} Hz. İkisi yakınsa (U_r ≈ 5–7) kilitlenme ve büyük genlik beklenir. Başlangıçta küçük bir itki ({8} m/s) simetriyi bozar. Konum ve hız postProcessing/myFoamBody, Cd/Cl postProcessing/myFoamForceCoeffs içine yazılır (Grafikler paneli). Mesh {9} hücre, laminer pimpleFoam, bitiş {10} s.",
+  "en": "Spring-mounted cylinder in channel flow (D = {0} m) is free only in the transverse (y) direction; its motion is computed from the flow forces with the 6-DoF rigid body equation (sixDoFRigidBodyMotion), with rotation and the x direction constrained. Re = {1}, mass ratio m* = {2}, reduced velocity U_r = {3} → natural frequency f_n = {4} Hz (spring stiffness {5} N/m; for a 2D slice with ρ = 1 kg/m³ and {6} m thickness); vortex shedding frequency (St ≈ 0.2) about {7} Hz. If the two are close (U_r ≈ 5–7), lock-in and large amplitude are expected. A small initial kick ({8} m/s) breaks the symmetry. Position and velocity are written to postProcessing/myFoamBody, Cd/Cl to postProcessing/myFoamForceCoeffs (Plots panel). Mesh {9} cells, laminar pimpleFoam, end time {10} s.",
+  "pattern": true
+ },
+ {
+  "k": "Bindirmeli (overset/chimera) mesh: silindiri saran halka mesh'i ('movingZone', zoneID = 1) arka plan kanal mesh'inin (zoneID = 0) üzerinde katı cisim olarak hareket eder: y = {0}·sin(2π·{1}·t) m. Halka mesh'i deforme olmaz; iki mesh arasındaki değerler her adımda inverseDistance ile aktarılır, silindirin altında kalan arka plan hücreleri delik (hole) olur. Giriş hızı {2} m/s, Re ≈ {3}. Mesh {4} hücre, laminer overPimpleDyMFoam, bitiş {5} s. Adımlar: blockMesh → setFields (zoneID) → çözücü. Sonuçlar'da 'cellTypes' alanı hesaplanan (0), aktarılan (1) ve delik (2) hücreleri gösterir.",
+  "en": "Overset (chimera) mesh: the ring mesh around the cylinder ('movingZone', zoneID = 1) moves as a rigid body over the background channel mesh (zoneID = 0): y = {0}·sin(2π·{1}·t) m. The ring mesh does not deform; values are transferred between the two meshes at every step with inverseDistance, and background cells under the cylinder become holes. Inlet velocity {2} m/s, Re ≈ {3}. Mesh {4} cells, laminar overPimpleDyMFoam, end time {5} s. Steps: blockMesh → setFields (zoneID) → solver. In Results, the 'cellTypes' field shows calculated (0), interpolated (1) and hole (2) cells.",
+  "pattern": true
+ },
+ {
+  "k": "2B karıştırma tankı: {0} kanatlı rotor {1} dev/dk (ω = {2} rad/s) ile döner; kanat ucu hızı {3} m/s, Re ≈ {4} (kanat çapı ile). Rotor hücreleri 'rotor' cellZone'unda katı cisim olarak döner (constant/dynamicMeshDict: solidBody, rotatingMotion); rotor ile tank arasındaki AMI1/AMI2 yamaları cyclicAMI kayan arayüzüdür. Mesh {5} hücre, laminer pimpleFoam; benzetim {6} tur = {7} s, her turda 12 kayıt. Sonuçlar'da zaman kaydırıcısı dönen mesh'i gösterir. Devir hızı ve dönme ekseni Fizik → Hareketli mesh bölümünden değiştirilebilir.",
+  "en": "2D stirred tank: a {0}-blade rotor rotates at {1} rpm (ω = {2} rad/s); blade tip speed {3} m/s, Re ≈ {4} (based on the blade diameter). The rotor cells rotate as a rigid body in the 'rotor' cellZone (constant/dynamicMeshDict: solidBody, rotatingMotion); the AMI1/AMI2 patches between the rotor and the tank form a cyclicAMI sliding interface. Mesh {5} cells, laminar pimpleFoam; simulation {6} revolutions = {7} s, 12 records per revolution. In Results, the time slider shows the rotating mesh. Rotation speed and axis can be changed in Physics → Moving mesh.",
+  "pattern": true
+ },
+ {
+  "k": "Kanal akışında silindir (D = {0} m) akışa dik yönde salınır: y = {1}·sin(2π·{2}·t) m. Silindir yamasının noktaları pointDisplacement'taki oscillatingDisplacement ile hareket eder, iç noktalar displacementLaplacian ile çözülür (mesh şekil değiştirir, topoloji aynı kalır). Re = {3}.{4} Mesh {5} hücre, laminer pimpleFoam, bitiş {6} s. Genlik, silindir ile O-grid sınırı arasındaki 0.1 m'lik halkanın yarısını geçmemeli; daha büyük hareket için bindirmeli (overset) başlangıç vakasını kullanın.",
+  "en": "Cylinder in channel flow (D = {0} m) oscillating transverse to the flow: y = {1}·sin(2π·{2}·t) m. The points of the cylinder patch move with oscillatingDisplacement in pointDisplacement, and the interior points are solved with displacementLaplacian (the mesh deforms, topology stays the same). Re = {3}.{4} Mesh {5} cells, laminar pimpleFoam, end time {6} s. The amplitude must not exceed half of the 0.1 m ring between the cylinder and the O-grid boundary; for larger motion, use the overset starter case.",
+  "pattern": true
+ },
+ {
+  "k": "Simetrik 2B venturinin üst yarısı (alt sınır simetri düzlemi, {0} hücre): 2 cm giriş, 8 mm boğaz. Su {1} m/s ile girer, boğazda ≈ {2} m/s; çıkış basıncı {3} Pa, buhar basıncı {4} Pa, model {5}. Kavitasyon sayısı σ = (p_çıkış − p_buhar)/(½ρU²_boğaz) ≈ {6}: σ küçüldükçe boğaz ve difüzörde buhar bölgesi (alpha.water < 1) büyür. Akış potentialFoam ile başlatılır. Ayarlar: Fizik paneli → Kavitasyon.",
+  "en": "Upper half of a symmetric 2D venturi (lower boundary is a symmetry plane, {0} cells): 2 cm inlet, 8 mm throat. Water enters at {1} m/s, ≈ {2} m/s at the throat; outlet pressure {3} Pa, vapor pressure {4} Pa, model {5}. Cavitation number σ = (p_outlet − p_vapor)/(½ρU²_throat) ≈ {6}: as σ decreases, the vapor region (alpha.water < 1) in the throat and diffuser grows. The flow is initialized with potentialFoam. Settings: Physics panel → Cavitation.",
+  "pattern": true
+ },
+ {
+  "k": "20 cm × 4 cm kanal (2B, {0} hücre), hava {1} m/s. Giriş yamasından ortalama çapı {2} µm (normal dağılım, σ = %10), yoğunluğu {3} kg/m³ olan parçacıklar {4} g/s debiyle püskürtülür (yaklaşık {5} parsel). Yerçekimi −y yönünde. Sonuçlar → Parçacıklar bölümünden parçacıklar çap ya da hıza göre renklendirilir. Ayarlar: Fizik paneli → Parçacık bulutu (constant/kinematicCloudProperties).",
+  "en": "20 cm × 4 cm channel (2D, {0} cells), air {1} m/s. Particles with a mean diameter of {2} µm (normal distribution, σ = 10%) and a density of {3} kg/m³ are injected from the inlet patch at {4} g/s (about {5} parcels). Gravity acts in the −y direction. Under Results → Particles, particles can be colored by diameter or velocity. Settings: Physics panel → Particle cloud (constant/kinematicCloudProperties).",
+  "pattern": true
+ },
+ {
+  "k": "2 mm × 10 mm kap (2B, {0} hücre), FC-72 buharı {1} K, doyma sıcaklığı {2} K. Sol duvar (coldWall) {3} K: duvar doyma sıcaklığının altındaysa buhar yoğuşur ve sıvı film (alpha.liquid) oluşur; üstündeyse sıvı buharlaşır. Üst yama atmosfere açıktır. Ayarlar: Fizik paneli → Faz değişimi (constant/phaseChangeProperties, thermophysicalProperties).",
+  "en": "2 mm × 10 mm vessel (2D, {0} cells), FC-72 vapor {1} K, saturation temperature {2} K. The left wall (coldWall) is at {3} K: if the wall is below the saturation temperature, vapor condenses and a liquid film (alpha.liquid) forms; if above, the liquid evaporates. The top patch is open to the atmosphere. Settings: Physics panel → Phase change (constant/phaseChangeProperties, thermophysicalProperties).",
+  "pattern": true
+ },
+ {
+  "k": "2 cm × 2 cm karşıt akışlı difüzyon alevi (2B, {0} hücre). Soldan metan ({1} m/s, {2} K), sağdan hava ({3} m/s, {4} K) girer; üst ve alt yamalar çıkıştır. Alan {5} K ile ateşlenir; tek adımlı metan kimyası (CH4 + 2 O2 → CO2 + 2 H2O). Sonuçlar'da T, CO2 ve H2O alanlarına bakın. Ayarlar: Fizik paneli → Yanma ve kimya.",
+  "en": "2 cm × 2 cm counterflow diffusion flame (2D, {0} cells). Methane enters from the left ({1} m/s, {2} K), air from the right ({3} m/s, {4} K); the top and bottom patches are outlets. The domain is ignited at {5} K; one-step methane chemistry (CH4 + 2 O2 → CO2 + 2 H2O). See the T, CO2 and H2O fields in Results. Settings: Physics panel → Combustion and chemistry.",
+  "pattern": true
+ },
+ {
+  "k": "${0} bir tam sayı olarak tanımlı değil ({1}); #calc/#eval ifadeleri ölçeklenemez. Hücre boyutunu belirleyen girdiyi (ör. cellWidth) 'Herhangi bir sözlük girdisi' parametresiyle değiştiren tek parametreli bir çalışma kurun; GCI o çalışmada da hesaplanabilir.",
+  "en": "${0} is not defined as an integer ({1}); #calc/#eval expressions cannot be scaled. Set up a single-parameter study that changes the entry that sets the cell size (e.g. cellWidth) with the 'Any dictionary entry' parameter; GCI can be calculated in that study as well.",
+  "pattern": true
+ },
+ {
+  "k": "Otomatik anlık görüntülerin son {0} tanesi tutulur; elle alınanlar ve sabitlenenler otomatik silinmez. Tek tek dosya sürümleri için: Dosyalar → dosya → Geçmiş sürümler.",
+  "en": "The last {0} automatic snapshots are kept; manual and pinned ones are not deleted automatically. For individual file versions: Files → file → Version history.",
+  "pattern": true
+ },
+ {
+  "k": "Iraksama: mesh inceldikçe {0} değişimi büyüyor (R = {1} ≥ 1). Mesh bağımsızlığı yok — mesh'ler asimptotik bölgenin dışında ya da çözümler yakınsamamış olabilir.",
+  "en": "Divergence: as the mesh is refined, the change in {0} grows (R = {1} ≥ 1). No mesh independence — the meshes may be outside the asymptotic range or the solutions may not have converged.",
+  "pattern": true
+ },
+ {
+  "k": "Fark alanı yalnızca aynı mesh'i (aynı nokta ve hücreler) paylaşan vakalarda hesaplanır: {0}. Farklı mesh'ler için \"Çizgi boyunca\" sekmesini kullanın.",
+  "en": "The difference field is only computed for cases that share the same mesh (same points and cells): {0}. For different meshes, use the \"Along a line\" tab.",
+  "pattern": true
+ },
+ {
+  "k": "Salınımlı yakınsama (ε32/ε21 < 0): GCI %{0} yaklaşık bir değerdir, güvenilirliği düşüktür (Celik ve ark. 2008). Daha ince bir mesh ekleyin.",
+  "en": "Oscillatory convergence (ε32/ε21 < 0): GCI %{0} is an approximate value with low reliability (Celik et al. 2008). Add a finer mesh.",
+  "pattern": true
+ },
+ {
+  "k": "Salınımlı ıraksama (R = {0} ≤ −1): {1} mesh'le salınarak uzaklaşıyor. Mesh bağımsızlığı yok; çözümlerin yakınsadığını denetleyin.",
+  "en": "Oscillatory divergence (R = {0} ≤ −1): oscillating away with {1} as the mesh is refined. No mesh independence; check that the solutions have converged.",
+  "pattern": true
+ },
+ {
+  "k": "{0} dinamik mesh desteklemiyor olabilir; constant/dynamicMeshDict yok sayılır. Sıkıştırılamaz akış için pimpleFoam kullanın.",
+  "en": "{0} may not support dynamic meshes; constant/dynamicMeshDict is ignored. Use pimpleFoam for incompressible flow.",
+  "pattern": true
+ },
+ {
+  "k": "blockMesh: her bloğun hücre sayısı her yönde aynı oranla çarpılır, kademelendirme (grading) korunur{0}. Mevcut mesh: {1} hücre.",
+  "en": "blockMesh: the cell count of every block is multiplied by the same ratio in each direction, grading is preserved{0}. Current mesh: {1} cells.",
+  "pattern": true
+ },
+ {
+  "k": "Mesh bu anlık görüntüden sonra değişti ({0} → {1} hücre); geri yüklenen nonuniform alanlar yeni mesh ile uyumsuz olabilir.",
+  "en": "The mesh changed after this snapshot ({0} → {1} cells); restored nonuniform fields may be incompatible with the new mesh.",
+  "pattern": true
+ },
+ {
+  "k": "Seçilen aralıkta baskın frekansın yalnızca {0} periyodu var; daha uzun bir sinyal frekans çözünürlüğünü artırır.",
+  "en": "The dominant frequency has only {0} periods in the selected range; a longer signal increases the frequency resolution.",
+  "pattern": true
+ },
+ {
+  "k": "Yüzdeler {0} vakasına göredir; son zamandaki alanlardan hesaplanır (Sonuçlar → Mühendislik özeti ile aynı).",
+  "en": "Percentages are relative to case {0}; computed from the fields at the last time (same as Results → Engineering summary).",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" anlık görüntüsü kalıcı olarak silinsin mi? Bu işlem geri alınamaz; vakanın kendi dosyaları değişmez.",
+  "en": "Permanently delete snapshot \"{0}\"? This cannot be undone; the case's own files are not changed.",
+  "pattern": true
+ },
+ {
+  "k": "if [ -f {0} ]; then . {1} > /dev/null 2>&1; else echo \"[myFoam] UYARI: OpenFOAM bashrc bulunamadı: \"{2}; fi",
+  "en": "if [ -f {0} ]; then . {1} > /dev/null 2>&1; else echo \"[myFoam] WARNING: OpenFOAM bashrc not found: \"{2}; fi",
+  "pattern": true
+ },
+ {
+  "k": "İki ince mesh aynı {0} değerini veriyor: ince mesh yeterli (GCI ≈ 0); görünür mertebe hesaplanamadı.",
+  "en": "The two fine meshes give the same {0} value: the fine mesh is sufficient (GCI ≈ 0); the apparent order could not be calculated.",
+  "pattern": true
+ },
+ {
+  "k": "B − A, hücre hücre ({0} hücre; A: t={1}, B: t={2}). RMS_V hacim ağırlıklıdır; bağıl RMS = RMS(B−A)/RMS(A).",
+  "en": "B − A, cell by cell ({0} cells; A: t={1}, B: t={2}). RMS_V is volume-weighted; relative RMS = RMS(B−A)/RMS(A).",
+  "pattern": true
+ },
+ {
+  "k": "{0} periyot (Cl'nin yukarı sıfır geçişlerinden), periyot sapması %{1}; Williamson eğrisi St(100) = {2}",
+  "en": "{0} periods (from upward zero crossings of Cl), period deviation {1}%; Williamson curve St(100) = {2}",
+  "pattern": true
+ },
+ {
+  "k": "myFoam: 2B karıştırıcı — {0} kanat, {1} tank perdesi; rotor cellZone + cyclicAMI kayan arayüz",
+  "en": "myFoam: 2D stirrer — {0} blades, {1} tank baffles; rotor cellZone + cyclicAMI sliding interface",
+  "pattern": true
+ },
+ {
+  "k": "Asimptotik bölgede olmayabilir (oran {0}; 1'e yakın olmalı) — daha ince mesh'ler önerilir.",
+  "en": "May not be in the asymptotic range (ratio {0}; should be close to 1) — finer meshes are recommended.",
+  "pattern": true
+ },
+ {
+  "k": "Değerler her yöndeki hücre sayısının çarpanıdır (1 = mevcut, {0} hücre). Örnek: 0.5, 1, 2.",
+  "en": "Values are multipliers of the cell count in each direction (1 = current, {0} cells). Example: 0.5, 1, 2.",
+  "pattern": true
+ },
+ {
+  "k": "echo \"[myFoam] HATA: \"{0}\" bulunamadı: OpenFOAM ortamı yüklenmedi (bashrc / ön komutlar)\"",
+  "en": "echo \"[myFoam] ERROR: \"{0}\" not found: OpenFOAM environment not loaded (bashrc / pre-commands)\"",
+  "pattern": true
+ },
+ {
+  "k": "çalışan exe yeniden adlandırılamadı ({0}); yeni myFoam.exe'yi elle indirip değiştirin",
+  "en": "could not rename the running exe ({0}); download the new myFoam.exe manually and replace it",
+  "pattern": true
+ },
+ {
+  "k": "İnce mesh kabul edilebilir: GCI %{0} (±{1}). Daha hassas sonuç için mesh'i inceltin.",
+  "en": "Fine mesh acceptable: GCI %{0} (±{1}). Refine the mesh for a more accurate result.",
+  "pattern": true
+ },
+ {
+  "k": "blockMeshDict bloklarının {0} tanesi çözümlenemedi (hücre sayısı/grading biçimi)",
+  "en": "{0} of the blockMeshDict blocks could not be parsed (cell count/grading format)",
+  "pattern": true
+ },
+ {
+  "k": "Δf = {0} Hz · fs = {1} Hz · {2} örnek (düzgün aralık) · t = {3} … {4} s · ortalama {5} · RMS {6}",
+  "en": "Δf = {0} Hz · fs = {1} Hz · {2} samples (uniform spacing) · t = {3} … {4} s · mean {5} · RMS {6}",
+  "pattern": true
+ },
+ {
+  "k": "Başlangıç residual'ları ({0}); kesik çizgiler residualControl hedefleridir.",
+  "en": "Initial residuals ({0}); dashed lines are the residualControl targets.",
+  "pattern": true
+ },
+ {
+  "k": "myFoam {0} kuruldu ve doğrulandı (SHA-256). Yeniden başlatınca etkinleşir.",
+  "en": "myFoam {0} installed and verified (SHA-256). It takes effect after a restart.",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] anlık görüntü: {0} ({1} dosya) — Geçmiş panelinden geri dönülebilir",
+  "en": "[myFoam] snapshot: {0} ({1} files) — can be restored from the History panel",
+  "pattern": true
+ },
+ {
+  "k": "Görünür mertebe p = {0} beklenenden yüksek; sonucu dikkatle yorumlayın.",
+  "en": "Apparent order p = {0} is higher than expected; interpret the result with caution.",
+  "pattern": true
+ },
+ {
+  "k": "{0} reaksiyon — ayrıntılı mekanizmayı Dosyalar panelinden düzenleyin.",
+  "en": "{0} reactions — edit the detailed mechanism from the Files panel.",
+  "pattern": true
+ },
+ {
+  "k": "indirilen dosyanın boyutu uyuşmuyor ({0} / {1} bayt) — kurulum yapılmadı",
+  "en": "the size of the downloaded file does not match ({0} / {1} bytes) — not installed",
+  "pattern": true
+ },
+ {
+  "k": "Bu myFoam sunucusu bu bilgisayardaki başka bir kullanıcıya ait ({0})",
+  "en": "This myFoam server belongs to another user on this computer ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Serbest silindirin girdap kopma frekansı (St ≈ 0.2) yaklaşık {0} Hz.",
+  "en": "Vortex shedding frequency of the free cylinder (St ≈ 0.2) about {0} Hz.",
+  "pattern": true
+ },
+ {
+  "k": "Hücre sayısı '{0}' ölçeklenemiyor (yalnızca tam sayı veya $değişken)",
+  "en": "Cell count '{0}' cannot be scaled (only an integer or $variable)",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" profili silinsin mi? (Uzak dosyalar ve iş kayıtları silinmez.)",
+  "en": "Delete profile \"{0}\"? (Remote files and job records are not deleted.)",
+  "pattern": true
+ },
+ {
+  "k": "İnce mesh yeterli: GCI %{0} — {1} için sayısal belirsizlik yaklaşık ±{2}.",
+  "en": "Fine mesh sufficient: GCI %{0} — the numerical uncertainty for {1} is about ±{2}.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' adlı cellZone yok (mevcut: {1}). Bölgeler panelinden oluşturun.",
+  "en": "No cellZone named '{0}' (available: {1}). Create it in the Zones panel.",
+  "pattern": true
+ },
+ {
+  "k": "Mesh bağımsızlığı sağlanmadı: GCI %{0} (> %5, ±{1}). Mesh'i inceltin.",
+  "en": "Mesh independence not achieved: GCI %{0} (> 5%, ±{1}). Refine the mesh.",
+  "pattern": true
+ },
+ {
+  "k": "controlDict: startTime {0} bu kopyada yok → startFrom latestTime",
+  "en": "controlDict: startTime {0} is missing in this copy → startFrom latestTime",
+  "pattern": true
+ },
+ {
+  "k": "Üç mesh de aynı sonucu veriyor: {0} mesh'ten bağımsız (GCI ≈ 0).",
+  "en": "All three meshes give the same result: {0} is independent of the mesh (GCI ≈ 0).",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" durumuna dönüldü: {1} dosya geri yüklendi, {2} dosya kaldırıldı.",
+  "en": "Reverted to \"{0}\": {1} files restored, {2} files removed.",
+  "pattern": true
+ },
+ {
+  "k": "residualControl tanımlı değil; residual en çok {0} dekad düştü.",
+  "en": "residualControl is not defined; the residual dropped by at most {0} decades.",
+  "pattern": true
+ },
+ {
+  "k": "# {0}: uzak çalıştırma betiği (her gönderimde yeniden yazılır)",
+  "en": "# {0}: remote run script (rewritten on every submission)",
+  "pattern": true
+ },
+ {
+  "k": "Uzak OpenFOAM sürümü {0}; myFoam vakaları v2606 için hazırlar.",
+  "en": "Remote OpenFOAM version is {0}; myFoam prepares cases for v2606.",
+  "pattern": true
+ },
+ {
+  "k": "Mevcut değerde sayı yok: '{0}' — 'ham metin' biçimini kullanın",
+  "en": "No number in the current value: '{0}' — use the 'raw text' format",
+  "pattern": true
+ },
+ {
+  "k": "İnceltme oranı {0} < 1.3: Celik ve ark. (2008) r > 1.3 önerir.",
+  "en": "Refinement ratio {0} < 1.3: Celik et al. (2008) recommend r > 1.3.",
+  "pattern": true
+ },
+ {
+  "k": "Çalışan {0} iş var: önce bitmelerini bekleyin ya da durdurun.",
+  "en": "{0} jobs running: wait for them to finish or stop them first.",
+  "pattern": true
+ },
+ {
+  "k": "Şimdiki kuruluma göre: {0} dosya değişti, {1} eklendi, {2} silindi",
+  "en": "Compared to the current setup: {0} files changed, {1} added, {2} deleted",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} nonuniform değer ortalamayla değiştirildi (yeni mesh)",
+  "en": "{0}: {1} nonuniform value replaced with the average (new mesh)",
+  "pattern": true
+ },
+ {
+  "k": "Çözüm asimptotik bölgede (GCI32 / (r21^p·GCI21) = {0} ≈ 1).",
+  "en": "The solution is in the asymptotic range (GCI32 / (r21^p·GCI21) = {0} ≈ 1).",
+  "pattern": true
+ },
+ {
+  "k": "Uzak çalışma klasörü oluşturulamadı ya da yazılamıyor: {0}",
+  "en": "Could not create or write the remote working folder: {0}",
+  "pattern": true
+ },
+ {
+  "k": "x = {0}–{1} aralığında merkez çizgisi basıncına doğru uydurma",
+  "en": "fit to the centerline pressure over x = {0}–{1}",
+  "pattern": true
+ },
+ {
+  "k": "Kayıt listeden kaldırılsın mı? Uzak klasör ({0}) silinmez.",
+  "en": "Remove the record from the list? The remote folder ({0}) is not deleted.",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" çalışması ve {1} varyant klasörü çöpe taşınacak. Devam?",
+  "en": "The \"{0}\" study and {1} variant folders will be moved to the trash. Continue?",
+  "pattern": true
+ },
+ {
+  "k": "Tahmini y+ (düz levha / kanal korelasyonu, U = {0} m/s)",
+  "en": "Estimated y+ (flat plate / channel correlation, U = {0} m/s)",
+  "pattern": true
+ },
+ {
+  "k": "yeni exe yerine konamadı ({0}); eski sürüm geri alındı",
+  "en": "could not put the new exe in place ({0}); the old version was restored",
+  "pattern": true
+ },
+ {
+  "k": "Yerel sürtünme katsayısı Cf, x/L = {0}–{1} ortalama sapma",
+  "en": "Local skin friction coefficient Cf, x/L = {0}–{1} mean deviation",
+  "pattern": true
+ },
+ {
+  "k": "Bu anlık görüntüye alınmayan dosyalar (çok büyük): {0}",
+  "en": "Files not included in this snapshot (too large): {0}",
+  "pattern": true
+ },
+ {
+  "k": "MPI komutu yalnızca basit sözcükler içerebilir: {0}",
+  "en": "The MPI command may only contain simple words: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Durağanlık: t = {0} → {1} arasında en büyük değişim",
+  "en": "Steady state: largest change between t = {0} → {1}",
+  "pattern": true
+ },
+ {
+  "k": "· bu türden {0} vaka var, en yenisi gösteriliyor",
+  "en": "· there are {0} cases of this type, the newest is shown",
+  "pattern": true
+ },
+ {
+  "k": "{0} silindi (yüzey alanı, yeni mesh'le uyumsuz)",
+  "en": "{0} deleted (surface area, incompatible with the new mesh)",
+  "pattern": true
+ },
+ {
+  "k": "2B mesh: eksen {0} (mesh düzlemine dik) olmalı.",
+  "en": "2D mesh: axis {0} must be perpendicular to the mesh plane.",
+  "pattern": true
+ },
+ {
+  "k": "Yayın değişti (şimdi {0}); yeniden denetleyin.",
+  "en": "The release changed (now {0}); check again.",
+  "pattern": true
+ },
+ {
+  "k": "u/U profili, x = {0} (Re_x = {1}), en büyük sapma",
+  "en": "u/U profile, x = {0} (Re_x = {1}), max deviation",
+  "pattern": true
+ },
+ {
+  "k": "Yerelde dosya yerine bağlantı/klasör var: {0}",
+  "en": "A link/folder exists locally instead of a file: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Anlık görüntü bozuk (manifest okunamadı): {0}",
+  "en": "Snapshot is corrupt (could not read manifest): {0}",
+  "pattern": true
+ },
+ {
+  "k": "TSat            {0};   // doyma sıcaklığı [K]",
+  "en": "TSat            {0};   // saturation temperature [K]",
+  "pattern": true
+ },
+ {
+  "k": "forceCoeffs sütunları beklenenden farklı: {0}",
+  "en": "forceCoeffs columns differ from expected: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Parçacık olan zamanlar: {0} (ilk t={1}, son t={2}).",
+  "en": "Times with particles: {0} (first t={1}, last t={2}).",
+  "pattern": true
+ },
+ {
+  "k": "constant/dynamicMeshDict ayrıştırılamadı: {0}",
+  "en": "Could not parse constant/dynamicMeshDict: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bu uzak klasörde bitmemiş bir iş var ({0}, {1})",
+  "en": "This remote folder has an unfinished job ({0}, {1})",
+  "pattern": true
+ },
+ {
+  "k": "Yerelde klasör yerine başka bir şey var: {0}",
+  "en": "Something other than a folder exists locally: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: satır sonu / denetim karakteri içeremez",
+  "en": "{0}: cannot contain a line break / control character",
+  "pattern": true
+ },
+ {
+  "k": "{0}: üç bileşenli vektör girin, ör. (0 0 1)",
+  "en": "{0}: enter a three-component vector, e.g. (0 0 1)",
+  "pattern": true
+ },
+ {
+  "k": "Sınır koşulu parametresi için '{0}' gerekli",
+  "en": "A '{0}' is required for the boundary condition parameter",
+  "pattern": true
+ },
+ {
+  "k": "blockMesh hücre sayısı {0} → {1} (×{2} her yönde)",
+  "en": "blockMesh cell count {0} → {1} (×{2} in each direction)",
+  "pattern": true
+ },
+ {
+  "k": "Hız profili, x = {0} (benzerlik değişkeni)",
+  "en": "Velocity profile, x = {0} (similarity variable)",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] Doğrulama değerlendirilemedi: {0}",
+  "en": "[myFoam] Validation could not be evaluated: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Mevcut ısı gücü: {0} W (system/{1}/fvOptions)",
+  "en": "Current heat power: {0} W (system/{1}/fvOptions)",
+  "pattern": true
+ },
+ {
+  "k": "Uyarı: bir yönde yalnızca {0} hücre kaldı",
+  "en": "Warning: only {0} cells left in one direction",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} bir sözlük; bir değer girdisi seçin",
+  "en": "{0}: {1} is a dictionary; select a value entry",
+  "pattern": true
+ },
+ {
+  "k": "{0} nokta · {1} kesit çizgisi{2} · {3} min {4}, maks {5}",
+  "en": "{0} points · {1} slice lines{2} · {3} min {4}, max {5}",
+  "pattern": true
+ },
+ {
+  "k": "Etkin vaka bu çalışmanın bir varyantı{0}.",
+  "en": "The active case is a variant of this study{0}.",
+  "pattern": true
+ },
+ {
+  "k": "Çözücü/model değişikliği öncesi ({0} → {1})",
+  "en": "Before solver/model change ({0} → {1})",
+  "pattern": true
+ },
+ {
+  "k": "İzlenen büyüklükler henüz oturmadı: {0}.",
+  "en": "Monitored quantities have not settled yet: {0}.",
+  "pattern": true
+ },
+ {
+  "k": "başlangıç vakası iki kez kaydedildi: {0}",
+  "en": "starter case registered twice: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Blok hücre sayısı üç değer olmalı: ({0})",
+  "en": "The number of block cells must be three values: ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Mesh çarpanları pozitif sayı olmalı: {0}",
+  "en": "Mesh multipliers must be positive numbers: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Hız profili x = {0}·H'de, en büyük sapma",
+  "en": "Velocity profile at x = {0}·H, max deviation",
+  "pattern": true
+ },
+ {
+  "k": "{0} silinsin mi? Bu işlem geri alınamaz.",
+  "en": "Delete {0}? This cannot be undone.",
+  "pattern": true
+ },
+ {
+  "k": "[uzak] {0} oluşturuldu ({1} parça, scotch)",
+  "en": "[remote] {0} created ({1} parts, scotch)",
+  "pattern": true
+ },
+ {
+  "k": "{0} anlık görüntüdeki hâline getirildi.",
+  "en": "{0} restored to its state in the snapshot.",
+  "pattern": true
+ },
+ {
+  "k": "Arşiv girdisi vaka dışına çıkıyor: {0}",
+  "en": "Archive entry escapes the case: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Güvensiz arşiv girdisi reddedildi: {0}",
+  "en": "Unsafe archive entry rejected: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: ikili (binary) alan düzeltilemedi",
+  "en": "{0}: could not fix binary field",
+  "pattern": true
+ },
+ {
+  "k": "Bağlantı komutu başlatılamadı: {0} ({1})",
+  "en": "Could not start the connection command: {0} ({1})",
+  "pattern": true
+ },
+ {
+  "k": "Uzak komut {0} s içinde yanıt vermedi",
+  "en": "Remote command did not respond within {0} s",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} … {2} aralığında olmalı (verilen {3})",
+  "en": "{0}: must be in the range {1} … {2} (given {3})",
+  "pattern": true
+ },
+ {
+  "k": "{0} kabul edilmedi (yalnızca https): {1}",
+  "en": "{0} not accepted (https only): {1}",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] Doğrulama sonucu: {0} (t = {1})",
+  "en": "[myFoam] Validation result: {0} (t = {1})",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] atlandı (vaka dışında): {0}",
+  "en": "[myFoam] skipped (outside the case): {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} bu kesitte yok (alan yazılmamış)",
+  "en": "{0} is not in this slice (field not written)",
+  "pattern": true
+ },
+ {
+  "k": "Şablondan sözlük yazma öncesi ({0})",
+  "en": "Before writing dictionary from template ({0})",
+  "pattern": true
+ },
+ {
+  "k": "[uzak] başlatıldı: {0} {1} · {2} (kayıt {3})",
+  "en": "[remote] started: {0} {1} · {2} (record {3})",
+  "pattern": true
+ },
+ {
+  "k": "positions okunamadı ({0}/{1} parçacık)",
+  "en": "could not read positions ({0}/{1} particles)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} değer, {2} parçacık bekleniyordu",
+  "en": "{0}: {1} values, {2} particles expected",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz anlık görüntü kimliği: {0}",
+  "en": "Invalid snapshot ID: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Çoklu fizik ayarları okunamadı: {0}",
+  "en": "Could not read the multiphysics settings: {0}",
+  "pattern": true
+ },
+ {
+  "k": "[uzak] mesh uzakta üretilecek: {0}",
+  "en": "[remote] mesh will be generated remotely: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen hareket fonksiyonu: {0}",
+  "en": "Unknown motion function: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bu dosya buradan düzenlenemez: {0}",
+  "en": "This file cannot be edited here: {0}",
+  "pattern": true
+ },
+ {
+  "k": "[uzak] indirildi: {0} dosya, {1} ({2} s)",
+  "en": "[remote] downloaded: {0} files, {1} ({2} s)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: sayı bekleniyordu, '{1}' verildi",
+  "en": "{0}: expected a number, '{1}' given",
+  "pattern": true
+ },
+ {
+  "k": "Görünür mertebe p = {0} çok düşük.",
+  "en": "Apparent order p = {0} is too low.",
+  "pattern": true
+ },
+ {
+  "k": "Anlık görüntü alındı: {0} ({1} dosya)",
+  "en": "Snapshot taken: {0} ({1} files)",
+  "pattern": true
+ },
+ {
+  "k": "Uzak çalıştırma başlatılamadı: {0}",
+  "en": "Could not start the remote run: {0}",
+  "pattern": true
+ },
+ {
+  "k": "[uzak] {0}: numberOfSubdomains = {1}",
+  "en": "[remote] {0}: numberOfSubdomains = {1}",
+  "pattern": true
+ },
+ {
+  "k": "Bulut bulunamadı: {0}/lagrangian/{1}",
+  "en": "Cloud not found: {0}/lagrangian/{1}",
+  "pattern": true
+ },
+ {
+  "k": "kullanıcı denetimi başarısız: {0}",
+  "en": "user check failed: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Uzak vaka klasörü bulunamadı: {0}",
+  "en": "Remote case folder not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "[uzak] yüklendi: {0} dosya, {1} ({2} s)",
+  "en": "[remote] uploaded: {0} files, {1} ({2} s)",
+  "pattern": true
+ },
+ {
+  "k": "Çözücü hâlâ çalışıyor ({0} adım).",
+  "en": "The solver is still running ({0} steps).",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen kavitasyon modeli: {0}",
+  "en": "Unknown cavitation model: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} geçerli aralığın dışında ({2})",
+  "en": "{0}: {1} outside the valid range ({2})",
+  "pattern": true
+ },
+ {
+  "k": "Yakınsama özeti çıkarılamadı: {0}",
+  "en": "Could not extract the convergence summary: {0}",
+  "pattern": true
+ },
+ {
+  "k": "|Δ|/U_kapak ≤ {0} geçti, ≤ {1} uyarı",
+  "en": "|Δ|/U_lid ≤ {0} pass, ≤ {1} warning",
+  "pattern": true
+ },
+ {
+  "k": "Başlangıç vakaları alınamadı: {0}",
+  "en": "Could not load starter cases: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen başlangıç vakası: {0}",
+  "en": "Unknown starter case: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen doğrulama vakası: {0}",
+  "en": "Unknown validation case: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Uzak iş {0} iptal edilsin mi? ({1})",
+  "en": "Cancel remote job {0}? ({1})",
+  "pattern": true
+ },
+ {
+  "k": "Bu bir sözlük; alt girdiler: {0}",
+  "en": "This is a dictionary; sub-entries: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: iş {1} — konsoldaki loga bakın",
+  "en": "{0}: job {1} — see the log in the console",
+  "pattern": true
+ },
+ {
+  "k": "[güncelleme] {0} -> {1}: {2} (eski: {3})",
+  "en": "[update] {0} -> {1}: {2} (old: {3})",
+  "pattern": true
+ },
+ {
+  "k": "MPI komutu ayrıştırılamadı: {0}",
+  "en": "Could not parse the MPI command: {0}",
+  "pattern": true
+ },
+ {
+  "k": "OpenFOAM bashrc bulunamadı: {0}",
+  "en": "OpenFOAM bashrc not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} varyant çok fazla (en çok {1})",
+  "en": "{0} too many variants (at most {1})",
+  "pattern": true
+ },
+ {
+  "k": "myFoam güncel (son yayın: {0}).",
+  "en": "myFoam is up to date (latest release: {0}).",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen boyut dağılımı: {0}",
+  "en": "Unknown size distribution: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz uzak iş numarası: {0}",
+  "en": "Invalid remote job number: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Çözücü ıraksadı veya çöktü{0}.",
+  "en": "The solver diverged or crashed{0}.",
+  "pattern": true
+ },
+ {
+  "k": "{0}: sayı bekleniyor (değer: {1})",
+  "en": "{0}: expected a number (value: {1})",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen parametre türü: {0}",
+  "en": "Unknown parameter type: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Mevcut değerde vektör yok: {0}",
+  "en": "No vector in the current value: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Varyant klasörü zaten var: {0}",
+  "en": "Variant folder already exists: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: nokta değeri okunamadı ({1})",
+  "en": "{0}: could not read point value ({1})",
+  "pattern": true
+ },
+ {
+  "k": "Hareket bilgisi alınamadı: {0}",
+  "en": "Could not get motion info: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Güncelleme denetlenemedi: {0}",
+  "en": "Could not check for updates: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Anlık görüntü bulunamadı: {0}",
+  "en": "Snapshot not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Dosya iki tarafta da yok: {0}",
+  "en": "File is missing on both sides: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Mesh'ler farklı: {0} / {1} hücre",
+  "en": "Meshes differ: {0} / {1} cells",
+  "pattern": true
+ },
+ {
+  "k": "{0} (OpenFOAM, basınç+viskoz)",
+  "en": "{0} (OpenFOAM, pressure+viscous)",
+  "pattern": true
+ },
+ {
+  "k": "t={0} zamanında parçacık yok.{1}",
+  "en": "No particles at t={0}.{1}",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz süreç numarası: {0}",
+  "en": "Invalid process number: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bu bölüm oluşturulamadı: {0}",
+  "en": "This section could not be generated: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen değer biçimi: {0}",
+  "en": "Unknown value format: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} -postProcess (kuvvetler)",
+  "en": "{0} -postProcess (forces)",
+  "pattern": true
+ },
+ {
+  "k": "Dil dosyası yüklenemedi: {0}",
+  "en": "Could not load the language file: {0}",
+  "pattern": true
+ },
+ {
+  "k": "r = {0}, {1} mesh, mevcut mesh {2}{3}",
+  "en": "r = {0}, {1} meshes, current mesh {2}{3}",
+  "pattern": true
+ },
+ {
+  "k": "[eklenti] {0} yüklenemedi:\n{1}",
+  "en": "[plugin] {0} failed to load:\n{1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} için çalışan bir iş var",
+  "en": "{0} has a running job",
+  "pattern": true
+ },
+ {
+  "k": "Betik '{0}' satırı içeremez",
+  "en": "Script '{0}' cannot contain a line",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen zamanlayıcı: {0}",
+  "en": "Unknown scheduler: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Uzak profil bulunamadı: {0}",
+  "en": "Remote profile not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: '{1}' satırı kullanılamaz",
+  "en": "{0}: a '{1}' line cannot be used",
+  "pattern": true
+ },
+ {
+  "k": "Nokta ({0}) mesh'in dışında",
+  "en": "Point ({0}) is outside the mesh",
+  "pattern": true
+ },
+ {
+  "k": "{0} başarısız (çıkış kodu {1})",
+  "en": "{0} failed (exit code {1})",
+  "pattern": true
+ },
+ {
+  "k": "{0}: düzenlenecek dosya yok",
+  "en": "{0}: no file to edit",
+  "pattern": true
+ },
+ {
+  "k": "sunucu HTTP {0} döndürdü ({1})",
+  "en": "server returned HTTP {0} ({1})",
+  "pattern": true
+ },
+ {
+  "k": "Isı akısı q, katman A ({0})",
+  "en": "Heat flux q, layer A ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Isı akısı q, katman B ({0})",
+  "en": "Heat flux q, layer B ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Mesh uzakta üretilecek: {0}",
+  "en": "The mesh will be generated remotely: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Dışa aktarıldı: {0} ({1} kare)",
+  "en": "Exported: {0} ({1} frames)",
+  "pattern": true
+ },
+ {
+  "k": "Temel vaka bulunamadı: {0}",
+  "en": "Base case not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Güncelleme kurulamadı: {0}",
+  "en": "Could not install the update: {0}",
+  "pattern": true
+ },
+ {
+  "k": "myFoam zaten güncel ({0}).",
+  "en": "myFoam is already up to date ({0}).",
+  "pattern": true
+ },
+ {
+  "k": "Değerlendirilen zaman: {0}",
+  "en": "Evaluated time: {0}",
+  "pattern": true
+ },
+ {
+  "k": "en büyük göreli sapma %{0}",
+  "en": "max relative deviation %{0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} varyant oluşturulacak.",
+  "en": "{0} variants will be created.",
+  "pattern": true
+ },
+ {
+  "k": "Uzak sonuçları indir: {0}",
+  "en": "Download remote results: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Isı gücü sayı olmalı: {0}",
+  "en": "Heat power must be a number: {0}",
+  "pattern": true
+ },
+ {
+  "k": "study.json okunamadı: {0}",
+  "en": "could not read study.json: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz profil adı: {0}",
+  "en": "Invalid profile name: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz çözücü adı: {0}",
+  "en": "Invalid solver name: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} bir tamsayı olmalı: {1}",
+  "en": "{0} must be an integer: {1}",
+  "pattern": true
+ },
+ {
+  "k": "Kuvvet katsayıları ({0})",
+  "en": "Force coefficients ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} katı bir bölge değil",
+  "en": "{0} is not a solid region",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} içinde {2} değeri yok",
+  "en": "{0}: no value {2} in {1}",
+  "pattern": true
+ },
+ {
+  "k": "Bölge gösterilemedi: {0}",
+  "en": "Could not show the region: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Uzakta çalıştır: {0} → {1}",
+  "en": "Run remotely: {0} → {1}",
+  "pattern": true
+ },
+ {
+  "k": "Çalışma bulunamadı: {0}",
+  "en": "Study not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Parçacık alanı yok: {0}",
+  "en": "No particle field: {0}",
+  "pattern": true
+ },
+ {
+  "k": "[uzak] indiriliyor: {0}",
+  "en": "[remote] downloading: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Uzak iş kaydı yok: {0}",
+  "en": "No remote job record: {0}",
+  "pattern": true
+ },
+ {
+  "k": "[uzak] {0} dosya ({1}) → {2}{3}",
+  "en": "[remote] {0} files ({1}) → {2}{3}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: geçersiz karakter",
+  "en": "{0}: invalid character",
+  "pattern": true
+ },
+ {
+  "k": "GCI hesaplanamadı: {0}",
+  "en": "Could not calculate GCI: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Sayı bekleniyordu: {0}",
+  "en": "Expected a number: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Hız profili, x = {0}·H",
+  "en": "Velocity profile, x = {0}·H",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] {0}: alanlar {1}",
+  "en": "[myFoam] {0}: fields {1}",
+  "pattern": true
+ },
+ {
+  "k": "Bağlantı tamam ({0} s)",
+  "en": "Connection OK ({0} s)",
+  "pattern": true
+ },
+ {
+  "k": "Profil kaydedildi: {0}",
+  "en": "Profile saved: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Uzak iş sona erdi: {0}",
+  "en": "Remote job ended: {0}",
+  "pattern": true
+ },
+ {
+  "k": "İndirme başarısız: {0}",
+  "en": "Download failed: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Rehber bulunamadı: {0}",
+  "en": "Guide not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Rehber tamamlandı: {0}",
+  "en": "Guide completed: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz yeni ad: {0}",
+  "en": "Invalid new name: {0}",
+  "pattern": true
+ },
+ {
+  "k": "— '{0}' hücre bölgesi",
+  "en": "— cell zone '{0}'",
+  "pattern": true
+ },
+ {
+  "k": "Parçacık bulutu ({0})",
+  "en": "Particle cloud ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} nokta, mesh'te {2}",
+  "en": "{0}: {1} points, {2} in the mesh",
+  "pattern": true
+ },
+ {
+  "k": "{0} {1}–{2} arasında olmalı",
+  "en": "{0} must be between {1}–{2}",
+  "pattern": true
+ },
+ {
+  "k": "{0} kontrol başarısız",
+  "en": "{0} checks failed",
+  "pattern": true
+ },
+ {
+  "k": "{0}: dosya bulunamadı",
+  "en": "{0}: file not found",
+  "pattern": true
+ },
+ {
+  "k": "{0}: düzeltilemedi ({1})",
+  "en": "{0}: could not be fixed ({1})",
+  "pattern": true
+ },
+ {
+  "k": "Alan bulunamadı: {0}/{1}{2}",
+  "en": "Field not found: {0}/{1}{2}",
+  "pattern": true
+ },
+ {
+  "k": "{0} · {1} → {2} · bloklar: {3}",
+  "en": "{0} · {1} → {2} · blocks: {3}",
+  "pattern": true
+ },
+ {
+  "k": "{0} dosyasını düzenle",
+  "en": "Edit {0} file",
+  "pattern": true
+ },
+ {
+  "k": "… ve {0} varyant daha",
+  "en": "… and {0} more variants",
+  "pattern": true
+ },
+ {
+  "k": "[uzak] bağlantı: {0}",
+  "en": "[remote] connection: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Yama bulunamadı: {0}",
+  "en": "Patch not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz sunucu: {0}",
+  "en": "Invalid server: {0}",
+  "pattern": true
+ },
+ {
+  "k": "RMS {0}; 15 iç nokta",
+  "en": "RMS {0}; 15 interior points",
+  "pattern": true
+ },
+ {
+  "k": "'{0}': değer gerekli",
+  "en": "'{0}': value required",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz değer: {0}",
+  "en": "Invalid value: {0}",
+  "pattern": true
+ },
+ {
+  "k": "[uzak] atlandı: {0}",
+  "en": "[remote] skipped: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Isı kaynağı {0} [W]",
+  "en": "Heat source {0} [W]",
+  "pattern": true
+ },
+ {
+  "k": "Parçacık: {0}{1}  (t={2})",
+  "en": "Particles: {0}{1}  (t={2})",
+  "pattern": true
+ },
+ {
+  "k": "3B görünüm, t = {0}",
+  "en": "3D view, t = {0}",
+  "pattern": true
+ },
+ {
+  "k": "Yeni sürüm var: {0}",
+  "en": "A new version is available: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: geçersiz sayı",
+  "en": "{0}: invalid number",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz süre: {0}",
+  "en": "Invalid duration: {0}",
+  "pattern": true
+ },
+ {
+  "k": "bağlanılamadı: {0}",
+  "en": "could not connect: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} — parametreler",
+  "en": "{0} — parameters",
+  "pattern": true
+ },
+ {
+  "k": "Karşılaştırma: {0}",
+  "en": "Compare: {0}",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" silinsin mi?",
+  "en": "Delete \"{0}\"?",
+  "pattern": true
+ },
+ {
+  "k": "Püskürtme: {0} ({1})",
+  "en": "Spray: {0} ({1})",
+  "pattern": true
+ },
+ {
+  "k": "Sürekli faz ({0})",
+  "en": "Continuous phase ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Parçacıklar · {0}",
+  "en": "Particles · {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} (yazılabilir{1})",
+  "en": "{0} (writable{1})",
+  "pattern": true
+ },
+ {
+  "k": "{0} (yazılamıyor)",
+  "en": "{0} (not writable)",
+  "pattern": true
+ },
+ {
+  "k": "Kaba üçlü ({0}): {1}",
+  "en": "Coarse triplet ({0}): {1}",
+  "pattern": true
+ },
+ {
+  "k": "Mevcut değer: {0}",
+  "en": "Current value: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Kurulu sürüm: {0}",
+  "en": "Installed version: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz ad: {0}",
+  "en": "Invalid name: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} sıfır olamaz",
+  "en": "{0} cannot be zero",
+  "pattern": true
+ },
+ {
+  "k": "{0} işi reddetti",
+  "en": "{0} rejected the job",
+  "pattern": true
+ },
+ {
+  "k": "Ölçülen y+ ({0})",
+  "en": "Measured y+ ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} — vaka hazır",
+  "en": "{0} — case ready",
+  "pattern": true
+ },
+ {
+  "k": "{0} (etkin vaka)",
+  "en": "{0} (active case)",
+  "pattern": true
+ },
+ {
+  "k": "{0} (temel vaka)",
+  "en": "{0} (base case)",
+  "pattern": true
+ },
+ {
+  "k": "(gösterilen {0})",
+  "en": "(showing {0})",
+  "pattern": true
+ },
+ {
+  "k": "zamanlayıcı: {0}",
+  "en": "scheduler: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Vaka raporu: {0}",
+  "en": "Case report: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}-{1}-kesit-t{2}.csv",
+  "en": "{0}-{1}-slice-t{2}.csv",
+  "pattern": true
+ },
+ {
+  "k": "devam: adım {0}/{1}",
+  "en": "resume: step {0}/{1}",
+  "pattern": true
+ },
+ {
+  "k": "{0}–{1} vaka seçin",
+  "en": "select {0}–{1} cases",
+  "pattern": true
+ },
+ {
+  "k": "{0}: sayı girin",
+  "en": "{0}: enter a number",
+  "pattern": true
+ },
+ {
+  "k": "Türbülans ({0})",
+  "en": "Turbulence ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} katsayıları",
+  "en": "{0} coefficients",
+  "pattern": true
+ },
+ {
+  "k": "{0} çıkış kodu {1}",
+  "en": "{0} exit code {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} kaldırıldı.",
+  "en": "{0} removed.",
+  "pattern": true
+ },
+ {
+  "k": "{0} (hareketli)",
+  "en": "{0} (moving)",
+  "pattern": true
+ },
+ {
+  "k": "Hazır ({0} s): {1}",
+  "en": "Ready ({0} s): {1}",
+  "pattern": true
+ },
+ {
+  "k": "Etkin vaka: {0}",
+  "en": "Active case: {0}",
+  "pattern": true
+ },
+ {
+  "k": "· {0} başarısız",
+  "en": "· {0} failed",
+  "pattern": true
+ },
+ {
+  "k": "Doğrulama: {0}",
+  "en": "Validation: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz {0}: {1}",
+  "en": "Invalid {0}: {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} boş olamaz",
+  "en": "{0} cannot be empty",
+  "pattern": true
+ },
+ {
+  "k": "geçersiz {0}: {1}",
+  "en": "invalid {0}: {1}",
+  "pattern": true
+ },
+ {
+  "k": ", referans {0}",
+  "en": ", reference {0}",
+  "pattern": true
+ },
+ {
+  "k": "maks {0} = {1} ({2})",
+  "en": "max {0} = {1} ({2})",
+  "pattern": true
+ },
+ {
+  "k": "Çalışma {0}: {1}",
+  "en": "Study {0}: {1}",
+  "pattern": true
+ },
+ {
+  "k": "Parametre {0}",
+  "en": "Parameter {0}",
+  "pattern": true
+ },
+ {
+  "k": "Türler ({0})",
+  "en": "Species ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} çok uzun",
+  "en": "{0} is too long",
+  "pattern": true
+ },
+ {
+  "k": "{0} ({1} hücre)",
+  "en": "{0} ({1} cells)",
+  "pattern": true
+ },
+ {
+  "k": "↔ {0} · {1} yüz",
+  "en": "↔ {0} · {1} faces",
+  "pattern": true
+ },
+ {
+  "k": ", boş {0} GB",
+  "en": ", {0} GB free",
+  "pattern": true
+ },
+ {
+  "k": "{0} ({1} satır)",
+  "en": "{0} ({1} rows)",
+  "pattern": true
+ },
+ {
+  "k": "(temel: {0})",
+  "en": "(base: {0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} gerekli",
+  "en": "{0} is required",
+  "pattern": true
+ },
+ {
+  "k": "Kaynak: {0}",
+  "en": "Source: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} işlemci",
+  "en": "{0} processors",
+  "pattern": true
+ },
+ {
+  "k": "y+ ort. {0}",
+  "en": "y+ avg {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} değişti",
+  "en": "{0} changed",
+  "pattern": true
+ },
+ {
+  "k": "{0} silindi",
+  "en": "{0} deleted",
+  "pattern": true
+ },
+ {
+  "k": "{0} aralığı",
+  "en": "{0} range",
+  "pattern": true
+ },
+ {
+  "k": "{0} vakası.",
+  "en": "{0} case.",
+  "pattern": true
+ },
+ {
+  "k": "Adım {0}/{1}: {2}",
+  "en": "Step {0}/{1}: {2}",
+  "pattern": true
+ },
+ {
+  "k": "· {0} hücre",
+  "en": "· {0} cells",
+  "pattern": true
+ },
+ {
+  "k": "Bölge: {0}",
+  "en": "Region: {0}",
+  "pattern": true
+ },
+ {
+  "k": "T ort. {0}",
+  "en": "T avg {0}",
+  "pattern": true
+ },
+ {
+  "k": "p ort. {0}",
+  "en": "p avg {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1} tamam",
+  "en": "{0}/{1} done",
+  "pattern": true
+ },
+ {
+  "k": "Şekil {0}",
+  "en": "Figure {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} maks.{1}",
+  "en": "{0} max.{1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} dosya",
+  "en": "{0} files",
+  "pattern": true
+ },
+ {
+  "k": "adım: {0}",
+  "en": "step: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Debi {0}",
+  "en": "Flow rate {0}",
+  "pattern": true
+ },
+ {
+  "k": "Vaka {0}",
+  "en": "Case {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} aynı",
+  "en": "{0} same",
+  "pattern": true
+ },
+ {
+  "k": "{0} fark",
+  "en": "{0} diffs",
+  "pattern": true
+ }
+]

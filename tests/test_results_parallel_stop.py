@@ -47,7 +47,9 @@ def main():
         assert pt > 0 and str(int(pt)) in sm["processorTimes"], (pt, sm["processorTimes"])
         req("POST", "/api/dict/ops", {"case": c2, "path": "system/controlDict", "ops": [
             {"op": "set", "path": ["startFrom"], "value": "latestTime"}, {"op": "set", "path": ["endTime"], "value": str(int(pt) + 4)},
-            {"op": "set", "path": ["writeInterval"], "value": "2"}]})
+            # writeInterval 1: with 2, an odd stop time pt makes pt + 4 a non-write step (steady runs never write a
+            # final time that is not a multiple of writeInterval), so the test depended on when the stop landed
+            {"op": "set", "path": ["writeInterval"], "value": "1"}]})
         j = req("POST", "/api/run", {"case": c2, "meshReport": False, "steps": [
             {"app": "decomposePar", "args": ["-force"], "np": 2, "smart": True}, {"app": "simpleFoam", "parallel": True, "np": 2},
             {"app": "reconstructPar", "args": ["-latestTime"]}]})

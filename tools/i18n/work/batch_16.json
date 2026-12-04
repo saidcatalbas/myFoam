@@ -1,0 +1,1442 @@
+[
+{
+"src": "Rapor oluştur",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Rapor oluşturuldu",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Rapor oluşturuluyor …",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Rapora dahil et",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Raporu sil",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Referans yoğunluk ρ",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Residual grafiği (otomatik), residualControl hedefleri ve yakınsama kararı",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Sıkıştırılamaz çözücülerde basınç kinematiktir (p/ρ). Bir yoğunluk girerseniz Sonuçlar bölümünde basınç farkları Pa, kuvvetler N olarak da verilir. Boş: vakadaki değer kullanılır.",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Tam boyut",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Taşınım / termofiziksel özellikler, türbülans modeli, yerçekimi, referans değerler",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Türkçe (arayüz dili)",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Vaka bilgisi",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Vaka raporu",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Vaka raporu: {0}",
+"kind": "pattern",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Vakanın kurulumunu, mesh'ini, yakınsamasını ve sonuçlarını tek bir belgede toplar. Rapor dosyaları vaka klasöründe \"report\" altına yazılır; HTML tek dosyadır (görüntüler içinde), DOCX Word'de açılır.",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Yakınsama",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Yalnızca HTML",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Yalnızca Word (DOCX)",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Yoğunluk pozitif bir sayı olmalı",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "açıklama",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "fvSchemes, fvSolution (lineer çözücüler, algoritma, gevşetme), controlDict, fonksiyon nesneleri",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "görüntü",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "isteğe bağlı",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "oluşunca HTML'i aç",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "veri yok",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "{0} silinsin mi? Bu işlem geri alınamaz.",
+"kind": "pattern",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Çözücü, OpenFOAM ve myFoam sürümü, zaman dizinleri, vaka klasörü",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "İngilizce (arayüz dili Türkçe değil)",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "İsteğe bağlı: amaç, varsayımlar, yorumlar … (raporun başına \"Notlar\" olarak eklenir)",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Şemalar ve çözücü ayarları",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "maks {0} = {1} ({2})",
+"kind": "pattern",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "(kapalı)",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": ".sec-head",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "3B görünüm boş: önce Mesh veya Sonuç görünümünü seçin",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "3B görünüm, t = {0}",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Aerodinamikte Cp çoğunlukla ters eksende (−Cp yukarı) çizilir.",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Animasyon dışa aktar (GIF / WebM)",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Basınç kinematik (p/ρ): sıkıştırılamaz çözücü. p∞ genellikle çıkıştaki değerdir (0).",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Bu mesh'te duvar (wall) tipli yama yok.",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Cf için önce OpenFOAM son işlem → postProcess fonksiyonu \"wallShearStress\" çalıştırın.",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Dikey eksen",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Duvar yaması",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Duvar yaması yok",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Düzlem, seçili yamanın sınır kutusu boyunca normal yönünde kaydırılır.",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Dışa aktarıldı: {0} ({1} kare)",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Genişlik",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Görünüm boyutu",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Görünümü rapora ekle",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Hann",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Her kare, Sonuçlar görünümünün (alan, kesit, oklar, renk ölçeği) o zamandaki hâlidir. Renk aralığı otomatikse her karede değişir; sabit tutmak için Gösterim → Renk aralığını elle girin.",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Her n. zaman",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Karakteristik uzunluk, ör. silindir çapı.",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Kare hızı",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Kare yok",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Kesit düzlemi",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Kesit çizgisi",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Kinematik basınçta ρ∞ = 1 bırakın: Cp = (p − p∞) / (½ U∞²).",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Logaritmik genlik",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Mutlak basınç [Pa].",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Pencere",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Rapor görüntülerine eklendi",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Rapor görüntüsü",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Rapor panelindeki \"Görüntüler\" bölümüne eklenir (renk ölçeği dahil).",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Rapora ekle",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Seçilen aralıkta baskın frekansın yalnızca {0} periyodu var; daha uzun bir sinyal frekans çözünürlüğünü artırır.",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Sinyal",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Sinyal spektrumu (FFT: prob, kuvvet katsayıları)",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Sinyal sütunu yok",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Sürekli döngü (GIF)",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Tepe",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Ters işaretle çiz (−Cp gösterimi)",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Yatay eksen",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Yüzey dağılımı (Cp, Cf — duvar kesiti)",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Zaman dizini yok",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "açıklama (boşsa alan ve zaman yazılır)",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "baskın frekans [Hz]",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "dikdörtgen (yok)",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "doğrusal",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "duvar ısı akısı",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "düzlem içi eksen",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "düzlem içi eksen [m]",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "postProcessing'de zaman serisi yok (probes, forces, forceCoeffs … fonksiyon nesnelerini Kontrol & FO panelinden ekleyin).",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "yay uzunluğu s",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "yay uzunluğu s [m]",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "{0} ({1} satır)",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "{0} bu kesitte yok (alan yazılmamış)",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "{0} nokta · {1} kesit çizgisi{2} · {3} min {4}, maks {5}",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "{0}-{1}-kesit-t{2}.csv",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "· zaman adımı değişken: doğrusal yeniden örneklendi",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Önce hesaplayın",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "İlk geçiş bölümünü atmak için: bu zamandan önceki örnekler kullanılmaz.",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "İptal edildi",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Δf = {0} Hz · fs = {1} Hz · {2} örnek (düzgün aralık) · t = {3} … {4} s · ortalama {5} · RMS {6}",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Uzakta çalıştır…",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Vakayı SSH ile uzak bir makinede ya da kümede (SLURM / PBS) çalıştır",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "\"{0}\" çalışması ve {1} varyant klasörü çöpe taşınacak. Devam?",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "(temel: {0})",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "1: seri. >1: decomposePar → mpirun → reconstructPar.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "3 (GCI için gerekli en az)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "; 2B vakada tek hücreli yön değişmez",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Anahtar yolu",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Aralık",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Aynı anda",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Aynı anda çalışan varyant",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Aynı anda çözülen varyant sayısı (her biri ayrı bir iş). Çekirdek sayısını aşmayın.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Başarısızları yeniden çalıştır",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Başlangıç ve bitiş girin",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Başlığa tıklayarak sıralayın; ⓘ işaretli satırlarda not var (üzerine gelin).",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Bekleyen ve yarıda kalan varyantları çalıştırır",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Bir noktadaki alan değeri…",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Bu alanda sayısal değeri olan yama girdisi yok.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Bu bir sözlük; alt girdiler: {0}",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Bu tanımla yeni çalışma",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Bu vaka bir çalışma varyantı; yeni çalışmayı temel vaka üzerinde tanımlayın.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Bu vakada katı bölge yok (CHT değil).",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Bu vakanın mesh'i içe aktarılmış (blockMeshDict yok). Sistematik olarak inceltilmiş mesh'ler otomatik üretilemez: mesh'leri kendi mesh programınızda aynı oranla (r ≥ 1.3) üretip ayrı vakalarda çözün ve Karşılaştır panelini kullanın.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Bu varyantı etkin vaka olarak aç",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Bu varyantı yeniden çalıştır",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "CHT ısı kaynağı gücü [W]",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Devam et",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Değer, en yakın 12 hücre merkezine doğrusal en küçük kareler uyumuyla bulunur (her mesh'te aynı noktada, ikinci mertebeden doğru).",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Değerler",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Değerler her yöndeki hücre sayısının çarpanıdır (1 = mevcut, {0} hücre). Örnek: 0.5, 1, 2.",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Durduruluyor: çalışan varyantlar son durumu yazıp duracak",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Durum",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Etkin vaka bu çalışmanın bir varyantı{0}.",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Etkin vaka: {0}",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "GCI hesapla",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "GCI için en az üç mesh tamamlanmalı.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "GCI, en ince üç mesh için hesaplanır: h = (V/N)^(1/3) (2B: (A/N)^(1/2)), görünür mertebe p sabit nokta yinelemesiyle, φ_ext, e_a, e_ext ve GCI_ince = 1.25·e_a/(r^p − 1). Bir büyüklük seçin.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "GCI_ince 21",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Girdi bulunamadı",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Grafik için tamamlanmış varyant gerekir.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Grafik: büyüklük – parametre",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Hata:",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Henüz sonuç yok.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Her varyantta (ve her mesh'te) aynı noktadaki alan değeri tabloya ve GCI'ye bir büyüklük olarak eklenir.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Herhangi bir sözlük girdisi (dosya + anahtar yolu)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Kaba üçlü ({0}): {1}",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Kaydet ve sonuçları yeniden topla",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Klasör",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Kombinasyon",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Logaritmik aralıkta değerler pozitif olmalı",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mesh bağımsızlığı",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mesh bağımsızlığı (GCI)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mesh bağımsızlığı (GCI, Celik ve ark. 2008)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mesh bağımsızlığı: sistematik olarak inceltilmiş en az üç mesh üretip çözer ve Celik ve ark. (2008) yöntemiyle ızgara yakınsama indeksini (GCI) hesaplar.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mesh hücre çarpanı (blockMesh)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mesh sayısı",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mesh'ler arasındaki temsili hücre boyutu oranı h_kaba/h_ince. Celik ve ark. (2008) r > 1.3 önerir; 3B'de r = 1.5 hücre sayısını her adımda ~3.4 kat değiştirir.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mevcut değer:",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mevcut değer: {0}",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mevcut mesh",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mevcut ısı gücü: {0} W (system/{1}/fvOptions)",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Mühendislik özeti:",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "N (hücre)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Nokta ekle",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Nokta için üç koordinat girin",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Nokta ölçümleri",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Nokta ölçümleri güncellendi",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Oluştur ve çalıştır",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "OpenFOAM kuvvetleri (viskoz dahil)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Parametre ekle",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Parametre {0}",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Parametreyi kaldır",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Parametrik",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Parametrik · tam faktöriyel",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Parametrik · tek tek (OAT)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Parametrik çalışma: açık vakanın bir ya da birkaç değerini (giriş hızı, viskozite, CHT ısı gücü, mesh yoğunluğu ya da herhangi bir sözlük girdisi) bir değer listesiyle değiştirip her varyantı ayrı bir vaka olarak çözer ve sonuçları tek tabloda toplar.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Seçilen büyüklük için sayısal değer yok.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Sonuçlar varyantlar bittikçe burada görünür.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Sonuçlar yeniden toplandı",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Sonuçları varyant klasörlerinden yeniden topla",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Sözlük içindeki yol, \"/\" ile ayrılır: ör. relaxationFactors/equations/U ya da boundaryField/inlet/value.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Sütunlar",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Sınır koşulu değeri (0/ alanı, yama)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Sırala",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Tablo sütunları",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Tabloda gösterilecek büyüklükler",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Tam faktöriyel — tüm değer kombinasyonları",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Tek tek (OAT) — her parametre ayrı, diğerleri temel değerde",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Tek tek modunda değişiklik yapılmamış bir varyant da çözülür (aynı koşullarda karşılaştırma için).",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Temel vaka",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Temel vakada Mühendislik özetinden kurulmuş forces/forceCoeffs varsa her varyantın son zamanında çalıştırılır.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Temel vakayı aç",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Temel vakayı da çöz (OAT)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Tüm varyantların sonuçları silinip yeniden çözülecek. Devam?",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Tümünü yeniden çalıştır",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Varsayılan 1: varyantlar sırayla çözülür. Her varyant ayrı bir iş olarak İşler listesinde görünür.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Varyant",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Varyant başına işlemci (MPI)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Varyantlar vakanın yanındaki bir çalışma klasörüne kopyalanır; açık vakanız değişmez.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Varyantlar ve sonuçlar",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Virgülle ayrılmış liste. Aralıktan üretmek için aşağıdaki satırı kullanın.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Viskozite (ν / μ)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Viskozite girdisi bulunamadı; \"Herhangi bir sözlük girdisi\" türünü kullanın.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Yeni mesh bağımsızlığı (GCI)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Yeni mesh bağımsızlığı (GCI) çalışması",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Yeni mesh bağımsızlığı çalışması (GCI)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Yeni parametrik çalışma",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Yeniden çalıştır",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "asimptotik oran GCI32/(r21^p·GCI21)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "bitiş",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "blockMesh: her bloğun hücre sayısı her yönde aynı oranla çarpılır, kademelendirme (grading) korunur{0}. Mevcut mesh: {1} hücre.",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "blockMeshDict otomatik ölçeklenemiyor:",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "blockMeshDict yok.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "boş: klasör adı",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "büyüklük",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "değişim yok",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "e_a21 (yaklaşık bağıl hata)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "e_ext21 (ekstrapole bağıl hata)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "en ince",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "en ince — daha kaba mesh'ler üretilir (hızlı)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "en kaba",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "en kaba — daha ince mesh'ler üretilir (yavaş)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "görünür mertebe p",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "ham metin (değerin tamamı)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "ince mesh'ler eşit",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "mesh çarpanı",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "monoton yakınsama",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "monoton ıraksama",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "orta — biri ince biri kaba",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "r = {0}, {1} mesh, mevcut mesh {2}{3}",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "salınımlı yakınsama",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "salınımlı ıraksama",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "sayı (son sayı değişir, birim korunur)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "snappyHexMesh vakası: arka plan blockMesh hücre sayıları her yönde aynı oranla ölçeklenir; yüzey/bölge inceltme seviyeleri korunduğu için bütün mesh aynı oranla incelir. Katmanlar mutlak kalınlıkla (relativeSizes false) tanımlıysa sistematik değildir.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "tahmini hücre",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "vektör büyüklüğü (yön korunur)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "vektörün x bileşeni",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "vektörün y bileşeni",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "vektörün z bileşeni",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "yakınsama türü (R = ε21/ε32)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "{0} varyant oluşturulacak.",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "{0}/{1} tamam",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "· snappyHexMesh: arka plan mesh'i ölçeklenir, inceltme seviyeleri korunur",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "· {0} başarısız",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Çalışma",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Çalışma adı",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Çalışma başlatıldı: varyantlar iş olarak sıraya alındı",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Çalışma oluşturuldu",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Çalışma oluşturuldu ve başlatıldı",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Çalışma çöpe taşındı",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Çalışmayı sil (klasör çöpe taşınır)",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "Üret",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "çarpan",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "ör. 0.5, 1, 1.5, 2",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "İnceltme",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "İnceltme oranı r",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "… ve {0} varyant daha",
+"kind": "pattern",
+"file": "web/js/panels/study.js"
+},
+{
+"src": "(Çalıştır paneli ve konsolda izlenir), sonucu yayımlanmış referans verisiyle ya da analitik çözümle karşılaştırır",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Adım {0}/{1}: {2}",
+"kind": "pattern",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Beklenen süre",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Bu vaka henüz değerlendirilmedi: çalıştırın ya da \"Yeniden değerlendir\"e basın.",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Bu vaka uzun sürer (kartta belirtilen süre, tek çekirdekte). Çalışma arka planda sürer; panelden ayrılabilirsiniz, sonuç vakaya kaydedilir. Başlatılsın mı?",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Değerlendirilemedi:",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Doğrulama kütüphanesi yüklenemedi:",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Durdur",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "En az bir büyüklük geçme toleransının dışında, uyarı toleransının içinde.",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "En az bir büyüklük uyarı toleransının da dışında ya da değerlendirilemedi.",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "GEÇTİ",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Kesik çizgi: referans. Ayrıntılı alanlar için \"Vakayı aç\" → Sonuçlar.",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Klasik doğrulama problemleri: her kart vakayı tek tıkla oluşturur, normal bir iş olarak çalıştırır",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Sonucu gizle",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Sonucu göster",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Tüm büyüklükler geçme toleransı içinde.",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Uzun çalışma",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Vakayı aç",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Vakayı açar ve Sonuçlar paneline geçer",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Vakayı vaka klasöründe yeni bir adla oluşturur ve iş olarak çalıştırır",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Yazılmış sonuçları referansla yeniden karşılaştırır (çözücü çalışmaz)",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Yeni vaka oluştur ve çalıştır",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Yeni vakalar şu klasöre oluşturulur:",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Yeniden değerlendir",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "uzun çalışma",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "var(--plt-c0, #4c9eff)",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "var(--plt-c1, #ff9f43)",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "var(--text-dim)",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "var(--text-faint)",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "ve belirtilen toleransa göre karar verir.",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "{0}: iş {1} — konsoldaki loga bakın",
+"kind": "pattern",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "· bu türden {0} vaka var, en yenisi gösteriliyor",
+"kind": "pattern",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "· {0} hücre",
+"kind": "pattern",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Çalışma bitince sonuç burada görünecek.",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Önceki sonuçları silip aynı vakayı yeniden çalıştırır",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Başlat",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "Bitir",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "Bu adımın gösterdiği öğe şu an ekranda yok (ör. önce bir vaka açmak ya da önceki adımı tamamlamak gerekebilir). Açıklamayı okuyup devam edebilirsiniz.",
+"kind": "exact",
+"file": "web/js/tour.js"
+}
+]

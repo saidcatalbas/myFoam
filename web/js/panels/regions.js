@@ -1,7 +1,7 @@
 // Çok bölgeli (CHT) kurulum: bölgeler, malzemeler, ısı kaynakları, mesh'i bölgelere ayırma, arayüzler
 import { api } from '../api.js';
 import { S, refreshSummary, refreshMesh, runSteps, waitJob, setRegion, invalidateDicts } from '../store.js';
-import { h, btn, iconBtn, section, toast, select, input, clear, empty, badge, fmt } from '../ui.js';
+import { h, btn, iconBtn, section, toast, select, input, clear, empty, badge, fmt, row } from '../ui.js';
 import { navigate } from '../actions.js';
 
 const KIND = { fluid: 'akışkan', solid: 'katı' };
@@ -148,6 +148,7 @@ export default async function render(root, ctx) {
     if (!seen.size) isec.body.appendChild(h('div.faint', 'Bölgeler birbirine değmiyor (arayüz yaması yok).'));
     isec.body.appendChild(h('div.faint', 'Temas direnci (ör. termal macun, oksit tabakası) için arayüz yamasında katman kalınlığı ve iletkenliği girin.'));
     root.appendChild(isec);
+    if (st.regions.some((r) => r.kind === 'fluid' && r.split)) root.appendChild(radiationSection(ctx));
     const rsec = section('Bölge özeti', {});
     for (const r of st.regions) {
       rsec.body.appendChild(h('div.item', h('div.item-main', h('div.item-title.mono', r.name, h('span.faint', ` · ${KIND[r.kind]} · ${r.materialLabel || r.material || ''}`)),
@@ -160,3 +161,102 @@ export default async function render(root, ctx) {
 }
 
 function fmtN(n) { return n == null ? '?' : Number(n).toLocaleString(globalThis.mfLocale ? globalThis.mfLocale() : 'tr-TR'); }
+
+// ---------------------------------------------------------------------------
+// thermal radiation per fluid region (constant/<fluid>/radiationProperties + boundaryRadiationProperties)
+// ---------------------------------------------------------------------------
+const RAD_MODELS = [['none', 'Yok'], ['fvDOM', 'fvDOM — saydam gaz (önerilen)'], ['P1', 'P1 — soğurucu ortam']];
+const PATCH_CLASS = { interface: 'arayüz', wall: 'duvar', open: 'açıklık' };
+
+function radiationSection(ctx) {
+  const sec = section('Isıl ışınım', { open: false, cls: 'cht-rad' });
+  sec.body.appendChild(h('div.faint', 'Yükleniyor…'));
+  const load = async () => {
+    try {
+      const st = await api.get('cht/radiation', { case: S.case });
+      drawRadiation(sec, st, load);
+      if (st.regions.some((r) => r.model !== 'none')) sec.classList.add('open');
+    } catch (e) {
+      clear(sec.body);
+      sec.body.appendChild(h('div.error-box', e.message));
+    }
+  };
+  load();
+  return sec;
+}
+
+function drawRadiation(sec, st, reload) {
+  const body = clear(sec.body);
+  body.appendChild(h('div.info-box',
+    'Isıl ışınım, sıcak yüzeylerin birbirine ve çevreye ışıma yoluyla ısı vermesidir. Doğal taşınımın zayıf olduğu ya da ',
+    'yüzey sıcaklıklarının yüksek olduğu durumlarda toplam ısı kaybının büyük bir kısmı ışınımla olabilir. Işınım yalnızca ',
+    'akışkan bölgede çözülür; katılar opaktır ve yüzey yayıcılıklarıyla hesaba katılır. Hava gibi saydam gazlarda fvDOM ',
+    'kullanın; P1 yalnızca soğurucu (optik olarak kalın) ortamlar içindir. Çözümden sonra Sonuçlar panelindeki enerji ',
+    'dengesiyle ısının nereye gittiğini kontrol edin.'));
+  const fluids = st.regions.filter((r) => r.split);
+  if (!fluids.length) {
+    body.appendChild(h('div.faint', 'Bölgelere ayrılmış akışkan bölge yok.'));
+    return;
+  }
+  const finishOpts = st.finishes.map(([label, e]) => [String(e) + '|' + label, `${label} (${e})`]);
+  for (const r of fluids) {
+    const d = { model: r.model, absorption: r.absorption || 0, nPhi: r.nPhi || 2, nTheta: r.nTheta || 2,
+      solverFreq: r.solverFreq || 1, em: Object.fromEntries(r.patches.map((p) => [p.patch, p.emissivity])) };
+    const box = h('div.cht-rad-region');
+    let absBeforeP1 = null;   // P1 needs a > 0: the value it replaced comes back when another model is picked
+    const draw = () => {
+      clear(box);
+      box.appendChild(h('div.cht-rad-name', h('span.mono', r.name), h('span.faint', ' — akışkan bölge')));
+      box.appendChild(row('Işınım modeli', select(RAD_MODELS, d.model, (v) => {
+        d.model = v;
+        if (v === 'P1' && !(d.absorption > 0)) { absBeforeP1 = d.absorption; d.absorption = 0.5; }
+        else if (v !== 'P1' && absBeforeP1 !== null) { d.absorption = absBeforeP1; absBeforeP1 = null; }
+        draw();
+      }), 'fvDOM ışınım yoğunluğunu belirli yönlerde çözer ve saydam havada doğrudur. P1 tek bir alan (G) çözer; yalnızca ışınımı soğuran ortamlarda (duman, yanma gazı) güvenilirdir.'));
+      if (d.model !== 'none') {
+        box.appendChild(row('Soğurma katsayısı a', input(String(d.absorption), (v) => { d.absorption = Number(v) || 0; }, { cls: 'num' }),
+          'Akışkanın ışınımı soğurma katsayısı. Kuru hava pratikte saydamdır (0). P1 için 0\'dan büyük olmalı (ör. 0.5).', { unit: '1/m' }));
+        if (d.model === 'fvDOM') {
+          box.appendChild(row('Yön sayısı (nPhi × nTheta)', h('span.hstack',
+            input(String(d.nPhi), (v) => { d.nPhi = Math.max(1, parseInt(v, 10) || 2); }, { cls: 'num' }),
+            h('span.faint', '×'),
+            input(String(d.nTheta), (v) => { d.nTheta = Math.max(1, parseInt(v, 10) || 2); }, { cls: 'num' })),
+          '3B\'de 4·nPhi·nTheta ışın yönü çözülür: 2×2 = 16 yön hızlıdır; daha fazla yön daha doğru ama daha yavaştır.'));
+        }
+        box.appendChild(row('Çözüm sıklığı', input(String(d.solverFreq), (v) => { d.solverFreq = Math.max(1, parseInt(v, 10) || 1); }, { cls: 'num' }),
+          'Işınımın kaç iterasyonda bir çözüleceği. 1 önerilir: daha seyrek çözüm, ısıtılan katılarda salınıma yol açabilir.', { unit: 'iter.' }));
+        const tb = h('tbody');
+        for (const p of r.patches) {
+          const inp = input(String(d.em[p.patch]), (v) => { d.em[p.patch] = v; }, { cls: 'num' });
+          const fin = select(finishOpts, '', (v) => {
+            if (!v) return;
+            const e = v.split('|')[0];
+            d.em[p.patch] = e;
+            inp.value = e;
+          }, { placeholder: 'Yüzey seç…' });
+          const cls = p.class === 'interface' && p.nbr ? `arayüz → ${p.nbr}` : (PATCH_CLASS[p.class] || p.class);
+          const defTitle = p.nbrMaterial ? `${p.nbr} malzemesinin (${p.nbrMaterial}) tipik değeri` : '';
+          tb.appendChild(h('tr', h('td', h('div.mono', p.patch), h('div.faint', cls)), h('td.cht-rad-em', inp), h('td', fin),
+            h('td.num', { title: defTitle }, fmt(p.default, 3),
+              iconBtn('undo', 'Varsayılana döndür', () => { d.em[p.patch] = String(p.default); inp.value = String(p.default); }))));
+        }
+        box.appendChild(h('div.tbl-scroll', h('table.tbl.cht-rad-tbl',
+          h('thead', h('tr', h('th', 'Yama'), h('th', 'Yayıcılık ε'), h('th', 'Yüzey'), h('th', 'Varsayılan'))), tb)));
+        box.appendChild(h('div.faint', 'Yayıcılık 0–1 arasıdır: parlak metal ≈ 0.05, oksitli/eloksallı metal 0.6–0.8, boya, plastik ve devre kartı ≈ 0.9. Arayüzlerde katının yüzeyi esas alınır (varsayılan, katının malzemesinden gelir). Açıklıklar (giriş/çıkış) kara cisim (1) sayılır: ışınım oradan dışarı çıkar.'));
+      }
+      for (const w of r.warnings || []) box.appendChild(h('div.warn-box', w));
+      box.appendChild(h('div.btn-row', btn('Uygula', async () => {
+        const em = {};
+        for (const [k, v] of Object.entries(d.em)) em[k] = Number(v);
+        const res = await api.post('cht/radiation', { case: S.case, region: r.name, model: d.model, emissivity: em,
+          absorption: d.absorption, nPhi: d.nPhi, nTheta: d.nTheta, solverFreq: d.solverFreq });
+        toast(d.model === 'none' ? `${r.name}: ışınım kapatıldı` : `${r.name}: ${d.model} ışınımı ayarlandı (${(res.changed || []).length} dosya)`, 'ok', 6000);
+        invalidateDicts();
+        await refreshSummary();
+        await reload();
+      }, { small: true, primary: true, icon: 'check', title: 'radiationProperties, boundaryRadiationProperties, G/IDefault ve qr alanları ile arayüz koşullarını yazar' })));
+    };
+    draw();
+    body.appendChild(box);
+  }
+}

@@ -94,6 +94,8 @@ def first_cell_height(U, L, nu, yplus=1.0, rho=1.0):
 # ---------------------------------------------------------------------------
 
 def solver_fields(solver, sim_type="laminar", model=None, energy="h"):
+    if "fields" in C.SOLVERS.get(solver, {}):   # solvers added by ext_* modules list the fields they read
+        return list(C.SOLVERS[solver]["fields"])
     fam = family(solver)
     tf = turb_fields(sim_type, model) if C.SOLVERS.get(solver, {}).get("turb") else []
     tf = [f for f in tf if f not in ("R", "flm", "fmm")]

@@ -1,0 +1,67 @@
+# Fast tests on Linux with OpenFOAM v2606 from OpenCFD's apt repository, plus a lint job.
+# The Windows package (myFoam.exe + native runtime) is tested locally with tools\test-native.ps1.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Python byte-compile (server, tests, tools)
+        run: /usr/bin/python3 -m compileall -q server tests tools
+      - name: JavaScript syntax (node --check on every web/js file and test module)
+        run: |
+          # web/js are ES modules served as .js: tell node so while checking
+          echo '{"type":"module"}' > web/package.json
+          find web/js -name '*.js' -print0 | xargs -0 -n1 node --check
+          find tests -name '*.mjs' -print0 | xargs -0 -n1 node --check
+          rm web/package.json
+
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: OpenFOAM v2606 (OpenCFD apt repository) + numpy
+        run: |
+          curl -fsSL https://dl.openfoam.com/add-debian-repo.sh | sudo bash
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openfoam2606-default python3-numpy
+          test -f /usr/lib/openfoam/openfoam2606/etc/bashrc
+      - name: Test cases (~/myFoam/testcases)
+        run: /usr/bin/python3 tests/make_testcases.py
+      - name: Dictionary parser/writer
+        run: /usr/bin/python3 tests/test_foamdict_unit.py
+      - name: Mesh and field readers
+        run: /usr/bin/python3 tests/test_polymesh.py
+      - name: Setup rules
+        run: /usr/bin/python3 tests/test_setup_rules.py
+      - name: Update check (local mock feed, no network)
+        run: /usr/bin/python3 tests/test_updater.py
+      - name: Security (CSRF, DNS rebinding, symlinks, --host)
+        run: /usr/bin/python3 tests/test_security.py
+      - name: API smoke test
+        run: /usr/bin/python3 tests/test_api_smoke.py
+      - name: CAD kernel
+        run: node tests/cad/test_kernel.mjs

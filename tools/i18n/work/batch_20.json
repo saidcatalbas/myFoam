@@ -1,0 +1,27 @@
+[
+{
+"src": "Kavitasyonlu venturi",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Kaydedilemedi ({0}): {1}",
+"kind": "pattern",
+"file": "web/js/forms.js"
+},
+{
+"src": "Trend giderme",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Tebrikler!",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Denetleniyor…",
+"kind": "exact",
+"file": "web/js/update.js"
+}
+]

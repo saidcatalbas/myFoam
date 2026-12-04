@@ -2,6 +2,52 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
+## 1.8.0 — 2026-12-04
+
+- **CHT results**: an energy balance for multi-region cases (heat sources, enthalpy flow through inlets and outlets,
+  external walls, stored heat in transient runs) with a verdict; heat through every wall and interface, mean and
+  peak heat flux, wall temperatures, heat transfer coefficient h and Nusselt number (reference temperature and
+  length editable); per-region temperatures with the hottest point marked in 3D; wall heat flux as a 3D field.
+- **Thermal radiation** for CHT: fvDOM (recommended) or P1 per fluid region, emissivity per wall and interface with
+  material defaults and surface-finish presets; fields, couplings, solver settings and schemes are written for you.
+- **Starter cases**: a third tab in *New case* lists ready, parameterised cases that mesh and run in one click —
+  stirred tank with a sliding (AMI) rotor, oscillating cylinder (mesh deformation), overset cylinder, spring-mounted
+  cylinder in vortex-induced vibration (6-DoF), particle-laden channel (MPPICFoam), methane–air counterflow flame
+  (reactingFoam), cavitating venturi (interPhaseChangeFoam) and condensation on a cold wall.
+- **Moving meshes**: a *Moving mesh* section in Physics & Models (solid-body rotation and oscillation of a cell zone
+  or the whole mesh, overset zones, AMI pairs, deforming and 6-DoF information) with a 3D preview of the zone and
+  axis; Results show the moved mesh at every time.
+- **Particles, combustion, cavitation, phase change**: own setup sections for Lagrangian clouds (injection, size
+  distribution, wall interaction), combustion and chemistry (model, reactions), cavitation models and phase change;
+  Results draw the particles in 3D, coloured by diameter, velocity or any cloud field.
+- **Parametric studies** (new panel): vary boundary values, viscosity, heat power, mesh size or any dictionary entry,
+  full factorial or one at a time; variants run as copies next to the case, results are collected into a sortable
+  table, CSV and plots. **Mesh independence** with the Grid Convergence Index (Celik et al. 2008) from 3–5 generated
+  meshes, with a plain-language verdict.
+- **Compare** (new panel): 2–4 cases side by side — residuals, engineering summary with % differences, a field along
+  a line and difference fields on a shared mesh.
+- **Report** (new panel): one-click HTML and Word (DOCX) report with case setup, mesh, convergence, engineering
+  summary, charts and captioned 3D views, in the interface language. Charts added to a report are drawn on white
+  even when the interface uses the dark theme.
+- Results: **animation export** (GIF or WebM over a time range), **Cp / Cf along a surface cut**, and a **signal
+  spectrum** (FFT, dominant frequency, Strouhal number) for any postProcessing time series, also in Plots.
+- **Validation cases** (new panel): seven benchmarks that build, run and grade themselves against published data —
+  lid-driven cavity Re 100 / 1000 (Ghia et al. 1982), plane Poiseuille flow, Blasius flat plate, cylinder at Re 100
+  (Strouhal number, drag), turbulent backward-facing step (Driver & Seegmiller 1985), two-layer composite wall (CHT).
+- **Remote runs** (new panel): send a case to a Linux workstation or cluster over SSH (key login only), run it
+  directly or through SLURM / PBS, follow residuals and logs, cancel, and download the results.
+- **History** (new panel): snapshots of a case's set-up, by hand or automatically before risky operations; see the
+  differences and restore all or some files.
+- **Guided tours**: the **Guide** button (**Rehber** in Turkish) in the top bar walks through the panels step by step.
+- **More languages**: German, Spanish and Chinese next to Turkish and English (language menu in the top bar).
+- **Updates in place**: *Settings → Check for updates* (only when pressed) can download the new `myFoam.exe`, check
+  its SHA-256 and restart; small runtime fixes travel inside the exe. Every release also publishes the plain
+  `myFoam.exe` and `SHA256SUMS.txt`.
+- **Security and privacy**: on a shared computer the server refuses connections from other user accounts; responses
+  forbid framing and MIME sniffing; set/zone names, tutorial paths and coded-object paths are validated; case zips
+  and reports replace the home folder with `~` and the computer name with `<host>`.
+- Development: GitHub Actions runs the fast tests on every push; a Dockerfile runs myFoam on Linux and macOS.
+
 ## 1.7.0 — 2026-11-30
 
 - **Conjugate heat transfer (CHT)**: `chtMultiRegionSimpleFoam` (steady) and `chtMultiRegionFoam` (transient) are now

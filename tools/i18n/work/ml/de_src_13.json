@@ -1,0 +1,1882 @@
+[
+ {
+  "k": "0.orig → 0 kopyalama öncesi",
+  "en": "0.orig → 0 before copy"
+ },
+ {
+  "k": "; tamamlanan",
+  "en": "; completed"
+ },
+ {
+  "k": "Bu myFoam sunucusu bu bilgisayardaki başka bir kullanıcıya ait (",
+  "en": "This myFoam server belongs to another user on this computer ("
+ },
+ {
+  "k": "Bölge listesi değişikliği öncesi (CHT)",
+  "en": "Before region list change (CHT)"
+ },
+ {
+  "k": "Geçersiz ad:",
+  "en": "Invalid name:"
+ },
+ {
+  "k": "Geçersiz tutorial yolu",
+  "en": "Invalid tutorial path"
+ },
+ {
+  "k": "Geçersiz yeni ad:",
+  "en": "Invalid new name:"
+ },
+ {
+  "k": "[myFoam] atlandı (vaka dışında):",
+  "en": "[myFoam] skipped (outside the case):"
+ },
+ {
+  "k": "yüklenemedi:",
+  "en": "failed to load:"
+ },
+ {
+  "k": "Çözücü/model değişikliği öncesi (",
+  "en": "Before solver/model change ("
+ },
+ {
+  "k": "Şablon yenileme öncesi",
+  "en": "Before template refresh"
+ },
+ {
+  "k": "Şablondan sözlük yazma öncesi (",
+  "en": "Before writing dictionary from template ("
+ },
+ {
+  "k": "Beton",
+  "en": "Concrete"
+ },
+ {
+  "k": "Cam",
+  "en": "Glass"
+ },
+ {
+  "k": "Silisyum",
+  "en": "Silicon"
+ },
+ {
+  "k": "Bu vakada çalışan bir iş var; geri yüklemeden önce durdurun ya da bitmesini bekleyin.",
+  "en": "A job is running in this case; stop it or wait for it to finish before restoring."
+ },
+ {
+  "k": "Routes of the case history (Geçmiş panel): set-up snapshots, diff and restore. Logic: snapshots.py.\n\n  GET  /api/snapshots?case=                      list (newest first, with differences to the current state)\n  POST /api/snapshots/create   {case, label, includeMesh}\n  POST /api/snapshots/auto     {case, reason, force}        automatic snapshot (debounced unless force)\n  GET  /api/snapshots/diff?case=&a=&b=           per-file differences (a, b: snapshot id or 'current')\n  GET  /api/snapshots/filediff?case=&a=&b=&path= unified text diff of one file\n  POST /api/snapshots/restore  {case, id, paths?}  all files, or only `paths`; saves the current state first\n  POST /api/snapshots/update   {case, id, label?, pinned?}\n  POST /api/snapshots/delete   {case, id}\n  POST /api/snapshots/prune    {case, keep?}\nJob step: {\"fn\": \"snapshot\", \"reason\": \"...\"} takes an automatic snapshot inside a job pipeline.",
+  "en": "Routes of the case history (History panel): set-up snapshots, diff and restore. Logic: snapshots.py.\n\n  GET  /api/snapshots?case=                      list (newest first, with differences to the current state)\n  POST /api/snapshots/create   {case, label, includeMesh}\n  POST /api/snapshots/auto     {case, reason, force}        automatic snapshot (debounced unless force)\n  GET  /api/snapshots/diff?case=&a=&b=           per-file differences (a, b: snapshot id or 'current')\n  GET  /api/snapshots/filediff?case=&a=&b=&path= unified text diff of one file\n  POST /api/snapshots/restore  {case, id, paths?}  all files, or only `paths`; saves the current state first\n  POST /api/snapshots/update   {case, id, label?, pinned?}\n  POST /api/snapshots/delete   {case, id}\n  POST /api/snapshots/prune    {case, keep?}\nJob step: {\"fn\": \"snapshot\", \"reason\": \"...\"} takes an automatic snapshot inside a job pipeline."
+ },
+ {
+  "k": "[myFoam] anlık görüntü alınmadı (az önce alınmıştı)",
+  "en": "[myFoam] no snapshot taken (one was just taken)"
+ },
+ {
+  "k": "[myFoam] anlık görüntü:",
+  "en": "[myFoam] snapshot:"
+ },
+ {
+  "k": "dosya) — Geçmiş panelinden geri dönülebilir",
+  "en": "files) — can be restored from the History panel"
+ },
+ {
+  "k": "İş öncesi",
+  "en": "Before job"
+ },
+ {
+  "k": "Bindirmeli (overset) mesh ile sıkıştırılamaz, geçici akış: hareketli bileşen mesh'i arka plan mesh'inin üzerinde hareket eder (constant/dynamicMeshDict: dynamicOversetFvMesh).",
+  "en": "Incompressible, transient flow with an overset mesh: the moving component's mesh moves over the background mesh (constant/dynamicMeshDict: dynamicOversetFvMesh)."
+ },
+ {
+  "k": "Bindirmeli (overset) mesh sınırı: değerler diğer mesh'ten aktarılır (yama tipi overset).",
+  "en": "Overset mesh boundary: values are transferred from the other mesh (patch type overset)."
+ },
+ {
+  "k": "Bindirmeli mesh sınırı (overset)",
+  "en": "Overset mesh boundary (overset)"
+ },
+ {
+  "k": "Bu vaka bindirmeli (overset) mesh kullanmıyor; overset kurulumu için 'Hazır başlangıç vakaları' içindeki overset örneğinden başlayın.",
+  "en": "This case does not use an overset mesh; to set up overset, start from the overset example in 'Starter cases'."
+ },
+ {
+  "k": "Mesh ile hareket eden duvar",
+  "en": "Wall moving with the mesh"
+ },
+ {
+  "k": "Zaman klasörü yok",
+  "en": "No time directory"
+ },
+ {
+  "k": "(kayıt",
+  "en": "(record"
+ },
+ {
+  "k": "Bu kaydın uzak klasörü daha sonraki bir gönderimde yeniden kullanıldı",
+  "en": "This record's remote folder was reused in a later submission"
+ },
+ {
+  "k": "Bu kaydın uzak klasörü daha sonraki bir gönderimde yeniden kullanıldı; güncel durum ve sonuçlar yeni kayıttadır.",
+  "en": "This record's remote folder was reused in a later submission; the current status and results are in the new record."
+ },
+ {
+  "k": "Bu uzak klasörde bitmemiş bir iş var (",
+  "en": "This remote folder has an unfinished job ("
+ },
+ {
+  "k": "PBS işi",
+  "en": "PBS job"
+ },
+ {
+  "k": "SLURM işi",
+  "en": "SLURM job"
+ },
+ {
+  "k": "Uzak sonuçları indir:",
+  "en": "Download remote results:"
+ },
+ {
+  "k": "Uzakta çalıştır:",
+  "en": "Run remotely:"
+ },
+ {
+  "k": "Vakada mesh yok ve uzakta mesh üretecek sözlük de yok (blockMeshDict / snappyHexMeshDict)",
+  "en": "The case has no mesh and no dictionary to generate one remotely (blockMeshDict / snappyHexMeshDict)"
+ },
+ {
+  "k": "Vakada çözücü yok (system/controlDict → application)",
+  "en": "The case has no solver (system/controlDict → application)"
+ },
+ {
+  "k": "[uzak] bağlantı:",
+  "en": "[remote] connection:"
+ },
+ {
+  "k": "[uzak] başlatıldı:",
+  "en": "[remote] started:"
+ },
+ {
+  "k": "[uzak] mesh uzakta üretilecek:",
+  "en": "[remote] mesh will be generated remotely:"
+ },
+ {
+  "k": "oluşturuldu (",
+  "en": "created ("
+ },
+ {
+  "k": "süreç",
+  "en": "process"
+ },
+ {
+  "k": "uzak: başlat",
+  "en": "remote: start"
+ },
+ {
+  "k": "uzak: sonuçları indir",
+  "en": "remote: download results"
+ },
+ {
+  "k": "uzak: yükle",
+  "en": "remote: upload"
+ },
+ {
+  "k": "yeni kaydı kullanın; bu kayıt yalnızca geçmiş içindir",
+  "en": "use the new record; this record is for history only"
+ },
+ {
+  "k": "Çok bölgeli (CHT) vakada mesh yerelde hazırlanıp bölgelere ayrılmalı ve yüklenmeli",
+  "en": "In a multi-region (CHT) case the mesh must be prepared locally, split into regions and uploaded"
+ },
+ {
+  "k": "önce durumunu yenileyin ya da iptal edin, ya da başka bir uzak ad seçin",
+  "en": "refresh its status or cancel it first, or choose a different remote name"
+ },
+ {
+  "k": "Düzlem bu yamayı kesmiyor",
+  "en": "The plane does not cut this patch"
+ },
+ {
+  "k": "Rapor bulunamadı",
+  "en": "Report not found"
+ },
+ {
+  "k": "Yama bulunamadı:",
+  "en": "Patch not found:"
+ },
+ {
+  "k": "origin ve normal üç bileşenli olmalı",
+  "en": "origin and normal must have three components"
+ },
+ {
+  "k": "pInf, UInf, rhoInf sayı olmalı",
+  "en": "pInf, UInf, rhoInf must be numbers"
+ },
+ {
+  "k": "Sonuç yok",
+  "en": "No results"
+ },
+ {
+  "k": "Temel vaka bulunamadı:",
+  "en": "Base case not found:"
+ },
+ {
+  "k": "alan seçin",
+  "en": "select a field"
+ },
+ {
+  "k": "dir parametresi gerekli",
+  "en": "the dir parameter is required"
+ },
+ {
+  "k": "için çalışan bir iş var",
+  "en": "has a running job"
+ },
+ {
+  "k": "vaka seçin",
+  "en": "select a case"
+ },
+ {
+  "k": "Çalışan bir çalışma silinemez; önce durdurun",
+  "en": "A running study cannot be deleted; stop it first"
+ },
+ {
+  "k": "Çalışma bulunamadı:",
+  "en": "Study not found:"
+ },
+ {
+  "k": "Çalışma çalışırken sonuçlar yeniden toplanamaz",
+  "en": "Results cannot be collected again while the study is running"
+ },
+ {
+  "k": "(eski:",
+  "en": "(old:"
+ },
+ {
+  "k": "); yeniden denetleyin.",
+  "en": "); check again."
+ },
+ {
+  "k": "Bir güncelleme zaten indiriliyor.",
+  "en": "An update is already being downloaded."
+ },
+ {
+  "k": "Güncelleme denetlenemedi:",
+  "en": "Could not check for updates:"
+ },
+ {
+  "k": "Güncelleme kurulamadı:",
+  "en": "Could not install the update:"
+ },
+ {
+  "k": "Yayın değişti (şimdi",
+  "en": "The release changed (now"
+ },
+ {
+  "k": "Yeniden başlatma yalnızca myFoam.exe ile mümkün: myFoam'u kapatıp yeniden açın.",
+  "en": "Restarting is only possible with myFoam.exe: close myFoam and open it again."
+ },
+ {
+  "k": "[güncelleme]",
+  "en": "[update]"
+ },
+ {
+  "k": "[güncelleme] yeniden başlatılıyor",
+  "en": "[update] restarting"
+ },
+ {
+  "k": "iş var: önce bitmelerini bekleyin ya da durdurun.",
+  "en": "jobs running: wait for them to finish or stop them first."
+ },
+ {
+  "k": "myFoam zaten güncel (",
+  "en": "myFoam is already up to date ("
+ },
+ {
+  "k": "Çalışan",
+  "en": "Running"
+ },
+ {
+  "k": "Bu vaka bir doğrulama vakası değil (.myfoam/validation.json yok).",
+  "en": "This case is not a validation case (no .myfoam/validation.json)."
+ },
+ {
+  "k": "Doğrulama:",
+  "en": "Validation:"
+ },
+ {
+  "k": "Vaka hâlâ çalışıyor: iş bitince değerlendirilir.",
+  "en": "The case is still running: it will be evaluated when the job finishes."
+ },
+ {
+  "k": "' adlı cellZone yok (mevcut:",
+  "en": "' no such cellZone (available:"
+ },
+ {
+  "k": "' hücre bölgesi",
+  "en": "' cell zone"
+ },
+ {
+  "k": "). Bölgeler panelinden oluşturun.",
+  "en": "). Create it in the Zones panel."
+ },
+ {
+  "k": "// myFoam: katı cisim hareketi",
+  "en": "// myFoam: rigid body motion"
+ },
+ {
+  "k": ": geçersiz sayı",
+  "en": ": invalid number"
+ },
+ {
+  "k": ": sayı girin",
+  "en": ": enter a number"
+ },
+ {
+  "k": ": üç bileşenli vektör girin, ör. (0 0 1)",
+  "en": ": enter a three-component vector, e.g. (0 0 1)"
+ },
+ {
+  "k": "Açı genliği",
+  "en": "Angle amplitude"
+ },
+ {
+  "k": "Bilinmeyen hareket fonksiyonu:",
+  "en": "Unknown motion function:"
+ },
+ {
+  "k": "Bindirmeli mesh'te hareket eden bölge (cellZone) seçilmeli",
+  "en": "A moving region (cellZone) must be selected in an overset mesh"
+ },
+ {
+  "k": "Genlik",
+  "en": "Amplitude"
+ },
+ {
+  "k": "hiç yok",
+  "en": "none at all"
+ },
+ {
+  "k": "sıfır olamaz",
+  "en": "cannot be zero"
+ },
+ {
+  "k": "— tüm mesh",
+  "en": "— whole mesh"
+ },
+ {
+  "k": "Aktivasyon sıcaklığı Ta",
+  "en": "Activation temperature Ta"
+ },
+ {
+  "k": "Akışkan yoğunluğu ρ",
+  "en": "Fluid density ρ"
+ },
+ {
+  "k": "Başlangıç hızı U0",
+  "en": "Initial velocity U0"
+ },
+ {
+  "k": "Başlangıç zamanı (SOI)",
+  "en": "Start of injection (SOI)"
+ },
+ {
+  "k": "Bilinmeyen boyut dağılımı:",
+  "en": "Unknown size distribution:"
+ },
+ {
+  "k": "Biçim n",
+  "en": "Shape n"
+ },
+ {
+  "k": "Boyut dağılımı",
+  "en": "Size distribution"
+ },
+ {
+  "k": "Bu dosya buradan düzenlenemez:",
+  "en": "This file cannot be edited here:"
+ },
+ {
+  "k": "Buhar (doyma) basıncı",
+  "en": "Vapor (saturation) pressure"
+ },
+ {
+  "k": "Buharlaşma katsayısı",
+  "en": "Evaporation coefficient"
+ },
+ {
+  "k": "Buharlaşma katsayısı Cv",
+  "en": "Evaporation coefficient Cv"
+ },
+ {
+  "k": "Bulut bulunamadı:",
+  "en": "Cloud not found:"
+ },
+ {
+  "k": "Bulut etkin",
+  "en": "Cloud enabled"
+ },
+ {
+  "k": "Debi profili",
+  "en": "Flow rate profile"
+ },
+ {
+  "k": "Değiştirince yeni dağılımın katsayıları mevcut ortalama çaptan türetilir.",
+  "en": "When changed, the coefficients of the new distribution are derived from the current mean diameter."
+ },
+ {
+  "k": "Difüzyon (karışınca yanar)",
+  "en": "Diffusion (burns as it mixes)"
+ },
+ {
+  "k": "Doyma basıncı pSat",
+  "en": "Saturation pressure pSat"
+ },
+ {
+  "k": "Doyma sıcaklığı TSat",
+  "en": "Saturation temperature TSat"
+ },
+ {
+  "k": "Duvar etkileşimi",
+  "en": "Wall interaction"
+ },
+ {
+  "k": "Duvarda davranış",
+  "en": "Wall behavior"
+ },
+ {
+  "k": "EDC (türbülanslı, girdap dağılımı)",
+  "en": "EDC (turbulent, eddy dissipation)"
+ },
+ {
+  "k": "En büyük",
+  "en": "Largest"
+ },
+ {
+  "k": "En büyük parçacık hacim oranı",
+  "en": "Maximum particle volume fraction"
+ },
+ {
+  "k": "En küçük",
+  "en": "Smallest"
+ },
+ {
+  "k": "Etkisiz tür (inertSpecie)",
+  "en": "Inert species (inertSpecie)"
+ },
+ {
+  "k": "EulerImplicit (hızlı)",
+  "en": "EulerImplicit (fast)"
+ },
+ {
+  "k": "Faz değişimi modeli",
+  "en": "Phase change model"
+ },
+ {
+  "k": "Faz değişimi, kütle aktarımı ve yüzey gerilimi modelleri bu dosyada; Dosyalar panelinden düzenleyin.",
+  "en": "The phase change, mass transfer and surface tension models are in this file; edit it from the Files panel."
+ },
+ {
+  "k": "Fazlar",
+  "en": "Phases"
+ },
+ {
+  "k": "Genel",
+  "en": "General"
+ },
+ {
+  "k": "Geri sıçrama katsayısı e",
+  "en": "Restitution coefficient e"
+ },
+ {
+  "k": "Geçersiz değer:",
+  "en": "Invalid value:"
+ },
+ {
+  "k": "Geçersiz sözlük yolu",
+  "en": "Invalid dictionary path"
+ },
+ {
+  "k": "Kapalıysa parçacıklar akışı etkilemez (tek yönlü eşleşme).",
+  "en": "When off, particles do not affect the flow (one-way coupling)."
+ },
+ {
+  "k": "Kapalıysa reaksiyon olmaz (yalnızca karışım).",
+  "en": "When off, no reaction takes place (mixing only)."
+ },
+ {
+  "k": "Kavitasyon modeli",
+  "en": "Cavitation model"
+ },
+ {
+  "k": "Kimya",
+  "en": "Chemistry"
+ },
+ {
+  "k": "Kimya çözücüsü",
+  "en": "Chemistry solver"
+ },
+ {
+  "k": "Kütle kesirlerinin toplamı 1 olacak şekilde kalan tür (genellikle N2).",
+  "en": "The remaining species so that the mass fractions sum to 1 (usually N2)."
+ },
+ {
+  "k": "ODE yöntemi",
+  "en": "ODE method"
+ },
+ {
+  "k": "Oluşum entalpisi hf",
+  "en": "Enthalpy of formation hf"
+ },
+ {
+  "k": "Ortalama μ",
+  "en": "Mean μ"
+ },
+ {
+  "k": "PaSR (kısmen karışmış reaktör)",
+  "en": "PaSR (partially stirred reactor)"
+ },
+ {
+  "k": "Parsel sayısı",
+  "en": "Parcel count"
+ },
+ {
+  "k": "Parsel tabanı",
+  "en": "Parcel basis"
+ },
+ {
+  "k": "Parçacık alanı yok:",
+  "en": "No particle field:"
+ },
+ {
+  "k": "Parçacık başlangıç sıcaklığı",
+  "en": "Particle initial temperature"
+ },
+ {
+  "k": "Parçacık bulutu (",
+  "en": "Particle cloud ("
+ },
+ {
+  "k": "Parçacık kuvvetleri",
+  "en": "Particle forces"
+ },
+ {
+  "k": "Parçacık yoğunluğu ρ",
+  "en": "Particle density ρ"
+ },
+ {
+  "k": "Püskürtme:",
+  "en": "Spray:"
+ },
+ {
+  "k": "Reaksiyonlar",
+  "en": "Reactions"
+ },
+ {
+  "k": "Referans hız U∞",
+  "en": "Reference velocity U∞"
+ },
+ {
+  "k": "Referans zaman t∞",
+  "en": "Reference time t∞"
+ },
+ {
+  "k": "Schnerr-Sauer: kabarcık çekirdeği sayısı ve çapı; Kunz/Merkle: deneysel buharlaşma/yoğuşma katsayıları.",
+  "en": "Schnerr-Sauer: bubble nuclei count and diameter; Kunz/Merkle: empirical evaporation/condensation coefficients."
+ },
+ {
+  "k": "Sonsuz hızlı kimya",
+  "en": "Infinitely fast chemistry"
+ },
+ {
+  "k": "Standart sapma σ",
+  "en": "Standard deviation σ"
+ },
+ {
+  "k": "Su 20 °C ≈ 2340 Pa, 60 °C ≈ 19900 Pa.",
+  "en": "Water at 20 °C ≈ 2340 Pa, at 60 °C ≈ 19900 Pa."
+ },
+ {
+  "k": "Sürekli faz",
+  "en": "Continuous phase"
+ },
+ {
+  "k": "Sürekli faz (",
+  "en": "Continuous phase ("
+ },
+ {
+  "k": "Sürtünme katsayısı μ",
+  "en": "Friction coefficient μ"
+ },
+ {
+  "k": "Sıcaklık TSat'ın altına düşen buhar yoğuşur, üstüne çıkan sıvı buharlaşır.",
+  "en": "Vapor condenses when the temperature drops below TSat; liquid evaporates when it rises above it."
+ },
+ {
+  "k": "Sıcaklık üssü β",
+  "en": "Temperature exponent β"
+ },
+ {
+  "k": "Termofizik (karışım)",
+  "en": "Thermophysics (mixture)"
+ },
+ {
+  "k": "Toplam kütle",
+  "en": "Total mass"
+ },
+ {
+  "k": "Türbülans (",
+  "en": "Turbulence ("
+ },
+ {
+  "k": "Türler (",
+  "en": "Species ("
+ },
+ {
+  "k": "Yanma modeli",
+  "en": "Combustion model"
+ },
+ {
+  "k": "Yanma yok",
+  "en": "No combustion"
+ },
+ {
+  "k": "Yerçekimi g",
+  "en": "Gravity g"
+ },
+ {
+  "k": "Yoğuşma katsayısı",
+  "en": "Condensation coefficient"
+ },
+ {
+  "k": "Yoğuşma katsayısı Cc",
+  "en": "Condensation coefficient Cc"
+ },
+ {
+  "k": "constant (sabit katsayılı Lee tipi)",
+  "en": "constant (constant-coefficient Lee type)"
+ },
+ {
+  "k": "coordinates (binary) desteklenmiyor",
+  "en": "coordinates (binary) not supported"
+ },
+ {
+  "k": "coordinates beklenmeyen biçim",
+  "en": "coordinates unexpected format"
+ },
+ {
+  "k": "coordinates için mesh gerekli",
+  "en": "coordinates requires a mesh"
+ },
+ {
+  "k": "değer,",
+  "en": "value,"
+ },
+ {
+  "k": "katsayıları",
+  "en": "coefficients"
+ },
+ {
+  "k": "kaçış (escape)",
+  "en": "escape"
+ },
+ {
+  "k": "kütle (massTotal)",
+  "en": "mass (massTotal)"
+ },
+ {
+  "k": "laminar (doğrudan kimya)",
+  "en": "laminar (direct chemistry)"
+ },
+ {
+  "k": "laminar: kimya hücre değerleriyle doğrudan; EDC/PaSR türbülans–kimya etkileşimi için (RAS/LES gerekir).",
+  "en": "laminar: chemistry directly from cell values; EDC/PaSR are for turbulence–chemistry interaction (requires RAS/LES)."
+ },
+ {
+  "k": "ode (ODE çözücüsü)",
+  "en": "ode (ODE solver)"
+ },
+ {
+  "k": "parçacık bekleniyordu",
+  "en": "particles expected"
+ },
+ {
+  "k": "parçacık)",
+  "en": "particles)"
+ },
+ {
+  "k": "positions (binary) beklenmeyen biçim",
+  "en": "positions (binary) unexpected format"
+ },
+ {
+  "k": "positions okunamadı (",
+  "en": "could not read positions ("
+ },
+ {
+  "k": "reaksiyon — ayrıntılı mekanizmayı Dosyalar panelinden düzenleyin.",
+  "en": "reactions — edit the detailed mechanism from the Files panel."
+ },
+ {
+  "k": "sabit (nParticle)",
+  "en": "fixed (nParticle)"
+ },
+ {
+  "k": "sayı",
+  "en": "number"
+ },
+ {
+  "k": "yapışma (stick)",
+  "en": "stick"
+ },
+ {
+  "k": "Çap",
+  "en": "Diameter"
+ },
+ {
+  "k": "Çekirdek sayısı n",
+  "en": "Nuclei count n"
+ },
+ {
+  "k": "Çekirdek çapı",
+  "en": "Nucleus diameter"
+ },
+ {
+  "k": "Ölçek λ",
+  "en": "Scale λ"
+ },
+ {
+  "k": "Ön üstel çarpan A",
+  "en": "Pre-exponential factor A"
+ },
+ {
+  "k": "İki yönlü eşleşme (parçacık → akış)",
+  "en": "Two-way coupling (particles → flow)"
+ },
+ {
+  "k": "İlk kimyasal zaman adımı",
+  "en": "Initial chemical time step"
+ },
+ {
+  "k": "bağlantının kullanıcısı doğrulanamadı",
+  "en": "could not verify the connection's user"
+ },
+ {
+  "k": "bağlantının sahibi bulunamadı",
+  "en": "could not find the connection's owner"
+ },
+ {
+  "k": "başka bir Windows kullanıcısının bağlantısı",
+  "en": "connection from another Windows user"
+ },
+ {
+  "k": "başka bir kullanıcının bağlantısı",
+  "en": "connection from another user"
+ },
+ {
+  "k": "kullanıcı denetimi başarısız:",
+  "en": "user check failed:"
+ },
+ {
+  "k": "nokta, mesh'te",
+  "en": "points, in the mesh"
+ },
+ {
+  "k": "\" bulunamadı: OpenFOAM ortamı yüklenmedi (bashrc / ön komutlar)\"",
+  "en": "\" not found: OpenFOAM environment not loaded (bashrc / pre-commands)\""
+ },
+ {
+  "k": "# ön komutlar (profil)",
+  "en": "# pre-commands (profile)"
+ },
+ {
+  "k": "' satırı içeremez",
+  "en": "' line cannot be included"
+ },
+ {
+  "k": "' satırı kullanılamaz",
+  "en": "' line cannot be used"
+ },
+ {
+  "k": "(bağlantı)",
+  "en": "(connection)"
+ },
+ {
+  "k": "(mesh hariç)",
+  "en": "(excluding mesh)"
+ },
+ {
+  "k": "(özel dosya)",
+  "en": "(custom file)"
+ },
+ {
+  "k": "/ veya ~/ ile başlayan, boşluksuz, yalnızca harf, rakam ve . _ - + / içeren bir yol yazın",
+  "en": "Enter a path starting with / or ~/, without spaces, containing only letters, digits and . _ - + /"
+ },
+ {
+  "k": ": geçersiz karakter",
+  "en": ": invalid character"
+ },
+ {
+  "k": ": satır sonu / denetim karakteri içeremez",
+  "en": ": cannot contain a line break / control character"
+ },
+ {
+  "k": ": uzak çalıştırma betiği (her gönderimde yeniden yazılır)",
+  "en": ": remote run script (rewritten on every submission)"
+ },
+ {
+  "k": "; myFoam vakaları v2606 için hazırlar.",
+  "en": "; myFoam prepares cases for v2606."
+ },
+ {
+  "k": "> /dev/null 2>&1; else echo \"[myFoam] UYARI: OpenFOAM bashrc bulunamadı: \"",
+  "en": "> /dev/null 2>&1; else echo \"[myFoam] WARNING: OpenFOAM bashrc not found: \""
+ },
+ {
+  "k": "Anahtar dosyası bulunamadı: profildeki yolu denetleyin.",
+  "en": "Key file not found: check the path in the profile."
+ },
+ {
+  "k": "Anahtar kabul edilmedi: anahtar dosyasını ve sunucudaki ~/.ssh/authorized_keys'i denetleyin. myFoam parola sormaz; yalnızca anahtarla (parolasız ya da ssh-agent'a yüklenmiş) giriş yapılır.",
+  "en": "Key not accepted: check the key file and ~/.ssh/authorized_keys on the server. myFoam never asks for a password; it only signs in with a key (passwordless or loaded into ssh-agent)."
+ },
+ {
+  "k": "Arşiv girdisi vaka dışına çıkıyor:",
+  "en": "Archive entry escapes the case:"
+ },
+ {
+  "k": "Bağlantı komutu",
+  "en": "Connection command"
+ },
+ {
+  "k": "Bağlantı komutu başlatılamadı:",
+  "en": "Could not start the connection command:"
+ },
+ {
+  "k": "Bağlantı komutu geçersiz",
+  "en": "Connection command is invalid"
+ },
+ {
+  "k": "Bağlantı komutu çalıştırılamadı.",
+  "en": "Could not run the connection command."
+ },
+ {
+  "k": "Bağlantı komutunda kapanmamış tırnak var",
+  "en": "Connection command has an unclosed quote"
+ },
+ {
+  "k": "Bağlantı kurulamadı",
+  "en": "Could not connect"
+ },
+ {
+  "k": "Bağlantı reddedildi: port yanlış ya da sunucuda SSH çalışmıyor.",
+  "en": "Connection refused: wrong port or SSH is not running on the server."
+ },
+ {
+  "k": "Bağlantı zaman aşımı",
+  "en": "Connection timeout"
+ },
+ {
+  "k": "Bağlantı zaman aşımına uğradı: adres, port, VPN ya da güvenlik duvarı.",
+  "en": "Connection timed out: address, port, VPN or firewall."
+ },
+ {
+  "k": "Betik '",
+  "en": "Script '"
+ },
+ {
+  "k": "Bilinmeyen zamanlayıcı:",
+  "en": "Unknown scheduler:"
+ },
+ {
+  "k": "Bu uzak klasörde çalışan bir myFoam işi var; önce iptal edin ya da bitmesini bekleyin.",
+  "en": "A myFoam job is running in this remote folder; cancel it first or wait for it to finish."
+ },
+ {
+  "k": "Dosyalar uzak makineye aktarılamadı",
+  "en": "Could not transfer files to the remote machine"
+ },
+ {
+  "k": "Ek toplu iş satırları",
+  "en": "Extra batch job lines"
+ },
+ {
+  "k": "Geçersiz",
+  "en": "Invalid"
+ },
+ {
+  "k": "Geçersiz anahtar dosyası yolu",
+  "en": "Invalid key file path"
+ },
+ {
+  "k": "Geçersiz profil adı:",
+  "en": "Invalid profile name:"
+ },
+ {
+  "k": "Geçersiz sunucu:",
+  "en": "Invalid server:"
+ },
+ {
+  "k": "Geçersiz süre:",
+  "en": "Invalid duration:"
+ },
+ {
+  "k": "Geçersiz süreç numarası:",
+  "en": "Invalid process number:"
+ },
+ {
+  "k": "Geçersiz uzak iş numarası:",
+  "en": "Invalid remote job number:"
+ },
+ {
+  "k": "Geçersiz çözücü adı:",
+  "en": "Invalid solver name:"
+ },
+ {
+  "k": "Güvensiz arşiv girdisi reddedildi:",
+  "en": "Unsafe archive entry rejected:"
+ },
+ {
+  "k": "MPI komutu ayrıştırılamadı:",
+  "en": "Could not parse the MPI command:"
+ },
+ {
+  "k": "MPI komutu yalnızca basit sözcükler içerebilir:",
+  "en": "The MPI command may only contain simple words:"
+ },
+ {
+  "k": "OpenFOAM bashrc bulunamadı:",
+  "en": "OpenFOAM bashrc not found:"
+ },
+ {
+  "k": "OpenFOAM bashrc yolu",
+  "en": "OpenFOAM bashrc path"
+ },
+ {
+  "k": "OpenFOAM ortamı",
+  "en": "OpenFOAM environment"
+ },
+ {
+  "k": "OpenFOAM ortamı yüklenmedi (WM_PROJECT_VERSION boş): bashrc yolunu ya da ön komutları (module load …) denetleyin.",
+  "en": "OpenFOAM environment not loaded (WM_PROJECT_VERSION is empty): check the bashrc path or the pre-commands (module load …)."
+ },
+ {
+  "k": "Profil bir nesne olmalı",
+  "en": "Profile must be an object"
+ },
+ {
+  "k": "SS:DD:ss, DD:ss ya da G-SS:DD:ss (ör. 02:00:00)",
+  "en": "HH:MM:SS, MM:SS or D-HH:MM:SS (e.g. 02:00:00)"
+ },
+ {
+  "k": "Sunucu adresi (kullanıcı@sunucu) girilmemiş",
+  "en": "Server address (user@server) is missing"
+ },
+ {
+  "k": "Sunucu adı çözülemedi: adresi (ve gerekiyorsa VPN'i) denetleyin.",
+  "en": "Could not resolve the server name: check the address (and the VPN if needed)."
+ },
+ {
+  "k": "Sunucu anahtarı tanınmıyor ya da değişmiş. İlk bağlantı için profilde 'Yeni sunucu anahtarını kabul et'i açın ya da bir kez terminalden ssh ile bağlanın. Anahtar DEĞİŞTİYSE known_hosts kaydını denetleyin.",
+  "en": "The server key is unknown or has changed. For the first connection, enable 'Accept new server key' in the profile or connect once with ssh from a terminal. If the key HAS CHANGED, check the known_hosts entry."
+ },
+ {
+  "k": "Uzak OpenFOAM sürümü",
+  "en": "Remote OpenFOAM version"
+ },
+ {
+  "k": "Uzak arşiv akışı başlamadı",
+  "en": "Remote archive stream did not start"
+ },
+ {
+  "k": "Uzak arşiv akışı tanınamadı",
+  "en": "Remote archive stream not recognized"
+ },
+ {
+  "k": "Uzak durum okunamadı",
+  "en": "Could not read remote status"
+ },
+ {
+  "k": "Uzak iş kaydı yok:",
+  "en": "No remote job record:"
+ },
+ {
+  "k": "Uzak klasör boş değil ve myFoam tarafından oluşturulmamış; üzerine yazılmaz. Başka bir uzak ad seçin.",
+  "en": "The remote folder is not empty and was not created by myFoam; it will not be overwritten. Choose a different remote name."
+ },
+ {
+  "k": "Uzak klasör hazırlanamadı:",
+  "en": "Could not prepare the remote folder:"
+ },
+ {
+  "k": "Uzak klasör oluşturulamadı (izin / disk).",
+  "en": "Could not create the remote folder (permission / disk)."
+ },
+ {
+  "k": "Uzak klasörde indirilecek sonuç yok",
+  "en": "No results to download in the remote folder"
+ },
+ {
+  "k": "Uzak komut",
+  "en": "Remote command"
+ },
+ {
+  "k": "Uzak komut çalışmadı",
+  "en": "Remote command did not run"
+ },
+ {
+  "k": "Uzak makinede bash yok; myFoam uzak tarafta bash ve tar bekler.",
+  "en": "No bash on the remote machine; myFoam expects bash and tar on the remote side."
+ },
+ {
+  "k": "Uzak makinede tar",
+  "en": "tar on the remote machine"
+ },
+ {
+  "k": "Uzak makinede tar yok: dosya aktarımı için gerekir.",
+  "en": "No tar on the remote machine: required for file transfer."
+ },
+ {
+  "k": "Uzak profil bulunamadı:",
+  "en": "Remote profile not found:"
+ },
+ {
+  "k": "Uzak vaka klasörü bulunamadı (silinmiş olabilir).",
+  "en": "Remote case folder not found (it may have been deleted)."
+ },
+ {
+  "k": "Uzak vaka klasörü bulunamadı:",
+  "en": "Remote case folder not found:"
+ },
+ {
+  "k": "Uzak vaka klasörü yok: önce yükleyin",
+  "en": "No remote case folder: upload first"
+ },
+ {
+  "k": "Uzak yolda klasör değil, bir dosya var.",
+  "en": "The remote path is a file, not a folder."
+ },
+ {
+  "k": "Uzak çalışma",
+  "en": "Remote run"
+ },
+ {
+  "k": "Uzak çalışma klasörü oluşturulamadı ya da yazılamıyor:",
+  "en": "Could not create or write the remote working folder:"
+ },
+ {
+  "k": "Uzak çalıştırma başlatılamadı (süreç numarası alınamadı)",
+  "en": "Could not start the remote run (could not get the process number)"
+ },
+ {
+  "k": "Windows: Ayarlar → Sistem → İsteğe bağlı özellikler → OpenSSH İstemcisi",
+  "en": "Windows: Settings → System → Optional features → OpenSSH Client"
+ },
+ {
+  "k": "Yerelde dosya yerine bağlantı/klasör var:",
+  "en": "A link/folder exists locally instead of a file:"
+ },
+ {
+  "k": "Yerelde klasör yerine başka bir şey var:",
+  "en": "Something other than a folder exists locally:"
+ },
+ {
+  "k": "[uzak] UYARI: sonuçlar yalnızca processor* içinde (reconstructPar çalışmamış); birleştirilmiş zaman yok.",
+  "en": "[remote] WARNING: results are only in processor* (reconstructPar did not run); no reconstructed time."
+ },
+ {
+  "k": "[uzak] atlandı:",
+  "en": "[remote] skipped:"
+ },
+ {
+  "k": "[uzak] indirildi:",
+  "en": "[remote] downloaded:"
+ },
+ {
+  "k": "[uzak] indiriliyor:",
+  "en": "[remote] downloading:"
+ },
+ {
+  "k": "[uzak] yüklendi:",
+  "en": "[remote] uploaded:"
+ },
+ {
+  "k": "arasında olmalı",
+  "en": "must be between"
+ },
+ {
+  "k": "bağlantıyı ve sunucunun yükünü denetleyin",
+  "en": "check the connection and the server load"
+ },
+ {
+  "k": "bilinmeyen hata",
+  "en": "unknown error"
+ },
+ {
+  "k": "bir tamsayı olmalı:",
+  "en": "must be an integer:"
+ },
+ {
+  "k": "boş olamaz",
+  "en": "cannot be empty"
+ },
+ {
+  "k": "bölüm/kuyruk",
+  "en": "partition/queue"
+ },
+ {
+  "k": "dosya (",
+  "en": "files ("
+ },
+ {
+  "k": "dosya,",
+  "en": "files,"
+ },
+ {
+  "k": "echo \"[myFoam] $(date '+%F %T') bitti\"",
+  "en": "echo \"[myFoam] $(date '+%F %T') done\""
+ },
+ {
+  "k": "echo \"[myFoam] $MF_STEP başarısız (çıkış kodu $rc):\"; tail -n 25 \"logs/log.$MF_STEP\"",
+  "en": "echo \"[myFoam] $MF_STEP failed (exit code $rc):\"; tail -n 25 \"logs/log.$MF_STEP\""
+ },
+ {
+  "k": "echo \"[myFoam] HATA: \"",
+  "en": "echo \"[myFoam] ERROR: \""
+ },
+ {
+  "k": "harf/rakamla başlayan, en çok 48 karakter",
+  "en": "starts with a letter or digit, at most 48 characters"
+ },
+ {
+  "k": "işi reddetti",
+  "en": "rejected the job"
+ },
+ {
+  "k": "kullanıcı@sunucu biçiminde yazın (ör. ali@hpc.ornek.edu.tr)",
+  "en": "write it as user@server (e.g. ali@hpc.ornek.edu.tr)"
+ },
+ {
+  "k": "mpirun bulunamadı: paralel çalıştırma için MPI gerekir.",
+  "en": "mpirun not found: MPI is required for parallel runs."
+ },
+ {
+  "k": "qsub bulunamadı: PBS yüklü değil ya da ön komutlarda yüklenmesi gerekiyor.",
+  "en": "qsub not found: PBS is not installed or must be loaded in the pre-commands."
+ },
+ {
+  "k": "qsub çıktısında iş numarası yok",
+  "en": "No job number in qsub output"
+ },
+ {
+  "k": "s içinde yanıt vermedi",
+  "en": "s: no response"
+ },
+ {
+  "k": "sbatch bulunamadı: SLURM yüklü değil ya da ön komutlarda 'module load slurm' gerekiyor.",
+  "en": "sbatch not found: SLURM is not installed or 'module load slurm' is needed in the pre-commands."
+ },
+ {
+  "k": "sbatch çıktısında iş numarası yok",
+  "en": "No job number in sbatch output"
+ },
+ {
+  "k": "simpleFoam PATH'te değil: OpenFOAM ortamı eksik yüklenmiş olabilir.",
+  "en": "simpleFoam is not in PATH: the OpenFOAM environment may be incompletely loaded."
+ },
+ {
+  "k": "ssh istemcisi bulunamadı",
+  "en": "ssh client not found"
+ },
+ {
+  "k": "uzak tarafta bash gerekir",
+  "en": "bash is required on the remote side"
+ },
+ {
+  "k": "uzak vaka klasörü",
+  "en": "remote case folder"
+ },
+ {
+  "k": "uzak yol",
+  "en": "remote path"
+ },
+ {
+  "k": "uzak çalışma klasörü",
+  "en": "remote working folder"
+ },
+ {
+  "k": "çok uzun",
+  "en": "too long"
+ },
+ {
+  "k": "ör. 'mpirun -np {np}', 'srun -n {np}', 'mpirun --oversubscribe -np {np}'",
+  "en": "e.g. 'mpirun -np {np}', 'srun -n {np}', 'mpirun --oversubscribe -np {np}'"
+ },
+ {
+  "k": "İndirilecek geçersiz ad",
+  "en": "Invalid name to download"
+ },
+ {
+  "k": "İndirilen arşiv bozuk ya da yarım",
+  "en": "The downloaded archive is corrupt or incomplete"
+ },
+ {
+  "k": "İndirme tamamlanamadı",
+  "en": "Download could not be completed"
+ },
+ {
+  "k": "(log mesh'ten eski)",
+  "en": "(log is older than the mesh)"
+ },
+ {
+  "k": "2B mesh (empty yamalar)",
+  "en": "2D mesh (empty patches)"
+ },
+ {
+  "k": "Adım sayısı",
+  "en": "Number of steps"
+ },
+ {
+  "k": "Alan dosyası yok.",
+  "en": "No field file."
+ },
+ {
+  "k": "Alan istatistikleri (hücre değerleri)",
+  "en": "Field statistics (cell values)"
+ },
+ {
+  "k": "Ayrıklaştırma şemaları (fvSchemes)",
+  "en": "Discretization schemes (fvSchemes)"
+ },
+ {
+  "k": "Basınç düşümü (giriş → çıkış)",
+  "en": "Pressure drop (inlet → outlet)"
+ },
+ {
+  "k": "Basınç kinematiktir (p/ρ). Pa için raporda yoğunluk ρ girin.",
+  "en": "Pressure is kinematic (p/ρ). Enter the density ρ in the report for Pa."
+ },
+ {
+  "k": "Boyutlar",
+  "en": "Dimensions"
+ },
+ {
+  "k": "Debi dengesi",
+  "en": "Flow rate balance"
+ },
+ {
+  "k": "Dengesizlik",
+  "en": "Imbalance"
+ },
+ {
+  "k": "Ek modeller",
+  "en": "Additional models"
+ },
+ {
+  "k": "Fonksiyon nesneleri",
+  "en": "Function objects"
+ },
+ {
+  "k": "Gevşetme katsayıları",
+  "en": "Relaxation factors"
+ },
+ {
+  "k": "Geçici (transient) çözüm: residual tek başına yakınsama ölçütü değildir.",
+  "en": "Transient solution: the residual alone is not a convergence criterion."
+ },
+ {
+  "k": "Giren debi Q",
+  "en": "Inflow rate Q"
+ },
+ {
+  "k": "Giren kütle debisi",
+  "en": "Inlet mass flow rate"
+ },
+ {
+  "k": "Girişler",
+  "en": "Inlets"
+ },
+ {
+  "k": "Hücre tipleri",
+  "en": "Cell types"
+ },
+ {
+  "k": "Isı üretimi [W]",
+  "en": "Heat generation [W]"
+ },
+ {
+  "k": "Kategori",
+  "en": "Category"
+ },
+ {
+  "k": "Kuvvetler ve katsayılar",
+  "en": "Forces and coefficients"
+ },
+ {
+  "k": "Lineer çözücüler (fvSolution)",
+  "en": "Linear solvers (fvSolution)"
+ },
+ {
+  "k": "Oluşturulma",
+  "en": "Created"
+ },
+ {
+  "k": "OpenFOAM forces/forceCoeffs (viskoz dahil)",
+  "en": "OpenFOAM forces/forceCoeffs (including viscous)"
+ },
+ {
+  "k": "OpenFOAM sürümü",
+  "en": "OpenFOAM version"
+ },
+ {
+  "k": "Paralel ayrıştırma",
+  "en": "Parallel decomposition"
+ },
+ {
+  "k": "Rapor tarihi",
+  "en": "Report date"
+ },
+ {
+  "k": "Referans değerler",
+  "en": "Reference values"
+ },
+ {
+  "k": "Residual geçmişi",
+  "en": "Residual history"
+ },
+ {
+  "k": "Reynolds sayısı Re = UL/ν",
+  "en": "Reynolds number Re = UL/ν"
+ },
+ {
+  "k": "Sayısal şemalar ve çözücü ayarları",
+  "en": "Numerical schemes and solver settings"
+ },
+ {
+  "k": "Seriler",
+  "en": "Series"
+ },
+ {
+  "k": "Seçili görüntü yok.",
+  "en": "No image selected."
+ },
+ {
+  "k": "Son Courant (ort / maks)",
+  "en": "Last Courant (avg / max)"
+ },
+ {
+  "k": "Son zaman",
+  "en": "Final time"
+ },
+ {
+  "k": "Sonuç zamanı yok (yalnızca başlangıç koşulları).",
+  "en": "No result time (initial conditions only)."
+ },
+ {
+  "k": "Taşınım",
+  "en": "Transport"
+ },
+ {
+  "k": "Terim",
+  "en": "Term"
+ },
+ {
+  "k": "Yama ortalamaları",
+  "en": "Patch averages"
+ },
+ {
+  "k": "Yatay eksen: zaman / iterasyon; dikey eksen: başlangıç residual (logaritmik).",
+  "en": "Horizontal axis: time / iteration; vertical axis: initial residual (logarithmic)."
+ },
+ {
+  "k": "Yüz sayısı",
+  "en": "Face count"
+ },
+ {
+  "k": "Yüz tipleri",
+  "en": "Face types"
+ },
+ {
+  "k": "Zaman dizinleri",
+  "en": "Time directories"
+ },
+ {
+  "k": "Zaman ve yazma (controlDict)",
+  "en": "Time and write (controlDict)"
+ },
+ {
+  "k": "başlangıç residual (log)",
+  "en": "initial residual (log)"
+ },
+ {
+  "k": "checkMesh logu yok (Mesh → Kalite → checkMesh).",
+  "en": "No checkMesh log (Mesh → Quality → checkMesh)."
+ },
+ {
+  "k": "debi ağırlıklı",
+  "en": "flow-weighted"
+ },
+ {
+  "k": "duvar saati",
+  "en": "wall clock"
+ },
+ {
+  "k": "düşük-Re için sınırda",
+  "en": "borderline for low-Re"
+ },
+ {
+  "k": "düşük-Re için yüksek",
+  "en": "high for low-Re"
+ },
+ {
+  "k": "düşüş [dekad]",
+  "en": "drop [decades]"
+ },
+ {
+  "k": "hayır",
+  "en": "no"
+ },
+ {
+  "k": "iç alan",
+  "en": "internal field"
+ },
+ {
+  "k": "katsayı",
+  "en": "coefficient"
+ },
+ {
+  "k": "kinematik (p/ρ)",
+  "en": "kinematic (p/ρ)"
+ },
+ {
+  "k": "log bölgesi (30–300)",
+  "en": "log region (30–300)"
+ },
+ {
+  "k": "log-law duvar fonksiyonu için düşük",
+  "en": "low for log-law wall function"
+ },
+ {
+  "k": "maks Co",
+  "en": "max Co"
+ },
+ {
+  "k": "maks en-boy oranı",
+  "en": "max aspect ratio"
+ },
+ {
+  "k": "maks non-ortogonallik",
+  "en": "max non-orthogonality"
+ },
+ {
+  "k": "myFoam sürümü",
+  "en": "myFoam version"
+ },
+ {
+  "k": "m²/s² (kinematik)",
+  "en": "m²/s² (kinematic)"
+ },
+ {
+  "k": "ort.",
+  "en": "avg."
+ },
+ {
+  "k": "ort. non-ortogonallik",
+  "en": "avg. non-orthogonality"
+ },
+ {
+  "k": "p ort.",
+  "en": "p avg."
+ },
+ {
+  "k": "p_t ort.",
+  "en": "p_t avg."
+ },
+ {
+  "k": "sağlandı",
+  "en": "met"
+ },
+ {
+  "k": "son pencere ort.",
+  "en": "last-window avg."
+ },
+ {
+  "k": "tampon bölge (5–30)",
+  "en": "buffer layer (5–30)"
+ },
+ {
+  "k": "y+ (duvarlar)",
+  "en": "y+ (walls)"
+ },
+ {
+  "k": "y+ min – maks",
+  "en": "y+ min – max"
+ },
+ {
+  "k": "y+ ort.",
+  "en": "y+ avg."
+ },
+ {
+  "k": "y+≈1: viskoz alt tabaka çözülüyor",
+  "en": "y+≈1: viscous sublayer is resolved"
+ },
+ {
+  "k": "|U| ort. [m/s]",
+  "en": "|U| avg. [m/s]"
+ },
+ {
+  "k": "Çok bölgeli (CHT)",
+  "en": "Multi-region (CHT)"
+ },
+ {
+  "k": "Çözücü logu yok — vaka henüz çalıştırılmamış.",
+  "en": "No solver log — the case has not been run yet."
+ },
+ {
+  "k": "Çözüm süresi",
+  "en": "Solution time"
+ },
+ {
+  "k": "Çıkan debi Q",
+  "en": "Outflow rate Q"
+ },
+ {
+  "k": "Çıkışlar",
+  "en": "Outlets"
+ },
+ {
+  "k": "Ön koşul / yumuşatıcı",
+  "en": "Preconditioner / smoother"
+ },
+ {
+  "k": "Özellik dosyası bulunamadı.",
+  "en": "Properties file not found."
+ },
+ {
+  "k": "İzlenen büyüklükler oturdu.",
+  "en": "Monitored quantities have settled."
+ },
+ {
+  "k": "İçindekiler",
+  "en": "Contents"
+ },
+ {
+  "k": "Şema",
+  "en": "Scheme"
+ },
+ {
+  "k": "Δy₁ ort. [m]",
+  "en": "Δy₁ avg. [m]"
+ },
+ {
+  "k": "Anlık görüntü bozuk (manifest okunamadı):",
+  "en": "Snapshot is corrupt (could not read manifest):"
+ },
+ {
+  "k": "Anlık görüntü bulunamadı:",
+  "en": "Snapshot not found:"
+ },
+ {
+  "k": "Bu klasör bir OpenFOAM vakası değil (system/ yok)",
+  "en": "This folder is not an OpenFOAM case (no system/)"
+ },
+ {
+  "k": "Case history: snapshots of a case's set-up (Geçmiş panel).\n\nA snapshot is a copy of the set-up files of a case at one moment:\n  system/, constant/ (without polyMesh, triSurface and extendedFeatureEdgeMesh unless include_mesh),\n  0/ and 0.orig/ (without mesh-generated info fields such as cellLevel unless include_mesh) and .myfoam/*.json.\nIt lives in <case>/.myfoam/snapshots/<YYYYmmdd-HHMMSS-mmm>_<slug>/ as files/<rel> + manifest.json\n(label, time, reason, auto, files: {rel: {sha1, size}}). Files identical to the previous snapshot are hard links\n(no extra disk space); snapshots are never written after creation, restore always copies out of them.\n\n  create()   labelled snapshot            auto()     before a risky operation (debounced, never raises)\n  listing()  newest first (+ differences to the current state)\n  diff() / file_diff()   snapshot vs current or snapshot vs snapshot (per file + unified text diff)\n  restore()  all files or some files; first takes an automatic snapshot of the current state\n  delete() / update() / prune()   automatic snapshots beyond the last KEEP_AUTO are removed (pinned ones stay)\n\nPlain module: standard library only, no dependency on the server.",
+  "en": "Case history: snapshots of a case's set-up (History panel).\n\nA snapshot is a copy of the set-up files of a case at one moment:\n  system/, constant/ (without polyMesh, triSurface and extendedFeatureEdgeMesh unless include_mesh),\n  0/ and 0.orig/ (without mesh-generated info fields such as cellLevel unless include_mesh) and .myfoam/*.json.\nIt lives in <case>/.myfoam/snapshots/<YYYYmmdd-HHMMSS-mmm>_<slug>/ as files/<rel> + manifest.json\n(label, time, reason, auto, files: {rel: {sha1, size}}). Files identical to the previous snapshot are hard links\n(no extra disk space); snapshots are never written after creation, restore always copies out of them.\n\n  create()   labelled snapshot            auto()     before a risky operation (debounced, never raises)\n  listing()  newest first (+ differences to the current state)\n  diff() / file_diff()   snapshot vs current or snapshot vs snapshot (per file + unified text diff)\n  restore()  all files or some files; first takes an automatic snapshot of the current state\n  delete() / update() / prune()   automatic snapshots beyond the last KEEP_AUTO are removed (pinned ones stay)\n\nPlain module: standard library only, no dependency on the server."
+ },
+ {
+  "k": "Dosya iki tarafta da yok:",
+  "en": "File is missing on both sides:"
+ },
+ {
+  "k": "Geri alma öncesi",
+  "en": "Before undo"
+ },
+ {
+  "k": "Geri yükleme öncesi",
+  "en": "Before restore"
+ },
+ {
+  "k": "Geri yüklenecek dosya seçilmedi",
+  "en": "No files selected to restore"
+ },
+ {
+  "k": "Geçersiz anlık görüntü kimliği:",
+  "en": "Invalid snapshot ID:"
+ },
+ {
+  "k": "Karşılaştırma için en az bir anlık görüntü seçin",
+  "en": "Select at least one snapshot to compare"
+ },
+ {
+  "k": "Mesh bu anlık görüntüden sonra değişti (",
+  "en": "The mesh changed after this snapshot ("
+ },
+ {
+  "k": "Vaka zaten bu anlık görüntüyle aynı; değişiklik yapılmadı.",
+  "en": "The case is already identical to this snapshot; nothing changed."
+ },
+ {
+  "k": "Yalnızca .myfoam/*.json geri yüklenebilir",
+  "en": "Only .myfoam/*.json can be restored"
+ },
+ {
+  "k": "[snapshots] otomatik anlık görüntü alınamadı:",
+  "en": "[snapshots] could not take an automatic snapshot:"
+ },
+ {
+  "k": "hücre); geri yüklenen nonuniform alanlar yeni mesh ile uyumsuz olabilir.",
+  "en": "cells); restored nonuniform fields may be incompatible with the new mesh."
+ },
+ {
+  "k": "çok büyük",
+  "en": "too large"
+ },
+ {
+  "k": "Şimdiki durum",
+  "en": "Current state"
+ },
+ {
+  "k": "Bilinmeyen başlangıç vakası:",
+  "en": "Unknown starter case:"
+ },
+ {
+  "k": "başlangıç vakası iki kez kaydedildi:",
+  "en": "starter case registered twice:"
+ },
+ {
+  "k": "(kanat çapı ile). Rotor hücreleri 'rotor' cellZone'unda katı cisim olarak döner (constant/dynamicMeshDict: solidBody, rotatingMotion); rotor ile tank arasındaki AMI1/AMI2 yamaları cyclicAMI kayan arayüzüdür. Mesh",
+  "en": "(based on the blade diameter). The rotor cells rotate as a rigid body in the 'rotor' cellZone (constant/dynamicMeshDict: solidBody, rotatingMotion); the AMI1/AMI2 patches between the rotor and the tank form a cyclicAMI sliding interface. Mesh"
+ },
+ {
+  "k": ", indirgenmiş hız U_r =",
+  "en": ", reduced velocity U_r ="
+ },
+ {
+  "k": ", kütle oranı m* =",
+  "en": ", mass ratio m* ="
+ },
+ {
+  "k": "0 = sönümsüz; 0 … 2",
+  "en": "0 = undamped; 0 … 2"
+ },
+ {
+  "k": "2B karıştırma tankı:",
+  "en": "2D stirred tank:"
+ },
+ {
+  "k": "2B karıştırma tankı: kanatlı rotor bölgesi katı cisim olarak döner, tankla arasındaki dairesel cyclicAMI arayüzünde kayar. Dönen makineler (pompa, fan, karıştırıcı) için temel kurgu.",
+  "en": "2D stirred tank: the bladed rotor region rotates as a rigid body and slides on the circular cyclicAMI interface between it and the tank. Basic setup for rotating machinery (pump, fan, mixer)."
+ },
+ {
+  "k": ": sayı bekleniyordu, '",
+  "en": ": expected a number, '"
+ },
+ {
+  "k": "Arka plan yarı yüksekliği 0.5 m; en çok 0.3 m",
+  "en": "Background half-height 0.5 m; at most 0.3 m"
+ },
+ {
+  "k": "Benzetim süresi",
+  "en": "Simulation time"
+ },
+ {
+  "k": "Benzetim süresi (tur)",
+  "en": "Simulation time (revolutions)"
+ },
+ {
+  "k": "Bindirmeli (overset/chimera) mesh: silindiri saran halka mesh'i ('movingZone', zoneID = 1) arka plan kanal mesh'inin (zoneID = 0) üzerinde katı cisim olarak hareket eder: y =",
+  "en": "Overset (chimera) mesh: the ring mesh around the cylinder ('movingZone', zoneID = 1) moves as a rigid body over the background channel mesh (zoneID = 0): y ="
+ },
+ {
+  "k": "Bindirmeli mesh (overset) — hareketli silindir",
+  "en": "Overset mesh — moving cylinder"
+ },
+ {
+  "k": "En çok 0.08 m (silindir yarıçapı 0.05 m)",
+  "en": "At most 0.08 m (cylinder radius 0.05 m)"
+ },
+ {
+  "k": "Giriş hızı",
+  "en": "Inlet velocity"
+ },
+ {
+  "k": "Hareketli mesh",
+  "en": "Moving mesh"
+ },
+ {
+  "k": "Hz (yay katılığı",
+  "en": "Hz (spring stiffness"
+ },
+ {
+  "k": "Hz. İkisi yakınsa (U_r ≈ 5–7) kilitlenme ve büyük genlik beklenir. Başlangıçta küçük bir itki (",
+  "en": "Hz. If the two are close (U_r ≈ 5–7), lock-in and large amplitude are expected. A small initial kick ("
+ },
+ {
+  "k": "Kanal akışında akışa dik salınan silindir. Silindir yüzeyinin hareketi verilir, iç mesh noktaları displacementLaplacian ile yeniden dağıtılır (yapı–akış etkileşimi ve kilitlenme için temel kurgu).",
+  "en": "Cylinder oscillating transverse to the flow in a channel. The cylinder surface motion is prescribed and the interior mesh points are redistributed with displacementLaplacian (basic setup for fluid–structure interaction and lock-in)."
+ },
+ {
+  "k": "Kanal akışında silindir (D =",
+  "en": "Cylinder in channel flow (D ="
+ },
+ {
+  "k": "Kanal akışında yaya bağlı silindir (D =",
+  "en": "Spring-mounted cylinder in channel flow (D ="
+ },
+ {
+  "k": "Kanat sayısı",
+  "en": "Number of blades"
+ },
+ {
+  "k": "Karıştırıcı — kayan mesh (AMI)",
+  "en": "Stirrer — sliding mesh (AMI)"
+ },
+ {
+  "k": "Kinematik viskozite",
+  "en": "Kinematic viscosity"
+ },
+ {
+  "k": "Kütle oranı",
+  "en": "Mass ratio"
+ },
+ {
+  "k": "Kütle oranı m*",
+  "en": "Mass ratio m*"
+ },
+ {
+  "k": "N/m; ρ = 1 kg/m³ ve",
+  "en": "N/m; for a 2D slice with ρ = 1 kg/m³ and"
+ },
+ {
+  "k": "Rotorun döneceği tur sayısı",
+  "en": "Number of revolutions the rotor turns"
+ },
+ {
+  "k": "Salınan silindir — mesh deformasyonu",
+  "en": "Oscillating cylinder — mesh deformation"
+ },
+ {
+  "k": "Salınım frekansı",
+  "en": "Oscillation frequency"
+ },
+ {
+  "k": "Salınım genliği",
+  "en": "Oscillation amplitude"
+ },
+ {
+  "k": "Serbest silindirin girdap kopma frekansı (St ≈ 0.2) yaklaşık",
+  "en": "Vortex shedding frequency of the free cylinder (St ≈ 0.2) about"
+ },
+ {
+  "k": "Silindiri saran ayrı bir mesh, arka plan kanal mesh'inin üzerinde katı cisim olarak hareket eder; mesh bozulmadan büyük genlikli hareket mümkündür (overPimpleDyMFoam).",
+  "en": "A separate mesh around the cylinder moves as a rigid body over the background channel mesh; large-amplitude motion is possible without mesh distortion (overPimpleDyMFoam)."
+ },
+ {
+  "k": "Su ≈ 1e-06, hava ≈ 1.5e-05",
+  "en": "Water ≈ 1e-06, air ≈ 1.5e-05"
+ },
+ {
+  "k": "Sönüm oranı",
+  "en": "Damping ratio"
+ },
+ {
+  "k": "Sönüm oranı ζ",
+  "en": "Damping ratio ζ"
+ },
+ {
+  "k": "Tank perdesi sayısı",
+  "en": "Number of tank baffles"
+ },
+ {
+  "k": "Tank perdesi sayısı 0, 2, 4, 6 ya da 8 olmalı",
+  "en": "Number of tank baffles must be 0, 2, 4, 6 or 8"
+ },
+ {
+  "k": "U_r = U / (f_n·D); f_n yayın doğal frekansı. Kilitlenme U_r ≈ 5–7",
+  "en": "U_r = U / (f_n·D); f_n is the natural frequency of the spring. Lock-in at U_r ≈ 5–7"
+ },
+ {
+  "k": "Yaya bağlı silindir akışa dik yönde serbestçe titreşir; hareket akış kuvvetlerinden 6 serbestlik dereceli katı cisim çözücüsüyle (sixDoFRigidBodyMotion) hesaplanır, mesh cismin çevresinde deforme olur.",
+  "en": "The spring-mounted cylinder vibrates freely transverse to the flow; its motion is computed from the flow forces with the 6-DoF rigid body solver (sixDoFRigidBodyMotion), and the mesh deforms around the body."
+ },
+ {
+  "k": "Yaylı silindir — akış kaynaklı titreşim (6-DoF)",
+  "en": "Spring-mounted cylinder — flow-induced vibration (6-DoF)"
+ },
+ {
+  "k": "aralığında olmalı (verilen",
+  "en": "must be in the range (given"
+ },
+ {
+  "k": "hücre, laminer overPimpleDyMFoam, bitiş",
+  "en": "cells, laminar overPimpleDyMFoam, end time"
+ },
+ {
+  "k": "hücre, laminer pimpleFoam, bitiş",
+  "en": "cells, laminar pimpleFoam, end time"
+ },
+ {
+  "k": "hücre, laminer pimpleFoam; benzetim",
+  "en": "cells, laminar pimpleFoam; simulation"
+ },
+ {
+  "k": "kanatlı rotor",
+  "en": "bladed rotor"
+ },
+ {
+  "k": "m kalınlığındaki 2B dilim için); girdap kopma frekansı (St ≈ 0.2) yaklaşık",
+  "en": "m thickness); vortex shedding frequency (St ≈ 0.2) about"
+ },
+ {
+  "k": "m) akışa dik yönde salınır: y =",
+  "en": "m) oscillating transverse to the flow: y ="
+ },
+ {
+  "k": "m) yalnızca akışa dik (y) yönde serbest; hareketi akış kuvvetlerinden 6 serbestlik dereceli katı cisim denklemiyle (sixDoFRigidBodyMotion) hesaplanır, dönme ve x yönü kısıtlıdır. Re =",
+  "en": "m) is free only in the transverse (y) direction; its motion is computed from the flow forces with the 6-DoF rigid body equation (sixDoFRigidBodyMotion), with rotation and the x direction constrained. Re ="
+ },
+ {
+  "k": "m* = m / (ρ·π·D²/4) — cisim kütlesinin yer değiştirdiği akışkan kütlesine oranı; 0.5 … 1000",
+  "en": "m* = m / (ρ·π·D²/4) — ratio of the body mass to the mass of the displaced fluid; 0.5 … 1000"
+ },
+ {
+  "k": "m/s) simetriyi bozar. Konum ve hız postProcessing/myFoamBody, Cd/Cl postProcessing/myFoamForceCoeffs içine yazılır (Grafikler paneli). Mesh",
+  "en": "m/s) breaks the symmetry. Position and velocity are written to postProcessing/myFoamBody, Cd/Cl to postProcessing/myFoamForceCoeffs (Plots panel). Mesh"
+ },
+ {
+  "k": "myFoam: 2B karıştırıcı —",
+  "en": "myFoam: 2D stirrer —"
+ },
+ {
+  "k": "myFoam: bindirmeli (overset) mesh — arka plan kanal + silindir halkası (movingZone)",
+  "en": "myFoam: overset mesh — background channel + cylinder ring (movingZone)"
+ },
+ {
+  "k": "myFoam: kanalda silindir (O-grid); silindir yamasının noktaları salınır, mesh şekil değiştirir",
+  "en": "myFoam: cylinder in channel (O-grid); the cylinder patch points oscillate, the mesh deforms"
+ },
+ {
+  "k": "myFoam: kanalda yaylı silindir (O-grid); silindir akış kuvvetleriyle y yönünde serbestçe hareket eder, mesh çevresinde şekil değiştirir",
+  "en": "myFoam: spring-mounted cylinder in channel (O-grid); the cylinder moves freely in the y direction under the flow forces, the mesh deforms around it"
+ },
+ {
+  "k": "rad/s) ile döner; kanat ucu hızı",
+  "en": "rad/s); blade tip speed"
+ },
+ {
+  "k": "s, her turda 12 kayıt. Sonuçlar'da zaman kaydırıcısı dönen mesh'i gösterir. Devir hızı ve dönme ekseni Fizik → Hareketli mesh bölümünden değiştirilebilir.",
+  "en": "s, 12 outputs per revolution. In Results, the time slider shows the rotating mesh. The rotation speed and axis can be changed under Physics → Moving mesh."
+ },
+ {
+  "k": "s. Adımlar: blockMesh → setFields (zoneID) → çözücü. Sonuçlar'da 'cellTypes' alanı hesaplanan (0), aktarılan (1) ve delik (2) hücreleri gösterir.",
+  "en": "s. Steps: blockMesh → setFields (zoneID) → solver. In Results, the 'cellTypes' field shows calculated (0), interpolated (1) and hole (2) cells."
+ },
+ {
+  "k": "s. Genlik, silindir ile O-grid sınırı arasındaki 0.1 m'lik halkanın yarısını geçmemeli; daha büyük hareket için bindirmeli (overset) başlangıç vakasını kullanın.",
+  "en": "s. The amplitude must not exceed half of the 0.1 m ring between the cylinder and the O-grid boundary; for larger motion, use the overset starter case."
+ },
+ {
+  "k": "tank perdesi; rotor cellZone + cyclicAMI kayan arayüz",
+  "en": "tank baffles; rotor cellZone + cyclicAMI sliding interface"
+ }
+]

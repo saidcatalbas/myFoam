@@ -1,0 +1,1322 @@
+[
+ {
+  "k": "Nesne yaz",
+  "en": "Write object"
+ },
+ {
+  "k": "Nokta interpolasyonlu Gauss",
+  "en": "Gauss with point interpolation"
+ },
+ {
+  "k": "Nokta komşulu en küçük kareler",
+  "en": "Least squares with point neighbors"
+ },
+ {
+  "k": "Normal bileşen sabit, teğetsel kaymalı.",
+  "en": "Normal component fixed, tangential slip."
+ },
+ {
+  "k": "Normal değer",
+  "en": "Normal value"
+ },
+ {
+  "k": "Normal hız (giriş için negatif)",
+  "en": "Normal velocity (negative for inlet)"
+ },
+ {
+  "k": "Normal hız girişi",
+  "en": "Normal velocity inlet"
+ },
+ {
+  "k": "Orta nokta",
+  "en": "Midpoint"
+ },
+ {
+  "k": "Ortalama değer",
+  "en": "Average value"
+ },
+ {
+  "k": "Ortalamayı koru",
+  "en": "Preserve mean"
+ },
+ {
+  "k": "Ortogonal olmayan düzeltmeli",
+  "en": "With non-orthogonal correction"
+ },
+ {
+  "k": "Ortogonal olmayan düzeltmeli (mesh iyi ise, <70°)",
+  "en": "With non-orthogonal correction (if the mesh is good, <70°)"
+ },
+ {
+  "k": "Otomatik dengeli bölme (önerilen, ayar gerektirmez)",
+  "en": "Automatic balanced decomposition (recommended, no tuning required)"
+ },
+ {
+  "k": "Paralel ayrıştırma sınırı (otomatik).",
+  "en": "Parallel decomposition boundary (automatic)."
+ },
+ {
+  "k": "Paralel sonuçları birleştirir.",
+  "en": "Reconstructs the parallel results."
+ },
+ {
+  "k": "Periyodik (yama tipi cyclic).",
+  "en": "Periodic (patch type cyclic)."
+ },
+ {
+  "k": "Periyodik AMI / kayan arayüz",
+  "en": "Periodic AMI / sliding interface"
+ },
+ {
+  "k": "Potansiyel akış; başlangıç alanı üretmek için idealdir (-writep -writephi).",
+  "en": "Potential flow; ideal for generating an initial field (-writep -writephi)."
+ },
+ {
+  "k": "Potansiyel akışla başlangıç hız/basınç alanı oluşturur.",
+  "en": "Creates an initial velocity/pressure field using potential flow."
+ },
+ {
+  "k": "Prob noktaları",
+  "en": "Probe points"
+ },
+ {
+  "k": "Pürüzlü duvar fonksiyonu.",
+  "en": "Rough wall function."
+ },
+ {
+  "k": "Pürüzlülük yüksekliği [m]",
+  "en": "Roughness height [m]"
+ },
+ {
+  "k": "RNG k-ε. Ayrılma ve girdaplarda iyileştirilmiş.",
+  "en": "RNG k-ε. Improved for separation and vortices."
+ },
+ {
+  "k": "Rastgele dalgalanmalı giriş.",
+  "en": "Inlet with random fluctuations."
+ },
+ {
+  "k": "Realizable k-ε. Dönmeli/ayrılmalı akışta k-ε'dan iyi.",
+  "en": "Realizable k-ε. Better than k-ε for rotating/separated flow."
+ },
+ {
+  "k": "Referans alan [m²]",
+  "en": "Reference area [m²]"
+ },
+ {
+  "k": "Referans değer",
+  "en": "Reference value"
+ },
+ {
+  "k": "Referans hücre",
+  "en": "Reference cell"
+ },
+ {
+  "k": "Referans hücre (kapalı alan)",
+  "en": "Reference cell (closed domain)"
+ },
+ {
+  "k": "Referans nokta",
+  "en": "Reference point"
+ },
+ {
+  "k": "Residual alanları yaz",
+  "en": "Write residual fields"
+ },
+ {
+  "k": "SA tabanlı DES (hibrit RANS/LES).",
+  "en": "SA-based DES (hybrid RANS/LES)."
+ },
+ {
+  "k": "SA tabanlı gecikmeli DES.",
+  "en": "SA-based delayed DES."
+ },
+ {
+  "k": "SA tabanlı iyileştirilmiş DDES.",
+  "en": "SA-based improved DDES."
+ },
+ {
+  "k": "SIMPLEC tutarlı",
+  "en": "SIMPLEC consistent"
+ },
+ {
+  "k": "SST tabanlı DDES.",
+  "en": "SST-based DDES."
+ },
+ {
+  "k": "SST tabanlı DES.",
+  "en": "SST-based DES."
+ },
+ {
+  "k": "SST tabanlı IDDES.",
+  "en": "SST-based IDDES."
+ },
+ {
+  "k": "STL etrafında hex-dominant mesh: castellated → snap → katman.",
+  "en": "Hex-dominant mesh around an STL: castellated → snap → layers."
+ },
+ {
+  "k": "STL kenar özelliklerini (.eMesh) çıkarır – snappy'nin keskin kenarları yakalaması için.",
+  "en": "Extracts STL edge features (.eMesh) – so snappy can capture sharp edges."
+ },
+ {
+  "k": "Sabit değer (Dirichlet).",
+  "en": "Fixed value (Dirichlet)."
+ },
+ {
+  "k": "Serbest akış",
+  "en": "Freestream"
+ },
+ {
+  "k": "Serbest akış basıncı",
+  "en": "Freestream pressure"
+ },
+ {
+  "k": "Serbest akış basıncı (freestreamVelocity ile).",
+  "en": "Freestream pressure (with freestreamVelocity)."
+ },
+ {
+  "k": "Serbest akış hızı",
+  "en": "Freestream velocity"
+ },
+ {
+  "k": "Serbest akış sınırı (freestreamPressure ile birlikte).",
+  "en": "Freestream boundary (together with freestreamPressure)."
+ },
+ {
+  "k": "Serbest çıkış (zeroGradient)",
+  "en": "Free outflow (zeroGradient)"
+ },
+ {
+  "k": "Shih kuadratik doğrusal olmayan k-ε.",
+  "en": "Shih quadratic nonlinear k-ε."
+ },
+ {
+  "k": "Son işleme",
+  "en": "Post-processing"
+ },
+ {
+  "k": "Spalding (y+ bağımsız, 1-300)",
+  "en": "Spalding (independent of y+, 1-300)"
+ },
+ {
+  "k": "Spalding sürekli duvar yasası (tüm y+).",
+  "en": "Spalding continuous law of the wall (all y+)."
+ },
+ {
+  "k": "Standart k-ε. Sağlam, yüksek Re, duvar fonksiyonu (y+ 30-300).",
+  "en": "Standard k-ε. Robust, high Re, wall function (y+ 30-300)."
+ },
+ {
+  "k": "Statik basınç (kinematik veya Pa)",
+  "en": "Static pressure (kinematic or Pa)"
+ },
+ {
+  "k": "Statik basınç p",
+  "en": "Static pressure p"
+ },
+ {
+  "k": "Su (sabit yoğunluk)",
+  "en": "Water (constant density)"
+ },
+ {
+  "k": "Su hacim oranı",
+  "en": "Water volume fraction"
+ },
+ {
+  "k": "Sıcaklık [K]",
+  "en": "Temperature [K]"
+ },
+ {
+  "k": "Sıfır normal gradyan (Neumann).",
+  "en": "Zero normal gradient (Neumann)."
+ },
+ {
+  "k": "Sıkıştırılabilir alphat duvar fonksiyonu.",
+  "en": "Compressible alphat wall function."
+ },
+ {
+  "k": "Sıkıştırılabilir, geçici (PIMPLE), ses altı/transonik.",
+  "en": "Compressible, transient (PIMPLE), subsonic/transonic."
+ },
+ {
+  "k": "Sıkıştırılabilir, kararlı, ses altı/transonik (SIMPLE).",
+  "en": "Compressible, steady, subsonic/transonic (SIMPLE)."
+ },
+ {
+  "k": "Sıkıştırılamaz, geçici (PIMPLE: büyük Courant toleransı, LES/URANS).",
+  "en": "Incompressible, transient (PIMPLE: large Courant tolerance, LES/URANS)."
+ },
+ {
+  "k": "Sıkıştırılamaz, geçici, PISO (Co<1 gerekir).",
+  "en": "Incompressible, transient, PISO (requires Co<1)."
+ },
+ {
+  "k": "Sıkıştırılamaz, türbülanslı, kararlı (SIMPLE/SIMPLEC). Dış/iç aerodinamiğin iş atı.",
+  "en": "Incompressible, turbulent, steady (SIMPLE/SIMPLEC). The workhorse of external/internal aerodynamics."
+ },
+ {
+  "k": "Sınır tabaka kalınlığı",
+  "en": "Boundary layer thickness"
+ },
+ {
+  "k": "Sınırlı (kötü mesh)",
+  "en": "Bounded (poor mesh)"
+ },
+ {
+  "k": "Sınırlı 0.5",
+  "en": "Limited 0.5"
+ },
+ {
+  "k": "Sınırlı Euler (sıkıştırılamaz kararlıya yakın)",
+  "en": "Bounded Euler (incompressible, near-steady)"
+ },
+ {
+  "k": "Sınırlı düzeltme 0.5",
+  "en": "Limited correction 0.5"
+ },
+ {
+  "k": "Sınırlı düzeltme – yüksek ortogonalsizlik (70-80°)",
+  "en": "Limited correction – high non-orthogonality (70-80°)"
+ },
+ {
+  "k": "Sınırlı en küçük kareler",
+  "en": "Limited least squares"
+ },
+ {
+  "k": "Sınırlı kübik",
+  "en": "Limited cubic"
+ },
+ {
+  "k": "TVD Minmod (en difüzif TVD)",
+  "en": "TVD Minmod (most diffusive TVD)"
+ },
+ {
+  "k": "TVD, sınırlı merkezi (türbülans için iyi)",
+  "en": "TVD, limited central (good for turbulence)"
+ },
+ {
+  "k": "Tahmini hız",
+  "en": "Estimated velocity"
+ },
+ {
+  "k": "Tahmini hız (türbülans için)",
+  "en": "Estimated velocity (for turbulence)"
+ },
+ {
+  "k": "Tamamen ortogonal varsayım",
+  "en": "Fully orthogonal assumption"
+ },
+ {
+  "k": "Tarama sayısı",
+  "en": "Number of sweeps"
+ },
+ {
+  "k": "Tek denklemli alt-ızgara k modeli.",
+  "en": "One-equation subgrid-scale k model."
+ },
+ {
+  "k": "Tek denklemli; dış aerodinamik (kanat profili) için hızlı.",
+  "en": "One-equation; fast for external aerodynamics (airfoils)."
+ },
+ {
+  "k": "Tek dönen referans çerçevesinde geçici akış.",
+  "en": "Transient flow in a single rotating reference frame."
+ },
+ {
+  "k": "Tek dönen referans çerçevesinde kararlı akış (fan/pompa çarkı).",
+  "en": "Steady flow in a single rotating reference frame (fan/pump impeller)."
+ },
+ {
+  "k": "Temas açısı [°]",
+  "en": "Contact angle [°]"
+ },
+ {
+  "k": "Temas açısı [°] (VOF, boş=yok)",
+  "en": "Contact angle [°] (VOF, empty = none)"
+ },
+ {
+  "k": "Toplam basınç",
+  "en": "Total pressure"
+ },
+ {
+  "k": "Toplam basınç (kinematik veya Pa)",
+  "en": "Total pressure (kinematic or Pa)"
+ },
+ {
+  "k": "Toplam basınç: giriş/atmosfer için. p = p0 - ½|U|² (içeri akışta).",
+  "en": "Total pressure: for inlet/atmosphere. p = p0 - ½|U|² (for inflow)."
+ },
+ {
+  "k": "Toplam sıcaklık",
+  "en": "Total temperature"
+ },
+ {
+  "k": "Toplam sıcaklık girişi.",
+  "en": "Total temperature inlet."
+ },
+ {
+  "k": "Transonik (sıkıştırılabilir)",
+  "en": "Transonic (compressible)"
+ },
+ {
+  "k": "Transonik/süpersonik laminer veya türbülanslı geçici akış.",
+  "en": "Transonic/supersonic laminar or turbulent transient flow."
+ },
+ {
+  "k": "Türbülans alanları",
+  "en": "Turbulence fields"
+ },
+ {
+  "k": "Türbülans kinetik enerji",
+  "en": "Turbulent kinetic energy"
+ },
+ {
+  "k": "Türbülans kinetik enerjisi",
+  "en": "Turbulent kinetic energy"
+ },
+ {
+  "k": "Türbülans uzunluk ölçeği [m]",
+  "en": "Turbulence length scale [m]"
+ },
+ {
+  "k": "Türbülans viskozitesi",
+  "en": "Turbulent viscosity"
+ },
+ {
+  "k": "Türbülans yoğunluğu",
+  "en": "Turbulence intensity"
+ },
+ {
+  "k": "Türbülans yoğunluğu (0.05 = %5)",
+  "en": "Turbulence intensity (0.05 = 5%)"
+ },
+ {
+  "k": "Türbülans ısıl yayınımı",
+  "en": "Turbulent thermal diffusivity"
+ },
+ {
+  "k": "Türbülansı yalnızca son iterasyonda çöz",
+  "en": "Solve turbulence only in the last iteration"
+ },
+ {
+  "k": "Uyumsuz arayüzlü periyodik / kayan mesh.",
+  "en": "Periodic / sliding mesh with non-conformal interface."
+ },
+ {
+  "k": "Uzak alan",
+  "en": "Far field"
+ },
+ {
+  "k": "Uzunluk ölçeği",
+  "en": "Length scale"
+ },
+ {
+  "k": "Uzunluk ölçeği [m]",
+  "en": "Length scale [m]"
+ },
+ {
+  "k": "VOF arayüz sıkıştırma (alpha için)",
+  "en": "VOF interface compression (for alpha)"
+ },
+ {
+  "k": "VOF duvar temas açısı.",
+  "en": "VOF wall contact angle."
+ },
+ {
+  "k": "VOF giriş seviyesi.",
+  "en": "VOF inlet level."
+ },
+ {
+  "k": "VOF: su seviyesine göre değişen debi girişi.",
+  "en": "VOF: flow rate inlet varying with water level."
+ },
+ {
+  "k": "Vektör Gamma",
+  "en": "Vector Gamma"
+ },
+ {
+  "k": "Vektör için limitedLinear (yön korumalı)",
+  "en": "limitedLinear for vectors (direction-preserving)"
+ },
+ {
+  "k": "Vektör vanLeer",
+  "en": "Vector vanLeer"
+ },
+ {
+  "k": "Verilen hız alanında pasif skaler taşınımı.",
+  "en": "Passive scalar transport in a given velocity field."
+ },
+ {
+  "k": "WALE: duvar yakınında doğru asimptotik davranış. Genel LES için önerilir.",
+  "en": "WALE: correct asymptotic behavior near the wall. Recommended for general LES."
+ },
+ {
+  "k": "Walters-Cokljat geçiş modeli.",
+  "en": "Walters-Cokljat transition model."
+ },
+ {
+  "k": "Wilcox k-ω (1998). Serbest akış hassasiyeti yüksek.",
+  "en": "Wilcox k-ω (1998). High freestream sensitivity."
+ },
+ {
+  "k": "Yama değerleri (debi/ortalama)",
+  "en": "Patch values (flow rate/average)"
+ },
+ {
+  "k": "Yamalar (boş=tüm duvarlar)",
+  "en": "Patches (empty = all walls)"
+ },
+ {
+  "k": "Yamanın ortalama değerini sabitler.",
+  "en": "Fixes the patch average value."
+ },
+ {
+  "k": "Yansımasız (akustik) çıkış.",
+  "en": "Non-reflecting (acoustic) outlet."
+ },
+ {
+  "k": "Yarı sınırlı",
+  "en": "Semi-bounded"
+ },
+ {
+  "k": "Yer değiştirme",
+  "en": "Displacement"
+ },
+ {
+  "k": "Yerel zaman adımı (LTS) – kararlıya hızlı yakınsama",
+  "en": "Local time step (LTS) – fast convergence to steady state"
+ },
+ {
+  "k": "Yoğunluk tabanlı, Kurganov-Tadmor merkezi şeması; süpersonik/şoklu akış.",
+  "en": "Density-based, Kurganov-Tadmor central scheme; supersonic/shocked flow."
+ },
+ {
+  "k": "Yoğunluk ρ∞",
+  "en": "Density ρ∞"
+ },
+ {
+  "k": "Yüksek doğruluk (iyi mesh)",
+  "en": "High accuracy (good mesh)"
+ },
+ {
+  "k": "Yüz düzeltmeli",
+  "en": "Face-corrected"
+ },
+ {
+  "k": "Yüz sınırlı (en kısıtlayıcı)",
+  "en": "Face-limited (most restrictive)"
+ },
+ {
+  "k": "Yüzey araçları",
+  "en": "Surface tools"
+ },
+ {
+  "k": "Yüzey çekmesi [Pa]",
+  "en": "Surface traction [Pa]"
+ },
+ {
+  "k": "Yüzeye dik hız [m/s]",
+  "en": "Velocity normal to the surface [m/s]"
+ },
+ {
+  "k": "Yüzeye dik hız; içeri doğru için negatif değer.",
+  "en": "Velocity normal to the surface; use a negative value for inward."
+ },
+ {
+  "k": "Zaman ortalaması",
+  "en": "Time average"
+ },
+ {
+  "k": "Zamana bağlı geri akış değeri",
+  "en": "Time-varying backflow value"
+ },
+ {
+  "k": "Zamana bağlı inletOutlet.",
+  "en": "Time-varying inletOutlet."
+ },
+ {
+  "k": "Zamana bağlı tekdüze değer (Function1: table, sine, square, polynomial...).",
+  "en": "Time-varying uniform value (Function1: table, sine, square, polynomial...)."
+ },
+ {
+  "k": "conditions { ... } sözlüğü",
+  "en": "conditions { ... } dictionary"
+ },
+ {
+  "k": "constant/boundaryData içinden zamana/konuma bağlı eşlenmiş değer.",
+  "en": "Mapped time/position-dependent value from constant/boundaryData."
+ },
+ {
+  "k": "f duvar fonksiyonu.",
+  "en": "f wall function."
+ },
+ {
+  "k": "isoAdvector geometrik VOF ile keskin arayüz.",
+  "en": "Sharp interface with isoAdvector geometric VOF."
+ },
+ {
+  "k": "k girişi türbülans yoğunluğundan.",
+  "en": "k inlet from turbulence intensity."
+ },
+ {
+  "k": "k için duvar fonksiyonu (zeroGradient benzeri).",
+  "en": "Wall function for k (zeroGradient-like)."
+ },
+ {
+  "k": "k tabanlı nut duvar fonksiyonu (y+ 30-300).",
+  "en": "k-based nut wall function (y+ 30-300)."
+ },
+ {
+  "k": "m²/s² veya Pa",
+  "en": "m²/s² or Pa"
+ },
+ {
+  "k": "pMax faktörü",
+  "en": "pMax factor"
+ },
+ {
+  "k": "pMin faktörü",
+  "en": "pMin factor"
+ },
+ {
+  "k": "p_rgh için statik basınç çıkışı.",
+  "en": "Static pressure outlet for p_rgh."
+ },
+ {
+  "k": "p_rgh için toplam basınç.",
+  "en": "Total pressure for p_rgh."
+ },
+ {
+  "k": "rho (sıkıştırılamazda rhoInf)",
+  "en": "rho (rhoInf for incompressible)"
+ },
+ {
+  "k": "v² duvar fonksiyonu.",
+  "en": "v² wall function."
+ },
+ {
+  "k": "Çizgi örnekleme",
+  "en": "Line sampling"
+ },
+ {
+  "k": "Çok fazlı",
+  "en": "Multiphase"
+ },
+ {
+  "k": "Çok seviyeli",
+  "en": "Multilevel"
+ },
+ {
+  "k": "Çok yönlü hücre sınırlı (daha az difüzif)",
+  "en": "Multi-directional cell-limited (less diffusive)"
+ },
+ {
+  "k": "Çözücü bilgisi (residual dosyası)",
+  "en": "Solver info (residual file)"
+ },
+ {
+  "k": "Çıkış değeri",
+  "en": "Outlet value"
+ },
+ {
+  "k": "Çıkışta akış dışarı ise zeroGradient, geri akışta inletValue. Çıkışlar için güvenli seçim.",
+  "en": "zeroGradient if flow is outward at the outlet, inletValue on backflow. A safe choice for outlets."
+ },
+ {
+  "k": "Ölçek uyarlamalı SST (SAS) - geçici hibrit.",
+  "en": "Scale-adaptive SST (SAS) – transient hybrid."
+ },
+ {
+  "k": "Ön işleme",
+  "en": "Pre-processing"
+ },
+ {
+  "k": "Ön koşullayıcı",
+  "en": "Preconditioner"
+ },
+ {
+  "k": "Ön koşullu eşlenik gradyan – yalnızca SİMETRİK matrisler (p, p_rgh, pcorr)",
+  "en": "Preconditioned conjugate gradient – SYMMETRIC matrices only (p, p_rgh, pcorr)"
+ },
+ {
+  "k": "Ön tarama",
+  "en": "Pre-sweeps"
+ },
+ {
+  "k": "Özgül dağılım ω",
+  "en": "Specific dissipation ω"
+ },
+ {
+  "k": "Üst sınır",
+  "en": "Upper bound"
+ },
+ {
+  "k": "İki sıkıştırılamaz, karışmayan faz (VOF, MULES arayüz yakalama).",
+  "en": "Two incompressible, immiscible phases (VOF, MULES interface capturing)."
+ },
+ {
+  "k": "İşlemci sınırı (otomatik)",
+  "en": "Processor boundary (automatic)"
+ },
+ {
+  "k": "ε duvar fonksiyonu.",
+  "en": "ε wall function."
+ },
+ {
+  "k": "ε girişi karışım uzunluğundan (≈0.07·D_h).",
+  "en": "ε inlet from mixing length (≈0.07·D_h)."
+ },
+ {
+  "k": "κ yöntemi",
+  "en": "κ method"
+ },
+ {
+  "k": "ω duvar fonksiyonu (y+ uyumlu karışım).",
+  "en": "ω wall function (y+-blended)."
+ },
+ {
+  "k": "ω girişi karışım uzunluğundan.",
+  "en": "ω inlet from mixing length."
+ },
+ {
+  "k": "// alan düzeltmesi yok",
+  "en": "// no field correction"
+ },
+ {
+  "k": "// kısıt yok",
+  "en": "// no constraint"
+ },
+ {
+  "k": "Ad harfle başlamalı; yalnızca harf/rakam/_",
+  "en": "Name must start with a letter; only letters/digits/_"
+ },
+ {
+  "k": "Bağlanacak kütüphaneler (Make/options LIB_LIBS gibi): -lmeshTools",
+  "en": "Libraries to link (like LIB_LIBS in Make/options): -lmeshTools"
+ },
+ {
+  "k": "Başka bir alandan değer okuma (ör. T'ye bağlı)",
+  "en": "Read a value from another field (e.g., dependent on T)"
+ },
+ {
+  "k": "Bilinmeyen tür",
+  "en": "Unknown type"
+ },
+ {
+  "k": "Denkleme kaynak ekler: eqn (fvMatrix) ve fieldi kullanılabilir. Hacimsel kaynak S için: eqn += S*mesh_.V() değil, eqn.source() -= S*V.",
+  "en": "Adds sources to the equation: eqn (fvMatrix) and fieldi are available. For a volumetric source S: not eqn += S*mesh_.V(), but eqn.source() -= S*V."
+ },
+ {
+  "k": "Denklemi çözmeden önce kısıtlamak için (genellikle boş).",
+  "en": "To constrain the equation before solving (usually empty)."
+ },
+ {
+  "k": "Derleyici seçenekleri (Make/options EXE_INC gibi): -I$(LIB_SRC)/meshTools/lnInclude",
+  "en": "Compiler options (like EXE_INC in Make/options): -I$(LIB_SRC)/meshTools/lnInclude"
+ },
+ {
+  "k": "Hacim ortalamalı basınç",
+  "en": "Volume-averaged pressure"
+ },
+ {
+  "k": "Her adımda maksimum hızı yaz",
+  "en": "Write the maximum velocity at every step"
+ },
+ {
+  "k": "Her execute adımında (varsayılan: her zaman adımı) çalışır.",
+  "en": "Runs at every execute step (default: every time step)."
+ },
+ {
+  "k": "Her yazma zamanında çalışır.",
+  "en": "Runs at every write time."
+ },
+ {
+  "k": "Kodlu koşulu denemek için zaman dizini (0) gerekli — önce 0.orig → 0 kopyalayın.",
+  "en": "A time directory (0) is required to try the coded condition — first copy 0.orig → 0."
+ },
+ {
+  "k": "Merkez etrafında dönen akış (girdap girişi)",
+  "en": "Swirling flow around the center (vortex inlet)"
+ },
+ {
+  "k": "Parabolik giriş profili (kanal/boru)",
+  "en": "Parabolic inlet profile (channel/pipe)"
+ },
+ {
+  "k": "Sabit hacimsel ısı kaynağı (h veya T denklemi)",
+  "en": "Constant volumetric heat source (h or T equation)"
+ },
+ {
+  "k": "Sinüzoidal pulsasyon (skaler, ör. basınç)",
+  "en": "Sinusoidal pulsation (scalar, e.g., pressure)"
+ },
+ {
+  "k": "Sinüzoidal pulsasyon (vektör hız)",
+  "en": "Sinusoidal pulsation (vector velocity)"
+ },
+ {
+  "k": "Sözlük okunduğunda (başta ve değişiklikte) çalışır.",
+  "en": "Runs when the dictionary is read (at start and on change)."
+ },
+ {
+  "k": "Sınıf üyesi değişken bildirimleri (ör. scalar toplam_;).",
+  "en": "Class member variable declarations (e.g., scalar toplam_;)."
+ },
+ {
+  "k": "Yama debisi (phi toplamı)",
+  "en": "Patch flow rate (sum of phi)"
+ },
+ {
+  "k": "Yardımcı fonksiyonlar (sınıf dışında, ad alanı içinde).",
+  "en": "Helper functions (outside the class, inside the namespace)."
+ },
+ {
+  "k": "Yeni alan hesapla ve yaz (ör. |U|²)",
+  "en": "Compute and write a new field (e.g., |U|²)"
+ },
+ {
+  "k": "Zamana bağlı ısı kaynağı",
+  "en": "Time-varying heat source"
+ },
+ {
+  "k": "Zamanla rampa (yumuşak başlangıç)",
+  "en": "Ramp over time (soft start)"
+ },
+ {
+  "k": "codedMixed: taşınım (Robin) koşulu",
+  "en": "codedMixed: convective (Robin) condition"
+ },
+ {
+  "k": "fvOption denemesi için controlDict application gerekli",
+  "en": "controlDict application is required for the fvOption test"
+ },
+ {
+  "k": "kodlu fvOption derlemesi (-dry-run, 1 adım)",
+  "en": "coded fvOption build (-dry-run, 1 step)"
+ },
+ {
+  "k": "updateCoeffs() içinde her adımda çalışır. Değeri operator==(…) ile atayın (codedMixed: refValue(), refGrad(), valueFraction()).",
+  "en": "Runs every step inside updateCoeffs(). Assign the value with operator==(…) (codedMixed: refValue(), refGrad(), valueFraction())."
+ },
+ {
+  "k": "Çalıştırma bittiğinde bir kez çalışır.",
+  "en": "Runs once when the run finishes."
+ },
+ {
+  "k": "Çözümden sonra alanı düzeltmek için (genellikle boş).",
+  "en": "To correct the field after the solution (usually empty)."
+ },
+ {
+  "k": "(çıkış kodu",
+  "en": "(exit code"
+ },
+ {
+  "k": "(≥3 dekad iyi bir işarettir).",
+  "en": "(≥3 decades is a good sign)."
+ },
+ {
+  "k": ", en yüksek residual",
+  "en": ", highest residual"
+ },
+ {
+  "k": "Geçici (transient) çözüm: residual yakınsama ölçütü değildir.",
+  "en": "Transient solution: residuals are not a convergence criterion."
+ },
+ {
+  "k": "Residual hedefleri sağlandı (son değerler hedefin altında).",
+  "en": "Residual targets met (latest values are below the target)."
+ },
+ {
+  "k": "Residual verisi yok.",
+  "en": "No residual data."
+ },
+ {
+  "k": "Residual'lar son aşamada düşmüyor (durağan).",
+  "en": "Residuals are not decreasing in the final stage (stalled)."
+ },
+ {
+  "k": "Yakınsadı: residualControl ölçütleri",
+  "en": "Converged: residualControl criteria met in"
+ },
+ {
+  "k": "Yakınsamadı:",
+  "en": "Not converged:"
+ },
+ {
+  "k": "dekad düştü",
+  "en": "decades"
+ },
+ {
+  "k": "dekad düştü)",
+  "en": "decades)"
+ },
+ {
+  "k": "henüz oturmadı:",
+  "en": "have not settled yet:"
+ },
+ {
+  "k": "hâlâ değişiyor:",
+  "en": "are still changing:"
+ },
+ {
+  "k": "iterasyonda sağlandı.",
+  "en": "iterations."
+ },
+ {
+  "k": "residual'ı",
+  "en": "residual is"
+ },
+ {
+  "k": "residualControl tanımlı değil; residual en çok",
+  "en": "residualControl not defined; residual dropped at most"
+ },
+ {
+  "k": "Çalışıyor —",
+  "en": "Running —"
+ },
+ {
+  "k": "Çözücü ıraksadı veya çöktü",
+  "en": "Solver diverged or crashed"
+ },
+ {
+  "k": "İzlenen büyüklükler",
+  "en": "Monitored quantities"
+ },
+ {
+  "k": "İzlenen büyüklükler oturmuş görünüyor.",
+  "en": "Monitored quantities appear to have settled."
+ },
+ {
+  "k": "— Teşhis panelindeki nedenlere bakın.",
+  "en": "— see the causes in the Diagnostics panel."
+ },
+ {
+  "k": "— yeterli görünmüyor.",
+  "en": "— does not look sufficient."
+ },
+ {
+  "k": "' OpenFOAM'da",
+  "en": "' is in OpenFOAM's"
+ },
+ {
+  "k": "' adında bir proje zaten var.",
+  "en": "' already exists."
+ },
+ {
+  "k": "' dosyası projede yok (yeniden adlandırılmış ya da silinmiş olabilir).",
+  "en": "', is not in the project (it may have been renamed or deleted)."
+ },
+ {
+  "k": "' ne projede ne de $FOAM_SRC lnInclude dizinlerinde var; adı kontrol edin.",
+  "en": "' is in neither the project nor the $FOAM_SRC lnInclude directories; check the name."
+ },
+ {
+  "k": "' sınıfı",
+  "en": "' class is in"
+ },
+ {
+  "k": ".H içinde (",
+  "en": ".H ("
+ },
+ {
+  "k": ".so hiçbir kütüphane dizininde yok.",
+  "en": ".so is not in any library directory."
+ },
+ {
+  "k": ".so içinde.",
+  "en": ".so."
+ },
+ {
+  "k": ": fonksiyon nesnesi (foamNewFunctionObject şablonu)",
+  "en": ": function object (foamNewFunctionObject template)"
+ },
+ {
+  "k": "Ad yalnızca harf, rakam ve _ içerebilir ve harfle başlamalı (ör. parabolicInlet).",
+  "en": "The name may contain only letters, digits and _ and must start with a letter (e.g. parabolicInlet)."
+ },
+ {
+  "k": "Atama sol tarafı değiştirilebilir değil (ör. const referansa atama).",
+  "en": "The left side of the assignment is not modifiable (e.g. assignment to a const reference)."
+ },
+ {
+  "k": "Aynı şey iki kez tanımlanmış (aynı .C iki kez derleniyor ya da başlıkta fonksiyon gövdesi var).",
+  "en": "Defined twice (the same .C is compiled twice or a function body is in a header)."
+ },
+ {
+  "k": "Bağlayıcı (linker) bu sembolün tanımını bulamadı: tanımlayan kütüphane Make/options içinde LIB_LIBS/EXE_LIBS listesinde (-l…) eksik.",
+  "en": "The linker could not find the definition of this symbol: the library that defines it is missing from LIB_LIBS/EXE_LIBS (-l…) in Make/options."
+ },
+ {
+  "k": "Başlık dosyası bulunamadı. Make/options içindeki EXE_INC'te ilgili modülün lnInclude dizini eksik ya da dosya adı yanlış.",
+  "en": "Header file not found. The module's lnInclude directory is missing from EXE_INC in Make/options, or the file name is wrong."
+ },
+ {
+  "k": "Bilinmeyen proje tipi:",
+  "en": "Unknown project type:"
+ },
+ {
+  "k": "Bu çağrıya uyan fonksiyon imzası yok: argüman tipleri/sayısı yanlış ya da const uyuşmazlığı var.",
+  "en": "No function signature matches this call: wrong argument types/count or const mismatch."
+ },
+ {
+  "k": "Derleme başarılı",
+  "en": "Build succeeded"
+ },
+ {
+  "k": "Derleme bitmedi ya da hata ayrıştırılamadı — günlüğe bakın.",
+  "en": "Build did not finish or the error could not be parsed — see the log."
+ },
+ {
+  "k": "Dosya proje dışında",
+  "en": "File is outside the project"
+ },
+ {
+  "k": "Erişim hatası: sınıfın özel/korumalı üyesine dışarıdan erişiliyor.",
+  "en": "Access error: a private/protected class member is accessed from outside."
+ },
+ {
+  "k": "Geçersiz temel/alan tipi",
+  "en": "Invalid base/field type"
+ },
+ {
+  "k": "Make/files içinde listelenen '",
+  "en": "The file listed in Make/files, '"
+ },
+ {
+  "k": "Noktalı virgül eksik (çoğunlukla bir önceki satırın sonunda).",
+  "en": "Missing semicolon (often at the end of the previous line)."
+ },
+ {
+  "k": "Parantez/ifade hatası: eksik ya da fazla parantez, virgül veya operatör.",
+  "en": "Parenthesis/expression error: missing or extra parenthesis, comma or operator."
+ },
+ {
+  "k": "Proje kök dizin dışında:",
+  "en": "Project is outside the root directory:"
+ },
+ {
+  "k": "Proje yok:",
+  "en": "No such project:"
+ },
+ {
+  "k": "Soyut sınıftan nesne oluşturulamaz: tüm saf sanal fonksiyonları (ör. clone, updateCoeffs) uygulamalısınız.",
+  "en": "Cannot create an object of an abstract class: you must implement all pure virtual functions (e.g. clone, updateCoeffs)."
+ },
+ {
+  "k": "Sınıfta böyle bir üye yok. Yazım hatası ya da OpenFOAM sürümleri arasında API değişikliği (ör. lookup → get<T>) olabilir.",
+  "en": "The class has no such member. This may be a typo or an API change between OpenFOAM versions (e.g. lookup → get<T>)."
+ },
+ {
+  "k": "Tip uyuşmazlığı: skaler/vektör/alan tipleri birbirine karıştırılmış olabilir (ör. vector yerine scalar).",
+  "en": "Type mismatch: scalar/vector/field types may be mixed up (e.g. scalar instead of vector)."
+ },
+ {
+  "k": "başarısız:",
+  "en": "failed:"
+ },
+ {
+  "k": "bir şey",
+  "en": "something"
+ },
+ {
+  "k": "const doğruluğu: const bir nesne üzerinde const olmayan fonksiyon çağrılıyor.",
+  "en": "const correctness: a non-const function is called on a const object."
+ },
+ {
+  "k": "kaynak kodu bulunamadı ($FOAM_SOLVERS içinde).",
+  "en": "source code not found (in $FOAM_SOLVERS)."
+ },
+ {
+  "k": "kaynağı bulunamadı.",
+  "en": "source not found."
+ },
+ {
+  "k": "koşulu (foamNewBC şablonu)",
+  "en": "condition (foamNewBC template)"
+ },
+ {
+  "k": "koşulunun kopyası",
+  "en": "condition copy"
+ },
+ {
+  "k": "modülünde (lib",
+  "en": "module (lib"
+ },
+ {
+  "k": "uyarı)",
+  "en": "warnings)"
+ },
+ {
+  "k": "Üretici proje dizinini oluşturmadı.",
+  "en": "The generator did not create the project directory."
+ },
+ {
+  "k": "çıkış kodu (-?\\d+)",
+  "en": "exit code (-?\\d+)"
+ },
+ {
+  "k": "çıkış kodu 0\\b",
+  "en": "exit code 0\\b"
+ },
+ {
+  "k": "$internalField girdilerini somut değere çevir",
+  "en": "Convert $internalField entries to a concrete value"
+ },
+ {
+  "k": "' adlı bir yama var ama",
+  "en": "' patch exists but"
+ },
+ {
+  "k": "' alanı bulunamadı",
+  "en": "' field not found"
+ },
+ {
+  "k": "' alanı için çözücü ayarı yok.",
+  "en": "' field has no solver settings."
+ },
+ {
+  "k": "' alanı yok ya da yüklenmedi. postProcess fonksiyonları için alanlar '-fields (",
+  "en": "' field does not exist or was not loaded. For postProcess functions, fields must be preloaded with '-fields ("
+ },
+ {
+  "k": "' alanında negatif değerler oluşuyor ve OpenFOAM bunları kırpıyor (bounding). Son: min",
+  "en": "' field is producing negative values and OpenFOAM is clipping them (bounding). Latest: min"
+ },
+ {
+  "k": "' alanını şablondan oluştur",
+  "en": "' field from template"
+ },
+ {
+  "k": "' altında).",
+  "en": "')."
+ },
+ {
+  "k": "' bekleniyordu ama yok.",
+  "en": "' was expected but is missing."
+ },
+ {
+  "k": "' bu terim için geçerli değil.",
+  "en": "' is not valid for this term."
+ },
+ {
+  "k": "' denklemi çözülüyordu.",
+  "en": "' equation was being solved."
+ },
+ {
+  "k": "' değerini bekliyor ('",
+  "en": "' in fvSolution (under '"
+ },
+ {
+  "k": "' ekle",
+  "en": "' — add"
+ },
+ {
+  "k": "' eksik. Seçilen çözücü/türbülans modeli bu alanı gerektiriyor.",
+  "en": "' is missing. The selected solver/turbulence model requires this field."
+ },
+ {
+  "k": "' geçerli bir",
+  "en": "' is not a valid"
+ },
+ {
+  "k": "' girdisi bulunamadı",
+  "en": "' entry not found"
+ },
+ {
+  "k": "' için",
+  "en": "' for"
+ },
+ {
+  "k": "' için gevşetme katsayısını 0.5-0.7'ye düşürün",
+  "en": "' — reduce the relaxation factor to 0.5-0.7"
+ },
+ {
+  "k": "' için lib",
+  "en": "': lib"
+ },
+ {
+  "k": "' için lineer çözücü tanımlı değil",
+  "en": "' has no linear solver defined"
+ },
+ {
+  "k": "' kısıt koşulu kullanılmış. Kısıt koşulları (empty, symmetryPlane, wedge, cyclic) mesh yama tipiyle birebir eşleşmeli. 2B durumlarda ön/arka yamaların mesh tipi 'empty' olmalıdır.",
+  "en": "'. Constraint conditions (empty, symmetryPlane, wedge, cyclic) must exactly match the mesh patch type. In 2D cases, the mesh type of the front/back patches must be 'empty'."
+ },
+ {
+  "k": "' nesnesi bulunamadı",
+  "en": "' object not found"
+ },
+ {
+  "k": "' nesnesine erişilmeye çalışıldı ama bellekte yok.",
+  "en": "' object was accessed but is not in memory."
+ },
+ {
+  "k": "' olarak düzelt",
+  "en": "' — fix"
+ },
+ {
+  "k": "' parametresini istiyor. Bu tip için gerekli tüm parametreleri girin.",
+  "en": "'. Enter all parameters required for this type."
+ },
+ {
+  "k": "' residual'ı t=",
+  "en": "' residual at t="
+ },
+ {
+  "k": "' sizin derlediğiniz lib",
+  "en": "' is in your compiled lib"
+ },
+ {
+  "k": "' sınırlandırılıyor (",
+  "en": "' is being bounded ("
+ },
+ {
+  "k": "' tanımlanmalı.",
+  "en": "' must be defined."
+ },
+ {
+  "k": "' terimi için bir şema arıyor fakat system/fvSchemes →",
+  "en": "' but system/fvSchemes →"
+ },
+ {
+  "k": "' tipi bu çözücü/alan için tanınmıyor. Yazım hatası olabilir veya bu tip ilgili kütüphane yüklenmeden kullanılamaz.",
+  "en": "' is not recognized for this solver/field. It may be a typo, or this type cannot be used unless the relevant library is loaded."
+ },
+ {
+  "k": "' tipine çevir (boundary)",
+  "en": "' (boundary)"
+ },
+ {
+  "k": "' yalnızca simetrik matrisler (basınç denklemi) için kullanılabilir. Hız, türbülans ve enerji denklemleri asimetrik matris üretir; bunlar için PBiCGStab, smoothSolver veya GAMG kullanın.",
+  "en": "' can only be used for symmetric matrices (pressure equation). Velocity, turbulence and energy equations produce asymmetric matrices; use PBiCGStab, smoothSolver or GAMG for them."
+ },
+ {
+  "k": "' yaması için sınır koşulu yok",
+  "en": "' patch has no boundary condition"
+ },
+ {
+  "k": "' yamasında (",
+  "en": "' patch ("
+ },
+ {
+  "k": "' yamasındaki sınır koşulu '",
+  "en": "', the boundary condition requires the parameter '"
+ },
+ {
+  "k": "' yamasının mesh tipi '",
+  "en": "' has mesh type '"
+ },
+ {
+  "k": "' çözücüsünü ekle",
+  "en": "' solver — add"
+ },
+ {
+  "k": "', ama",
+  "en": "', but"
+ },
+ {
+  "k": "(dosya:",
+  "en": "(file:"
+ },
+ {
+  "k": ") yüksek. Basınç denklemi yeterince çözülmüyor.",
+  "en": ") is high. The pressure equation is not being solved well enough."
+ },
+ {
+  "k": ")' ile önceden yüklenmelidir; ayrıca seçilen zaman klasöründe dosyanın varlığını kontrol edin (paralel çözümde reconstructPar yapılmamış olabilir).",
+  "en": ")'; also check that the file exists in the selected time directory (reconstructPar may not have been run in a parallel solve)."
+ },
+ {
+  "k": "); logda hata mesajı yok.",
+  "en": "); no error message in the log."
+ },
+ {
+  "k": ", hücre",
+  "en": ", cell"
+ },
+ {
+  "k": ". Başlangıçta birkaç kez normaldir; sürekli oluyorsa türbülans çözümü sağlıksızdır.",
+  "en": ". A few occurrences at the start are normal; if it keeps happening, the turbulence solution is unhealthy."
+ },
+ {
+  "k": ". satıra kadar düzgün bitmiyor. Büyük olasılıkla ';' eksik ya da parantez/süslü parantez dengesiz.",
+  "en": ". It does not end properly. Most likely a ';' is missing or parentheses/braces are unbalanced."
+ },
+ {
+  "k": ". satırda başlıyor ama",
+  "en": ". It starts here, but"
+ },
+ {
+  "k": ".so ekle",
+  "en": ".so — add"
+ },
+ {
+  "k": ".so içinde; kütüphane 'libs' ile yüklenmeden kullanılamaz.",
+  "en": ".so; the library cannot be used unless loaded via 'libs'."
+ },
+ {
+  "k": ".so kütüphanesinde tanımlı, ama controlDict 'libs' listesinde yok; çözücü bu tipi tanımıyor.",
+  "en": ".so, but it is not in the controlDict 'libs' list; the solver does not recognize this type."
+ },
+ {
+  "k": ".so yüklenmemiş",
+  "en": ".so is not loaded"
+ },
+ {
+  "k": "0.orig klasöründen geri yükle",
+  "en": "Restore from the 0.orig folder"
+ },
+ {
+  "k": "0.orig → 0 kopyala (alanları sıfırla)",
+  "en": "Copy 0.orig → 0 (reset fields)"
+ },
+ {
+  "k": "3B görünümde işaretli konuma bakın: bu bölgedeki hücre kalitesini (checkMesh) ve yakındaki sınır koşulunu kontrol edin.",
+  "en": "See the marked location in the 3D view: check the cell quality (checkMesh) in this region and the nearby boundary condition."
+ },
+ {
+  "k": "70° üzeri için: laplacian 'Gauss linear limited corrected 0.5', snGrad 'limited corrected 0.5', nNonOrthogonalCorrectors 1-2 önerilir.",
+  "en": "For above 70°: laplacian 'Gauss linear limited corrected 0.5', snGrad 'limited corrected 0.5' and nNonOrthogonalCorrectors 1-2 are recommended."
+ },
+ {
+  "k": "80° üzeri ortogonalsizlik çözümü kararsız kılar. Mesh'i iyileştirin; olmuyorsa laplacian/snGrad şemalarını 'limited corrected 0.33' yapın ve nNonOrthogonalCorrectors 2-3 kullanın.",
+  "en": "Non-orthogonality above 80° makes the solution unstable. Improve the mesh; if that fails, set the laplacian/snGrad schemes to 'limited corrected 0.33' and use nNonOrthogonalCorrectors 2-3."
+ },
+ {
+  "k": ": '$internalField' makrosu liste (nonuniform) iç alanla kullanılmış",
+  "en": ": '$internalField' macro used with a list (nonuniform) internal field"
+ },
+ {
+  "k": ": alan boyutu mesh ile uyuşmuyor (",
+  "en": ": field size does not match the mesh ("
+ },
+ {
+  "k": ": pRefCell 0; pRefValue 0 ekle",
+  "en": ": add pRefCell 0; pRefValue 0"
+ },
+ {
+  "k": ": value ekle",
+  "en": ": add value"
+ },
+ {
+  "k": "Alanı uniform bir değerle yeniden oluşturun ya da mapFields ile yeni mesh'e aktarın.",
+  "en": "Recreate the field with a uniform value or map it onto the new mesh with mapFields."
+ },
+ {
+  "k": "Ayrıştırma sayısı uyuşmuyor",
+  "en": "Decomposition count mismatch"
+ },
+ {
+  "k": "Basınç referansı gerekli (",
+  "en": "Pressure reference required ("
+ },
+ {
+  "k": "Basınç toleransını küçültün (1e-6..1e-7)",
+  "en": "Reduce the pressure tolerance (1e-6..1e-7)"
+ },
+ {
+  "k": "Başlangıç alanı '",
+  "en": "Initial field '"
+ }
+]

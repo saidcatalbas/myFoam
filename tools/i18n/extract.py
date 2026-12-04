@@ -24,6 +24,7 @@ semalar kontrol fizik baslangic sonuclar grafikler dosyalar derleyici teshis geo
 yukleniyor bekleniyor tamamlandi durduruldu hazir bos tumu hepsi geri ileri uygula kopyala tasi yeniden boyut
 maks ort toplam net disa ice aktar gonder baslat bitir devam temiz otomatik elle varsayilan ozel diger
 proje projeler kutuphane kutuphaneler kod derle sonuc gorunum yok
+kavitasyonlu kaydedilemedi tebrikler denetleniyor giderme
 """.split())
 ASCII_TR = str.maketrans("çğıöşüÇĞİÖŞÜâî", "cgiosuCGIOSUai")
 CODE_LIKE = re.compile(r"^(?:[a-z][\w-]*(?:[.#][\w-]+)+|[\w./\\-]+\.(?:js|py|json|css|html|stl|obj|vtk|vtp|txt|dll|so|exe)|https?://\S+)$")

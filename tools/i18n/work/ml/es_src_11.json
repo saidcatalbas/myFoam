@@ -1,0 +1,1652 @@
+[
+ {
+  "k": "fvSolution içinde {0} sözlüğü yok",
+  "en": "No {0} dictionary in fvSolution",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}: fixedValue için 'value' yok",
+  "en": "{0}/{1}: no 'value' for fixedValue",
+  "pattern": true
+ },
+ {
+  "k": "r={0} > {1}: {2} hücre sayısı {3} önerilir",
+  "en": "r={0} > {1}: {2} cell count of {3} recommended",
+  "pattern": true
+ },
+ {
+  "k": "{0} yazıldı: {1} üçgen, {2}, bölgeler: {3}",
+  "en": "{0} written: {1} triangles, {2}, regions: {3}",
+  "pattern": true
+ },
+ {
+  "k": "Sorgu çözücüsü: {0} · son tarama {1}",
+  "en": "Query solver: {0} · last scan {1}",
+  "pattern": true
+ },
+ {
+  "k": "OpenFOAM katsayı dosyası (t={0}):",
+  "en": "OpenFOAM coefficient file (t={0}):",
+  "pattern": true
+ },
+ {
+  "k": "Arka plan kutusunun ({0}) içinde.",
+  "en": "Inside the background box ({0}).",
+  "pattern": true
+ },
+ {
+  "k": "Sınırlar: ({0}) – ({1})  ·  boyut {2} m",
+  "en": "Bounds: ({0}) – ({1})  ·  size {2} m",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' → symmetry (mesh + alanlar)",
+  "en": "'{0}' → symmetry (mesh + fields)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: duvarda epsilon zeroGradient",
+  "en": "{0}: wall epsilon zeroGradient",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen fonksiyon nesnesi: {0}",
+  "en": "Unknown function object: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} içinde {1} yaması tanımlı değil.",
+  "en": "Patch {1} is not defined in {0}.",
+  "pattern": true
+ },
+ {
+  "k": "{0} fixedValue 0 (basınç çıkışı)",
+  "en": "{0} fixedValue 0 (pressure outlet)",
+  "pattern": true
+ },
+ {
+  "k": "Courant sayısı yüksek (maks {0})",
+  "en": "Courant number is high (max {0})",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}: '{2}' koşulu ama yama tipi '{3}'",
+  "en": "{0}/{1}: '{2}' condition but patch type '{3}'",
+  "pattern": true
+ },
+ {
+  "k": "Çok fazla sonuç yazılacak (~{0})",
+  "en": "Too many results will be written (~{0})",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" kaydet noktası oluşturuldu",
+  "en": "Save point \"{0}\" created",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" yamasının yeni adı ({1} yüz):",
+  "en": "New name for patch \"{0}\" ({1} faces):",
+  "pattern": true
+ },
+ {
+  "k": "{0} işlemci klasörü (zamanlar: {1})",
+  "en": "{0} processor directories (times: {1})",
+  "pattern": true
+ },
+ {
+  "k": "başka sürüm için derlenmiş ({0})",
+  "en": "built for another version ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} kütüphane, {1} uygulama tarandı",
+  "en": "{0} libraries, {1} applications scanned",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] {0}: yeni {1}; tamamlanan {2}",
+  "en": "[myFoam] {0}: new {1}; completed {2}",
+  "pattern": true
+ },
+ {
+  "k": "{0} → zeroGradient (hız girişi)",
+  "en": "{0} → zeroGradient (velocity inlet)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: hız yüzeye neredeyse teğet",
+  "en": "{0}: velocity is almost tangent to the surface",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' alanını şablondan oluştur",
+  "en": "Create '{0}' field from template",
+  "pattern": true
+ },
+ {
+  "k": "Eksik ayrıklaştırma şeması: {0}",
+  "en": "Missing discretization scheme: {0}",
+  "pattern": true
+ },
+ {
+  "k": "decomposePar -force ({0} parça)",
+  "en": "decomposePar -force ({0} parts)",
+  "pattern": true
+ },
+ {
+  "k": "{0} -postProcess (kuvvetler t={1})",
+  "en": "{0} -postProcess (forces t={1})",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] $ {0}\n[myFoam] dizin: {1}",
+  "en": "[myFoam] $ {0}\n[myFoam] directory: {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} olmadan {1} bölgesi çözülemez.",
+  "en": "Region {1} cannot be solved without {0}.",
+  "pattern": true
+ },
+ {
+  "k": "Şemalar '{0}' olarak ayarlandı",
+  "en": "Schemes set to '{0}'",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' sınırlandırılıyor ({1} kez)",
+  "en": "'{0}' is being bounded ({1} times)",
+  "pattern": true
+ },
+ {
+  "k": "Basınç referansı gerekli ({0})",
+  "en": "Pressure reference required ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Son Courant sayısı maks = {0}.",
+  "en": "Final Courant number max = {0}.",
+  "pattern": true
+ },
+ {
+  "k": "Çözücü {0} zamanında çöktü ({1}).",
+  "en": "Solver crashed at time {0} ({1}).",
+  "pattern": true
+ },
+ {
+  "k": "{0}  Δy₁ ort {1} m (min {2} – maks {3})",
+  "en": "{0}  Δy₁ avg {1} m (min {2} – max {3})",
+  "pattern": true
+ },
+ {
+  "k": "(isteğe bağlı, varsayılan {0})",
+  "en": "(optional, default {0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} açık, {1} manifold-dışı kenar",
+  "en": "{0} open, {1} non-manifold edges",
+  "pattern": true
+ },
+ {
+  "k": "Kenar inceltme (features: {0})",
+  "en": "Edge refinement (features: {0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} {1} sözlüğü bekliyor ama yok.",
+  "en": "{0} expects a {1} dictionary but it is missing.",
+  "pattern": true
+ },
+ {
+  "k": "controlDict girdisi eksik: {0}",
+  "en": "controlDict entry missing: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: '{1}' için {2} sınır koşulu yok",
+  "en": "{0}: no {2} boundary condition for '{1}'",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' pozitif bir sayı olmalı",
+  "en": "'{0}' must be a positive number",
+  "pattern": true
+ },
+ {
+  "k": "{0}: hem hız hem basınç sabit",
+  "en": "{0}: both velocity and pressure are fixed",
+  "pattern": true
+ },
+ {
+  "k": "{0}: ne hız ne basınç belirli",
+  "en": "{0}: neither velocity nor pressure is specified",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' için lib{1}.so yüklenmemiş",
+  "en": "'{0}': lib{1}.so is not loaded",
+  "pattern": true
+ },
+ {
+  "k": "Yüksek ortogonalsizlik ({0}°)",
+  "en": "High non-orthogonality ({0}°)",
+  "pattern": true
+ },
+ {
+  "k": "libs listesine lib{0}.so ekle",
+  "en": "Add lib{0}.so to the libs list",
+  "pattern": true
+ },
+ {
+  "k": "{0}: '{1}' için sınır koşulu yok",
+  "en": "{0}: '{1}' has no boundary condition",
+  "pattern": true
+ },
+ {
+  "k": "katman kalınlıkları (1 → {0}){1}",
+  "en": "layer thicknesses (1 → {0}){1}",
+  "pattern": true
+ },
+ {
+  "k": "Bunu mu demek istediniz: {0}?",
+  "en": "Did you mean: {0}?",
+  "pattern": true
+ },
+ {
+  "k": "fvSolution girdisi eksik: {0}",
+  "en": "fvSolution entry missing: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} bir akışkan bölgesi değil",
+  "en": "{0} is not a fluid region",
+  "pattern": true
+ },
+ {
+  "k": "Arayüz: http://localhost:{0}",
+  "en": "UI: http://localhost:{0}",
+  "pattern": true
+ },
+ {
+  "k": "— {0} kataloğunu miras aldı.",
+  "en": "— {0} catalog inherited.",
+  "pattern": true
+ },
+ {
+  "k": "{0}: türbülans yoğunluğu ≈ %{1}",
+  "en": "{0}: turbulence intensity ≈ {1}%",
+  "pattern": true
+ },
+ {
+  "k": "Proje kök dizin dışında: {0}",
+  "en": "Project is outside the root directory: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Yama/BC tip uyumsuzluğu: {0}",
+  "en": "Patch/BC type mismatch: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} parçaya yeniden ayrıştır",
+  "en": "Re-decompose into {0} parts",
+  "pattern": true
+ },
+ {
+  "k": "— en yakın sınır '{0}' ({1} m).",
+  "en": "— nearest boundary '{0}' ({1} m).",
+  "pattern": true
+ },
+ {
+  "k": "önizleme desteklenmiyor: {0}",
+  "en": "preview not supported: {0}",
+  "pattern": true
+ },
+ {
+  "k": "→  y+ ort {0} (min {1} – maks {2})",
+  "en": "→  y+ avg {0} (min {1} – max {2})",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' için lineer çözücü yok",
+  "en": "No linear solver for '{0}'",
+  "pattern": true
+ },
+ {
+  "k": "{0}: mesh'te olmayan yama '{1}'",
+  "en": "{0}: patch '{1}' not in the mesh",
+  "pattern": true
+ },
+ {
+  "k": "Ön kontrol: {0} hata, {1} uyarı",
+  "en": "Pre-flight check: {0} errors, {1} warnings",
+  "pattern": true
+ },
+ {
+  "k": "Kendi kütüphaneleriniz ({0})",
+  "en": "Your own libraries ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Arka plan hücresi h₀ ≈ {0} m",
+  "en": "Background cell h₀ ≈ {0} m",
+  "pattern": true
+ },
+ {
+  "k": "yakınsadı · t={0} (endTime {1})",
+  "en": "converged · t={0} (endTime {1})",
+  "pattern": true
+ },
+ {
+  "k": "Bunu mu demek istediniz: {0}",
+  "en": "Did you mean: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} / {1}: '{2}' parametresi eksik",
+  "en": "{0} / {1}: parameter '{2}' missing",
+  "pattern": true
+ },
+ {
+  "k": "{0}: başlangıç alanı eksik: {1}",
+  "en": "{0}: initial field missing: {1}",
+  "pattern": true
+ },
+ {
+  "k": "Düzenleme uygulanamadı: {0}",
+  "en": "Edit could not be applied: {0}",
+  "pattern": true
+ },
+ {
+  "k": ", en yüksek residual {0} = {1}",
+  "en": ", highest residual {0} = {1}",
+  "pattern": true
+ },
+ {
+  "k": "yüzlerin %{0}'i katmanlandı",
+  "en": "{0}% of faces layered",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' için PCG kullanılamaz",
+  "en": "PCG cannot be used for '{0}'",
+  "pattern": true
+ },
+ {
+  "k": "{0}: başlangıç değeri sıfır",
+  "en": "{0}: initial value is zero",
+  "pattern": true
+ },
+ {
+  "k": "+{0} daha… aramayı daraltın",
+  "en": "+{0} more… narrow the search",
+  "pattern": true
+ },
+ {
+  "k": "Kendi uygulamalarınız ({0})",
+  "en": "Your own applications ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} için yüzey inceltme yok",
+  "en": "No surface refinement for {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen proje tipi: {0}",
+  "en": "Unknown project type: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Kütüphane yüklenemedi: {0}",
+  "en": "Library could not be loaded: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Başlangıç alanı eksik: {0}",
+  "en": "Missing initial field: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Tanınmayan RAS modeli: {0}",
+  "en": "Unrecognized RAS model: {0}",
+  "pattern": true
+ },
+ {
+  "k": "(+{0} başka kodlu girdide)",
+  "en": "(+{0} in other coded entries)",
+  "pattern": true
+ },
+ {
+  "k": "Girişler ({0}) güncellendi",
+  "en": "Inlets ({0}) updated",
+  "pattern": true
+ },
+ {
+  "k": "Tahmini hücre sayısı: ~{0}",
+  "en": "Estimated cell count: ~{0}",
+  "pattern": true
+ },
+ {
+  "k": "Ön kontrol {0} hata buldu:",
+  "en": "Pre-flight check found {0} errors:",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' mesh tipini wall yap",
+  "en": "Set '{0}' mesh type to wall",
+  "pattern": true
+ },
+ {
+  "k": "{0}: bilinmeyen akışkan '{1}'",
+  "en": "{0}: unknown fluid '{1}'",
+  "pattern": true
+ },
+ {
+  "k": "{0} satır · son değerler: {1}",
+  "en": "{0} rows · last values: {1}",
+  "pattern": true
+ },
+ {
+  "k": "Referans değer eksik: {0}",
+  "en": "Reference value missing: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Yönü çevir: uniform ({0})",
+  "en": "Flip direction: uniform ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0}: y+ ≈ {1} tampon bölgede",
+  "en": "{0}: y+ ≈ {1} in the buffer layer",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' geçerli bir {1} değil.",
+  "en": "'{0}' is not a valid {1}.",
+  "pattern": true
+ },
+ {
+  "k": "Yüksek en-boy oranı ({0})",
+  "en": "High aspect ratio ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Kütüphane bulunamadı: {0}",
+  "en": "Library not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Geometri dosyası yok: {0}",
+  "en": "Geometry file missing: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} alt bölge > {1} çekirdek",
+  "en": "{0} subdomains > {1} cores",
+  "pattern": true
+ },
+ {
+  "k": "çekirdek hücre Δs = {0} m",
+  "en": "core cell Δs = {0} m",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} → {2} alan güncellendi",
+  "en": "{0}: {1} → {2} fields updated",
+  "pattern": true
+ },
+ {
+  "k": "{0} gövde seçili (sıra: {1})",
+  "en": "{0} bodies selected (order: {1})",
+  "pattern": true
+ },
+ {
+  "k": "katmanlanan yüz: %{0} ({1}/{2})",
+  "en": "layered faces: {0}% ({1}/{2})",
+  "pattern": true
+ },
+ {
+  "k": "(arka plan hücresi {0} m)",
+  "en": "(background cell {0} m)",
+  "pattern": true
+ },
+ {
+  "k": "{0} satır · son değerler:",
+  "en": "{0} lines · latest values:",
+  "pattern": true
+ },
+ {
+  "k": "{0} ekseninde ayna ({1} → −{2})",
+  "en": "Mirror on {0} axis ({1} → −{2})",
+  "pattern": true
+ },
+ {
+  "k": "Fonksiyon nesneleri ({0})",
+  "en": "Function objects ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Seçim hesaplanamadı: {0}",
+  "en": "Could not compute selection: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Uygulama bulunamadı: {0}",
+  "en": "Application not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: çıkışta {1} fixedValue",
+  "en": "{0}: {1} fixedValue at the outlet",
+  "pattern": true
+ },
+ {
+  "k": "Make/options: -l{0} ekle",
+  "en": "Make/options: add -l{0}",
+  "pattern": true
+ },
+ {
+  "k": "Sembol lib{0}.so içinde.",
+  "en": "Symbol is in lib{0}.so.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' girdisi bulunamadı",
+  "en": "'{0}' entry not found",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' nesnesi bulunamadı",
+  "en": "'{0}' object not found",
+  "pattern": true
+ },
+ {
+  "k": "{0} bir cellSet değil ({1})",
+  "en": "{0} is not a cellSet ({1})",
+  "pattern": true
+ },
+ {
+  "k": "lib{0}.so kaynaktan eski",
+  "en": "lib{0}.so is older than the source",
+  "pattern": true
+ },
+ {
+  "k": "lib{0}.so yüklenmiyor ({1})",
+  "en": "lib{0}.so is not loading ({1})",
+  "pattern": true
+ },
+ {
+  "k": "\"(h|e)\" yerine '{0}' yaz",
+  "en": "Write '{0}' instead of \"(h|e)\"",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}: giriş değeri sıfır",
+  "en": "{0}/{1}: inlet value is zero",
+  "pattern": true
+ },
+ {
+  "k": "Uygunluk uyarıları — {0}",
+  "en": "Plausibility warnings — {0}",
+  "pattern": true
+ },
+ {
+  "k": "libs güncellenemedi: {0}",
+  "en": "Could not update libs: {0}",
+  "pattern": true
+ },
+ {
+  "k": "({0} şablonları geçerli)",
+  "en": "({0} templates apply)",
+  "pattern": true
+ },
+ {
+  "k": "Hücre/yüz kümeleri ({0})",
+  "en": "Cell/face sets ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} (merkez uzaklığı {1} m)",
+  "en": "{0} (center distance {1} m)",
+  "pattern": true
+ },
+ {
+  "k": "· alan {0} m² · sınırda {1}",
+  "en": "· area {0} m² · on boundary {1}",
+  "pattern": true
+ },
+ {
+  "k": "· adaptif Δt (maxCo {0})",
+  "en": "· adaptive Δt (maxCo {0})",
+  "pattern": true
+ },
+ {
+  "k": "Derleme başlatıldı: {0}",
+  "en": "Build started: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Explorer açılamadı: {0}",
+  "en": "Could not open Explorer: {0}",
+  "pattern": true
+ },
+ {
+  "k": "bilinmeyen işlem {0} / {1}",
+  "en": "unknown operation {0} / {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: y+ ≈ {1} — çok yüksek",
+  "en": "{0}: y+ ≈ {1} — too high",
+  "pattern": true
+ },
+ {
+  "k": "{0} kaynağı bulunamadı.",
+  "en": "{0} source not found.",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} koşulunun kopyası",
+  "en": "{0}: {1} condition copy",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' yamasını wall yap",
+  "en": "Make patch '{0}' a wall",
+  "pattern": true
+ },
+ {
+  "k": "'{0}Final' çözücüsü yok",
+  "en": "No '{0}Final' solver",
+  "pattern": true
+ },
+ {
+  "k": "Mesh yamasını '{0}' yap",
+  "en": "Set mesh patch to '{0}'",
+  "pattern": true
+ },
+ {
+  "k": "nu çok büyük ({0} m²/s)",
+  "en": "nu is too large ({0} m²/s)",
+  "pattern": true
+ },
+ {
+  "k": "{0} '{1}' ayarlarını okur.",
+  "en": "{0} reads '{1}' settings.",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}: '{2}' ≠ yama tipi '{3}'",
+  "en": "{0}/{1}: '{2}' ≠ patch type '{3}'",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}: tanınmayan tip '{2}'",
+  "en": "{0}/{1}: unrecognized type '{2}'",
+  "pattern": true
+ },
+ {
+  "k": "{0}: 'bounded' önerilir",
+  "en": "{0}: 'bounded' is recommended",
+  "pattern": true
+ },
+ {
+  "k": "{0} hücre, {1} yüz, {2} nokta",
+  "en": "{0} cells, {1} faces, {2} points",
+  "pattern": true
+ },
+ {
+  "k": "OpenFOAM {0} ortamı {1} ({2})",
+  "en": "OpenFOAM {0} environment {1} ({2})",
+  "pattern": true
+ },
+ {
+  "k": "eklenen hücre: %{0} ({1}/{2})",
+  "en": "added cells: {0}% ({1}/{2})",
+  "pattern": true
+ },
+ {
+  "k": "bilinmeyen primitif {0}",
+  "en": "unknown primitive {0}",
+  "pattern": true
+ },
+ {
+  "k": "· tahmini disk ≈ {0} MB",
+  "en": "· estimated disk ≈ {0} MB",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} yeni, {2} tamamlandı",
+  "en": "{0}: {1} new, {2} completed",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz bölge adı: {0}",
+  "en": "Invalid region name: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: T = {1} K — geçersiz",
+  "en": "{0}: T = {1} K — invalid",
+  "pattern": true
+ },
+ {
+  "k": "{0}: komşu yama '{1}' yok",
+  "en": "{0}: neighbor patch '{1}' is missing",
+  "pattern": true
+ },
+ {
+  "k": "Make/options: {0} ekle",
+  "en": "Make/options: add {0}",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' alanı bulunamadı",
+  "en": "'{0}' field not found",
+  "pattern": true
+ },
+ {
+  "k": "Yüksek çarpıklık ({0})",
+  "en": "High skewness ({0})",
+  "pattern": true
+ },
+ {
+  "k": "yüzey dosyası yok: {0}",
+  "en": "surface file missing: {0}",
+  "pattern": true
+ },
+ {
+  "k": "lib{0}.so yüklenemiyor",
+  "en": "lib{0}.so cannot be loaded",
+  "pattern": true
+ },
+ {
+  "k": "Kenar dosyası yok: {0}",
+  "en": "Edge file missing: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Sözdizimi hatası: {0}/{1}",
+  "en": "Syntax error: {0}/{1}",
+  "pattern": true
+ },
+ {
+  "k": "'{0}': sayı bekleniyor",
+  "en": "'{0}': number expected",
+  "pattern": true
+ },
+ {
+  "k": "myFoam {0} · {1} çekirdek{2}",
+  "en": "myFoam {0} · {1} core{2}",
+  "pattern": true
+ },
+ {
+  "k": "{0} üçgen · bölgeler: {1}",
+  "en": "{0} triangles · regions: {1}",
+  "pattern": true
+ },
+ {
+  "k": "Mesh: {0} hücre, {1} yama{2}",
+  "en": "Mesh: {0} cells, {1} patches{2}",
+  "pattern": true
+ },
+ {
+  "k": "Lineer çözücüler ({0})",
+  "en": "Linear solvers ({0})",
+  "pattern": true
+ },
+ {
+  "k": "bilinmeyen aksiyon {0}",
+  "en": "unknown action {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}  Gerekli alanlar: {1}",
+  "en": "{0}  Required fields: {1}",
+  "pattern": true
+ },
+ {
+  "k": "Kaynak terimleri ({0})",
+  "en": "Source terms ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0}: bölgesiz hücreler",
+  "en": "{0}: unzoned cells",
+  "pattern": true
+ },
+ {
+  "k": "Bölgeler kaydedildi{0}",
+  "en": "Regions saved{0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} hiçbir bölgede yok",
+  "en": "{0} is not in any region",
+  "pattern": true
+ },
+ {
+  "k": "bilinmeyen şablon {0}",
+  "en": "unknown template {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} sınırı → faceZone",
+  "en": "{0} boundary → faceZone",
+  "pattern": true
+ },
+ {
+  "k": "{0}: giriş hızı sıfır",
+  "en": "{0}: inlet velocity is zero",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' çözücüsünü ekle",
+  "en": "Add '{0}' solver",
+  "pattern": true
+ },
+ {
+  "k": "Dosya bulunamadı: {0}",
+  "en": "File not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Alan bulunamadı: {0}/{1}",
+  "en": "Field not found: {0}/{1}",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' alanını oluştur",
+  "en": "Create field '{0}'",
+  "pattern": true
+ },
+ {
+  "k": "Sözdizimi hatası: {0}",
+  "en": "Syntax error: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Ön kontrol: {0} uyarı",
+  "en": "Pre-flight check: {0} warnings",
+  "pattern": true
+ },
+ {
+  "k": "Mesh hazır: {0} hücre",
+  "en": "Mesh ready: {0} cells",
+  "pattern": true
+ },
+ {
+  "k": "Vaka oluşturuldu: {0}",
+  "en": "Case created: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Ek kütüphaneler ({0})",
+  "en": "Additional libraries ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0}: derleme başarılı",
+  "en": "{0}: build succeeded",
+  "pattern": true
+ },
+ {
+  "k": "En yakın yüzeye {0} m{1}{2}",
+  "en": "To the nearest surface {0} m{1}{2}",
+  "pattern": true
+ },
+ {
+  "k": "Çizgi boyunca (t={0})",
+  "en": "Along the line (t={0})",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] silindi: {0}",
+  "en": "[myFoam] deleted: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: duvarda omega '{1}'",
+  "en": "{0}: wall omega '{1}'",
+  "pattern": true
+ },
+ {
+  "k": "{0} ≈ {1} · yazma ≈ {2} kez",
+  "en": "{0} ≈ {1} · writes ≈ {2}",
+  "pattern": true
+ },
+ {
+  "k": "Betik bulunamadı: {0}",
+  "en": "Script not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bölge bulunamadı: {0}",
+  "en": "Region not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Vaka bulunamadı: {0}",
+  "en": "Case not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "yama bulunamadı: {0}",
+  "en": "patch not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Çalışıyor — {0} adım",
+  "en": "Running — {0} steps",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen şema: {0}",
+  "en": "Unknown scheme: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} OpenFOAM uyarısı",
+  "en": "{0} OpenFOAM warnings",
+  "pattern": true
+ },
+ {
+  "k": "bilinmeyen işlem {0}",
+  "en": "unknown operation {0}",
+  "pattern": true
+ },
+ {
+  "k": "Mesh bulunamadı: {0}",
+  "en": "Mesh not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: boyutlar hatalı",
+  "en": "{0}: dimensions are wrong",
+  "pattern": true
+ },
+ {
+  "k": "{0} yama · {1} alan ({2}/)",
+  "en": "{0} patches · {1} fields ({2}/)",
+  "pattern": true
+ },
+ {
+  "k": "Sürümler: {0} (son {1})",
+  "en": "Versions: {0} (last {1})",
+  "pattern": true
+ },
+ {
+  "k": "ortalama {0}/{1} katman",
+  "en": "average {0}/{1} layers",
+  "pattern": true
+ },
+ {
+  "k": "arka plan h₀ = {0} m",
+  "en": "background h₀ = {0} m",
+  "pattern": true
+ },
+ {
+  "k": "{0} yama · alanlar: {1}{2}",
+  "en": "{0} patches · fields: {1}{2}",
+  "pattern": true
+ },
+ {
+  "k": "{0} yama · alanlar: {1}",
+  "en": "{0} patches · fields: {1}",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen uç: {0} {1}",
+  "en": "Unknown endpoint: {0} {1}",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' için {1} ekle ({2})",
+  "en": "'{0}': add {1} ({2})",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' olarak düzelt",
+  "en": "Fix as '{0}'",
+  "pattern": true
+ },
+ {
+  "k": "STL yüklenmedi: {0}",
+  "en": "STL not loaded: {0}",
+  "pattern": true
+ },
+ {
+  "k": "başka girdi: {0} → {1}",
+  "en": "other entry: {0} → {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} dosya yazıldı: {1}",
+  "en": "{0} files written: {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} üst düzey gövde{1}",
+  "en": "{0} top-level bodies{1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} kaydedilsin mi?",
+  "en": "Save {0}?",
+  "pattern": true
+ },
+ {
+  "k": "Çalışma teşhisi {0}",
+  "en": "Run diagnosis {0}",
+  "pattern": true
+ },
+ {
+  "k": "seviye {0}, {1} katman",
+  "en": "level {0}, {1} layers",
+  "pattern": true
+ },
+ {
+  "k": "Eksen noktası = {0}",
+  "en": "Axis point = {0}",
+  "pattern": true
+ },
+ {
+  "k": "Zone'suz hücre: {0}{1}",
+  "en": "Unzoned cells: {0}{1}",
+  "pattern": true
+ },
+ {
+  "k": "· ısı kaynağı {0} W",
+  "en": "· heat source {0} W",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] {0} hazır",
+  "en": "[myFoam] {0} ready",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] HATA: {0}",
+  "en": "[myFoam] ERROR: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} kaynaktan eski",
+  "en": "{0} is older than the source",
+  "pattern": true
+ },
+ {
+  "k": "{0} (seviye {1} → {2} m)",
+  "en": "{0} (level {1} → {2} m)",
+  "pattern": true
+ },
+ {
+  "k": "{0} derleme hatası",
+  "en": "{0} build errors",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1} tipini '{2}' yap",
+  "en": "Set {0}/{1} type to '{2}'",
+  "pattern": true
+ },
+ {
+  "k": "· hacim {0} m³ (%{1})",
+  "en": "· volume {0} m³ (%{1})",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' sayı olmalı",
+  "en": "'{0}' must be a number",
+  "pattern": true
+ },
+ {
+  "k": "Vaka klasörü: {0}",
+  "en": "Case folder: {0}",
+  "pattern": true
+ },
+ {
+  "k": "küme silindi: {0}",
+  "en": "cluster deleted: {0}",
+  "pattern": true
+ },
+ {
+  "k": "({0} dekad düştü)",
+  "en": "({0} decades)",
+  "pattern": true
+ },
+ {
+  "k": "{0} çözücüsü ekle",
+  "en": "Add {0} solver",
+  "pattern": true
+ },
+ {
+  "k": "{0}: okunamadı ({1})",
+  "en": "{0}: could not read ({1})",
+  "pattern": true
+ },
+ {
+  "k": "Maks konumu ({0})",
+  "en": "Max location ({0})",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' oluşturuldu",
+  "en": "'{0}' created",
+  "pattern": true
+ },
+ {
+  "k": "{0}: duvarda U '{1}'",
+  "en": "{0}: wall U '{1}'",
+  "pattern": true
+ },
+ {
+  "k": "{0}: duvarda k = {1}",
+  "en": "{0}: wall k = {1}",
+  "pattern": true
+ },
+ {
+  "k": "lib{0}.so eklendi",
+  "en": "lib{0}.so added",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1} oluşturuldu",
+  "en": "{0}/{1} created",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} bulunamadı",
+  "en": "{0}: {1} not found",
+  "pattern": true
+ },
+ {
+  "k": "(çıkış kodu {0})",
+  "en": "(exit code {0})",
+  "pattern": true
+ },
+ {
+  "k": "Önerilen: {0}  {1};",
+  "en": "Recommended: {0}  {1};",
+  "pattern": true
+ },
+ {
+  "k": "{0} geçersiz yüz",
+  "en": "{0} invalid faces",
+  "pattern": true
+ },
+ {
+  "k": "(okunamadı: {0})",
+  "en": "(could not be read: {0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} sözlüğü ekle",
+  "en": "Add {0} dictionary",
+  "pattern": true
+ },
+ {
+  "k": "varsayılan ({0})",
+  "en": "default ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} zaman · son {1}",
+  "en": "{0} times · last {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} silinsin mi?",
+  "en": "Delete {0}?",
+  "pattern": true
+ },
+ {
+  "k": "(aralık {0} – {1}).",
+  "en": "(range {0} – {1}).",
+  "pattern": true
+ },
+ {
+  "k": "{0} silinsin mi?{1}",
+  "en": "Delete {0}?{1}",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen {0}: {1}",
+  "en": "Unknown {0}: {1}",
+  "pattern": true
+ },
+ {
+  "k": "Min konumu ({0})",
+  "en": "Min location ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Klasör yok: {0}",
+  "en": "Folder not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} başarısız: {1}",
+  "en": "{0} failed: {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: value ekle",
+  "en": "{0}: add value",
+  "pattern": true
+ },
+ {
+  "k": "Eksik şema: {0}",
+  "en": "Missing scheme: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Düzeltildi: {0}",
+  "en": "Fixed: {0}",
+  "pattern": true
+ },
+ {
+  "k": "duvar: {0} maks",
+  "en": "wall: {0} max",
+  "pattern": true
+ },
+ {
+  "k": "ölçülen {0} ({1}–{2})",
+  "en": "measured {0} ({1}–{2})",
+  "pattern": true
+ },
+ {
+  "k": "Durduruldu: {0}",
+  "en": "Stopped: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Tamamlandı: {0}",
+  "en": "Completed: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} yüz seçili:",
+  "en": "{0} faces selected:",
+  "pattern": true
+ },
+ {
+  "k": "{0} oluşturuldu",
+  "en": "{0} created",
+  "pattern": true
+ },
+ {
+  "k": "Sürükleme [{0}]",
+  "en": "Drag [{0}]",
+  "pattern": true
+ },
+ {
+  "k": "{0} yüklendi ({1})",
+  "en": "{0} loaded ({1})",
+  "pattern": true
+ },
+ {
+  "k": "sınırlar {0} – {1}",
+  "en": "bounds {0} – {1}",
+  "pattern": true
+ },
+ {
+  "k": "Başlatıldı: {0}",
+  "en": "Started: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} · {1} uygulama",
+  "en": "{0} · {1} applications",
+  "pattern": true
+ },
+ {
+  "k": "Yamalar (t={0})",
+  "en": "Patches (t={0})",
+  "pattern": true
+ },
+ {
+  "k": "Proje yok: {0}",
+  "en": "No such project: {0}",
+  "pattern": true
+ },
+ {
+  "k": "çıkış kodu {0}",
+  "en": "exit code {0}",
+  "pattern": true
+ },
+ {
+  "k": "Uygulandı: {0}",
+  "en": "Applied: {0}",
+  "pattern": true
+ },
+ {
+  "k": "duvar: {0} min",
+  "en": "wall: {0} min",
+  "pattern": true
+ },
+ {
+  "k": "{0} açık kenar",
+  "en": "{0} open edges",
+  "pattern": true
+ },
+ {
+  "k": "log satırı {0}",
+  "en": "log line {0}",
+  "pattern": true
+ },
+ {
+  "k": "Kaldırma [{0}]",
+  "en": "Lift [{0}]",
+  "pattern": true
+ },
+ {
+  "k": "Geometri ({0})",
+  "en": "Geometry ({0})",
+  "pattern": true
+ },
+ {
+  "k": "hücre {0} @ ({1})",
+  "en": "cell {0} @ ({1})",
+  "pattern": true
+ },
+ {
+  "k": "Tipi '{0}' yap",
+  "en": "Set type to '{0}'",
+  "pattern": true
+ },
+ {
+  "k": "katman {0}: {1} m",
+  "en": "layer {0}: {1} m",
+  "pattern": true
+ },
+ {
+  "k": "C++ kodu — {0}",
+  "en": "C++ code — {0}",
+  "pattern": true
+ },
+ {
+  "k": "· derlendi {0}",
+  "en": "· built {0}",
+  "pattern": true
+ },
+ {
+  "k": "Okunamadı: {0}",
+  "en": "Could not read: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bölge: {0} ({1}).",
+  "en": "Region: {0} ({1}).",
+  "pattern": true
+ },
+ {
+  "k": "({0} otomatik)",
+  "en": "({0} auto)",
+  "pattern": true
+ },
+ {
+  "k": "Seçim '{0}' →",
+  "en": "Selection '{0}' →",
+  "pattern": true
+ },
+ {
+  "k": "kalınlık %{0}",
+  "en": "thickness {0}%",
+  "pattern": true
+ },
+ {
+  "k": "küme yok: {0}",
+  "en": "no set: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}Final ekle",
+  "en": "Add {0}Final",
+  "pattern": true
+ },
+ {
+  "k": "{0} (işlenen)",
+  "en": "{0} (operand)",
+  "pattern": true
+ },
+ {
+  "k": "Dönüştür: {0}",
+  "en": "Transform: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Öteleme = {0}",
+  "en": "Translation = {0}",
+  "pattern": true
+ },
+ {
+  "k": "Geometri: {0}",
+  "en": "Geometry: {0}",
+  "pattern": true
+ },
+ {
+  "k": "İçe aktar {0}",
+  "en": "Import {0}",
+  "pattern": true
+ },
+ {
+  "k": "Alanlar — {0}",
+  "en": "Fields — {0}",
+  "pattern": true
+ },
+ {
+  "k": "'{0}  {1}' ekle",
+  "en": "Add '{0}  {1}'",
+  "pattern": true
+ },
+ {
+  "k": "(dosya: {0})",
+  "en": "(file: {0})",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1} = {2} ekle",
+  "en": "Add {0}/{1} = {2}",
+  "pattern": true
+ },
+ {
+  "k": "{0} (satır {1})",
+  "en": "{0} (line {1})",
+  "pattern": true
+ },
+ {
+  "k": "geometri {0}",
+  "en": "geometry {0}",
+  "pattern": true
+ },
+ {
+  "k": "Ölçülen: {0}{1}",
+  "en": "Measured: {0}{1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} sürüyor…",
+  "en": "{0} in progress…",
+  "pattern": true
+ },
+ {
+  "k": "p ort. [{0}]",
+  "en": "p avg. [{0}]",
+  "pattern": true
+ },
+ {
+  "k": "Dönüştür {0}",
+  "en": "Transform {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} kenarlar",
+  "en": "{0} edges",
+  "pattern": true
+ },
+ {
+  "k": "derlendi {0}",
+  "en": "built {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} gün önce",
+  "en": "{0} days ago",
+  "pattern": true
+ },
+ {
+  "k": "({0} uyarı)",
+  "en": "({0} warnings)",
+  "pattern": true
+ },
+ {
+  "k": ", {0} uyarı",
+  "en": ", {0} warnings",
+  "pattern": true
+ },
+ {
+  "k": "konum ({0})",
+  "en": "location ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Geçmiş: {0}",
+  "en": "History: {0}",
+  "pattern": true
+ },
+ {
+  "k": "maks {0} = {1}",
+  "en": "max {0} = {1}",
+  "pattern": true
+ },
+ {
+  "k": "Seçim ({0})",
+  "en": "Selection ({0})",
+  "pattern": true
+ },
+ {
+  "k": "Görünüm {0}",
+  "en": "View {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} (kendi)",
+  "en": "{0} (own)",
+  "pattern": true
+ },
+ {
+  "k": "{0} eklendi",
+  "en": "{0} added",
+  "pattern": true
+ },
+ {
+  "k": "kaynak: {0}",
+  "en": "source: {0}",
+  "pattern": true
+ },
+ {
+  "k": "({0} dekad)",
+  "en": "({0} decades)",
+  "pattern": true
+ },
+ {
+  "k": ", hedef {0}",
+  "en": ", target {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} dk önce",
+  "en": "{0} min ago",
+  "pattern": true
+ },
+ {
+  "k": "{0} sa önce",
+  "en": "{0} h ago",
+  "pattern": true
+ },
+ {
+  "k": "{0} kaldır",
+  "en": "Remove {0}",
+  "pattern": true
+ },
+ {
+  "k": "yakın: {0}",
+  "en": "near: {0}",
+  "pattern": true
+ },
+ {
+  "k": "· {0} yama",
+  "en": "· {0} patches",
+  "pattern": true
+ },
+ {
+  "k": "{0} değeri",
+  "en": "{0} value",
+  "pattern": true
+ },
+ {
+  "k": "{0} hazır.",
+  "en": "{0} ready.",
+  "pattern": true
+ },
+ {
+  "k": "{0} yüz → {1}",
+  "en": "{0} faces → {1}",
+  "pattern": true
+ },
+ {
+  "k": "atası: {0}",
+  "en": "parent: {0}",
+  "pattern": true
+ },
+ {
+  "k": "süre {0} s",
+  "en": "duration {0} s",
+  "pattern": true
+ },
+ {
+  "k": "hedef {0} {1}",
+  "en": "target {0} {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} bloğu:",
+  "en": "{0} block:",
+  "pattern": true
+ },
+ {
+  "k": "{0} milyon",
+  "en": "{0} million",
+  "pattern": true
+ },
+ {
+  "k": "{0} {1} ekle",
+  "en": "Add {0} {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} hücre",
+  "en": "{0} cells",
+  "pattern": true
+ },
+ {
+  "k": "· ad: {0}",
+  "en": "· name: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} uyarı",
+  "en": "{0} warnings",
+  "pattern": true
+ },
+ {
+  "k": "Yama: {0}",
+  "en": "Patch: {0}",
+  "pattern": true
+ }
+]

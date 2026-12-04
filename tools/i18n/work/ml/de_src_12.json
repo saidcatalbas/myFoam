@@ -1,0 +1,97 @@
+[
+ {
+  "k": "{0} proje",
+  "en": "{0} projects",
+  "pattern": true
+ },
+ {
+  "k": "satır {0}{1}",
+  "en": "line {0}{1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} eksik",
+  "en": "{0} missing",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} yok",
+  "en": "{0}: {1} missing",
+  "pattern": true
+ },
+ {
+  "k": "son t={0}",
+  "en": "last t={0}",
+  "pattern": true
+ },
+ {
+  "k": "Git ({0})",
+  "en": "Go to {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} nokta",
+  "en": "{0} points",
+  "pattern": true
+ },
+ {
+  "k": "{0} satır",
+  "en": "{0} rows",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1} yok",
+  "en": "{0}/{1} missing",
+  "pattern": true
+ },
+ {
+  "k": "{0} ekle",
+  "en": "Add {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} yönü",
+  "en": "{0} direction",
+  "pattern": true
+ },
+ {
+  "k": "{0} hata",
+  "en": "{0} errors",
+  "pattern": true
+ },
+ {
+  "k": "{0} adım",
+  "en": "{0} steps",
+  "pattern": true
+ },
+ {
+  "k": "{0} yok.",
+  "en": "{0} missing.",
+  "pattern": true
+ },
+ {
+  "k": "{0} yok",
+  "en": "{0} missing",
+  "pattern": true
+ },
+ {
+  "k": "iş: {0}",
+  "en": "job: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} yüz",
+  "en": "{0} faces",
+  "pattern": true
+ },
+ {
+  "k": "{0} kez",
+  "en": "{0} times",
+  "pattern": true
+ },
+ {
+  "k": "{0} bin",
+  "en": "{0}k",
+  "pattern": true
+ }
+]

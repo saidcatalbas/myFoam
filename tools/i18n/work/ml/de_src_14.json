@@ -1,0 +1,1882 @@
+[
+ {
+  "k": "·t) m. Halka mesh'i deforme olmaz; iki mesh arasındaki değerler her adımda inverseDistance ile aktarılır, silindirin altında kalan arka plan hücreleri delik (hole) olur. Giriş hızı",
+  "en": "·t) m. The ring mesh does not deform; values are transferred between the two meshes at every step with inverseDistance, and background cells under the cylinder become holes. Inlet velocity"
+ },
+ {
+  "k": "·t) m. Silindir yamasının noktaları pointDisplacement'taki oscillatingDisplacement ile hareket eder, iç noktalar displacementLaplacian ile çözülür (mesh şekil değiştirir, topoloji aynı kalır). Re =",
+  "en": "·t) m. The points of the cylinder patch move with oscillatingDisplacement in pointDisplacement, and the interior points are solved with displacementLaplacian (the mesh deforms, topology stays the same). Re ="
+ },
+ {
+  "k": "İndirgenmiş hız",
+  "en": "Reduced velocity"
+ },
+ {
+  "k": "İndirgenmiş hız U_r",
+  "en": "Reduced velocity U_r"
+ },
+ {
+  "k": "→ doğal frekans f_n =",
+  "en": "→ natural frequency f_n ="
+ },
+ {
+  "k": ". Kavitasyon sayısı σ = (p_çıkış − p_buhar)/(½ρU²_boğaz) ≈",
+  "en": ". Cavitation number σ = (p_outlet − p_vapor)/(½ρU²_throat) ≈"
+ },
+ {
+  "k": "2 cm × 2 cm karşıt akışlı difüzyon alevi (2B,",
+  "en": "2 cm × 2 cm counterflow diffusion flame (2D,"
+ },
+ {
+  "k": "20 cm × 4 cm kanal (2B,",
+  "en": "20 cm × 4 cm channel (2D,"
+ },
+ {
+  "k": "2B kanalda hava akışı ve girişten püskürtülen katı parçacıklar (Lagrangian parseller, sürükleme + yerçekimi, iki yönlü eşleşme). Parçacıklar Sonuçlar'da nokta olarak görünür.",
+  "en": "Air flow in a 2D channel and solid particles injected at the inlet (Lagrangian parcels, drag + gravity, two-way coupling). Particles appear as points in Results."
+ },
+ {
+  "k": "2B laminer difüzyon alevi: soldan metan, sağdan hava; tek adımlı metan kimyası, ideal gaz, JANAF termo.",
+  "en": "2D laminar diffusion flame: methane from the left, air from the right; one-step methane chemistry, ideal gas, JANAF thermo."
+ },
+ {
+  "k": "2B simetrik venturi: boğazda basınç buhar basıncının altına düşünce su buharlaşır (Schnerr-Sauer / Kunz / Merkle).",
+  "en": "2D symmetric venturi: when the pressure at the throat falls below the vapor pressure, water evaporates (Schnerr-Sauer / Kunz / Merkle)."
+ },
+ {
+  "k": ": sayı bekleniyor (değer:",
+  "en": ": expected a number (value:"
+ },
+ {
+  "k": ": σ küçüldükçe boğaz ve difüzörde buhar bölgesi (alpha.water < 1) büyür. Akış potentialFoam ile başlatılır. Ayarlar: Fizik paneli → Kavitasyon.",
+  "en": ": as σ decreases, the vapor region (alpha.water < 1) in the throat and diffuser grows. The flow is initialized with potentialFoam. Settings: Physics panel → Cavitation."
+ },
+ {
+  "k": ";   // doyma sıcaklığı [K]",
+  "en": ";   // saturation temperature [K]"
+ },
+ {
+  "k": "Ateşleme (başlangıç) sıcaklığı",
+  "en": "Ignition (initial) temperature"
+ },
+ {
+  "k": "Ateşleme sıcaklığı",
+  "en": "Ignition temperature"
+ },
+ {
+  "k": "Ayrık parçacık modeli (DPM): sürekli faz hacim oranı ve iki yönlü momentum eşleşmesi.",
+  "en": "Discrete particle model (DPM): continuous-phase volume fraction and two-way momentum coupling."
+ },
+ {
+  "k": "Barotropik sıkıştırılabilir kavitasyon modeli (homojen denge).",
+  "en": "Barotropic compressible cavitation model (homogeneous equilibrium)."
+ },
+ {
+  "k": "Başlangıç buhar sıcaklığı",
+  "en": "Initial vapor temperature"
+ },
+ {
+  "k": "Bilinmeyen kavitasyon modeli:",
+  "en": "Unknown cavitation model:"
+ },
+ {
+  "k": "Buhar basıncı",
+  "en": "Vapor pressure"
+ },
+ {
+  "k": "Buharla dolu küçük bir kap: doyma sıcaklığının altındaki duvarda buhar yoğuşur, sıvı film oluşur (VOF + enerji).",
+  "en": "A small vessel filled with vapor: on the wall below the saturation temperature, vapor condenses and a liquid film forms (VOF + energy)."
+ },
+ {
+  "k": "Buharlaşma ve yoğuşma: iki faz (VOF) + enerji denklemi, doyma sıcaklığında faz değişimi.",
+  "en": "Evaporation and condensation: two phases (VOF) + energy equation, phase change at the saturation temperature."
+ },
+ {
+  "k": "Doyma sıcaklığı",
+  "en": "Saturation temperature"
+ },
+ {
+  "k": "Duvar sıcaklığı",
+  "en": "Wall temperature"
+ },
+ {
+  "k": "FC-72, 1 atm ≈ 329 K; öğretici değer 367 K.",
+  "en": "FC-72, 1 atm ≈ 329 K; tutorial value 367 K."
+ },
+ {
+  "k": "Faz değişimi",
+  "en": "Phase change"
+ },
+ {
+  "k": "Giriş hızı (hava)",
+  "en": "Inlet velocity (air)"
+ },
+ {
+  "k": "Giriş hızı (su)",
+  "en": "Inlet velocity (water)"
+ },
+ {
+  "k": "Hava hızı",
+  "en": "Air velocity"
+ },
+ {
+  "k": "Hava sıcaklığı",
+  "en": "Air temperature"
+ },
+ {
+  "k": "Hazır (donmuş) bir hız alanında parçacık izleme; akış çözülmez.",
+  "en": "Particle tracking in a ready-made (frozen) velocity field; the flow is not solved."
+ },
+ {
+  "k": "Hazır hız alanında tek yönlü parçacık izleme (türbülanslı akış alanı).",
+  "en": "One-way particle tracking in a ready-made velocity field (turbulent flow field)."
+ },
+ {
+  "k": "K ile ateşlenir; tek adımlı metan kimyası (CH4 + 2 O2 → CO2 + 2 H2O). Sonuçlar'da T, CO2 ve H2O alanlarına bakın. Ayarlar: Fizik paneli → Yanma ve kimya.",
+  "en": "K; one-step methane chemistry (CH4 + 2 O2 → CO2 + 2 H2O). See the T, CO2 and H2O fields in Results. Settings: Physics panel → Combustion and chemistry."
+ },
+ {
+  "k": "K) girer; üst ve alt yamalar çıkıştır. Alan",
+  "en": "K); the top and bottom patches are outlets. The domain is ignited at"
+ },
+ {
+  "k": "K), sağdan hava (",
+  "en": "K), air from the right ("
+ },
+ {
+  "k": "K, doyma sıcaklığı",
+  "en": "K, saturation temperature"
+ },
+ {
+  "k": "K. Sol duvar (coldWall)",
+  "en": "K. The left wall (coldWall) is at"
+ },
+ {
+  "k": "K: duvar doyma sıcaklığının altındaysa buhar yoğuşur ve sıvı film (alpha.liquid) oluşur; üstündeyse sıvı buharlaşır. Üst yama atmosfere açıktır. Ayarlar: Fizik paneli → Faz değişimi (constant/phaseChangeProperties, thermophysicalProperties).",
+  "en": "K: if the wall is below the saturation temperature, vapor condenses and a liquid film (alpha.liquid) forms; if above, the liquid evaporates. The top patch is open to the atmosphere. Settings: Physics panel → Phase change (constant/phaseChangeProperties, thermophysicalProperties)."
+ },
+ {
+  "k": "Kaldırma kuvvetli reaksiyonlu akış (yangın, doğal taşınımlı alev).",
+  "en": "Buoyant reacting flow (fire, natural-convection flame)."
+ },
+ {
+  "k": "Kum ≈ 2500, su damlası 1000.",
+  "en": "Sand ≈ 2500, water droplet 1000."
+ },
+ {
+  "k": "Metan–hava karşıt akış alevi",
+  "en": "Methane–air counterflow flame"
+ },
+ {
+  "k": "Normal dağılım, standart sapma çapın %10'u.",
+  "en": "Normal distribution, standard deviation 10% of the diameter."
+ },
+ {
+  "k": "Ortalama parçacık çapı",
+  "en": "Mean particle diameter"
+ },
+ {
+  "k": "Pa, buhar basıncı",
+  "en": "Pa, vapor pressure"
+ },
+ {
+  "k": "Parçacık kütle debisi",
+  "en": "Particle mass flow rate"
+ },
+ {
+  "k": "Parçacık yoğunluğu",
+  "en": "Particle density"
+ },
+ {
+  "k": "Parçacık çapı",
+  "en": "Particle diameter"
+ },
+ {
+  "k": "Parçacıklı kanal akışı",
+  "en": "Channel flow with particles"
+ },
+ {
+  "k": "Saniyede püskürtülen hesaplama parseli; her parsel aynı çaplı birçok parçacığı temsil eder.",
+  "en": "Computational parcels injected per second; each parcel represents many particles of the same diameter."
+ },
+ {
+  "k": "Simetrik 2B venturinin üst yarısı (alt sınır simetri düzlemi,",
+  "en": "Upper half of a symmetric 2D venturi (lower boundary is a symmetry plane,"
+ },
+ {
+  "k": "Soğuk duvar sıcaklığı",
+  "en": "Cold wall temperature"
+ },
+ {
+  "k": "Soğuk duvarda yoğuşma",
+  "en": "Condensation on a cold wall"
+ },
+ {
+  "k": "Su 20 °C ≈ 2340 Pa.",
+  "en": "Water at 20 °C ≈ 2340 Pa."
+ },
+ {
+  "k": "Sıkıştırılabilir, reaksiyonlu akış + buharlaşan/reaksiyonlu parseller.",
+  "en": "Compressible reacting flow + evaporating/reacting parcels."
+ },
+ {
+  "k": "Sıkıştırılabilir, çok bileşenli, kimyasal reaksiyonlu laminer/türbülanslı akış (yanma).",
+  "en": "Compressible, multicomponent, chemically reacting laminar/turbulent flow (combustion)."
+ },
+ {
+  "k": "Sıkıştırılamaz akış + kinematik parseller (püskürtme, damlacık, toz).",
+  "en": "Incompressible flow + kinematic parcels (spray, droplets, dust)."
+ },
+ {
+  "k": "Yakıt hızı",
+  "en": "Fuel velocity"
+ },
+ {
+  "k": "Yakıt püskürtme ve yanma (sprey parselleri, kırılma modelleri).",
+  "en": "Fuel spray and combustion (spray parcels, breakup models)."
+ },
+ {
+  "k": "Yakıt sıcaklığı",
+  "en": "Fuel temperature"
+ },
+ {
+  "k": "Yangın ve difüzyon alevleri (LES, radyasyon, kaldırma kuvveti).",
+  "en": "Fire and diffusion flames (LES, radiation, buoyancy)."
+ },
+ {
+  "k": "Yoğun/seyreltik parçacıklı akış: Euler sürekli faz + Lagrangian parseller (MPPIC çarpışma modelleri).",
+  "en": "Dense/dilute particle flow: Euler continuous phase + Lagrangian parcels (MPPIC collision models)."
+ },
+ {
+  "k": "Yoğunluk tabanlı termo ile reaksiyonlu akış (reactingFoam'un rho sürümü).",
+  "en": "Reacting flow with density-based thermo (rho version of reactingFoam)."
+ },
+ {
+  "k": "g/s debiyle püskürtülür (yaklaşık",
+  "en": "g/s (about"
+ },
+ {
+  "k": "geçerli aralığın dışında (",
+  "en": "outside the valid range ("
+ },
+ {
+  "k": "hücre), FC-72 buharı",
+  "en": "cells), FC-72 vapor"
+ },
+ {
+  "k": "hücre), hava",
+  "en": "cells), air"
+ },
+ {
+  "k": "hücre). Soldan metan (",
+  "en": "cells). Methane from the left ("
+ },
+ {
+  "k": "hücre): 2 cm giriş, 8 mm boğaz. Su",
+  "en": "cells): 2 cm inlet, 8 mm throat. Water"
+ },
+ {
+  "k": "kg/m³ olan parçacıklar",
+  "en": "kg/m³ are injected at"
+ },
+ {
+  "k": "m/s ile girer, boğazda ≈",
+  "en": "m/s, ≈"
+ },
+ {
+  "k": "m/s. Giriş yamasından ortalama çapı",
+  "en": "m/s. Particles with a mean diameter of"
+ },
+ {
+  "k": "m/s; çıkış basıncı",
+  "en": "m/s; outlet pressure"
+ },
+ {
+  "k": "parsel). Yerçekimi −y yönünde. Sonuçlar → Parçacıklar bölümünden parçacıklar çap ya da hıza göre renklendirilir. Ayarlar: Fizik paneli → Parçacık bulutu (constant/kinematicCloudProperties).",
+  "en": "parcels). Gravity acts in the −y direction. Under Results → Particles, particles can be colored by diameter or velocity. Settings: Physics panel → Particle cloud (constant/kinematicCloudProperties)."
+ },
+ {
+  "k": "µm (normal dağılım, σ = %10), yoğunluğu",
+  "en": "µm (normal distribution, σ = 10%) and a density of"
+ },
+ {
+  "k": "Çok fazlı, faz değişimli (buharlaşma/yoğuşma/erime), reaksiyonlu VOF akışı.",
+  "en": "Multiphase, phase-change (evaporation/condensation/melting), reacting VOF flow."
+ },
+ {
+  "k": "Çıkış basıncı",
+  "en": "Outlet pressure"
+ },
+ {
+  "k": "Ön karışımlı / kısmi ön karışımlı türbülanslı yanma (Weller b-Xi modeli).",
+  "en": "Premixed / partially premixed turbulent combustion (Weller b-Xi model)."
+ },
+ {
+  "k": "İki sıkıştırılamaz faz + faz değişimi (kavitasyon: Schnerr-Sauer, Kunz, Merkle).",
+  "en": "Two incompressible phases + phase change (cavitation: Schnerr-Sauer, Kunz, Merkle)."
+ },
+ {
+  "k": "İç alan bu sıcaklıkla başlar; alev kendini sürdürür.",
+  "en": "The internal field starts at this temperature; the flame sustains itself."
+ },
+ {
+  "k": "' gerekli",
+  "en": "' is required"
+ },
+ {
+  "k": "' ölçeklenemiyor (yalnızca tam sayı veya $değişken)",
+  "en": "' cannot be scaled (only an integer or $variable)"
+ },
+ {
+  "k": "' — 'ham metin' biçimini kullanın",
+  "en": "' — use the 'raw text' format"
+ },
+ {
+  "k": "(OpenFOAM, basınç+viskoz)",
+  "en": "(OpenFOAM, pressure+viscous)"
+ },
+ {
+  "k": ") mesh'in dışında",
+  "en": ") is outside the mesh"
+ },
+ {
+  "k": "). Daha hassas sonuç için mesh'i inceltin.",
+  "en": "). Refine the mesh for a more accurate result."
+ },
+ {
+  "k": "). Mesh'i inceltin.",
+  "en": "). Refine the mesh."
+ },
+ {
+  "k": "): varyantta yeniden uygulanmaz",
+  "en": "): not reapplied in the variant"
+ },
+ {
+  "k": "); #calc/#eval ifadeleri ölçeklenemez. Hücre boyutunu belirleyen girdiyi (ör. cellWidth) 'Herhangi bir sözlük girdisi' parametresiyle değiştiren tek parametreli bir çalışma kurun; GCI o çalışmada da hesaplanabilir.",
+  "en": "); #calc/#eval expressions cannot be scaled. Set up a single-parameter study that changes the entry that sets the cell size (e.g. cellWidth) with the 'Any dictionary entry' parameter; GCI can be calculated in that study as well."
+ },
+ {
+  "k": "-postProcess (kuvvetler)",
+  "en": "-postProcess (forces)"
+ },
+ {
+  "k": ": dosya bulunamadı",
+  "en": ": file not found"
+ },
+ {
+  "k": ": düzeltilemedi (",
+  "en": ": could not be fixed ("
+ },
+ {
+  "k": ": düzenlenecek dosya yok",
+  "en": ": no file to edit"
+ },
+ {
+  "k": ": ikili (binary) alan düzeltilemedi",
+  "en": ": could not fix binary field"
+ },
+ {
+  "k": ": nokta değeri okunamadı (",
+  "en": ": could not read point value ("
+ },
+ {
+  "k": "; 1'e yakın olmalı) — daha ince mesh'ler önerilir.",
+  "en": "; should be close to 1) — finer meshes are recommended."
+ },
+ {
+  "k": "< 1.3: Celik ve ark. (2008) r > 1.3 önerir.",
+  "en": "< 1.3: Celik et al. (2008) recommend r > 1.3."
+ },
+ {
+  "k": "Alan boyutları farklı",
+  "en": "Field sizes differ"
+ },
+ {
+  "k": "Asimptotik bölgede olmayabilir (oran",
+  "en": "May not be in the asymptotic range (ratio"
+ },
+ {
+  "k": "Bilinmeyen değer biçimi:",
+  "en": "Unknown value format:"
+ },
+ {
+  "k": "Bilinmeyen parametre türü:",
+  "en": "Unknown parameter type:"
+ },
+ {
+  "k": "Blok hücre sayısı üç değer olmalı: (",
+  "en": "The number of block cells must be three values: ("
+ },
+ {
+  "k": "Bu vaka zaten bir çalışmanın varyantı; çalışmayı ana vaka üzerinde tanımlayın",
+  "en": "This case is already a variant of a study; define the study on the parent case"
+ },
+ {
+  "k": "Bu vakanın mesh'i içe aktarılmış (blockMeshDict yok): sistematik olarak inceltilmiş mesh'ler otomatik üretilemez. Mesh'leri dış programda r ≥ 1.3 oranıyla üretip ayrı vakalar olarak çözün ve Karşılaştır panelini kullanın.",
+  "en": "The mesh of this case is imported (no blockMeshDict): systematically refined meshes cannot be generated automatically. Generate the meshes in an external program with a ratio r ≥ 1.3, solve them as separate cases, and use the Compare panel."
+ },
+ {
+  "k": "Bu çalışma zaten çalışıyor",
+  "en": "This study is already running"
+ },
+ {
+  "k": "Cd (yalnız basınç)",
+  "en": "Cd (pressure only)"
+ },
+ {
+  "k": "Cl (yalnız basınç)",
+  "en": "Cl (pressure only)"
+ },
+ {
+  "k": "Debi dengesizliği",
+  "en": "Flow rate imbalance"
+ },
+ {
+  "k": "Değer listesi boş",
+  "en": "Value list is empty"
+ },
+ {
+  "k": "Değer sayısı 1–100 olmalı",
+  "en": "Number of values must be 1–100"
+ },
+ {
+  "k": "Değer sıfır: bağıl hata tanımsız (mutlak fark kullanılmalı).",
+  "en": "Value is zero: relative error is undefined (use the absolute difference)."
+ },
+ {
+  "k": "En az bir parametre tanımlayın",
+  "en": "Define at least one parameter"
+ },
+ {
+  "k": "GCI hesaplanamadı:",
+  "en": "Could not calculate GCI:"
+ },
+ {
+  "k": "GCI için değeri olan en az üç tamamlanmış mesh gerekir",
+  "en": "GCI requires at least three completed meshes with a value"
+ },
+ {
+  "k": "GCI için tam olarak üç mesh gerekir",
+  "en": "GCI requires exactly three meshes"
+ },
+ {
+  "k": "GCI: değerlerden biri sayı değil (NaN/sonsuz)",
+  "en": "GCI: one of the values is not a number (NaN/infinite)"
+ },
+ {
+  "k": "GCI: mesh'ler farklı boyutlarda olmalı (r > 1)",
+  "en": "GCI: the meshes must have different sizes (r > 1)"
+ },
+ {
+  "k": "Giren debi",
+  "en": "Inflow rate"
+ },
+ {
+  "k": "Giren kütlesel debi",
+  "en": "Inflow mass rate"
+ },
+ {
+  "k": "Görünür mertebe hesaplanamadı (değişim mesh'le azalmıyor).",
+  "en": "Could not calculate the apparent order (the change does not decrease with the mesh)."
+ },
+ {
+  "k": "Görünür mertebe p =",
+  "en": "Apparent order p ="
+ },
+ {
+  "k": "Hücre bağlantıları farklı",
+  "en": "Cell connectivity differs"
+ },
+ {
+  "k": "Hücre sayısı '",
+  "en": "Cell count '"
+ },
+ {
+  "k": "Iraksama: mesh inceldikçe",
+  "en": "Divergence: as the mesh is refined"
+ },
+ {
+  "k": "Isı gücü sayı olmalı:",
+  "en": "Heat power must be a number:"
+ },
+ {
+  "k": "Isı kaynağı parametresi için katı bölge seçin",
+  "en": "Select a solid region for the heat source parameter"
+ },
+ {
+  "k": "Kaldırma (basınç)",
+  "en": "Lift (pressure)"
+ },
+ {
+  "k": "Kaldırma kuvveti (OpenFOAM)",
+  "en": "Lift force (OpenFOAM)"
+ },
+ {
+  "k": "Mesh bağımsızlığı sağlanmadı: GCI %",
+  "en": "Mesh independence not achieved: GCI %"
+ },
+ {
+  "k": "Mesh hücre çarpanı (her yönde)",
+  "en": "Mesh cell multiplier (in each direction)"
+ },
+ {
+  "k": "Mesh sayısı 3–5 olmalı",
+  "en": "Number of meshes must be 3–5"
+ },
+ {
+  "k": "Mesh çarpanları pozitif sayı olmalı:",
+  "en": "Mesh multipliers must be positive numbers:"
+ },
+ {
+  "k": "Mesh çarpanı pozitif olmalı",
+  "en": "Mesh multiplier must be positive"
+ },
+ {
+  "k": "Mesh'ler farklı:",
+  "en": "Meshes differ:"
+ },
+ {
+  "k": "Mevcut değer okunamadı",
+  "en": "Could not read the current value"
+ },
+ {
+  "k": "Mevcut değerde sayı yok: '",
+  "en": "No number in the current value: '"
+ },
+ {
+  "k": "Mevcut değerde vektör yok:",
+  "en": "No vector in the current value:"
+ },
+ {
+  "k": "Mevcut vektör sıfır: büyüklük değiştirilemez — bileşen (x/y/z) biçimini kullanın",
+  "en": "The current vector is zero: the magnitude cannot be changed — use the component (x/y/z) format"
+ },
+ {
+  "k": "Mod: factorial veya oat",
+  "en": "Mode: factorial or oat"
+ },
+ {
+  "k": "Mühendislik",
+  "en": "Engineering"
+ },
+ {
+  "k": "Nokta (",
+  "en": "Point ("
+ },
+ {
+  "k": "Nokta koordinatları farklı",
+  "en": "Point coordinates differ"
+ },
+ {
+  "k": "Nokta ölçümü: koordinat okunamadı",
+  "en": "Point measurement: could not read the coordinates"
+ },
+ {
+  "k": "Nokta ölçümü: üç koordinat gerekli",
+  "en": "Point measurement: three coordinates required"
+ },
+ {
+  "k": "Salınımlı yakınsama (ε32/ε21 < 0): GCI %",
+  "en": "Oscillatory convergence (ε32/ε21 < 0): GCI %"
+ },
+ {
+  "k": "Salınımlı ıraksama (R =",
+  "en": "Oscillatory divergence (R ="
+ },
+ {
+  "k": "Sayı bekleniyordu:",
+  "en": "Expected a number:"
+ },
+ {
+  "k": "Sonuç zamanı yok (yalnızca 0/)",
+  "en": "No result time (only 0/)"
+ },
+ {
+  "k": "Sözlük parametresi için dosya ve anahtar yolu gerekli",
+  "en": "A file and key path are required for the dictionary parameter"
+ },
+ {
+  "k": "Sürükleme (basınç)",
+  "en": "Drag (pressure)"
+ },
+ {
+  "k": "Sürükleme kuvveti (OpenFOAM)",
+  "en": "Drag force (OpenFOAM)"
+ },
+ {
+  "k": "Sınır koşulu parametresi için '",
+  "en": "A '"
+ },
+ {
+  "k": "T maks. (tüm bölgeler)",
+  "en": "T max (all regions)"
+ },
+ {
+  "k": "Temel mesh konumu: fine / medium / coarse",
+  "en": "Base mesh position: fine / medium / coarse"
+ },
+ {
+  "k": "Temel vaka geçerli bir OpenFOAM vakası değil",
+  "en": "The base case is not a valid OpenFOAM case"
+ },
+ {
+  "k": "Temel vakada ek mesh işlemleri var (",
+  "en": "The base case has additional mesh operations ("
+ },
+ {
+  "k": "Uyarı: bir yönde yalnızca",
+  "en": "Warning: only"
+ },
+ {
+  "k": "Varyant klasörü zaten var:",
+  "en": "Variant folder already exists:"
+ },
+ {
+  "k": "Viskozite girdisi bulunamadı (transportProperties nu / thermophysicalProperties mu)",
+  "en": "No viscosity entry found (transportProperties nu / thermophysicalProperties mu)"
+ },
+ {
+  "k": "Yakınsama özeti çıkarılamadı:",
+  "en": "Could not extract the convergence summary:"
+ },
+ {
+  "k": "Zaman adımı / iterasyon",
+  "en": "Time step / iteration"
+ },
+ {
+  "k": "başarısız (çıkış kodu",
+  "en": "failed (exit code"
+ },
+ {
+  "k": "beklenenden yüksek; sonucu dikkatle yorumlayın.",
+  "en": "higher than expected; interpret the result with caution."
+ },
+ {
+  "k": "bir sözlük; bir değer girdisi seçin",
+  "en": "is a dictionary; select a value entry"
+ },
+ {
+  "k": "bir tam sayı olarak tanımlı değil (",
+  "en": "is not defined as an integer ("
+ },
+ {
+  "k": "blockMesh hücre sayısı",
+  "en": "blockMesh cell count"
+ },
+ {
+  "k": "blockMeshDict bloklarının",
+  "en": "of the blockMeshDict blocks"
+ },
+ {
+  "k": "blockMeshDict içinde 'blocks' bulunamadı",
+  "en": "'blocks' not found in blockMeshDict"
+ },
+ {
+  "k": "blockMeshDict yok: mesh içe aktarılmış ya da başka bir araçla üretilmiş",
+  "en": "No blockMeshDict: the mesh was imported or generated with another tool"
+ },
+ {
+  "k": "blockMeshDict'te hex blok yok",
+  "en": "No hex block in blockMeshDict"
+ },
+ {
+  "k": "bu kopyada yok → startFrom latestTime",
+  "en": "is missing in this copy → startFrom latestTime"
+ },
+ {
+  "k": "controlDict'te application tanımlı değil",
+  "en": "application is not defined in controlDict"
+ },
+ {
+  "k": "değeri yok",
+  "en": "has no value"
+ },
+ {
+  "k": "değerini veriyor: ince mesh yeterli (GCI ≈ 0); görünür mertebe hesaplanamadı.",
+  "en": "gives the value: the fine mesh is sufficient (GCI ≈ 0); the apparent order could not be calculated."
+ },
+ {
+  "k": "değişimi büyüyor (R =",
+  "en": "change grows (R ="
+ },
+ {
+  "k": "her yönde)",
+  "en": "in each direction)"
+ },
+ {
+  "k": "hücre kaldı",
+  "en": "cells left"
+ },
+ {
+  "k": "için sayısal belirsizlik yaklaşık ±",
+  "en": "the numerical uncertainty is about ±"
+ },
+ {
+  "k": "katı bir bölge değil",
+  "en": "is not a solid region"
+ },
+ {
+  "k": "maks.",
+  "en": "max."
+ },
+ {
+  "k": "mesh'le salınarak uzaklaşıyor. Mesh bağımsızlığı yok; çözümlerin yakınsadığını denetleyin.",
+  "en": "oscillating away as the mesh is refined. No mesh independence; check that the solutions have converged."
+ },
+ {
+  "k": "mesh'ten bağımsız (GCI ≈ 0).",
+  "en": "independent of the mesh (GCI ≈ 0)."
+ },
+ {
+  "k": "nonuniform değer ortalamayla değiştirildi (yeni mesh)",
+  "en": "nonuniform value replaced with the average (new mesh)"
+ },
+ {
+  "k": "q(p) tanımsız",
+  "en": "q(p) undefined"
+ },
+ {
+  "k": "silindi (yüzey alanı, yeni mesh'le uyumsuz)",
+  "en": "deleted (surface area, incompatible with the new mesh)"
+ },
+ {
+  "k": "study.json okunamadı:",
+  "en": "could not read study.json:"
+ },
+ {
+  "k": "tanesi çözümlenemedi (hücre sayısı/grading biçimi)",
+  "en": "could not be parsed (cell count/grading format)"
+ },
+ {
+  "k": "varyant çok fazla (en çok",
+  "en": "too many variants (at most"
+ },
+ {
+  "k": "veri yetersiz",
+  "en": "insufficient data"
+ },
+ {
+  "k": "yaklaşık bir değerdir, güvenilirliği düşüktür (Celik ve ark. 2008). Daha ince bir mesh ekleyin.",
+  "en": "is an approximate value with low reliability (Celik et al. 2008). Add a finer mesh."
+ },
+ {
+  "k": "Çalışma süresi",
+  "en": "Run time"
+ },
+ {
+  "k": "Çözücü logu yok",
+  "en": "No solver log"
+ },
+ {
+  "k": "Çözücü süresi (ClockTime)",
+  "en": "Solver time (ClockTime)"
+ },
+ {
+  "k": "Çözüm asimptotik bölgede (GCI32 / (r21^p·GCI21) =",
+  "en": "The solution is in the asymptotic range (GCI32 / (r21^p·GCI21) ="
+ },
+ {
+  "k": "Çıkan debi",
+  "en": "Outflow rate"
+ },
+ {
+  "k": "Üç mesh de aynı sonucu veriyor:",
+  "en": "All three meshes give the same result:"
+ },
+ {
+  "k": "çok düşük.",
+  "en": "too low."
+ },
+ {
+  "k": "İki ince mesh aynı",
+  "en": "The two fine meshes give the same"
+ },
+ {
+  "k": "İki ince mesh aynı sonucu veriyor; görünür mertebe hesaplanamaz.",
+  "en": "The two fine meshes give the same result; the apparent order cannot be calculated."
+ },
+ {
+  "k": "İnce mesh kabul edilebilir: GCI %",
+  "en": "Fine mesh acceptable: GCI %"
+ },
+ {
+  "k": "İnce mesh yeterli: GCI %",
+  "en": "Fine mesh sufficient: GCI %"
+ },
+ {
+  "k": "İnceltme oranı",
+  "en": "Refinement ratio"
+ },
+ {
+  "k": "İnceltme oranı 1.1–4 arasında olmalı (önerilen ≥ 1.3)",
+  "en": "Refinement ratio must be between 1.1 and 4 (recommended ≥ 1.3)"
+ },
+ {
+  "k": "Δp statik (giriş→çıkış)",
+  "en": "Δp static (inlet→outlet)"
+ },
+ {
+  "k": "Δp toplam (giriş→çıkış)",
+  "en": "Δp total (inlet→outlet)"
+ },
+ {
+  "k": "Δp toplam, debi ağırlıklı",
+  "en": "Δp total, flow-weighted"
+ },
+ {
+  "k": "≥ 1). Mesh bağımsızlığı yok — mesh'ler asimptotik bölgenin dışında ya da çözümler yakınsamamış olabilir.",
+  "en": "≥ 1). No mesh independence — the meshes may be outside the asymptotic range or the solutions may not have converged."
+ },
+ {
+  "k": "); eski sürüm geri alındı",
+  "en": "); the old version was restored"
+ },
+ {
+  "k": "); yeni myFoam.exe'yi elle indirip değiştirin",
+  "en": "); download the new myFoam.exe manually and replace it"
+ },
+ {
+  "k": "Bu sürüm yeni bir çalışma ortamı gerektiriyor: tam paketi (zip) indirin.",
+  "en": "This release requires a new runtime: download the full package (zip)."
+ },
+ {
+  "k": "Bu sürümde ayrı bir myFoam.exe dosyası yok: tam paketi (zip) indirin.",
+  "en": "This release has no separate myFoam.exe file: download the full package (zip)."
+ },
+ {
+  "k": "Dosya boyutu bilinmiyor ya da geçersiz; otomatik kurulum yapılmaz.",
+  "en": "The file size is unknown or invalid; automatic installation is not performed."
+ },
+ {
+  "k": "Dosyanın SHA-256 özeti yayımlanmamış; güvenlik için otomatik kurulum yapılmaz.",
+  "en": "The SHA-256 digest of the file is not published; for security, automatic installation is not performed."
+ },
+ {
+  "k": "Geliştirme modu: uygulama dosyaları exe'nin yanındaki kaynak klasöründen geliyor; git ile güncelleyin.",
+  "en": "Development mode: the app files come from the source folder next to the exe; update with git."
+ },
+ {
+  "k": "SHA-256 özeti uyuşmuyor: dosya bozuk ya da değiştirilmiş — kurulum yapılmadı",
+  "en": "SHA-256 digest does not match: the file is corrupt or has been modified — not installed"
+ },
+ {
+  "k": "bayt) — kurulum yapılmadı",
+  "en": "bytes) — not installed"
+ },
+ {
+  "k": "bağlanılamadı:",
+  "en": "could not connect:"
+ },
+ {
+  "k": "döndürdü (",
+  "en": "returned ("
+ },
+ {
+  "k": "geçersiz",
+  "en": "invalid"
+ },
+ {
+  "k": "indirilen dosya bir Windows programı değil — kurulum yapılmadı",
+  "en": "the downloaded file is not a Windows program — not installed"
+ },
+ {
+  "k": "indirilen dosya yayındaki boyuttan büyük — kurulum yapılmadı",
+  "en": "the downloaded file is larger than the size in the release — not installed"
+ },
+ {
+  "k": "indirilen dosyanın boyutu uyuşmuyor (",
+  "en": "the size of the downloaded file does not match ("
+ },
+ {
+  "k": "kabul edilmedi (yalnızca https):",
+  "en": "not accepted (https only):"
+ },
+ {
+  "k": "myFoam.exe bulunamadı.",
+  "en": "myFoam.exe not found."
+ },
+ {
+  "k": "myFoam.exe ile başlatılmadı (kaynak koddan ya da WSL): yeni sürümü elle kurun.",
+  "en": "Not started with myFoam.exe (from source or WSL): install the new version manually."
+ },
+ {
+  "k": "myFoam.exe'nin klasörüne yazılamıyor; yeni myFoam.exe'yi elle indirip değiştirin.",
+  "en": "Cannot write to the folder of myFoam.exe; download the new myFoam.exe manually and replace it."
+ },
+ {
+  "k": "sunucu HTTP",
+  "en": "server HTTP"
+ },
+ {
+  "k": "sürüm bilgisi beklenenden büyük",
+  "en": "release info is larger than expected"
+ },
+ {
+  "k": "sürüm bilgisi okunamadı (JSON değil)",
+  "en": "could not read release info (not JSON)"
+ },
+ {
+  "k": "sürüm bilgisinde tag_name yok",
+  "en": "tag_name is missing in the release info"
+ },
+ {
+  "k": "yayında dosyanın SHA-256 özeti yok — güvenlik için kurulum yapılmadı",
+  "en": "the release has no SHA-256 digest for the file — not installed for security"
+ },
+ {
+  "k": "yayındaki dosya boyutu geçersiz — kurulum yapılmadı",
+  "en": "the file size in the release is invalid — not installed"
+ },
+ {
+  "k": "yeni exe yerine konamadı (",
+  "en": "could not put the new exe in place ("
+ },
+ {
+  "k": "yönlendirme adresi",
+  "en": "redirect address"
+ },
+ {
+  "k": "çalışan exe yeniden adlandırılamadı (",
+  "en": "could not rename the running exe ("
+ },
+ {
+  "k": "İndirme adresi https değil; otomatik kurulum yapılmaz.",
+  "en": "The download URL is not https; automatic installation is not performed."
+ },
+ {
+  "k": "(benzerlik değişkeni)",
+  "en": "(similarity variable)"
+ },
+ {
+  "k": "), en büyük sapma",
+  "en": "), largest deviation"
+ },
+ {
+  "k": ", referans",
+  "en": ", reference"
+ },
+ {
+  "k": "0.001'den küçükse akış durağan kabul edilir",
+  "en": "The flow is considered steady if less than 0.001"
+ },
+ {
+  "k": "100 × 30 (3 000 hücre, 2B)",
+  "en": "100 × 30 (3,000 cells, 2D)"
+ },
+ {
+  "k": "120 × 60, duvara sıkıştırılmış (7 200 hücre, 2B)",
+  "en": "120 × 60, clustered toward the wall (7,200 cells, 2D)"
+ },
+ {
+  "k": "128 × 128 düzgün (16 384 hücre, 2B)",
+  "en": "128 × 128 uniform (16,384 cells, 2D)"
+ },
+ {
+  "k": "1B, 50 + 20 hücre (iki bölge)",
+  "en": "1D, 50 + 20 cells (two regions)"
+ },
+ {
+  "k": "2B RANS (k-ω SST, duvar fonksiyonu): basamak arkasındaki ayrılma kabarcığının yeniden tutunma uzunluğu, alt duvardaki kayma gerilmesinin işaret değiştirdiği noktadan bulunur.",
+  "en": "2D RANS (k-ω SST, wall function): the reattachment length of the separation bubble behind the step is found from the point where the wall shear stress on the lower wall changes sign."
+ },
+ {
+  "k": "2B laminer, durağan hâle gelen geçici çözüm. Kare kavitede dikey merkez çizgisindeki u ve yatay merkez çizgisindeki v hızları Ghia vd. (1982) çok ızgaralı çözümünün tablo değerleriyle karşılaştırılır (sayısal şema doğruluğu, basınç–hız bağlaşımı).",
+  "en": "2D laminar, transient solution that reaches steady state. The u velocity on the vertical centerline and the v velocity on the horizontal centerline of the square cavity are compared with the tabulated values of the Ghia et al. (1982) multigrid solution (numerical scheme accuracy, pressure–velocity coupling)."
+ },
+ {
+  "k": "2B laminer, zamana bağlı: Kármán girdap yolu. forceCoeffs'in C_L geçmişinden Strouhal sayısı (sıfır geçişleri) ve ortalama C_D hesaplanır.",
+  "en": "2D laminar, time-dependent: Kármán vortex street. The Strouhal number (zero crossings) and the mean C_D are calculated from the C_L history of forceCoeffs."
+ },
+ {
+  "k": "6 blok (16 320 hücre, 2B)",
+  "en": "6 blocks (16,320 cells, 2D)"
+ },
+ {
+  "k": "64 × 64 düzgün (4 096 hücre, 2B)",
+  "en": "64 × 64 uniform (4,096 cells, 2D)"
+ },
+ {
+  "k": ": alanlar",
+  "en": ": fields"
+ },
+ {
+  "k": "; 15 iç nokta",
+  "en": "; 15 interior points"
+ },
+ {
+  "k": "; Williamson eğrisi St(100) =",
+  "en": "; Williamson curve St(100) ="
+ },
+ {
+  "k": "Alt duvar sürtünme katsayısı (basamaktan sonra)",
+  "en": "Lower wall friction coefficient (after the step)"
+ },
+ {
+  "k": "Alt duvarda geri akış bulunamadı (u hiç negatif olmadı).",
+  "en": "No reverse flow found on the lower wall (u never became negative)."
+ },
+ {
+  "k": "Analitik (seri dirençler)",
+  "en": "Analytical (series resistances)"
+ },
+ {
+  "k": "Analitik gelişmiş akış: −12νU/H²·(x − L)",
+  "en": "Analytical developed flow: −12νU/H²·(x − L)"
+ },
+ {
+  "k": "Analiz penceresi",
+  "en": "Analysis window"
+ },
+ {
+  "k": "Arayüz sıcaklığı T_ara",
+  "en": "Interface temperature T_int"
+ },
+ {
+  "k": "Aynı geometri Re = 1000'de: daha ince duvar tabakaları ve köşe girdapları; durağan SIMPLEC çözümü Ghia vd. (1982) Re = 1000 sütunlarıyla karşılaştırılır.",
+  "en": "The same geometry at Re = 1000: thinner wall layers and corner vortices; the steady SIMPLEC solution is compared with the Ghia et al. (1982) Re = 1000 columns."
+ },
+ {
+  "k": "Basınç gradyanı dp/dx (kinematik, p/ρ)",
+  "en": "Pressure gradient dp/dx (kinematic, p/ρ)"
+ },
+ {
+  "k": "Bilinmeyen doğrulama vakası:",
+  "en": "Unknown validation case:"
+ },
+ {
+  "k": "Blasius f″(0) (Python atış çözümü)",
+  "en": "Blasius f″(0) (Python shooting solution)"
+ },
+ {
+  "k": "Cf: ortalama göreli sapma ≤ %3 geçti, ≤ %6 uyarı (x/L = 0.1–0.9); profil: max |Δ(u/U)| ≤ 0.02 geçti, ≤ 0.05 uyarı",
+  "en": "Cf: mean relative deviation ≤ 3% pass, ≤ 6% warning (x/L = 0.1–0.9); profile: max |Δ(u/U)| ≤ 0.02 pass, ≤ 0.05 warning"
+ },
+ {
+  "k": "D = 1, U = 1, ν = 0.01; alan −15D…25D × ±15D; t = 150 D/U, son 60 D/U analiz edilir; t = 3–4 arası kısa bir yanal hız darbesi kopmayı başlatır",
+  "en": "D = 1, U = 1, ν = 0.01; domain −15D…25D × ±15D; t = 150 D/U, the last 60 D/U analyzed; a short lateral velocity pulse between t = 3–4 triggers shedding"
+ },
+ {
+  "k": "Debi (profil integrali) / (U_ort·H)",
+  "en": "Flow rate (profile integral) / (U_avg·H)"
+ },
+ {
+  "k": "Durağanlık: t =",
+  "en": "Steadiness: t ="
+ },
+ {
+  "k": "Düzlem Poiseuille akışı (iki levha arası)",
+  "en": "Plane Poiseuille flow (between two plates)"
+ },
+ {
+  "k": "Geriye bakan basamak, türbülanslı (Driver & Seegmiller)",
+  "en": "Backward-facing step, turbulent (Driver & Seegmiller)"
+ },
+ {
+  "k": "Girişte düzgün hız verilir; profil girişten yaklaşık 1–2·H sonra gelişir. Karşılaştırma gelişmiş bölgede yapılır.",
+  "en": "A uniform velocity is imposed at the inlet; the profile develops about 1–2·H downstream of the inlet. The comparison is made in the developed region."
+ },
+ {
+  "k": "H = 1, L = 10·H, U_ort = 1, ν = 0.1 → Re_H = 10; simpleFoam (laminer)",
+  "en": "H = 1, L = 10·H, U_mean = 1, ν = 0.1 → Re_H = 10; simpleFoam (laminar)"
+ },
+ {
+  "k": "Hız profili x =",
+  "en": "Velocity profile x ="
+ },
+ {
+  "k": "Hız profili, x =",
+  "en": "Velocity profile, x ="
+ },
+ {
+  "k": "Isı akısı q, katman A (",
+  "en": "Heat flux q, layer A ("
+ },
+ {
+  "k": "Isı akısı q, katman B (",
+  "en": "Heat flux q, layer B ("
+ },
+ {
+  "k": "Kaldırma genliği C_L'",
+  "en": "Lift amplitude C_L'"
+ },
+ {
+  "k": "Kaldırma ve sürükleme katsayıları",
+  "en": "Lift and drag coefficients"
+ },
+ {
+  "k": "Kapak tahrikli kavite, Re = 100",
+  "en": "Lid-driven cavity, Re = 100"
+ },
+ {
+  "k": "Kapak tahrikli kavite, Re = 1000 (isteğe bağlı)",
+  "en": "Lid-driven cavity, Re = 1000 (optional)"
+ },
+ {
+  "k": "Kuvvet geçmişi çok kısa.",
+  "en": "Force history is too short."
+ },
+ {
+  "k": "L = 1, U_kapak = 1, ν = 0.001 → Re = 1000; simpleFoam (laminer, SIMPLEC), linearUpwind",
+  "en": "L = 1, U_lid = 1, ν = 0.001 → Re = 1000; simpleFoam (laminar, SIMPLEC), linearUpwind"
+ },
+ {
+  "k": "L = 1, U_kapak = 1, ν = 0.01 → Re = 100; icoFoam, Euler, Δt = 0.005, t = 20'ye kadar",
+  "en": "L = 1, U_lid = 1, ν = 0.01 → Re = 100; icoFoam, Euler, Δt = 0.005, up to t = 20"
+ },
+ {
+  "k": "Laminer düz levha (Blasius)",
+  "en": "Laminar flat plate (Blasius)"
+ },
+ {
+  "k": "Laminer kanal akışı: düzgün girişten gelişen akışın parabolik hız profili ve basınç gradyanı analitik çözümle karşılaştırılır (viskoz terimler, duvar koşulu, süreklilik).",
+  "en": "Laminar channel flow: the parabolic velocity profile and pressure gradient of the flow developing from a uniform inlet are compared with the analytical solution (viscous terms, wall condition, continuity)."
+ },
+ {
+  "k": "Merkez çizgisi basıncı (kinematik)",
+  "en": "Centerline pressure (kinematic)"
+ },
+ {
+  "k": "Merkez çizgisi hızları son iki yazım arasında hâlâ değişiyor: endTime artırılabilir.",
+  "en": "Centerline velocities are still changing between the last two writes: endTime can be increased."
+ },
+ {
+  "k": "O-ızgara + 8 blok (14 432 hücre, 2B)",
+  "en": "O-grid + 8 blocks (14,432 cells, 2D)"
+ },
+ {
+  "k": "Ortalama sürükleme katsayısı C̄_D",
+  "en": "Mean drag coefficient C̄_D"
+ },
+ {
+  "k": "Periyotlar hâlâ değişiyor: girdap kopması tam oturmamış olabilir (endTime artırılabilir).",
+  "en": "Periods are still changing: vortex shedding may not be fully settled (endTime can be increased)."
+ },
+ {
+  "k": "Silindir etrafında akış, Re = 100 (girdap kopması)",
+  "en": "Flow around a cylinder, Re = 100 (vortex shedding)"
+ },
+ {
+  "k": "Sonuç yok: çözücü henüz bir zaman adımı yazmamış (önce vakayı çalıştırın).",
+  "en": "No results: the solver has not written a time step yet (run the case first)."
+ },
+ {
+  "k": "St: göreli hata ≤ %3 geçti, ≤ %6 uyarı (referans 0.165); C̄_D: ≤ %5 geçti, ≤ %10 uyarı (referans 1.33)",
+  "en": "St: relative error ≤ 3% pass, ≤ 6% warning (reference 0.165); C̄_D: ≤ 5% pass, ≤ 10% warning (reference 1.33)"
+ },
+ {
+  "k": "Strouhal sayısı St = f·D/U",
+  "en": "Strouhal number St = f·D/U"
+ },
+ {
+  "k": "Sıcaklık dağılımı (iki katmanlı duvar)",
+  "en": "Temperature distribution (two-layer wall)"
+ },
+ {
+  "k": "Sıcaklık profili, en büyük sapma",
+  "en": "Temperature profile, max deviation"
+ },
+ {
+  "k": "Sıfır basınç gradyanlı laminer sınır tabaka: yerel sürtünme katsayısı Cf = 0.664/√Re_x ve x = 0.5·L'deki benzerlik profili u/U(η), Python'da atış yöntemiyle çözülen Blasius denklemiyle karşılaştırılır.",
+  "en": "Laminar boundary layer with zero pressure gradient: the local skin friction coefficient Cf = 0.664/√Re_x and the similarity profile u/U(η) at x = 0.5·L are compared with the Blasius equation solved in Python by the shooting method."
+ },
+ {
+  "k": "T_ara ve profil: |Δ|/(T₁−T₂) ≤ %0.2 geçti, ≤ %1 uyarı; ısı akısı: ≤ %0.5 geçti, ≤ %2 uyarı",
+  "en": "T_interface and profile: |Δ|/(T₁−T₂) ≤ 0.2% pass, ≤ 1% warning; heat flux: ≤ 0.5% pass, ≤ 2% warning"
+ },
+ {
+  "k": "Tablo I: u(y), x = 0.5",
+  "en": "Table I: u(y), x = 0.5"
+ },
+ {
+  "k": "Tablo II: v(x), y = 0.5",
+  "en": "Table II: v(x), y = 0.5"
+ },
+ {
+  "k": "U = 1, L = 1, ν = 1e−5 → Re_L = 10⁵; levha önünde 0.2·L simetri bölgesi, üst sınır açık (p = 0)",
+  "en": "U = 1, L = 1, ν = 1e−5 → Re_L = 10⁵; 0.2·L symmetry region ahead of the plate, open top boundary (p = 0)"
+ },
+ {
+  "k": "Yeniden tutunma uzunluğu x_r / h",
+  "en": "Reattachment length x_r / h"
+ },
+ {
+  "k": "Yerel sürtünme katsayısı",
+  "en": "Local skin friction coefficient"
+ },
+ {
+  "k": "Yerel sürtünme katsayısı Cf, x/L =",
+  "en": "Local skin friction coefficient Cf, x/L ="
+ },
+ {
+  "k": "[myFoam] Doğrulama değerlendirilemedi:",
+  "en": "[myFoam] Validation could not be evaluated:"
+ },
+ {
+  "k": "[myFoam] Doğrulama sonucu:",
+  "en": "[myFoam] Validation result:"
+ },
+ {
+  "k": "analiz başlangıcı",
+  "en": "analysis start"
+ },
+ {
+  "k": "aralığında merkez çizgisi basıncına doğru uydurma",
+  "en": "fit to the centerline pressure over the range"
+ },
+ {
+  "k": "arasında en büyük değişim",
+  "en": "largest change between"
+ },
+ {
+  "k": "bağlı arayüz yamasındaki (…_to_…) değer",
+  "en": "value on the coupled interface patch (…_to_…)"
+ },
+ {
+  "k": "beklenen 0.332057",
+  "en": "expected 0.332057"
+ },
+ {
+  "k": "bilgi amaçlı (referans karşılaştırması yok)",
+  "en": "informational (no reference comparison)"
+ },
+ {
+  "k": "bölge alanları: sabit sıcaklıklı yüzler ve arayüz",
+  "en": "region fields: fixed-temperature faces and interface"
+ },
+ {
+  "k": "doğrulama: referansla karşılaştır",
+  "en": "validation: compare with reference"
+ },
+ {
+  "k": "en büyük göreli sapma %",
+  "en": "max relative deviation %"
+ },
+ {
+  "k": "forceCoeffs sütunları beklenenden farklı:",
+  "en": "forceCoeffs columns differ from expected:"
+ },
+ {
+  "k": "forceCoeffs tablosu boş.",
+  "en": "The forceCoeffs table is empty."
+ },
+ {
+  "k": "geçti, ≤",
+  "en": "pass, ≤"
+ },
+ {
+  "k": "girdap kopması oluşmadı ya da analiz penceresinde 3'ten az periyot var",
+  "en": "no vortex shedding occurred or the analysis window contains fewer than 3 periods"
+ },
+ {
+  "k": "göreli hata",
+  "en": "relative error"
+ },
+ {
+  "k": "göreli hata ≤ %1 geçti, ≤ %3 uyarı",
+  "en": "relative error ≤ 1% pass, ≤ 3% warning"
+ },
+ {
+  "k": "h = 1, U = 1, Re_h = 36 000; giriş kanalı 84·h (sınır tabakası basamağa ≈1.5·h kalınlıkta ulaşır), basamak sonrası 30·h",
+  "en": "h = 1, U = 1, Re_h = 36,000; inlet channel 84·h (the boundary layer reaches the step at a thickness of ≈1.5·h), 30·h after the step"
+ },
+ {
+  "k": "hücre değerlerine uydurulan parabolün tepe noktası",
+  "en": "vertex of the parabola fitted to the cell values"
+ },
+ {
+  "k": "k-ω SST, duvar fonksiyonlu (Spalding)",
+  "en": "k-ω SST, with wall functions (Spalding)"
+ },
+ {
+  "k": "k_A = 205, k_B = 16 W/(m·K); topoSet kutuları → splitMeshRegions → chtMultiRegionSimpleFoam",
+  "en": "k_A = 205, k_B = 16 W/(m·K); topoSet boxes → splitMeshRegions → chtMultiRegionSimpleFoam"
+ },
+ {
+  "k": "karşılaştırma aralığı",
+  "en": "comparison range"
+ },
+ {
+  "k": "ortalama sapma",
+  "en": "mean deviation"
+ },
+ {
+  "k": "ortalama |Cf − Cf_Blasius| / Cf_Blasius",
+  "en": "mean |Cf − Cf_Blasius| / Cf_Blasius"
+ },
+ {
+  "k": "periyot (Cl'nin yukarı sıfır geçişlerinden), periyot sapması %",
+  "en": "period (from upward zero crossings of Cl), period deviation %"
+ },
+ {
+  "k": "postProcessing/forceCoeffs yok: çözücü kuvvet katsayılarını yazmamış.",
+  "en": "postProcessing/forceCoeffs is missing: the solver did not write force coefficients."
+ },
+ {
+  "k": "profil: max |Δu|/u_max ≤ 0.01 geçti, ≤ 0.03 uyarı; dp/dx ve u_max: göreli hata ≤ %1 geçti, ≤ %3 uyarı",
+  "en": "profile: max |Δu|/u_max ≤ 0.01 pass, ≤ 0.03 warning; dp/dx and u_max: relative error ≤ 1% pass, ≤ 3% warning"
+ },
+ {
+  "k": "süreklilik denetimi, 1 olmalı",
+  "en": "continuity check, should be 1"
+ },
+ {
+  "k": "u / U_kapak",
+  "en": "u / U_lid"
+ },
+ {
+  "k": "u / U_ort",
+  "en": "u / U_mean"
+ },
+ {
+  "k": "u hızı, dikey merkez çizgisi (x = 0.5)",
+  "en": "u velocity, vertical centerline (x = 0.5)"
+ },
+ {
+  "k": "u ve v: en büyük |Δ|/U_kapak ≤ 0.02 geçti, ≤ 0.05 uyarı",
+  "en": "u and v: max |Δ|/U_lid ≤ 0.02 pass, ≤ 0.05 warning"
+ },
+ {
+  "k": "u ve v: en büyük |Δ|/U_kapak ≤ 0.03 geçti, ≤ 0.06 uyarı",
+  "en": "u and v: max |Δ|/U_lid ≤ 0.03 pass, ≤ 0.06 warning"
+ },
+ {
+  "k": "u(y) dikey merkez çizgisinde (x = 0.5), en büyük sapma",
+  "en": "u(y) on the vertical centerline (x = 0.5), max deviation"
+ },
+ {
+  "k": "u/U profili, x =",
+  "en": "u/U profile, x ="
+ },
+ {
+  "k": "u_max / U_ort",
+  "en": "u_max / U_mean"
+ },
+ {
+  "k": "u_min (dikey merkez çizgisi)",
+  "en": "u_min (vertical centerline)"
+ },
+ {
+  "k": "v / U_kapak",
+  "en": "v / U_lid"
+ },
+ {
+  "k": "v hızı, yatay merkez çizgisi (y = 0.5)",
+  "en": "v velocity, horizontal centerline (y = 0.5)"
+ },
+ {
+  "k": "v(x) yatay merkez çizgisinde (y = 0.5), en büyük sapma",
+  "en": "v(x) on the horizontal centerline (y = 0.5), max deviation"
+ },
+ {
+  "k": "x_r/h: göreli hata ≤ %5 geçti, ≤ %10 uyarı",
+  "en": "x_r/h: relative error ≤ 5% pass, ≤ 10% warning"
+ },
+ {
+  "k": "|Δ|/U_kapak ≤",
+  "en": "|Δ|/U_lid ≤"
+ },
+ {
+  "k": "~1 dk (1 çekirdek)",
+  "en": "~1 min (1 core)"
+ },
+ {
+  "k": "~10–20 s (1 çekirdek)",
+  "en": "~10–20 s (1 core)"
+ },
+ {
+  "k": "~15–25 dk (1 çekirdek)",
+  "en": "~15–25 min (1 core)"
+ },
+ {
+  "k": "~1–2 dk (1 çekirdek)",
+  "en": "~1–2 min (1 core)"
+ },
+ {
+  "k": "~5 s (1 çekirdek)",
+  "en": "~5 s (1 core)"
+ },
+ {
+  "k": "~6 dk (1 çekirdek, 4 000 iterasyon)",
+  "en": "~6 min (1 core, 4,000 iterations)"
+ },
+ {
+  "k": "·H'de, en büyük sapma",
+  "en": "·H, max deviation"
+ },
+ {
+  "k": "Çalıştırma adımları kayıtlı değil: vakayı kütüphaneden yeniden oluşturun.",
+  "en": "Run steps are not recorded: recreate the case from the library."
+ },
+ {
+  "k": "Ön kenarın yakınında (x/L < 0.1) Navier–Stokes çözümü sınır tabaka yaklaşımından ayrılır; bu bölge karşılaştırmaya alınmaz.",
+  "en": "Near the leading edge (x/L < 0.1) the Navier–Stokes solution departs from the boundary layer approximation; this region is excluded from the comparison."
+ },
+ {
+  "k": "önceki sonuçları temizle",
+  "en": "clear previous results"
+ },
+ {
+  "k": "İki katmanlı duvarda ısı iletimi (CHT)",
+  "en": "Heat conduction in a two-layer wall (CHT)"
+ },
+ {
+  "k": "İki katı bölge (alüminyum 0.1 m + paslanmaz çelik 0.01 m), dış yüzler 400 K ve 300 K: arayüz sıcaklığı, doğrusal profiller ve ısı akısı analitik seri direnç çözümüyle karşılaştırılır (bölgelere ayırma ve ısıl bağlı arayüz koşulu).",
+  "en": "Two solid regions (aluminum 0.1 m + stainless steel 0.01 m), outer faces at 400 K and 300 K: the interface temperature, linear profiles and heat flux are compared with the analytical series-resistance solution (region splitting and thermally coupled interface condition)."
+ },
+ {
+  "k": "İletkenlikler k_A / k_B",
+  "en": "Conductivities k_A / k_B"
+ },
+ {
+  "k": "≤ %0.2 geçti, ≤ %1 uyarı",
+  "en": "≤ 0.2% pass, ≤ 1% warning"
+ },
+ {
+  "k": "≤ %0.5 geçti, ≤ %2 uyarı",
+  "en": "≤ 0.5% pass, ≤ 2% warning"
+ },
+ {
+  "k": "≤ %1 geçti, ≤ %3 uyarı",
+  "en": "≤ 1% pass, ≤ 3% warning"
+ },
+ {
+  "k": "≤ %3 geçti, ≤ %6 uyarı",
+  "en": "≤ 3% pass, ≤ 6% warning"
+ },
+ {
+  "k": "≤ %5 geçti, ≤ %10 uyarı (2B çözümlerin yayılımı 1.32–1.35)",
+  "en": "≤ 5% pass, ≤ 10% warning (spread of 2D solutions 1.32–1.35)"
+ },
+ {
+  "k": "≤ %5 geçti, ≤ %10 uyarı (deney belirsizliği ±0.10; RANS model belirsizliği daha büyüktür)",
+  "en": "≤ 5% pass, ≤ 10% warning (experimental uncertainty ±0.10; RANS model uncertainty is larger)"
+ },
+ {
+  "k": "≤ 0.01 geçti, ≤ 0.03 uyarı",
+  "en": "≤ 0.01 pass, ≤ 0.03 warning"
+ },
+ {
+  "k": "≤ 0.02 geçti, ≤ 0.05 uyarı",
+  "en": "≤ 0.02 pass, ≤ 0.05 warning"
+ },
+ {
+  "k": "Analitik çözüm (düzlem Poiseuille akışı): u(y) = 6·U·(y/H)·(1−y/H), dp/dx = −12·μ·U/H²; ör. F. M. White, Viscous Fluid Flow, 3. baskı, McGraw-Hill (2006), bölüm 3-3.",
+  "en": "Analytical solution (plane Poiseuille flow): u(y) = 6·U·(y/H)·(1−y/H), dp/dx = −12·μ·U/H²; e.g. F. M. White, Viscous Fluid Flow, 3rd ed., McGraw-Hill (2006), section 3-3."
+ },
+ {
+  "k": "Analitik çözüm (seri ısıl dirençler, Fourier yasası): q = (T₁ − T₂)/(L_A/k_A + L_B/k_B), T_ara = T₁ − q·L_A/k_A; ör. F. P. Incropera, D. P. DeWitt, Fundamentals of Heat and Mass Transfer, bölüm 3.1.",
+  "en": "Analytical solution (series thermal resistances, Fourier's law): q = (T₁ − T₂)/(L_A/k_A + L_B/k_B), T_interface = T₁ − q·L_A/k_A; e.g. F. P. Incropera, D. P. DeWitt, Fundamentals of Heat and Mass Transfer, section 3.1."
+ },
+ {
+  "k": "C. H. K. Williamson (1996), \"Vortex dynamics in the cylinder wake\", Annu. Rev. Fluid Mech. 28:477–539; paralel çözülme eğrisi St = −3.3265/Re + 0.1816 + 1.6·10⁻⁴·Re (Williamson 1988, Phys. Fluids 31:2742) → Re = 100 için St ≈ 0.164; deney aralığı 0.164–0.166.",
+  "en": "C. H. K. Williamson (1996), \"Vortex dynamics in the cylinder wake\", Annu. Rev. Fluid Mech. 28:477–539; parallel-shedding curve St = −3.3265/Re + 0.1816 + 1.6·10⁻⁴·Re (Williamson 1988, Phys. Fluids 31:2742) → St ≈ 0.164 for Re = 100; experimental range 0.164–0.166."
+ },
+ {
+  "k": "D. M. Driver, H. L. Seegmiller (1985), \"Features of a reattaching turbulent shear layer in divergent channel flow\", AIAA J. 23(2):163–171: düz üst duvar, genişleme oranı 1.125, Re_h = 36 000, yeniden tutunma x_r/h = 6.26 ± 0.10.",
+  "en": "D. M. Driver, H. L. Seegmiller (1985), \"Features of a reattaching turbulent shear layer in divergent channel flow\", AIAA J. 23(2):163–171: flat upper wall, expansion ratio 1.125, Re_h = 36,000, reattachment x_r/h = 6.26 ± 0.10."
+ },
+ {
+  "k": "H. Blasius (1908), \"Grenzschichten in Flüssigkeiten mit kleiner Reibung\", Z. Math. Phys. 56:1–37. Benzerlik çözümü burada atış yöntemiyle hesaplanır: f″(0) = 0.332057, Cf = 0.664/√Re_x (L. Howarth 1938, Proc. R. Soc. Lond. A 164:547–579).",
+  "en": "H. Blasius (1908), \"Grenzschichten in Flüssigkeiten mit kleiner Reibung\", Z. Math. Phys. 56:1–37. The similarity solution is computed here by the shooting method: f″(0) = 0.332057, Cf = 0.664/√Re_x (L. Howarth 1938, Proc. R. Soc. Lond. A 164:547–579)."
+ },
+ {
+  "k": "Ortalama sürükleme için tek bir deney değeri yok; 2B sayısal çözümler 1.32–1.35 verir, ör. J. Park, K. Kwon, H. Choi (1998), KSME Int. J. 12(6):1200–1205: C_D = 1.33 (Re = 100).",
+  "en": "There is no single experimental value for the mean drag; 2D numerical solutions give 1.32–1.35, e.g. J. Park, K. Kwon, H. Choi (1998), KSME Int. J. 12(6):1200–1205: C_D = 1.33 (Re = 100)."
+ },
+ {
+  "k": "U. Ghia, K. N. Ghia, C. T. Shin (1982), \"High-Re solutions for incompressible flow using the Navier-Stokes equations and a multigrid method\", J. Comput. Phys. 48:387–411, Tablo I ve II.",
+  "en": "U. Ghia, K. N. Ghia, C. T. Shin (1982), \"High-Re solutions for incompressible flow using the Navier-Stokes equations and a multigrid method\", J. Comput. Phys. 48:387–411, Tables I and II."
+ },
+ {
+  "k": "Doğrulama Vakaları",
+  "en": "Validation Cases"
+ },
+ {
+  "k": "Geçmiş",
+  "en": "History"
+ },
+ {
+  "k": "Karşılaştır",
+  "en": "Compare"
+ },
+ {
+  "k": "Parametrik Çalışma",
+  "en": "Parametric Study"
+ },
+ {
+  "k": "Rapor",
+  "en": "Report"
+ },
+ {
+  "k": "Uzak Çalıştırma",
+  "en": "Remote Run"
+ },
+ {
+  "k": "Hareketli mesh, kayan arayüz, bindirmeli mesh… mesh'i ve ayarlarıyla çalışmaya hazır vakalar.",
+  "en": "Ready-to-run cases with moving mesh, sliding interface, overset mesh… including mesh and settings."
+ },
+ {
+  "k": "Hazır başlangıç vakaları",
+  "en": "Starter cases"
+ },
+ {
+  "k": "Hazır başlangıç vakası",
+  "en": "Starter case"
+ },
+ {
+  "k": "(hata verirse devam edilir)",
+  "en": "(continues if it fails)"
+ },
+ {
+  "k": "Adımlar bir iş olarak Çalıştır panelinde izlenir. Ayarları önce gözden geçirmek isterseniz \"Sonra\"yı seçin; aynı adımlar Çalıştır panelinde de önerilir.",
+  "en": "The steps are tracked as a job in the Run panel. If you want to review the settings first, choose \"Later\"; the same steps are also suggested in the Run panel."
+ },
+ {
+  "k": "Bir başlangıç vakası seçin",
+  "en": "Select a starter case"
+ },
+ {
+  "k": "Bir başlangıç vakası seçin.",
+  "en": "Select a starter case."
+ },
+ {
+  "k": "Bu başlangıç vakasının parametresi yok.",
+  "en": "This starter case has no parameters."
+ },
+ {
+  "k": "Hazır başlangıç vakası mesh'iyle, sınır koşullarıyla ve çözücü ayarlarıyla birlikte eksiksiz üretilir;",
+  "en": "A starter case is generated complete with its mesh, boundary conditions and solver settings;"
+ },
+ {
+  "k": "Kayıtlı başlangıç vakası yok.",
+  "en": "the parameters below actually change the geometry and physics. After creating it, you can run the steps (mesh → … → solver) with a single click."
+ },
+ {
+  "k": "Sonra",
+  "en": "No starter cases registered."
+ },
+ {
+  "k": "aşağıdaki parametreler geometriyi ve fiziği gerçekten değiştirir. Oluşturduktan sonra adımları (mesh → … → çözücü) tek tıkla çalıştırabilirsiniz.",
+  "en": "Later"
+ },
+ {
+  "k": "Çalıştırılacak adımlar",
+  "en": "Steps to run"
+ },
+ {
+  "k": "(sonuç yok)",
+  "en": "(no result)"
+ },
+ {
+  "k": "Başlangıç ve bitiş için üç koordinat girin",
+  "en": "Enter three coordinates for the start and the end"
+ },
+ {
+  "k": "Bileşen",
+  "en": "Component"
+ },
+ {
+  "k": "En az bir vaka seçin.",
+  "en": "Select at least one case."
+ },
+ {
+  "k": "Etkin vaka olarak aç",
+  "en": "Open as active case"
+ },
+ {
+  "k": "Fark alanı",
+  "en": "Difference field"
+ },
+ {
+  "k": "Fark için iki vaka seçin.",
+  "en": "Select two cases for the difference."
+ },
+ {
+  "k": "Karşılaştırılan vakalar",
+  "en": "Compared cases"
+ },
+ {
+  "k": "Ortak alan yok.",
+  "en": "No common field."
+ },
+ {
+  "k": "Seçilen vakalarda çözücü logu yok.",
+  "en": "The selected cases have no solver log."
+ },
+ {
+  "k": "Seçilen vakaların hepsinde bulunan bir alan yok (son zaman).",
+  "en": "No field is present in all the selected cases (last time)."
+ },
+ {
+  "k": "Varsayılan seçim: etkin vaka ve parametrik çalışma varyantları. Vakalar yalnızca okunur.",
+  "en": "Default selection: the active case and parametric study variants. Cases are read-only."
+ },
+ {
+  "k": "bağıl RMS",
+  "en": "relative RMS"
+ },
+ {
+  "k": "bileşen",
+  "en": "component"
+ },
+ {
+  "k": "en büyük |fark| konumu",
+  "en": "location of max |difference|"
+ },
+ {
+  "k": "tümü",
+  "en": "all"
+ },
+ {
+  "k": "yalnızca farklı olanlar",
+  "en": "only those that differ"
+ },
+ {
+  "k": "zaman / iterasyon",
+  "en": "time / iteration"
+ },
+ {
+  "k": "Çizgi boyunca",
+  "en": "Along a line"
+ },
+ {
+  "k": "Anlık görüntü al",
+  "en": "Take snapshot"
+ },
+ {
+  "k": "Anlık görüntü silindi",
+  "en": "Snapshot deleted"
+ },
+ {
+  "k": "Anlık görüntüler",
+  "en": "Snapshots"
+ },
+ {
+  "k": "Bu dosya anlık görüntüde yoktu: kaldırılır (şimdiki durum önce otomatik saklanır)",
+  "en": "This file was not in the snapshot: it will be removed (the current state is saved automatically first)"
+ },
+ {
+  "k": "Değişen dosyalar geri yazılır, sonradan eklenenler kaldırılır; şimdiki durum önce otomatik saklanır",
+  "en": "Changed files are written back and files added later are removed; the current state is saved automatically first"
+ },
+ {
+  "k": "Dosya metin farkı göstermek için çok büyük.",
+  "en": "The file is too large to show a text diff."
+ },
+ {
+  "k": "Etiket",
+  "en": "Label"
+ },
+ {
+  "k": "Etiketi değiştir…",
+  "en": "Change label…"
+ },
+ {
+  "k": "Fark",
+  "en": "Diff"
+ },
+ {
+  "k": "Fark yok: iki anlık görüntü aynı.",
+  "en": "No differences: the two snapshots are identical."
+ },
+ {
+  "k": "Fark yok: şimdiki kurulum bu anlık görüntüyle aynı.",
+  "en": "No differences: the current setup is identical to this snapshot."
+ },
+ {
+  "k": "Fark çok uzun; ilk satırlar gösteriliyor.",
+  "en": "The diff is too long; showing the first lines."
+ },
+ {
+  "k": "Geri al",
+  "en": "Undo"
+ },
+ {
+  "k": "Geri alındı: kurulum geri yüklemeden önceki hâline döndü",
+  "en": "Undone: the setup returned to its state before the restore"
+ },
+ {
+  "k": "Geri dön",
+  "en": "Revert"
+ },
+ {
+  "k": "Geri dön (tümünü geri yükle)",
+  "en": "Revert (restore everything)"
+ },
+ {
+  "k": "Henüz anlık görüntü yok. \"Anlık görüntü al\" ile şimdiki kurulumu saklayın; riskli işlemlerden önce myFoam kendisi de alır.",
+  "en": "No snapshots yet. Use \"Take snapshot\" to save the current setup; myFoam also takes one itself before risky operations."
+ },
+ {
+  "k": "Hepsini geri yükle (bu görüntüye dön)",
+  "en": "Restore all (revert to this snapshot)"
+ },
+ {
+  "k": "Kurulum zaten bu anlık görüntüyle aynı",
+  "en": "The setup is already identical to this snapshot"
+ },
+ {
+  "k": "Kurulumu bu anlık görüntüdeki hâline getir (şimdiki durum önce otomatik saklanır)",
+  "en": "Restore the setup to its state in this snapshot (the current state is saved automatically first)"
+ },
+ {
+  "k": "Mesh'i de dahil et",
+  "en": "Include the mesh"
+ },
+ {
+  "k": "Sabitle (otomatik temizlemede silinmesin)",
+  "en": "Pin (do not delete on automatic cleanup)"
+ },
+ {
+  "k": "Sabitlemeyi kaldır",
+  "en": "Unpin"
+ },
+ {
+  "k": "Saklananlar: system/, constant/ (mesh hariç), 0/, 0.orig/ ve .myfoam ayarları. Önceki görüntüyle aynı dosyalar ek yer kaplamaz.",
+  "en": "Saved: system/, constant/ (except mesh), 0/, 0.orig/ and .myfoam settings. Files identical to the previous snapshot take no extra space."
+ },
+ {
+  "k": "Satır satır farkı göster",
+  "en": "Show line-by-line diff"
+ },
+ {
+  "k": "Sil…",
+  "en": "Delete…"
+ },
+ {
+  "k": "Yalnızca bu dosyayı anlık görüntüdeki hâline getir (şimdiki durum önce otomatik saklanır)",
+  "en": "Restore only this file to its state in the snapshot (the current state is saved automatically first)"
+ },
+ {
+  "k": "Yeni etiket",
+  "en": "New label"
+ },
+ {
+  "k": "aynı",
+  "en": "same"
+ },
+ {
+  "k": "constant/polyMesh, constant/triSurface ve mesh bilgi alanları (cellLevel…) de saklanır; büyük olabilir. Kapalıyken yalnızca kurulum dosyaları saklanır.",
+  "en": "constant/polyMesh, constant/triSurface and mesh info fields (cellLevel…) are also saved; this can be large. When off, only setup files are saved."
+ },
+ {
+  "k": "değişti",
+  "en": "changed"
+ },
+ {
+  "k": "mesh dahil",
+  "en": "mesh included"
+ },
+ {
+  "k": "myFoam vakanın kurulum dosyalarının (system, constant, 0, 0.orig ve .myfoam ayarları) anlık görüntülerini saklar. Çözücü değişikliği, şablon yenileme, 0.orig → 0 kopyalama ve geri yükleme gibi riskli işlemlerden önce otomatik görüntü alınır. \"Geri dön\" kurulumu o işlemden önceki hâline tek tıkla döndürür; dönmeden önce şimdiki durum da saklandığı için bu da geri alınabilir.",
+  "en": "myFoam keeps snapshots of the case setup files (system, constant, 0, 0.orig and .myfoam settings). A snapshot is taken automatically before risky operations such as solver changes, template refresh, copying 0.orig → 0 and restoring. \"Revert\" returns the setup to its state before that operation with a single click; since the current state is also saved before reverting, this can be undone too."
+ },
+ {
+  "k": "otomatik · sabit",
+  "en": "auto · pinned"
+ },
+ {
+  "k": "ör. k-omega SST ile çalışan kurulum",
+  "en": "e.g. a setup running with k-omega SST"
+ },
+ {
+  "k": "İkili dosya: metin farkı gösterilemiyor.",
+  "en": "Binary file: a text diff cannot be shown."
+ },
+ {
+  "k": "İçerik aynı.",
+  "en": "Content is identical."
+ },
+ {
+  "k": "Şimdi anlık görüntü al",
+  "en": "Take snapshot now"
+ },
+ {
+  "k": "Şimdiki kurulum",
+  "en": "Current setup"
+ },
+ {
+  "k": "Şimdiki kurulum bu anlık görüntüyle aynı",
+  "en": "The current setup is identical to this snapshot"
+ },
+ {
+  "k": "Şimdiki kurulumla karşılaştır",
+  "en": "Compare with current setup"
+ },
+ {
+  "k": "Şimdiki kurulumu etiketli bir anlık görüntü olarak sakla",
+  "en": "Save the current setup as a labeled snapshot"
+ },
+ {
+  "k": "(büyüklük)",
+  "en": "(magnitude)"
+ },
+ {
+  "k": "Bulut",
+  "en": "Cloud"
+ },
+ {
+  "k": "Daha çok parsel varsa eşit aralıklı bir alt küme gösterilir.",
+  "en": "If there are more parcels, an evenly spaced subset is shown."
+ },
+ {
+  "k": "Değiştirme (ortak renk ölçeği)",
+  "en": "Change (shared color scale)"
+ },
+ {
+  "k": "Ekran pikseli.",
+  "en": "Screen pixels."
+ },
+ {
+  "k": "En çok nokta",
+  "en": "Max points"
+ },
+ {
+  "k": "Görüntüleyicide tek renk ölçeği var: parçacıklar renkliyken sınırlar düz renge alınır. Yalnızca parçacıkları görmek için yukarıda Görünüm → Boş seçin.",
+  "en": "The viewer has a single color scale: while particles are colored, the boundaries are set to a solid color. To see only the particles, choose View → Empty above."
+ },
+ {
+  "k": "Hedef çap",
+  "en": "Target diameter"
+ },
+ {
+  "k": "Henüz parçacık çıktısı yok — çözücüyü çalıştırın.",
+  "en": "There is no particle output yet — run the solver."
+ },
+ {
+  "k": "Hız |U|",
+  "en": "Velocity |U|"
+ },
+ {
+  "k": "Kapalı.",
+  "en": "Off."
+ },
+ {
+  "k": "Konumlar hücre merkezlerinden (yaklaşık): bu zamanda yalnızca \"coordinates\" dosyası var.",
+  "en": "Positions are from cell centers (approximate): only the \"coordinates\" file exists at this time."
+ },
+ {
+  "k": "Nokta boyutu",
+  "en": "Point size"
+ },
+ {
+  "k": "Parsel",
+  "en": "Parcel"
+ },
+ {
+  "k": "Parsel başına parçacık",
+  "en": "Particles per parcel"
+ },
+ {
+  "k": "Parçacıklar",
+  "en": "Particles"
+ },
+ {
+  "k": "Parçacıklar yüklenemedi:",
+  "en": "Could not load particles:"
+ },
+ {
+  "k": "Parçacıkları göster",
+  "en": "Show particles"
+ }
+]

@@ -1,0 +1,1322 @@
+[
+ {
+  "k": "Başlangıç ve sınır koşullarını (özellikle k, epsilon/omega, nut, T, p) ve birimlerini kontrol edin.",
+  "en": "Check the initial and boundary conditions (especially k, epsilon/omega, nut, T, p) and their units."
+ },
+ {
+  "k": "Bilinmeyen hata",
+  "en": "Unknown error"
+ },
+ {
+  "k": "Bilinmeyen sınır koşulu tipi:",
+  "en": "Unknown boundary condition type:"
+ },
+ {
+  "k": "Bilinmeyen şema:",
+  "en": "Unknown scheme:"
+ },
+ {
+  "k": "Bir iç döngü (ör. lineer çözücü veya MULES) azami iterasyona ulaştı; büyük olasılıkla çözüm ıraksıyor.",
+  "en": "An inner loop (e.g. linear solver or MULES) reached its maximum iterations; the solution is most likely diverging."
+ },
+ {
+  "k": "Blok köşe sıralaması (sağ el kuralı) ya da yüz tanımları tutarsız. Köşeler alt yüzde saat yönünün tersine, sonra üst yüzde aynı sırayla verilmelidir; ortak yüzler aynı köşe numaralarını kullanmalıdır.",
+  "en": "The block vertex ordering (right-hand rule) or face definitions are inconsistent. Vertices must be listed counterclockwise on the bottom face, then in the same order on the top face; shared faces must use the same vertex numbers."
+ },
+ {
+  "k": "Boyut (birim) uyumsuzluğu",
+  "en": "Dimension (unit) mismatch"
+ },
+ {
+  "k": "Bu araç (ör. reconstructPar) işlenecek bir zaman klasörü bulamadı. Genellikle çözücü yeni bir sonuç yazmadığında olur: endTime, writeInterval'ın tam katı değilse son durum diske yazılmaz. reconstructPar ayrıca varsayılan olarak 0 zamanını atlar.",
+  "en": "This tool (e.g. reconstructPar) found no time directory to process. This usually happens when the solver has not written a new result: if endTime is not an exact multiple of writeInterval, the final state is not written to disk. reconstructPar also skips time 0 by default."
+ },
+ {
+  "k": "Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; silinmesi güvenlidir.",
+  "en": "This file is an info field written by snappyHexMesh; it is safe to delete."
+ },
+ {
+  "k": "Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; çözüm için gerekli değildir, silinebilir.",
+  "en": "This file is an info field written by snappyHexMesh; it is not needed for the solution and can be deleted."
+ },
+ {
+  "k": "Courant sayısı yüksek (maks",
+  "en": "Courant number is high (max"
+ },
+ {
+  "k": "Derleyici → Yeni proje → Sınır koşulu (foamNewBC) ya da Fonksiyon nesnesi: kodu oraya taşıyın, derleyin; myFoam kütüphaneyi controlDict 'libs' listesine ekler ve tipi Sınır Koşulları panelinde 'Kendi derlediklerim' altında gösterir.",
+  "en": "Compiler → New project → Boundary condition (foamNewBC) or Function object: move the code there and build; myFoam adds the library to the controlDict 'libs' list and shows the type under 'Built by me' in the Boundary Conditions panel."
+ },
+ {
+  "k": "Dosya bulunamadı:",
+  "en": "File not found:"
+ },
+ {
+  "k": "Duvar fonksiyonu duvar olmayan yamada:",
+  "en": "Wall function on a non-wall patch:"
+ },
+ {
+  "k": "Duvar fonksiyonu tipindeki sınır koşulları (nutkWallFunction, epsilonWallFunction, ...) yalnızca mesh tipi 'wall' olan yamalarda kullanılabilir.",
+  "en": "Boundary conditions of wall function type (nutkWallFunction, epsilonWallFunction, ...) can only be used on patches whose mesh type is 'wall'."
+ },
+ {
+  "k": "Eksik ayrıklaştırma şeması:",
+  "en": "Missing discretization scheme:"
+ },
+ {
+  "k": "Enerji (h/e) için gevşetme katsayısını 0.5-0.7'ye çekin",
+  "en": "Reduce the relaxation factor for energy (h/e) to 0.5-0.7"
+ },
+ {
+  "k": "Enerjiden sıcaklığa dönüşüm yakınsamadı: çözüm ıraksıyor ya da negatif/çok büyük sıcaklıklar oluştu. Genellikle çok büyük zaman adımı, kötü başlangıç alanı ya da hatalı enerji sınır koşulundan kaynaklanır.",
+  "en": "Energy-to-temperature conversion did not converge: the solution is diverging or negative/very large temperatures have occurred. Usually caused by a time step that is too large, a bad initial field, or a faulty energy boundary condition."
+ },
+ {
+  "k": "Fonksiyon nesnesi (ör. forces) yanlış çözücüyle ya da eksik rho ayarıyla çalışıyor olabilir: sıkıştırılamazda rho rhoInf; rhoInf 1.225; kullanın.",
+  "en": "The function object (e.g. forces) may be running with the wrong solver or with a missing rho setting: for incompressible, use rho rhoInf; rhoInf 1.225;"
+ },
+ {
+  "k": "Geometri panelinden STL yükleyin ya da snappyHexMeshDict → geometry içindeki dosya adını düzeltin.",
+  "en": "Load an STL from the Geometry panel or fix the file name in snappyHexMeshDict → geometry."
+ },
+ {
+  "k": "Gerekli bir dosya eksik.",
+  "en": "A required file is missing."
+ },
+ {
+  "k": "Gevşetme katsayılarını ve şemaları gözden geçirin",
+  "en": "Review the relaxation factors and schemes"
+ },
+ {
+  "k": "Geçerli seçenekler:",
+  "en": "Valid options:"
+ },
+ {
+  "k": "Giriş k/ε/ω değerlerini türbülans hesaplayıcıyla kontrol edin",
+  "en": "Check the inlet k/ε/ω values with the turbulence calculator"
+ },
+ {
+  "k": "Hiçbir sınırda basınç sabitlenmemiş (kapalı alan ya da tüm sınırlar hız/duvar). Bu durumda basınç seviyesi belirsizdir; fvSolution içinde bir referans hücre ve değer verilmelidir.",
+  "en": "Pressure is not fixed at any boundary (closed domain or all boundaries are velocity/wall). In that case the pressure level is undefined; a reference cell and value must be given in fvSolution."
+ },
+ {
+  "k": "Kararlı (1. derece) şemalara geç",
+  "en": "Switch to stable (1st-order) schemes"
+ },
+ {
+  "k": "Kararlı (steady) çözümlerde konveksiyon terimleri için 'bounded' önekini kullanın.",
+  "en": "For steady-state solutions, use the 'bounded' prefix for convection terms."
+ },
+ {
+  "k": "Kararlı çözümde 1. derece (upwind) şemalarla başlayın",
+  "en": "For steady-state solutions, start with 1st-order (upwind) schemes"
+ },
+ {
+  "k": "Kararlı çözümde gevşetme katsayılarını düşürün (U 0.5-0.7, p 0.3)",
+  "en": "For steady-state solutions, reduce the relaxation factors (U 0.5-0.7, p 0.3)"
+ },
+ {
+  "k": "Kenar özellik dosyası (.eMesh) yok: önce surfaceFeatureExtract çalıştırılmalı.",
+  "en": "Edge feature file (.eMesh) missing: surfaceFeatureExtract must be run first."
+ },
+ {
+  "k": "Kodlu (coded) girdi Windows'ta çalıştırılamıyor",
+  "en": "Coded entry cannot run on Windows"
+ },
+ {
+  "k": "Kodlu girdiler WSL modunda (myFoam.ini: mode=wsl) Linux'taki gibi çalışır.",
+  "en": "Coded entries run as on Linux in WSL mode (myFoam.ini: mode=wsl)."
+ },
+ {
+  "k": "Kontrol panelinde writeInterval'ı endTime'ın böleni yapın",
+  "en": "In the Control panel, make writeInterval a divisor of endTime"
+ },
+ {
+  "k": "Konumu 3B görünümde göster",
+  "en": "Show location in 3D view"
+ },
+ {
+  "k": "Konumu otomatik bul",
+  "en": "Find location automatically"
+ },
+ {
+  "k": "Kuvvet/debi gibi büyüklüklerin oturup oturmadığını grafikten izleyin",
+  "en": "Watch in the plot whether quantities such as force/flow rate have settled"
+ },
+ {
+  "k": "Kütüphane yüklenemedi:",
+  "en": "Library could not be loaded:"
+ },
+ {
+  "k": "Mesh bilgi alanlarını (cellLevel, nSurfaceLayers…) sil",
+  "en": "Delete mesh info fields (cellLevel, nSurfaceLayers…)"
+ },
+ {
+  "k": "Mesh bulunamadı",
+  "en": "Mesh not found"
+ },
+ {
+  "k": "Mesh geçersiz: negatif hacimli hücreler var. Mesh yeniden oluşturulmalı (blockMesh köşe sırası, snappy kalite ayarları).",
+  "en": "Invalid mesh: there are cells with negative volume. The mesh must be regenerated (blockMesh vertex order, snappy quality settings)."
+ },
+ {
+  "k": "Mesh kalitesini (çarpıklık, ortogonalsizlik) kontrol edin",
+  "en": "Check mesh quality (skewness, non-orthogonality)"
+ },
+ {
+  "k": "Mesh kontrolü başarılı",
+  "en": "Mesh check passed"
+ },
+ {
+  "k": "Mesh yamasını '",
+  "en": "Change mesh patch to type '"
+ },
+ {
+  "k": "Negatif sıcaklık / yoğunluk",
+  "en": "Negative temperature / density"
+ },
+ {
+  "k": "Negatif/sıfır hacimli hücre",
+  "en": "Negative/zero-volume cell"
+ },
+ {
+  "k": "OpenFOAM uyarısı",
+  "en": "OpenFOAM warning"
+ },
+ {
+  "k": "OpenFOAM ölümcül hata",
+  "en": "OpenFOAM fatal error"
+ },
+ {
+  "k": "OpenFOAM'un Windows sürümü, kodlu sınır koşullarını, fonksiyon nesnelerini ve fvOption'ları (codedFixedValue, coded, codedSource …) ve systemCall'u her kullanıcı için güvenlik gerekçesiyle reddeder: bu sürümde 'yönetici mi?' denetimi her zaman 'evet' döner. Aynı kodu derlenmiş bir kütüphane olarak kullanabilirsiniz.",
+  "en": "The Windows build of OpenFOAM rejects coded boundary conditions, function objects and fvOptions (codedFixedValue, coded, codedSource …) and systemCall for every user for security reasons: in this build the 'is administrator?' check always returns 'yes'. You can use the same code as a compiled library."
+ },
+ {
+  "k": "PIMPLE'da nCorrectors'ı artırın",
+  "en": "Increase nCorrectors in PIMPLE"
+ },
+ {
+  "k": "PIMPLE/PISO çözücüleri son düzeltici için '<alan>Final' girdisi ister.",
+  "en": "PIMPLE/PISO solvers require a '<field>Final' entry for the last corrector."
+ },
+ {
+  "k": "Paralel çalıştırma için vaka ayrıştırılmamış (processor* klasörleri yok ya da eksik).",
+  "en": "The case is not decomposed for a parallel run (processor* directories are missing or incomplete)."
+ },
+ {
+  "k": "Residual'lar hızla büyüyor — çözüm ıraksama eğiliminde.",
+  "en": "Residuals are growing rapidly — the solution tends to diverge."
+ },
+ {
+  "k": "Son Courant sayısı maks =",
+  "en": "Final Courant number max ="
+ },
+ {
+  "k": "Sorunlu bölge:",
+  "en": "Problem region:"
+ },
+ {
+  "k": "Sorunlu hücre/yüz kümeleri yazıldı",
+  "en": "Problem cell/face sets were written"
+ },
+ {
+  "k": "Sözdizimi hatası",
+  "en": "Syntax error"
+ },
+ {
+  "k": "Sözdizimi hatası: '",
+  "en": "Syntax error: '"
+ },
+ {
+  "k": "Sözlük dosyası okunamadı (parantez, ';' veya tırnak hatası). Belirtilen satırın çevresini kontrol edin.",
+  "en": "The dictionary file could not be read (parenthesis, ';' or quote error). Check around the indicated line."
+ },
+ {
+  "k": "Süreklilik hatası yüksek",
+  "en": "High continuity error"
+ },
+ {
+  "k": "Süreç SIGKILL ile öldürüldü. WSL/Linux bellek yetersizliğinde (OOM) bunu yapar. Hücre sayısını azaltın, paralel çalıştırın ya da WSL bellek sınırını (.wslconfig) artırın.",
+  "en": "The process was killed with SIGKILL. WSL/Linux does this when it runs out of memory (OOM). Reduce the cell count, run in parallel, or raise the WSL memory limit (.wslconfig)."
+ },
+ {
+  "k": "Süreç dışarıdan sonlandırıldı (bellek yetersizliği olabilir). Hücre sayısını azaltın ya da diğer programları kapatın.",
+  "en": "The process was terminated externally (possibly out of memory). Reduce the cell count or close other programs."
+ },
+ {
+  "k": "Sıcaklık hesaplanamadı (enerji denklemi ıraksadı)",
+  "en": "Temperature could not be computed (energy equation diverged)"
+ },
+ {
+  "k": "Sıkıştırılamaz/Boussinesq çözücülerde 'alphatJayatillekeWallFunction', sıkıştırılabilirde 'compressible::alphatWallFunction' kullanılır.",
+  "en": "For incompressible/Boussinesq solvers use 'alphatJayatillekeWallFunction'; for compressible, 'compressible::alphatWallFunction'."
+ },
+ {
+  "k": "Sınır Koşulları panelinde yamaya bir rol atayın — tüm alanlar otomatik doldurulur.",
+  "en": "Assign a role to the patch in the Boundary Conditions panel — all fields are filled in automatically."
+ },
+ {
+  "k": "Sınır tabakası hücrelerinde normaldir; çekirdek akış bölgesinde ise çözümü yavaşlatır.",
+  "en": "This is normal in boundary layer cells, but in the core flow region it slows the solution down."
+ },
+ {
+  "k": "Sınır tabakası kapsaması düşük",
+  "en": "Low boundary layer coverage"
+ },
+ {
+  "k": "T sınır koşullarını ve başlangıç değerini kontrol edin",
+  "en": "Check the T boundary conditions and initial value"
+ },
+ {
+  "k": "Türbülans alanı eksik ya da türbülans modeli bu alanı oluşturmuyor (ör. laminer çözümde k istenmesi).",
+  "en": "The turbulence field is missing or the turbulence model does not create this field (e.g. k requested in a laminar solution)."
+ },
+ {
+  "k": "Türbülans modeli duvar mesafesine ihtiyaç duyuyor ama fvSchemes içinde 'wallDist { method ...; }' yok.",
+  "en": "The turbulence model needs the wall distance but 'wallDist { method ...; }' is missing in fvSchemes."
+ },
+ {
+  "k": "Türbülans terimleri için 'bounded Gauss upwind' ile başlayın",
+  "en": "For turbulence terms, start with 'bounded Gauss upwind'"
+ },
+ {
+  "k": "U, k, epsilon, omega, T, h için: solver PBiCGStab; preconditioner DILU;  ya da  solver smoothSolver; smoother symGaussSeidel;",
+  "en": "For U, k, epsilon, omega, T, h: solver PBiCGStab; preconditioner DILU;  or  solver smoothSolver; smoother symGaussSeidel;"
+ },
+ {
+  "k": "Vaka zaten ayrıştırılmış",
+  "en": "Case is already decomposed"
+ },
+ {
+  "k": "Windows'ta bu genellikle kayan nokta istisnasıdır (sıfıra bölme / taşma): başlangıç alanları veya sınır koşulları fiziksel değil (sıfır k/ε/ω, sıfır uzunluk ölçeği, uyumsuz değer).",
+  "en": "On Windows this is usually a floating-point exception (division by zero / overflow): the initial fields or boundary conditions are not physical (zero k/ε/ω, zero length scale, inconsistent values)."
+ },
+ {
+  "k": "Yama/BC tip uyumsuzluğu:",
+  "en": "Patch/BC type mismatch:"
+ },
+ {
+  "k": "Yinelemeli işlem yakınsamadı",
+  "en": "Iterative process did not converge"
+ },
+ {
+  "k": "Yüksek en-boy oranı (",
+  "en": "High aspect ratio ("
+ },
+ {
+  "k": "Yüksek hızlı bölgedeki küçük hücreleri kontrol edin",
+  "en": "Check small cells in the high-velocity region"
+ },
+ {
+  "k": "Yüksek ortogonalsizlik (",
+  "en": "High non-orthogonality ("
+ },
+ {
+  "k": "Yüksek çarpıklık (",
+  "en": "High skewness ("
+ },
+ {
+  "k": "Zaman adımı süreklilik hatası (sum local =",
+  "en": "Time-step continuity error (sum local ="
+ },
+ {
+  "k": "Zaman adımını / maxCo'yu düşürün",
+  "en": "Reduce the time step / maxCo"
+ },
+ {
+  "k": "Zaman adımını küçültün / maxCo'yu 0.5'e düşürün.",
+  "en": "Reduce the time step / reduce maxCo to 0.5."
+ },
+ {
+  "k": "adjustTimeStep yes; maxCo 0.5-0.9; kullanın",
+  "en": "Use adjustTimeStep yes; maxCo 0.5-0.9;"
+ },
+ {
+  "k": "alanında '",
+  "en": "uses the constraint condition '"
+ },
+ {
+  "k": "altında tutulmalı. Yüksek Courant ıraksamaya ve doğruluk kaybına yol açar.",
+  "en": "should not be exceeded. High Courant leads to divergence and loss of accuracy."
+ },
+ {
+  "k": "blockMesh blok tanımı hatalı",
+  "en": "Invalid blockMesh block definition"
+ },
+ {
+  "k": "checkMesh ile mesh kalitesini denetleyin; yüksek ortogonalsizlikte laplacian 'limited corrected 0.33' kullanın",
+  "en": "Check mesh quality with checkMesh; for high non-orthogonality use laplacian 'limited corrected 0.33'"
+ },
+ {
+  "k": "checkMesh sorunlu elemanları kümeler halinde yazdı; Mesh panelinde 3B olarak görüntüleyebilirsiniz:",
+  "en": "checkMesh wrote the problem elements as sets; you can view them in 3D in the Mesh panel:"
+ },
+ {
+  "k": "checkMesh tüm testleri geçti.",
+  "en": "checkMesh passed all tests."
+ },
+ {
+  "k": "civarında patladı (değer",
+  "en": "blew up (value"
+ },
+ {
+  "k": "constant/polyMesh içinde mesh yok. Önce mesh oluşturun (blockMesh / snappyHexMesh) veya bir mesh içe aktarın.",
+  "en": "No mesh in constant/polyMesh. Generate a mesh first (blockMesh / snappyHexMesh) or import a mesh."
+ },
+ {
+  "k": "controlDict → functions içinde tanımsız bir fonksiyon nesnesi tipi var ya da gerekli kütüphane 'libs' ile yüklenmemiş.",
+  "en": "There is an undefined function object type in controlDict → functions, or the required library has not been loaded via 'libs'."
+ },
+ {
+  "k": "decomposePar -force çalıştır",
+  "en": "Run decomposePar -force"
+ },
+ {
+  "k": "decomposePar'ı -force ile çalıştırın.",
+  "en": "Run decomposePar with -force."
+ },
+ {
+  "k": "deltaT'yi azaltın",
+  "en": "Reduce deltaT"
+ },
+ {
+  "k": "deltaT'yi yarıya indir",
+  "en": "Halve deltaT"
+ },
+ {
+  "k": "değer içeriyor ama mesh",
+  "en": "values, but the mesh"
+ },
+ {
+  "k": "değil.",
+  "en": "."
+ },
+ {
+  "k": "dosyasında bir sınır koşulu 'value $internalField;' kullanıyor, fakat iç alan 'nonuniform List<...>' (setFields, mapFields, potentialFoam veya mesh aracı tarafından yazılmış). OpenFOAM bir liste değerini makroyla iki kez kopyalayamaz ve bu hatayı verir. Makroyu somut bir değerle ('uniform 0') değiştirmek yeterlidir; çözücü bu değeri ilk adımda zaten yeniden hesaplar.",
+  "en": "has a boundary condition that uses 'value $internalField;', but the internal field is 'nonuniform List<...>' (written by setFields, mapFields, potentialFoam or a mesh tool). OpenFOAM cannot copy a list value twice through a macro and gives this error. Replacing the macro with a concrete value ('uniform 0') is enough; the solver recomputes this value in the first step anyway."
+ },
+ {
+  "k": "dosyasının boundaryField bölümünde karşılığı yok. Mesh yeniden oluşturulduğunda (snappy/import) yama adları değişmiş olabilir.",
+  "en": "has no matching entry in its boundaryField section. Patch names may have changed when the mesh was regenerated (snappy/import)."
+ },
+ {
+  "k": "ekle (",
+  "en": "add ("
+ },
+ {
+  "k": "eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış.",
+  "en": "elements. The field file was written for a different (old) mesh: old result/info fields were left over after the mesh was regenerated."
+ },
+ {
+  "k": "endTime'a ulaşıldı ama residualControl kriterleri sağlanmadı. En yüksek son residual:",
+  "en": "endTime was reached but the residualControl criteria were not met. Highest final residual:"
+ },
+ {
+  "k": "endTime'ı artırıp latestTime'dan devam edin",
+  "en": "Increase endTime and continue from latestTime"
+ },
+ {
+  "k": "featureAngle'ı artırın (ör. 120-180)",
+  "en": "Increase featureAngle (e.g. 120-180)"
+ },
+ {
+  "k": "fvSchemes içindeki '",
+  "en": "In fvSchemes, '"
+ },
+ {
+  "k": "fvSolution → solvers içinde '",
+  "en": "In fvSolution → solvers, '"
+ },
+ {
+  "k": "ile başlatıldı. İkisi aynı olmalı ve decomposePar bu sayıyla yeniden çalıştırılmalı.",
+  "en": "was used. The two must be the same, and decomposePar must be rerun with this count."
+ },
+ {
+  "k": "için Courant sayısı",
+  "en": "Courant number for"
+ },
+ {
+  "k": "içinde bulunamadı (ve 'default none' olduğu için varsayılan da yok). Bu, seçilen çözücü/türbülans modeli ile şemalar uyumsuz olduğunda olur.",
+  "en": "does not define it (and there is no default because of 'default none'). This happens when the selected solver/turbulence model and the schemes are incompatible."
+ },
+ {
+  "k": "içindeki liste",
+  "en": "list"
+ },
+ {
+  "k": "işlemciyle çalıştırılıyor.",
+  "en": "processors."
+ },
+ {
+  "k": "k, epsilon/omega başlangıç ve giriş değerlerinin sıfırdan büyük olduğundan emin olun (türbülans hesaplayıcı).",
+  "en": "Make sure the initial and inlet values of k, epsilon/omega are greater than zero (turbulence calculator)."
+ },
+ {
+  "k": "libs (...) içindeki kütüphane adı yanlış ya da kurulu değil.",
+  "en": "The library name in libs (...) is wrong or not installed."
+ },
+ {
+  "k": "locationInMesh mesh dışında",
+  "en": "locationInMesh is outside the mesh"
+ },
+ {
+  "k": "maxThicknessToMedialRatio'yu 0.5'e çıkarın",
+  "en": "Raise maxThicknessToMedialRatio to 0.5"
+ },
+ {
+  "k": "meshQualityControls'u (relaxed) gevşetin",
+  "en": "Relax meshQualityControls (relaxed)"
+ },
+ {
+  "k": "minThickness'ı azaltın",
+  "en": "Reduce minThickness"
+ },
+ {
+  "k": "nNonOrthogonalCorrectors 1-2 yapın (kötü mesh)",
+  "en": "Set nNonOrthogonalCorrectors to 1-2 (bad mesh)"
+ },
+ {
+  "k": "nRelaxIter ve nLayerIter'ı artırın",
+  "en": "Increase nRelaxIter and nLayerIter"
+ },
+ {
+  "k": "parça)",
+  "en": "parts)"
+ },
+ {
+  "k": "parça, çalıştırma",
+  "en": "parts, run uses"
+ },
+ {
+  "k": "parçaya ayrılmış ama",
+  "en": "parts but is run with"
+ },
+ {
+  "k": "parçaya yeniden ayrıştır",
+  "en": "parts (re-decompose)"
+ },
+ {
+  "k": "potentialFoam ile başlangıç alanı oluşturun",
+  "en": "Create the initial field with potentialFoam"
+ },
+ {
+  "k": "reconstructPar çalıştır",
+  "en": "Run reconstructPar"
+ },
+ {
+  "k": "relativeSizes true ile finalLayerThickness 0.3-0.5 deneyin",
+  "en": "Try finalLayerThickness 0.3-0.5 with relativeSizes true"
+ },
+ {
+  "k": "snappyHexMesh şu yamalarda istenen katmanları büyük ölçüde ekleyemedi:",
+  "en": "snappyHexMesh could not add most of the requested layers on these patches:"
+ },
+ {
+  "k": "snappyHexMesh/surfaceFeatureExtract'in istediği geometri dosyası constant/triSurface içinde yok.",
+  "en": "The geometry file requested by snappyHexMesh/surfaceFeatureExtract is not in constant/triSurface."
+ },
+ {
+  "k": "snappyHexMeshDict → locationInMesh noktası arka plan (blockMesh) kutusunun dışında ya da bir yüzün/kenarın tam üzerinde. Nokta akışkan bölgesinin içinde ve bir hücre yüzeyine denk gelmeyecek şekilde (ör. 0.0123 gibi rastgele ofsetle) seçilmeli.",
+  "en": "snappyHexMeshDict → locationInMesh is outside the background (blockMesh) box or exactly on a face/edge. The point must be chosen inside the fluid region and so that it does not coincide with a cell face (e.g. with a random offset like 0.0123)."
+ },
+ {
+  "k": "surfaceFeatureExtract çalıştır",
+  "en": "Run surfaceFeatureExtract"
+ },
+ {
+  "k": "system/controlDict içinde '",
+  "en": "In system/controlDict, '"
+ },
+ {
+  "k": "sözlüğünde '",
+  "en": "dictionary, '"
+ },
+ {
+  "k": "wallDist yöntemi eksik",
+  "en": "Missing wallDist method"
+ },
+ {
+  "k": "wallDist { method meshWave; } ekle",
+  "en": "Add wallDist { method meshWave; }"
+ },
+ {
+  "k": "zamanında çöktü (",
+  "en": "crashed at time ("
+ },
+ {
+  "k": "zamanında, logda hata mesajı yok. Windows'ta bu genellikle kayan nokta istisnasıdır, yani çözüm ıraksamıştır.",
+  "en": ", no error message in the log. On Windows this is usually a floating-point exception, i.e. the solution has diverged."
+ },
+ {
+  "k": "Çalışırken 'Yaz ve durdur' ile sonucu kaydedin",
+  "en": "While running, save the result with 'Write and stop'"
+ },
+ {
+  "k": "Çarpık hücreler interpolasyon hatası üretir. Gradyan şeması olarak 'cellLimited Gauss linear 1' kullanın; snappy'de maxInternalSkewness/maxBoundarySkewness değerlerini sıkılaştırın.",
+  "en": "Skewed cells produce interpolation errors. Use 'cellLimited Gauss linear 1' as the gradient scheme; tighten maxInternalSkewness/maxBoundarySkewness in snappy."
+ },
+ {
+  "k": "Çok yüksek ortogonalsizlik (",
+  "en": "Very high non-orthogonality ("
+ },
+ {
+  "k": "Çökme basınç denklemi çözülürken oldu.",
+  "en": "The crash occurred while solving the pressure equation."
+ },
+ {
+  "k": "Çökme termofiziksel hesaplamada oldu (negatif T/ρ).",
+  "en": "The crash occurred in the thermophysical calculation (negative T/ρ)."
+ },
+ {
+  "k": "Çökme türbülans modeli içinde oldu (çoğunlukla k/ε/ω'nın sıfır veya negatif olması → sıfıra bölme).",
+  "en": "The crash occurred inside the turbulence model (often k/ε/ω being zero or negative → division by zero)."
+ },
+ {
+  "k": "Çökmeden hemen önce '",
+  "en": "Just before the crash, the '"
+ },
+ {
+  "k": "Çözücü '",
+  "en": "The solver is looking for a scheme for term '"
+ },
+ {
+  "k": "Çözücü beklenmedik şekilde çöktü (çıkış kodu",
+  "en": "Solver crashed unexpectedly (exit code"
+ },
+ {
+  "k": "Çözücü fvSolution içinde '",
+  "en": "The solver expects '"
+ },
+ {
+  "k": "Çözücü ilk zaman adımı tamamlanmadan çöktü (çıkış kodu",
+  "en": "Solver crashed before completing the first time step (exit code"
+ },
+ {
+  "k": "Çözüm fiziksel olmayan değerlere ulaştı (ıraksama).",
+  "en": "The solution reached non-physical values (divergence)."
+ },
+ {
+  "k": "Çözüm yakınsadı",
+  "en": "Solution converged"
+ },
+ {
+  "k": "Çözüm yakınsamadan bitti",
+  "en": "Solution finished without converging"
+ },
+ {
+  "k": "Çözüm ıraksadı",
+  "en": "Solution diverged"
+ },
+ {
+  "k": "Çıkış varsa, çıkışa basınç (fixedValue) koşulu vermek daha doğrudur.",
+  "en": "If there is an outlet, it is more correct to give the outlet a pressure (fixedValue) condition."
+ },
+ {
+  "k": "Ön kontrol/Teşhis panelindeki sınır koşulu uyarılarına bakın; gerekirse potentialFoam ile başlayın.",
+  "en": "See the boundary condition warnings in the Pre-flight check/Diagnostics panel; if needed, start with potentialFoam."
+ },
+ {
+  "k": "Önce 1. derece (upwind) şemalarla başlayıp sonra 2. dereceye geçin (Şemalar → 'Kararlı' preset)",
+  "en": "Start with 1st-order (upwind) schemes, then switch to 2nd order (Schemes → 'Steady' preset)"
+ },
+ {
+  "k": "Önerilen:",
+  "en": "Recommended:"
+ },
+ {
+  "k": "çıkış kodu",
+  "en": "exit code"
+ },
+ {
+  "k": "İki terimin fiziksel boyutları uyuşmuyor. En sık neden: sıkıştırılamaz çözücülerde p kinematiktir [0 2 -2 0 0 0 0] (Pa/ρ), sıkıştırılabilir/buoyant çözücülerde ise Pa'dır [1 -1 -2 0 0 0 0]. Ayrıca alphat, nut gibi alanların dimensions satırını kontrol edin.",
+  "en": "The physical dimensions of the two terms do not match. Most common cause: p is kinematic in incompressible solvers [0 2 -2 0 0 0 0] (Pa/ρ), but in Pa [1 -1 -2 0 0 0 0] in compressible/buoyant solvers. Also check the dimensions line of fields such as alphat and nut."
+ },
+ {
+  "k": "İlk sapma: '",
+  "en": "First deviation: '"
+ },
+ {
+  "k": "İstenen zamanda '",
+  "en": "At the requested time, '"
+ },
+ {
+  "k": "İşlem sonlandırıldı (bellek yetersiz olabilir)",
+  "en": "Process terminated (possibly out of memory)"
+ },
+ {
+  "k": "İşlenecek zaman bulunamadı (No times selected)",
+  "en": "No times to process (No times selected)"
+ },
+ {
+  "k": "Şemaları kötü mesh'e uyarla",
+  "en": "Adapt the schemes to the bad mesh"
+ },
+ {
+  "k": "— en yakın sınır '",
+  "en": "— nearest boundary '"
+ },
+ {
+  "k": "' girdisi ';' ile bitmiyor (eksik noktalı virgül?)",
+  "en": "' entry does not end with ';' (missing semicolon?)"
+ },
+ {
+  "k": "' sözlüğü kapanmamış ('}' eksik)",
+  "en": "' dictionary is not closed ('}' missing)"
+ },
+ {
+  "k": "(satır",
+  "en": "(line"
+ },
+ {
+  "k": "Liste kapanmamış (')' eksik)",
+  "en": "List is not closed (')' missing)"
+ },
+ {
+  "k": "). İkinci bir çözücü başlatılmaz: önce 'Yaz ve durdur' veya 'Öldür' ile durdurun.",
+  "en": "). A second solver will not be started: stop it first with 'Write and stop' or 'Kill'."
+ },
+ {
+  "k": "): yeniden ayrıştırma atlandı, kaldığı yerden devam edilecek",
+  "en": "): re-decomposition skipped, will resume where it left off"
+ },
+ {
+  "k": "); işlem sonlandırılıyor",
+  "en": "); terminating process"
+ },
+ {
+  "k": "Bu vakada zaten çalışan bir iş var (",
+  "en": "A job is already running in this case ("
+ },
+ {
+  "k": "Sunucu yeniden başlatıldı / süreç beklenmedik şekilde sonlandı; iş yarıda kaldı.",
+  "en": "Server restarted / process ended unexpectedly; the job was left incomplete."
+ },
+ {
+  "k": "Sunucu yeniden başlatılmıştı; iş bağımsız tamamlandı. Kalan adımlar (ör. reconstructPar) çalıştırılmadı.",
+  "en": "The server had restarted; the job finished on its own. Remaining steps (e.g. reconstructPar) were not run."
+ },
+ {
+  "k": "[myFoam] HATA:",
+  "en": "[myFoam] ERROR:"
+ },
+ {
+  "k": "[myFoam] controlDict'te önceki oturumdan kalan 'stopAt writeNow' bulundu → endTime yapıldı",
+  "en": "[myFoam] Found a leftover 'stopAt writeNow' from a previous session in controlDict → set to endTime"
+ },
+ {
+  "k": "[myFoam] decomposeParDict güncellenemedi:",
+  "en": "[myFoam] Could not update decomposeParDict:"
+ },
+ {
+  "k": "[myFoam] decomposeParDict oluşturuldu (",
+  "en": "[myFoam] decomposeParDict created ("
+ },
+ {
+  "k": "[myFoam] stopAt writeNow ayarlandı — çözücü bir sonraki adımda yazıp duracak...",
+  "en": "[myFoam] stopAt writeNow set — the solver will write and stop at the next step..."
+ },
+ {
+  "k": "[myFoam] writeNow ayarlanamadı (",
+  "en": "[myFoam] Could not set writeNow ("
+ },
+ {
+  "k": "bitti (çıkış kodu",
+  "en": "finished (exit code"
+ },
+ {
+  "k": "bölme sayıları (",
+  "en": "subdomain counts ("
+ },
+ {
+  "k": "ile uyuşmuyor → method scotch yapıldı",
+  "en": "do not match → method set to scotch"
+ },
+ {
+  "k": "parça, scotch)",
+  "en": "parts, scotch)"
+ },
+ {
+  "k": "processor* içinde t=",
+  "en": "processor* has t="
+ },
+ {
+  "k": "var (birleştirilmiş en son zaman:",
+  "en": "(latest reconstructed time:"
+ },
+ {
+  "k": "— önceki sunucudan kalma",
+  "en": "— left over from a previous server"
+ },
+ {
+  "k": "' yaması için sınır koşulu bulamadı. Mesh üretirken alanlar gerekmez: decomposePar '-copyZero' ile yalnızca 0 klasörünü kopyalamalıdır.",
+  "en": "' patch: could not find a boundary condition. Fields are not needed when generating a mesh: decomposePar should copy only the 0 directory using '-copyZero'."
+ },
+ {
+  "k": "'i katmanlandı",
+  "en": "%"
+ },
+ {
+  "k": "'ini dolduruyor: locationInMesh gövdenin İÇİNDE kalmış, arka plan yamaları (giriş/çıkış/yanlar) silinmiş. locationInMesh gövdenin DIŞINDA, kutunun içinde olmalı.",
+  "en": "% of the background box: locationInMesh stayed INSIDE the body, background patches (inlet/outlet/sides) were removed. locationInMesh must be OUTSIDE the body, inside the box."
+ },
+ {
+  "k": "). Çözücü bu hücrelerde sorun çıkarabilir.",
+  "en": "). The solver may have problems in these cells."
+ },
+ {
+  "k": ". Kalınlık yerel hücre boyutundan büyük kalıyor ya da kalite kontrolleri tüm katmanları geri aldı.",
+  "en": ". The thickness stays larger than the local cell size, or the quality checks reverted all layers."
+ },
+ {
+  "k": "90° köşelerde katman kaybı normaldir: featureAngle'ı 150-180, nBufferCellsNoExtrude'u 1 yapın",
+  "en": "Layer loss at 90° corners is normal: set featureAngle to 150-180 and nBufferCellsNoExtrude to 1"
+ },
+ {
+  "k": "Arka plan hücre sayısını artırın ya da yüzey seviyesini yükseltin",
+  "en": "Increase the background cell count or raise the surface level"
+ },
+ {
+  "k": "Arka plan hücresini geometrinin en küçük ayrıntısından büyük olmayacak şekilde küçültün",
+  "en": "Reduce the background cell size so it is not larger than the smallest geometry detail"
+ },
+ {
+  "k": "Düşük yamalar:",
+  "en": "Low patches:"
+ },
+ {
+  "k": "Dış akış seçilmişti ama mesh arka plan kutusunun yalnızca %",
+  "en": "External flow was selected but the mesh fills only "
+ },
+ {
+  "k": "Geometri ile blockMesh kutusunun aynı birimde olduğunu doğrulayın",
+  "en": "Verify that the geometry and the blockMesh box use the same unit"
+ },
+ {
+  "k": "Geometri panelinde yüzeyin kapalı olup olmadığını (surfaceCheck) kontrol edin",
+  "en": "Check whether the surface is closed (surfaceCheck) in the Geometry panel"
+ },
+ {
+  "k": "Giriş/çıkış gibi açık uçları kapak yüzeyleriyle kapatın",
+  "en": "Close open ends such as inlet/outlet with cap surfaces"
+ },
+ {
+  "k": "Kalite sekmesinde hatalı hücreleri 3B'de inceleyin",
+  "en": "Inspect the bad cells in 3D in the Quality tab"
+ },
+ {
+  "k": "Katman eklemeyi kapatıp yalnızca snap kalitesini deneyin",
+  "en": "Turn off layer addition and try snap quality only"
+ },
+ {
+  "k": "Katman çöktü: hiç katman eklenmedi",
+  "en": "Layers collapsed: no layers were added"
+ },
+ {
+  "k": "Konumu otomatik bul (dış akış)",
+  "en": "Find location automatically (external flow)"
+ },
+ {
+  "k": "Konumu otomatik bul (iç akış)",
+  "en": "Find location automatically (internal flow)"
+ },
+ {
+  "k": "Küçük meshlerde seri çalıştırmak daha hızlıdır",
+  "en": "Running serially is faster for small meshes"
+ },
+ {
+  "k": "Mesh sekmesinde 'Paralel' seçiliyse güncel sürüm bunu otomatik yapar",
+  "en": "If 'Parallel' is selected in the Mesh tab, the current version does this automatically"
+ },
+ {
+  "k": "Mesh yalnızca geometrinin içini kapsıyor (dış akış seçili)",
+  "en": "The mesh covers only the inside of the geometry (external flow selected)"
+ },
+ {
+  "k": "Paralel mesh: 0/ alanları yeni yamalarla uyuşmuyor",
+  "en": "Parallel mesh: 0/ fields do not match the new patches"
+ },
+ {
+  "k": "Son mesh kalite ayarlarını sağlamıyor (",
+  "en": "Does not satisfy the final mesh quality settings ("
+ },
+ {
+  "k": "Sınır tabakaları bölümünde yama adlarını (ör. \"model.*\" ya da yama adı) kontrol edin",
+  "en": "In the Boundary layers section, check the patch names (e.g. \"model.*\" or a patch name)"
+ },
+ {
+  "k": "Sınır tabakası eklenmedi",
+  "en": "No boundary layer was added"
+ },
+ {
+  "k": "Sızıntı: mesh geometrinin dışına taşıyor (iç akış seçili)",
+  "en": "Leak: the mesh spills outside the geometry (internal flow selected)"
+ },
+ {
+  "k": "Yüzey inceltme seviyesini artırın (katman, hücreye göre ölçeklenir)",
+  "en": "Increase the surface refinement level (layers scale with the cell)"
+ },
+ {
+  "k": "Yüzey inceltmesi hiç hücre seçmedi",
+  "en": "Surface refinement selected no cells"
+ },
+ {
+  "k": "Yüzey inceltmesi yalnızca",
+  "en": "Surface refinement only"
+ },
+ {
+  "k": "Yüzey seviyesini (2 3) gibi bir değere yükseltin",
+  "en": "Raise the surface level to a value such as (2 3)"
+ },
+ {
+  "k": "Yüzey seviyesini artırarak duvar hücrelerini küçültün",
+  "en": "Reduce wall cell size by increasing the surface level"
+ },
+ {
+  "k": "Yüzey seviyesini artırarak ince boşlukları yakalayın",
+  "en": "Capture thin gaps by increasing the surface level"
+ },
+ {
+  "k": "addLayers açık ama log'da katman tablosu yok: layers bölümü boş ya da yama adları eşleşmiyor.",
+  "en": "addLayers is on but there is no layer table in the log: the layers section is empty or the patch names do not match."
+ },
+ {
+  "k": "decomposePar -force -copyZero çalıştır",
+  "en": "Run decomposePar -force -copyZero"
+ },
+ {
+  "k": "decomposePar mesh'ten önce 0/ alanlarını da ayrıştırmaya çalıştı ve '",
+  "en": "Before meshing, decomposePar also tried to decompose the 0/ fields and could not find a boundary condition for patch '"
+ },
+ {
+  "k": "expansionRatio'yu 1.1-1.2 yapın",
+  "en": "Set expansionRatio to 1.1-1.2"
+ },
+ {
+  "k": "finalLayerThickness'ı 0.3'e, katman sayısını 2'ye düşürün",
+  "en": "Reduce finalLayerThickness to 0.3 and the layer count to 2"
+ },
+ {
+  "k": "geçersiz yüz",
+  "en": "invalid faces"
+ },
+ {
+  "k": "hücre seçti",
+  "en": "cells selected"
+ },
+ {
+  "k": "istenen hücrelerin %",
+  "en": "requested cells added: "
+ },
+ {
+  "k": "kalınlık %",
+  "en": "thickness: "
+ },
+ {
+  "k": "maxThicknessToMedialRatio'yu 0.5'e çıkarın, nRelaxIter / nLayerIter'ı artırın",
+  "en": "Raise maxThicknessToMedialRatio to 0.5 and increase nRelaxIter / nLayerIter"
+ },
+ {
+  "k": "meshQualityControls 'relaxed' bloğunu kullanın",
+  "en": "Use the meshQualityControls 'relaxed' block"
+ },
+ {
+  "k": "minRefinementCells (10) altında kalan seçim inceltmeyi durdurur; geometri arka plan hücresine göre çok küçük olabilir.",
+  "en": "A selection below minRefinementCells (10) stops refinement; the geometry may be too small relative to the background cell."
+ },
+ {
+  "k": "minThickness'ı azaltın (0.05)",
+  "en": "Decrease minThickness (0.05)"
+ },
+ {
+  "k": "mode external|internal olmalı",
+  "en": "mode must be external|internal"
+ },
+ {
+  "k": "snapControls'ta nSolveIter / nRelaxIter'ı artırın",
+  "en": "Increase nSolveIter / nRelaxIter in snapControls"
+ },
+ {
+  "k": "snappyHexMesh son kalite kontrolünde hatalı yüzler var",
+  "en": "snappyHexMesh final quality check has bad faces"
+ },
+ {
+  "k": "yüzlerin %",
+  "en": "faces layered: "
+ },
+ {
+  "k": "İlk yüzey inceltme turunda hiçbir hücre seçilmedi: yüzey seviyesi (0 0) olabilir ya da geometri arka plan kutusunun dışında/çok küçük kalmıştır (arka plan hücresi yüzeyi görmüyor).",
+  "en": "No cells were selected in the first surface refinement pass: the surface level may be (0 0), or the geometry lies outside the background box or is too small (the background cell does not see the surface)."
+ },
+ {
+  "k": "İç akış için mesh geometrinin sınır kutusunda kalmalıydı; mesh arka plan kutusunun tamamına yayılmış. Yüzey kapalı değil (delik/boşluk) ya da locationInMesh geometrinin dışında olabilir.",
+  "en": "For internal flow, the mesh should have stayed within the geometry's bounding box; it has spread over the entire background box. The surface may not be closed (hole/gap), or locationInMesh may be outside the geometry."
+ },
+ {
+  "k": "Şu yamalarda katman oluşmadı:",
+  "en": "No layers formed on these patches:"
+ },
+ {
+  "k": "(gövde)",
+  "en": "(body)"
+ },
+ {
+  "k": "(okunamadı:",
+  "en": "(could not be read:"
+ },
+ {
+  "k": "[myFoam] Mesh hazır:",
+  "en": "[myFoam] Mesh ready:"
+ },
+ {
+  "k": "[myFoam] Not: tahmin, çözüm öncesi düz levha korelasyonudur; gerçek y+ çözümden sonra Mesh → Kalite → 'y+ ölç' ile hesaplanır.",
+  "en": "[myFoam] Note: the estimate is a flat-plate correlation made before solving; the actual y+ is calculated after solving with Mesh → Quality → 'Measure y+'."
+ },
+ {
+  "k": "[myFoam] y+ tahmin edilemedi: 0/U içinde giriş hızı (uniform değer) yok. Duvar ilk hücre kalınlıkları:",
+  "en": "[myFoam] Could not estimate y+: no inlet velocity (uniform value) in 0/U. Wall first-cell thicknesses:"
+ },
+ {
+  "k": "[myFoam] y+: mesh'te 'wall' tipli yama yok (y+ yalnızca duvarlarda tanımlıdır).",
+  "en": "[myFoam] y+: no 'wall' type patch in the mesh (y+ is defined only on walls)."
+ },
+ {
+  "k": "alan okunamadı",
+  "en": "could not read field"
+ },
+ {
+  "k": "bir cellSet değil (",
+  "en": "is not a cellSet ("
+ },
+ {
+  "k": "duvar fonksiyonu için uygun (30–300)",
+  "en": "suitable for wall function (30–300)"
+ },
+ {
+  "k": "duvar yamalarının boyu",
+  "en": "length of wall patches"
+ },
+ {
+  "k": "düşük-Re (duvara kadar) çözüm için uygun (y+≈1)",
+  "en": "suitable for low-Re (resolved to the wall) solution (y+≈1)"
+ },
+ {
+  "k": "düşük-Re için sınırda (≤1 hedeflenmeli)",
+  "en": "borderline for low-Re (should aim for ≤1)"
+ },
+ {
+  "k": "düşük-Re için yüksek (y+≈1 gerekir) → ilk hücreyi küçültün ya da duvar fonksiyonu kullanın",
+  "en": "too high for low-Re (y+≈1 needed) → reduce the first cell or use a wall function"
+ },
+ {
+  "k": "hücre,",
+  "en": "cells,"
+ },
+ {
+  "k": "kanal/boru yüksekliği (en küçük alan boyutu)",
+  "en": "channel/pipe height (smallest domain dimension)"
+ },
+ {
+  "k": "küme yok:",
+  "en": "no set:"
+ },
+ {
+  "k": "log bölgesi (30–300): duvar fonksiyonu için uygun",
+  "en": "log region (30–300): suitable for wall function"
+ },
+ {
+  "k": "log-law duvar fonksiyonu için düşük (≥30 olmalı) → nutUSpaldingWallFunction kullanın ya da ilk hücreyi büyütün",
+  "en": "too low for log-law wall function (should be ≥30) → use nutUSpaldingWallFunction or enlarge the first cell"
+ },
+ {
+  "k": "m²/s, duvar başına düz levha (gövde) / kanal (alanı boydan boya geçen duvar) korelasyonu",
+  "en": "m²/s, per-wall flat-plate (body) / channel (wall spanning the whole domain) correlation"
+ },
+ {
+  "k": "tampon bölge (5–30): nutUSpaldingWallFunction önerilir",
+  "en": "buffer region (5–30): nutUSpaldingWallFunction recommended"
+ },
+ {
+  "k": "tampon bölge (duvar fonksiyonu için sınırda)",
+  "en": "buffer region (borderline for wall function)"
+ },
+ {
+  "k": "y+≈1: viskoz alt tabaka çözülüyor (düşük-Re / SST için ideal)",
+  "en": "y+≈1: viscous sublayer is resolved (ideal for low-Re / SST)"
+ },
+ {
+  "k": "yüz,",
+  "en": "faces,"
+ },
+ {
+  "k": "yüzey dosyası yok:",
+  "en": "surface file missing:"
+ },
+ {
+  "k": "çok yüksek (>300) → duvar yakınını inceltin",
+  "en": "very high (>300) → refine near the wall"
+ },
+ {
+  "k": "çok yüksek (>300): duvar yakınını inceltin",
+  "en": "very high (>300): refine near the wall"
+ },
+ {
+  "k": "önizleme desteklenmiyor:",
+  "en": "preview not supported:"
+ },
+ {
+  "k": "Δy₁ ort",
+  "en": "Δy₁ avg"
+ },
+ {
+  "k": "– maks",
+  "en": "– max"
+ },
+ {
+  "k": "→  y+ ort",
+  "en": "→  y+ avg"
+ },
+ {
+  "k": "Alan bulunamadı:",
+  "en": "Field not found:"
+ },
+ {
+  "k": "Mesh bulunamadı:",
+  "en": "Mesh not found:"
+ },
+ {
+  "k": "Basınç kinematik (p/ρ). Pa için yoğunluğu girin.",
+  "en": "Pressure is kinematic (p/ρ). Enter the density for Pa."
+ },
+ {
+  "k": "Kuvvet kinematik (ρ=1 varsayıldı); katsayılar (Cd, Cl) bundan etkilenmez.",
+  "en": "Force is kinematic (ρ=1 assumed); coefficients (Cd, Cl) are not affected."
+ },
+ {
+  "k": "Yalnızca basınç kuvveti (ön izleme; viskoz kısım yok)",
+  "en": "Pressure force only (preview; no viscous part)"
+ },
+ {
+  "k": "m²/s² (kinematik; Pa için ρ girin)",
+  "en": "m²/s² (kinematic; enter ρ for Pa)"
+ },
+ {
+  "k": "phi (kütlesel)",
+  "en": "phi (mass)"
+ },
+ {
+  "k": "Desteklenmeyen yüzey formatı:",
+  "en": "Unsupported surface format:"
+ },
+ {
+  "k": "VTK dosyasında yüzey yok",
+  "en": "No surface in the VTK file"
+ },
+ {
+  "k": "' tipi kullanılıyor, ama bu tipi içeren lib",
+  "en": "' type, but the lib"
+ },
+ {
+  "k": "(Function1, ör. constant 1 / table / sine)",
+  "en": "(Function1, e.g. constant 1 / table / sine)"
+ },
+ {
+  "k": "(alan)",
+  "en": "(field)"
+ },
+ {
+  "k": "(isteğe bağlı, varsayılan",
+  "en": "(optional, default"
+ },
+ {
+  "k": ". 'undefined symbol' genellikle Make/options içinde LIB_LIBS (-l…) eksik olduğu anlamına gelir.",
+  "en": ". 'undefined symbol' usually means LIB_LIBS (-l…) is missing in Make/options."
+ },
+ {
+  "k": ".so başka OpenFOAM sürümü için derlenmiş (",
+  "en": ".so was built for a different OpenFOAM version ("
+ },
+ {
+  "k": ".so controlDict 'libs' listesinde yok. Çözücü 'Unknown … type' hatasıyla duracak.",
+  "en": ".so, which contains this type, is not in the controlDict 'libs' list. The solver will stop with an 'Unknown … type' error."
+ },
+ {
+  "k": ".so içindeki fonksiyon nesnesi",
+  "en": "function object in .so"
+ },
+ {
+  "k": ".so kaynaktan eski",
+  "en": ".so is older than the source"
+ },
+ {
+  "k": ".so yüklenemiyor",
+  "en": ".so cannot be loaded"
+ },
+ {
+  "k": ".so yüklenmiyor (",
+  "en": ".so is not loading ("
+ },
+ {
+  "k": ".so). Seçildiğinde controlDict 'libs' listesine eklenir.",
+  "en": ".so). Added to the controlDict 'libs' list when selected."
+ },
+ {
+  "k": "Derleyici paneline git",
+  "en": "Go to the Compiler panel"
+ },
+ {
+  "k": "Kendi derlediğiniz koşul (lib",
+  "en": "Your own compiled condition (lib"
+ },
+ {
+  "k": "Kendi derlediğiniz model (lib",
+  "en": "Your own compiled model (lib"
+ },
+ {
+  "k": "Kendi derlediğiniz uygulama (atası bilinmiyor; şablon yok).",
+  "en": "Your own compiled application (parent unknown; no template)."
+ },
+ {
+  "k": "Kendi derlediğiniz çözücü —",
+  "en": "Your own compiled solver — based on"
+ },
+ {
+  "k": "Kütüphane bulunamadı:",
+  "en": "Library not found:"
+ },
+ {
+  "k": "Kütüphane yalnızca",
+  "en": "The library exists only in the"
+ },
+ {
+  "k": "LES türbülans modeli",
+  "en": "LES turbulence model"
+ },
+ {
+  "k": "OpenFOAM kütüphaneyi açamadı:",
+  "en": "OpenFOAM could not open the library:"
+ },
+ {
+  "k": "Proje kaynak dosyaları son derlemeden sonra değişmiş; çalıştırma eski kodu kullanacak.",
+  "en": "Project source files have changed since the last build; the run will use old code."
+ },
+ {
+  "k": "Projeyi derle",
+  "en": "Build project"
+ },
+ {
+  "k": "RAS türbülans modeli",
+  "en": "RAS turbulence model"
+ },
+ {
+  "k": "Skaler sınır koşulu",
+  "en": "Scalar boundary condition"
+ },
+ {
+  "k": "Vektör sınır koşulu",
+  "en": "Vector boundary condition"
+ },
+ {
+  "k": "Yeniden derle",
+  "en": "Rebuild"
+ },
+ {
+  "k": "controlDict 'libs' içindeki",
+  "en": "Entry in controlDict 'libs':"
+ },
+ {
+  "k": "gibi davranır).",
+  "en": ")."
+ },
+ {
+  "k": "hiçbir kütüphane dizininde yok ($FOAM_USER_LIBBIN, $FOAM_SITE_LIBBIN, $FOAM_LIBBIN). Yazım hatası ya da derlenmemiş bir proje olabilir.",
+  "en": "is not in any library directory ($FOAM_USER_LIBBIN, $FOAM_SITE_LIBBIN, $FOAM_LIBBIN). It may be a typo or an unbuilt project."
+ },
+ {
+  "k": "ile çalışmaz (ABI farklı). Kaynağı bu sürümle yeniden derleyin.",
+  "en": "(different ABI). Rebuild the source with this version."
+ },
+ {
+  "k": "içinde kendi derlediğiniz '",
+  "en": "uses your own compiled '"
+ },
+ {
+  "k": "kaynaktan eski",
+  "en": "older than the source"
+ },
+ {
+  "k": "kullanıcı dizininde var;",
+  "en": "user directory; it will not work with"
+ },
+ {
+  "k": "tabanlı (şablonlar ve ön kontrol",
+  "en": "(templates and pre-flight check behave like"
+ },
+ {
+  "k": "Çözücü kaynak dosyaları son derlemeden sonra değişmiş.",
+  "en": "Solver source files have changed since the last build."
+ },
+ {
+  "k": "' (ya da eşleşen regex) yok.",
+  "en": "' (or a matching regex) is missing."
+ },
+ {
+  "k": "' alanını gerektiriyor ama",
+  "en": "' field is required, but"
+ },
+ {
+  "k": "' alanını oluştur",
+  "en": "' (create field)"
+ },
+ {
+  "k": "' ayarlarını okur.",
+  "en": "' settings are read."
+ },
+ {
+  "k": "' bilinen sınır koşulu tipleri arasında yok; yazım hatası olabilir.",
+  "en": "' is not among the known boundary condition types; may be a typo."
+ },
+ {
+  "k": "' için PCG kullanılamaz",
+  "en": "' cannot use PCG"
+ },
+ {
+  "k": "' için constant/triSurface/",
+  "en": "': constant/triSurface/"
+ },
+ {
+  "k": "' için lineer çözücü yok",
+  "en": "' has no linear solver"
+ },
+ {
+  "k": "' için sınır koşulu tanımlı ama mesh'te böyle bir yama yok (eski isim olabilir). Zararsızdır.",
+  "en": "' has a boundary condition defined but there is no such patch in the mesh (may be an old name). Harmless."
+ },
+ {
+  "k": "' için sınır koşulu yok",
+  "en": "' has no boundary condition"
+ },
+ {
+  "k": "' koşulu ama yama tipi '",
+  "en": "' condition but patch type '"
+ },
+ {
+  "k": "' koşulu yalnızca mesh tipi '",
+  "en": "' condition can be used only on a patch with mesh type '"
+ },
+ {
+  "k": "' olan yamada kullanılabilir.",
+  "en": "'."
+ },
+ {
+  "k": "' sınır koşulu kullanmalı.",
+  "en": "' boundary condition."
+ },
+ {
+  "k": "' terimi gerekli ama divSchemes içinde yok (default none).",
+  "en": "' term is required but is not in divSchemes (default none)."
+ },
+ {
+  "k": "' yalnızca mesh tipi 'wall' olan yamalarda çalışır; '",
+  "en": "' works only on patches of mesh type 'wall'; '"
+ }
+]

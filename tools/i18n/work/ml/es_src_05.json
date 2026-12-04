@@ -1,0 +1,1322 @@
+[
+ {
+  "k": "Akış alanı…",
+  "en": "Flow domain…"
+ },
+ {
+  "k": "Alt yarıçap",
+  "en": "Bottom radius"
+ },
+ {
+  "k": "Ana yarıçap R",
+  "en": "Major radius R"
+ },
+ {
+  "k": "Ardışık kopyalar arası öteleme",
+  "en": "Offset between successive copies"
+ },
+ {
+  "k": "Aynı adı taşıyan yüzler STL'de tek solid, snappyHexMesh'te tek yama olur ve yama adı tam olarak bu ad olur.",
+  "en": "Faces with the same name become a single solid in the STL and a single patch in snappyHexMesh, and the patch name is exactly this name."
+ },
+ {
+  "k": "Aynı gruptaki tüm yüzleri seç",
+  "en": "Select all faces in the same group"
+ },
+ {
+  "k": "Açıkken her yüzey ad_yüz biçiminde ayrı bölge olur; aşağıdan tek tek yeniden adlandırılabilir (ör. inlet, outlet)",
+  "en": "When on, each surface becomes a separate region named name_face; they can be renamed individually below (e.g. inlet, outlet)"
+ },
+ {
+  "k": "Açıkken kutunun tabanı gövdenin en altındadır ve \"ground\" yamasıdır (yol/zemin)",
+  "en": "When on, the box floor is at the bottom of the body and is the \"ground\" patch (road/floor)"
+ },
+ {
+  "k": "Bağlanacak silindirin segment sayısıyla AYNI olursa birleşim yerinde artık yüz kalmaz",
+  "en": "If it is the SAME as the segment count of the cylinder to be joined, no residual faces remain at the junction"
+ },
+ {
+  "k": "Bir satıra tıklayınca o yamanın yüzleri 3B görünümde seçilir.",
+  "en": "Clicking a row selects that patch's faces in the 3D view."
+ },
+ {
+  "k": "Boolean için en az iki gövde seçin (ağaçta ya da 3B görünümde Ctrl+tık).",
+  "en": "Select at least two bodies for Boolean (in the tree or Ctrl+click in the 3D view)."
+ },
+ {
+  "k": "Boolean için gövdeleri ağaçta ya da 3B görünümde Ctrl+tık ile seçin: Çıkar işleminde ilk seçilen hedef, diğerleri araçtır.",
+  "en": "Select bodies for Boolean in the tree or with Ctrl+click in the 3D view: for Subtract, the first selected is the target and the others are tools."
+ },
+ {
+  "k": "Boolean'ı çöz (işlenenleri ayır)",
+  "en": "Resolve Boolean (separate operands)"
+ },
+ {
+  "k": "Boru yarıçapı r",
+  "en": "Pipe radius r"
+ },
+ {
+  "k": "Boylam sayısı (enlem = yarısı)",
+  "en": "Longitude count (latitude = half)"
+ },
+ {
+  "k": "Boyut (dx dy dz)",
+  "en": "Size (dx dy dz)"
+ },
+ {
+  "k": "Boyut (x y z)",
+  "en": "Size (x y z)"
+ },
+ {
+  "k": "Boyutlar büyük: OpenFOAM metre kullanır. Milimetre ile çizdiyseniz aşağıda \"Model birimi\"ni mm yapın (dışa aktarımda ×0.001 uygulanır).",
+  "en": "Dimensions are large: OpenFOAM uses meters. If you drew in millimeters, set \"Model unit\" to mm below (×0.001 is applied on export)."
+ },
+ {
+  "k": "Bu yamayı yeniden adlandır",
+  "en": "Rename this patch"
+ },
+ {
+  "k": "Bu yüzün grubu yok (yalnızca profil/döndürme gövdeleri)",
+  "en": "This face has no group (profile/revolve bodies only)"
+ },
+ {
+  "k": "Bölge (yama) adları bu addan türetilir",
+  "en": "Region (patch) names are derived from this name"
+ },
+ {
+  "k": "Daha kolayı: Sınırlar bölümünde \"Yüz seçerek adlandır\"a basıp yüzlere 3B görünümde tıklayın.",
+  "en": "Easier: press \"Name by selecting faces\" in the Boundaries section and click faces in the 3D view."
+ },
+ {
+  "k": "Derece; önce x, sonra y, sonra z ekseni etrafında",
+  "en": "Degrees; about the x axis first, then y, then z"
+ },
+ {
+  "k": "Dik üçgen kesit x–y düzleminde, z kalınlık",
+  "en": "Right-triangle section in the x–y plane, z is the thickness"
+ },
+ {
+  "k": "Dizi için tek gövde seçin",
+  "en": "Select a single body for the array"
+ },
+ {
+  "k": "Diziyi çöz",
+  "en": "Resolve array"
+ },
+ {
+  "k": "Dosya adı",
+  "en": "File name"
+ },
+ {
+  "k": "Dosyadaki bölgeleri koru",
+  "en": "Keep regions in file"
+ },
+ {
+  "k": "Doğrusal ya da dairesel kopya dizisi",
+  "en": "Linear or circular array of copies"
+ },
+ {
+  "k": "Döndürme (x y z)",
+  "en": "Rotation (x y z)"
+ },
+ {
+  "k": "Döndürme açısı",
+  "en": "Rotation angle"
+ },
+ {
+  "k": "Dönüşüm (sonuca uygulanır, orijine göre)",
+  "en": "Transform (applied to the result, relative to the origin)"
+ },
+ {
+  "k": "Dönüşümü sıfırla",
+  "en": "Reset transform"
+ },
+ {
+  "k": "Düzenlemek için ağaçtan ya da 3B görünümden bir gövde seçin.",
+  "en": "Select a body from the tree or the 3D view to edit."
+ },
+ {
+  "k": "Dış akış (araç, kanat… çevresinde)",
+  "en": "External flow (around a vehicle, wing…)"
+ },
+ {
+  "k": "Dış yarıçap",
+  "en": "Outer radius"
+ },
+ {
+  "k": "Dışa aktar (snappyHexMesh için STL)",
+  "en": "Export (STL for snappyHexMesh)"
+ },
+ {
+  "k": "Dışa aktarılacak gövde yok.",
+  "en": "No bodies to export."
+ },
+ {
+  "k": "Ekseni x yönüne çevir",
+  "en": "Turn axis to x direction"
+ },
+ {
+  "k": "Ekseni y yönüne çevir",
+  "en": "Turn axis to y direction"
+ },
+ {
+  "k": "Ekseni z yönüne çevir",
+  "en": "Turn axis to z direction"
+ },
+ {
+  "k": "En az 3 nokta gerekli",
+  "en": "At least 3 points required"
+ },
+ {
+  "k": "Eğrilik yarıçapı R",
+  "en": "Bend radius R"
+ },
+ {
+  "k": "Geometri paneli",
+  "en": "Geometry panel"
+ },
+ {
+  "k": "Geri al (Ctrl+Z)",
+  "en": "Undo (Ctrl+Z)"
+ },
+ {
+  "k": "Geri alınacak işlem yok",
+  "en": "Nothing to undo"
+ },
+ {
+  "k": "Geri yükle",
+  "en": "Restore"
+ },
+ {
+  "k": "Giriş payı",
+  "en": "Inlet margin"
+ },
+ {
+  "k": "Giriş ucu (R 0 0) merkezli, y=0 düzleminde; akış +y yönünde döner. Silindiri ucuna \"Y\" ekseniyle yerleştirin.",
+  "en": "Centered on the inlet end (R 0 0), in the y=0 plane; flow turns toward +y. Place the cylinder at its end with the \"Y\" axis."
+ },
+ {
+  "k": "Gizle (dışa aktarılmaz)",
+  "en": "Hide (not exported)"
+ },
+ {
+  "k": "Görünür gövde yok.",
+  "en": "No visible bodies."
+ },
+ {
+  "k": "Göster (dışa aktarıma dahil)",
+  "en": "Show (included in export)"
+ },
+ {
+  "k": "Gövde adını (ya da gövde_yüz) kullan",
+  "en": "Use body name (or body_face)"
+ },
+ {
+  "k": "Gövde ekleyin, Özellikler bölümünde boyut / konum / dönüş girin (sayı alanlarında ↑↓ ile artırma, Shift ×10; \"0.5/2\", \"2*pi*0.1\" gibi ifadeler geçerli).",
+  "en": "Add a body, then enter size / position / rotation in Properties (in number fields ↑↓ steps, Shift ×10; expressions like \"0.5/2\", \"2*pi*0.1\" are valid)."
+ },
+ {
+  "k": "Gövde yüksekliği (z) katı",
+  "en": "Multiple of body height (z)"
+ },
+ {
+  "k": "Gövdeleri ayrı yaz",
+  "en": "Write bodies separately"
+ },
+ {
+  "k": "Gövdenin arkasında, gövde boyu katı (art iz için ≥ 5)",
+  "en": "Behind the body, as a multiple of body length (for the wake ≥ 5)"
+ },
+ {
+  "k": "Gövdenin önünde, gövde boyu (x) katı olarak",
+  "en": "In front of the body, as a multiple of body length (x)"
+ },
+ {
+  "k": "Hacim / alan",
+  "en": "Volume / area"
+ },
+ {
+  "k": "Henüz sürüm yok (5 dakikada bir otomatik, ya da \"Kaydet noktası oluştur\")",
+  "en": "No versions yet (automatic every 5 minutes, or \"Create save point\")"
+ },
+ {
+  "k": "Hepsine aynı ad ver",
+  "en": "Give all the same name"
+ },
+ {
+  "k": "Her yanda, gövde genişliği (y) katı",
+  "en": "On each side, as a multiple of body width (y)"
+ },
+ {
+  "k": "Her yüzey ayrı bölge",
+  "en": "Each surface a separate region"
+ },
+ {
+  "k": "Her üst düzey gövde constant/triSurface/<ad>_<gövde>.stl olarak ayrı yazılır",
+  "en": "Each top-level body is written separately as constant/triSurface/<name>_<body>.stl"
+ },
+ {
+  "k": "Hesaplama iptal edildi",
+  "en": "Calculation canceled"
+ },
+ {
+  "k": "JSON olarak indir",
+  "en": "Download as JSON"
+ },
+ {
+  "k": "KAYDEDİLEMEDİ:",
+  "en": "COULD NOT SAVE:"
+ },
+ {
+  "k": "Kapalıysa tüm yüzey gövde adını alır",
+  "en": "When off, the whole surface takes the body name"
+ },
+ {
+  "k": "Kaydet noktası adı (sürüm listesinde görünür):",
+  "en": "Save point name (shown in the version list):"
+ },
+ {
+  "k": "Kaydet noktası oluştur…",
+  "en": "Create save point…"
+ },
+ {
+  "k": "Kesit yarıçapı r",
+  "en": "Section radius r"
+ },
+ {
+  "k": "Komşu yüzleri seç (açı < 30°)",
+  "en": "Select neighboring faces (angle < 30°)"
+ },
+ {
+  "k": "Konum ve yön",
+  "en": "Position and orientation"
+ },
+ {
+  "k": "Kopyanın adı:",
+  "en": "Name of the copy:"
+ },
+ {
+  "k": "Kopyasını oluştur…",
+  "en": "Create a copy…"
+ },
+ {
+  "k": "Kutuyu köşe koordinatlarıyla tanımlayın (ör. akış alanı)",
+  "en": "Define the box by corner coordinates (e.g. flow domain)"
+ },
+ {
+  "k": "Kısayollar: Ctrl+Z / Ctrl+Y, Delete, Ctrl+D, Esc (seçimi bırak / yüz seçiminden çık).",
+  "en": "Shortcuts: Ctrl+Z / Ctrl+Y, Delete, Ctrl+D, Esc (clear selection / exit face selection)."
+ },
+ {
+  "k": "Maks köşe",
+  "en": "Max corner"
+ },
+ {
+  "k": "Merkez çizgisinin dönüş yarıçapı (R > r)",
+  "en": "Bend radius of the centerline (R > r)"
+ },
+ {
+  "k": "Min köşe",
+  "en": "Min corner"
+ },
+ {
+  "k": "Model ağacı",
+  "en": "Model tree"
+ },
+ {
+  "k": "Model boş.",
+  "en": "Model is empty."
+ },
+ {
+  "k": "Model boş. Yukarıdan bir gövde ekleyin.",
+  "en": "Model is empty. Add a body above."
+ },
+ {
+  "k": "Model işlemleri",
+  "en": "Model operations"
+ },
+ {
+  "k": "Modele sığdır",
+  "en": "Fit to model"
+ },
+ {
+  "k": "Modeli sil",
+  "en": "Delete model"
+ },
+ {
+  "k": "Negatif değer aynalar (ör. y = −1 → xz düzlemine göre ayna)",
+  "en": "A negative value mirrors (e.g. y = −1 → mirror about the xz plane)"
+ },
+ {
+  "k": "Not: görünür üst düzey gövdeler dışa aktarımda tek STL içinde birleştirilir. Her gövdeyi ayrı dosyaya yazmak için \"Gövdeleri ayrı yaz\" düğmesini kullanın (ör. araç ayrı, tünel ayrı).",
+  "en": "Note: visible top-level bodies are merged into a single STL on export. To write each body to a separate file, use the \"Write bodies separately\" button (e.g. vehicle separate, tunnel separate)."
+ },
+ {
+  "k": "Profil çek",
+  "en": "Extrude profile"
+ },
+ {
+  "k": "Profil/döndürme gövdelerinde tüm yan yüzler ya da kapaklar",
+  "en": "All side faces or caps on profile/revolve bodies"
+ },
+ {
+  "k": "STL her zaman metre olarak yazılır (OpenFOAM SI)",
+  "en": "STL is always written in meters (OpenFOAM SI)"
+ },
+ {
+  "k": "Sahnedeki diğer nesneleri göster/gizle",
+  "en": "Show/hide other objects in the scene"
+ },
+ {
+  "k": "Segment (kesit)",
+  "en": "Segments (section)"
+ },
+ {
+  "k": "Segment (çevre)",
+  "en": "Segments (circumference)"
+ },
+ {
+  "k": "Seçili gövde boş",
+  "en": "Selected body is empty"
+ },
+ {
+  "k": "Seçili gövdeler aynı düzeyde olmalı",
+  "en": "Selected bodies must be at the same level"
+ },
+ {
+  "k": "Seçili gövdeleri birleştir (Ctrl+tık ile çoklu seçim)",
+  "en": "Merge selected bodies (Ctrl+click for multi-select)"
+ },
+ {
+  "k": "Seçili gövdelerin ortak hacmi",
+  "en": "Common volume of the selected bodies"
+ },
+ {
+  "k": "Seçili gövdeyi tünel/kanal kutusuyla çevreleyip çıkarır (inlet/outlet/sides yamaları hazır)",
+  "en": "Surrounds the selected body with a tunnel/duct box and subtracts it (inlet/outlet/sides patches ready)"
+ },
+ {
+  "k": "Seçili yüzlerden kenar boyunca, normalleri 30 dereceden az dönen komşu yüzlere yayılır",
+  "en": "Spreads from the selected faces along edges to neighboring faces whose normals turn less than 30 degrees"
+ },
+ {
+  "k": "Simetri düzlemi",
+  "en": "Symmetry plane"
+ },
+ {
+  "k": "Sonuç tam kapalı değil (çok ince/teğet kesişimler olabilir). snappyHexMesh çoğu durumda yine çalışır; sorun olursa gövdeleri biraz kaydırın ya da segment sayısını değiştirin.",
+  "en": "The result is not fully closed (there may be very thin/tangent intersections). snappyHexMesh usually still works; if there is a problem, shift the bodies slightly or change the segment count."
+ },
+ {
+  "k": "Sürüm geri yüklendi (Ctrl+Z ile geri alınabilir)",
+  "en": "Version restored (can be undone with Ctrl+Z)"
+ },
+ {
+  "k": "Sürümler (geri yükle)…",
+  "en": "Versions (restore)…"
+ },
+ {
+  "k": "Sınır kutusu",
+  "en": "Bounding box"
+ },
+ {
+  "k": "Sınırlar (yüzey adları → snappy yamaları)",
+  "en": "Boundaries (surface names → snappy patches)"
+ },
+ {
+  "k": "Sınırları adlandırmak için Sınırlar bölümünde \"Yüz seçerek adlandır\"a basın, 3B görünümde yüzlere tıklayın (Ctrl+tık: birden çok) ve ad verin (ör. inlet, outlet, walls).",
+  "en": "To name boundaries, press \"Name by selecting faces\" in the Boundaries section, click faces in the 3D view (Ctrl+click: multiple) and assign a name (e.g. inlet, outlet, walls)."
+ },
+ {
+  "k": "Sınırları renklendir ve yüz seçerek adlandır",
+  "en": "Color boundaries and name by selecting faces"
+ },
+ {
+  "k": "Tek tek verilen ad bunun önüne geçer",
+  "en": "A name given individually takes precedence over this"
+ },
+ {
+  "k": "Toplam açı",
+  "en": "Total angle"
+ },
+ {
+  "k": "Tüm yönlerde, en büyük gövde boyutunun katı",
+  "en": "In all directions, as a multiple of the largest body dimension"
+ },
+ {
+  "k": "Tüm yüzleri tek yamaya toplar (tek tek / grup adı verilenler hariç)",
+  "en": "Collects all faces into a single patch (except those given individual / group names)"
+ },
+ {
+  "k": "Varsayılana dön",
+  "en": "Reset to default"
+ },
+ {
+  "k": "Yama adı",
+  "en": "Patch name"
+ },
+ {
+  "k": "Yan/üst/alt yüzler \"walls\" olur.",
+  "en": "Side/top/bottom faces become \"walls\"."
+ },
+ {
+  "k": "Yarım model: kutu gövdenin y orta düzleminden başlar, o yüz \"symmetry\" olur",
+  "en": "Half model: the box starts at the body's y mid-plane, and that face becomes \"symmetry\""
+ },
+ {
+  "k": "Yay boyunca dilim sayısı",
+  "en": "Number of slices along the arc"
+ },
+ {
+  "k": "Yeni CAD modelinin adı (dışa aktarılan STL de bu adı alır):",
+  "en": "Name of the new CAD model (the exported STL gets this name too):"
+ },
+ {
+  "k": "Yeni ad:",
+  "en": "New name:"
+ },
+ {
+  "k": "Yeni model",
+  "en": "New model"
+ },
+ {
+  "k": "Yeniden adlandır…",
+  "en": "Rename…"
+ },
+ {
+  "k": "Yeniden hesapla",
+  "en": "Recalculate"
+ },
+ {
+  "k": "Yüz seçerek adlandır",
+  "en": "Name by selecting faces"
+ },
+ {
+  "k": "Yüz seçimini bitir",
+  "en": "Finish face selection"
+ },
+ {
+  "k": "Yüzey bölgeleri (snappy yama adları)",
+  "en": "Surface regions (snappy patch names)"
+ },
+ {
+  "k": "Zemin yoksa gövde yüksekliği katı",
+  "en": "Multiple of body height if there is no ground"
+ },
+ {
+  "k": "constant/triSurface içinde yüzey yok. Önce Geometri panelinden yükleyin.",
+  "en": "No surfaces in constant/triSurface. Load one from the Geometry panel first."
+ },
+ {
+  "k": "constant/triSurface içindeki bir yüzeyi gövde olarak al",
+  "en": "Import a surface from constant/triSurface as a body"
+ },
+ {
+  "k": "constant/triSurface/<ad>.stl olarak yazılır (varsa yedeklenip üzerine yazılır)",
+  "en": "Written as constant/triSurface/<name>.stl (backed up and overwritten if it exists)"
+ },
+ {
+  "k": "kapalı ✓",
+  "en": "closed ✓"
+ },
+ {
+  "k": "kapalı, manifold ✓",
+  "en": "closed, manifold ✓"
+ },
+ {
+  "k": "milimetre (mm) → STL ×0.001 ile metreye çevrilir",
+  "en": "millimeters (mm) → STL is converted to meters with ×0.001"
+ },
+ {
+  "k": "sides (kaymalı uzak alan)",
+  "en": "sides (slip far field)"
+ },
+ {
+  "k": "snappyHexMesh sihirbazı",
+  "en": "snappyHexMesh wizard"
+ },
+ {
+  "k": "triSurface'e kaydet",
+  "en": "Save to triSurface"
+ },
+ {
+  "k": "x–y düzleminde kapalı profil noktaları, ör. (0 0) (1 0) (1 0.5) (0 0.5). Kenarlar sırayla side1, side2… yüzleridir.",
+  "en": "Closed profile points in the x–y plane, e.g. (0 0) (1 0) (1 0.5) (0 0.5). Edges are the faces side1, side2…, in order."
+ },
+ {
+  "k": "yama adı, ör. inlet",
+  "en": "patch name, e.g. inlet"
+ },
+ {
+  "k": "z ekseni etrafında döndürülecek (r z) noktaları; r ≥ 0. Eksen üzerindeki noktalar (r=0) kapalı uç verir. Kenarlar seg1, seg2… yüzleridir.",
+  "en": "(r z) points to revolve about the z axis; r ≥ 0. Points on the axis (r=0) give closed ends. Edges are the faces seg1, seg2…."
+ },
+ {
+  "k": "· kaydet noktası",
+  "en": "· save point"
+ },
+ {
+  "k": "Çekme yüksekliği (z)",
+  "en": "Extrusion height (z)"
+ },
+ {
+  "k": "Çevredeki yüz sayısı (pürüzsüzlük)",
+  "en": "Number of faces around (smoothness)"
+ },
+ {
+  "k": "Çıkar işleminde ilk gövde hedef, diğerleri araçtır. Sıra önemli.",
+  "en": "In Subtract, the first body is the target and the others are tools. Order matters."
+ },
+ {
+  "k": "Çıkış payı",
+  "en": "Outlet margin"
+ },
+ {
+  "k": "Ölçek (x y z)",
+  "en": "Scale (x y z)"
+ },
+ {
+  "k": "Önce çevrelenecek üst düzey gövde(ler)i seçin (ağaçta ya da 3B görünümde).",
+  "en": "First select the top-level body(ies) to enclose (in the tree or the 3D view)."
+ },
+ {
+  "k": "Üst düzeye çıkar (işlemden ayır)",
+  "en": "Promote to top level (detach from operation)"
+ },
+ {
+  "k": "Üst pay",
+  "en": "Top margin"
+ },
+ {
+  "k": "Üst yarıçap",
+  "en": "Top radius"
+ },
+ {
+  "k": "Üçgen / nokta",
+  "en": "Triangles / points"
+ },
+ {
+  "k": "ör.",
+  "en": "e.g."
+ },
+ {
+  "k": "ör. walls",
+  "en": "e.g. walls"
+ },
+ {
+  "k": "İlk seçilenden diğerlerini çıkar",
+  "en": "Subtract the others from the first selected"
+ },
+ {
+  "k": "İç akış (gövdeyi ince bir kutuyla sar)",
+  "en": "Internal flow (wrap the body in a thin box)"
+ },
+ {
+  "k": "İç yarıçap",
+  "en": "Inner radius"
+ },
+ {
+  "k": "İşlenenler boolean düğümünün altında saklanır ve her zaman düzenlenebilir (parametrik). Seçili boolean'ın işlenenleri saydam gösterilir.",
+  "en": "Operands are stored under the Boolean node and can always be edited (parametric). The operands of the selected Boolean are shown transparent."
+ },
+ {
+  "k": "− araç",
+  "en": "− tool"
+ },
+ {
+  "k": "− Çıkar",
+  "en": "− Subtract"
+ },
+ {
+  "k": "∩ Kesiştir",
+  "en": "∩ Intersect"
+ },
+ {
+  "k": "∩ araç",
+  "en": "∩ tool"
+ },
+ {
+  "k": "∪ Birleştir",
+  "en": "∪ Union"
+ },
+ {
+  "k": "/home/kullanici/vaka  veya  C:\\Users\\...\\vaka",
+  "en": "/home/user/case  or  C:\\Users\\...\\case"
+ },
+ {
+  "k": "2B (z: 1 hücre, ön/arka empty)",
+  "en": "2D (z: 1 cell, front/back empty)"
+ },
+ {
+  "k": "Akış rejimi",
+  "en": "Flow regime"
+ },
+ {
+  "k": "Arka plan kutu mesh'i oluştur",
+  "en": "Create background box mesh"
+ },
+ {
+  "k": "Açık vaka:",
+  "en": "Open case:"
+ },
+ {
+  "k": "Basit kanal/kutu akışları için doğrudan blockMesh sözlüğü üretir. STL ile çalışacaksanız Mesh panelinde geometriden otomatik oluşturabilirsiniz.",
+  "en": "Generates a blockMesh dictionary directly for simple channel/box flows. If you will work with an STL, you can generate it automatically from the geometry in the Mesh panel."
+ },
+ {
+  "k": "Bir tutorial seçin",
+  "en": "Select a tutorial"
+ },
+ {
+  "k": "Bu vaka Windows dosya sisteminde (/mnt/...). WSL içinden erişim yavaştır; büyük çözümler için vakayı klonlayıp WSL vaka klasörüne taşıyın.",
+  "en": "This case is on the Windows file system (/mnt/...). Access from WSL is slow; for large solutions, clone the case and move it to the WSL case folder."
+ },
+ {
+  "k": "Bu çözücü laminer/türbülanssız çalışır.",
+  "en": "This solver runs laminar/non-turbulent."
+ },
+ {
+  "k": "Duvar yaklaşımı",
+  "en": "Wall treatment"
+ },
+ {
+  "k": "Explorer'da aç",
+  "en": "Open in Explorer"
+ },
+ {
+  "k": "Hava ≈ 1.5e-05, su ≈ 1e-06 m²/s",
+  "en": "Air ≈ 1.5e-05, water ≈ 1e-06 m²/s"
+ },
+ {
+  "k": "Henüz vaka yok. \"Yeni vaka\" ile başlayın.",
+  "en": "No cases yet. Start with \"New case\"."
+ },
+ {
+  "k": "Her adımda ayarlar doğrudan OpenFOAM sözlüklerine yazılır; \"Dosyalar\" panelinden ham metin olarak da düzenleyebilirsiniz.",
+  "en": "At each step, settings are written directly to the OpenFOAM dictionaries; you can also edit them as raw text from the \"Files\" panel."
+ },
+ {
+  "k": "Hücre sayısı (nx ny nz)",
+  "en": "Cell count (nx ny nz)"
+ },
+ {
+  "k": "Klasör aç…",
+  "en": "Open folder…"
+ },
+ {
+  "k": "Klonun adı (sonuçlar hariç kopyalanır)",
+  "en": "Name of the clone (results are not copied)"
+ },
+ {
+  "k": "Konum (WSL)",
+  "en": "Location (WSL)"
+ },
+ {
+  "k": "Log dosyaları",
+  "en": "Log files"
+ },
+ {
+  "k": "Mevcut bir OpenFOAM vakasını aç (WSL veya Windows yolu)",
+  "en": "Open an existing OpenFOAM case (WSL or Windows path)"
+ },
+ {
+  "k": "Mevcut vakayı aç",
+  "en": "Open existing case"
+ },
+ {
+  "k": "Model ve ayarlar",
+  "en": "Model and settings"
+ },
+ {
+  "k": "Silinecek bir şey yoktu",
+  "en": "There was nothing to delete"
+ },
+ {
+  "k": "Sonuçlarla (processor hariç)",
+  "en": "With results (except processor)"
+ },
+ {
+  "k": "Tutorial kopyalandıktan sonra çoğu zaman bir \"Allrun\" betiği adımlarını takip etmek gerekir (ör. 0.orig → 0 kopyalama, surfaceFeatureExtract, blockMesh, snappyHexMesh). Çalıştır panelinde bu adımlar otomatik önerilir.",
+  "en": "After copying a tutorial, you often need to follow the steps of an \"Allrun\" script (e.g. copy 0.orig → 0, surfaceFeatureExtract, blockMesh, snappyHexMesh). These steps are suggested automatically in the Run panel."
+ },
+ {
+  "k": "Tutorial'dan başla",
+  "en": "Start from a tutorial"
+ },
+ {
+  "k": "Tüm kategoriler",
+  "en": "All categories"
+ },
+ {
+  "k": "Türbülans modeli",
+  "en": "Turbulence model"
+ },
+ {
+  "k": "Vaka adı",
+  "en": "Case name"
+ },
+ {
+  "k": "Vaka klonlandı",
+  "en": "Case cloned"
+ },
+ {
+  "k": "Vaka çöpe taşındı",
+  "en": "Case moved to trash"
+ },
+ {
+  "k": "Vakayı temizle",
+  "en": "Clean case"
+ },
+ {
+  "k": "WSL veya Windows yolundaki bir vakayı açın.",
+  "en": "Open a case at a WSL or Windows path."
+ },
+ {
+  "k": "Yeni ad",
+  "en": "New name"
+ },
+ {
+  "k": "Yeni vaka",
+  "en": "New case"
+ },
+ {
+  "k": "Yeniden adlandır",
+  "en": "Rename"
+ },
+ {
+  "k": "Zaman klasörleri (0 hariç)",
+  "en": "Time directories (except 0)"
+ },
+ {
+  "k": "ile tüm iş akışı burada: geometri → mesh → fizik → sınır koşulları → sayısal ayarlar → çözüm → sonuçlar.",
+  "en": "the whole workflow is here: geometry → mesh → physics → boundary conditions → numerics → solution → results."
+ },
+ {
+  "k": "mesh yok",
+  "en": "no mesh"
+ },
+ {
+  "k": "myFoam'a hoş geldiniz.",
+  "en": "Welcome to myFoam."
+ },
+ {
+  "k": "processor* klasörleri",
+  "en": "processor* directories"
+ },
+ {
+  "k": "vaka adı (ör. kanat_profil)",
+  "en": "case name (e.g. airfoil_profile)"
+ },
+ {
+  "k": "· türbülans",
+  "en": "· turbulence"
+ },
+ {
+  "k": "Çöpe taşı",
+  "en": "Move to trash"
+ },
+ {
+  "k": "Çözücü ve türbülans modeli seçin; tüm sözlükler hazırlanır.",
+  "en": "Choose a solver and turbulence model; all dictionaries are prepared."
+ },
+ {
+  "k": "Çözücü şablonu",
+  "en": "Solver template"
+ },
+ {
+  "k": "İçinde system/ klasörü olan bir OpenFOAM vaka dizininin yolunu girin. Windows yolları otomatik çevrilir (/mnt/c/...).",
+  "en": "Enter the path of an OpenFOAM case directory containing a system/ folder. Windows paths are converted automatically (/mnt/c/...)."
+ },
+ {
+  "k": "Şablondan yeni vaka",
+  "en": "New case from template"
+ },
+ {
+  "k": "Şema önayarı",
+  "en": "Scheme preset"
+ },
+ {
+  "k": "Adaptif zaman adımı",
+  "en": "Adaptive time step"
+ },
+ {
+  "k": "Açıkken bu paneldeki değişiklikler çalışan çözücüye anında yansır (ör. endTime, deltaT, şemalar).",
+  "en": "When on, changes in this panel take effect immediately in the running solver (e.g. endTime, deltaT, schemes)."
+ },
+ {
+  "k": "Bitiş (iterasyon)",
+  "en": "End (iterations)"
+ },
+ {
+  "k": "Bitiş koşulu",
+  "en": "End condition"
+ },
+ {
+  "k": "Bitiş zamanı",
+  "en": "End time"
+ },
+ {
+  "k": "Ek kütüphaneler, ör. (fieldFunctionObjects) veya özel BC kütüphaneniz.",
+  "en": "Additional libraries, e.g. (fieldFunctionObjects) or your own BC library."
+ },
+ {
+  "k": "Fonksiyon nesnesi ekle",
+  "en": "Add function object"
+ },
+ {
+  "k": "Ham dosyayı düzenle",
+  "en": "Edit raw file"
+ },
+ {
+  "k": "Maks Courant",
+  "en": "Max Courant"
+ },
+ {
+  "k": "Maks arayüz Courant",
+  "en": "Max interface Courant"
+ },
+ {
+  "k": "Maks Δt",
+  "en": "Max Δt"
+ },
+ {
+  "k": "PIMPLE (nOuterCorrectors 1) için ≤1; PISO için <1; LES için 0.3-0.5.",
+  "en": "≤1 for PIMPLE (nOuterCorrectors 1); <1 for PISO; 0.3-0.5 for LES."
+ },
+ {
+  "k": "Parametre adı",
+  "en": "Parameter name"
+ },
+ {
+  "k": "Son N zamanı tut (0 = hepsi)",
+  "en": "Keep last N times (0 = all)"
+ },
+ {
+  "k": "Sıkıştırılamaz çözücülerde rho rhoInf; ve gerçek yoğunluk rhoInf ile verilir. Aref: ön kesit alanı (sürükleme) veya kanat alanı (kaldırma).",
+  "en": "For incompressible solvers, rho is rhoInf; and the real density is given by rhoInf. Aref: frontal area (drag) or wing area (lift)."
+ },
+ {
+  "k": "Yazma aralığı",
+  "en": "Write interval"
+ },
+ {
+  "k": "Yazma kontrolü",
+  "en": "Write control"
+ },
+ {
+  "k": "Zaman adımı",
+  "en": "Time step"
+ },
+ {
+  "k": "Zaman adımı Δt",
+  "en": "Time step Δt"
+ },
+ {
+  "k": "Zaman biçimi",
+  "en": "Time format"
+ },
+ {
+  "k": "Zaman hassasiyeti",
+  "en": "Time precision"
+ },
+ {
+  "k": "Zaman kontrolü",
+  "en": "Time control"
+ },
+ {
+  "k": "adjustable (adaptif Δt ile)",
+  "en": "adjustable (with adaptive Δt)"
+ },
+ {
+  "k": "binary (hızlı, küçük)",
+  "en": "binary (fast, small)"
+ },
+ {
+  "k": "deltaT (kararlıda 1)",
+  "en": "deltaT (1 for steady-state)"
+ },
+ {
+  "k": "latestTime (kaldığı yerden devam)",
+  "en": "latestTime (continue from where it left off)"
+ },
+ {
+  "k": "runTime (her N saniye)",
+  "en": "runTime (every N seconds)"
+ },
+ {
+  "k": "timeStep (her N adım)",
+  "en": "timeStep (every N steps)"
+ },
+ {
+  "k": "Çalışma sırasında kuvvet, y+, prob, kesit vb. hesaplamak için fonksiyon nesnesi ekleyin.",
+  "en": "Add a function object to calculate forces, y+, probes, slices, etc. during the run."
+ },
+ {
+  "k": "Çalışırken değişiklikleri oku",
+  "en": "Read changes while running"
+ },
+ {
+  "k": "Çözücüyü Fizik panelinden değiştirmeniz önerilir (gerekli dosyaları da hazırlar).",
+  "en": "It is recommended to change the solver from the Physics panel (it also prepares the required files)."
+ },
+ {
+  "k": "$FOAM_USER_APPBIN boş. Projeler → \"Çözücü klonla\" ile başlayabilirsiniz.",
+  "en": "$FOAM_USER_APPBIN is empty. You can start with Projects → \"Clone solver\"."
+ },
+ {
+  "k": "$FOAM_USER_LIBBIN içinde kütüphane yok. Projeler sekmesinden bir sınır koşulu ya da fonksiyon nesnesi derleyin.",
+  "en": "No libraries in $FOAM_USER_LIBBIN. Build a boundary condition or function object from the Projects tab."
+ },
+ {
+  "k": "(henüz derleme günlüğü yok)",
+  "en": "(no build log yet)"
+ },
+ {
+  "k": "Alan tipi",
+  "en": "Field type"
+ },
+ {
+  "k": "Ayrı proje gerektirmez; daha büyük kodlar için Projeler sekmesini kullanın.",
+  "en": "Needs no separate project; use the Projects tab for larger code."
+ },
+ {
+  "k": "Boş uygulama (foamNewApp)",
+  "en": "Empty application (foamNewApp)"
+ },
+ {
+  "k": "Bu vakada kodlu girdi yok.",
+  "en": "There are no coded entries in this case."
+ },
+ {
+  "k": "Derleme araçları bulunamadı: myFoam klasöründeki runtime\\tools eksik ya da bozuk. myFoam dağıtımını yeniden açın (zip'ten çıkarın).",
+  "en": "Build tools not found: runtime\\tools in the myFoam folder is missing or corrupt. Reopen the myFoam distribution (extract it from the zip)."
+ },
+ {
+  "k": "Derleme araçları eksik. WSL içinde: sudo apt install build-essential openfoam2606-dev",
+  "en": "Build tools are missing. In WSL: sudo apt install build-essential openfoam2606-dev"
+ },
+ {
+  "k": "Derleme çıktısı",
+  "en": "Build output"
+ },
+ {
+  "k": "Dosya yok",
+  "en": "No file"
+ },
+ {
+  "k": "Düzeltme uygulandı. Şimdi yeniden derlensin mi?",
+  "en": "Fix applied. Rebuild now?"
+ },
+ {
+  "k": "EXE = $(FOAM_USER_APPBIN)/<ad> olarak derlenir; orijinal çözücü etkilenmez.",
+  "en": "Built as EXE = $(FOAM_USER_APPBIN)/<name>; the original solver is not affected."
+ },
+ {
+  "k": "Ek include satırları (EXE_INC)",
+  "en": "Additional include lines (EXE_INC)"
+ },
+ {
+  "k": "Harfle başlamalı; yalnızca harf, rakam, _. Sınır koşulunda bu ad aynı zamanda \"type\" adıdır.",
+  "en": "Must start with a letter; only letters, digits, _. For a boundary condition, this name is also the \"type\" name."
+ },
+ {
+  "k": "Hedef dosya yok",
+  "en": "No target file"
+ },
+ {
+  "k": "Henüz proje yok. \"Yeni proje\" ile OpenFOAM'ın kendi şablonlarından başlayın ya da var olan bir çözücüyü/koşulu klonlayın.",
+  "en": "No projects yet. Start from OpenFOAM's own templates with \"New project\", or clone an existing solver/condition."
+ },
+ {
+  "k": "Kaydet (Ctrl+S)",
+  "en": "Save (Ctrl+S)"
+ },
+ {
+  "k": "Kaynak koşul",
+  "en": "Source condition"
+ },
+ {
+  "k": "Kaynak son derlemeden sonra değişti",
+  "en": "Source changed since the last build"
+ },
+ {
+  "k": "Kaynak çözücü",
+  "en": "Source solver"
+ },
+ {
+  "k": "Kodlu nesneler için önce bir vaka açın.",
+  "en": "Open a case first for coded objects."
+ },
+ {
+  "k": "Kodlu nesneler vaka dosyalarının içine yazılan C++ parçalarıdır (codedFixedValue, coded FO, coded fvOption).",
+  "en": "Coded objects are C++ snippets written into case files (codedFixedValue, coded FO, coded fvOption)."
+ },
+ {
+  "k": "Kodlu sınır koşulu",
+  "en": "Coded boundary condition"
+ },
+ {
+  "k": "Kütüphane derlendi ama OpenFOAM yeni bir çalışma-zamanı tipi bildirmedi. TypeName/addToRunTimeSelectionTable satırlarını kontrol edin.",
+  "en": "The library was built but OpenFOAM did not report a new runtime type. Check the TypeName/addToRunTimeSelectionTable lines."
+ },
+ {
+  "k": "Kütüphane yüklenemiyor:",
+  "en": "Cannot load library:"
+ },
+ {
+  "k": "Kütüphaneler →",
+  "en": "Libraries →"
+ },
+ {
+  "k": "Make dosyaları kaydedildi",
+  "en": "Make files saved"
+ },
+ {
+  "k": "Make/files (kaynak dosyalar + LIB/EXE hedefi)",
+  "en": "Make/files (source files + LIB/EXE target)"
+ },
+ {
+  "k": "Make/files içindeki adı da güncellemeyi unutmayın",
+  "en": "Don't forget to update the name in Make/files too"
+ },
+ {
+  "k": "Modüller (EXE_INC -I…/lnInclude +",
+  "en": "Modules (EXE_INC -I…/lnInclude +"
+ },
+ {
+  "k": "Not: kodlu girdiler için OpenFOAM'da allowSystemOperations açık olmalıdır (v2606 varsayılanı açık). Derlenen kod vakanın dynamicCode/ klasörüne yazılır.",
+  "en": "Note: for coded entries, allowSystemOperations must be enabled in OpenFOAM (enabled by default in v2606). The compiled code is written to the case's dynamicCode/ directory."
+ },
+ {
+  "k": "OpenFOAM bunları ilk çalıştırmada kendisi derler; myFoam çözücüyü çalıştırmadan \"derlemeyi dene\" ile hataları satır satır gösterir.",
+  "en": "OpenFOAM compiles these itself on the first run; myFoam shows the errors line by line with \"try building\" without running the solver."
+ },
+ {
+  "k": "Proje kökü:",
+  "en": "Project root:"
+ },
+ {
+  "k": "Proje yolunu kopyala",
+  "en": "Copy project path"
+ },
+ {
+  "k": "Projeler (wmake)",
+  "en": "Projects (wmake)"
+ },
+ {
+  "k": "Projeyi sil (çöpe taşı)",
+  "en": "Delete project (move to trash)"
+ },
+ {
+  "k": "Son derleme başarısız",
+  "en": "Last build failed"
+ },
+ {
+  "k": "Sınır koşulu",
+  "en": "Boundary condition"
+ },
+ {
+  "k": "Sınır koşulu (foamNewBC şablonu)",
+  "en": "Boundary condition (foamNewBC template)"
+ },
+ {
+  "k": "Sınır koşulunu klonla",
+  "en": "Clone boundary condition"
+ },
+ {
+  "k": "Temiz derle",
+  "en": "Clean build"
+ },
+ {
+  "k": "Tip adı",
+  "en": "Type name"
+ },
+ {
+  "k": "Vaka paneli",
+  "en": "Case panel"
+ },
+ {
+  "k": "Vakaya yükle",
+  "en": "Load into case"
+ },
+ {
+  "k": "Var olan sınır koşulunu klonla…",
+  "en": "Clone existing boundary condition…"
+ },
+ {
+  "k": "Windows yolunu kopyala",
+  "en": "Copy Windows path"
+ },
+ {
+  "k": "Yeni dosya",
+  "en": "New file"
+ },
+ {
+  "k": "Yeni dosya (proje içinde yol)",
+  "en": "New file (path within project)"
+ },
+ {
+  "k": "Yeni fonksiyon nesnesi",
+  "en": "New function object"
+ },
+ {
+  "k": "Yeni proje",
+  "en": "New project"
+ },
+ {
+  "k": "Yeni sınır koşulu",
+  "en": "New boundary condition"
+ },
+ {
+  "k": "Yeni tip adı",
+  "en": "New type name"
+ },
+ {
+  "k": "Yeni uygulama",
+  "en": "New application"
+ },
+ {
+  "k": "Yeni yol",
+  "en": "New path"
+ },
+ {
+  "k": "Yeniden tara",
+  "en": "Rescan"
+ },
+ {
+  "k": "Yol kopyalandı",
+  "en": "Path copied"
+ },
+ {
+  "k": "Yüklenemedi:",
+  "en": "Could not load:"
+ },
+ {
+  "k": "Zaten yüklü",
+  "en": "Already loaded"
+ },
+ {
+  "k": "atası bilinmiyor — şablon uygulanmaz",
+  "en": "parent unknown — template not applied"
+ },
+ {
+  "k": "controlDict içinde libs girdisi yok.",
+  "en": "No libs entry in controlDict."
+ },
+ {
+  "k": "controlDict libs listesine ekle",
+  "en": "Add to controlDict libs list"
+ },
+ {
+  "k": "derleme hatası",
+  "en": "build error"
+ },
+ {
+  "k": "fvOption kaynağı",
+  "en": "fvOption source"
+ },
+ {
+  "k": "küresel tensör",
+  "en": "spherical tensor"
+ },
+ {
+  "k": "libs listesinden kaldır",
+  "en": "Remove from libs list"
+ },
+ {
+  "k": "mixed (değer/gradyan karışımı)",
+  "en": "mixed (blend of value/gradient)"
+ },
+ {
+  "k": "simetrik tensör",
+  "en": "symmetric tensor"
+ },
+ {
+  "k": "tümü (şablon sınıf)",
+  "en": "all (template class)"
+ },
+ {
+  "k": "undefined symbol → Make/options içinde LIB_LIBS (-l…) eksik olabilir.",
+  "en": "undefined symbol → LIB_LIBS (-l…) may be missing in Make/options."
+ },
+ {
+  "k": "vektör (U)",
+  "en": "vector (U)"
+ },
+ {
+  "k": "vektör BC",
+  "en": "vector BC"
+ },
+ {
+  "k": "yeni çalışma-zamanı tipi yok",
+  "en": "no new runtime type"
+ },
+ {
+  "k": "· derleyici",
+  "en": "· compiler"
+ },
+ {
+  "k": "Çözücü klonla",
+  "en": "Clone solver"
+ },
+ {
+  "k": "Çözücü klonla (ör. simpleFoam → mySimpleFoam)…",
+  "en": "Clone solver (e.g. simpleFoam → mySimpleFoam)…"
+ },
+ {
+  "k": "İpucu: derleme hatası \"No such file\" ya da \"undefined reference\" verirse, Derleme çıktısı sekmesindeki düzeltme düğmesi gereken modülü otomatik ekler.",
+  "en": "Tip: if the build error says \"No such file\" or \"undefined reference\", the fix button in the Build output tab automatically adds the required module."
+ },
+ {
+  "k": "3B'de göster",
+  "en": "Show in 3D"
+ },
+ {
+  "k": "Bitmiş iş yok",
+  "en": "No finished jobs"
+ },
+ {
+  "k": "Dosyada göster",
+  "en": "Show in file"
+ },
+ {
+  "k": "Henüz analiz yok. \"Ön kontrol\" kurulumu, \"Son işi teşhis et\" ise son çalıştırmanın logunu inceler. Başarısız işler otomatik teşhis edilir.",
+  "en": "No analysis yet. \"Pre-flight check\" examines the setup, while \"Diagnose last job\" examines the log of the last run. Failed jobs are diagnosed automatically."
+ },
+ {
+  "k": "Kanıt (log/dosya)",
+  "en": "Evidence (log/file)"
+ },
+ {
+  "k": "Log seç…",
+  "en": "Select log…"
+ },
+ {
+  "k": "Mesh yok",
+  "en": "No mesh"
+ },
+ {
+  "k": "ParaView yok (gerekmez — 3B görünüm yerleşik; dışa aktarmak için Sonuçlar → VTK)",
+  "en": "ParaView not found (not required — the 3D view is built in; to export, use Results → VTK)"
+ },
+ {
+  "k": "Sistem sağlığı",
+  "en": "System health"
+ },
+ {
+  "k": "Son işi teşhis et",
+  "en": "Diagnose last job"
+ },
+ {
+  "k": "Sorun bulunamadı.",
+  "en": "No issues found."
+ },
+ {
+  "k": "Sınır koşulları",
+  "en": "Boundary conditions"
+ },
+ {
+  "k": "Vaka Linux dosya sisteminde (hızlı)",
+  "en": "Case is on the Linux file system (fast)"
+ }
+]

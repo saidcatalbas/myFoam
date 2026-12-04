@@ -1,0 +1,1097 @@
+[
+{
+"src": "Durağanlık: t = {0} → {1} arasında en büyük değişim",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "Düzlem Poiseuille akışı (iki levha arası)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Geriye bakan basamak, türbülanslı (Driver & Seegmiller)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Girişte düzgün hız verilir; profil girişten yaklaşık 1–2·H sonra gelişir. Karşılaştırma gelişmiş bölgede yapılır.",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "H = 1, L = 10·H, U_ort = 1, ν = 0.1 → Re_H = 10; simpleFoam (laminer)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Hup",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Hız profili x =",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Hız profili x = {0}·H'de, en büyük sapma",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "Hız profili, x =",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Hız profili, x = {0} (benzerlik değişkeni)",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "Hız profili, x = {0}·H",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "Isı akısı q, katman A (",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Isı akısı q, katman A ({0})",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "Isı akısı q, katman B (",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Isı akısı q, katman B ({0})",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "Kaldırma genliği C_L'",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Kaldırma ve sürükleme katsayıları",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Kapak tahrikli kavite, Re = 100",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Kapak tahrikli kavite, Re = 1000 (isteğe bağlı)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Kuvvet geçmişi çok kısa.",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "L = 1, U_kapak = 1, ν = 0.001 → Re = 1000; simpleFoam (laminer, SIMPLEC), linearUpwind",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "L = 1, U_kapak = 1, ν = 0.01 → Re = 100; icoFoam, Euler, Δt = 0.005, t = 20'ye kadar",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Laminer düz levha (Blasius)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Laminer kanal akışı: düzgün girişten gelişen akışın parabolik hız profili ve basınç gradyanı analitik çözümle karşılaştırılır (viskoz terimler, duvar koşulu, süreklilik).",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Merkez çizgisi basıncı (kinematik)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Merkez çizgisi hızları son iki yazım arasında hâlâ değişiyor: endTime artırılabilir.",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "O-ızgara + 8 blok (14 432 hücre, 2B)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Ortalama sürükleme katsayısı C̄_D",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Periyotlar hâlâ değişiyor: girdap kopması tam oturmamış olabilir (endTime artırılabilir).",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "RMS {0}; 15 iç nokta",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "Silindir etrafında akış, Re = 100 (girdap kopması)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Sonuç yok: çözücü henüz bir zaman adımı yazmamış (önce vakayı çalıştırın).",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "St: göreli hata ≤ %3 geçti, ≤ %6 uyarı (referans 0.165); C̄_D: ≤ %5 geçti, ≤ %10 uyarı (referans 1.33)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Strouhal sayısı St = f·D/U",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Sıcaklık dağılımı (iki katmanlı duvar)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Sıcaklık profili, en büyük sapma",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Sıfır basınç gradyanlı laminer sınır tabaka: yerel sürtünme katsayısı Cf = 0.664/√Re_x ve x = 0.5·L'deki benzerlik profili u/U(η), Python'da atış yöntemiyle çözülen Blasius denklemiyle karşılaştırılır.",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "T_ara ve profil: |Δ|/(T₁−T₂) ≤ %0.2 geçti, ≤ %1 uyarı; ısı akısı: ≤ %0.5 geçti, ≤ %2 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Tablo I: u(y), x = 0.5",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Tablo II: v(x), y = 0.5",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "U = 1, L = 1, ν = 1e−5 → Re_L = 10⁵; levha önünde 0.2·L simetri bölgesi, üst sınır açık (p = 0)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Yeniden tutunma uzunluğu x_r / h",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Yerel sürtünme katsayısı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Yerel sürtünme katsayısı Cf, x/L =",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Yerel sürtünme katsayısı Cf, x/L = {0}–{1} ortalama sapma",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "[myFoam] Doğrulama değerlendirilemedi:",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "[myFoam] Doğrulama değerlendirilemedi: {0}",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "[myFoam] Doğrulama sonucu:",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "[myFoam] Doğrulama sonucu: {0} (t = {1})",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "[myFoam] {0}: alanlar {1}",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "analiz başlangıcı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "aralığında merkez çizgisi basıncına doğru uydurma",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "arasında en büyük değişim",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "bağlı arayüz yamasındaki (…_to_…) değer",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "beklenen 0.332057",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "bilgi amaçlı (referans karşılaştırması yok)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "bölge alanları: sabit sıcaklıklı yüzler ve arayüz",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "doğrulama: referansla karşılaştır",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "en büyük göreli sapma %",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "en büyük göreli sapma %{0}",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "forceCoeffs sütunları beklenenden farklı:",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "forceCoeffs sütunları beklenenden farklı: {0}",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "forceCoeffs tablosu boş.",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "geçti, ≤",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "girdap kopması oluşmadı ya da analiz penceresinde 3'ten az periyot var",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "göreli hata",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "göreli hata ≤ %1 geçti, ≤ %3 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "h = 1, U = 1, Re_h = 36 000; giriş kanalı 84·h (sınır tabakası basamağa ≈1.5·h kalınlıkta ulaşır), basamak sonrası 30·h",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "hücre değerlerine uydurulan parabolün tepe noktası",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "k-ω SST, duvar fonksiyonlu (Spalding)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "k_A = 205, k_B = 16 W/(m·K); topoSet kutuları → splitMeshRegions → chtMultiRegionSimpleFoam",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "karşılaştırma aralığı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "ortalama sapma",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "ortalama |Cf − Cf_Blasius| / Cf_Blasius",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "periyot (Cl'nin yukarı sıfır geçişlerinden), periyot sapması %",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "postProcessing/forceCoeffs yok: çözücü kuvvet katsayılarını yazmamış.",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "profil: max |Δu|/u_max ≤ 0.01 geçti, ≤ 0.03 uyarı; dp/dx ve u_max: göreli hata ≤ %1 geçti, ≤ %3 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "süreklilik denetimi, 1 olmalı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "u / U_kapak",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "u / U_ort",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "u hızı, dikey merkez çizgisi (x = 0.5)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "u ve v: en büyük |Δ|/U_kapak ≤ 0.02 geçti, ≤ 0.05 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "u ve v: en büyük |Δ|/U_kapak ≤ 0.03 geçti, ≤ 0.06 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "u(y) dikey merkez çizgisinde (x = 0.5), en büyük sapma",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "u/U profili, x =",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "u/U profili, x = {0} (Re_x = {1}), en büyük sapma",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "u_max / U_ort",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "u_min (dikey merkez çizgisi)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "v / U_kapak",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "v hızı, yatay merkez çizgisi (y = 0.5)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "v(x) yatay merkez çizgisinde (y = 0.5), en büyük sapma",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "x = {0}–{1} aralığında merkez çizgisi basıncına doğru uydurma",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "x_r/h: göreli hata ≤ %5 geçti, ≤ %10 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "{0} periyot (Cl'nin yukarı sıfır geçişlerinden), periyot sapması %{1}; Williamson eğrisi St(100) = {2}",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "|Δ|/U_kapak ≤",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "|Δ|/U_kapak ≤ {0} geçti, ≤ {1} uyarı",
+"kind": "pattern",
+"file": "server/validation.py"
+},
+{
+"src": "~1 dk (1 çekirdek)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "~10–20 s (1 çekirdek)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "~15–25 dk (1 çekirdek)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "~1–2 dk (1 çekirdek)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "~5 s (1 çekirdek)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "~6 dk (1 çekirdek, 4 000 iterasyon)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "·H'de, en büyük sapma",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Çalıştırma adımları kayıtlı değil: vakayı kütüphaneden yeniden oluşturun.",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Ön kenarın yakınında (x/L < 0.1) Navier–Stokes çözümü sınır tabaka yaklaşımından ayrılır; bu bölge karşılaştırmaya alınmaz.",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "önceki sonuçları temizle",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "İki katmanlı duvarda ısı iletimi (CHT)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "İki katı bölge (alüminyum 0.1 m + paslanmaz çelik 0.01 m), dış yüzler 400 K ve 300 K: arayüz sıcaklığı, doğrusal profiller ve ısı akısı analitik seri direnç çözümüyle karşılaştırılır (bölgelere ayırma ve ısıl bağlı arayüz koşulu).",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "İletkenlikler k_A / k_B",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "≤ %0.2 geçti, ≤ %1 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "≤ %0.5 geçti, ≤ %2 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "≤ %1 geçti, ≤ %3 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "≤ %3 geçti, ≤ %6 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "≤ %5 geçti, ≤ %10 uyarı (2B çözümlerin yayılımı 1.32–1.35)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "≤ %5 geçti, ≤ %10 uyarı (deney belirsizliği ±0.10; RANS model belirsizliği daha büyüktür)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "≤ 0.01 geçti, ≤ 0.03 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "≤ 0.02 geçti, ≤ 0.05 uyarı",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "Analitik çözüm (düzlem Poiseuille akışı): u(y) = 6·U·(y/H)·(1−y/H), dp/dx = −12·μ·U/H²; ör. F. M. White, Viscous Fluid Flow, 3. baskı, McGraw-Hill (2006), bölüm 3-3.",
+"kind": "exact",
+"file": "server/validation_data.py"
+},
+{
+"src": "Analitik çözüm (seri ısıl dirençler, Fourier yasası): q = (T₁ − T₂)/(L_A/k_A + L_B/k_B), T_ara = T₁ − q·L_A/k_A; ör. F. P. Incropera, D. P. DeWitt, Fundamentals of Heat and Mass Transfer, bölüm 3.1.",
+"kind": "exact",
+"file": "server/validation_data.py"
+},
+{
+"src": "C. H. K. Williamson (1996), \"Vortex dynamics in the cylinder wake\", Annu. Rev. Fluid Mech. 28:477–539; paralel çözülme eğrisi St = −3.3265/Re + 0.1816 + 1.6·10⁻⁴·Re (Williamson 1988, Phys. Fluids 31:2742) → Re = 100 için St ≈ 0.164; deney aralığı 0.164–0.166.",
+"kind": "exact",
+"file": "server/validation_data.py"
+},
+{
+"src": "D. M. Driver, H. L. Seegmiller (1985), \"Features of a reattaching turbulent shear layer in divergent channel flow\", AIAA J. 23(2):163–171: düz üst duvar, genişleme oranı 1.125, Re_h = 36 000, yeniden tutunma x_r/h = 6.26 ± 0.10.",
+"kind": "exact",
+"file": "server/validation_data.py"
+},
+{
+"src": "H. Blasius (1908), \"Grenzschichten in Flüssigkeiten mit kleiner Reibung\", Z. Math. Phys. 56:1–37. Benzerlik çözümü burada atış yöntemiyle hesaplanır: f″(0) = 0.332057, Cf = 0.664/√Re_x (L. Howarth 1938, Proc. R. Soc. Lond. A 164:547–579).",
+"kind": "exact",
+"file": "server/validation_data.py"
+},
+{
+"src": "Ortalama sürükleme için tek bir deney değeri yok; 2B sayısal çözümler 1.32–1.35 verir, ör. J. Park, K. Kwon, H. Choi (1998), KSME Int. J. 12(6):1200–1205: C_D = 1.33 (Re = 100).",
+"kind": "exact",
+"file": "server/validation_data.py"
+},
+{
+"src": "U. Ghia, K. N. Ghia, C. T. Shin (1982), \"High-Re solutions for incompressible flow using the Navier-Stokes equations and a multigrid method\", J. Comput. Phys. 48:387–411, Tablo I ve II.",
+"kind": "exact",
+"file": "server/validation_data.py"
+},
+{
+"src": "Dil dosyası yüklenemedi: {0}",
+"kind": "pattern",
+"file": "web/js/main.js"
+},
+{
+"src": "Doğrulama Vakaları",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Geçmiş",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Karşılaştır",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Parametrik Çalışma",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Rapor",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Uzak Çalıştırma",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Hareketli mesh, kayan arayüz, bindirmeli mesh… mesh'i ve ayarlarıyla çalışmaya hazır vakalar.",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Hazır başlangıç vakaları",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Hazır başlangıç vakası",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "(hata verirse devam edilir)",
+"kind": "exact",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "Adımlar bir iş olarak Çalıştır panelinde izlenir. Ayarları önce gözden geçirmek isterseniz \"Sonra\"yı seçin; aynı adımlar Çalıştır panelinde de önerilir.",
+"kind": "exact",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "Başlangıç vakaları alınamadı: {0}",
+"kind": "pattern",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "Bir başlangıç vakası seçin",
+"kind": "exact",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "Bir başlangıç vakası seçin.",
+"kind": "exact",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "Bu başlangıç vakasının parametresi yok.",
+"kind": "exact",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "Hazır başlangıç vakası mesh'iyle, sınır koşullarıyla ve çözücü ayarlarıyla birlikte eksiksiz üretilir;",
+"kind": "exact",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "Kayıtlı başlangıç vakası yok.",
+"kind": "exact",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "Sonra",
+"kind": "exact",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "aşağıdaki parametreler geometriyi ve fiziği gerçekten değiştirir. Oluşturduktan sonra adımları (mesh → … → çözücü) tek tıkla çalıştırabilirsiniz.",
+"kind": "exact",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "{0} — parametreler",
+"kind": "pattern",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "{0} — vaka hazır",
+"kind": "pattern",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "Çalıştırılacak adımlar",
+"kind": "exact",
+"file": "web/js/panels/case_starters.js"
+},
+{
+"src": "(sonuç yok)",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "B − A, hücre hücre ({0} hücre; A: t={1}, B: t={2}). RMS_V hacim ağırlıklıdır; bağıl RMS = RMS(B−A)/RMS(A).",
+"kind": "pattern",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Başlangıç ve bitiş için üç koordinat girin",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Bileşen",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "En az bir vaka seçin.",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Etkin vaka olarak aç",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Fark alanı",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Fark alanı yalnızca aynı mesh'i (aynı nokta ve hücreler) paylaşan vakalarda hesaplanır: {0}. Farklı mesh'ler için \"Çizgi boyunca\" sekmesini kullanın.",
+"kind": "pattern",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Fark için iki vaka seçin.",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Karşılaştırılan vakalar",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Ortak alan yok.",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Residual",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Seçilen vakalarda çözücü logu yok.",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Seçilen vakaların hepsinde bulunan bir alan yok (son zaman).",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Vaka {0}",
+"kind": "pattern",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Varsayılan seçim: etkin vaka ve parametrik çalışma varyantları. Vakalar yalnızca okunur.",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Yüzdeler {0} vakasına göredir; son zamandaki alanlardan hesaplanır (Sonuçlar → Mühendislik özeti ile aynı).",
+"kind": "pattern",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "bağıl RMS",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "bileşen",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "en büyük |fark| konumu",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "tümü",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "yalnızca farklı olanlar",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "zaman / iterasyon",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "{0} (etkin vaka)",
+"kind": "pattern",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "{0} (temel vaka)",
+"kind": "pattern",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Çizgi boyunca",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "{0} · {1} → {2} · bloklar: {3}",
+"kind": "pattern",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "\"{0}\" anlık görüntüsü kalıcı olarak silinsin mi? Bu işlem geri alınamaz; vakanın kendi dosyaları değişmez.",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "\"{0}\" durumuna dönüldü: {1} dosya geri yüklendi, {2} dosya kaldırıldı.",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Anlık görüntü al",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Anlık görüntü alındı: {0} ({1} dosya)",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Anlık görüntü silindi",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Anlık görüntüler",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Bu anlık görüntüye alınmayan dosyalar (çok büyük): {0}",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Bu dosya anlık görüntüde yoktu: kaldırılır (şimdiki durum önce otomatik saklanır)",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Değişen dosyalar geri yazılır, sonradan eklenenler kaldırılır; şimdiki durum önce otomatik saklanır",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Dosya metin farkı göstermek için çok büyük.",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Etiket",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Etiketi değiştir…",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Fark",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Fark yok: iki anlık görüntü aynı.",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Fark yok: şimdiki kurulum bu anlık görüntüyle aynı.",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Fark çok uzun; ilk satırlar gösteriliyor.",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Geri al",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Geri alındı: kurulum geri yüklemeden önceki hâline döndü",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Geri dön",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Geri dön (tümünü geri yükle)",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Henüz anlık görüntü yok. \"Anlık görüntü al\" ile şimdiki kurulumu saklayın; riskli işlemlerden önce myFoam kendisi de alır.",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Hepsini geri yükle (bu görüntüye dön)",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Karşılaştırma: {0}",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Kurulum zaten bu anlık görüntüyle aynı",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Kurulumu bu anlık görüntüdeki hâline getir (şimdiki durum önce otomatik saklanır)",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Mesh'i de dahil et",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Otomatik anlık görüntülerin son {0} tanesi tutulur; elle alınanlar ve sabitlenenler otomatik silinmez. Tek tek dosya sürümleri için: Dosyalar → dosya → Geçmiş sürümler.",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Sabitle (otomatik temizlemede silinmesin)",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Sabitlemeyi kaldır",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Saklananlar: system/, constant/ (mesh hariç), 0/, 0.orig/ ve .myfoam ayarları. Önceki görüntüyle aynı dosyalar ek yer kaplamaz.",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Satır satır farkı göster",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Sil…",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Yalnızca bu dosyayı anlık görüntüdeki hâline getir (şimdiki durum önce otomatik saklanır)",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Yeni etiket",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "aynı",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "constant/polyMesh, constant/triSurface ve mesh bilgi alanları (cellLevel…) de saklanır; büyük olabilir. Kapalıyken yalnızca kurulum dosyaları saklanır.",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "değişti",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "mesh dahil",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "myFoam vakanın kurulum dosyalarının (system, constant, 0, 0.orig ve .myfoam ayarları) anlık görüntülerini saklar. Çözücü değişikliği, şablon yenileme, 0.orig → 0 kopyalama ve geri yükleme gibi riskli işlemlerden önce otomatik görüntü alınır. \"Geri dön\" kurulumu o işlemden önceki hâline tek tıkla döndürür; dönmeden önce şimdiki durum da saklandığı için bu da geri alınabilir.",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "otomatik · sabit",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "{0} anlık görüntüdeki hâline getirildi.",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "{0} aynı",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "{0} değişti",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "{0} dosya",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "{0} fark",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+}
+]

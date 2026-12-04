@@ -1,0 +1,1347 @@
+[
+{
+"src": "0.orig → 0 kopyalama öncesi",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "; tamamlanan",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Bu myFoam sunucusu bu bilgisayardaki başka bir kullanıcıya ait (",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Bu myFoam sunucusu bu bilgisayardaki başka bir kullanıcıya ait ({0})",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Bölge listesi değişikliği öncesi (CHT)",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Geçersiz ad:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Geçersiz ad: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Geçersiz tutorial yolu",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Geçersiz yeni ad:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Geçersiz yeni ad: {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "[eklenti] {0} yüklenemedi:\n{1}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] atlandı (vaka dışında):",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "[myFoam] atlandı (vaka dışında): {0}",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "yüklenemedi:",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Çözücü/model değişikliği öncesi (",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Çözücü/model değişikliği öncesi ({0} → {1})",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Şablon yenileme öncesi",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Şablondan sözlük yazma öncesi (",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Şablondan sözlük yazma öncesi ({0})",
+"kind": "pattern",
+"file": "server/app.py"
+},
+{
+"src": "Beton",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Cam",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Silisyum",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Bu vakada çalışan bir iş var; geri yüklemeden önce durdurun ya da bitmesini bekleyin.",
+"kind": "exact",
+"file": "server/ext_history.py"
+},
+{
+"src": "Routes of the case history (Geçmiş panel): set-up snapshots, diff and restore. Logic: snapshots.py.\n\n  GET  /api/snapshots?case=                      list (newest first, with differences to the current state)\n  POST /api/snapshots/create   {case, label, includeMesh}\n  POST /api/snapshots/auto     {case, reason, force}        automatic snapshot (debounced unless force)\n  GET  /api/snapshots/diff?case=&a=&b=           per-file differences (a, b: snapshot id or 'current')\n  GET  /api/snapshots/filediff?case=&a=&b=&path= unified text diff of one file\n  POST /api/snapshots/restore  {case, id, paths?}  all files, or only `paths`; saves the current state first\n  POST /api/snapshots/update   {case, id, label?, pinned?}\n  POST /api/snapshots/delete   {case, id}\n  POST /api/snapshots/prune    {case, keep?}\nJob step: {\"fn\": \"snapshot\", \"reason\": \"...\"} takes an automatic snapshot inside a job pipeline.",
+"kind": "exact",
+"file": "server/ext_history.py"
+},
+{
+"src": "[myFoam] anlık görüntü alınmadı (az önce alınmıştı)",
+"kind": "exact",
+"file": "server/ext_history.py"
+},
+{
+"src": "[myFoam] anlık görüntü:",
+"kind": "exact",
+"file": "server/ext_history.py"
+},
+{
+"src": "[myFoam] anlık görüntü: {0} ({1} dosya) — Geçmiş panelinden geri dönülebilir",
+"kind": "pattern",
+"file": "server/ext_history.py"
+},
+{
+"src": "dosya) — Geçmiş panelinden geri dönülebilir",
+"kind": "exact",
+"file": "server/ext_history.py"
+},
+{
+"src": "İş öncesi",
+"kind": "exact",
+"file": "server/ext_history.py"
+},
+{
+"src": "Bindirmeli (overset) mesh ile sıkıştırılamaz, geçici akış: hareketli bileşen mesh'i arka plan mesh'inin üzerinde hareket eder (constant/dynamicMeshDict: dynamicOversetFvMesh).",
+"kind": "exact",
+"file": "server/ext_motion.py"
+},
+{
+"src": "Bindirmeli (overset) mesh sınırı: değerler diğer mesh'ten aktarılır (yama tipi overset).",
+"kind": "exact",
+"file": "server/ext_motion.py"
+},
+{
+"src": "Bindirmeli mesh sınırı (overset)",
+"kind": "exact",
+"file": "server/ext_motion.py"
+},
+{
+"src": "Bu vaka bindirmeli (overset) mesh kullanmıyor; overset kurulumu için 'Hazır başlangıç vakaları' içindeki overset örneğinden başlayın.",
+"kind": "exact",
+"file": "server/ext_motion.py"
+},
+{
+"src": "Mesh ile hareket eden duvar",
+"kind": "exact",
+"file": "server/ext_motion.py"
+},
+{
+"src": "Moving meshes (track \"physics\"):\n  * ready starter cases (starters_motion.py): sliding AMI mixer, deforming mesh around an oscillating cylinder,\n    overset cylinder — served by ext_starters.py (GET /api/starters, POST /api/starters/create)\n  * catalog additions: overPimpleDyMFoam, the overset patch / BC type, moving-mesh boundary roles\n  * GET/POST /api/motion: constant/dynamicMeshDict of an open case for the Physics panel's \"Hareketli mesh\" section",
+"kind": "exact",
+"file": "server/ext_motion.py"
+},
+{
+"src": "Zaman klasörü yok",
+"kind": "exact",
+"file": "server/ext_mphys.py"
+},
+{
+"src": "(kayıt",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Bu kaydın uzak klasörü daha sonraki bir gönderimde yeniden kullanıldı",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Bu kaydın uzak klasörü daha sonraki bir gönderimde yeniden kullanıldı; güncel durum ve sonuçlar yeni kayıttadır.",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Bu uzak klasörde bitmemiş bir iş var (",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Bu uzak klasörde bitmemiş bir iş var ({0}, {1})",
+"kind": "pattern",
+"file": "server/ext_remote.py"
+},
+{
+"src": "PBS işi",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "SLURM işi",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Uzak sonuçları indir:",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Uzak sonuçları indir: {0}",
+"kind": "pattern",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Uzakta çalıştır:",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Uzakta çalıştır: {0} → {1}",
+"kind": "pattern",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Vakada mesh yok ve uzakta mesh üretecek sözlük de yok (blockMeshDict / snappyHexMeshDict)",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Vakada çözücü yok (system/controlDict → application)",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "[uzak] bağlantı:",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "[uzak] bağlantı: {0}",
+"kind": "pattern",
+"file": "server/ext_remote.py"
+},
+{
+"src": "[uzak] başlatıldı:",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "[uzak] başlatıldı: {0} {1} · {2} (kayıt {3})",
+"kind": "pattern",
+"file": "server/ext_remote.py"
+},
+{
+"src": "[uzak] mesh uzakta üretilecek:",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "[uzak] mesh uzakta üretilecek: {0}",
+"kind": "pattern",
+"file": "server/ext_remote.py"
+},
+{
+"src": "[uzak] {0} oluşturuldu ({1} parça, scotch)",
+"kind": "pattern",
+"file": "server/ext_remote.py"
+},
+{
+"src": "[uzak] {0}: numberOfSubdomains = {1}",
+"kind": "pattern",
+"file": "server/ext_remote.py"
+},
+{
+"src": "oluşturuldu (",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "süreç",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "uzak: başlat",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "uzak: sonuçları indir",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "uzak: yükle",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "yeni kaydı kullanın; bu kayıt yalnızca geçmiş içindir",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Çok bölgeli (CHT) vakada mesh yerelde hazırlanıp bölgelere ayrılmalı ve yüklenmeli",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "önce durumunu yenileyin ya da iptal edin, ya da başka bir uzak ad seçin",
+"kind": "exact",
+"file": "server/ext_remote.py"
+},
+{
+"src": "Düzlem bu yamayı kesmiyor",
+"kind": "exact",
+"file": "server/ext_report.py"
+},
+{
+"src": "Rapor bulunamadı",
+"kind": "exact",
+"file": "server/ext_report.py"
+},
+{
+"src": "Yama bulunamadı:",
+"kind": "exact",
+"file": "server/ext_report.py"
+},
+{
+"src": "Yama bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/ext_report.py"
+},
+{
+"src": "origin ve normal üç bileşenli olmalı",
+"kind": "exact",
+"file": "server/ext_report.py"
+},
+{
+"src": "pInf, UInf, rhoInf sayı olmalı",
+"kind": "exact",
+"file": "server/ext_report.py"
+},
+{
+"src": "Sonuç yok",
+"kind": "exact",
+"file": "server/ext_study.py"
+},
+{
+"src": "Temel vaka bulunamadı:",
+"kind": "exact",
+"file": "server/ext_study.py"
+},
+{
+"src": "Temel vaka bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/ext_study.py"
+},
+{
+"src": "alan seçin",
+"kind": "exact",
+"file": "server/ext_study.py"
+},
+{
+"src": "dir parametresi gerekli",
+"kind": "exact",
+"file": "server/ext_study.py"
+},
+{
+"src": "için çalışan bir iş var",
+"kind": "exact",
+"file": "server/ext_study.py"
+},
+{
+"src": "vaka seçin",
+"kind": "exact",
+"file": "server/ext_study.py"
+},
+{
+"src": "{0} için çalışan bir iş var",
+"kind": "pattern",
+"file": "server/ext_study.py"
+},
+{
+"src": "{0}–{1} vaka seçin",
+"kind": "pattern",
+"file": "server/ext_study.py"
+},
+{
+"src": "Çalışan bir çalışma silinemez; önce durdurun",
+"kind": "exact",
+"file": "server/ext_study.py"
+},
+{
+"src": "Çalışma bulunamadı:",
+"kind": "exact",
+"file": "server/ext_study.py"
+},
+{
+"src": "Çalışma bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/ext_study.py"
+},
+{
+"src": "Çalışma çalışırken sonuçlar yeniden toplanamaz",
+"kind": "exact",
+"file": "server/ext_study.py"
+},
+{
+"src": "(eski:",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "); yeniden denetleyin.",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "Bir güncelleme zaten indiriliyor.",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "Güncelleme denetlenemedi:",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "Güncelleme denetlenemedi: {0}",
+"kind": "pattern",
+"file": "server/ext_update.py"
+},
+{
+"src": "Güncelleme kurulamadı:",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "Güncelleme kurulamadı: {0}",
+"kind": "pattern",
+"file": "server/ext_update.py"
+},
+{
+"src": "Update routes (Settings → \"Güncellemeleri denetle\"). Logic lives in updater.py.\n\n  GET  /api/update/status    where the server runs from (exe / dev / source), no network\n  POST /api/update/check     queries the release feed ONCE (user pressed the button)\n  POST /api/update/install   downloads + verifies (SHA-256, size) + swaps myFoam.exe; body {tag} = the release shown\n  POST /api/update/restart   the server exits with updater.RESTART_EXIT_CODE; myFoam.exe then restarts itself\n\nPOST only for everything that goes to the network or changes files: browsers must send the X-myFoam header for it\n(CSRF guard in app.py), so another web page can't make myFoam download anything.",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "Yayın değişti (şimdi",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "Yayın değişti (şimdi {0}); yeniden denetleyin.",
+"kind": "pattern",
+"file": "server/ext_update.py"
+},
+{
+"src": "Yeniden başlatma yalnızca myFoam.exe ile mümkün: myFoam'u kapatıp yeniden açın.",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "[güncelleme]",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "[güncelleme] yeniden başlatılıyor",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "[güncelleme] {0} -> {1}: {2} (eski: {3})",
+"kind": "pattern",
+"file": "server/ext_update.py"
+},
+{
+"src": "iş var: önce bitmelerini bekleyin ya da durdurun.",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "myFoam zaten güncel (",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "myFoam zaten güncel ({0}).",
+"kind": "pattern",
+"file": "server/ext_update.py"
+},
+{
+"src": "Çalışan",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "Çalışan {0} iş var: önce bitmelerini bekleyin ya da durdurun.",
+"kind": "pattern",
+"file": "server/ext_update.py"
+},
+{
+"src": "Bu vaka bir doğrulama vakası değil (.myfoam/validation.json yok).",
+"kind": "exact",
+"file": "server/ext_validation.py"
+},
+{
+"src": "Doğrulama:",
+"kind": "exact",
+"file": "server/ext_validation.py"
+},
+{
+"src": "Doğrulama: {0}",
+"kind": "pattern",
+"file": "server/ext_validation.py"
+},
+{
+"src": "Vaka hâlâ çalışıyor: iş bitince değerlendirilir.",
+"kind": "exact",
+"file": "server/ext_validation.py"
+},
+{
+"src": "' adlı cellZone yok (mevcut:",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "' hücre bölgesi",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "'{0}' adlı cellZone yok (mevcut: {1}). Bölgeler panelinden oluşturun.",
+"kind": "pattern",
+"file": "server/motionsetup.py"
+},
+{
+"src": "). Bölgeler panelinden oluşturun.",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "// myFoam: katı cisim hareketi",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": ": geçersiz sayı",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": ": sayı girin",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": ": üç bileşenli vektör girin, ör. (0 0 1)",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "Açı genliği",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "Bilinmeyen hareket fonksiyonu:",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "Bilinmeyen hareket fonksiyonu: {0}",
+"kind": "pattern",
+"file": "server/motionsetup.py"
+},
+{
+"src": "Bindirmeli mesh'te hareket eden bölge (cellZone) seçilmeli",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "Genlik",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "Moving-mesh set-up of an existing case (constant/dynamicMeshDict) for the \"Hareketli mesh\" section of the Physics\npanel: read the current motion (solid body rotation / oscillation of a cellZone, overset zone motion, mesh\ndeformation…), and write a solid-body motion back. Plain functions; the routes are in ext_motion.py.",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "hiç yok",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "sıfır olamaz",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "{0} sıfır olamaz",
+"kind": "pattern",
+"file": "server/motionsetup.py"
+},
+{
+"src": "{0}: geçersiz sayı",
+"kind": "pattern",
+"file": "server/motionsetup.py"
+},
+{
+"src": "{0}: sayı girin",
+"kind": "pattern",
+"file": "server/motionsetup.py"
+},
+{
+"src": "{0}: üç bileşenli vektör girin, ör. (0 0 1)",
+"kind": "pattern",
+"file": "server/motionsetup.py"
+},
+{
+"src": "— '{0}' hücre bölgesi",
+"kind": "pattern",
+"file": "server/motionsetup.py"
+},
+{
+"src": "— tüm mesh",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "Aktivasyon sıcaklığı Ta",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Akışkan yoğunluğu ρ",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Başlangıç hızı U0",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Başlangıç zamanı (SOI)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Bilinmeyen boyut dağılımı:",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Bilinmeyen boyut dağılımı: {0}",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "Biçim n",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Boyut dağılımı",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Bu dosya buradan düzenlenemez:",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Bu dosya buradan düzenlenemez: {0}",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "Buhar (doyma) basıncı",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Buharlaşma katsayısı",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Buharlaşma katsayısı Cv",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Bulut bulunamadı:",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Bulut bulunamadı: {0}/lagrangian/{1}",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "Bulut etkin",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Cmix",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Debi profili",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Değiştirince yeni dağılımın katsayıları mevcut ortalama çaptan türetilir.",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Difüzyon (karışınca yanar)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Distribution",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Doyma basıncı pSat",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Doyma sıcaklığı TSat",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Duvar etkileşimi",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Duvarda davranış",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "EDC (türbülanslı, girdap dağılımı)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "En büyük",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "En büyük parçacık hacim oranı",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "En küçük",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Etkisiz tür (inertSpecie)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "EulerImplicit (hızlı)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Faz değişimi modeli",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Faz değişimi, kütle aktarımı ve yüzey gerilimi modelleri bu dosyada; Dosyalar panelinden düzenleyin.",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Fazlar",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Genel",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Geri sıçrama katsayısı e",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Geçersiz değer:",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Geçersiz değer: {0}",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "Geçersiz sözlük yolu",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Kapalıysa parçacıklar akışı etkilemez (tek yönlü eşleşme).",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Kapalıysa reaksiyon olmaz (yalnızca karışım).",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Kavitasyon modeli",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Kimya",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Kimya çözücüsü",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Kunz",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Kütle kesirlerinin toplamı 1 olacak şekilde kalan tür (genellikle N2).",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Merkle",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "ODE yöntemi",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Oluşum entalpisi hf",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Ortalama μ",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "PaSR (kısmen karışmış reaktör)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Parsel sayısı",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Parsel tabanı",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Parçacık alanı yok:",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Parçacık alanı yok: {0}",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "Parçacık başlangıç sıcaklığı",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Parçacık bulutu (",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Parçacık bulutu ({0})",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "Parçacık kuvvetleri",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Parçacık yoğunluğu ρ",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Properties",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Püskürtme:",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Püskürtme: {0} ({1})",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "Reaksiyonlar",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Referans hız U∞",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Referans zaman t∞",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Schnerr-Sauer: kabarcık çekirdeği sayısı ve çapı; Kunz/Merkle: deneysel buharlaşma/yoğuşma katsayıları.",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Sonsuz hızlı kimya",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Standart sapma σ",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Su 20 °C ≈ 2340 Pa, 60 °C ≈ 19900 Pa.",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Sürekli faz",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Sürekli faz (",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Sürekli faz ({0})",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "Sürtünme katsayısı μ",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Sıcaklık TSat'ın altına düşen buhar yoğuşur, üstüne çıkan sıvı buharlaşır.",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Sıcaklık üssü β",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Termofizik (karışım)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Toplam kütle",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Türbülans (",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Türbülans ({0})",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "Türler (",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Türler ({0})",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "Yanma modeli",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Yanma yok",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Yerçekimi g",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Yoğuşma katsayısı",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Yoğuşma katsayısı Cc",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "constant (sabit katsayılı Lee tipi)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "coordinates (binary) desteklenmiyor",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "coordinates beklenmeyen biçim",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "coordinates için mesh gerekli",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "değer,",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "katsayıları",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "kaçış (escape)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "kütle (massTotal)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "laminar (doğrudan kimya)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "laminar: kimya hücre değerleriyle doğrudan; EDC/PaSR türbülans–kimya etkileşimi için (RAS/LES gerekir).",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "ode (ODE çözücüsü)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "parçacık bekleniyordu",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "parçacık)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "positions (binary) beklenmeyen biçim",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "positions okunamadı (",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "positions okunamadı ({0}/{1} parçacık)",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "reaksiyon — ayrıntılı mekanizmayı Dosyalar panelinden düzenleyin.",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "sabit (nParticle)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "sayı",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "yapışma (stick)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "{0} katsayıları",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "{0} reaksiyon — ayrıntılı mekanizmayı Dosyalar panelinden düzenleyin.",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "{0}: {1} değer, {2} parçacık bekleniyordu",
+"kind": "pattern",
+"file": "server/mphys.py"
+},
+{
+"src": "Çap",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Çekirdek sayısı n",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Çekirdek çapı",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Ölçek λ",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Ön üstel çarpan A",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "İki yönlü eşleşme (parçacık → akış)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "İlk kimyasal zaman adımı",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Serve only connections opened by the SAME operating-system user.\n\nAny account logged in on the same computer can reach 127.0.0.1:<port>, and myFoam's API runs programs with the\nserver user's rights. So every incoming loopback connection is mapped to the process that opened it and that\nprocess's user is compared with ours.\n\nWindows: GetExtendedTcpTable (owner PID of the client socket) -> process token user SID. If the token can't be\nread (e.g. an elevated process of the same user), the Windows session id must match ours.\nLinux: /proc/net/tcp{,6} gives the uid of the client socket. Connections of root are allowed; a connection whose\nowner can't be found (e.g. forwarded into WSL from Windows) is allowed — on Linux only a KNOWN other user is\nrefused. Other platforms: no check.\n\nMYFOAM_PEERCHECK=0 turns the check off (for debugging; set only by whoever starts the server).",
+"kind": "exact",
+"file": "server/peercheck.py"
+},
+{
+"src": "bağlantının kullanıcısı doğrulanamadı",
+"kind": "exact",
+"file": "server/peercheck.py"
+},
+{
+"src": "bağlantının sahibi bulunamadı",
+"kind": "exact",
+"file": "server/peercheck.py"
+},
+{
+"src": "başka bir Windows kullanıcısının bağlantısı",
+"kind": "exact",
+"file": "server/peercheck.py"
+},
+{
+"src": "başka bir kullanıcının bağlantısı",
+"kind": "exact",
+"file": "server/peercheck.py"
+},
+{
+"src": "kullanıcı denetimi başarısız:",
+"kind": "exact",
+"file": "server/peercheck.py"
+},
+{
+"src": "kullanıcı denetimi başarısız: {0}",
+"kind": "pattern",
+"file": "server/peercheck.py"
+},
+{
+"src": "nokta, mesh'te",
+"kind": "exact",
+"file": "server/polymesh.py"
+},
+{
+"src": "{0}: {1} nokta, mesh'te {2}",
+"kind": "pattern",
+"file": "server/polymesh.py"
+},
+{
+"src": "\" bulunamadı: OpenFOAM ortamı yüklenmedi (bashrc / ön komutlar)\"",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "# {0}: uzak çalıştırma betiği (her gönderimde yeniden yazılır)",
+"kind": "pattern",
+"file": "server/remote.py"
+},
+{
+"src": "# ön komutlar (profil)",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "' satırı içeremez",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "' satırı kullanılamaz",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "(bağlantı)",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "(mesh hariç)",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "(özel dosya)",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "/ veya ~/ ile başlayan, boşluksuz, yalnızca harf, rakam ve . _ - + / içeren bir yol yazın",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": ": geçersiz karakter",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": ": satır sonu / denetim karakteri içeremez",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": ": uzak çalıştırma betiği (her gönderimde yeniden yazılır)",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "; myFoam vakaları v2606 için hazırlar.",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "> /dev/null 2>&1; else echo \"[myFoam] UYARI: OpenFOAM bashrc bulunamadı: \"",
+"kind": "exact",
+"file": "server/remote.py"
+}
+]

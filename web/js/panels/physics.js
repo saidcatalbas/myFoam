@@ -5,6 +5,8 @@ import { h, btn, icon, section, toast, modal, input, row, select, confirmDialog,
 import { bindFields } from '../forms.js';
 import { CodeEditor } from '../editor.js';
 import { navigate, validateCase } from '../actions.js';
+import { motionSection } from './physics_motion.js';
+import { mphysPhysics } from './physics_mphys.js';
 
 export default async function render(root) {
   const sc = scope();
@@ -22,6 +24,7 @@ export default async function render(root) {
   );
   if (sinfo) solSec.body.appendChild(h('div.faint', `${sinfo.steady ? 'Kararlı' : 'Geçici'} · algoritma ${sinfo.algo} · ${sinfo.turb ? 'türbülans modelli' : 'laminer'}`));
   root.appendChild(solSec);
+  if (await mphysPhysics(root, sinfo)) { root.append(motionSection() || ''); root.appendChild(extrasSection()); return () => sc.dispose(); }   // particles / combustion / cavitation / phase change (physics_mphys.js)
   const multi = isMultiRegion();
   const solid = multi && regionKind() === 'solid';
   if (multi) {
@@ -56,6 +59,8 @@ export default async function render(root) {
     }, { small: true })));
   }
 
+  // ---- moving mesh (constant/dynamicMeshDict)
+  root.append(motionSection() || '');
   // ---- additional models
   root.appendChild(extrasSection());
   return () => sc.dispose();

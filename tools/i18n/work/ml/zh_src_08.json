@@ -1,0 +1,1322 @@
+[
+ {
+  "k": "Yamanın yüzleri",
+  "en": "Faces of the patch"
+ },
+ {
+  "k": "Yamaya komşu hücreler",
+  "en": "Cells adjacent to the patch"
+ },
+ {
+  "k": "Yamayı kenarlardan böl (autoPatch)",
+  "en": "Split patch at edges (autoPatch)"
+ },
+ {
+  "k": "Yamayı yeniden adlandır",
+  "en": "Rename patch"
+ },
+ {
+  "k": "Yeni MRF bölgesi",
+  "en": "New MRF zone"
+ },
+ {
+  "k": "Yeni gözenekli bölge (Darcy-Forchheimer)",
+  "en": "New porous zone (Darcy-Forchheimer)"
+ },
+ {
+  "k": "Yeni ısı / skaler kaynağı",
+  "en": "New heat / scalar source"
+ },
+ {
+  "k": "Yok. \"Seçim oluştur\" sekmesinden ya da snappy refinementSurfaces → cellZone ile oluşturun.",
+  "en": "None. Create one from the \"Create selection\" tab or with snappy refinementSurfaces → cellZone."
+ },
+ {
+  "k": "Yön e1",
+  "en": "Direction e1"
+ },
+ {
+  "k": "Yön e3",
+  "en": "Direction e3"
+ },
+ {
+  "k": "Yüz bölgeleri (faceZones)",
+  "en": "Face zones (faceZones)"
+ },
+ {
+  "k": "Yüz seçimi (faceSet / faceZone / yama)",
+  "en": "Face selection (faceSet / faceZone / patch)"
+ },
+ {
+  "k": "Yüzey kapalı (su geçirmez) olmalı; hücre merkezi içerideyse seçilir.",
+  "en": "The surface must be closed (watertight); a cell is selected if its center is inside."
+ },
+ {
+  "k": "absolute (toplam, W / N)",
+  "en": "absolute (total, W / N)"
+ },
+ {
+  "k": "açığa çıkan yüzlerin yaması",
+  "en": "patch for exposed faces"
+ },
+ {
+  "k": "bölge merkezi",
+  "en": "zone center"
+ },
+ {
+  "k": "cellZone oluştur",
+  "en": "Create cellZone"
+ },
+ {
+  "k": "constant/MRFProperties — simpleFoam/pimpleFoam/rhoSimpleFoam vb. okur. Bölgedeki hücreler eksen etrafında döner gibi çözülür (pervane, karıştırıcı, fan).",
+  "en": "constant/MRFProperties — read by simpleFoam/pimpleFoam/rhoSimpleFoam etc. Cells in the zone are solved as if rotating about the axis (propeller, mixer, fan)."
+ },
+ {
+  "k": "constant/polyMesh/boundary ve 0 klasöründeki tüm alan dosyalarında yama adı değiştirilir.",
+  "en": "The patch name is changed in constant/polyMesh/boundary and in all field files in the 0 folder."
+ },
+ {
+  "k": "createBaffles ile faceZone iki taraflı duvara dönüşür (ince levha/perde).",
+  "en": "createBaffles turns the faceZone into a two-sided wall (thin plate/screen)."
+ },
+ {
+  "k": "createBaffles çalıştır",
+  "en": "Run createBaffles"
+ },
+ {
+  "k": "cyclic sınırlı kanal/boru akışında basınç gradyanını ayarlayarak ortalama hızı korur.",
+  "en": "In a channel/pipe flow with cyclic boundaries, maintains the mean velocity by adjusting the pressure gradient."
+ },
+ {
+  "k": "değer: 1 ya da (1 0 0)",
+  "en": "value: 1 or (1 0 0)"
+ },
+ {
+  "k": "e1 ile dik bir yön. Dik yönlerde direnç anizotropi katsayısı ile büyütülür.",
+  "en": "A direction perpendicular to e1. In the perpendicular directions the resistance is scaled by the anisotropy factor."
+ },
+ {
+  "k": "faceZone oluştur",
+  "en": "Create faceZone"
+ },
+ {
+  "k": "i, j, k sağ el sistemi oluşturmalı ((i×j)·k > 0), aksi halde hiçbir hücre seçilmez.",
+  "en": "i, j, k must form a right-handed system ((i×j)·k > 0), otherwise no cells are selected."
+ },
+ {
+  "k": "meanVelocityForce ekle",
+  "en": "Add meanVelocityForce"
+ },
+ {
+  "k": "rpm × 2π / 60. Yön sağ el kuralına göre eksen etrafında.",
+  "en": "rpm × 2π / 60. Direction about the axis follows the right-hand rule."
+ },
+ {
+  "k": "seçimin tersi alınır",
+  "en": "invert the selection"
+ },
+ {
+  "k": "specific (birim hacim başına)",
+  "en": "specific (per unit volume)"
+ },
+ {
+  "k": "splitMeshRegions -cellZones: her cellZone ayrı bir bölge (region) mesh'i olur (constant/<bölge>/polyMesh). chtMultiRegionFoam vakaları için.",
+  "en": "splitMeshRegions -cellZones: each cellZone becomes a separate region mesh (constant/<region>/polyMesh). For chtMultiRegionFoam cases."
+ },
+ {
+  "k": "system/topoSetDict yazıldı (önceki sürüm geçmişte)",
+  "en": "system/topoSetDict written (previous version is in history)"
+ },
+ {
+  "k": "ters çevir",
+  "en": "invert"
+ },
+ {
+  "k": "topoSet / checkMesh / snappy tarafından constant/polyMesh/sets altına yazılan hücre, yüz ve nokta kümeleri.",
+  "en": "Cell, face and point sets written under constant/polyMesh/sets by topoSet / checkMesh / snappy."
+ },
+ {
+  "k": "wall (ince duvar)",
+  "en": "wall (thin wall)"
+ },
+ {
+  "k": "yama adı",
+  "en": "patch name"
+ },
+ {
+  "k": "Çok bölgeli mesh (CHT)",
+  "en": "Multi-region mesh (CHT)"
+ },
+ {
+  "k": "Ölçülen basınç düşümü Δp",
+  "en": "Measured pressure drop Δp"
+ },
+ {
+  "k": "Önce merkeze al (-recentre)",
+  "en": "Recentre first (-recentre)"
+ },
+ {
+  "k": "ör. h (1000 0); — (açık kısım, örtük katsayı)",
+  "en": "e.g. h (1000 0); — (explicit part, implicit coefficient)"
+ },
+ {
+  "k": "İç duvar (baffle) yap — createBaffles",
+  "en": "Make internal wall (baffle) — createBaffles"
+ },
+ {
+  "k": "İç yarıçap (halka)",
+  "en": "Inner radius (annulus)"
+ },
+ {
+  "k": "İç yarıçap (kabuk)",
+  "en": "Inner radius (shell)"
+ },
+ {
+  "k": "İç yüzeyler: baffle, fan, AMI arayüzleri, akı ölçümü.",
+  "en": "Internal surfaces: baffles, fans, AMI interfaces, flux measurement."
+ },
+ {
+  "k": "İşlem başarısız — konsolu kontrol edin",
+  "en": "Operation failed — check the console"
+ },
+ {
+  "k": "İşlemler sırayla uygulanır (topoSet ile aynı mantık). Önizleme hücre merkezlerine göre OpenFOAM ile birebir aynı seçimi verir.",
+  "en": "Operations are applied in order (same logic as topoSet). The preview gives exactly the same selection as OpenFOAM, based on cell centers."
+ },
+ {
+  "k": "— seçin —",
+  "en": "— select —"
+ },
+ {
+  "k": "…bu hızda",
+  "en": "…at this velocity"
+ },
+ {
+  "k": "…ve baffle (iç duvar) yap",
+  "en": "…and make a baffle (internal wall)"
+ },
+ {
+  "k": "…ve baffle yap",
+  "en": "…and make a baffle"
+ },
+ {
+  "k": "− çıkar",
+  "en": "− subtract"
+ },
+ {
+  "k": "∩ Kesişim",
+  "en": "∩ Intersection"
+ },
+ {
+  "k": "∩ kesişim",
+  "en": "∩ intersection"
+ },
+ {
+  "k": "3B görünümde bir noktaya tıklayın (Esc: iptal)",
+  "en": "Click a point in the 3D view (Esc: cancel)"
+ },
+ {
+  "k": "Alana göre renk",
+  "en": "Color by field"
+ },
+ {
+  "k": "Bantlı (12)",
+  "en": "Banded (12)"
+ },
+ {
+  "k": "Boş sahne",
+  "en": "Empty scene"
+ },
+ {
+  "k": "Düz renk",
+  "en": "Solid color"
+ },
+ {
+  "k": "Ekran görüntüsü (PNG)",
+  "en": "Screenshot (PNG)"
+ },
+ {
+  "k": "Eksenler aç/kapa",
+  "en": "Toggle axes"
+ },
+ {
+  "k": "Grubu göster/gizle",
+  "en": "Show/hide group"
+ },
+ {
+  "k": "Grubu kaldır",
+  "en": "Remove group"
+ },
+ {
+  "k": "Kırpma düzlemi",
+  "en": "Clip plane"
+ },
+ {
+  "k": "Kırpmayı kapat",
+  "en": "Turn off clipping"
+ },
+ {
+  "k": "Opaklık %100",
+  "en": "Opacity 100%"
+ },
+ {
+  "k": "Opaklık %20",
+  "en": "Opacity 20%"
+ },
+ {
+  "k": "Opaklık %50",
+  "en": "Opacity 50%"
+ },
+ {
+  "k": "Renk haritası",
+  "en": "Color map"
+ },
+ {
+  "k": "Sınır kutusu aç/kapa",
+  "en": "Toggle bounding box"
+ },
+ {
+  "k": "Sığdır (F)",
+  "en": "Fit (F)"
+ },
+ {
+  "k": "Ters çevir",
+  "en": "Reverse"
+ },
+ {
+  "k": "X normalli kırp",
+  "en": "Clip with X normal"
+ },
+ {
+  "k": "Y normalli kırp",
+  "en": "Clip with Y normal"
+ },
+ {
+  "k": "Yardımcıları temizle",
+  "en": "Clear helpers"
+ },
+ {
+  "k": "Yukarı: Y",
+  "en": "Up: Y"
+ },
+ {
+  "k": "Yukarı: Z",
+  "en": "Up: Z"
+ },
+ {
+  "k": "Yüzey + kenarlar",
+  "en": "Surface + edges"
+ },
+ {
+  "k": "Z normalli kırp",
+  "en": "Clip with Z normal"
+ },
+ {
+  "k": "yükleniyor…",
+  "en": "loading…"
+ },
+ {
+  "k": "İşaretçileri temizle",
+  "en": "Clear markers"
+ },
+ {
+  "k": "Vaka açık değil",
+  "en": "No case open"
+ },
+ {
+  "k": "✓ kaydedildi:",
+  "en": "✓ saved:"
+ },
+ {
+  "k": "(özel)",
+  "en": "(custom)"
+ },
+ {
+  "k": "az önce",
+  "en": "just now"
+ },
+ {
+  "k": "dk önce",
+  "en": "min ago"
+ },
+ {
+  "k": "gün önce",
+  "en": "days ago"
+ },
+ {
+  "k": "sa önce",
+  "en": "h ago"
+ },
+ {
+  "k": "dikdörtgen",
+  "en": "rectangle"
+ },
+ {
+  "k": "dışında",
+  "en": "outside"
+ },
+ {
+  "k": "hazır",
+  "en": "ready"
+ },
+ {
+  "k": "içinde",
+  "en": "inside"
+ },
+ {
+  "k": "koşullarını",
+  "en": "conditions"
+ },
+ {
+  "k": "oluşturuldu",
+  "en": "created"
+ },
+ {
+  "k": "Girişteki",
+  "en": "At the inlet"
+ },
+ {
+  "k": "ölçülen",
+  "en": "measured"
+ },
+ {
+  "k": "Aglomeratör",
+  "en": "Agglomerator"
+ },
+ {
+  "k": "Akı",
+  "en": "Flux"
+ },
+ {
+  "k": "Basınç",
+  "en": "Pressure"
+ },
+ {
+  "k": "Bileşenler",
+  "en": "Components"
+ },
+ {
+  "k": "Debi",
+  "en": "Flow rate"
+ },
+ {
+  "k": "Dikey",
+  "en": "Vertical"
+ },
+ {
+  "k": "Düzeltmesiz",
+  "en": "Uncorrected"
+ },
+ {
+  "k": "Düzleştirici",
+  "en": "Smoother"
+ },
+ {
+  "k": "Elektromanyetik",
+  "en": "Electromagnetic"
+ },
+ {
+  "k": "Enstrofi",
+  "en": "Enstrophy"
+ },
+ {
+  "k": "Eşleme",
+  "en": "Mapping"
+ },
+ {
+  "k": "Faz",
+  "en": "Phase"
+ },
+ {
+  "k": "Girdaplılık",
+  "en": "Vorticity"
+ },
+ {
+  "k": "Hız",
+  "en": "Velocity"
+ },
+ {
+  "k": "Kuvvetler",
+  "en": "Forces"
+ },
+ {
+  "k": "Kübik",
+  "en": "Cubic"
+ },
+ {
+  "k": "Lineer",
+  "en": "Linear"
+ },
+ {
+  "k": "Nesneler",
+  "en": "Objects"
+ },
+ {
+  "k": "Ortogonal",
+  "en": "Orthogonal"
+ },
+ {
+  "k": "Periyodik",
+  "en": "Periodic"
+ },
+ {
+  "k": "Referans",
+  "en": "Reference"
+ },
+ {
+  "k": "Sıcaklık",
+  "en": "Temperature"
+ },
+ {
+  "k": "Sıkıştırılabilir",
+  "en": "Compressible"
+ },
+ {
+  "k": "Sıkıştırılamaz",
+  "en": "Incompressible"
+ },
+ {
+  "k": "Yanma",
+  "en": "Combustion"
+ },
+ {
+  "k": "Ömür",
+  "en": "Lifetime"
+ },
+ {
+  "k": "İfade",
+  "en": "Expression"
+ },
+ {
+  "k": "bulunamadı",
+  "en": "not found"
+ },
+ {
+  "k": "adım",
+  "en": "step"
+ },
+ {
+  "k": "tabanlı",
+  "en": "based"
+ },
+ {
+  "k": "uyarı",
+  "en": "warning"
+ },
+ {
+  "k": "Bilinmeyen",
+  "en": "Unknown"
+ },
+ {
+  "k": "kök",
+  "en": "root"
+ },
+ {
+  "k": "kullanıcı",
+  "en": "user"
+ },
+ {
+  "k": "kaldır",
+  "en": "remove"
+ },
+ {
+  "k": "çekirdek",
+  "en": "kernel"
+ },
+ {
+  "k": "Değerlendirme",
+  "en": "Assessment"
+ },
+ {
+  "k": "Duvar",
+  "en": "Wall"
+ },
+ {
+  "k": "Korelasyon",
+  "en": "Correlation"
+ },
+ {
+  "k": "Mutlak",
+  "en": "Absolute"
+ },
+ {
+  "k": "Uygula",
+  "en": "Apply"
+ },
+ {
+  "k": "düzgün",
+  "en": "smooth"
+ },
+ {
+  "k": "gövde",
+  "en": "body"
+ },
+ {
+  "k": "Boru",
+  "en": "Pipe"
+ },
+ {
+  "k": "Dirsek",
+  "en": "Elbow"
+ },
+ {
+  "k": "Dizi",
+  "en": "Array"
+ },
+ {
+  "k": "Döndürme",
+  "en": "Rotation"
+ },
+ {
+  "k": "Kama",
+  "en": "Wedge"
+ },
+ {
+  "k": "Koni",
+  "en": "Cone"
+ },
+ {
+  "k": "Kutu",
+  "en": "Box"
+ },
+ {
+  "k": "Küre",
+  "en": "Sphere"
+ },
+ {
+  "k": "Silindir",
+  "en": "Cylinder"
+ },
+ {
+  "k": "sağ",
+  "en": "right"
+ },
+ {
+  "k": "yüzey",
+  "en": "surface"
+ },
+ {
+  "k": "Alan",
+  "en": "Field"
+ },
+ {
+  "k": "Alanlar",
+  "en": "Fields"
+ },
+ {
+  "k": "Kaydet",
+  "en": "Save"
+ },
+ {
+  "k": "Vazgeç",
+  "en": "Cancel"
+ },
+ {
+  "k": "Yama",
+  "en": "Patch"
+ },
+ {
+  "k": "kütüphaneler",
+  "en": "libraries"
+ },
+ {
+  "k": "yardımcı",
+  "en": "helper"
+ },
+ {
+  "k": "üyeler",
+  "en": "members"
+ },
+ {
+  "k": "Araçlar",
+  "en": "Tools"
+ },
+ {
+  "k": "Ayarlar",
+  "en": "Settings"
+ },
+ {
+  "k": "Başlangıç",
+  "en": "Initial Conditions"
+ },
+ {
+  "k": "Derleyici",
+  "en": "Compiler"
+ },
+ {
+  "k": "Dosyalar",
+  "en": "Files"
+ },
+ {
+  "k": "Geometri",
+  "en": "Geometry"
+ },
+ {
+  "k": "Grafikler",
+  "en": "Plots"
+ },
+ {
+  "k": "Hakkında",
+  "en": "About"
+ },
+ {
+  "k": "Hazırlık",
+  "en": "Preparation"
+ },
+ {
+  "k": "Kapat",
+  "en": "Close"
+ },
+ {
+  "k": "Konsol",
+  "en": "Console"
+ },
+ {
+  "k": "Kurulum",
+  "en": "Setup"
+ },
+ {
+  "k": "Paralel",
+  "en": "Parallel"
+ },
+ {
+  "k": "Sayısal",
+  "en": "Numerics"
+ },
+ {
+  "k": "Sonuçlar",
+  "en": "Results"
+ },
+ {
+  "k": "Sunucu",
+  "en": "Server"
+ },
+ {
+  "k": "Tema",
+  "en": "Theme"
+ },
+ {
+  "k": "Teşhis",
+  "en": "Diagnostics"
+ },
+ {
+  "k": "Türkçe arayüz",
+  "en": "Turkish interface"
+ },
+ {
+  "k": "Vaka",
+  "en": "Case"
+ },
+ {
+  "k": "hücre",
+  "en": "cell"
+ },
+ {
+  "k": "Çalıştır",
+  "en": "Run"
+ },
+ {
+  "k": "Çözücü",
+  "en": "Solver"
+ },
+ {
+  "k": "Çözüm",
+  "en": "Solve"
+ },
+ {
+  "k": "Öldür",
+  "en": "Kill"
+ },
+ {
+  "k": "İletişim",
+  "en": "Contact"
+ },
+ {
+  "k": "Şemalar",
+  "en": "Schemes"
+ },
+ {
+  "k": "Rol",
+  "en": "Role"
+ },
+ {
+  "k": "Statik",
+  "en": "Static"
+ },
+ {
+  "k": "Toplam",
+  "en": "Total"
+ },
+ {
+  "k": "Yamalar",
+  "en": "Patches"
+ },
+ {
+  "k": "kısıt",
+  "en": "constraint"
+ },
+ {
+  "k": "Öneri",
+  "en": "Suggestion"
+ },
+ {
+  "k": "Açı",
+  "en": "Angle"
+ },
+ {
+  "k": "Aşağı",
+  "en": "Down"
+ },
+ {
+  "k": "Boyut",
+  "en": "Size"
+ },
+ {
+  "k": "Bölgeler",
+  "en": "Zones"
+ },
+ {
+  "k": "Dairesel",
+  "en": "Circular"
+ },
+ {
+  "k": "Dosya",
+  "en": "File"
+ },
+ {
+  "k": "Doğrusal",
+  "en": "Linear"
+ },
+ {
+  "k": "Döndür",
+  "en": "Rotate"
+ },
+ {
+  "k": "Eksen",
+  "en": "Axis"
+ },
+ {
+  "k": "Gövde",
+  "en": "Body"
+ },
+ {
+  "k": "Kapalılık",
+  "en": "Closedness"
+ },
+ {
+  "k": "Kopyala",
+  "en": "Copy"
+ },
+ {
+  "k": "Kullanım",
+  "en": "Usage"
+ },
+ {
+  "k": "Merkez",
+  "en": "Center"
+ },
+ {
+  "k": "Oluştur",
+  "en": "Create"
+ },
+ {
+  "k": "Pay",
+  "en": "Margin"
+ },
+ {
+  "k": "Sil",
+  "en": "Delete"
+ },
+ {
+  "k": "Sonuç",
+  "en": "Result"
+ },
+ {
+  "k": "Süre",
+  "en": "Duration"
+ },
+ {
+  "k": "Tür",
+  "en": "Type"
+ },
+ {
+  "k": "Yarıçap",
+  "en": "Radius"
+ },
+ {
+  "k": "Yükseklik",
+  "en": "Height"
+ },
+ {
+  "k": "Yüz",
+  "en": "Face"
+ },
+ {
+  "k": "araç",
+  "en": "tool"
+ },
+ {
+  "k": "Öteleme",
+  "en": "Translation"
+ },
+ {
+  "k": "Özellikler",
+  "en": "Properties"
+ },
+ {
+  "k": "İptal",
+  "en": "Cancel"
+ },
+ {
+  "k": "İşlem",
+  "en": "Operation"
+ },
+ {
+  "k": "İşlemler",
+  "en": "Operations"
+ },
+ {
+  "k": "İşlenenler",
+  "en": "Operands"
+ },
+ {
+  "k": "Akışkan",
+  "en": "Fluid"
+ },
+ {
+  "k": "Aç",
+  "en": "Open"
+ },
+ {
+  "k": "Klonla",
+  "en": "Clone"
+ },
+ {
+  "k": "Laminer",
+  "en": "Laminar"
+ },
+ {
+  "k": "Taşı",
+  "en": "Move"
+ },
+ {
+  "k": "Temizle",
+  "en": "Clear"
+ },
+ {
+  "k": "Tümü",
+  "en": "All"
+ },
+ {
+  "k": "Türbülans",
+  "en": "Turbulence"
+ },
+ {
+  "k": "Vakalar",
+  "en": "Cases"
+ },
+ {
+  "k": "Yenile",
+  "en": "Refresh"
+ },
+ {
+  "k": "Zamanlar",
+  "en": "Times"
+ },
+ {
+  "k": "geçici",
+  "en": "transient"
+ },
+ {
+  "k": "kararlı",
+  "en": "steady"
+ },
+ {
+  "k": "İndir",
+  "en": "Download"
+ },
+ {
+  "k": "Biçim",
+  "en": "Format"
+ },
+ {
+  "k": "Ekle",
+  "en": "Add"
+ },
+ {
+  "k": "Etkin",
+  "en": "Enabled"
+ },
+ {
+  "k": "Hassasiyet",
+  "en": "Sensitivity"
+ },
+ {
+  "k": "Kütüphaneler",
+  "en": "Libraries"
+ },
+ {
+  "k": "Sıkıştırma",
+  "en": "Compression"
+ },
+ {
+  "k": "Uygulama",
+  "en": "Application"
+ },
+ {
+  "k": "Yazma",
+  "en": "Write"
+ },
+ {
+  "k": "İterasyon",
+  "en": "Iteration"
+ },
+ {
+  "k": "Derle",
+  "en": "Build"
+ },
+ {
+  "k": "Düzenle",
+  "en": "Edit"
+ },
+ {
+  "k": "Kaydedildi",
+  "en": "Saved"
+ },
+ {
+  "k": "Kod",
+  "en": "Code"
+ },
+ {
+  "k": "Kopyalandı",
+  "en": "Copied"
+ },
+ {
+  "k": "Temel",
+  "en": "Base"
+ },
+ {
+  "k": "güncel",
+  "en": "up to date"
+ },
+ {
+  "k": "hatalı",
+  "en": "faulty"
+ },
+ {
+  "k": "kütüphane",
+  "en": "library"
+ },
+ {
+  "k": "tensör",
+  "en": "tensor"
+ },
+ {
+  "k": "yüklenemiyor",
+  "en": "cannot be loaded"
+ },
+ {
+  "k": "Fizik",
+  "en": "Physics"
+ },
+ {
+  "k": "Kontrol",
+  "en": "Check"
+ },
+ {
+  "k": "uygulandı",
+  "en": "applied"
+ },
+ {
+  "k": "yüklü",
+  "en": "installed"
+ },
+ {
+  "k": "Büyüklük",
+  "en": "Magnitude"
+ },
+ {
+  "k": "Değer",
+  "en": "Value"
+ },
+ {
+  "k": "basınç",
+  "en": "pressure"
+ },
+ {
+  "k": "giriş",
+  "en": "inlet"
+ },
+ {
+  "k": "çıkış",
+  "en": "outlet"
+ },
+ {
+  "k": "Bilgi",
+  "en": "Info"
+ },
+ {
+  "k": "Birim",
+  "en": "Unit"
+ },
+ {
+  "k": "Göster",
+  "en": "Show"
+ },
+ {
+  "k": "Silindi",
+  "en": "Deleted"
+ },
+ {
+  "k": "açık",
+  "en": "open"
+ },
+ {
+  "k": "döndür",
+  "en": "rotate"
+ },
+ {
+  "k": "kapalı",
+  "en": "closed"
+ },
+ {
+  "k": "Ölçekle",
+  "en": "Scale"
+ },
+ {
+  "k": "ölçek",
+  "en": "scale"
+ },
+ {
+  "k": "ötele",
+  "en": "translate"
+ },
+ {
+  "k": "üçgen",
+  "en": "triangle"
+ },
+ {
+  "k": "Eşle",
+  "en": "Map"
+ },
+ {
+  "k": "Önizle",
+  "en": "Preview"
+ },
+ {
+  "k": "Ayar",
+  "en": "Setting"
+ },
+ {
+  "k": "DIŞINDA",
+  "en": "OUTSIDE"
+ },
+ {
+  "k": "Hücre",
+  "en": "Cell"
+ },
+ {
+  "k": "Zaman",
+  "en": "Time"
+ },
+ {
+  "k": "dış",
+  "en": "outer"
+ },
+ {
+  "k": "iç",
+  "en": "inner"
+ },
+ {
+  "k": "İÇİNDE",
+  "en": "INSIDE"
+ },
+ {
+  "k": "Adımlar",
+  "en": "Steps"
+ },
+ {
+  "k": "Argümanlar",
+  "en": "Arguments"
+ },
+ {
+  "k": "Açıklık",
+  "en": "Clearance"
+ },
+ {
+  "k": "Dönüştürücü",
+  "en": "Converter"
+ },
+ {
+  "k": "Gelişmiş",
+  "en": "Advanced"
+ },
+ {
+  "k": "Kalite",
+  "en": "Quality"
+ },
+ {
+  "k": "Katman",
+  "en": "Layer"
+ },
+ {
+  "k": "Köşe",
+  "en": "Corner"
+ },
+ {
+  "k": "Maks",
+  "en": "Max"
+ },
+ {
+  "k": "Mod",
+  "en": "Mode"
+ },
+ {
+  "k": "Seviye",
+  "en": "Level"
+ },
+ {
+  "k": "Tip",
+  "en": "Type"
+ },
+ {
+  "k": "Tolerans",
+  "en": "Tolerance"
+ },
+ {
+  "k": "Yaz",
+  "en": "Write"
+ },
+ {
+  "k": "dışarıda",
+  "en": "outside"
+ },
+ {
+  "k": "içeride",
+  "en": "inside"
+ },
+ {
+  "k": "sonuç",
+  "en": "result"
+ },
+ {
+  "k": "yüz",
+  "en": "face"
+ },
+ {
+  "k": "Ölçek",
+  "en": "Scale"
+ },
+ {
+  "k": "Sıra",
+  "en": "Order"
+ },
+ {
+  "k": "Yöntem",
+  "en": "Method"
+ },
+ {
+  "k": "Geçici",
+  "en": "Transient"
+ },
+ {
+  "k": "Hesapla",
+  "en": "Calculate"
+ },
+ {
+  "k": "Kararlı",
+  "en": "Steady"
+ },
+ {
+  "k": "Radyasyon",
+  "en": "Radiation"
+ },
+ {
+  "k": "Rejim",
+  "en": "Regime"
+ },
+ {
+  "k": "Kaynaklar",
+  "en": "Sources"
+ },
+ {
+  "k": "Animasyon",
+  "en": "Animation"
+ },
+ {
+  "k": "Birleştir",
+  "en": "Merge"
+ },
+ {
+  "k": "Bitiş",
+  "en": "End"
+ },
+ {
+  "k": "Boş",
+  "en": "Empty"
+ },
+ {
+  "k": "Fonksiyon",
+  "en": "Function"
+ },
+ {
+  "k": "Konum",
+  "en": "Position"
+ },
+ {
+  "k": "Nokta",
+  "en": "Point"
+ },
+ {
+  "k": "Otomatik",
+  "en": "Automatic"
+ },
+ {
+  "k": "Yön",
+  "en": "Direction"
+ },
+ {
+  "k": "değer",
+  "en": "value"
+ },
+ {
+  "k": "Çiz",
+  "en": "Plot"
+ },
+ {
+  "k": "Özel",
+  "en": "Custom"
+ },
+ {
+  "k": "işlemci",
+  "en": "processor"
+ },
+ {
+  "k": "yakınsadı",
+  "en": "converged"
+ },
+ {
+  "k": "yakınsamadı",
+  "en": "did not converge"
+ },
+ {
+  "k": "çözücü",
+  "en": "solver"
+ },
+ {
+  "k": "ıraksadı",
+  "en": "diverged"
+ },
+ {
+  "k": "Önayarlar",
+  "en": "Presets"
+ },
+ {
+  "k": "İnterpolasyon",
+  "en": "Interpolation"
+ },
+ {
+  "k": "Adlandır",
+  "en": "Rename"
+ }
+]

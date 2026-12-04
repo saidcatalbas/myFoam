@@ -1,0 +1,21 @@
+{
+ "{0} proje": "{0} Projekte",
+ "satır {0}{1}": "Zeile {0}{1}",
+ "{0} eksik": "{0} fehlt",
+ "{0}: {1} yok": "{0}: {1} fehlt",
+ "son t={0}": "zuletzt t={0}",
+ "Git ({0})": "Gehe zu {0}",
+ "{0} nokta": "{0} Punkte",
+ "{0} satır": "{0} Zeilen",
+ "{0}/{1} yok": "{0}/{1} fehlt",
+ "{0} ekle": "{0} hinzufügen",
+ "{0} yönü": "Richtung {0}",
+ "{0} hata": "{0} Fehler",
+ "{0} adım": "{0} Schritte",
+ "{0} yok.": "{0} fehlt.",
+ "{0} yok": "{0} fehlt",
+ "iş: {0}": "Job: {0}",
+ "{0} yüz": "{0} Flächen",
+ "{0} kez": "{0}-mal",
+ "{0} bin": "{0} Tsd."
+}

@@ -1,0 +1,757 @@
+[
+{
+"src": ": sayı bekleniyordu, '",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Arka plan yarı yüksekliği 0.5 m; en çok 0.3 m",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Benzetim süresi",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Benzetim süresi (tur)",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Bindirmeli (overset/chimera) mesh: silindiri saran halka mesh'i ('movingZone', zoneID = 1) arka plan kanal mesh'inin (zoneID = 0) üzerinde katı cisim olarak hareket eder: y =",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Bindirmeli (overset/chimera) mesh: silindiri saran halka mesh'i ('movingZone', zoneID = 1) arka plan kanal mesh'inin (zoneID = 0) üzerinde katı cisim olarak hareket eder: y = {0}·sin(2π·{1}·t) m. Halka mesh'i deforme olmaz; iki mesh arasındaki değerler her adımda inverseDistance ile aktarılır, silindirin altında kalan arka plan hücreleri delik (hole) olur. Giriş hızı {2} m/s, Re ≈ {3}. Mesh {4} hücre, laminer overPimpleDyMFoam, bitiş {5} s. Adımlar: blockMesh → setFields (zoneID) → çözücü. Sonuçlar'da 'cellTypes' alanı hesaplanan (0), aktarılan (1) ve delik (2) hücreleri gösterir.",
+"kind": "pattern",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Bindirmeli mesh (overset) — hareketli silindir",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "En çok 0.08 m (silindir yarıçapı 0.05 m)",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Giriş hızı",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Hareketli mesh",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Hz (yay katılığı",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Hz. İkisi yakınsa (U_r ≈ 5–7) kilitlenme ve büyük genlik beklenir. Başlangıçta küçük bir itki (",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Kanal akışında akışa dik salınan silindir. Silindir yüzeyinin hareketi verilir, iç mesh noktaları displacementLaplacian ile yeniden dağıtılır (yapı–akış etkileşimi ve kilitlenme için temel kurgu).",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Kanal akışında silindir (D =",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Kanal akışında silindir (D = {0} m) akışa dik yönde salınır: y = {1}·sin(2π·{2}·t) m. Silindir yamasının noktaları pointDisplacement'taki oscillatingDisplacement ile hareket eder, iç noktalar displacementLaplacian ile çözülür (mesh şekil değiştirir, topoloji aynı kalır). Re = {3}.{4} Mesh {5} hücre, laminer pimpleFoam, bitiş {6} s. Genlik, silindir ile O-grid sınırı arasındaki 0.1 m'lik halkanın yarısını geçmemeli; daha büyük hareket için bindirmeli (overset) başlangıç vakasını kullanın.",
+"kind": "pattern",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Kanal akışında yaya bağlı silindir (D =",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Kanal akışında yaya bağlı silindir (D = {0} m) yalnızca akışa dik (y) yönde serbest; hareketi akış kuvvetlerinden 6 serbestlik dereceli katı cisim denklemiyle (sixDoFRigidBodyMotion) hesaplanır, dönme ve x yönü kısıtlıdır. Re = {1}, kütle oranı m* = {2}, indirgenmiş hız U_r = {3} → doğal frekans f_n = {4} Hz (yay katılığı {5} N/m; ρ = 1 kg/m³ ve {6} m kalınlığındaki 2B dilim için); girdap kopma frekansı (St ≈ 0.2) yaklaşık {7} Hz. İkisi yakınsa (U_r ≈ 5–7) kilitlenme ve büyük genlik beklenir. Başlangıçta küçük bir itki ({8} m/s) simetriyi bozar. Konum ve hız postProcessing/myFoamBody, Cd/Cl postProcessing/myFoamForceCoeffs içine yazılır (Grafikler paneli). Mesh {9} hücre, laminer pimpleFoam, bitiş {10} s.",
+"kind": "pattern",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Kanat sayısı",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Karıştırıcı — kayan mesh (AMI)",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Kinematik viskozite",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Kütle oranı",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Kütle oranı m*",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "N/m; ρ = 1 kg/m³ ve",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Rotorun döneceği tur sayısı",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Salınan silindir — mesh deformasyonu",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Salınım frekansı",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Salınım genliği",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Serbest silindirin girdap kopma frekansı (St ≈ 0.2) yaklaşık",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Serbest silindirin girdap kopma frekansı (St ≈ 0.2) yaklaşık {0} Hz.",
+"kind": "pattern",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Silindiri saran ayrı bir mesh, arka plan kanal mesh'inin üzerinde katı cisim olarak hareket eder; mesh bozulmadan büyük genlikli hareket mümkündür (overPimpleDyMFoam).",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Su ≈ 1e-06, hava ≈ 1.5e-05",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Sönüm oranı",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Sönüm oranı ζ",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Tank perdesi sayısı",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Tank perdesi sayısı 0, 2, 4, 6 ya da 8 olmalı",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "U_r = U / (f_n·D); f_n yayın doğal frekansı. Kilitlenme U_r ≈ 5–7",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Yaya bağlı silindir akışa dik yönde serbestçe titreşir; hareket akış kuvvetlerinden 6 serbestlik dereceli katı cisim çözücüsüyle (sixDoFRigidBodyMotion) hesaplanır, mesh cismin çevresinde deforme olur.",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "Yaylı silindir — akış kaynaklı titreşim (6-DoF)",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "aralığında olmalı (verilen",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "hücre, laminer overPimpleDyMFoam, bitiş",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "hücre, laminer pimpleFoam, bitiş",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "hücre, laminer pimpleFoam; benzetim",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "kanatlı rotor",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "m kalınlığındaki 2B dilim için); girdap kopma frekansı (St ≈ 0.2) yaklaşık",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "m) akışa dik yönde salınır: y =",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "m) yalnızca akışa dik (y) yönde serbest; hareketi akış kuvvetlerinden 6 serbestlik dereceli katı cisim denklemiyle (sixDoFRigidBodyMotion) hesaplanır, dönme ve x yönü kısıtlıdır. Re =",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "m* = m / (ρ·π·D²/4) — cisim kütlesinin yer değiştirdiği akışkan kütlesine oranı; 0.5 … 1000",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "m/s) simetriyi bozar. Konum ve hız postProcessing/myFoamBody, Cd/Cl postProcessing/myFoamForceCoeffs içine yazılır (Grafikler paneli). Mesh",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "myFoam: 2B karıştırıcı —",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "myFoam: 2B karıştırıcı — {0} kanat, {1} tank perdesi; rotor cellZone + cyclicAMI kayan arayüz",
+"kind": "pattern",
+"file": "server/starters_motion.py"
+},
+{
+"src": "myFoam: bindirmeli (overset) mesh — arka plan kanal + silindir halkası (movingZone)",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "myFoam: kanalda silindir (O-grid); silindir yamasının noktaları salınır, mesh şekil değiştirir",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "myFoam: kanalda yaylı silindir (O-grid); silindir akış kuvvetleriyle y yönünde serbestçe hareket eder, mesh çevresinde şekil değiştirir",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "rad/s) ile döner; kanat ucu hızı",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "s, her turda 12 kayıt. Sonuçlar'da zaman kaydırıcısı dönen mesh'i gösterir. Devir hızı ve dönme ekseni Fizik → Hareketli mesh bölümünden değiştirilebilir.",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "s. Adımlar: blockMesh → setFields (zoneID) → çözücü. Sonuçlar'da 'cellTypes' alanı hesaplanan (0), aktarılan (1) ve delik (2) hücreleri gösterir.",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "s. Genlik, silindir ile O-grid sınırı arasındaki 0.1 m'lik halkanın yarısını geçmemeli; daha büyük hareket için bindirmeli (overset) başlangıç vakasını kullanın.",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "tank perdesi; rotor cellZone + cyclicAMI kayan arayüz",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "{0}: sayı bekleniyordu, '{1}' verildi",
+"kind": "pattern",
+"file": "server/starters_motion.py"
+},
+{
+"src": "{0}: {1} … {2} aralığında olmalı (verilen {3})",
+"kind": "pattern",
+"file": "server/starters_motion.py"
+},
+{
+"src": "·t) m. Halka mesh'i deforme olmaz; iki mesh arasındaki değerler her adımda inverseDistance ile aktarılır, silindirin altında kalan arka plan hücreleri delik (hole) olur. Giriş hızı",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "·t) m. Silindir yamasının noktaları pointDisplacement'taki oscillatingDisplacement ile hareket eder, iç noktalar displacementLaplacian ile çözülür (mesh şekil değiştirir, topoloji aynı kalır). Re =",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "İndirgenmiş hız",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "İndirgenmiş hız U_r",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "→ doğal frekans f_n =",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": ". Kavitasyon sayısı σ = (p_çıkış − p_buhar)/(½ρU²_boğaz) ≈",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "2 cm × 2 cm karşıt akışlı difüzyon alevi (2B,",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "2 cm × 2 cm karşıt akışlı difüzyon alevi (2B, {0} hücre). Soldan metan ({1} m/s, {2} K), sağdan hava ({3} m/s, {4} K) girer; üst ve alt yamalar çıkıştır. Alan {5} K ile ateşlenir; tek adımlı metan kimyası (CH4 + 2 O2 → CO2 + 2 H2O). Sonuçlar'da T, CO2 ve H2O alanlarına bakın. Ayarlar: Fizik paneli → Yanma ve kimya.",
+"kind": "pattern",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "2 mm × 10 mm kap (2B, {0} hücre), FC-72 buharı {1} K, doyma sıcaklığı {2} K. Sol duvar (coldWall) {3} K: duvar doyma sıcaklığının altındaysa buhar yoğuşur ve sıvı film (alpha.liquid) oluşur; üstündeyse sıvı buharlaşır. Üst yama atmosfere açıktır. Ayarlar: Fizik paneli → Faz değişimi (constant/phaseChangeProperties, thermophysicalProperties).",
+"kind": "pattern",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "20 cm × 4 cm kanal (2B,",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "20 cm × 4 cm kanal (2B, {0} hücre), hava {1} m/s. Giriş yamasından ortalama çapı {2} µm (normal dağılım, σ = %10), yoğunluğu {3} kg/m³ olan parçacıklar {4} g/s debiyle püskürtülür (yaklaşık {5} parsel). Yerçekimi −y yönünde. Sonuçlar → Parçacıklar bölümünden parçacıklar çap ya da hıza göre renklendirilir. Ayarlar: Fizik paneli → Parçacık bulutu (constant/kinematicCloudProperties).",
+"kind": "pattern",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "2B kanalda hava akışı ve girişten püskürtülen katı parçacıklar (Lagrangian parseller, sürükleme + yerçekimi, iki yönlü eşleşme). Parçacıklar Sonuçlar'da nokta olarak görünür.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "2B laminer difüzyon alevi: soldan metan, sağdan hava; tek adımlı metan kimyası, ideal gaz, JANAF termo.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "2B simetrik venturi: boğazda basınç buhar basıncının altına düşünce su buharlaşır (Schnerr-Sauer / Kunz / Merkle).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": ": sayı bekleniyor (değer:",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": ": σ küçüldükçe boğaz ve difüzörde buhar bölgesi (alpha.water < 1) büyür. Akış potentialFoam ile başlatılır. Ayarlar: Fizik paneli → Kavitasyon.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": ";   // doyma sıcaklığı [K]",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Ateşleme (başlangıç) sıcaklığı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Ateşleme sıcaklığı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Ayrık parçacık modeli (DPM): sürekli faz hacim oranı ve iki yönlü momentum eşleşmesi.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Barotropik sıkıştırılabilir kavitasyon modeli (homojen denge).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Başlangıç buhar sıcaklığı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Bilinmeyen kavitasyon modeli:",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Bilinmeyen kavitasyon modeli: {0}",
+"kind": "pattern",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Buhar basıncı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Buharla dolu küçük bir kap: doyma sıcaklığının altındaki duvarda buhar yoğuşur, sıvı film oluşur (VOF + enerji).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Buharlaşma ve yoğuşma: iki faz (VOF) + enerji denklemi, doyma sıcaklığında faz değişimi.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Doyma sıcaklığı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Duvar sıcaklığı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "FC-72, 1 atm ≈ 329 K; öğretici değer 367 K.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Faz değişimi",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Giriş hızı (hava)",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Giriş hızı (su)",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Hava hızı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Hava sıcaklığı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Hazır (donmuş) bir hız alanında parçacık izleme; akış çözülmez.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Hazır hız alanında tek yönlü parçacık izleme (türbülanslı akış alanı).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "K ile ateşlenir; tek adımlı metan kimyası (CH4 + 2 O2 → CO2 + 2 H2O). Sonuçlar'da T, CO2 ve H2O alanlarına bakın. Ayarlar: Fizik paneli → Yanma ve kimya.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "K) girer; üst ve alt yamalar çıkıştır. Alan",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "K), sağdan hava (",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "K, doyma sıcaklığı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "K. Sol duvar (coldWall)",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "K: duvar doyma sıcaklığının altındaysa buhar yoğuşur ve sıvı film (alpha.liquid) oluşur; üstündeyse sıvı buharlaşır. Üst yama atmosfere açıktır. Ayarlar: Fizik paneli → Faz değişimi (constant/phaseChangeProperties, thermophysicalProperties).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Kaldırma kuvvetli reaksiyonlu akış (yangın, doğal taşınımlı alev).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Kum ≈ 2500, su damlası 1000.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Metan–hava karşıt akış alevi",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Normal dağılım, standart sapma çapın %10'u.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Ortalama parçacık çapı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Pa, buhar basıncı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Parçacık kütle debisi",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Parçacık yoğunluğu",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Parçacık çapı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Parçacıklı kanal akışı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Saniyede püskürtülen hesaplama parseli; her parsel aynı çaplı birçok parçacığı temsil eder.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Simetrik 2B venturinin üst yarısı (alt sınır simetri düzlemi,",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Simetrik 2B venturinin üst yarısı (alt sınır simetri düzlemi, {0} hücre): 2 cm giriş, 8 mm boğaz. Su {1} m/s ile girer, boğazda ≈ {2} m/s; çıkış basıncı {3} Pa, buhar basıncı {4} Pa, model {5}. Kavitasyon sayısı σ = (p_çıkış − p_buhar)/(½ρU²_boğaz) ≈ {6}: σ küçüldükçe boğaz ve difüzörde buhar bölgesi (alpha.water < 1) büyür. Akış potentialFoam ile başlatılır. Ayarlar: Fizik paneli → Kavitasyon.",
+"kind": "pattern",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Soğuk duvar sıcaklığı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Soğuk duvarda yoğuşma",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Su 20 °C ≈ 2340 Pa.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Sıkıştırılabilir, reaksiyonlu akış + buharlaşan/reaksiyonlu parseller.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Sıkıştırılabilir, çok bileşenli, kimyasal reaksiyonlu laminer/türbülanslı akış (yanma).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Sıkıştırılamaz akış + kinematik parseller (püskürtme, damlacık, toz).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "TSat            {0};   // doyma sıcaklığı [K]",
+"kind": "pattern",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Tair",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Tfuel",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Tign",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Twall",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Uair",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Ufuel",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Yakıt hızı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Yakıt püskürtme ve yanma (sprey parselleri, kırılma modelleri).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Yakıt sıcaklığı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Yangın ve difüzyon alevleri (LES, radyasyon, kaldırma kuvveti).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Ydefault",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Yoğun/seyreltik parçacıklı akış: Euler sürekli faz + Lagrangian parseller (MPPIC çarpışma modelleri).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Yoğunluk tabanlı termo ile reaksiyonlu akış (reactingFoam'un rho sürümü).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "g/s debiyle püskürtülür (yaklaşık",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "geçerli aralığın dışında (",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "hücre), FC-72 buharı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "hücre), hava",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "hücre). Soldan metan (",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "hücre): 2 cm giriş, 8 mm boğaz. Su",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "kg/m³ olan parçacıklar",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "m/s ile girer, boğazda ≈",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "m/s. Giriş yamasından ortalama çapı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "m/s; çıkış basıncı",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "parsel). Yerçekimi −y yönünde. Sonuçlar → Parçacıklar bölümünden parçacıklar çap ya da hıza göre renklendirilir. Ayarlar: Fizik paneli → Parçacık bulutu (constant/kinematicCloudProperties).",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "{0}: sayı bekleniyor (değer: {1})",
+"kind": "pattern",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "{0}: {1} geçerli aralığın dışında ({2})",
+"kind": "pattern",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "µm (normal dağılım, σ = %10), yoğunluğu",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Çok fazlı, faz değişimli (buharlaşma/yoğuşma/erime), reaksiyonlu VOF akışı.",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+}
+]

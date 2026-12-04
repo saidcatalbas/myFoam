@@ -1,0 +1,1322 @@
+[
+ {
+  "k": "Aynala",
+  "en": "Mirror"
+ },
+ {
+  "k": "Devir",
+  "en": "Speed"
+ },
+ {
+  "k": "Kaynak",
+  "en": "Source"
+ },
+ {
+  "k": "Optimizasyon",
+  "en": "Optimization"
+ },
+ {
+  "k": "Seçim",
+  "en": "Selection"
+ },
+ {
+  "k": "başlangıç",
+  "en": "start"
+ },
+ {
+  "k": "Diğer",
+  "en": "Other"
+ },
+ {
+  "k": "Gösterim",
+  "en": "Display"
+ },
+ {
+  "k": "Kaldır",
+  "en": "Remove"
+ },
+ {
+  "k": "Kenarlar",
+  "en": "Edges"
+ },
+ {
+  "k": "Kesit",
+  "en": "Slice"
+ },
+ {
+  "k": "Kümeler",
+  "en": "Sets"
+ },
+ {
+  "k": "Noktalar",
+  "en": "Points"
+ },
+ {
+  "k": "Odaklan",
+  "en": "Focus"
+ },
+ {
+  "k": "Ortografik",
+  "en": "Orthographic"
+ },
+ {
+  "k": "Perspektif",
+  "en": "Perspective"
+ },
+ {
+  "k": "Sahne",
+  "en": "Scene"
+ },
+ {
+  "k": "Sürekli",
+  "en": "Continuous"
+ },
+ {
+  "k": "Sınırlar",
+  "en": "Boundaries"
+ },
+ {
+  "k": "Vektörler",
+  "en": "Vectors"
+ },
+ {
+  "k": "Vurgula",
+  "en": "Highlight"
+ },
+ {
+  "k": "Yardımcılar",
+  "en": "Helpers"
+ },
+ {
+  "k": "Yüzey",
+  "en": "Surface"
+ },
+ {
+  "k": "İzo",
+  "en": "Iso"
+ },
+ {
+  "k": "Girdi",
+  "en": "Input"
+ },
+ {
+  "k": "Onay",
+  "en": "Confirm"
+ },
+ {
+  "k": "Tamam",
+  "en": "OK"
+ },
+ {
+  "k": "<!doctype html><meta charset=\"utf-8\"><title>myFoam özet raporu</title><style>body{font:14px system-ui;margin:2em}table{border-collapse:collapse;margin:1em 0}td{border:1px solid #bbb;padding:3px 8px;text-align:right}tr:first-child td{font-weight:600;background:#eee}</style>",
+  "en": "<!doctype html><meta charset=\"utf-8\"><title>myFoam summary report</title><style>body{font:14px system-ui;margin:2em}table{border-collapse:collapse;margin:1em 0}td{border:1px solid #bbb;padding:3px 8px;text-align:right}tr:first-child td{font-weight:600;background:#eee}</style>"
+ },
+ {
+  "k": "Hesapla / yenile",
+  "en": "Calculate / refresh"
+ },
+ {
+  "k": "Yazılmış alanlardan (U, p, phi, T, yPlus) hesaplanır; çözücüyü yeniden çalıştırmaya veya fonksiyon nesnesi eklemeye gerek yoktur.",
+  "en": "Calculated from the written fields (U, p, phi, T, yPlus); there is no need to run the solver again or to add a function object."
+ },
+ {
+  "k": "Göster/gizle",
+  "en": "Show/hide"
+ },
+ {
+  "k": "Alan adı veya regex (ör. p, U, \"(k|omega)\")",
+  "en": "Field name or regex (e.g. p, U, \"(k|omega)\")"
+ },
+ {
+  "k": "Final kopyası oluştur",
+  "en": "Create Final copy"
+ },
+ {
+  "k": "PCG yalnızca simetrik matrisler (basınç) içindir. Bu alan için PBiCGStab veya smoothSolver kullanın.",
+  "en": "PCG is only for symmetric matrices (pressure). Use PBiCGStab or smoothSolver for this field."
+ },
+ {
+  "k": "-postProcess (kuvvetler t=",
+  "en": "-postProcess (forces t="
+ },
+ {
+  "k": "2B kanal",
+  "en": "2D channel"
+ },
+ {
+  "k": "Zaten ekli",
+  "en": "Already added"
+ },
+ {
+  "k": "[myFoam] silindi:",
+  "en": "[myFoam] deleted:"
+ },
+ {
+  "k": "bilinmeyen aksiyon",
+  "en": "unknown action"
+ },
+ {
+  "k": "case parametresi gerekli",
+  "en": "case parameter required"
+ },
+ {
+  "k": "dest gerekli",
+  "en": "dest required"
+ },
+ {
+  "k": "point (x y z) gerekli",
+  "en": "point (x y z) required"
+ },
+ {
+  "k": "' → symmetry (mesh + alanlar)",
+  "en": "' → symmetry (mesh + fields)"
+ },
+ {
+  "k": ": duvarda U '",
+  "en": ": wall U '"
+ },
+ {
+  "k": ": duvarda epsilon zeroGradient",
+  "en": ": wall epsilon zeroGradient"
+ },
+ {
+  "k": ": duvarda k =",
+  "en": ": wall k ="
+ },
+ {
+  "k": ": duvarda omega '",
+  "en": ": wall omega '"
+ },
+ {
+  "k": "ortalama y+ ≈",
+  "en": "average y+ ≈"
+ },
+ {
+  "k": "3. derece QUICK",
+  "en": "3rd-order QUICK"
+ },
+ {
+  "k": "ANSYS Fluent 3B (poli mesh, binary destekli)",
+  "en": "ANSYS Fluent 3D (poly mesh, binary supported)"
+ },
+ {
+  "k": "C++ kodu",
+  "en": "C++ code"
+ },
+ {
+  "k": "Deardorff diferansiyel gerilme modeli.",
+  "en": "Deardorff differential stress model."
+ },
+ {
+  "k": "Dinamik k denklemli model.",
+  "en": "Dynamic k-equation model."
+ },
+ {
+  "k": "Filtreli lineer (LES)",
+  "en": "Filtered linear (LES)"
+ },
+ {
+  "k": "Fonksiyon (constant/table/sine/...)",
+  "en": "Function (constant/table/sine/...)"
+ },
+ {
+  "k": "Genel simetri",
+  "en": "General symmetry"
+ },
+ {
+  "k": "Hacimsel debi [m³/s]",
+  "en": "Volumetric flow rate [m³/s]"
+ },
+ {
+  "k": "Hava (Sutherland viskozitesi)",
+  "en": "Air (Sutherland viscosity)"
+ },
+ {
+  "k": "Hava (ideal gaz)",
+  "en": "Air (ideal gas)"
+ },
+ {
+  "k": "Kama (eksenel simetri)",
+  "en": "Wedge (axisymmetric)"
+ },
+ {
+  "k": "Kendini filtreleyen merkezi",
+  "en": "Self-filtered central"
+ },
+ {
+  "k": "Kinematik viskozite [m²/s]",
+  "en": "Kinematic viscosity [m²/s]"
+ },
+ {
+  "k": "Lagrangian dinamik Smagorinsky.",
+  "en": "Lagrangian dynamic Smagorinsky."
+ },
+ {
+  "k": "Laminer kinetik enerji",
+  "en": "Laminar kinetic energy"
+ },
+ {
+  "k": "Min. iterasyon",
+  "en": "Min. iterations"
+ },
+ {
+  "k": "Moment merkezi",
+  "en": "Moment center"
+ },
+ {
+  "k": "Momentum tahmini",
+  "en": "Momentum predictor"
+ },
+ {
+  "k": "Mutlak tolerans",
+  "en": "Absolute tolerance"
+ },
+ {
+  "k": "Normal gradyan",
+  "en": "Normal gradient"
+ },
+ {
+  "k": "Poisson denklemi",
+  "en": "Poisson equation"
+ },
+ {
+  "k": "Profili ekstrapole et",
+  "en": "Extrapolate profile"
+ },
+ {
+  "k": "Q-kriteri (girdap)",
+  "en": "Q-criterion (vortex)"
+ },
+ {
+  "k": "Rastgele (test)",
+  "en": "Random (test)"
+ },
+ {
+  "k": "Referans gradyan",
+  "en": "Reference gradient"
+ },
+ {
+  "k": "Referans uzunluk [m]",
+  "en": "Reference length [m]"
+ },
+ {
+  "k": "Reynolds gerilmesi modeli (RSM).",
+  "en": "Reynolds stress model (RSM)."
+ },
+ {
+  "k": "Sabit normal gradyan.",
+  "en": "Fixed normal gradient."
+ },
+ {
+  "k": "Son tarama",
+  "en": "Last sweep"
+ },
+ {
+  "k": "Standart, 2. derece",
+  "en": "Standard, 2nd order"
+ },
+ {
+  "k": "TVD SuperBee (keskin)",
+  "en": "TVD SuperBee (sharp)"
+ },
+ {
+  "k": "Yunuslama ekseni",
+  "en": "Pitch axis"
+ },
+ {
+  "k": "inletOutlet'in tersi.",
+  "en": "Inverse of inletOutlet."
+ },
+ {
+  "k": "λ2 girdap kriteri",
+  "en": "λ2 vortex criterion"
+ },
+ {
+  "k": "τ0 (ν cinsinden)",
+  "en": "τ0 (in terms of ν)"
+ },
+ {
+  "k": "Hacim kuvveti (U denklemi, vectorCodedSource)",
+  "en": "Body force (U equation, vectorCodedSource)"
+ },
+ {
+  "k": "kodlu BC derlemesi",
+  "en": "coded BC build"
+ },
+ {
+  "k": "kodlu FO derlemesi",
+  "en": "coded FO build"
+ },
+ {
+  "k": ", hedef",
+  "en": ", target"
+ },
+ {
+  "k": ".H\" eklemeyi deneyin.",
+  "en": ".H\" to the includes."
+ },
+ {
+  "k": "Bunu mu demek istediniz:",
+  "en": "Did you mean:"
+ },
+ {
+  "k": "Sembol lib",
+  "en": "Symbol lib"
+ },
+ {
+  "k": "' girdisi",
+  "en": "' entry"
+ },
+ {
+  "k": "' girdisi bozuk",
+  "en": "' entry is malformed"
+ },
+ {
+  "k": "' mesh tipini wall yap",
+  "en": "' mesh type to wall"
+ },
+ {
+  "k": "' parametresi eksik",
+  "en": "' parameter missing"
+ },
+ {
+  "k": ", fakat mpirun -np",
+  "en": ", but mpirun -np"
+ },
+ {
+  "k": "Bilinmeyen fonksiyon nesnesi:",
+  "en": "Unknown function object:"
+ },
+ {
+  "k": "Tipi '",
+  "en": "Set type to '"
+ },
+ {
+  "k": "controlDict girdisi eksik:",
+  "en": "controlDict entry missing:"
+ },
+ {
+  "k": "fvSolution girdisi eksik:",
+  "en": "fvSolution entry missing:"
+ },
+ {
+  "k": "konumu (",
+  "en": "location ("
+ },
+ {
+  "k": "libs listesine lib",
+  "en": "libs list: lib"
+ },
+ {
+  "k": "tipinde '",
+  "en": "of type '"
+ },
+ {
+  "k": "tipini '",
+  "en": "type to '"
+ },
+ {
+  "k": "Fazladan '}' bulundu",
+  "en": "Extra '}' found"
+ },
+ {
+  "k": "Windows (yerli)",
+  "en": "Windows (native)"
+ },
+ {
+  "k": "[myFoam] dizin:",
+  "en": "[myFoam] directory:"
+ },
+ {
+  "k": "'i eklendi",
+  "en": "' added"
+ },
+ {
+  "k": ", laminer",
+  "en": ", laminar"
+ },
+ {
+  "k": "[myFoam] y+ tahmini — U =",
+  "en": "[myFoam] y+ estimate — U ="
+ },
+ {
+  "k": "viskoz alt tabaka (y+<5)",
+  "en": "viscous sublayer (y+<5)"
+ },
+ {
+  "k": "· hedef Δy₁: y+≈1 →",
+  "en": "· target Δy₁: y+≈1 →"
+ },
+ {
+  "k": "N/ρ (kinematik)",
+  "en": "N/ρ (kinematic)"
+ },
+ {
+  "k": "Kendi derlediklerim",
+  "en": "My own builds"
+ },
+ {
+  "k": "\"(h|e)\" yerine '",
+  "en": "instead of \"(h|e)\" use '"
+ },
+ {
+  "k": "' tipi '",
+  "en": "' type '"
+ },
+ {
+  "k": "0 0], dosyada [",
+  "en": "0 0], in file ["
+ },
+ {
+  "k": "Final' arar.",
+  "en": "Final' is searched."
+ },
+ {
+  "k": "Mesh'teki '",
+  "en": "In mesh: '"
+ },
+ {
+  "k": "blockMesh kutusunun [",
+  "en": "blockMesh box ["
+ },
+ {
+  "k": "wallDist eksik",
+  "en": "wallDist missing"
+ },
+ {
+  "k": "myFoam JavaScript gerektirir.",
+  "en": "myFoam requires JavaScript."
+ },
+ {
+  "k": "Analiz et",
+  "en": "Analyze"
+ },
+ {
+  "k": "Hedef y+",
+  "en": "Target y+"
+ },
+ {
+  "k": "Hesap modu",
+  "en": "Calculation mode"
+ },
+ {
+  "k": "Katman eklenecek yamalar",
+  "en": "Patches to add layers to"
+ },
+ {
+  "k": "Kinematik viskozite ν",
+  "en": "Kinematic viscosity ν"
+ },
+ {
+  "k": "Laminer: Blasius",
+  "en": "Laminar: Blasius"
+ },
+ {
+  "k": "Referans uzunluk L",
+  "en": "Reference length L"
+ },
+ {
+  "k": "Son katman",
+  "en": "Final layer"
+ },
+ {
+  "k": "Son katman / Δs hedefi",
+  "en": "Final layer / Δs target"
+ },
+ {
+  "k": "U bilinmiyor",
+  "en": "U unknown"
+ },
+ {
+  "k": "hedef y+",
+  "en": "target y+"
+ },
+ {
+  "k": "y+ tahmini",
+  "en": "y+ estimate"
+ },
+ {
+  "k": "· laminer",
+  "en": "· laminar"
+ },
+ {
+  "k": "δ (tahmini BL)",
+  "en": "δ (estimated BL)"
+ },
+ {
+  "k": "Kapaklar (grup)",
+  "en": "Caps (group)"
+ },
+ {
+  "k": "Profil kendini kesiyor",
+  "en": "Profile intersects itself"
+ },
+ {
+  "k": "alt kapak",
+  "en": "bottom cap"
+ },
+ {
+  "k": "OpenFOAM kurulumu",
+  "en": "OpenFOAM installation"
+ },
+ {
+  "k": "(kinematik, m²/s²)",
+  "en": "(kinematic, m²/s²)"
+ },
+ {
+  "k": "+ parametre",
+  "en": "+ parameter"
+ },
+ {
+  "k": "Mesh paneline git",
+  "en": "Go to Mesh panel"
+ },
+ {
+  "k": "Regex/grup girdisinden geliyor",
+  "en": "Comes from regex/group entry"
+ },
+ {
+  "k": "0 → sivri koni",
+  "en": "0 → pointed cone"
+ },
+ {
+  "k": "90 → dik dirsek",
+  "en": "90 → right-angle elbow"
+ },
+ {
+  "k": "Adet (kaynak dahil)",
+  "en": "Count (including source)"
+ },
+ {
+  "k": "Dizi tipi",
+  "en": "Array type"
+ },
+ {
+  "k": "Hedef yap",
+  "en": "Make target"
+ },
+ {
+  "k": "Model birimi",
+  "en": "Model unit"
+ },
+ {
+  "k": "Profil (r z)…",
+  "en": "Profile (r z)…"
+ },
+ {
+  "k": "Profil (x y)…",
+  "en": "Profile (x y)…"
+ },
+ {
+  "k": "STL indir",
+  "en": "Download STL"
+ },
+ {
+  "k": "Zemin (ground)",
+  "en": "Ground"
+ },
+ {
+  "k": "metre (m)",
+  "en": "meter (m)"
+ },
+ {
+  "k": "Kurulum (system, constant, 0)",
+  "en": "Setup (system, constant, 0)"
+ },
+ {
+  "k": "Fonksiyon nesnesi",
+  "en": "Function object"
+ },
+ {
+  "k": "Fonksiyon nesnesi (foamNewFunctionObject)",
+  "en": "Function object (foamNewFunctionObject)"
+ },
+ {
+  "k": "Kodlu fonksiyon nesnesi",
+  "en": "Coded function object"
+ },
+ {
+  "k": "Kodlu kaynak (fvOption)",
+  "en": "Coded source (fvOption)"
+ },
+ {
+  "k": "Kodlu nesneler",
+  "en": "Coded objects"
+ },
+ {
+  "k": "Temizle (wclean)",
+  "en": "Clean (wclean)"
+ },
+ {
+  "k": "Vakada kullan",
+  "en": "Use in case"
+ },
+ {
+  "k": "skaler (p, T, k…)",
+  "en": "scalar (p, T, k…)"
+ },
+ {
+  "k": "skaler BC",
+  "en": "scalar BC"
+ },
+ {
+  "k": "· uygulamalar →",
+  "en": "· applications →"
+ },
+ {
+  "k": "ParaView mevcut",
+  "en": "ParaView available"
+ },
+ {
+  "k": "Debi Q [m³/s]",
+  "en": "Flow rate Q [m³/s]"
+ },
+ {
+  "k": "HTML rapor",
+  "en": "HTML report"
+ },
+ {
+  "k": "Kuvvetler —",
+  "en": "Forces —"
+ },
+ {
+  "k": "Moment merkezi CofR",
+  "en": "Moment center CofR"
+ },
+ {
+  "k": "Referans uzunluk lRef [m]",
+  "en": "Reference length lRef [m]"
+ },
+ {
+  "k": "debi giren",
+  "en": "flow rate in"
+ },
+ {
+  "k": "dp statik",
+  "en": "static dp"
+ },
+ {
+  "k": "Kopya yolu",
+  "en": "Copy path"
+ },
+ {
+  "k": "· salt okunur",
+  "en": "· read-only"
+ },
+ {
+  "k": "Temizle (surfaceClean)",
+  "en": "Clean (surfaceClean)"
+ },
+ {
+  "k": "metre (OpenFOAM SI)",
+  "en": "meter (OpenFOAM SI)"
+ },
+ {
+  "k": "Katman min %",
+  "en": "Layer min %"
+ },
+ {
+  "k": "(+ arka plan blockMeshDict)",
+  "en": "(+ background blockMeshDict)"
+ },
+ {
+  "k": "Kama (eksenel simetrik)",
+  "en": "Wedge (axisymmetric)"
+ },
+ {
+  "k": "Katman iterasyonu",
+  "en": "Layer iterations"
+ },
+ {
+  "k": "Kaynak yamalar",
+  "en": "Source patches"
+ },
+ {
+  "k": "Mevcut blockMeshDict",
+  "en": "Existing blockMeshDict"
+ },
+ {
+  "k": "Min hacim",
+  "en": "Min volume"
+ },
+ {
+  "k": "Referans uzunluk",
+  "en": "Reference length"
+ },
+ {
+  "k": "Silindir (searchableCylinder)",
+  "en": "Cylinder (searchableCylinder)"
+ },
+ {
+  "k": "checkMesh raporu",
+  "en": "checkMesh report"
+ },
+ {
+  "k": "min hacim",
+  "en": "min volume"
+ },
+ {
+  "k": "Dinamik mesh",
+  "en": "Dynamic mesh"
+ },
+ {
+  "k": "Ek modeller (MRF, fvOptions, dinamik mesh, radyasyon…)",
+  "en": "Additional models (MRF, fvOptions, dynamic mesh, radiation…)"
+ },
+ {
+  "k": "fvOptions (kaynak terimleri)",
+  "en": "fvOptions (source terms)"
+ },
+ {
+  "k": "mesafe [m]",
+  "en": "distance [m]"
+ },
+ {
+  "k": "Residual / hedef:",
+  "en": "Residual / target:"
+ },
+ {
+  "k": "· kalan ≈",
+  "en": "· remaining ≈"
+ },
+ {
+  "k": "Gradyan (grad)",
+  "en": "Gradient (grad)"
+ },
+ {
+  "k": "Konveksiyon / diverjans (div)",
+  "en": "Convection / divergence (div)"
+ },
+ {
+  "k": "Aynala (mirrorMesh)",
+  "en": "Mirror (mirrorMesh)"
+ },
+ {
+  "k": "Birim hacim (specific)",
+  "en": "Per unit volume (specific)"
+ },
+ {
+  "k": "Eksen sonu",
+  "en": "Axis end"
+ },
+ {
+  "k": "Hacim modu",
+  "en": "Volume mode"
+ },
+ {
+  "k": "Mevcut cellSet",
+  "en": "Existing cellSet"
+ },
+ {
+  "k": "Mevcut cellZone",
+  "en": "Existing cellZone"
+ },
+ {
+  "k": "Mevcut faceSet",
+  "en": "Existing faceSet"
+ },
+ {
+  "k": "Mevcut faceZone",
+  "en": "Existing faceZone"
+ },
+ {
+  "k": "Silindir / halka",
+  "en": "Cylinder / ring"
+ },
+ {
+  "k": "Tolerans (1−cos)",
+  "en": "Tolerance (1−cos)"
+ },
+ {
+  "k": "d (viskoz)",
+  "en": "d (viscous)"
+ },
+ {
+  "k": "f (atalet)",
+  "en": "f (inertial)"
+ },
+ {
+  "k": ": bu bölge türü için bilinmeyen malzeme '",
+  "en": ": unknown material for this region type '"
+ },
+ {
+  "k": ": yeni",
+  "en": ": new"
+ },
+ {
+  "k": "Betik bulunamadı:",
+  "en": "Script not found:"
+ },
+ {
+  "k": "Bu vaka bir CHT çözücüsü kullanmıyor (chtMultiRegionSimpleFoam / chtMultiRegionFoam).",
+  "en": "This case does not use a CHT solver (chtMultiRegionSimpleFoam / chtMultiRegionFoam)."
+ },
+ {
+  "k": "Bu vaka tek bölgeli. CHT için Yeni vaka → chtMultiRegion… şablonuyla bölgeli bir vaka oluşturun.",
+  "en": "This case is single-region. For CHT, create a multi-region case via New case → chtMultiRegion… template."
+ },
+ {
+  "k": "bölge mesh'i yok",
+  "en": "no region mesh"
+ },
+ {
+  "k": "eksik alan yok",
+  "en": "no missing fields"
+ },
+ {
+  "k": "tamamlandı",
+  "en": "completed"
+ },
+ {
+  "k": "yeni,",
+  "en": "new,"
+ },
+ {
+  "k": "Çok bölgeli (CHT) bir vaka tek bölgeli bir çözücüye çevrilemez; yeni bir vaka oluşturun.",
+  "en": "A multi-region (CHT) case cannot be converted to a single-region solver; create a new case."
+ },
+ {
+  "k": "Alüminyum",
+  "en": "Aluminium"
+ },
+ {
+  "k": "Bakır",
+  "en": "Copper"
+ },
+ {
+  "k": "Bölge arayüzü (ısıl bağlı)",
+  "en": "Region interface (thermally coupled)"
+ },
+ {
+  "k": "Dış taşınım (h, T∞)",
+  "en": "External convection (h, T∞)"
+ },
+ {
+  "k": "FR-4 (devre kartı)",
+  "en": "FR-4 (circuit board)"
+ },
+ {
+  "k": "Isı akısı [W/m²] (pozitif: katıya giren)",
+  "en": "Heat flux [W/m²] (positive: into the solid)"
+ },
+ {
+  "k": "Isı taşınım katsayısı [W/(m²·K)]",
+  "en": "Heat transfer coefficient [W/(m²·K)]"
+ },
+ {
+  "k": "Karbon çeliği",
+  "en": "Carbon steel"
+ },
+ {
+  "k": "Katı–akışkan eşlenik ısı transferi (CHT), geçici (ısınma/soğuma süreci).",
+  "en": "Solid–fluid conjugate heat transfer (CHT), transient (heating/cooling process)."
+ },
+ {
+  "k": "Katı–akışkan eşlenik ısı transferi (CHT), kararlı. Akışkan ve katı bölgeler birlikte çözülür.",
+  "en": "Solid–fluid conjugate heat transfer (CHT), steady-state. Fluid and solid regions are solved together."
+ },
+ {
+  "k": "Ortam sıcaklığı [K]",
+  "en": "Ambient temperature [K]"
+ },
+ {
+  "k": "Paslanmaz çelik",
+  "en": "Stainless steel"
+ },
+ {
+  "k": "Sabit sıcaklık",
+  "en": "Fixed temperature"
+ },
+ {
+  "k": "Temas katmanı kalınlığı [m] (boş = yok)",
+  "en": "Contact layer thickness [m] (empty = none)"
+ },
+ {
+  "k": "Temas katmanı ısıl iletkenliği [W/(m·K)]",
+  "en": "Contact layer thermal conductivity [W/(m·K)]"
+ },
+ {
+  "k": "Yalıtılmış (adyabatik)",
+  "en": "Insulated (adiabatic)"
+ },
+ {
+  "k": "Yüzey sıcaklığı [K]",
+  "en": "Surface temperature [K]"
+ },
+ {
+  "k": "' (harf ile başlamalı; harf, rakam, _)",
+  "en": "' (must start with a letter; letters, digits, _)"
+ },
+ {
+  "k": "' bölge adı olarak kullanılamaz",
+  "en": "' cannot be used as a region name"
+ },
+ {
+  "k": ". Genel mesh'teki hücre bölgeleri (cellZone) splitMeshRegions ile ayrı mesh'lere bölünmeli.",
+  "en": ". Cell zones (cellZone) in the global mesh must be split into separate meshes with splitMeshRegions."
+ },
+ {
+  "k": ": arayüz",
+  "en": ": interface"
+ },
+ {
+  "k": ": başlangıç alanı eksik:",
+  "en": ": initial field missing:"
+ },
+ {
+  "k": ": bilinmeyen akışkan '",
+  "en": ": unknown fluid '"
+ },
+ {
+  "k": ": bölgesiz hücreler",
+  "en": ": unzoned cells"
+ },
+ {
+  "k": ": nokta üç bileşenli olmalı (x y z)",
+  "en": ": point must have three components (x y z)"
+ },
+ {
+  "k": ": tür 'fluid' ya da 'solid' olmalı",
+  "en": ": type must be 'fluid' or 'solid'"
+ },
+ {
+  "k": "; bölgeler arası ısı geçişi için compressible::turbulentTemperatureRadCoupledMixed olmalı.",
+  "en": "; must be compressible::turbulentTemperatureRadCoupledMixed for heat transfer between regions."
+ },
+ {
+  "k": "Akışkan bölgeleri yerçekimi vektörünü constant/g dosyasından okur (kaldırma kuvveti istenmiyorsa (0 0 0) yazın).",
+  "en": "Fluid regions read the gravity vector from the constant/g file (write (0 0 0) if you do not want buoyancy)."
+ },
+ {
+  "k": "Bölge adı iki kez kullanılmış:",
+  "en": "Region name used twice:"
+ },
+ {
+  "k": "Bölge bulunamadı:",
+  "en": "Region not found:"
+ },
+ {
+  "k": "Bölge mesh'leri eski",
+  "en": "Region meshes are outdated"
+ },
+ {
+  "k": "Bölge tanımı yok",
+  "en": "No region definition"
+ },
+ {
+  "k": "Bölgeler paneline git",
+  "en": "Go to Regions panel"
+ },
+ {
+  "k": "Eksik alan/koşulları oluştur",
+  "en": "Generate missing fields/conditions"
+ },
+ {
+  "k": "En az bir bölge gerekli",
+  "en": "At least one region required"
+ },
+ {
+  "k": "Genel mesh bölgeler ayrıldıktan sonra yeniden oluşturulmuş; çözücü eski bölge mesh'lerini kullanır.",
+  "en": "The global mesh was regenerated after the regions were split; the solver uses the old region meshes."
+ },
+ {
+  "k": "Genel mesh, bölge mesh'lerinden yeni: bölgelere yeniden ayırın.",
+  "en": "The global mesh is newer than the region meshes: split into regions again."
+ },
+ {
+  "k": "Geçersiz bölge adı:",
+  "en": "Invalid region name:"
+ },
+ {
+  "k": "Geçersiz bölge adı: '",
+  "en": "Invalid region name: '"
+ },
+ {
+  "k": "Mesh bölgelere ayrılmamış",
+  "en": "Mesh not split into regions"
+ },
+ {
+  "k": "Mesh'te hücre bölgesi (cellZone) olmayan bölgeler:",
+  "en": "Regions without a cell zone (cellZone) in the mesh:"
+ },
+ {
+  "k": "T sınır koşulu",
+  "en": "T boundary condition"
+ },
+ {
+  "k": "bir akışkan bölgesi değil",
+  "en": "is not a fluid region"
+ },
+ {
+  "k": "bölgesi çözülemez.",
+  "en": "region cannot be solved."
+ },
+ {
+  "k": "constant/g yok",
+  "en": "constant/g missing"
+ },
+ {
+  "k": "constant/regionProperties yok ya da boş. CHT çözücüsü hangi bölgelerin akışkan, hangilerinin katı olduğunu bu dosyadan okur.",
+  "en": "constant/regionProperties missing or empty. The CHT solver reads from this file which regions are fluid and which are solid."
+ },
+ {
+  "k": "mesh yok (splitMeshRegions çalıştırılmadı)",
+  "en": "no mesh (splitMeshRegions was not run)"
+ },
+ {
+  "k": "sınır koşulu yok",
+  "en": "no boundary condition"
+ },
+ {
+  "k": "yaması tanımlı değil.",
+  "en": "patch is not defined."
+ },
+ {
+  "k": "Önce genel mesh'i oluşturun (blockMesh / snappyHexMesh), sonra bölgelere ayırın.",
+  "en": "First generate the global mesh (blockMesh / snappyHexMesh), then split into regions."
+ },
+ {
+  "k": "ısıl olarak bağlı değil",
+  "en": "is not thermally coupled"
+ },
+ {
+  "k": "Şu bölgelerin mesh'i yok:",
+  "en": "These regions have no mesh:"
+ },
+ {
+  "k": "Bölge alanlarını tamamla (arayüzler ısıl bağlı)",
+  "en": "Complete region fields (interfaces thermally coupled)"
+ },
+ {
+  "k": "Bölge:",
+  "en": "Region:"
+ },
+ {
+  "k": "Etkin bölge: Fizik, Sınır Koşulları, Başlangıç, Şemalar ve Çözüm Ayarları bu bölgenin dosyalarını gösterir",
+  "en": "Active region: Physics, Boundary Conditions, Initial Conditions, Schemes and Solution Settings show this region's files"
+ },
+ {
+  "k": "akışkan",
+  "en": "fluid"
+ },
+ {
+  "k": "katı",
+  "en": "solid"
+ },
+ {
+  "k": "· mesh yok",
+  "en": "· no mesh"
+ },
+ {
+  "k": "Çok Bölge (CHT)",
+  "en": "Multi-Region (CHT)"
+ },
+ {
+  "k": ") ısıl olarak bağlıdır.",
+  "en": ") are thermally coupled."
+ },
+ {
+  "k": "Alanları oluştur",
+  "en": "Generate fields"
+ },
+ {
+  "k": "Başka bölgenin sınır koşulları için üst çubuktaki \"Bölge\" seçimini değiştirin. Bölgeler arası yamalar (",
+  "en": "To see another region's boundary conditions, change the \"Region\" selection in the top bar. Inter-region patches ("
+ },
+ {
+  "k": "Bu bölgede başlangıç alanı yok.",
+  "en": "This region has no initial fields."
+ },
+ {
+  "k": "Çok Bölge paneline git",
+  "en": "Go to Multi-Region panel"
+ },
+ {
+  "k": "Akış modeli",
+  "en": "Flow model"
+ },
+ {
+  "k": "Akış rejimi (akışkan bölgeler)",
+  "en": "Flow regime (fluid regions)"
+ },
+ {
+  "k": "Doğal taşınım varsa mesh'in \"yukarı\" yönüne göre seçin; yalnız zorlanmış taşınımda etkisi küçüktür.",
+  "en": "If natural convection is present, choose relative to the mesh's \"up\" direction; with forced convection only, the effect is small."
+ },
+ {
+  "k": "Hızlı kurulum: dikdörtgen bir kanal (x yönünde giriş/çıkış) ve içinde kutu biçimli katı bölgeler. Karmaşık geometride bunu kapatıp CAD/STL + snappyHexMesh kullanın; her bölgeye \"Çok Bölge\" panelinden bir nokta verin.",
+  "en": "Quick setup: a rectangular channel (inlet/outlet in the x direction) with box-shaped solid regions inside. For complex geometry, turn this off and use CAD/STL + snappyHexMesh; give each region a point from the \"Multi-Region\" panel."
+ },
+ {
+  "k": "Kanal maks köşe",
+  "en": "Channel max corner"
+ },
+ {
+  "k": "Kanal mesh'i + katı bloklar (blockMesh + topoSet)",
+  "en": "Channel mesh + solid blocks (blockMesh + topoSet)"
+ },
+ {
+  "k": "Kanal min köşe",
+  "en": "Channel min corner"
+ },
+ {
+  "k": "Katı",
+  "en": "Solid"
+ },
+ {
+  "k": "Katı–akışkan eşlenik ısı transferi: her bölge (akışkan ya da katı) kendi mesh'i ve alanlarıyla çözülür; bölgelerin değdiği yüzeylerde sıcaklık ve ısı akısı süreklidir. Vaka oluşunca \"Çok Bölge\" paneli açılır.",
+  "en": "Solid–fluid conjugate heat transfer: each region (fluid or solid) is solved with its own mesh and fields; temperature and heat flux are continuous at the surfaces where regions touch. The \"Multi-Region\" panel opens once the case is created."
+ },
+ {
+  "k": "Sütunlar: ad · tür · malzeme · ısı üretimi [W] (yalnız katı). İlk akışkan bölge, hiçbir hücre bölgesine girmeyen hücreleri alır.",
+  "en": "Columns: name · type · material · heat generation [W] (solid only). The first fluid region takes the cells that belong to no cell zone."
+ },
+ {
+  "k": "Tutorial kopyalandıktan sonra çoğu zaman bir \"Allrun\" betiği adımlarını takip etmek gerekir (ör. 0.orig → 0 kopyalama, surfaceFeatureExtract, blockMesh, snappyHexMesh). Çalıştır panelinde bu adımlar otomatik önerilir; tutorial'ın kendi Allrun.pre betiği varsa (ör. çok bölgeli CHT örnekleri) ilk adım olarak o önerilir.",
+  "en": "After copying a tutorial, you often need to follow the steps of an \"Allrun\" script (e.g. copy 0.orig → 0, surfaceFeatureExtract, blockMesh, snappyHexMesh). The Run panel suggests these steps automatically; if the tutorial has its own Allrun.pre script (e.g. multi-region CHT examples), it is suggested as the first step."
+ },
+ {
+  "k": "Yerçekimi",
+  "en": "Gravity"
+ },
+ {
+  "k": "Yok (kaldırma kuvveti yok)",
+  "en": "None (no buoyancy)"
+ },
+ {
+  "k": "−y yönünde (0 −9.81 0)",
+  "en": "In −y direction (0 −9.81 0)"
+ },
+ {
+  "k": "−z yönünde (0 0 −9.81)",
+  "en": "In −z direction (0 0 −9.81)"
+ },
+ {
+  "k": "Bu bölgenin alanları yok: önce Çok Bölge panelinde mesh'i bölgelere ayırın.",
+  "en": "This region has no fields: first split the mesh into regions in the Multi-Region panel."
+ },
+ {
+  "k": "Çok Bölge",
+  "en": "Multi-Region"
+ },
+ {
+  "k": ". Bölge listesi, malzeme ön ayarları ve ısı kaynakları:",
+  "en": ". Region list, material presets and heat sources:"
+ },
+ {
+  "k": "Hazır malzeme (k, Cp ve ρ değerlerini yazar):",
+  "en": "Preset material (writes k, Cp and ρ values):"
+ },
+ {
+  "k": "Isıl iletkenlik k",
+  "en": "Thermal conductivity k"
+ },
+ {
+  "k": "Kararlı çözümde yalnızca k sonucu etkiler; Cp ve ρ geçici (chtMultiRegionFoam) çözümde ısınma hızını belirler.",
+  "en": "In a steady-state solution only k affects the result; Cp and ρ set the heating rate in a transient (chtMultiRegionFoam) solution."
+ },
+ {
+  "k": "Katı malzeme",
+  "en": "Solid material"
+ },
+ {
+  "k": "Yoğunluk ρ",
+  "en": "Density ρ"
+ },
+ {
+  "k": "Özgül ısı Cp",
+  "en": "Specific heat Cp"
+ },
+ {
+  "k": "(2) snappyHexMesh ile her bölgeye aşağıdaki \"Snappy bölge noktaları\"ndan bir nokta vermek, (3) zone'lu bir mesh içe aktarmak (Fluent, STAR…).",
+  "en": "(2) giving each region a point from \"Snappy region points\" below with snappyHexMesh, (3) importing a zoned mesh (Fluent, STAR…)."
+ },
+ {
+  "k": "(bir akışkan bölgeye atanmalı)",
+  "en": "(must be assigned to a fluid region)"
+ },
+ {
+  "k": "(yok — her hücre bir zone'da)",
+  "en": "(none — every cell is in a zone)"
+ },
+ {
+  "k": "Akışkan bölge",
+  "en": "Fluid region"
+ },
+ {
+  "k": "Başlangıç, Şemalar ve Çözüm Ayarları panellerinin hangi bölgeyi gösterdiğini belirler.",
+  "en": "Initial Conditions, Schemes and Solution Settings panels."
+ },
+ {
+  "k": "Bu vaka tek bölgeli. Katı–akışkan ısı transferi için Vaka → Yeni vaka → chtMultiRegionSimpleFoam / chtMultiRegionFoam şablonuyla bölgeli bir vaka oluşturun.",
+  "en": "This case is single-region. For solid–fluid heat transfer, create a multi-region case via Case → New case → chtMultiRegionSimpleFoam / chtMultiRegionFoam template."
+ },
+ {
+  "k": "Bölge arayüzleri",
+  "en": "Region interfaces"
+ },
+ {
+  "k": "Bölge mesh'lerine göre 0/<bölge>/ alanlarını oluşturur/tamamlar (mevcut koşullar korunur)",
+  "en": "Creates/completes the 0/<region>/ fields based on the region meshes (existing conditions are kept)"
+ },
+ {
+  "k": "Bölge özeti",
+  "en": "Region summary"
+ },
+ {
+  "k": "Bölgede düzgün dağılmış toplam ısı üretimi (fvOptions)",
+  "en": "Total heat generation uniformly distributed in the region (fvOptions)"
+ },
+ {
+  "k": "Bölgeler birbirine değmiyor (arayüz yaması yok).",
+  "en": "Regions do not touch each other (no interface patch)."
+ },
+ {
+  "k": "Bölgelere ayır",
+  "en": "Split into regions"
+ },
+ {
+  "k": "Bölgeyi listeden çıkar (dosyaları silinmez)",
+  "en": "Remove region from list (files are not deleted)"
+ },
+ {
+  "k": "Eksik alanları oluştur",
+  "en": "Generate missing fields"
+ },
+ {
+  "k": "Genel mesh yok. Önce blockMesh / snappyHexMesh ile mesh oluşturun.",
+  "en": "No global mesh. First generate a mesh with blockMesh / snappyHexMesh."
+ },
+ {
+  "k": "Genel mesh'te hücre bölgesi (cellZone) yok.",
+  "en": "No cell zones (cellZone) in the global mesh."
+ },
+ {
+  "k": "Genel mesh'teki hücre bölgeleri",
+  "en": "Cell zones in the global mesh"
+ },
+ {
+  "k": "Hiçbir hücre bölgesine (cellZone) girmeyen hücreler bu akışkan bölgeye katılır (ör. kanal içindeki hava).",
+  "en": "Cells that belong to no cell zone (cellZone) join this fluid region (e.g. the air inside the channel)."
+ },
+ {
+  "k": "Hücre bölgesi oluşturmanın yolları: (1) blockMesh + \"Bölgeler & İşlemler\" panelinde kutu/silindir seçip cellZone yapmak,",
+  "en": "Ways to create cell zones: (1) blockMesh + selecting a box/cylinder in the \"Zones & Operations\" panel and making it a cellZone,"
+ },
+ {
+  "k": "Isı [W]",
+  "en": "Heat [W]"
+ },
+ {
+  "k": "Katı bölge",
+  "en": "Solid region"
+ },
+ {
+  "k": "Katı–akışkan eşlenik ısı transferinde her bölgenin kendi mesh'i, alanları ve ayarları vardır. Akış: genel mesh'i oluşturun →",
+  "en": "In solid–fluid conjugate heat transfer, each region has its own mesh, fields and settings. Workflow: generate the global mesh →"
+ },
+ {
+  "k": "Mesh bölgelere ayrıldı; arayüzler ısıl olarak bağlandı",
+  "en": "Mesh split into regions; interfaces thermally coupled"
+ }
+]

@@ -6,24 +6,32 @@
   OpenFOAM v2606 Windows/mingw derlemesi, MS-MPI, derleyici: MSYS2 bash/make + mingw64 GCC, OpenFOAM
   başlıkları) + lisans metinleri + KURULUM.txt. WSL veya kurulum gerekmez.
   runtime\ klasörü tools\native\build_runtime.ps1 ile üretilir (-Runtime ile verilir; zaten hedefteyse kopyalanmaz).
+  Yayına eklenecekler (OutDir): myFoam-<sürüm>-windows.zip (tam paket), myFoam.exe (tek dosyalık güncelleme;
+  uygulama içi güncelleme bu adı arar) ve SHA256SUMS.txt.
 #>
 param(
     [string]$OutDir = '',   # çıktı klasörü (boş: <proje>\dist)
     [string]$Runtime = '',  # runtime klasörü (boş: <OutDir>\myFoam-<sürüm>\runtime zaten varsa o)
+    [string]$Exe = '',      # önceden derlenmiş myFoam.exe (boş: tools\build_exe.ps1 ile <proje>\myFoam.exe derlenir)
     [switch]$NoZip
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$ver = ([regex]::Match((Get-Content -Raw (Join-Path $root 'server\app.py')), 'VERSION = "([^"]+)"')).Groups[1].Value
+$ver = ([regex]::Match((Get-Content -Raw -Encoding UTF8 (Join-Path $root 'server\app.py')), '(?m)^VERSION = "([^"]+)"')).Groups[1].Value
 Write-Host "myFoam $ver dağıtımı hazırlanıyor"
 
-& (Join-Path $PSScriptRoot 'build_exe.ps1')
+if (-not $Exe) {
+    & (Join-Path $PSScriptRoot 'build_exe.ps1')
+    $Exe = Join-Path $root 'myFoam.exe'
+}
+$exeVer = (Get-Item $Exe).VersionInfo.ProductVersion
+if ($exeVer -ne $ver) { throw "myFoam.exe sürümü ($exeVer) server\app.py VERSION ($ver) ile aynı değil" }
 
 if (-not $OutDir) { $OutDir = Join-Path $root 'dist' }
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 $dist = Join-Path $OutDir "myFoam-$ver"
 New-Item -ItemType Directory -Force (Join-Path $dist 'lisanslar') | Out-Null
-Copy-Item (Join-Path $root 'myFoam.exe') $dist -Force
+Copy-Item $Exe (Join-Path $dist 'myFoam.exe') -Force
 
 $rtDst = Join-Path $dist 'runtime'
 if ($Runtime -and ((Resolve-Path $Runtime).Path -ne $rtDst)) {
@@ -34,6 +42,13 @@ if ($Runtime -and ((Resolve-Path $Runtime).Path -ne $rtDst)) {
 foreach ($need in 'python\python.exe', 'openfoam', 'msmpi\mpiexec.exe', 'tools\usr\bin\bash.exe') {
     if (-not (Test-Path (Join-Path $rtDst $need))) { throw "runtime eksik: $need  (tools\native\build_runtime.ps1)" }
 }
+# runtime overlay (repo files in runtime\ + fix-ups, embedded in the exe): apply it now and stamp
+# runtime\.overlay-version, so the first start of the release does not have to
+$ovReport = Join-Path $OutDir 'overlay-report.txt'
+$ov = Start-Process -FilePath (Join-Path $dist 'myFoam.exe') -ArgumentList '--apply-overlay', "`"$rtDst`"", "`"$ovReport`"" -Wait -PassThru
+Get-Content $ovReport -ErrorAction SilentlyContinue | Where-Object { $_ -match '^(before|result|after)=' } | ForEach-Object { "  katman: $_" }
+if ($ov.ExitCode -ne 0) { throw "çalışma ortamı katmanı uygulanamadı ($($ov.ExitCode)): $ovReport" }
+Remove-Item -Force $ovReport -ErrorAction SilentlyContinue
 # Python byte-code caches embed the absolute path of the machine that produced them (incl. the user name):
 # never ship them — each user's Python recreates them on first use
 $pyc = @(Get-ChildItem (Join-Path $rtDst 'python') -Recurse -Directory -Filter '__pycache__' -ErrorAction SilentlyContinue)
@@ -110,6 +125,13 @@ Verileriniz
   Vakalar: %USERPROFILE%\myFoam\cases      Ayarlar: %USERPROFILE%\.myfoam
   Kendi kodunuz (Derleyici paneli): %USERPROFILE%\myFoam\src → kütüphaneler %USERPROFILE%\OpenFOAM\
 
+Güncelleme
+  Çoğu yeni sürümde yalnızca myFoam.exe değişir: Ayarlar → "Güncellemeleri denetle" (yalnızca siz
+  bastığınızda internete bağlanır; indirilen dosyanın SHA-256 özeti doğrulanır) ya da GitHub Releases
+  sayfasından tek başına yayımlanan myFoam.exe'yi indirip bu klasördeki myFoam.exe ile değiştirin.
+  runtime\ klasörüne gereken küçük düzeltmeleri yeni exe ilk açılışta kendisi uygular. Sürüm notlarında
+  "tam paket gerekli" yazıyorsa zip'in tamamını indirin. Vakalarınız ve ayarlarınız etkilenmez.
+
 Kaldırma
   Bu klasörü silin. İsterseniz %LOCALAPPDATA%\myFoam (günlük ve önbellek) klasörünü de silin.
 
@@ -134,4 +156,13 @@ if (-not $NoZip) {
     }
     Write-Host ("Hazır: {0} ({1:N0} MB)" -f $zip, ((Get-Item $zip).Length / 1MB))
 }
+# the plain exe is published as a separate release asset named exactly "myFoam.exe": updating = replacing one file
+# (the in-app updater looks for this asset and checks the SHA-256 "digest" GitHub publishes for it)
+$asset = Join-Path $OutDir 'myFoam.exe'
+Copy-Item (Join-Path $dist 'myFoam.exe') $asset -Force
+$sums = foreach ($f in @($asset) + @(Get-ChildItem $OutDir -Filter "myFoam-$ver-windows.zip" | ForEach-Object FullName)) {
+    '{0}  {1}' -f (Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash.ToLower(), (Split-Path -Leaf $f)
+}
+[IO.File]::WriteAllText((Join-Path $OutDir 'SHA256SUMS.txt'), (($sums -join "`n") + "`n"), (New-Object Text.UTF8Encoding $false))
+Write-Host "Yayın dosyaları: myFoam-$ver-windows.zip, myFoam.exe (tek dosyalık güncelleme), SHA256SUMS.txt -> $OutDir"
 Write-Host "Klasör: $dist"

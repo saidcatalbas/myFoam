@@ -4,6 +4,7 @@ import { S, scope } from '../store.js';
 import { h, btn, icon, iconBtn, section, toast, clear, empty, bytes, ago, toggle, select } from '../ui.js';
 import { Plot } from '../plot.js';
 import { navigate, diagnoseLog } from '../actions.js';
+import { spectrumDialog } from './results_extra.js';
 
 let lastSel = null;
 
@@ -67,6 +68,10 @@ export default async function render(root) {
       const b = h('button.btn.sm', { type: 'button', class: shown.has(c.name) ? 'primary' : '' }, c.name);
       b.addEventListener('click', () => { if (shown.has(c.name)) shown.delete(c.name); else shown.add(c.name); b.classList.toggle('primary'); redraw(); });
       cols.appendChild(b);
+    }
+    if (!residualTable && ys.length && t.nRows >= 8) {
+      cols.appendChild(btn('Spektrum (FFT)', () => spectrumDialog({ path: it.path, columns: ys.map((c) => c.name), column: shown.size === 1 ? [...shown][0] : undefined, table: t }),
+        { small: true, icon: 'chart', cls: 'rep-fft-btn', title: 'Seçili sinyalin genlik spektrumu, baskın frekans ve Strouhal sayısı' }));
     }
     info.textContent = `${t.nRows} satır · son değerler: ` + ys.filter((c) => shown.has(c.name)).map((c) => {
       const v = c.values.filter((q) => typeof q === 'number');

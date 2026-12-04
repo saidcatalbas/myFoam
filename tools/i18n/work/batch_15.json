@@ -1,0 +1,1287 @@
+[
+{
+"src": "{0} kaldırıldı.",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "{0} silindi",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "ör. k-omega SST ile çalışan kurulum",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "İkili dosya: metin farkı gösterilemiyor.",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "İçerik aynı.",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Şimdi anlık görüntü al",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Şimdiki kurulum",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Şimdiki kurulum bu anlık görüntüyle aynı",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Şimdiki kuruluma göre: {0} dosya değişti, {1} eklendi, {2} silindi",
+"kind": "pattern",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Şimdiki kurulumla karşılaştır",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "Şimdiki kurulumu etiketli bir anlık görüntü olarak sakla",
+"kind": "exact",
+"file": "web/js/panels/history.js"
+},
+{
+"src": "(büyüklük)",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "(gösterilen {0})",
+"kind": "pattern",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Bulut",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Daha çok parsel varsa eşit aralıklı bir alt küme gösterilir.",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Değiştirme (ortak renk ölçeği)",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Ekran pikseli.",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "En çok nokta",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Görüntüleyicide tek renk ölçeği var: parçacıklar renkliyken sınırlar düz renge alınır. Yalnızca parçacıkları görmek için yukarıda Görünüm → Boş seçin.",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Hedef çap",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Henüz parçacık çıktısı yok — çözücüyü çalıştırın.",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Hız |U|",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Kapalı.",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Konumlar hücre merkezlerinden (yaklaşık): bu zamanda yalnızca \"coordinates\" dosyası var.",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Nokta boyutu",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Parsel",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Parsel başına parçacık",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Parçacık olan zamanlar: {0} (ilk t={1}, son t={2}).",
+"kind": "pattern",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Parçacık: {0}{1}  (t={2})",
+"kind": "pattern",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Parçacıklar",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Parçacıklar yüklenemedi:",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Parçacıklar · {0}",
+"kind": "pattern",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Parçacıkları göster",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Renk",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Sıcaklık T",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Sınır yüzeyleri",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Tip no",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Türbülans hızı",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Türbülans zamanı",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Yarı saydam, düz renk",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Yaş",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "d min–maks",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "d ort.",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "t={0} zamanında parçacık yok.{1}",
+"kind": "pattern",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "{0} aralığı",
+"kind": "pattern",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "|U| ort. / maks",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Çap d",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "Çap d ya da hız |U| ile renklendirme; \"Düz renk\" turuncu noktalar çizer ve sınır yüzeylerinin renklerini korur.",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "İlk kütle",
+"kind": "exact",
+"file": "web/js/panels/particles.js"
+},
+{
+"src": "0/pointDisplacement dosyasını aç",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "2B mesh: eksen {0} (mesh düzlemine dik) olmalı.",
+"kind": "pattern",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "6-DoF: cismin hareketi akış kuvvetlerinden (basınç + viskoz) hesaplanır; kütle, ağırlık merkezi ve atalet momenti sözlükte verilir. Mesh, cismin çevresindeki iç/dış mesafe arasında deforme olur.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Arayüzün iki tarafı aynı yüzeyi paylaşan ayrı yamalardır; dönen taraf hareket ederken değerler ağırlıklı olarak aktarılır. Çözücü logundaki \"AMI: Patch source sum(weights)\" satırları 1'e yakın olmalı.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Açı genliği (x y z eksenleri)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Açısal salınım",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Bindirmeli mesh sınırları (overset)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Bindirmeli mesh: hareket eden bileşen mesh'i (cellZone) arka plan mesh'inin üzerinde katı cisim olarak hareket eder; değerler her adımda iki mesh arasında aktarılır (zoneID alanı bileşenleri ayırır). Burada seçili bölgenin hareketini düzenleyebilirsiniz; diğer bölgelerin hareketi korunur.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Bu hareket türü form ile düzenlenmiyor; sözlüğü doğrudan düzenleyin.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Bölge bu sabit hızla ötelenir.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Bölge gösterilemedi: {0}",
+"kind": "pattern",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Bölge merkezi",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Devir hızı",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Doğrusal salınım",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Dönme (sabit devir)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Dönme ekseni",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Dönme merkezi",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Frekans",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Genlik vektörü",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Hareket",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Hareket bilgisi alınamadı: {0}",
+"kind": "pattern",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Hareket eden bölge",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Hareket eden bölgeyi ve dönme eksenini 3B görünümde göster",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Hareket fonksiyonu",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Hareket kaydedildi: constant/dynamicMeshDict",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Hareketi verilen yamalar (0/pointDisplacement)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Hareketli mesh (dinamik mesh)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Her eksen etrafındaki en büyük dönme açısı [derece]: açı = genlik·sin(2π·f·t). 2B mesh'te yalnız mesh düzlemine dik bileşeni kullanın.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Hız vektörü",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Kararlı (steady) bir çözücü seçili: mesh hareketi yalnızca geçici çözücülerle çalışır (ör. pimpleFoam). Önce Çözücü bölümünden geçici bir çözücüye geçin.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Katı cisim hareketi",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Katı cisim hareketi (bir hücre bölgesi ya da tüm mesh)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Katı cisim hareketinde seçilen hücre bölgesinin bütün noktaları birlikte hareket eder (mesh deforme olmaz). Dönen bölge ile sabit kısım arasında kayan arayüz (cyclicAMI) gerekir; tüm mesh hareket ediyorsa gerekmez.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Kayan arayüzler (cyclicAMI)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Mesh deformasyonu (sınır hareketi verilir)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Mesh deformasyonu: sınır noktalarının hareketi 0/pointDisplacement dosyasında verilir, iç noktalar hareket çözücüsüyle (motionSolver) yeniden dağıtılır; topoloji değişmez. Büyük hareketlerde hücreler bozulabilir — o durumda bindirmeli (overset) mesh ya da katı cisim + kayan arayüz kullanın.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Mesh hareketi kapatıldı (dynamicFvMesh staticFvMesh)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Mesh'te cellZone yok: Bölgeler & İşlemler panelinden oluşturun (ör. silindir/halka seçimi → cellZone).",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Mesh'te kayan arayüz (cyclicAMI) yok: bir cellZone tek başına döndürülürse komşu sabit hücrelerle arasındaki yüzler bozulur. Dönen bölgeyi sabit kısımdan ayıran bir AMI arayüzü gerekir (ör. snappyHexMesh/blockMesh ile iki ayrı bölge + cyclicAMI yamaları). Hazır örnek: Yeni vaka → Hazır başlangıç vakaları → Karıştırıcı.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Negatif değer ters yönde döndürür.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Okunamadı",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Sabit hızla öteleme",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Sağ el kuralı: başparmak eksen yönünde, dönüş parmaklar yönünde.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Seçili hücre bölgesinin ağırlık merkezi",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Sözlüğü aç",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Tüm mesh",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Uyarlamalı mesh inceltme",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Yayılım (diffusivity)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Yer değiştirme = genlik·sin(2π·f·t).",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Yok (statik mesh)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "cellZone listesi mesh'ten okunur. Yeni bölge: Bölgeler & İşlemler paneli (silindir/halka seçimi → cellZone).",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "constant/dynamicMeshDict ayrıştırılamadı: {0}",
+"kind": "pattern",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "dönme merkezi",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "inverseDistance: hareket eden yamaya yakın hücreler onunla birlikte taşınır, deformasyonu uzaktaki hücreler üstlenir.",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "motion-sec",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "{0} (hareketli)",
+"kind": "pattern",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "{0} ({1} hücre)",
+"kind": "pattern",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "{0} dinamik mesh desteklemiyor olabilir; constant/dynamicMeshDict yok sayılır. Sıkıştırılamaz akış için pimpleFoam kullanın.",
+"kind": "pattern",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Çoklu katı cisim hareketi",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "↔ {0} · {1} yüz",
+"kind": "pattern",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "'{0}': değer gerekli",
+"kind": "pattern",
+"file": "web/js/panels/physics_mphys.js"
+},
+{
+"src": "Bu çözücünün genel şablonu yok: ana parametreler aşağıda; diğer her şey (şemalar, çözücü ayarları, türbülans)",
+"kind": "exact",
+"file": "web/js/panels/physics_mphys.js"
+},
+{
+"src": "Düzenlenebilir parametre bulunamadı.",
+"kind": "exact",
+"file": "web/js/panels/physics_mphys.js"
+},
+{
+"src": "Faz değişimi (buharlaşma / yoğuşma)",
+"kind": "exact",
+"file": "web/js/panels/physics_mphys.js"
+},
+{
+"src": "Kavitasyon",
+"kind": "exact",
+"file": "web/js/panels/physics_mphys.js"
+},
+{
+"src": "Lagrangian parçacık",
+"kind": "exact",
+"file": "web/js/panels/physics_mphys.js"
+},
+{
+"src": "Yanma / reaksiyonlu akış",
+"kind": "exact",
+"file": "web/js/panels/physics_mphys.js"
+},
+{
+"src": "{0} dosyasını düzenle",
+"kind": "pattern",
+"file": "web/js/panels/physics_mphys.js"
+},
+{
+"src": "{0} vakası.",
+"kind": "pattern",
+"file": "web/js/panels/physics_mphys.js"
+},
+{
+"src": "Çoklu fizik ayarları okunamadı: {0}",
+"kind": "pattern",
+"file": "web/js/panels/physics_mphys.js"
+},
+{
+"src": "Şemalar / Çözüm panellerinden ve Dosyalar'dan düzenlenir. Değişiklikten önce dosyanın yedeği alınır.",
+"kind": "exact",
+"file": "web/js/panels/physics_mphys.js"
+},
+{
+"src": "Seçili sinyalin genlik spektrumu, baskın frekans ve Strouhal sayısı",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "\"{0}\" profili silinsin mi? (Uzak dosyalar ve iş kayıtları silinmez.)",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "+ Yeni profil",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": ", boş {0} GB",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "1: seri çalıştırma. 1'den büyükse decomposePar → mpirun → reconstructPar.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Anahtar dosyası",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Ayrıntı",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Bağlantı",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Bağlantı kuruldu ama eksikler var",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Bağlantı profili",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Bağlantı tamam ({0} s)",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Bağlantı zaman aşımı [s]",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Bağlantıyı sına",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Bağlanılıyor…",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Bağlanır, OpenFOAM ortamını yükler, sürümü ve araçları denetler",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Betiği göster",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Bu vaka için uzak iş yok.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Bölüm (partition)",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Durumu yenile",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Düğüm sayısı",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Ek satırlar",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Gönder",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Her satır bir #PBS yönergesi olur (\"#\" ile başlamıyorsa \"#PBS \" eklenir).",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Her satır bir #SBATCH yönergesi olur (\"#\" ile başlamıyorsa \"#SBATCH \" eklenir).",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Her uzak komuttan ve çalıştırma betiğinden önce çalışır (module load, export …). Kendi makinenizde çalışacak kabuk komutlarıdır.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Hesap / proje",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Kapalıysa mesh uzak makinede vakanın sözlükleriyle üretilir (blockMesh / snappyHexMesh) ve sonuçlarla birlikte indirilir.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Kaydı listeden kaldır (uzak dosyalar silinmez)",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Kayıt listeden kaldırılsın mı? Uzak klasör ({0}) silinmez.",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Kuyruk",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Listeyi yenile",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Mesh uzakta üretilecek: {0}",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Mesh'i yükle",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "PBS seçenekleri",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Port",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Profil adı",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Profil kaydedildi: {0}",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Profilde kaydedilmemiş değişiklikler var; göndermeden önce kaydedilir.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Profili sil",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Residual (uzak)",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "SLURM seçenekleri",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "SS:DD:ss (ör. 02:00:00)",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "SSH ile bağlanılacak makine. Anahtarla parolasız giriş (ya da ssh-agent) kurulmuş olmalı.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Son adımın logu",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Sonuçlar indirildi.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Sonuçlar paneline git",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Sonuçları indir",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Süre sınırı",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Tüm zamanlar",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak iş başlatıldı",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak iş bitti: sonuçları indirebilirsiniz",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak iş iptal edildi",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak iş sona erdi: {0}",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak iş {0} iptal edilsin mi? ({1})",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak işler",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak klasör",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak klasör: çalışma klasörü/ad. Aynı ad yeniden gönderilirse eski içerik silinir (yalnızca myFoam'ın açtığı klasörlerde).",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak makinede OpenFOAM ortamını yükleyen dosya. Kümelerde genellikle ön komutlardaki \"module load openfoam\" yeterlidir; o zaman boş bırakın.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak tarafta tek bir kabuk komutu çalıştıran komut öneki; \"ssh sunucu KOMUT\" gibi davranmalı. Boşsa yukarıdaki ayarlarla ssh kullanılır. Deneme için: wsl.exe -d Ubuntu-24.04 -e bash -c",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak vaka adı",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak çalışma klasörü",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Uzak çalıştırma başlatılamadı: {0}",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Vaka dosyalarını yükler ve işi başlatır (sonuçlar, loglar ve processor* yüklenmez)",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Vakada mesh yok ve mesh üretecek sözlük de yok (blockMeshDict / snappyHexMeshDict).",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Vakalar bu klasörün altında kendi adlarıyla açılır. / ya da ~/ ile başlamalı, boşluk içermemeli.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Vakayı SSH ile uzak bir Linux makinesinde ya da kümede (SLURM / PBS) çalıştırır: dosyalar yüklenir, iş başlatılır, ilerleme buradan izlenir ve sonuçlar bu vakaya indirilir. İndirilen sonuçlar Sonuçlar ve Grafikler panellerinde yerel sonuçlar gibi açılır. Yalnızca anahtarla giriş desteklenir: myFoam parola saklamaz, özel anahtarı okumaz; yalnızca anahtar dosyasının yolunu ssh'ye verir.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Windows OpenSSH istemcisi (ssh.exe) bulunamadı. Ayarlar → Sistem → İsteğe bağlı özellikler → OpenSSH İstemcisi ile ekleyin ya da profilde özel bağlantı komutu kullanın.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Yalnızca son zaman",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Yeni sunucu anahtarını kabul et",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Yok: doğrudan çalıştır (nohup)",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Yükle ve başlat",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Zamanlayıcı",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "adım: {0}",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "başarısız",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "boş: kaynak gösterilmez (module load kullanılıyorsa)",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "boş: ssh (BatchMode, port, anahtar)",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "boş: ssh varsayılanı (~/.ssh/id_*)",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "boş: zamanlayıcı seçer",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "constant/polyMesh (uzakta üretildiyse ya da yerelde yoksa gerekir).",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "doğrudan",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "gönderildi",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "iptal edildi",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "kullanıcı@sunucu",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "postProcessing ve loglar da indirilir; processor* klasörleri indirilmez. Aynı adlı yerel dosyaların üzerine yazılır (eski çözücü logları log.X.1 olarak saklanır).",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "uzak klasör yok",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "yeniden gönderildi",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "yerel mesh yok",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "zamanlayıcı: {0}",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "{0} (yazılabilir{1})",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "{0} (yazılamıyor)",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "{np} işlemci sayısıyla değiştirilir. Örnekler: mpirun -np {np} · srun -n {np} · mpirun --oversubscribe -np {np}",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Çalıştırma günlüğü",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Çekirdek",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Çözücüler",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Ön komutlar",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Önce yukarıda bir bağlantı profili oluşturup kaydedin.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Özel anahtar dosyasının yolu (ör. C:\\Users\\ad\\.ssh\\id_ed25519). myFoam dosyayı okumaz; yolu ssh -i ile verir. Parola korumalı anahtarlar için ssh-agent kullanın.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Özel bağlantı komutu",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "çalışıyor",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "ör. --mem=8G",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "ör. -l mem=8gb",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "ör. hpc-merkez",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "ör. module load openmpi openfoam/v2606",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "özel komut",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "İlk bağlantıda sunucunun anahtarı known_hosts'a eklenir (StrictHostKeyChecking=accept-new). Değişmiş bir anahtar yine reddedilir.",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "İndirme başarısız: {0}",
+"kind": "pattern",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "İptal et",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "İşlemci sayısı",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "\"{0}\" silinsin mi?",
+"kind": "pattern",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "3B görünüm boş: önce Sonuçlar veya Mesh panelinde bir şey gösterin",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Açılır pencere engellendi: raporu \"İndir\" ile kaydedin",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Başlık",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Başlık, notlar ve biçim",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Bu vakada şu an bir iş çalışıyor: rapor o anki durumu gösterir.",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "En az bir bölüm seçin",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Fiziksel özellikler",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Geometri ve mesh",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Geçerli 3B görünümü ekle",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Grafikler hazırlanıyor …",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Görüntü açıklaması (isteğe bağlı)",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Görüntüler",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Görüntüyü sil",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Görünüm eklendi",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Görünüm, 3B pencerede şu an görünen her şeyi (renk ölçeği dahil) yakalar. İpucu: Sonuçlar panelinde alanı/kesiti ayarlayın, sonra bu panele dönüp ekleyin ya da oradaki \"Görünümü rapora ekle\" düğmesini kullanın.",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Hazır ({0} s): {1}",
+"kind": "pattern",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Hazırlayan",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Henüz görüntü yok. Sonuçlar panelinde görünümü ayarlayıp buradan ekleyin; Cp dağılımı ve spektrum grafikleri \"Rapora ekle\" ile gelir.",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Henüz rapor yok.",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Her alan ve yama için sınır koşulu tipi ve değeri (tablo)",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Hücre / yüz / nokta sayıları, sınır kutusu, yamalar, checkMesh kalitesi ve y+",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Kaydedilmiş 3B görünümler ve grafikler (aşağıdaki listeden seçilenler)",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Mühendislik özeti: debi dengesi, basınç düşüşü, kuvvetler, alan istatistikleri. Çok bölgeli (CHT) vakada bölge sıcaklıkları.",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Notlar",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Oluşturulan raporlar",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Rapor dili",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Rapor içeriği",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+},
+{
+"src": "Rapor metni arayüz dilini izler: Türkçe arayüzde Türkçe, diğer dillerde İngilizce.",
+"kind": "exact",
+"file": "web/js/panels/report.js"
+}
+]

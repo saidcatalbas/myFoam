@@ -59,9 +59,12 @@ import devtools as DV  # noqa: E402
 import coded as CD  # noqa: E402
 import meshdiag as MD  # noqa: E402
 import setupswitch as SW  # noqa: E402
+import snapshots as SNAP  # noqa: E402  (Geçmiş: automatic set-up snapshot before risky operations)
+import peercheck  # noqa: E402
+import privacy  # noqa: E402
 
 WEB = os.path.normpath(os.path.join(HERE, "..", "web"))
-VERSION = "1.7.0"
+VERSION = "1.8.0"
 
 INFO_FIELDS = {"cellLevel", "pointLevel", "nSurfaceLayers", "thickness", "thicknessFraction", "layerThickness", "cellZone",
                "processorID", "cellDist", "nonOrthoAngle", "skewness", "cellVolume", "cellAspectRatio", "faceWeight", "cellShapes",
@@ -268,7 +271,10 @@ def api_case_create(q, body):
     mode = body.get("mode", "template")
     path = CS.unique_path(root, name)
     if mode == "tutorial":
-        src = os.path.join(FE.tutorials, body["tutorial"])
+        try:
+            src = CS.safe_join(FE.tutorials, body["tutorial"])   # never a folder outside the tutorials
+        except PermissionError:
+            raise ApiError(400, "Geçersiz tutorial yolu")
         if not os.path.isdir(src):
             raise ApiError(404, "Tutorial bulunamadı")
         CS.copy_tree(src, path)
@@ -599,6 +605,7 @@ def _patches(c):
 @route("POST", "/api/template/case")
 def api_template_case(q, body):
     c = need_case(body)
+    SNAP.auto(c, "Şablon yenileme öncesi")
     for rel in ("system/controlDict", "system/fvSchemes", "system/fvSolution", "constant/turbulenceProperties",
                 "constant/transportProperties", "constant/thermophysicalProperties"):
         if os.path.exists(os.path.join(c, rel)):
@@ -622,6 +629,7 @@ def api_template_solver(q, body):
     c = need_case(body)
     solver = body["solver"]
     old_app = DG.case_app(c)
+    SNAP.auto(c, f"Çözücü/model değişikliği öncesi ({old_app or '?'} → {solver})")
     if CH.is_cht_app(solver) or CH.is_cht_app(old_app) or CH.is_multi_region(c):
         return _cht_template_solver(c, body, solver, old_app, need_region(c, body))
     sim = body.get("simType", "RAS")
@@ -912,6 +920,7 @@ def api_template_dict(q, body):
     c = need_case(body)
     kind = body["kind"]
     P = body.get("params", {})
+    SNAP.auto(c, f"Şablondan sözlük yazma öncesi ({kind})")
     if kind == "blockMeshBox":
         content = T.block_mesh_box(P["min"], P["max"], P["cells"], P.get("patches"), P.get("grading", (1, 1, 1)))
         rel, obj = "system/blockMeshDict", "blockMeshDict"
@@ -2297,6 +2306,7 @@ def api_cht_regions(q, body):
     app = DG.case_app(c)
     if not CH.is_cht_app(app):
         raise ApiError(400, "Bu vaka bir CHT çözücüsü kullanmıyor (chtMultiRegionSimpleFoam / chtMultiRegionFoam).")
+    SNAP.auto(c, "Bölge listesi değişikliği öncesi (CHT)")
     try:
         written = CH.update_regions(c, app, body.get("regions") or [], body.get("rest"), backup=lambda rel: CS.backup(c, rel))
     except CH.ChtError as e:
@@ -2538,8 +2548,13 @@ def _write_zones(path, kind, zones):
 @route("POST", "/api/zones/op")
 def api_zones_op(q, body):
     c = need_case(body)
-    mesh = _mesh_or_404(c)
     op, kind, name = body.get("op"), body.get("kind"), body.get("name")
+    if not isinstance(name, str) or not re.match(r"^[A-Za-z0-9_][\w.\-]*$", name):
+        # set/zone names become file names and dictionary words: no paths, no quotes, no spaces
+        raise ApiError(400, f"Geçersiz ad: {name!r}")
+    if body.get("newName") and op != "rename" and not re.match(r"^[A-Za-z0-9_][\w.\-]*$", str(body["newName"])):
+        raise ApiError(400, f"Geçersiz yeni ad: {body['newName']!r}")
+    mesh = _mesh_or_404(c)
     if kind == "sets":
         p = os.path.join(mesh.dir, "sets", name)
         if op == "delete":
@@ -2945,7 +2960,11 @@ def _fn_dev_post_build(case, spec, out):
 
 def _fn_coded_cleanup(case, spec, out):
     for rel in spec.get("files") or []:
-        p = os.path.join(case, rel)
+        try:
+            p = CS.safe_join(case, rel)   # only files inside the case
+        except PermissionError:
+            out(f"[myFoam] atlandı (vaka dışında): {rel}")
+            continue
         if os.path.isfile(p):
             os.remove(p)
             out(f"[myFoam] silindi: {rel}")
@@ -3079,7 +3098,11 @@ def make_zip(case, what):
                 p = os.path.join(root, f)
                 if os.path.islink(p):   # never pack what a link points to (could be outside the case)
                     continue
-                z.write(p, os.path.join(os.path.basename(case), os.path.relpath(p, case)))
+                arc = os.path.join(os.path.basename(case), os.path.relpath(p, case))
+                if re.match(r"^[-+]?\d", top) or "polyMesh" in rel_root:
+                    z.write(p, arc)   # fields and mesh: no personal data, may be large
+                else:                 # logs, dictionaries, scripts: home folder and computer name removed
+                    privacy.zip_write(z, p, arc)
     return tmp.name
 
 
@@ -3093,6 +3116,21 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, fmt, *args):
         pass
+
+    def end_headers(self):
+        # no framing by other sites (clickjacking); no MIME sniffing
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        self.send_header("Content-Security-Policy", "frame-ancestors 'self'")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        super().end_headers()
+
+    def _peer_allowed(self):
+        """Once per connection: only processes of the server's own OS user may talk to it (peercheck.py)."""
+        ok = getattr(self, "_peer_ok", None)
+        if ok is None:
+            ok, why = peercheck.check(self.client_address, self.server.server_address[1])
+            self._peer_ok, self._peer_why = ok, why
+        return ok
 
     def _send(self, status, body, ctype="application/json; charset=utf-8", extra=None):
         if isinstance(body, str):
@@ -3175,6 +3213,11 @@ class Handler(BaseHTTPRequestHandler):
         url = urllib.parse.urlsplit(self.path)
         q = {k: v[-1] for k, v in urllib.parse.parse_qs(url.query, keep_blank_values=True).items()}
         path = url.path
+        if not self._peer_allowed():
+            # another OS user on this computer: the API runs programs with OUR rights
+            self._drain()
+            self.close_connection = True
+            return self._json(403, {"error": f"Bu myFoam sunucusu bu bilgisayardaki başka bir kullanıcıya ait ({self._peer_why})"})
         if path.startswith("/api/") and not self._local_request(method):
             # the API can run solvers and compile code: only the local UI may call it (blocks DNS rebinding / CSRF)
             self._drain()
@@ -3224,7 +3267,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("", "/"):
             path = "/index.html"
         p = os.path.normpath(os.path.join(WEB, urllib.parse.unquote(path).lstrip("/")))
-        if not p.startswith(WEB) or not os.path.isfile(p):
+        if not p.startswith(WEB + os.sep) or not os.path.isfile(p):
             return self._send(404, "not found", "text/plain")
         ctype = mimetypes.guess_type(p)[0] or "application/octet-stream"
         if p.endswith(".js"):
@@ -3316,6 +3359,8 @@ def _fn_clean_info_fields(case, spec, out):
     out("Silindi: " + ", ".join(removed) if removed else "Eski mesh bilgi alanı yok")
 
 def _fn_restore0(case, spec, out):
+    if os.path.isdir(os.path.join(case, "0")):
+        SNAP.auto(case, "0.orig → 0 kopyalama öncesi")
     CS.restore0(case)
     out("0.orig → 0 kopyalandı")
 
@@ -3415,12 +3460,55 @@ def _fn_copy_patch_bcs(case, spec, out):
 JM.register_fn("copyPatchBCs", _fn_copy_patch_bcs)
 
 
+# ---------------------------------------------------------------------------
+# Extensions: every server/ext_*.py module has register(A), where A is this module (A.route, A.need_case,
+# A.JM, A.FE, A.CACHE …). A module that fails to load is reported and skipped; it never stops the server.
+# ---------------------------------------------------------------------------
+EXT_ERRORS = {}
+
+
+def _load_extensions():
+    import importlib
+    me = sys.modules[__name__]
+    here = os.path.dirname(os.path.abspath(__file__))
+    for path in sorted(glob.glob(os.path.join(here, "ext_*.py"))):
+        name = os.path.splitext(os.path.basename(path))[0]
+        try:
+            mod = importlib.import_module(name)
+            reg = getattr(mod, "register", None)
+            if callable(reg):
+                reg(me)
+        except Exception:  # noqa
+            EXT_ERRORS[name] = traceback.format_exc()
+            print(f"[eklenti] {name} yüklenemedi:\n{EXT_ERRORS[name]}", file=sys.stderr, flush=True)
+
+
+@route("GET", "/api/ext")
+def api_ext(q, body):
+    here = os.path.dirname(os.path.abspath(__file__))
+    names = sorted(os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(here, "ext_*.py")))
+    return {"loaded": [n for n in names if n not in EXT_ERRORS], "errors": EXT_ERRORS}
+
+
+_load_extensions()
+
+# Docker / Podman image (Dockerfile): inside a container the server has to listen on 0.0.0.0 so that a published
+# port reaches it (docker run -p 127.0.0.1:8642:8642 …). Allowed ONLY with MYFOAM_CONTAINER=1 AND a container
+# marker file; the Host/Origin/CSRF checks of Handler stay as they are (the browser still uses localhost:<port>).
+CONTAINER_MARKERS = ("/.dockerenv", "/run/.containerenv")
+
+
+def container_bind_allowed(host):
+    return (host == "0.0.0.0" and os.environ.get("MYFOAM_CONTAINER") == "1"
+            and any(os.path.exists(p) for p in CONTAINER_MARKERS))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8642)
     ap.add_argument("--host", default="127.0.0.1")
     args = ap.parse_args()
-    if args.host not in ("127.0.0.1", "localhost", "::1"):
+    if args.host not in ("127.0.0.1", "localhost", "::1") and not container_bind_allowed(args.host):
         # the API runs programs and writes files with the user's rights and has no authentication:
         # never expose it to the network
         sys.exit(f"myFoam yalnızca bu bilgisayardan (127.0.0.1) dinler; --host {args.host} reddedildi.")

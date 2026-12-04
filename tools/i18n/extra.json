@@ -71,5 +71,12 @@
  "maks (x y z)": "max (x y z)",
  "· ısı kaynağı {0} W": "· heat source {0} W",
  "{0} yama · alanlar: {1}": "{0} patches · fields: {1}",
- "türbülans": "turbulence"
+ "türbülans": "turbulence",
+ "C. H. K. Williamson (1996), \"Vortex dynamics in the cylinder wake\", Annu. Rev. Fluid Mech. 28:477–539; paralel çözülme eğrisi St = −3.3265/Re + 0.1816 + 1.6·10⁻⁴·Re (Williamson 1988, Phys. Fluids 31:2742) → Re = 100 için St ≈ 0.164; deney aralığı 0.164–0.166.": "C. H. K. Williamson (1996), \"Vortex dynamics in the cylinder wake\", Annu. Rev. Fluid Mech. 28:477–539; parallel-shedding fit St = −3.3265/Re + 0.1816 + 1.6·10⁻⁴·Re (Williamson 1988, Phys. Fluids 31:2742) → St ≈ 0.164 at Re = 100; experimental range 0.164–0.166.",
+ "UYARI": "WARN",
+ "KALDI": "FAIL",
+ "dev/dk": "rpm",
+ "tur": "rev",
+ "hata": "error",
+ "Ghia vd. (1982)": "Ghia et al. (1982)"
 }

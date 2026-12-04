@@ -1,0 +1,1022 @@
+[
+{
+"src": ": bilinmeyen malzeme '",
+"kind": "exact",
+"file": "server/cht.py"
+},
+{
+"src": ": ışınım alanı eksik ya da eksik koşullu:",
+"kind": "exact",
+"file": "server/cht.py"
+},
+{
+"src": "Coupled",
+"kind": "exact",
+"file": "server/cht.py"
+},
+{
+"src": "Fizik paneline git",
+"kind": "exact",
+"file": "server/cht.py"
+},
+{
+"src": "Tnbr",
+"kind": "exact",
+"file": "server/cht.py"
+},
+{
+"src": "dosyasını her sınırda ışınım koşuluyla ister.",
+"kind": "exact",
+"file": "server/cht.py"
+},
+{
+"src": "{0} ışınım modeli {1}/{2}/{3} dosyasını her sınırda ışınım koşuluyla ister.",
+"kind": "pattern",
+"file": "server/cht.py"
+},
+{
+"src": "{0}: bilinmeyen malzeme '{1}'",
+"kind": "pattern",
+"file": "server/cht.py"
+},
+{
+"src": "{0}: ışınım alanı eksik ya da eksik koşullu: {1}",
+"kind": "pattern",
+"file": "server/cht.py"
+},
+{
+"src": "ışınım modeli",
+"kind": "exact",
+"file": "server/cht.py"
+},
+{
+"src": "/T yok",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": ": Sp terimi (sıcaklığa bağlı kaynak) dengeye katılmadı",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": ": hacme göre (specific) kaynak, seçili hücreler için hesaplanamadı",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": ": thermophysicalProperties okunamadı",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": ": ısıl iletkenlik okunamadı (desteklenmeyen taşınım modeli), bu bölgenin akıları eksik",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Bölge mesh'i yok (bölgelere ayrılmamış)",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Qboundary",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Qfrom",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Qrad",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Qto",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Tbulk",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Tmax",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Tmean",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Tmin",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Tref",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Wrad",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "için sıcaklık alanı yok",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "t={0} için sıcaklık alanı yok",
+"kind": "pattern",
+"file": "server/cht_balance.py"
+},
+{
+"src": "termodinamiği için Cp sabit kabul edildi",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "{0}/{1}/T yok",
+"kind": "pattern",
+"file": "server/cht_balance.py"
+},
+{
+"src": "{0}/{1}: Sp terimi (sıcaklığa bağlı kaynak) dengeye katılmadı",
+"kind": "pattern",
+"file": "server/cht_balance.py"
+},
+{
+"src": "{0}/{1}: hacme göre (specific) kaynak, seçili hücreler için hesaplanamadı",
+"kind": "pattern",
+"file": "server/cht_balance.py"
+},
+{
+"src": "{0}: thermophysicalProperties okunamadı",
+"kind": "pattern",
+"file": "server/cht_balance.py"
+},
+{
+"src": "{0}: {1} termodinamiği için Cp sabit kabul edildi",
+"kind": "pattern",
+"file": "server/cht_balance.py"
+},
+{
+"src": "{0}: ısıl iletkenlik okunamadı (desteklenmeyen taşınım modeli), bu bölgenin akıları eksik",
+"kind": "pattern",
+"file": "server/cht_balance.py"
+},
+{
+"src": "/qr (silindi)",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": ": bölge mesh'i yok (önce bölgelere ayırın)",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": ": yayıcılık 0 ile 1 arasında olmalı",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": ": yayıcılık sayı olmalı",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Alüminyum, eloksallı",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Alüminyum, parlak",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Bakır, oksitli",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Bakır, parlak",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Bilinmeyen ışınım modeli:",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Bilinmeyen ışınım modeli: {0}",
+"kind": "pattern",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Isı geçirmeyen (zeroGradient) duvarlar:",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Kara cisim",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Mat siyah boya",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "P1 modeli soğurucu bir ortam ister: soğurma katsayısı > 0 olmalı (saydam hava için fvDOM kullanın)",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "P1 optik olarak kalın (soğurucu) ortamlar içindir. Hava gibi saydam akışkanlarda ve yüksek yayıcılıklı ısıtılan yüzeylerde fiziksel olmayan sonuç verebilir: fvDOM kullanın ve çözümden sonra enerji dengesini kontrol edin.",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Plastik",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Radiation",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Sayısal ışınım ayarı geçersiz",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Soğurma katsayısı ≥ 0, nPhi/nTheta ≥ 1 olmalı",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "yok: ışınım ayarını yeniden uygulayın",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "{0}/{1}/qr (silindi)",
+"kind": "pattern",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "{0}/{1}/{2} (silindi)",
+"kind": "pattern",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "{0}/{1}/{2} yok: ışınım ayarını yeniden uygulayın",
+"kind": "pattern",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "{0}: bölge mesh'i yok (önce bölgelere ayırın)",
+"kind": "pattern",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "{0}: yayıcılık 0 ile 1 arasında olmalı",
+"kind": "pattern",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "{0}: yayıcılık sayı olmalı",
+"kind": "pattern",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "— bu duvarlara düşen ışınım ısısı modelden çıkar (enerji dengesinde 'ışınım' kaybı olarak görünür).",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Iraksama belirtisi",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Bu vaka çok bölgeli (CHT) değil",
+"kind": "exact",
+"file": "server/ext_cht.py"
+},
+{
+"src": "Isı akısı için bir sonuç zamanı gerekli",
+"kind": "exact",
+"file": "server/ext_cht.py"
+},
+{
+"src": "L pozitif olmalı",
+"kind": "exact",
+"file": "server/ext_cht.py"
+},
+{
+"src": "Sonuç zamanı yok",
+"kind": "exact",
+"file": "server/ext_cht.py"
+},
+{
+"src": "için bölge sıcaklık alanı yok",
+"kind": "exact",
+"file": "server/ext_cht.py"
+},
+{
+"src": "region gerekli",
+"kind": "exact",
+"file": "server/ext_cht.py"
+},
+{
+"src": "sayı olmalı",
+"kind": "exact",
+"file": "server/ext_cht.py"
+},
+{
+"src": "t={0} için bölge sıcaklık alanı yok",
+"kind": "pattern",
+"file": "server/ext_cht.py"
+},
+{
+"src": "{0} sayı olmalı",
+"kind": "pattern",
+"file": "server/ext_cht.py"
+},
+{
+"src": "Beklenmeyen simge '",
+"kind": "exact",
+"file": "server/foamdict.py"
+},
+{
+"src": "Beklenmeyen simge '{0}'",
+"kind": "pattern",
+"file": "server/foamdict.py"
+},
+{
+"src": "Barotropik model (thermodynamicProperties)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Fazlar (phaseProperties)",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Algoritma ({0})",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "' verildi",
+"kind": "exact",
+"file": "server/starters_motion.py"
+},
+{
+"src": "indirme adresi",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "Analitik: 6η(1−η)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "C_L spektrumu",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "genlik (normalize)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "max |T − T_analitik| / (T₁ − T₂)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "max |u − u_analitik| / u_max",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "|T_ara − T_analitik| / (T₁ − T₂)",
+"kind": "exact",
+"file": "server/validation.py"
+},
+{
+"src": "%{0} fark: çözüm yakınsamamış olabilir",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "; k_akışkan(Tref) = {0} W/m·K",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Akışla taşınan",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Akışla taşınan ısı ṁ·cp·(T − Tref) ile hesaplanır (Tref = {0} K). Bölge başına artık: kaynak + sınırlardan giren − akışla çıkan; yakınsamış çözümde ≈ 0.",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Akışla çıkan [W]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Arayüz",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Arayüzden geçen ısı iki taraftan ayrı ayrı hesaplanır ve eşit olmalıdır; büyük fark, bölgeler arası bağlantının henüz yakınsamadığını gösterir. Yön: katıdan akışkana.",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Arayüzlerden geçen ısı",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Artık [W]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Bu zamanda bölgeler arasında ya da sınırlardan anlamlı bir ısı geçişi yok.",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Bölge sıcaklıkları",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Büyük fark: çözüm yakınsamamış ya da kurulumda bir sorun var (sınır koşulları, ışınım, ısı kaynakları). Sonuçlara güvenmeden önce nedenini bulun.",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Dengede (fark %{0})",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Duvar ve arayüz ısı akısı, ısı taşınım katsayısı (h) ve Nusselt sayısı",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Dış sınır",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "En sıcak katı: {0}, T maks = {1} K ({2} °C), konum ({3})",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "En sıcak nokta",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Enerji dengesi (t = {0})",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Fark [%]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Fark [W]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Giren taraf [W]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Giren ve çıkan ısı arasında fark var. Çözüm henüz yakınsamamış olabilir: daha fazla iterasyon çalıştırın ve artıkların düştüğünü kontrol edin.",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Giren ve çıkan ısı birbirini tutuyor: çözüm enerji açısından tutarlı.",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Giren ısı [W]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Her bölge için <zaman>/<bölge>/qWall alanını yazar ve yüzeyleri duvar ısı akısıyla renklendirir",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Isı akısına göre renklendir",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Isı akışı yok",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Isı dengesi ve bölge sıcaklıkları",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Isı kaynağı",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Isı kaynağı [W]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Işınım [W]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Kalem",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Kalemler (+ sisteme giren, − çıkan)",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Karakteristik uzunluk L",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Kaynak [W]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Nu = h·L / k_akışkan. Boş bırakılırsa giriş kesitinin hidrolik çapı (4·Alan / Çevre) kullanılır. Kanal ya da boru için hidrolik çap, düz levha için akış yönündeki uzunluk, silindir için çap uygundur.",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Ortalama sıcaklık hücre hacmiyle ağırlıklıdır. \"En sıcak nokta\" düğmesi 3B görünümde en sıcak hücreyi işaretler.",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Q ve q: pozitif = ısı o bölgeye giriyor, negatif = bölgeden çıkıyor. q maks, mutlak değerce en büyük yerel ısı akısıdır (işaretiyle). h ve Nu akışkan tarafında, yalnızca taşınımla geçen ısıdan (ışınım hariç) hesaplanır; ısı geçirmeyen duvarlarda boştur.",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Referans sıcaklık Tref",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Seçili zaman için ısı dengesini yeniden hesaplar",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Sınırlardan giren [W]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Tw maks [K]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Tw ort. [K]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Yer",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Zamana bağlı çözüm: fark, bölgelerde depolanan ısıyı da içerir (önceki zaman olmadığından depolama hesaplanamadı).",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Zamana bağlı çözüm: fark, bölgelerde depolanan ısıyı da içerir. {0} → {1} arasındaki depolama ≈ {2} W.",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "akışkanın hacim ortalaması (giriş yok)",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "alanın en küçük boyutu (giriş bulunamadı)",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "arayüz",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "arayüz → {0}",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "en sıcak nokta: {0} {1} K",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "giriş kesitinin hidrolik çapı ({0})",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "giriş/çıkış",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "girişteki akışkanın kütle ağırlıklı sıcaklığı",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "h = q / (Tw − Tref). Boş bırakılırsa girişteki akışkanın kütle ağırlıklı (bulk) sıcaklığı kullanılır. Bir ortam sıcaklığına göre h istiyorsanız o değeri girin.",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "kullanıcı değeri",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "q maks [W/m²]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "q ort. [W/m²]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "qWall [W/m²] yazıldı: pozitif değer, ısının katıdan çıkıp akışkana girdiği yerdir. Arayüzün iki yüzü aynı değeri gösterir.",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "varsayılan",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "{0} (otomatik)",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "{0}: üretilen {1} W, yüzeylerinden çıkan {2} W (fark %{3})",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Çıkan taraf [W]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Çıkan ısı [W]",
+"kind": "exact",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "ışınım {0} W",
+"kind": "pattern",
+"file": "web/js/panels/cht_results.js"
+},
+{
+"src": "Mesh kalitesi (meshQualityControls)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min tet kalitesi",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Fazlar: {0}",
+"kind": "pattern",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "{0} · algoritma {1} · {2}",
+"kind": "pattern",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "6 serbestlik dereceli cisim (6-DoF)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Bindirmeli mesh (overset)",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Bindirmeli mesh (overset) + mesh deformasyonu",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "genlik {0}",
+"kind": "pattern",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "ω = {0} rad/s, periyot {1}",
+"kind": "pattern",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "Spektrum (FFT)",
+"kind": "exact",
+"file": "web/js/panels/plots.js"
+},
+{
+"src": "({0} dosya)",
+"kind": "pattern",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "3B'de 4·nPhi·nTheta ışın yönü çözülür: 2×2 = 16 yön hızlıdır; daha fazla yön daha doğru ama daha yavaştır.",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Akışkanın ışınımı soğurma katsayısı. Kuru hava pratikte saydamdır (0). P1 için 0'dan büyük olmalı (ör. 0.5).",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Bölgelere ayrılmış akışkan bölge yok.",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Isıl ışınım",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Isıl ışınım, sıcak yüzeylerin birbirine ve çevreye ışıma yoluyla ısı vermesidir. Doğal taşınımın zayıf olduğu ya da",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Işınım modeli",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Işınımın kaç iterasyonda bir çözüleceği. 1 önerilir: daha seyrek çözüm, ısıtılan katılarda salınıma yol açabilir.",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "P1 — soğurucu ortam",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Soğurma katsayısı a",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Varsayılan",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Varsayılana döndür",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Yayıcılık 0–1 arasıdır: parlak metal ≈ 0.05, oksitli/eloksallı metal 0.6–0.8, boya, plastik ve devre kartı ≈ 0.9. Arayüzlerde katının yüzeyi esas alınır (varsayılan, katının malzemesinden gelir). Açıklıklar (giriş/çıkış) kara cisim (1) sayılır: ışınım oradan dışarı çıkar.",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Yayıcılık ε",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Yok",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Yön sayısı (nPhi × nTheta)",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Yükleniyor…",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Yüzey seç…",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "akışkan bölgede çözülür; katılar opaktır ve yüzey yayıcılıklarıyla hesaba katılır. Hava gibi saydam gazlarda fvDOM",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "açıklık",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "dengesiyle ısının nereye gittiğini kontrol edin.",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "fvDOM ışınım yoğunluğunu belirli yönlerde çözer ve saydam havada doğrudur. P1 tek bir alan (G) çözer; yalnızca ışınımı soğuran ortamlarda (duman, yanma gazı) güvenilirdir.",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "fvDOM — saydam gaz (önerilen)",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "kullanın; P1 yalnızca soğurucu (optik olarak kalın) ortamlar içindir. Çözümden sonra Sonuçlar panelindeki enerji",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "radiationProperties, boundaryRadiationProperties, G/IDefault ve qr alanları ile arayüz koşullarını yazar",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "yüzey sıcaklıklarının yüksek olduğu durumlarda toplam ısı kaybının büyük bir kısmı ışınımla olabilir. Işınım yalnızca",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "{0} malzemesinin ({1}) tipik değeri",
+"kind": "pattern",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "{0}: {1} ışınımı ayarlandı ({2} dosya)",
+"kind": "pattern",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "{0}: ışınım kapatıldı",
+"kind": "pattern",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "Çözüm sıklığı",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "— akışkan bölge",
+"kind": "exact",
+"file": "web/js/panels/regions.js"
+},
+{
+"src": "MPI komutu",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "· indirildi",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Genlik spektrumu — {0}",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Genlik spektrumu — {0} ({1})",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Kare {0}/{1}",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Kare {0}/{1} (t = {2})",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Spektrum (FFT) — {0}",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "frekans f [Hz]",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "periyot [s]",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "{0} kare",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "✓ oturdu",
+"kind": "exact",
+"file": "web/js/panels/run.js"
+},
+{
+"src": "Algoritma: {0}",
+"kind": "pattern",
+"file": "web/js/panels/solution.js"
+},
+{
+"src": "Konsolda izle",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+}
+]

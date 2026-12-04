@@ -6,6 +6,7 @@ crinkle/clip cell-subset surfaces, cell sets and probe statistics.
 
 from __future__ import annotations
 
+import copy
 import gzip
 import os
 import re
@@ -255,6 +256,15 @@ class Mesh:
         self._cv = None
         self._pcells = None
         self.load_time = time.time() - t0
+
+    def moved(self, points_path):
+        """The same topology with the points of another time (moving mesh: <time>/polyMesh/points)."""
+        m = copy.copy(self)
+        _, m.points = read_list_file(points_path, 3, np.float64)
+        if len(m.points) != len(self.points):
+            raise ValueError(f"{points_path}: {len(m.points)} nokta, mesh'te {len(self.points)}")
+        m._cc = m._fc = m._sf = m._cv = m._grid = None    # geometry caches (topology ones are shared)
+        return m
 
     # ---- geometry helpers --------------------------------------------------
     def bounds(self):
@@ -779,6 +789,7 @@ class MeshCache:
         self.lock = threading.Lock()
         self.meshes = OrderedDict()
         self.fields = OrderedDict()
+        self.moved = OrderedDict()      # <time>/polyMesh/points -> (key, mesh sharing the topology of the base mesh)
         self.max_meshes = max_meshes
         self.max_fields = max_fields
 
@@ -795,6 +806,11 @@ class MeshCache:
 
     def mesh(self, case, time=None, region=""):
         d = self.mesh_dir(case, time, region)
+        if time not in (None, "", "constant"):
+            # moving mesh (solid body / deforming / overset motion): only <time>/polyMesh/points is written per time
+            pts = os.path.join(case, str(time), region or "", "polyMesh", "points")
+            if exists(pts) and os.path.dirname(pts) != d:
+                return self._moved_mesh(self.mesh(case, None, region), pts)
         if not exists(os.path.join(d, "faces")):
             raise FileNotFoundError(f"Mesh bulunamadı: {d}")
         key = (d, mtime(os.path.join(d, "faces")), mtime(os.path.join(d, "points")),
@@ -809,6 +825,23 @@ class MeshCache:
             self.meshes[d] = (key, mesh)
             while len(self.meshes) > self.max_meshes:
                 self.meshes.popitem(last=False)
+        return mesh
+
+    def _moved_mesh(self, base, pts):
+        key = (pts, mtime(pts), id(base))
+        with self.lock:
+            m = self.moved.get(pts)
+            if m and m[0] == key:
+                self.moved.move_to_end(pts)
+                return m[1]
+        try:
+            mesh = base.moved(pts)
+        except (ValueError, OSError):
+            return base          # point count does not match the topology: show the static mesh
+        with self.lock:
+            self.moved[pts] = (key, mesh)
+            while len(self.moved) > 2 * self.max_meshes:
+                self.moved.popitem(last=False)
         return mesh
 
     def field(self, case, time, name, mesh, region=""):
@@ -833,9 +866,12 @@ class MeshCache:
             if case is None:
                 self.meshes.clear()
                 self.fields.clear()
+                self.moved.clear()
                 return
             for d in [k for k in self.meshes if k.startswith(case)]:
                 del self.meshes[d]
+            for d in [k for k in self.moved if k.startswith(case)]:
+                del self.moved[d]
             for d in [k for k in self.fields if k.startswith(case)]:
                 del self.fields[d]
 

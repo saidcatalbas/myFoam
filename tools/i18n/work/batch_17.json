@@ -1,0 +1,662 @@
+[
+{
+"src": "Geri",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "Gösterilecek öğe aranıyor…",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "Rehber",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "Rehber bulunamadı: {0}",
+"kind": "pattern",
+"file": "web/js/tour.js"
+},
+{
+"src": "Rehber ilerlemesi sıfırlandı",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "Rehber ilerlemesini sıfırla",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "Rehber tamamlandı: {0}",
+"kind": "pattern",
+"file": "web/js/tour.js"
+},
+{
+"src": "Rehber: adım adım tanıtım turları",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "Rehberi kapat",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "devam: adım {0}/{1}",
+"kind": "pattern",
+"file": "web/js/tour.js"
+},
+{
+"src": "myFoam'da yeni misiniz? Rehberi başlat?",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "rehber: panel açılamadı",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "İleri",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "Şimdi değil",
+"kind": "exact",
+"file": "web/js/tour.js"
+},
+{
+"src": "\"Tüm bölgeler\" seçimi sıcaklığı katı ve akışkanda tek renk ölçeğiyle gösterir; prob ve çizgi grafiği bölgeler arasında kesintisiz ilerler. \"Bölge sıcaklık özeti\" her bölgenin en düşük, ortalama ve en yüksek sıcaklığını verir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "\"Yeni vaka\" penceresini açın. \"Çözücü şablonu\" sekmesinde örneğin simpleFoam (kararlı, sıkıştırılamaz akış) seçin ve vakaya bir ad verin.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "\"Yeni vaka\" → \"Çözücü şablonu\" → chtMultiRegionSimpleFoam (kararlı) ya da chtMultiRegionFoam (geçici). \"Bölgeler\" listesinde akışkan ve katı bölgeleri tanımlayın: ad, malzeme ve katılar için ısı üretimi (W).",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "\"Yüz seçerek adlandır\" ile 3B görünümde yüzlere tıklayıp ad verin (inlet, outlet, walls…). Aynı adı taşıyan yüzler snappyHexMesh'te tek yama olur.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "\"Çalıştır\"a basın. \"Canlı izleme\" bölümünde residual ve Courant grafikleri canlı çizilir; iş bitince yakınsama kararı gösterilir. Üst çubuktaki durdur düğmesi sonuçları yazıp çözümü durdurur.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "#panel-host .sec-title",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "3B görünüm",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "3B görünüm boş açılır: \"Mesh\" sınır yüzeylerini, \"Sonuç (alan)\" seçili alanla renklendirilmiş yüzeyleri gösterir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Akım çizgileri ve eş-yüzeyler OpenFOAM ile hesaplanır (seed çizgisi 3B görünümden seçilebilir); yPlus, Q, vorticity gibi postProcess fonksiyonları kayıtlı sonuç üzerinde çalışır.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Akım çizgileri ve fonksiyonlar",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Akış alanı sihirbazı",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Akışkan bölgede roller tek bölgeli vakalardaki gibidir. Katı bölgelerde: yalıtılmış, sabit sıcaklık, ısı akısı ya da dış taşınım (h, T∞).",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Alan istatistikleri (en küçük/en büyük değerin konumu ve en yakın yama), nokta sorgusu ve iki nokta arasında çizgi grafiği.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Analiz",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Analiz (istatistik",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Arayüzler",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Arayüzler bölgelere ayırmadan sonra listelenir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Arka plan kutu mesh'i",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Aynı pencerede \"Model ve ayarlar\" altındaki \"Arka plan kutu mesh'i oluştur\" seçeneğini açın: myFoam köşe noktaları ve hücre sayılarından bir blockMeshDict yazar. Basit bir kanal için min (0 0 0), maks (1 0.2 0.1) yeterlidir. Sonra \"Oluştur\"a basın.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bir şeyler ters giderse",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bu bölüm yalnızca bir CHT vakası açıkken görünür.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bu panel yalnızca bir CHT vakası (chtMultiRegion… çözücüsü) açıkken görünür. Önce önceki adımdaki gibi bir CHT vakası oluşturun.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bu rehber bir OpenFOAM vakasını baştan sona kurmayı gösterir: şablondan vaka → blockMesh ile mesh → sınır koşulu rolleri → çalıştırma → sonuçlar.\nRehber yalnızca gösterir ve açıklar; düğmelere siz basarsınız. Kapat ile istediğiniz an çıkabilir, üst çubuktaki Rehber düğmesinden kaldığınız yerden devam edebilirsiniz.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bu rehber çözülmüş bir vakanın sonuçlarını incelemeyi gösterir. En iyisi, zaman klasörleri olan (çalıştırılmış) bir vaka açıkken başlatmak.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bu seçenek dikdörtgen bir kanal ve içinde kutu biçimli katı bloklar için blockMesh + topoSet sözlüklerini hazırlar. Karmaşık geometride kapatıp CAD/STL + snappyHexMesh kullanın; her bölgeye Çok Bölge panelinden bir nokta verin.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bölge listesi",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bölge listesi yalnızca bir CHT vakası açıkken görünür.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bölge seçici yalnızca çok bölgeli bir vaka açıkken görünür.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bölge sınır koşulları",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bölgelere ayırın",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bölgelerin değdiği yüzeylerin listesi; gerekirse temas direnci (katman kalınlığı ve iletkenliği) buradan verilir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "CHT vakası açıkken sol menüde bu panel görünür: bölge listesi, hücre bölgeleri, bölgelere ayırma ve arayüzler buradadır.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "CHT vakası oluşturun",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Düzlem kesiti, crinkle ya da kırpma (clip) iç akışı görmeyi sağlar; düzlemin konumu ve normali ayarlanabilir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Dışa aktarma",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Etkin bölge",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Eşlenik ısı transferi (CHT)",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Geometri denetimi",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Görünüm",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Görünüm, zaman/alan, kesit, oklar, akım çizgisi, analiz, mühendislik özeti, grafikler",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Görünür gövdeler kapalı, çok bölgeli bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve bölgeleri gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Gövdeler ve işlemler",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Gövdeler → boolean → akış alanı → yüz adları → STL → snappyHexMesh",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Harici bir CAD programı olmadan geometri çizip snappyHexMesh ile mesh oluşturmayı gösterir: gövdeler → boolean işlemler → akış alanı → yüz adları (yamalar) → STL → snappyHexMesh sihirbazı.\nCAD paneli açık bir vaka ister; yoksa önce Vaka panelinden boş bir vaka oluşturun.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Hedef y+ değerinden ilk katman kalınlığını hesaplayın; katman sayısı ve büyüme oranı tek tıkla sözlüğe yazılır. Mesh bitince her duvar için gerçek ilk hücre kalınlığı ve tahmini y+ raporlanır.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Her bölgenin türü (akışkan/katı), malzemesi (hava, su, alüminyum, bakır…), başlangıç sıcaklığı ve katılarda ısı üretimi. constant/regionProperties her zaman bu listeyle eşleşir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Her gövde ve işlem burada durur; sonradan düzenlenebilir, gizlenebilir ya da sırası değiştirilebilir. Ctrl+Z / Ctrl+Y ile geri alıp yineleyin.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Her yamaya bir rol verin: hız girişi, basınç çıkışı, duvar, simetri… Rol seçildiğinde bütün alanların (U, p, k, omega…) sınır koşulları birlikte yazılır. Listede bir yamaya tıklamak onu 3B görünümde vurgular.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Hız gibi vektör alanlarını oklarla gösterir; ok sayısı ve ölçeği ayarlanabilir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Hızlı kurulum: kanal + katı bloklar",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Kanal mesh'i + katı bloklar",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Katı ve akışkan bölgeler birlikte çözülür (chtMultiRegionSimpleFoam / chtMultiRegionFoam): her bölgenin kendi mesh'i ve alanları vardır; bölgelerin değdiği yüzeylerde sıcaklık ve ısı akısı süreklidir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Katı ve akışkan bölgeler: vaka → bölgeler → bölgelere ayırma → arayüzler → çözüm → sıcaklık",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Kutu oluşturucu",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Kutu, silindir, küre, koni, boru, dirsek; profil çekme ve döndürme. Gövdeleri Ctrl+tık ile seçip ∪ birleştir, − çıkar, ∩ kesiştir uygulayın. Sayı kutuları 0.5/2 gibi ifadeleri kabul eder.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Köşeleri, hücre sayılarını ve yüz yamalarının adlarını (inlet, outlet, walls…) kontrol edin; sonra \"Yaz + blockMesh\" ile sözlüğü yazıp mesh'i oluşturun. Mesh hazır olunca 3B görünümde belirir ve hücre sayısı ile y+ özeti gösterilir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Mesh adımı",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Mesh hazır olunca CAD'de verdiğiniz yüz adları yama olarak gelir; Sınır Koşulları panelindeki \"Rolleri otomatik ata\" bu adlardan rolleri tahmin eder. Devamı için \"İlk vakanız\" rehberine bakın.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Mesh paneli açık bir vaka ister: önce Vaka panelinden bir vaka oluşturun.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Mesh'i oluşturun",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Mesh'in hangi tarafta tutulacağını belirler: dış akışta gövdenin dışı, iç akışta içi. Noktayı otomatik bulun, koordinat yazın ya da 3B görünümde yüzeye tıklayın; altındaki satır noktanın doğru yerde olup olmadığını söyler.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Mühendislik özeti",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "OpenFOAM son işlem",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Residual ve Courant geçmişi ile postProcessing tabloları (forceCoeffs, probes, fieldMinMax…): sütun seçin, yakınlaştırın, PNG ya da CSV alın. Yeniden başlatılan çalıştırmalar tek grafikte birleşir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "STL olarak dışa aktarın",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Seçili gövdeyi bir rüzgar tüneli ya da kanal kutusuyla çevreleyip çıkarır. Yamalar hazırdır: x min = inlet, x maks = outlet, diğer yüzler sides; gövde yüzeyleri kendi adlarıyla.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sihirbaz arka plan kutusunu, yüzey inceltme seviyelerini ve sınır tabakalarını tek ekranda hazırlar; çalıştırmadan önce tahmini hücre sayısını gösterir. CAD'in akış alanı STL'i iç akış olarak tanınır.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sol tuşla döndürün, sağ ya da orta tuşla kaydırın, tekerlekle yakınlaştırın; F tuşu görünümü sığdırır. Bir yüzeye tıklamak o noktadaki değeri gösterir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sonuçlar için önce mesh ve çözüm gerekir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sonuçlar paneli için mesh gerekir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sonuçları inceleme",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sıcaklık sonuçları",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sınır koşulları için önce bir mesh gerekir (önceki adım).",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sınır koşulları için önce bir mesh gerekir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sınır koşulları: roller",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sınır tabakaları",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sınır tabakaları ve y+",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sınır tabakası / y+",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sınırlar (yüzey adları",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Sırada sınır koşulları var",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Tek tıkla: mesh → topoSet → splitMeshRegions → bölge alanları. Bölgeler arası yamalar (<a>_to_<b>) sıcaklık için ısıl olarak bağlanır.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "VTK ya da EnSight (ParaView için), ekran görüntüsü ve sonuçların zip olarak indirilmesi.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Vaka oluşunca myFoam sizi Mesh paneline götürür. Sol menüdeki noktalar her adımın durumunu gösterir: yeşil tamam, kırmızı hata, boş halka yapılacak iş.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Yama adları anlamlıysa (inlet, outlet, wall, frontAndBack…) bu düğme rolleri adlardan tahmin edip tüm alanlara uygular. Giriş hızını ve diğer değerleri yamanın kartından ayarlayın.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Yama başına debi ve giren/çıkan dengesi, giriş → çıkış basınç düşümü, duvar başına y+ ve Cd/Cl: çözücüyü yeniden çalıştırmadan, yazılmış alanlardan. CSV ve HTML rapor alınabilir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Yüzeyin kapalı olup olmadığı, normallerin yönü ve birimler (mm → m) burada denetlenir. surfaceFeatureExtract keskin kenarları çıkarır; snappyHexMesh bunları kenar inceltmesinde kullanır.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Yüzleri adlandırın",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Zaman listesi ya da kaydırıcıyla zamanı seçin, ▶ ile animasyon oynatın. Alan ve bileşen (büyüklük, x, y, z), hücre ya da düzgün renklendirme ve renk aralığı buradan ayarlanır.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Zaman ve alan",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Zaman ve alan seçin (ör. U ya da p): yüzeyler 3B görünümde renklendirilir. Kesit, vektör okları, akım çizgileri ve mühendislik özeti (debi, basınç düşümü, y+) aşağıdaki bölümlerde.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "blockMesh sekmesi",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "blockMesh sekmesi blok yapılı (altı yüzlü hücreli) mesh içindir: mevcut blockMeshDict'in özeti ve \"Kutu oluşturucu\" burada.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "myFoam vakanın durumuna göre adımları önerir (ör. 0.orig → 0, çözücü). Paralel çalıştırma, kaldığı yerden devam ya da temiz başlatma burada seçilir; ön kontrol kurulumu çalıştırmadan önce denetler.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Çalışan her işin çıktısı alttaki konsolda akar. Bir iş hata verirse myFoam logu okuyup sorunu Teşhis panelinde açıklar ve çoğu zaman tek tıkla düzeltir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Çalıştır: adım hattı",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Çalıştırma için açık bir vaka gerekir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Çalıştırın",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Çok Bölge (CHT) paneli",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Çözücüyü çalıştırın. Paralel çalıştırmada decomposePar ve reconstructPar bütün bölgeler için (-allRegions) otomatik eklenir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Çözüm ıraksadıysa ya da sonuçlar beklenmedikse Teşhis paneli logları ve kurulumu inceler, sorunlu hücrenin konumunu 3B görünümde gösterir.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Üst çubuktaki \"Bölge\" seçimi Fizik, Sınır Koşulları, Başlangıç, Şemalar ve Çözüm Ayarları panellerinin hangi bölgenin dosyalarını gösterdiğini belirler.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "İlk vakanız",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "İlk vakanızın bütün adımlarını gördünüz. Kurulumu değiştirirken çekinmeyin: myFoam riskli işlemlerden önce anlık görüntü alır; \"Geçmiş\" panelinden tek tıkla önceki hâline dönebilirsiniz.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Şablondan vaka → blockMesh → sınır koşulu rolleri → çalıştırma → sonuçlar",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Bu kurulumda otomatik güncelleme yapılamaz.",
+"kind": "exact",
+"file": "web/js/update.js"
+},
+{
+"src": "Güncellemeler",
+"kind": "exact",
+"file": "web/js/update.js"
+},
+{
+"src": "Güncellemeleri denetle",
+"kind": "exact",
+"file": "web/js/update.js"
+},
+{
+"src": "Kurulu sürüm: {0}",
+"kind": "pattern",
+"file": "web/js/update.js"
+},
+{
+"src": "Sunucu yeniden başlamadı: myFoam'u kendiniz açın.",
+"kind": "exact",
+"file": "web/js/update.js"
+},
+{
+"src": "Yayın sayfasını aç",
+"kind": "exact",
+"file": "web/js/update.js"
+},
+{
+"src": "Yeni sürüm var: {0}",
+"kind": "pattern",
+"file": "web/js/update.js"
+},
+{
+"src": "myFoam güncel (son yayın: {0}).",
+"kind": "pattern",
+"file": "web/js/update.js"
+},
+{
+"src": "myFoam kendiliğinden internete bağlanmaz. Yalnızca bu düğmeye bastığınızda GitHub'daki son sürüm bilgisi sorgulanır.",
+"kind": "exact",
+"file": "web/js/update.js"
+},
+{
+"src": "myFoam yeniden başlatılıyor…",
+"kind": "exact",
+"file": "web/js/update.js"
+},
+{
+"src": "myFoam {0} kuruldu ve doğrulandı (SHA-256). Yeniden başlatınca etkinleşir.",
+"kind": "pattern",
+"file": "web/js/update.js"
+},
+{
+"src": "myFoam'u kapatıp yeniden açın.",
+"kind": "exact",
+"file": "web/js/update.js"
+},
+{
+"src": "İndir ve kur",
+"kind": "exact",
+"file": "web/js/update.js"
+},
+{
+"src": "Şimdi yeniden başlat",
+"kind": "exact",
+"file": "web/js/update.js"
+}
+]

@@ -1,0 +1,17 @@
+[
+{
+"src": "Plastik (ABS)",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Tarayıcının video kodlayıcısı {0} karenin yalnızca {1} tanesini kaydetti; yeniden deneyin ya da GIF seçin.",
+"kind": "pattern",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Video kodlayıcı hazırlanıyor…",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+}
+]

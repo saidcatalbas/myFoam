@@ -472,8 +472,24 @@ export class Plot {
     this._requestDraw();
   }
 
-  /** PNG of the current view (incl. title, axes and legend). */
-  toPNG() {
+  /** PNG of the current view (incl. title, axes and legend). opts.theme ('light' | 'dark') draws it in that theme
+   *  whatever the UI uses (reports are printed on white); the switch happens synchronously, so nothing flickers. */
+  toPNG(opts = {}) {
+    const html = document.documentElement;
+    const prev = html.getAttribute('data-theme');
+    const force = opts.theme && opts.theme !== (prev || 'dark');
+    if (force) html.setAttribute('data-theme', opts.theme);
+    try {
+      return this._toPNG();
+    } finally {
+      if (force) {
+        if (prev == null) html.removeAttribute('data-theme'); else html.setAttribute('data-theme', prev);
+        this._requestDraw();
+      }
+    }
+  }
+
+  _toPNG() {
     if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; }
     this._draw();
     const src = this._canvas;

@@ -1,0 +1,9 @@
+# The image needs only the server, the web UI and the licence/notice files (see Dockerfile).
+*
+!server/
+!web/
+!LICENSE
+!NOTICE.md
+!README.md
+**/__pycache__
+**/*.pyc

@@ -17,16 +17,23 @@ Teknik başvuru: [docs/REFERANS.md](docs/REFERANS.md)
 | **CAD** | Parametrik katılar (kutu, silindir, küre, koni, simit, boru, kama, dirsek, profil çekme/döndürme, STL içe aktarma), birleştir / çıkar / kesiştir, dizi, dönüşümler. Yüzlere 3B'de tıklayarak ad verin; adlar mesh yamaları olur. Akış alanı (rüzgar tüneli / kanal) sihirbazı. Kapalı, çok bölgeli STL dışa aktarır. |
 | **Geometri** | STL/OBJ/VTK içe aktarma, kapalılık ve normal denetimi, birim dönüştürme, surfaceCheck / surfaceFeatureExtract. |
 | **Mesh** | blockMesh ve snappyHexMesh sihirbazları (inceltme seviyeleri, hedef y+'dan katmanlar, `locationInMesh`'i 3B'de tıklayarak koyma), Fluent/Gmsh/STAR/… mesh içe aktarma, kötü hücreleri 3B'de gösteren checkMesh, mesh'ten önce hücre sayısı tahmini, her mesh işinden sonra otomatik **y+ raporu**. |
-| **Fizik** | 20+ çözücü şablonu, laminer/RAS/LES modeller, taşınım ve termofiziksel özellikler, MRF, gözeneklilik, fvOptions. Çözücü ya da model değiştirmek sınır koşullarınızı korur. |
-| **Eşlenik ısı transferi (CHT)** | Akışkan ve katı bölgeler birlikte çözülür (`chtMultiRegionSimpleFoam`, `chtMultiRegionFoam`): malzeme ve ısı kaynağıyla bölge listesi; topoSet, snappyHexMesh bölge noktaları ya da içe aktarılan mesh'ten hücre bölgeleri; tek tıkla bölgelere ayırma; ısıl olarak bağlı arayüzler; her kurulum panelinde bölge seçimi; tüm bölgelerde tek renk ölçeğinde sıcaklık. OpenFOAM'un CHT örnekleri olduğu gibi çalışır. |
+| **Hazır başlangıç vakaları** | Tek tıkla mesh'lenip çözülen, parametreli hazır vakalar: kayan (AMI) rotorlu karıştırma tankı, salınan ve overset silindir, girdap kaynaklı titreşimde yaylı silindir (6 serbestlik derecesi), parçacıklı kanal (MPPICFoam), metan–hava karşıt akış alevi (reactingFoam), kavitasyonlu venturi, soğuk duvarda yoğuşma. |
+| **Fizik** | 20+ çözücü şablonu, laminer/RAS/LES modeller, taşınım ve termofiziksel özellikler, MRF, gözeneklilik, fvOptions. Hareketli mesh (katı cisim dönmesi ve salınımı, AMI, overset, mesh deformasyonu, 6 serbestlik dereceli cisimler), Lagrange parçacık bulutları, yanma ve kimya, kavitasyon ve faz değişimi; her biri kendi formuyla. Çözücü ya da model değiştirmek sınır koşullarınızı korur. |
+| **Eşlenik ısı transferi (CHT)** | Akışkan ve katı bölgeler birlikte çözülür (`chtMultiRegionSimpleFoam`, `chtMultiRegionFoam`): malzeme ve ısı kaynağıyla bölge listesi; topoSet, snappyHexMesh bölge noktaları ya da içe aktarılan mesh'ten hücre bölgeleri; tek tıkla bölgelere ayırma; ısıl olarak bağlı arayüzler; her kurulum panelinde bölge seçimi; tüm bölgelerde tek renk ölçeğinde sıcaklık; yüzey başına salım katsayısıyla ısıl ışınım (fvDOM / P1). Sonuçlar: kararlı enerji dengesi, her duvar ve arayüzden geçen ısı, ısı taşınım katsayısı h ve Nusselt sayısı, en sıcak nokta, 3B'de duvar ısı akısı. OpenFOAM'un CHT örnekleri olduğu gibi çalışır. |
 | **Sınır / başlangıç koşulları** | Yamaya rol verin (hız girişi, basınç çıkışı, duvar, kaymalı duvar, simetri…), tüm alanların koşulları üretilir; 65 BC tipi; tek tıkla düzeltilen fizik denetimleri; türbülans hesaplayıcı. |
 | **Sayısal ayarlar / kontrol** | Açıklamalı fvSchemes / fvSolution düzenleyicileri ve önayarlar, 28 fonksiyon nesnesi şablonu, paralel ayrıştırma. |
 | **Çalıştırma** | Seri ya da MPI ile paralel çözüm; canlı residual, Courant sayısı ve kalan süre; ön kontrol; "yaz ve durdur"; yakınsama kararı. |
-| **Sonuçlar** | WebGL görüntüleyici: yüzeylerde alanlar, kesit, kırpma, vektörler, akım çizgileri ve eş-yüzeyler (OpenFOAM hesaplar), prob, çizgi grafiği, istatistik, mühendislik özeti (debi dengesi, basınç düşümü, y+, Cd/Cl), VTK/EnSight dışa aktarma. |
+| **Sonuçlar** | WebGL görüntüleyici: yüzeylerde alanlar, kesit, kırpma, vektörler, akım çizgileri ve eş-yüzeyler (OpenFOAM hesaplar), parçacıklar, hareketli mesh, prob, çizgi grafiği, istatistik, mühendislik özeti (debi dengesi, basınç düşümü, y+, Cd/Cl), yüzey kesiti boyunca Cp / Cf, sinyal spektrumu (FFT, Strouhal sayısı), GIF / WebM animasyon, VTK/EnSight dışa aktarma. |
+| **Çalışmalar** | Parametrik çalışma (herhangi bir sınır değeri, viskozite, ısı gücü, mesh boyutu ya da sözlük girdisi; tam faktöriyel ya da tek tek) varyant kopyalarında çözülür; sonuç tablosu ve grafikler. Ağ Yakınsama İndeksi (GCI, Celik vd. 2008) ile mesh bağımsızlığı. 2–4 vakanın yan yana karşılaştırması. |
+| **Rapor** | Tek tıkla HTML ve Word (DOCX) raporu: vaka kurulumu, mesh, yakınsama, mühendislik özeti, grafikler ve açıklamalı 3B görünümler. |
+| **Doğrulama** | Kendini kurup çözen ve yayımlanmış verilerle karşılaştıran yedi klasik test vakası: kapak sürüklemeli kavite (Ghia vd.), Poiseuille, Blasius, silindir Strouhal sayısı, geriye dönük basamak, kompozit duvar. |
+| **Uzak çalıştırma** | Vakayı SSH ile (yalnız anahtarla giriş) bir Linux iş istasyonuna ya da HPC kümesine gönderin, SLURM / PBS ile ya da onlarsız; residual ve logları izleyin, sonra sonuçları indirin. |
+| **Geçmiş** | Vaka kurulumunun anlık görüntüleri: elle ya da riskli işlemlerden (şablon yenileme, çözücü/model değişikliği, bölge değişikliği) önce kendiliğinden alınır; nelerin değiştiğini görün, tüm dosyaları ya da bir kısmını geri yükleyin. |
 | **Teşhis** | Kendi hata ayıklama motoru: log ve sözlükleri okur, hatayı sade Türkçe ile açıklar, dosyayı, satırı, yamayı ve 3B konumu gösterir, mümkünse tek tıkla düzeltir. |
 | **Derleyici** | Kendi sınır koşulunuzu, fonksiyon nesnenizi ve çözücünüzü (wmake projeleri) ve kodlu girdileri yazın — Windows'ta da; g++ hataları kendi kodunuzun satırına eşlenir. |
 
-Arayüz **Türkçe ve İngilizce** kullanılabilir: üst çubuktaki **EN** / **TR** düğmesi dili istediğiniz an değiştirir.
+Arayüz **Türkçe, İngilizce, Almanca, İspanyolca ve Çince** kullanılabilir: üst çubuktaki dil düğmesi dili
+istediğiniz an değiştirir. Rehberli turlar (**Rehber** düğmesi) her paneli adım adım tanıtır.
 
 Kayıpsız düzenleme: formlar OpenFOAM sözlüklerinde yalnızca değiştirdiğiniz girdiyi günceller; yorumlar,
 `#include` ve `$makro` satırları kalır; her dosya değiştirilmeden önce yedeklenir.
@@ -40,6 +47,9 @@ Kayıpsız düzenleme: formlar OpenFOAM sözlüklerinde yalnızca değiştirdiğ
 | ![Basınç ve hız](docs/screenshots/06-results.png) | ![Akım çizgileri](docs/screenshots/07-streamlines.png) |
 | ![Mühendislik özeti](docs/screenshots/08-engineering.png) | ![Teşhis](docs/screenshots/09-diagnostics.png) |
 | ![Eşlenik ısı transferi: hava kanalında ısıtılan blok](docs/screenshots/11-cht.png) | ![Derleyici](docs/screenshots/10-compiler.png) |
+| ![Hazır başlangıç vakaları](docs/screenshots/12-starters.png) | ![Parçacıklı kanal akışı (MPPICFoam)](docs/screenshots/13-particles.png) |
+| ![Mesh bağımsızlığı (GCI)](docs/screenshots/14-gci.png) | ![Doğrulama: kapak sürüklemeli kavite, Re = 100](docs/screenshots/15-validation.png) |
+| ![CHT enerji dengesi ve ısı taşınım katsayısı](docs/screenshots/16-cht-balance.png) | |
 
 ## İndirme ve çalıştırma (Windows 10/11, 64 bit)
 
@@ -54,6 +64,21 @@ dosyaları taradığı için ~30–60 sn sürebilir; sonrakiler birkaç saniyedi
 
 Verileriniz: vakalar `%USERPROFILE%\myFoam\cases`, ayarlar `%USERPROFILE%\.myfoam` altında. Kaldırmak için
 klasörü silin (isterseniz `%LOCALAPPDATA%\myFoam` klasörünü de).
+
+## Güncellemeler
+
+myFoam kendiliğinden internete bağlanmaz. **Ayarlar → Güncellemeleri denetle**, GitHub'daki son sürümü yalnızca
+siz bastığınızda sorar ve sürüm notlarını gösterir. Windows paketinde **İndir ve kur** yeni `myFoam.exe`'yi
+mevcut olanın yanına indirir, boyutunu ve GitHub'ın dosya için yayımladığı SHA-256 özetini denetler (özet yoksa
+ya da tutmuyorsa hiçbir şey kurulmaz), dosyayı yerine koyar (eski exe bir sonraki açılışa kadar
+`myFoam.old.exe` olarak kalır) ve myFoam'u yeniden başlatır. Vakalarınıza ve ayarlarınıza dokunulmaz.
+
+Elle: her sürüm, tek başına `myFoam.exe` dosyasını (ve `SHA256SUMS.txt`) da yayımlar. Çoğu güncellemede yalnızca
+bu dosya değişir — [Releases](../../releases) sayfasından indirip myFoam klasörünüzdeki `myFoam.exe` ile
+değiştirin. `runtime\` klasörüne gereken küçük düzeltmeler exe'nin içinde gelir ve ilk açılışta uygulanır
+(çalışma ortamı katmanı; `runtime\.overlay-version` dosyasına yazılır). Bir sürüm yeni bir çalışma ortamı
+gerektiriyorsa (ör. yeni OpenFOAM) sürüm notları bunu söyler ve güncelleyici sizi tam zip'e yönlendirir.
+`MYFOAM_UPDATE_URL` denetimi başka bir sürüm kaynağına yönlendirir (yansı; yalnızca https).
 
 ## Kaynaktan çalıştırma
 
@@ -78,7 +103,28 @@ derleyicisiyle (.NET Framework 4) `myFoam.exe`'yi üretir; uygulama dosyaları e
 `tools\build_release.ps1` dağıtım klasörünü ve zip'i hazırlar, `tools\native\build_runtime.ps1` çalışma ortamını
 resmi indirmelerden yeniden kurar (sağlama değerleri denetlenir).
 
-Sunucu yalnızca `127.0.0.1` üzerinde dinler; `Host`/`Origin` başlığı yerel olmayan istekleri reddeder.
+Sunucu yalnızca `127.0.0.1` üzerinde dinler; `Host`/`Origin` başlığı yerel olmayan istekleri reddeder ve birden
+çok kullanıcının paylaştığı bir bilgisayarda başka bir Windows/Linux kullanıcı hesabından gelen bağlantıları kabul
+etmez.
+
+## Docker (Linux, macOS)
+
+İmajda Ubuntu 24.04, OpenCFD'nin apt deposundan OpenFOAM v2606 ve myFoam sunucusu vardır; arayüz kendi
+tarayıcınızda açılır.
+
+```bash
+docker build -t myfoam .
+docker run --rm -p 127.0.0.1:8642:8642 -v myfoam:/root/myFoam myfoam     # sonra http://localhost:8642
+```
+
+- **Portu yalnızca `127.0.0.1` üzerinde yayımlayın** (yukarıdaki gibi). API çözücü çalıştırır, kod derler ve
+  oturum açma yoktur; `-p 8642:8642` onu bütün ağınıza açar.
+- Kapsayıcının içinde sunucu `0.0.0.0` üzerinde dinler. myFoam buna yalnızca `MYFOAM_CONTAINER=1` tanımlıysa
+  (imaj tanımlar) *ve* gerçekten bir kapsayıcıda çalışıyorsa (`/.dockerenv` ya da `/run/.containerenv`) izin
+  verir. `Host`/`Origin`/CSRF denetimleri aynen kalır: arayüzü `http://localhost:<port>` olarak, dışarıda ve içeride
+  aynı port numarasıyla açın (başka port: `-p 127.0.0.1:9000:9000 -e MYFOAM_PORT=9000`).
+- `/root/myFoam` birimi vakaları, kaynak projelerini ve ayarları saklar. Derlediğiniz kütüphane ve çözücüleri
+  korumak için `-v myfoam-libs:/root/OpenFOAM`, büyük paralel çözümler için `--shm-size=2g` ekleyin.
 
 ## Klasör yapısı
 
@@ -98,12 +144,19 @@ python3 tests/make_testcases.py      # birkaç OpenFOAM tutorial'ını ~/myFoam/
 python3 tests/test_foamdict_unit.py
 python3 tests/test_api_smoke.py      # kendi sunucusunu başlatır
 python3 tests/test_cht.py            # eşlenik ısı transferi uçtan uca (kendi sunucusunu başlatır)
+python3 tests/test_validation.py     # test vakaları yayımlanmış verilere karşı (birkaç dakika)
 node tests/cad/test_kernel.mjs
 ```
 
 Windows'ta `tools\test-native.ps1 -Sandbox <klasör> -Port <port> tests\test_x.py …` testleri paketteki
 çalışma ortamıyla, ayrı bir ev klasöründe çalıştırır. Tam liste [docs/REFERANS.md](docs/REFERANS.md#testler)
 dosyasında.
+
+GitHub Actions ([.github/workflows/tests.yml](.github/workflows/tests.yml)) her push ve pull request'te hızlı
+testleri çalıştırır — OpenCFD'nin apt deposundan OpenFOAM v2606 kurulu Ubuntu 24.04: test vakaları, sözlük
+ayrıştırıcı, mesh okuyucular, kurulum kuralları, güncelleme denetimi, güvenlik, API duman testi ve CAD çekirdeği —
+ayrıca bir lint işi (`python -m compileall`, her `web/js` dosyasına `node --check`). `tests/test_launcher.py`
+(yalnızca Windows) `myFoam.exe`'yi derler; çalışma ortamı katmanını ve güncelle-yeniden başlat döngüsünü denetler.
 
 ## Lisans
 

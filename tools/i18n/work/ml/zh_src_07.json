@@ -1,0 +1,1322 @@
+[
+ {
+  "k": "constant/triSurface içinde geometri yok. Önce Geometri panelinden STL yükleyin ya da CAD panelinde çizin.",
+  "en": "No geometry in constant/triSurface. First upload an STL in the Geometry panel or draw one in the CAD panel."
+ },
+ {
+  "k": "dörtgen/üçgen/poli yüz",
+  "en": "quad/tri/poly faces"
+ },
+ {
+  "k": "dış bölge",
+  "en": "outer region"
+ },
+ {
+  "k": "faceZone (iç yüzey)",
+  "en": "faceZone (internal surface)"
+ },
+ {
+  "k": "geometrinin dışında (dış akış)",
+  "en": "outside the geometry (external flow)"
+ },
+ {
+  "k": "geometrinin içinde (iç akış)",
+  "en": "inside the geometry (internal flow)"
+ },
+ {
+  "k": "inlet/outlet adlı olanlar \"patch\", diğerleri \"wall\" olur. Adları CAD panelindeki Sınırlar bölümünden değiştirebilirsiniz.",
+  "en": "Those named inlet/outlet become \"patch\", the others become \"wall\". You can change the names in the Boundaries section of the CAD panel."
+ },
+ {
+  "k": "inside/outside: ((1E15 3)); distance: ((0.1 4) (0.5 3)) — mesafeler büyükten küçüğe değil, küçükten büyüğe.",
+  "en": "inside/outside: ((1E15 3)); distance: ((0.1 4) (0.5 3)) — distances go from smallest to largest, not largest to smallest."
+ },
+ {
+  "k": "iç hacim",
+  "en": "interior volume"
+ },
+ {
+  "k": "kümeleri yaz",
+  "en": "write sets"
+ },
+ {
+  "k": "locationInMesh (tutulacak bölge)",
+  "en": "locationInMesh (region to keep)"
+ },
+ {
+  "k": "locationInMesh bu seçime göre otomatik konur; sonra snappyHexMesh sekmesinde 3B görünümde yüzeye tıklayarak değiştirebilirsiniz.",
+  "en": "locationInMesh is set automatically from this choice; afterwards you can change it by clicking a surface in the 3D view in the snappyHexMesh tab."
+ },
+ {
+  "k": "locationInMesh bulunamadı:",
+  "en": "locationInMesh not found:"
+ },
+ {
+  "k": "locationInMesh tanımlı değil.",
+  "en": "locationInMesh is not defined."
+ },
+ {
+  "k": "maks en-boy",
+  "en": "max aspect ratio"
+ },
+ {
+  "k": "maks ortogonalsizlik",
+  "en": "max non-orthogonality"
+ },
+ {
+  "k": "maks çarpıklık",
+  "en": "max skewness"
+ },
+ {
+  "k": "ort. ortogonalsizlik",
+  "en": "avg non-orthogonality"
+ },
+ {
+  "k": "refineMesh -overwrite (tümü)",
+  "en": "refineMesh -overwrite (all)"
+ },
+ {
+  "k": "snappyHexMesh -dry-run: ayarları ve geometriyi kontrol eder",
+  "en": "snappyHexMesh -dry-run: checks the settings and geometry"
+ },
+ {
+  "k": "snappyHexMesh bu noktanın bulunduğu bölgeyi tutar, geri kalanını siler.",
+  "en": "snappyHexMesh keeps the region containing this point and removes the rest."
+ },
+ {
+  "k": "snappyHexMeshDict sihirbazı",
+  "en": "snappyHexMeshDict wizard"
+ },
+ {
+  "k": "snappyHexMeshDict silinip sihirbazla yeniden oluşturulsun mu? (eski hali geçmişe yedeklenir)",
+  "en": "Delete snappyHexMeshDict and recreate it with the wizard? (the old version is backed up to history)"
+ },
+ {
+  "k": "true: kalınlıklar yerel hücre boyutuna oranla; false: metre cinsinden mutlak.",
+  "en": "true: thicknesses relative to the local cell size; false: absolute in meters."
+ },
+ {
+  "k": "y+ hedefi için mutlak boyutla (relativeSizes false) kullanın.",
+  "en": "Use with absolute sizes (relativeSizes false) for a y+ target."
+ },
+ {
+  "k": "y+ → ilk hücre (Δy₁) hesaplayıcı",
+  "en": "y+ → first cell (Δy₁) calculator"
+ },
+ {
+  "k": "y+ ≈ 1 (duvarı çöz)",
+  "en": "y+ ≈ 1 (resolve the wall)"
+ },
+ {
+  "k": "y+ ≈ 30 (duvar fonksiyonu)",
+  "en": "y+ ≈ 30 (wall function)"
+ },
+ {
+  "k": "Çok bölgeli kenar yakalama",
+  "en": "Multi-region feature capture"
+ },
+ {
+  "k": "Ölçek (-scale)",
+  "en": "Scale (-scale)"
+ },
+ {
+  "k": "Örtük kenar yakalama",
+  "en": "Implicit feature capture"
+ },
+ {
+  "k": "Özellik açısı",
+  "en": "Feature angle"
+ },
+ {
+  "k": "ör. -2D 0.1  (fluentMeshToFoam)",
+  "en": "e.g. -2D 0.1  (fluentMeshToFoam)"
+ },
+ {
+  "k": "ör. 0.001 (mm → m)",
+  "en": "e.g. 0.001 (mm → m)"
+ },
+ {
+  "k": "ör. 0.05",
+  "en": "e.g. 0.05"
+ },
+ {
+  "k": "İlk katman duvar hücresinden büyük: yüzey seviyesini artırın ya da hedef y+ değerini yükseltin; aksi halde katman çöker.",
+  "en": "The first layer is larger than the wall cell: increase the surface level or raise the target y+; otherwise the layer collapses."
+ },
+ {
+  "k": "İlk katman kalınlığı",
+  "en": "First layer thickness"
+ },
+ {
+  "k": "İlkel ekle (kutu/küre/silindir)",
+  "en": "Add primitive (box/sphere/cylinder)"
+ },
+ {
+  "k": "İnceltme bu sayıya ulaşınca durur.",
+  "en": "Refinement stops when it reaches this count."
+ },
+ {
+  "k": "İz bölgesi inceltme kutusu (dış akış)",
+  "en": "Wake region refinement box (external flow)"
+ },
+ {
+  "k": "İç akış (%2 pay)",
+  "en": "Internal flow (2% margin)"
+ },
+ {
+  "k": "İç akış — geometrinin içi tutulur (boru, kanal, CAD akış alanı)",
+  "en": "Internal flow — the inside of the geometry is kept (pipe, duct, CAD flow domain)"
+ },
+ {
+  "k": "İç normal yumuşatma",
+  "en": "Interior normal smoothing"
+ },
+ {
+  "k": "İçe aktar",
+  "en": "Import"
+ },
+ {
+  "k": "İçe aktarılan mesh constant/polyMesh içine yazılır (mevcut mesh değişir). Yama tipleri çoğunlukla \"patch\" gelir; duvarları Sınır Koşulları panelinde \"wall\" yapmayı unutmayın.",
+  "en": "The imported mesh is written to constant/polyMesh (the existing mesh is replaced). Patch types usually come in as \"patch\"; remember to set walls to \"wall\" in the Boundary Conditions panel."
+ },
+ {
+  "k": "Δy₁’i kademelendirmeye aktar",
+  "en": "Transfer Δy₁ to grading"
+ },
+ {
+  "k": "— snappyHexMesh sekmesinde 3B görünümde yüzeye tıklayarak seçin",
+  "en": "— select by clicking a surface in the 3D view in the snappyHexMesh tab"
+ },
+ {
+  "k": "— çok yakın: inceltmeden sonra duvar hücresine düşebilir; biraz uzaklaştırın.",
+  "en": "— too close: after refinement it may fall into a wall cell; move it away slightly."
+ },
+ {
+  "k": "…ya da hücre boyutu",
+  "en": "…or cell size"
+ },
+ {
+  "k": "Alt bölge sayısı",
+  "en": "Number of subdomains"
+ },
+ {
+  "k": "Ayrıştırılmış zamanlar",
+  "en": "Decomposed times"
+ },
+ {
+  "k": "Birleşik zamanlar",
+  "en": "Reconstructed times"
+ },
+ {
+  "k": "Durum ve işlemler",
+  "en": "Status and operations"
+ },
+ {
+  "k": "decomposeParDict yok.",
+  "en": "No decomposeParDict."
+ },
+ {
+  "k": "processor klasörleri",
+  "en": "processor folders"
+ },
+ {
+  "k": "processor* sil",
+  "en": "Delete processor*"
+ },
+ {
+  "k": "reconstructPar (son zaman)",
+  "en": "reconstructPar (latest time)"
+ },
+ {
+  "k": "reconstructPar (tümü)",
+  "en": "reconstructPar (all)"
+ },
+ {
+  "k": "Çalıştır panelinde \"Paralel\" seçildiğinde decomposePar → çözücü (mpirun -np N) → reconstructPar adımları otomatik eklenir ve numberOfSubdomains senkronlanır.",
+  "en": "When \"Parallel\" is selected in the Run panel, the decomposePar → solver (mpirun -np N) → reconstructPar steps are added automatically and numberOfSubdomains is synchronized."
+ },
+ {
+  "k": "Çarpımı numberOfSubdomains olmalı, ör. (2 2 1).",
+  "en": "The product must equal numberOfSubdomains, e.g. (2 2 1)."
+ },
+ {
+  "k": "(mevcut sınır koşullarından türetildi).",
+  "en": "(derived from the current boundary conditions)."
+ },
+ {
+  "k": "Bu sözlükler serbest biçimlidir; şablon örnek içerir. cellZone gerekenler için Mesh → Araçlar → topoSet kullanın.",
+  "en": "These dictionaries are free-form; the template contains an example. For those that need a cellZone, use Mesh → Tools → topoSet."
+ },
+ {
+  "k": "Bu çözücü için ayrıntılı şablon yok; tüm ayarlar sözlük panellerinden ve Dosyalar'dan düzenlenebilir.",
+  "en": "There is no detailed template for this solver; all settings can be edited from the dictionary panels and Files."
+ },
+ {
+  "k": "Değiştir…",
+  "en": "Change…"
+ },
+ {
+  "k": "Difüzyon katsayısı DT",
+  "en": "Diffusion coefficient DT"
+ },
+ {
+  "k": "Duvar yaklaşımı (yeni alanlar için)",
+  "en": "Wall treatment (for new fields)"
+ },
+ {
+  "k": "Eski dosyaların yedeği: Dosyalar → Geçmiş.",
+  "en": "Backup of old files: Files → History."
+ },
+ {
+  "k": "Filtre genişliği (delta)",
+  "en": "Filter width (delta)"
+ },
+ {
+  "k": "Genellikle (0 -9.81 0) veya (0 0 -9.81). Mesh'inizin \"yukarı\" yönüne göre seçin.",
+  "en": "Usually (0 -9.81 0) or (0 0 -9.81). Choose according to the \"up\" direction of your mesh."
+ },
+ {
+  "k": "Gözeneklilik (porousSimpleFoam)",
+  "en": "Porosity (porousSimpleFoam)"
+ },
+ {
+  "k": "Hava (20°C) ≈ 1.5e-05, su ≈ 1.0e-06. Dinamik viskozite μ = ρν.",
+  "en": "Air (20°C) ≈ 1.5e-05, water ≈ 1.0e-06. Dynamic viscosity μ = ρν."
+ },
+ {
+  "k": "Hazır akışkan:",
+  "en": "Preset fluid:"
+ },
+ {
+  "k": "Isıl genleşme β",
+  "en": "Thermal expansion β"
+ },
+ {
+  "k": "JANAF / polinom katsayıları için dosyayı doğrudan düzenleyin.",
+  "en": "Edit the file directly for JANAF / polynomial coefficients."
+ },
+ {
+  "k": "Kaldırıldı:",
+  "en": "Removed:"
+ },
+ {
+  "k": "Laminer akış: türbülans modeli yok.",
+  "en": "Laminar flow: no turbulence model."
+ },
+ {
+  "k": "MRF (dönen referans bölgesi)",
+  "en": "MRF (rotating reference zone)"
+ },
+ {
+  "k": "Model ayrıntıları",
+  "en": "Model details"
+ },
+ {
+  "k": "Model katsayılarını değiştirmek için",
+  "en": "To change the model coefficients,"
+ },
+ {
+  "k": "Mol ağırlığı",
+  "en": "Molecular weight"
+ },
+ {
+  "k": "Newtonian dışındaki modeller için parametreler <model>Coeffs alt sözlüğüne yazılır.",
+  "en": "For non-Newtonian models, parameters are written to the <model>Coeffs sub-dictionary."
+ },
+ {
+  "k": "Referans sıcaklık",
+  "en": "Reference temperature"
+ },
+ {
+  "k": "SRF (tek dönen çerçeve)",
+  "en": "SRF (single rotating frame)"
+ },
+ {
+  "k": "Taşınım modeli",
+  "en": "Transport model"
+ },
+ {
+  "k": "Taşınım özellikleri (transportProperties)",
+  "en": "Transport properties (transportProperties)"
+ },
+ {
+  "k": "Termofiziksel özellikler",
+  "en": "Thermophysical properties"
+ },
+ {
+  "k": "Türbülans Prandtl",
+  "en": "Turbulent Prandtl"
+ },
+ {
+  "k": "Türbülans modeli güncellendi",
+  "en": "Turbulence model updated"
+ },
+ {
+  "k": "Yeni alanlar:",
+  "en": "New fields:"
+ },
+ {
+  "k": "Yeni model için gerekli div(phi,k)... şemaları ve lineer çözücüleri ekler. Kapalıysa yalnızca turbulenceProperties ve eksik alanlar oluşturulur.",
+  "en": "Adds the div(phi,k)... schemes and linear solvers required for the new model. If off, only turbulenceProperties and missing fields are created."
+ },
+ {
+  "k": "Yeniden oluşturuldu:",
+  "en": "Regenerated:"
+ },
+ {
+  "k": "Yerçekimi (constant/g)",
+  "en": "Gravity (constant/g)"
+ },
+ {
+  "k": "Yüzey gerilimi σ",
+  "en": "Surface tension σ"
+ },
+ {
+  "k": "Zaman ayarları (deltaT, endTime, adjustTimeStep) çözücü sınıfına göre sıfırlandı.",
+  "en": "Time settings (deltaT, endTime, adjustTimeStep) were reset according to the solver class."
+ },
+ {
+  "k": "alt sözlüğünü Dosyalar panelinden ekleyin.",
+  "en": "add the sub-dictionary from the Files panel."
+ },
+ {
+  "k": "constant/g oluştur",
+  "en": "Create constant/g"
+ },
+ {
+  "k": "g vektörü",
+  "en": "g vector"
+ },
+ {
+  "k": "türbülans modelli",
+  "en": "with turbulence model"
+ },
+ {
+  "k": "Çözücü değiştirildi",
+  "en": "Solver changed"
+ },
+ {
+  "k": "Çözücü seç",
+  "en": "Select solver"
+ },
+ {
+  "k": "Şablonlu çözücüye geçişte fvSchemes/fvSolution yeniden üretilir (eski hali geçmişe yedeklenir), eksik alan ve özellik dosyaları oluşturulur; mevcut sınır koşulları korunur.",
+  "en": "When switching to a solver with a template, fvSchemes/fvSolution are regenerated (the old version is backed up to history), and missing field and property files are created; existing boundary conditions are preserved."
+ },
+ {
+  "k": "Şablonsuz: yalnızca application değişir; gerekli dosyaları tutorial'dan alın.",
+  "en": "No template: only application changes; get the required files from the tutorial."
+ },
+ {
+  "k": "Şema/çözüm sözlüklerini de güncelle",
+  "en": "Also update scheme/solution dictionaries"
+ },
+ {
+  "k": "μ ve ρ girin",
+  "en": "Enter μ and ρ"
+ },
+ {
+  "k": "μ ve ρ'dan ν:",
+  "en": "ν from μ and ρ:"
+ },
+ {
+  "k": "Bu logu teşhis et",
+  "en": "Diagnose this log"
+ },
+ {
+  "k": "Courant grafiği",
+  "en": "Courant plot"
+ },
+ {
+  "k": "Henüz veri yok. Çözücüyü çalıştırın veya fonksiyon nesnesi ekleyin.",
+  "en": "No data yet. Run the solver or add a function object."
+ },
+ {
+  "k": "Loglar (residual geçmişi)",
+  "en": "Logs (residual history)"
+ },
+ {
+  "k": "Residual grafiği",
+  "en": "Residual plot"
+ },
+ {
+  "k": "Tablo boş/okunamadı",
+  "en": "Table is empty/unreadable"
+ },
+ {
+  "k": "Yalnızca son çalıştırma",
+  "en": "Last run only"
+ },
+ {
+  "k": "başlangıç residual",
+  "en": "initial residual"
+ },
+ {
+  "k": "iterasyon / zaman",
+  "en": "iteration / time"
+ },
+ {
+  "k": "yakınsadı ✓",
+  "en": "converged ✓"
+ },
+ {
+  "k": "· parçalar:",
+  "en": "· parts:"
+ },
+ {
+  "k": "çöktü ✗",
+  "en": "diverged ✗"
+ },
+ {
+  "k": "3B görünümde hiçbir şey gösterme",
+  "en": "Show nothing in the 3D view"
+ },
+ {
+  "k": "3B'den seç",
+  "en": "Select from 3D"
+ },
+ {
+  "k": "Akım çizgileri (streamLine)",
+  "en": "Streamlines (streamLine)"
+ },
+ {
+  "k": "Akım çizgisi oluştur",
+  "en": "Create streamlines"
+ },
+ {
+  "k": "Alan istatistikleri",
+  "en": "Field statistics"
+ },
+ {
+  "k": "Alan-ort.",
+  "en": "Area avg."
+ },
+ {
+  "k": "Analiz (istatistik, prob, çizgi grafiği)",
+  "en": "Analysis (statistics, probe, line plot)"
+ },
+ {
+  "k": "Bu zamanda gösterilecek alan yok",
+  "en": "No field to show at this time"
+ },
+ {
+  "k": "Değerini görmek istediğiniz noktaya tıklayın",
+  "en": "Click the point whose value you want to see"
+ },
+ {
+  "k": "Düzgün (nokta interpolasyonu)",
+  "en": "Smooth (point interpolation)"
+ },
+ {
+  "k": "Düzlem kesiti (interpolasyonlu)",
+  "en": "Plane slice (interpolated)"
+ },
+ {
+  "k": "Dışa aktar",
+  "en": "Export"
+ },
+ {
+  "k": "Ekran görüntüsü",
+  "en": "Screenshot"
+ },
+ {
+  "k": "Eş-değer yüzeyi (isoSurface)",
+  "en": "Iso-surface (isoSurface)"
+ },
+ {
+  "k": "Eş-yüzey oluştur",
+  "en": "Create iso-surface"
+ },
+ {
+  "k": "Görünüm — 3B görünüm boş açılır; ne göstereceğinizi seçin:",
+  "en": "View — the 3D view opens empty; choose what to show:"
+ },
+ {
+  "k": "Hücre kesiti (crinkle, mesh görünür)",
+  "en": "Cell slice (crinkle, mesh visible)"
+ },
+ {
+  "k": "Kapalıyken hücre değerleri düz renkle gösterilir (ParaView \"Cell Data\").",
+  "en": "When off, cell values are shown in flat color (ParaView \"Cell Data\")."
+ },
+ {
+  "k": "Kapalıysa tüm hacimden rastgele örneklenir.",
+  "en": "If off, samples are taken randomly from the whole volume."
+ },
+ {
+  "k": "Kesit düzleminde",
+  "en": "On the slice plane"
+ },
+ {
+  "k": "Kesit göster",
+  "en": "Show slice"
+ },
+ {
+  "k": "Kırpma (yarım hacim)",
+  "en": "Clip (half volume)"
+ },
+ {
+  "k": "Maks ok sayısı",
+  "en": "Max arrow count"
+ },
+ {
+  "k": "Mesh kenarları",
+  "en": "Mesh edges"
+ },
+ {
+  "k": "Nokta sayısı",
+  "en": "Number of points"
+ },
+ {
+  "k": "Nokta sorgula",
+  "en": "Query point"
+ },
+ {
+  "k": "OpenFOAM son işlem (akım çizgisi, eş-yüzey, fonksiyonlar)",
+  "en": "OpenFOAM post-processing (streamline, iso-surface, functions)"
+ },
+ {
+  "k": "Renk aralığı",
+  "en": "Color range"
+ },
+ {
+  "k": "Seçili alanla renklendirilmiş yüzeyler",
+  "en": "Surfaces colored by the selected field"
+ },
+ {
+  "k": "Sonuç (alan)",
+  "en": "Result (field)"
+ },
+ {
+  "k": "Sonuçları zip indir",
+  "en": "Download results as zip"
+ },
+ {
+  "k": "Sınır yüzeyleri ve mesh kenarları (düz renk)",
+  "en": "Boundary surfaces and mesh edges (flat color)"
+ },
+ {
+  "k": "Sınırları gizle",
+  "en": "Hide boundaries"
+ },
+ {
+  "k": "Tamamlandı — yeni alanlar alan listesinde",
+  "en": "Done — new fields are in the field list"
+ },
+ {
+  "k": "Tohum sayısı",
+  "en": "Number of seeds"
+ },
+ {
+  "k": "Tohum çizgisi başlangıç",
+  "en": "Seed line start"
+ },
+ {
+  "k": "Tohum çizgisi bitiş",
+  "en": "Seed line end"
+ },
+ {
+  "k": "Toplam debi",
+  "en": "Total flow rate"
+ },
+ {
+  "k": "Türbülans modeli gerektirenler (yPlus, wallShearStress…) çözücüyle \"-postProcess\" kipinde çalıştırılır.",
+  "en": "Those that require a turbulence model (yPlus, wallShearStress…) are run with the solver in \"-postProcess\" mode."
+ },
+ {
+  "k": "VTK (son zaman)",
+  "en": "VTK (latest time)"
+ },
+ {
+  "k": "VTK (tüm zamanlar)",
+  "en": "VTK (all times)"
+ },
+ {
+  "k": "VTK/EnSight çıktıları vaka klasöründe VTK/ ve EnSight/ altına yazılır; Windows'taki ParaView ile açılabilir (Vaka → Explorer'da aç).",
+  "en": "VTK/EnSight outputs are written under VTK/ and EnSight/ in the case folder; they can be opened with ParaView on Windows (Case → Open in Explorer)."
+ },
+ {
+  "k": "Vektör okları",
+  "en": "Vector arrows"
+ },
+ {
+  "k": "Yalnızca seçili zaman",
+  "en": "Selected time only"
+ },
+ {
+  "k": "Zamanları yenile",
+  "en": "Refresh times"
+ },
+ {
+  "k": "ortalama (hücre)",
+  "en": "average (cell)"
+ },
+ {
+  "k": "postProcess fonksiyonları",
+  "en": "postProcess functions"
+ },
+ {
+  "k": "|büyüklük|",
+  "en": "|magnitude|"
+ },
+ {
+  "k": "Çizgi grafiği",
+  "en": "Line plot"
+ },
+ {
+  "k": "Çizgi grafiği (en yakın hücre değeri)",
+  "en": "Line plot (nearest cell value)"
+ },
+ {
+  "k": "Çıktı bulunamadı (log'a bakın)",
+  "en": "No output found (see the log)"
+ },
+ {
+  "k": "— (geometri) —",
+  "en": "— (geometry) —"
+ },
+ {
+  "k": "0 dışındaki tüm zaman klasörleri, processor* ve postProcessing silinecek. Devam?",
+  "en": "All time folders except 0, processor* and postProcessing will be deleted. Continue?"
+ },
+ {
+  "k": "Adım seçilmedi",
+  "en": "No step selected"
+ },
+ {
+  "k": "Başlangıç alanlarını 0.orig'den kopyalar",
+  "en": "Copies the initial fields from 0.orig"
+ },
+ {
+  "k": "Canlı izleme",
+  "en": "Live monitoring"
+ },
+ {
+  "k": "Courant sayısı",
+  "en": "Courant number"
+ },
+ {
+  "k": "Geçmiş işler",
+  "en": "Past jobs"
+ },
+ {
+  "k": "Henüz iş yok.",
+  "en": "No jobs yet."
+ },
+ {
+  "k": "Kaldığı yerden devam (latestTime)",
+  "en": "Resume (latestTime)"
+ },
+ {
+  "k": "Kurulum hatalarını ve uygunsuz sınır koşullarını çalıştırmadan önce bulur ve bildirir; çalıştırmayı durdurmaz (Ayarlar’dan değiştirilebilir).",
+  "en": "Finds and reports setup errors and unsuitable boundary conditions before running; does not stop the run (can be changed in Settings)."
+ },
+ {
+  "k": "Paralel çalıştır",
+  "en": "Run in parallel"
+ },
+ {
+  "k": "Residual (başlangıç)",
+  "en": "Residual (initial)"
+ },
+ {
+  "k": "Sil ve başlat",
+  "en": "Delete and start"
+ },
+ {
+  "k": "Son çalıştırmadaki ön kontrol bildirimleri",
+  "en": "Pre-flight notices from the last run"
+ },
+ {
+  "k": "Temiz başlat (eski zamanları sil)",
+  "en": "Clean start (delete old times)"
+ },
+ {
+  "k": "Yine de çalıştır",
+  "en": "Run anyway"
+ },
+ {
+  "k": "Yine de çalıştırılsın mı? (Teşhis panelinde tek tıkla düzeltme önerileri var)",
+  "en": "Run anyway? (The Diagnostics panel has one-click fix suggestions)"
+ },
+ {
+  "k": "controlDict'e göre",
+  "en": "per controlDict"
+ },
+ {
+  "k": "decomposePar → mpirun -np N → reconstructPar otomatik eklenir. snappyHexMesh de paralel çalışır.",
+  "en": "decomposePar → mpirun -np N → reconstructPar is added automatically. snappyHexMesh also runs in parallel."
+ },
+ {
+  "k": "hedefler sağlandı",
+  "en": "targets met"
+ },
+ {
+  "k": "yarıda kaldı",
+  "en": "interrupted"
+ },
+ {
+  "k": "yeniden bağlandı",
+  "en": "reconnected"
+ },
+ {
+  "k": "Çalıştırma bu bildirimler nedeniyle durdurulmadı. Çözüm ıraksarsa ilk bakılacak yerler bunlardır.",
+  "en": "The run was not stopped because of these notices. If the solution diverges, these are the first places to look."
+ },
+ {
+  "k": "Önce ön kontrol yap",
+  "en": "Run pre-flight check first"
+ },
+ {
+  "k": "Önceki sunucu oturumundan kalan çözücü yeniden bağlandı",
+  "en": "Solver left over from a previous server session was reconnected"
+ },
+ {
+  "k": "Önerileri yenile",
+  "en": "Refresh suggestions"
+ },
+ {
+  "k": "İzlenen büyüklükler:",
+  "en": "Monitored quantities:"
+ },
+ {
+  "k": "İş yok.",
+  "en": "No jobs."
+ },
+ {
+  "k": "↕ değişiyor",
+  "en": "↕ changing"
+ },
+ {
+  "k": "Diğer (wallDist, fluxRequired, …)",
+  "en": "Other (wallDist, fluxRequired, …)"
+ },
+ {
+  "k": "Gerekli ama tanımsız",
+  "en": "Required but undefined"
+ },
+ {
+  "k": "Gerilme terimleri (dev2/dev) için",
+  "en": "For stress terms (dev2/dev)"
+ },
+ {
+  "k": "Iraksayan bir çözümde önce \"Kararlı\" ile başlayıp birkaç yüz iterasyon sonra \"Dengeli\"ye geçmek yaygın bir stratejidir.",
+  "en": "For a diverging solution, a common strategy is to start with \"Stable\" and switch to \"Balanced\" after a few hundred iterations."
+ },
+ {
+  "k": "Laplasyen (difüzyon)",
+  "en": "Laplacian (diffusion)"
+ },
+ {
+  "k": "Terim ekle",
+  "en": "Add term"
+ },
+ {
+  "k": "Türbülans modelleri duvar mesafesi için wallDist ister.",
+  "en": "Turbulence models require wallDist for the wall distance."
+ },
+ {
+  "k": "Yüzey-normal gradyan (snGrad)",
+  "en": "Surface-normal gradient (snGrad)"
+ },
+ {
+  "k": "Zaman türevi (ddt)",
+  "en": "Time derivative (ddt)"
+ },
+ {
+  "k": "eksik — çözücü bu terimi istiyor",
+  "en": "missing — the solver requires this term"
+ },
+ {
+  "k": "girdi yok",
+  "en": "no entries"
+ },
+ {
+  "k": "system/fvSchemes yok.",
+  "en": "No system/fvSchemes."
+ },
+ {
+  "k": "wallDist yöntemi",
+  "en": "wallDist method"
+ },
+ {
+  "k": "Şablondan oluştur",
+  "en": "Create from template"
+ },
+ {
+  "k": ">1 ise PIMPLE modu: büyük Courant sayılarında kararlılık sağlar.",
+  "en": "If >1, PIMPLE mode: provides stability at large Courant numbers."
+ },
+ {
+  "k": "Alan adı veya regex (ör. T, \"(U|k|omega)\", p_rghFinal)",
+  "en": "Field name or regex (e.g. T, \"(U|k|omega)\", p_rghFinal)"
+ },
+ {
+  "k": "Alan/denklem adı veya regex (ör. U, p, \".*\")",
+  "en": "Field/equation name or regex (e.g. U, p, \".*\")"
+ },
+ {
+  "k": "Gevşetme katsayıları (relaxationFactors)",
+  "en": "Relaxation factors (relaxationFactors)"
+ },
+ {
+  "k": "Kapalı alanlarda (hiçbir sınırda basınç sabit değilse) basınç seviyesini sabitler.",
+  "en": "In closed domains (if pressure is not fixed at any boundary), fixes the pressure level."
+ },
+ {
+  "k": "Ortogonal olmayan düzeltici",
+  "en": "Non-orthogonal corrector"
+ },
+ {
+  "k": "SIMPLE (consistent no): p 0.3, U 0.7 klasik değerlerdir. SIMPLEC (consistent yes): p gevşetmesiz, U 0.9. Geçici çözümlerde genellikle 1.",
+  "en": "SIMPLE (consistent no): p 0.3, U 0.7 are the classic values. SIMPLEC (consistent yes): no relaxation for p, U 0.9. For transient solutions usually 1."
+ },
+ {
+  "k": "SIMPLEC: genellikle daha hızlı yakınsar; p için gevşetme gerekmez (U 0.9 yeterli).",
+  "en": "SIMPLEC: usually converges faster; no relaxation needed for p (U 0.9 is enough)."
+ },
+ {
+  "k": "equations (denklem gevşetme: U, k, ε, h…)",
+  "en": "equations (equation relaxation: U, k, ε, h…)"
+ },
+ {
+  "k": "fields (alan gevşetme: p, rho)",
+  "en": "fields (field relaxation: p, rho)"
+ },
+ {
+  "k": "fvSolution çözücü ve türbülans modeline göre yeniden üretilsin mi? (mevcut hali geçmişe yedeklenir)",
+  "en": "Regenerate fvSolution according to the solver and turbulence model? (the current version is backed up to history)"
+ },
+ {
+  "k": "system/fvSolution yok.",
+  "en": "No system/fvSolution."
+ },
+ {
+  "k": "Şablondan yeniden üret…",
+  "en": "Regenerate from template…"
+ },
+ {
+  "k": "(MRF/fvOptions bu bölgeye başvuruyorsa güncelleyin)",
+  "en": "(update if MRF/fvOptions refer to this zone)"
+ },
+ {
+  "k": "+ Ekle",
+  "en": "+ Add"
+ },
+ {
+  "k": "+ alan değeri",
+  "en": "+ field value"
+ },
+ {
+  "k": "-rotateFields: U gibi alanlar mesh ile birlikte döner.",
+  "en": "-rotateFields: fields such as U rotate together with the mesh."
+ },
+ {
+  "k": "0.001 ya da (1 1 2)",
+  "en": "0.001 or (1 1 2)"
+ },
+ {
+  "k": "Akış yönü e1",
+  "en": "Flow direction e1"
+ },
+ {
+  "k": "Akışkan ρ / ν",
+  "en": "Fluid ρ / ν"
+ },
+ {
+  "k": "Alan (vektörde |büyüklük|)",
+  "en": "Field (|magnitude| for vectors)"
+ },
+ {
+  "k": "Alan değeri aralığı",
+  "en": "Field value range"
+ },
+ {
+  "k": "Alan değeri ata (setFields)",
+  "en": "Assign field value (setFields)"
+ },
+ {
+  "k": "Atalet (Δp ∝ U², filtre/ızgara)",
+  "en": "Inertial (Δp ∝ U², filter/grille)"
+ },
+ {
+  "k": "Az komşulu hücreler",
+  "en": "Cells with few neighbors"
+ },
+ {
+  "k": "Baffle yamaları oluşturuldu — Sınır Koşulları panelinde koşullarını kontrol edin",
+  "en": "Baffle patches created — check their conditions in the Boundary Conditions panel"
+ },
+ {
+  "k": "Bant genişliğini azaltır, lineer çözücüleri hızlandırır",
+  "en": "Reduces bandwidth, speeds up the linear solvers"
+ },
+ {
+  "k": "Başka bir mesh ile birleştir (mergeMeshes)",
+  "en": "Merge with another mesh (mergeMeshes)"
+ },
+ {
+  "k": "Bu tip için form yok — Dosyalar panelinde düzenleyin.",
+  "en": "No form for this type — edit it in the Files panel."
+ },
+ {
+  "k": "Bölge fiziği",
+  "en": "Zone physics"
+ },
+ {
+  "k": "Bölge içinde duran yamalar, ör. (shaft stator)",
+  "en": "Patches inside the zone, e.g. (shaft stator)"
+ },
+ {
+  "k": "Bölgeye (zone) dönüştür",
+  "en": "Convert to zone"
+ },
+ {
+  "k": "Canlı önizleme",
+  "en": "Live preview"
+ },
+ {
+  "k": "Dik yön direnç katı",
+  "en": "Cross-flow resistance factor"
+ },
+ {
+  "k": "Diğer vaka yolu",
+  "en": "Other case path"
+ },
+ {
+  "k": "Diğer vakanın mesh'i bu vakaya eklenir (yamalar ayrı kalır). Ortak yüzleri birleştirmek için ardından stitchMesh gerekir.",
+  "en": "The other case's mesh is added to this case (patches stay separate). To merge shared faces, stitchMesh is needed afterwards."
+ },
+ {
+  "k": "Döndürme ekseni",
+  "en": "Rotation axis"
+ },
+ {
+  "k": "Döndürülmüş kutu",
+  "en": "Rotated box"
+ },
+ {
+  "k": "Dönen referans çerçevesi (MRF)",
+  "en": "Rotating reference frame (MRF)"
+ },
+ {
+  "k": "Dönmeyen yamalar",
+  "en": "Non-rotating patches"
+ },
+ {
+  "k": "Düzlem noktası",
+  "en": "Plane point"
+ },
+ {
+  "k": "Düzlem normali",
+  "en": "Plane normal"
+ },
+ {
+  "k": "Düzlemin üstü (yarım uzay)",
+  "en": "Above the plane (half-space)"
+ },
+ {
+  "k": "Eksen başı",
+  "en": "Axis start"
+ },
+ {
+  "k": "Eksen noktası",
+  "en": "Axis point"
+ },
+ {
+  "k": "Eksen yönü",
+  "en": "Axis direction"
+ },
+ {
+  "k": "En fazla komşu",
+  "en": "Max neighbors"
+ },
+ {
+  "k": "Gözenekli bölge (Darcy-Forchheimer), ısı kaynağı, momentum kaynağı / ortalama hız sürücüsü.",
+  "en": "Porous zone (Darcy-Forchheimer), heat source, momentum source / mean velocity driver."
+ },
+ {
+  "k": "Gözenekli bölge ekle",
+  "en": "Add porous zone"
+ },
+ {
+  "k": "Gözenekli bölge yap",
+  "en": "Make porous zone"
+ },
+ {
+  "k": "Gözenekli kalınlık L",
+  "en": "Porous thickness L"
+ },
+ {
+  "k": "Hava ≈ 1.2 / 1.5e-5, su ≈ 1000 / 1e-6",
+  "en": "Air ≈ 1.2 / 1.5e-5, water ≈ 1000 / 1e-6"
+ },
+ {
+  "k": "Hedef ortalama hız",
+  "en": "Target mean velocity"
+ },
+ {
+  "k": "Hücre bölgeleri (cellZones)",
+  "en": "Cell zones (cellZones)"
+ },
+ {
+  "k": "Hücre seçimi (cellSet / cellZone)",
+  "en": "Cell selection (cellSet / cellZone)"
+ },
+ {
+  "k": "Isı / momentum kaynağı ekle",
+  "en": "Add heat / momentum source"
+ },
+ {
+  "k": "Kapalı STL içindeki yüzler",
+  "en": "Faces inside a closed STL"
+ },
+ {
+  "k": "Kapalı STL yüzeyinin içi",
+  "en": "Inside of a closed STL surface"
+ },
+ {
+  "k": "Kapalı yüzey",
+  "en": "Closed surface"
+ },
+ {
+  "k": "Katman sayısı",
+  "en": "Number of layers"
+ },
+ {
+  "k": "Kaynak ekle",
+  "en": "Add source"
+ },
+ {
+  "k": "Kaynak terimi S = −(ν·d + ½|U|·f)·U (kinematik). d ve f akışkandan bağımsız malzeme sabitleridir; ölçülen Δp onları belirler.",
+  "en": "Source term S = −(ν·d + ½|U|·f)·U (kinematic). d and f are fluid-independent material constants; the measured Δp determines them."
+ },
+ {
+  "k": "Kayıp tipi",
+  "en": "Loss type"
+ },
+ {
+  "k": "Kenar i",
+  "en": "Edge i"
+ },
+ {
+  "k": "Kenar j",
+  "en": "Edge j"
+ },
+ {
+  "k": "Kenar k",
+  "en": "Edge k"
+ },
+ {
+  "k": "Kutu içindeki yüzler",
+  "en": "Faces inside a box"
+ },
+ {
+  "k": "Köşe (origin)",
+  "en": "Corner (origin)"
+ },
+ {
+  "k": "Kümeler (sets)",
+  "en": "Sets"
+ },
+ {
+  "k": "Kümeye (set) dönüştür",
+  "en": "Convert to set"
+ },
+ {
+  "k": "Küre / küresel kabuk",
+  "en": "Sphere / spherical shell"
+ },
+ {
+  "k": "Küre içindeki yüzler",
+  "en": "Faces inside a sphere"
+ },
+ {
+  "k": "MRF (dönen bölge) yap",
+  "en": "Make MRF (rotating zone)"
+ },
+ {
+  "k": "MRF ekle",
+  "en": "Add MRF"
+ },
+ {
+  "k": "MRF, gözenekli bölge, fvOptions kaynakları ve çok bölgeli (CHT) çözümler cellZone kullanır.",
+  "en": "MRF, porous zones, fvOptions sources and multi-region (CHT) solutions use cellZones."
+ },
+ {
+  "k": "MRF, gözeneklilik, fvOptions ve splitMeshRegions için.",
+  "en": "For MRF, porosity, fvOptions and splitMeshRegions."
+ },
+ {
+  "k": "Mesh cellZone'lara göre ayrı bölgelere bölünecek. Devam?",
+  "en": "The mesh will be split into separate regions according to the cellZones. Continue?"
+ },
+ {
+  "k": "Mesh değiştiren işlemler",
+  "en": "Mesh-modifying operations"
+ },
+ {
+  "k": "Mesh düzleme göre aynalanır ve orijinalle birleştirilir (simetrik yarım modelden tam model). Düzlemdeki yama yüzleri birleşir.",
+  "en": "The mesh is mirrored about the plane and merged with the original (symmetric half model to full model). Patch faces on the plane are merged."
+ },
+ {
+  "k": "Mesh işlemleri",
+  "en": "Mesh operations"
+ },
+ {
+  "k": "Mesh sınırlarına yay",
+  "en": "Spread to mesh boundaries"
+ },
+ {
+  "k": "Mesh yok — önce Mesh panelinden mesh oluşturun ya da içe aktarın.",
+  "en": "No mesh — first create or import a mesh in the Mesh panel."
+ },
+ {
+  "k": "Mesh'te cellZone yok. Önce \"Seçim oluştur\" ile bir bölge tanımlayın (ör. rotoru saran silindir) ya da snappy refinementSurfaces → cellZone kullanın.",
+  "en": "No cellZone in the mesh. First define a zone with \"Create selection\" (e.g. a cylinder around the rotor) or use snappy refinementSurfaces → cellZone."
+ },
+ {
+  "k": "Nokta bölgeleri (pointZones)",
+  "en": "Point zones (pointZones)"
+ },
+ {
+  "k": "Normal (seçilen taraf)",
+  "en": "Normal (selected side)"
+ },
+ {
+  "k": "Normali belli yönde olanlar",
+  "en": "Those with a given normal direction"
+ },
+ {
+  "k": "Ortalama hız sürücüsü (periyodik kanal)",
+  "en": "Mean velocity driver (periodic channel)"
+ },
+ {
+  "k": "Seçilen hücreler her yönde ikiye bölünür (2B mesh'te yalnızca düzlem içi). Her kez hücre sayısı ≈ ×8 (2B: ×4).",
+  "en": "Selected cells are split in two in each direction (in a 2D mesh, in-plane only). Each time the cell count ≈ ×8 (2D: ×4)."
+ },
+ {
+  "k": "Seçilen sınır yüzleri mevcut yamalarından alınıp yeni yamaya taşınır (yama bölme). Ardından Sınır Koşulları panelinde koşul atayın.",
+  "en": "Selected boundary faces are taken from their current patches and moved to a new patch (patch splitting). Then assign a condition in the Boundary Conditions panel."
+ },
+ {
+  "k": "Seçim boş — parametreleri kontrol edin.",
+  "en": "Selection is empty — check the parameters."
+ },
+ {
+  "k": "Seçim dışındaki hücreler silinir; açıkta kalan yüzler verilen yamaya atanır.",
+  "en": "Cells outside the selection are deleted; exposed faces are assigned to the given patch."
+ },
+ {
+  "k": "Seçim oluştur",
+  "en": "Create selection"
+ },
+ {
+  "k": "Seçim oluşturucuda kullan",
+  "en": "Use in selection builder"
+ },
+ {
+  "k": "Seçimi büyüt (komşu katman)",
+  "en": "Grow selection (neighbor layer)"
+ },
+ {
+  "k": "Seçimi incelt (refineMesh)",
+  "en": "Refine selection (refineMesh)"
+ },
+ {
+  "k": "Seçimi system/topoSetDict olarak kaydeder; çalıştırmaz",
+  "en": "Saves the selection as system/topoSetDict; does not run it"
+ },
+ {
+  "k": "Seçimin dış yüzlerinden yönlendirilmiş faceZone (iç arayüz, baffle, akı ölçümü).",
+  "en": "Oriented faceZone from the outer faces of the selection (internal interface, baffle, flux measurement)."
+ },
+ {
+  "k": "Seçimle ne yapılsın?",
+  "en": "What to do with the selection?"
+ },
+ {
+  "k": "Silindir içindeki yüzler",
+  "en": "Faces inside a cylinder"
+ },
+ {
+  "k": "Son zaman adımındaki değerler kullanılır.",
+  "en": "Values at the last time step are used."
+ },
+ {
+  "k": "Sıkıştırılabilir/ısı çözücülerinde h (veya e); sıkıştırılamaz skaler taşınımda T.",
+  "en": "h (or e) in compressible/heat solvers; T in incompressible scalar transport."
+ },
+ {
+  "k": "Sınır yüzlerinden yeni yama (createPatch)",
+  "en": "New patch from boundary faces (createPatch)"
+ },
+ {
+  "k": "Sınırından faceZone",
+  "en": "faceZone from boundary"
+ },
+ {
+  "k": "Sınırından faceZone oluştur",
+  "en": "Create faceZone from boundary"
+ },
+ {
+  "k": "Sıra: merkeze alma → öteleme → döndürme → ölçek (OpenFOAM transformPoints sırası).",
+  "en": "Order: recentre → translate → rotate → scale (OpenFOAM transformPoints order)."
+ },
+ {
+  "k": "Taşı / döndür / ölçekle (transformPoints)",
+  "en": "Move / rotate / scale (transformPoints)"
+ },
+ {
+  "k": "Tek parça içe aktarılmış sınırları keskin kenarlardan ayrı yamalara böler (auto0, auto1, ...). Bölge bazlı kontrol için \"Seçim oluştur → Yüz seçimi → yeni yama\" kullanın.",
+  "en": "Splits an imported single-piece boundary into separate patches at sharp edges (auto0, auto1, ...). For region-based control use \"Create selection → Face selection → new patch\"."
+ },
+ {
+  "k": "Tek sayı (eşit) ya da vektör. mm → m için 0.001.",
+  "en": "A single number (uniform) or a vector. 0.001 for mm → m."
+ },
+ {
+  "k": "Toplam (absolute)",
+  "en": "Total (absolute)"
+ },
+ {
+  "k": "Tüm sınır yüzleri",
+  "en": "All boundary faces"
+ },
+ {
+  "k": "Uygulanamadı — konsol/teşhis panelinde ayrıntı",
+  "en": "Could not be applied — details in the console/Diagnostics panel"
+ },
+ {
+  "k": "Vaka yolu girin",
+  "en": "Enter the case path"
+ },
+ {
+  "k": "Vektör alanlarını da döndür",
+  "en": "Also rotate vector fields"
+ },
+ {
+  "k": "Viskoz (Δp ∝ U, köpük/lifli)",
+  "en": "Viscous (Δp ∝ U, foam/fibrous)"
+ },
+ {
+  "k": "W (toplam)",
+  "en": "W (total)"
+ },
+ {
+  "k": "Yalnızca iç yüzler için (internalFacesOnly).",
+  "en": "For internal faces only (internalFacesOnly)."
+ },
+ {
+  "k": "Yalnızca seçimi tut (subsetMesh)",
+  "en": "Keep only the selection (subsetMesh)"
+ },
+ {
+  "k": "Yalnızca topoSetDict yaz",
+  "en": "Write topoSetDict only"
+ },
+ {
+  "k": "Yamaları birleştir (createPatch)",
+  "en": "Merge patches (createPatch)"
+ }
+]

@@ -1,0 +1,1586 @@
+[
+ {
+  "k": "Mesh oluştur ve bölgelere ayır",
+  "en": "Generate mesh and split into regions"
+ },
+ {
+  "k": "Mesh oluşturuldu ve bölgelere ayrıldı. Sıradaki adım: sınır koşulları.",
+  "en": "Mesh generated and split into regions. Next step: boundary conditions."
+ },
+ {
+  "k": "Mesh ve bölgelere ayırma",
+  "en": "Mesh and region splitting"
+ },
+ {
+  "k": "Noktaları kaydet",
+  "en": "Save points"
+ },
+ {
+  "k": "Seç",
+  "en": "Select"
+ },
+ {
+  "k": "Snappy bölge noktaları",
+  "en": "Snappy region points"
+ },
+ {
+  "k": "Temas direnci (ör. termal macun, oksit tabakası) için arayüz yamasında katman kalınlığı ve iletkenliği girin.",
+  "en": "For contact resistance (e.g. thermal paste, oxide layer), enter the layer thickness and conductivity on the interface patch."
+ },
+ {
+  "k": "Yeniden bölgelere ayır",
+  "en": "Split into regions again"
+ },
+ {
+  "k": "Zone'suz hücreler →",
+  "en": "Unzoned cells →"
+ },
+ {
+  "k": "akışkan ekle",
+  "en": "add fluid"
+ },
+ {
+  "k": "ayrıldı",
+  "en": "split"
+ },
+ {
+  "k": "blockMesh → topoSet (katı bloklar) → bölgelere ayır → bölge alanları",
+  "en": "blockMesh → topoSet (solid blocks) → split into regions → region fields"
+ },
+ {
+  "k": "bölge",
+  "en": "region"
+ },
+ {
+  "k": "bölgelere ayır",
+  "en": "split into regions"
+ },
+ {
+  "k": "her bölge bir hücre bölgesi (cellZone) olsun → \"Bölgelere ayır\" → sınır koşulları. Üst çubuktaki \"Bölge\" seçimi Fizik, Sınır Koşulları,",
+  "en": "make each region a cell zone (cellZone) → \"Split into regions\" → boundary conditions. The \"Region\" selection in the top bar sets which region is shown by the Physics, Boundary Conditions,"
+ },
+ {
+  "k": "kalan hücreler",
+  "en": "remaining cells"
+ },
+ {
+  "k": "katı ekle",
+  "en": "add solid"
+ },
+ {
+  "k": "mesh + bölgeler",
+  "en": "mesh + regions"
+ },
+ {
+  "k": "snappyHexMesh her noktadan ulaşılabilen hücreleri o bölgenin zone'una koyar (locationsInMesh). Nokta, bölgenin içinde ve bir hücre yüzeyinin üstünde olmamalı. Kaydedince snappyHexMeshDict güncellenir; Mesh panelindeki sihirbaz da bu noktaları kullanır.",
+  "en": "snappyHexMesh puts the cells reachable from each point into that region's zone (locationsInMesh). The point must be inside the region and not on a cell face. Saving updates snappyHexMeshDict; the wizard in the Mesh panel also uses these points."
+ },
+ {
+  "k": "topoSet (zone'suz hücreler) → splitMeshRegions -cellZonesOnly → bölge alanları",
+  "en": "topoSet (unzoned cells) → splitMeshRegions -cellZonesOnly → region fields"
+ },
+ {
+  "k": "x y z (boş = yok)",
+  "en": "x y z (empty = none)"
+ },
+ {
+  "k": "zone yok",
+  "en": "no zone"
+ },
+ {
+  "k": "Bölge",
+  "en": "Region"
+ },
+ {
+  "k": "Bölge sıcaklık özeti",
+  "en": "Region temperature summary"
+ },
+ {
+  "k": "Katı–akışkan vakasında her bölgenin ayrı mesh'i var. \"Tüm bölgeler\" sıcaklığı katı ve akışkan boyunca tek ölçekle gösterir.",
+  "en": "In a solid–fluid case each region has its own mesh. \"All regions\" shows temperature on a single scale across solid and fluid."
+ },
+ {
+  "k": "Tüm bölgeler (ortak renk ölçeği)",
+  "en": "All regions (common color scale)"
+ },
+ {
+  "k": "Allrun.pre — tutorial hazırlık betiği (mesh, bölgeler, koşullar)",
+  "en": "Allrun.pre — tutorial setup script (mesh, regions, conditions)"
+ },
+ {
+  "k": "bölge alanları ve arayüz koşulları",
+  "en": "region fields and interface conditions"
+ },
+ {
+  "k": "topoSet (zone'suz hücreler → akışkan bölge)",
+  "en": "topoSet (unzoned cells → fluid region)"
+ },
+ {
+  "k": "1 hata",
+  "en": "1 error"
+ },
+ {
+  "k": "1 uyarı",
+  "en": "1 warning"
+ },
+ {
+  "k": "temiz",
+  "en": "clean"
+ },
+ {
+  "k": "yazma",
+  "en": "writes"
+ },
+ {
+  "k": "tahmini disk",
+  "en": "estimated disk"
+ },
+ {
+  "k": "uygulama",
+  "en": "application"
+ },
+ {
+  "k": "1 üst düzey gövde",
+  "en": "1 top-level body"
+ },
+ {
+  "k": "1 yama",
+  "en": "1 patch"
+ },
+ {
+  "k": "1 hücre",
+  "en": "1 cell"
+ },
+ {
+  "k": "sağdaki: çekirdek hücre Δs",
+  "en": "right: core cell Δs"
+ },
+ {
+  "k": "Temizle…",
+  "en": "Clean…"
+ },
+ {
+  "k": "Ara…",
+  "en": "Search…"
+ },
+ {
+  "k": "hedef",
+  "en": "target"
+ },
+ {
+  "k": "z min (alt)",
+  "en": "z min (bottom)"
+ },
+ {
+  "k": "arka",
+  "en": "back"
+ },
+ {
+  "k": "sol",
+  "en": "left"
+ },
+ {
+  "k": "duvar",
+  "en": "wall"
+ },
+ {
+  "k": "h₀/2^seviye",
+  "en": "h₀/2^level"
+ },
+ {
+  "k": "seviye",
+  "en": "level"
+ },
+ {
+  "k": "katman",
+  "en": "layers"
+ },
+ {
+  "k": "maks",
+  "en": "max"
+ },
+ {
+  "k": "nokta",
+  "en": "points"
+ },
+ {
+  "k": "boyut",
+  "en": "dimensions"
+ },
+ {
+  "k": "hex/prizma/tet/poli",
+  "en": "hex/prism/tet/poly"
+ },
+ {
+  "k": "uyumlu",
+  "en": "compatible"
+ },
+ {
+  "k": "derlenmedi",
+  "en": "not built"
+ },
+ {
+  "k": "derlendi",
+  "en": "built"
+ },
+ {
+  "k": "Nerede:",
+  "en": "Where:"
+ },
+ {
+  "k": "Nerede",
+  "en": "Where"
+ },
+ {
+  "k": "otomatik",
+  "en": "auto"
+ },
+ {
+  "k": "süreklilik sağlanmış",
+  "en": "continuity satisfied"
+ },
+ {
+  "k": "son değerler",
+  "en": "last values"
+ },
+ {
+  "k": "Malzeme",
+  "en": "Material"
+ },
+ {
+  "k": "T maks [K]",
+  "en": "T max [K]"
+ },
+ {
+  "k": "T ort. [K]",
+  "en": "T mean [K]"
+ },
+ {
+  "k": "maks (x y z)",
+  "en": "max (x y z)"
+ },
+ {
+  "k": "türbülans",
+  "en": "turbulence"
+ },
+ {
+  "k": "{0} dosyasında bir sınır koşulu 'value $internalField;' kullanıyor, fakat iç alan 'nonuniform List<...>' (setFields, mapFields, potentialFoam veya mesh aracı tarafından yazılmış). OpenFOAM bir liste değerini makroyla iki kez kopyalayamaz ve bu hatayı verir. Makroyu somut bir değerle ('uniform 0') değiştirmek yeterlidir; çözücü bu değeri ilk adımda zaten yeniden hesaplar.",
+  "en": "{0} has a boundary condition that uses 'value $internalField;', but the internal field is 'nonuniform List<...>' (written by setFields, mapFields, potentialFoam or a mesh tool). OpenFOAM cannot copy a list value twice through a macro and gives this error. Replacing the macro with a concrete value ('uniform 0') is enough; the solver recomputes this value in the first step anyway.",
+  "pattern": true
+ },
+ {
+  "k": "{0} sıkıştırılabilir/ısı transferi çözücülerinde mutlak basınçtır (atmosfer ≈ 100000 Pa). '{1}' sınırında {2} {3} Pa verilmiş; termo paketi negatif/sıfır yoğunlukla ilk adımda çöker. Kinematik basınç (m²/s²) yalnızca sıkıştırılamaz çözücülerde kullanılır.",
+  "en": "{0} is absolute pressure in compressible/heat-transfer solvers (atmosphere ≈ 100000 Pa). On boundary '{1}', {2} {3} Pa was given; the thermo package crashes in the first step with negative/zero density. Kinematic pressure (m²/s²) is used only in incompressible solvers.",
+  "pattern": true
+ },
+ {
+  "k": "İstenen zamanda '{0}' alanı yok ya da yüklenmedi. postProcess fonksiyonları için alanlar '-fields ({1})' ile önceden yüklenmelidir; ayrıca seçilen zaman klasöründe dosyanın varlığını kontrol edin (paralel çözümde reconstructPar yapılmamış olabilir).",
+  "en": "At the requested time, '{0}' field does not exist or was not loaded. For postProcess functions, fields must be preloaded with '-fields ({1})'; also check that the file exists in the selected time directory (reconstructPar may not have been run in a parallel solve).",
+  "pattern": true
+ },
+ {
+  "k": "Tüm açık sınırlarda hız belirlenmiş ama giren ve çıkan debi eşit değil ({0}). Sıkıştırılamaz akışta süreklilik sağlanamaz; basınç denklemi yakınsamaz. Bir sınırı basınç çıkışı yapın (p fixedValue, U zeroGradient/inletOutlet).",
+  "en": "Velocity is specified on all open boundaries but the inflow and outflow rates are not equal ({0}). Continuity cannot be satisfied in incompressible flow; the pressure equation will not converge. Make one boundary a pressure outlet (p fixedValue, U zeroGradient/inletOutlet).",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' yamasının mesh tipi '{1}', ama {2} alanında '{3}' kısıt koşulu kullanılmış. Kısıt koşulları (empty, symmetryPlane, wedge, cyclic) mesh yama tipiyle birebir eşleşmeli. 2B durumlarda ön/arka yamaların mesh tipi 'empty' olmalıdır.",
+  "en": "Patch '{0}' has mesh type '{1}', but field {2} uses the constraint condition '{3}'. Constraint conditions (empty, symmetryPlane, wedge, cyclic) must exactly match the mesh patch type. In 2D cases, the mesh type of the front/back patches must be 'empty'.",
+  "pattern": true
+ },
+ {
+  "k": "Dış akış seçilmişti ama mesh arka plan kutusunun yalnızca %{0}'ini dolduruyor: locationInMesh gövdenin İÇİNDE kalmış, arka plan yamaları (giriş/çıkış/yanlar) silinmiş. locationInMesh gövdenin DIŞINDA, kutunun içinde olmalı.",
+  "en": "External flow was selected but the mesh fills only {0}% of the background box: locationInMesh stayed INSIDE the body, background patches (inlet/outlet/sides) were removed. locationInMesh must be OUTSIDE the body, inside the box.",
+  "pattern": true
+ },
+ {
+  "k": "İşlemci başına ~20-50 bin hücre altında iletişim maliyeti hesaptan büyük olur; paralel çalıştırma seriden yavaş kalabilir. Bu mesh için önerilen ≤ {0} işlemci. Paralel çalıştıracaksanız numberOfSubdomains'i düşürün.",
+  "en": "Below ~20-50k cells per processor the communication cost exceeds the computation; parallel running may be slower than serial. Recommended for this mesh: ≤ {0} processors. If you will run in parallel, reduce numberOfSubdomains.",
+  "pattern": true
+ },
+ {
+  "k": "Çözücü '{0}' terimi için bir şema arıyor fakat system/fvSchemes → {1} içinde bulunamadı (ve 'default none' olduğu için varsayılan da yok). Bu, seçilen çözücü/türbülans modeli ile şemalar uyumsuz olduğunda olur.",
+  "en": "The solver is looking for a scheme for term '{0}' but system/fvSchemes → {1} does not define it (and there is no default because of 'default none'). This happens when the selected solver/turbulence model and the schemes are incompatible.",
+  "pattern": true
+ },
+ {
+  "k": "decomposePar mesh'ten önce 0/ alanlarını da ayrıştırmaya çalıştı ve '{0}' yaması için sınır koşulu bulamadı. Mesh üretirken alanlar gerekmez: decomposePar '-copyZero' ile yalnızca 0 klasörünü kopyalamalıdır.",
+  "en": "Before meshing, decomposePar also tried to decompose the 0/ fields and could not find a boundary condition for patch '{0}'. Fields are not needed when generating a mesh: decomposePar should only copy the 0 folder with '-copyZero'.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' sınırında U '{1}' ve {2} '{3}': ikisi de gradyan koşulu. Bu sınırdan geçen akış belirsizdir; çıkış ise basıncı sabitleyin (fixedValue), giriş ise hızı verin. Duvar ise mesh tipini 'wall' ve U'yu noSlip yapın.",
+  "en": "On boundary '{0}', U '{1}' and {2} '{3}': both are gradient conditions. Flow through this boundary is undefined; for an outlet fix the pressure (fixedValue), for an inlet specify the velocity. For a wall, set the mesh type to 'wall' and U to noSlip.",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1} iç alanı nonuniform (liste) ve bazı sınır koşulları 'value $internalField;' kullanıyor. OpenFOAM v2606 bunu okurken 'compound has already been transferred' hatası verir (decomposePar/çözücü çöker).",
+  "en": "{0}/{1} internal field is nonuniform (list) and some boundary conditions use 'value $internalField;'. OpenFOAM v2606 raises a 'compound has already been transferred' error when reading this (decomposePar/solver crashes).",
+  "pattern": true
+ },
+ {
+  "k": "empty yamalarında {0} yüz var; tek hücre kalınlığındaki 2B bir mesh'te bu sayı 2 × hücre sayısı = {1} olmalı. Mesh ilgili yönde birden fazla hücre içeriyor olabilir ya da empty yanlış yamaya atanmış.",
+  "en": "empty patches have {0} faces; in a 2D mesh one cell thick this number must be 2 × cell count = {1}. The mesh may contain more than one cell in that direction, or empty may be assigned to the wrong patch.",
+  "pattern": true
+ },
+ {
+  "k": "{0} ortalama y+ ≈ {1}. '{2}' logaritmik bölgeyi (y+ ≳ 30) varsayar; y+ < 11'de duvar kayma gerilmesi hatalı hesaplanır. nutUSpaldingWallFunction tüm y+ aralığında geçerlidir; ya da ilk hücreyi büyütün.",
+  "en": "{0} average y+ ≈ {1}. '{2}' assumes the log region (y+ ≳ 30); at y+ < 11 the wall shear stress is computed incorrectly. nutUSpaldingWallFunction is valid over the whole y+ range; or enlarge the first cell.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' sınırında U ({1}) ve {2} ({3}) birlikte belirlenmiş. Sıkıştırılamaz akışta bir sınırda ya hız ya basınç belirlenir; ikisi birden aşırı tanımlıdır ve süreklilik hatasına/ıraksamaya yol açabilir.",
+  "en": "On boundary '{0}', U ({1}) and {2} ({3}) are both specified. In incompressible flow either velocity or pressure is specified on a boundary; both together is over-specified and can cause a continuity error/divergence.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' yalnızca simetrik matrisler (basınç denklemi) için kullanılabilir. Hız, türbülans ve enerji denklemleri asimetrik matris üretir; bunlar için PBiCGStab, smoothSolver veya GAMG kullanın.",
+  "en": "'{0}' can only be used for symmetric matrices (pressure equation). Velocity, turbulence and energy equations produce asymmetric matrices; use PBiCGStab, smoothSolver or GAMG for them.",
+  "pattern": true
+ },
+ {
+  "k": "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış.",
+  "en": "The {0} list contains {1} values, but the mesh expects {2} elements. The field file was written for a different (old) mesh: old result/info fields were left over after the mesh was regenerated.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' alanında negatif değerler oluşuyor ve OpenFOAM bunları kırpıyor (bounding). Son: min {1}. Başlangıçta birkaç kez normaldir; sürekli oluyorsa türbülans çözümü sağlıksızdır.",
+  "en": "'{0}' field is producing negative values and OpenFOAM is clipping them (bounding). Latest: min {1}. A few occurrences at the start are normal; if it keeps happening, the turbulence solution is unhealthy.",
+  "pattern": true
+ },
+ {
+  "k": "t = {0}. Ortalama, hücre değerlerinin ağırlıksız ortalamasıdır. Yüzeylerden geçen ısı için postProcess fonksiyonu \"wallHeatFlux\" kullanılabilir (seçili bölgede çalışır).",
+  "en": "t = {0}. The average is the unweighted mean of cell values. For heat through surfaces, the postProcess function \"wallHeatFlux\" can be used (runs on the selected region).",
+  "pattern": true
+ },
+ {
+  "k": "Girişteki {0} = {1} ile türbülans viskozite oranı νt/ν ≈ {2}. Tipik aralık 1–100 (dış akışta 1–10). Çok büyük değer akışı aşırı sönümler; çok küçük değer türbülansı yok eder.",
+  "en": "At the inlet, {0} = {1} gives a turbulent viscosity ratio νt/ν ≈ {2}. Typical range is 1–100 (1–10 for external flow). A very large value over-damps the flow; a very small value suppresses turbulence.",
+  "pattern": true
+ },
+ {
+  "k": "controlDict 'libs' içindeki {0} hiçbir kütüphane dizininde yok ($FOAM_USER_LIBBIN, $FOAM_SITE_LIBBIN, $FOAM_LIBBIN). Yazım hatası ya da derlenmemiş bir proje olabilir.",
+  "en": "Entry in controlDict 'libs': {0} is not in any library directory ($FOAM_USER_LIBBIN, $FOAM_SITE_LIBBIN, $FOAM_LIBBIN). It may be a typo or an unbuilt project.",
+  "pattern": true
+ },
+ {
+  "k": "Tahmin: U = {0} m/s{1}, ν = {2} m²/s; gövdeler için düz levha, alanı boydan boya geçen duvarlar için kanal korelasyonu. Gerçek y+ çözümden sonra Kalite sekmesinde ölçülür.",
+  "en": "Estimate: U = {0} m/s{1}, ν = {2} m²/s; flat-plate correlation for bodies, channel correlation for walls spanning the whole domain. The actual y+ is measured in the Quality tab after solving.",
+  "pattern": true
+ },
+ {
+  "k": "Mesh'te '{0}' adlı bir yama var ama {1} dosyasının boundaryField bölümünde karşılığı yok. Mesh yeniden oluşturulduğunda (snappy/import) yama adları değişmiş olabilir.",
+  "en": "The mesh has a patch '{0}' but {1} has no matching entry in its boundaryField section. Patch names may have changed when the mesh was regenerated (snappy/import).",
+  "pattern": true
+ },
+ {
+  "k": "Çözücü beklenmedik şekilde çöktü (çıkış kodu {0}) — {1} zamanında, logda hata mesajı yok. Windows'ta bu genellikle kayan nokta istisnasıdır, yani çözüm ıraksamıştır.",
+  "en": "Solver crashed unexpectedly (exit code {0}) — at time {1}, no error message in the log. On Windows this is usually a floating-point exception, i.e. the solution has diverged.",
+  "pattern": true
+ },
+ {
+  "k": "{0} içinde kendi derlediğiniz '{1}' tipi kullanılıyor, ama bu tipi içeren lib{2}.so controlDict 'libs' listesinde yok. Çözücü 'Unknown … type' hatasıyla duracak.",
+  "en": "{0} uses your own compiled '{1}' type, but lib{2}.so, which contains this type, is not in the controlDict 'libs' list. The solver will stop with an 'Unknown … type' error.",
+  "pattern": true
+ },
+ {
+  "k": "system/decomposeParDict numberOfSubdomains = {0}, fakat mpirun -np {1} ile başlatıldı. İkisi aynı olmalı ve decomposePar bu sayıyla yeniden çalıştırılmalı.",
+  "en": "system/decomposeParDict numberOfSubdomains = {0}, but mpirun -np {1} was used. The two must be the same, and decomposePar must be rerun with this count.",
+  "pattern": true
+ },
+ {
+  "k": "İlk katman Δs'nin {0} katı: snappy için çok ince; katman kapsaması düşebilir. relativeSizes false + yüzey seviyesini 1 artırmak yardımcı olur.",
+  "en": "First layer is {0}× Δs: too thin for snappy; layer coverage may drop. relativeSizes false + raising the surface level by 1 may help.",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] {0} hazır. Kullanmak için vakada controlDict 'libs' listesine lib{1}.so ekleyin (BC panelinde tip seçildiğinde otomatik eklenir).",
+  "en": "[myFoam] {0} ready. To use it, add lib{1}.so to the case's controlDict 'libs' list (added automatically when a type is selected in the BC panel).",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' girdisi {1}. satırda başlıyor ama {2}. satıra kadar düzgün bitmiyor. Büyük olasılıkla ';' eksik ya da parantez/süslü parantez dengesiz.",
+  "en": "Entry '{0}' starts at line {1} but does not end properly before line {2}. Most likely a ';' is missing or parentheses/braces are unbalanced.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' yamasında ({1}) '{2}' tipi bu çözücü/alan için tanınmıyor. Yazım hatası olabilir veya bu tip ilgili kütüphane yüklenmeden kullanılamaz.{3}",
+  "en": "'{0}' patch ({1}): type '{2}' is not recognized for this solver/field. It may be a typo, or this type cannot be used unless the relevant library is loaded.{3}",
+  "pattern": true
+ },
+ {
+  "k": "{0} adım çözülecek ama sonuçlar her {1} adımda bir yazılıyor; son {2} adımın sonucu kaydedilmez (çözüm biter ama son durum diske yazılmaz).",
+  "en": "{0} steps will be solved but results are written every {1} steps; the result of the last {2} steps is not saved (the solution finishes but the final state is not written to disk).",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] y+ tahmini — U = {0} m/s{1}, ν = {2} m²/s, duvar başına düz levha (gövde) / kanal (alanı boydan boya geçen duvar) korelasyonu",
+  "en": "[myFoam] y+ estimate — U = {0} m/s{1}, ν = {2} m²/s, per-wall flat-plate (body) / channel (wall spanning the whole domain) correlation",
+  "pattern": true
+ },
+ {
+  "k": "OpenFOAM kütüphaneyi açamadı: {0}. 'undefined symbol' genellikle Make/options içinde LIB_LIBS (-l…) eksik olduğu anlamına gelir.",
+  "en": "OpenFOAM could not open the library: {0}. 'undefined symbol' usually means LIB_LIBS (-l…) is missing in Make/options.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' bir duvar ama U={1} yüzeyin normaline {2}° açıda; duvardan kütle girer/çıkar. Hareketli duvar için hız yüzeye teğet olmalı.",
+  "en": "'{0}' is a wall but U={1} is at {2}° to the surface normal; mass enters/leaves through the wall. For a moving wall the velocity must be tangent to the surface.",
+  "pattern": true
+ },
+ {
+  "k": "$FOAM_SRC içinde {0} türetilmiş koşul. Sınıf adları ve TypeName yeni ada çevrilir, Make/options modülüne göre hazırlanır.",
+  "en": "{0} derived conditions in $FOAM_SRC. Class names and TypeName are converted to the new name, and Make/options is prepared according to the module.",
+  "pattern": true
+ },
+ {
+  "k": "Basınç çıkışında {0} genellikle zeroGradient ya da inletOutlet olur; sabit değer çıkışta yapay sınır tabakası oluşturur.",
+  "en": "At a pressure outlet, {0} is usually zeroGradient or inletOutlet; a fixed value at the outlet creates an artificial boundary layer.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' sizin derlediğiniz lib{1}.so kütüphanesinde tanımlı, ama controlDict 'libs' listesinde yok; çözücü bu tipi tanımıyor.",
+  "en": "'{0}' is defined in your compiled library lib{1}.so, but it is not in the controlDict 'libs' list; the solver does not recognize this type.",
+  "pattern": true
+ },
+ {
+  "k": "Bu vakada zaten çalışan bir iş var ({0}{1}{2}). İkinci bir çözücü başlatılmaz: önce 'Yaz ve durdur' veya 'Öldür' ile durdurun.",
+  "en": "A job is already running in this case ({0}{1}{2}). A second solver will not be started: stop it first with 'Write and stop' or 'Kill'.",
+  "pattern": true
+ },
+ {
+  "k": "{0} yüz — tek tek adlandırma için \"Yüz seçerek adlandır\" (komşu/grup seçimiyle) ya da yukarıdaki grup adlarını kullanın.",
+  "en": "{0} faces — use \"Name by selecting faces\" (with neighbor/group selection) or the group names above to name them individually.",
+  "pattern": true
+ },
+ {
+  "k": "<p>Not: Basınç birimi {0}. Kuvvet ön izlemesi yalnızca basınç kuvvetidir; viskoz kısım OpenFOAM forces sonucundadır.</p>",
+  "en": "<p>Note: pressure unit {0}. The force preview is the pressure force only; the viscous part is in the OpenFOAM forces result.</p>",
+  "pattern": true
+ },
+ {
+  "k": "Şu bölgelerin mesh'i yok: {0}. Genel mesh'teki hücre bölgeleri (cellZone) splitMeshRegions ile ayrı mesh'lere bölünmeli.",
+  "en": "These regions have no mesh: {0}. Cell zones (cellZone) in the global mesh must be split into separate meshes with splitMeshRegions.",
+  "pattern": true
+ },
+ {
+  "k": "Son sonuç (t={0}) yalnızca processor* klasörlerinde; burada gösterilen en son zaman {1}. Görselleştirmek için birleştirin:",
+  "en": "The latest result (t={0}) exists only in the processor* folders; the most recent time shown here is {1}. Reconstruct to visualize:",
+  "pattern": true
+ },
+ {
+  "k": "processor* içinde t={0} var (birleştirilmiş en son zaman: {1}): yeniden ayrıştırma atlandı, kaldığı yerden devam edilecek",
+  "en": "processor* has t={0} (latest reconstructed time: {1}): re-decomposition skipped, will resume where it left off",
+  "pattern": true
+ },
+ {
+  "k": "Bölge: {0} ({1}) — değerler {2}/{3}/ içindeki alanlara yazılır. Diğer bölgeler için üst çubuktaki \"Bölge\" seçimini değiştirin.",
+  "en": "Region: {0} ({1}) — values are written to the fields in {2}/{3}/. To see other regions, change the \"Region\" selection in the top bar.",
+  "pattern": true
+ },
+ {
+  "k": "{0} kapalı değil: içi/dışı ayrımı güvenilmez (CAD panelinden ya da Geometri panelindeki onarım araçlarıyla kapatın).",
+  "en": "{0} is not closed: the inside/outside distinction is unreliable (close it in the CAD panel or with the repair tools in the Geometry panel).",
+  "pattern": true
+ },
+ {
+  "k": "Seçili akışkan bölgesiyle ({0} akış) uyuşmuyor — \"Otomatik bul\" ya da \"3B'de yüzeye tıkla\" ile yeniden yerleştirin.",
+  "en": "Does not match the selected fluid region ({0} flow) — place it again with \"Find automatically\" or \"Click surface in 3D\".",
+  "pattern": true
+ },
+ {
+  "k": "U = {0} ama '{1}' yamasının dış normali ≈ ({2}). Bu sınırdan akış girmez, çıkar. Hız vektörünün işaretini kontrol edin.",
+  "en": "U = {0} but the outward normal of patch '{1}' ≈ ({2}). Flow leaves through this boundary rather than entering. Check the sign of the velocity vector.",
+  "pattern": true
+ },
+ {
+  "k": "Son katman çekirdek hücreden {0}× ince: ani geçiş. Katman sayısını/r'yi artırın ya da yüzey seviyesini yükseltin.",
+  "en": "Last layer is {0}× thinner than the core cell: abrupt transition. Increase the layer count/r or raise the surface level.",
+  "pattern": true
+ },
+ {
+  "k": "Kütüphane yalnızca {0} kullanıcı dizininde var; {1} ile çalışmaz (ABI farklı). Kaynağı bu sürümle yeniden derleyin.",
+  "en": "The library exists only in the {0} user directory; it will not work with {1} (different ABI). Rebuild the source with this version.",
+  "pattern": true
+ },
+ {
+  "k": "{0} çözücünün kaynağı bulundu. Klon, atasının şablonlarını, alan listesini ve ön kontrol kurallarını miras alır.",
+  "en": "Source of solver {0} found. The clone inherits its parent's templates, field list and pre-flight check rules.",
+  "pattern": true
+ },
+ {
+  "k": "{0} kapalı bir akış alanı (inlet/outlet yüzeyleri var): akışkan geometrinin İÇİNDE, bu yüzden \"İç akış\" seçildi.",
+  "en": "{0} is a closed flow domain (it has inlet/outlet surfaces): the fluid is INSIDE the geometry, so \"Internal flow\" was selected.",
+  "pattern": true
+ },
+ {
+  "k": "Tahmin maxGlobalCells ({0}) değerini aşıyor: inceltme yarıda kesilir. Seviyeyi düşürün ya da sınırı yükseltin.",
+  "en": "The estimate exceeds maxGlobalCells ({0}): refinement will be cut short. Lower the level or raise the limit.",
+  "pattern": true
+ },
+ {
+  "k": "{0} dosyasının tüm boyutları ×{1} ile ölçeklensin mi? (öncesinde yedeklenir; \"Geri al (son yedek)\" ile dönülür)",
+  "en": "Scale all dimensions of {0} by ×{1}? (it is backed up first; \"Undo (last backup)\" reverts it)",
+  "pattern": true
+ },
+ {
+  "k": "T sınır koşulu {0}; bölgeler arası ısı geçişi için compressible::turbulentTemperatureRadCoupledMixed olmalı.",
+  "en": "T boundary condition {0}; must be compressible::turbulentTemperatureRadCoupledMixed for heat transfer between regions.",
+  "pattern": true
+ },
+ {
+  "k": "Make/files içinde listelenen '{0}' dosyası projede yok (yeniden adlandırılmış ya da silinmiş olabilir).",
+  "en": "The file listed in Make/files, '{0}', is not in the project (it may have been renamed or deleted).",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' yamasındaki sınır koşulu '{1}' parametresini istiyor. Bu tip için gerekli tüm parametreleri girin.",
+  "en": "On patch '{0}', the boundary condition requires the parameter '{1}'. Enter all parameters required for this type.",
+  "pattern": true
+ },
+ {
+  "k": "{0} katman çok fazla (hücre sayısı ve snappy süresi). r'yi artırın ya da hedef y+'yı yeniden düşünün.",
+  "en": "{0} layers is too many (cell count and snappy time). Increase r or reconsider the target y+.",
+  "pattern": true
+ },
+ {
+  "k": "Katmanlar BL'nin %{0}'ini kapsıyor; düşük-Re yaklaşımında BL'nin tamamını (T ≥ δ) kapsamak idealdir.",
+  "en": "Layers cover {0}% of the BL; for the low-Re approach, covering the entire BL (T ≥ δ) is ideal.",
+  "pattern": true
+ },
+ {
+  "k": "Bu makinede {0} mantıksal çekirdek var. Fiziksel çekirdek sayısını aşmamak genellikle en hızlısıdır.",
+  "en": "This machine has {0} logical cores. Not exceeding the number of physical cores is usually fastest.",
+  "pattern": true
+ },
+ {
+  "k": "{0} için Courant sayısı {1} altında tutulmalı. Yüksek Courant ıraksamaya ve doğruluk kaybına yol açar.",
+  "en": "The Courant number for {0} must stay below {1}. High Courant leads to divergence and loss of accuracy.",
+  "pattern": true
+ },
+ {
+  "k": "Toplam kalınlık Δs'nin {0} katı: snappy bu kadar kalın katmanı genelde oluşturamaz (kapsama düşer).",
+  "en": "Total thickness is {0}× Δs: snappy usually cannot form a layer this thick (coverage drops).",
+  "pattern": true
+ },
+ {
+  "k": "Tüm grad/div/laplacian/snGrad şemaları \"{0}\" ile güncellensin mi? (mevcut hali geçmişe yedeklenir)",
+  "en": "Update all grad/div/laplacian/snGrad schemes with \"{0}\"? (the current version is backed up to history)",
+  "pattern": true
+ },
+ {
+  "k": "Bölge: {0} ({1}) — system/{2}/fvSolution. Diğer bölgeler için üst çubuktaki \"Bölge\" seçimini değiştirin.",
+  "en": "Region: {0} ({1}) — system/{2}/fvSolution. To see other regions, change the \"Region\" selection in the top bar.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' için sınır koşulu tanımlı ama mesh'te böyle bir yama yok (eski isim olabilir). Zararsızdır.",
+  "en": "'{0}' has a boundary condition defined but there is no such patch in the mesh (may be an old name). Harmless.",
+  "pattern": true
+ },
+ {
+  "k": "Bölge: {0} ({1}) — system/{2}/fvSchemes. Diğer bölgeler için üst çubuktaki \"Bölge\" seçimini değiştirin.",
+  "en": "Region: {0} ({1}) — system/{2}/fvSchemes. To see other regions, change the \"Region\" selection in the top bar.",
+  "pattern": true
+ },
+ {
+  "k": "Son katman çekirdek hücreden kalın (oran {0}): snappy katmanları sıkıştırır/atar. N'yi azaltın.",
+  "en": "Last layer is thicker than the core cell (ratio {0}): snappy will squeeze/drop layers. Reduce N.",
+  "pattern": true
+ },
+ {
+  "k": "{0} ortalama y+ ≈ {1}. '{2}' ile viskoz alt tabaka çözülür; bunun için y+ ≈ 1 (en fazla ~5) gerekir.",
+  "en": "{0} average y+ ≈ {1}. '{2}' resolves the viscous sublayer; this requires y+ ≈ 1 (at most ~5).",
+  "pattern": true
+ },
+ {
+  "k": "Zaman adımı süreklilik hatası (sum local = {0}) yüksek. Basınç denklemi yeterince çözülmüyor.",
+  "en": "Time-step continuity error (sum local = {0}) is high. The pressure equation is not being solved well enough.",
+  "pattern": true
+ },
+ {
+  "k": "endTime'a ulaşıldı ama residualControl kriterleri sağlanmadı. En yüksek son residual: {0} = {1}.",
+  "en": "endTime was reached but the residualControl criteria were not met. Highest final residual: {0} = {1}.",
+  "pattern": true
+ },
+ {
+  "k": "{0} projesi çöpe taşınsın mı? (~/.myfoam/trash; derlenmiş kütüphane/uygulama yerinde kalır)",
+  "en": "Move project {0} to trash? (~/.myfoam/trash; the compiled library/application stays in place)",
+  "pattern": true
+ },
+ {
+  "k": "Hedef y+ ≈ {0} (U = {1} m/s, L = {2} m, ν = 1.5e-5): ilk katman Δy₁ = {3} m, {4} katman, büyüme oranı {5}",
+  "en": "Target y+ ≈ {0} (U = {1} m/s, L = {2} m, ν = 1.5e-5): first layer Δy₁ = {3} m, {4} layers, growth ratio {5}",
+  "pattern": true
+ },
+ {
+  "k": "Genişleme oranı {0} yüksek (> 1.3): katmanlar arası ani büyüme çözüm doğruluğunu düşürür.",
+  "en": "Expansion ratio {0} is high (> 1.3): abrupt growth between layers reduces solution accuracy.",
+  "pattern": true
+ },
+ {
+  "k": "Kendi derlediğiniz koşul (lib{0}.so). Seçildiğinde controlDict 'libs' listesine eklenir.",
+  "en": "Your own compiled condition (lib{0}.so). Added to the controlDict 'libs' list when selected.",
+  "pattern": true
+ },
+ {
+  "k": "(endTime − startTime) / writeInterval = {0} tam sayı değil; endTime'daki sonuç yazılmaz.",
+  "en": "(endTime − startTime) / writeInterval = {0} is not an integer; the result at endTime will not be written.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' sizin derlediğiniz lib{1}.so içinde; kütüphane 'libs' ile yüklenmeden kullanılamaz.",
+  "en": "'{0}' is in your compiled lib{1}.so; the library cannot be used unless loaded via 'libs'.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' yamasının mesh tipi '{1}'; bu kısıt tipinde tüm alanlar '{2}' sınır koşulu kullanmalı.",
+  "en": "Patch '{0}' has mesh type '{1}'; for this constraint type all fields must use the '{2}' boundary condition.",
+  "pattern": true
+ },
+ {
+  "k": "Ön kontrol: {0} hata, {1} uyarı — çalıştırma sürüyor (ayrıntı: Çalıştır / Teşhis paneli)",
+  "en": "Pre-flight check: {0} errors, {1} warnings — run continues (details: Run / Diagnostics panel)",
+  "pattern": true
+ },
+ {
+  "k": "Son mesh kalite ayarlarını sağlamıyor ({0}). Çözücü bu hücrelerde sorun çıkarabilir.",
+  "en": "Does not satisfy the final mesh quality settings ({0}). The solver may have problems in these cells.",
+  "pattern": true
+ },
+ {
+  "k": "Arka plan kutusunun ({0}) dışında: snappyHexMesh \"not inside the mesh\" hatası verir.",
+  "en": "Outside the background box ({0}): snappyHexMesh will fail with \"not inside the mesh\".",
+  "pattern": true
+ },
+ {
+  "k": "Başlangıç alanı '{0}' eksik. Seçilen çözücü/türbülans modeli bu alanı gerektiriyor.",
+  "en": "Initial field '{0}' is missing. The selected solver/turbulence model requires this field.",
+  "pattern": true
+ },
+ {
+  "k": "Çözücü ilk zaman adımı tamamlanmadan çöktü (çıkış kodu {0}); logda hata mesajı yok.",
+  "en": "Solver crashed before completing the first time step (exit code {0}); no error message in the log.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' yamasının mesh tipi '{1}' → '{2}' yapılsın mı? (constant/polyMesh/boundary değişir)",
+  "en": "Change mesh type of patch '{0}' from '{1}' → '{2}'? (modifies constant/polyMesh/boundary)",
+  "pattern": true
+ },
+ {
+  "k": "U≈{0} m/s, Δt={1} s, tipik küçük hücre ≈{2} m. Önerilen Δt ≈ {3} s veya adjustTimeStep yes.",
+  "en": "U≈{0} m/s, Δt={1} s, typical small cell ≈{2} m. Recommended Δt ≈ {3} s or adjustTimeStep yes.",
+  "pattern": true
+ },
+ {
+  "k": "Nokta geometrinin İÇİNDE ({0}): snappy yüzeyin içindeki hacmi tutar, dışını siler.",
+  "en": "The point is INSIDE the geometry ({0}): snappy keeps the volume inside the surface and removes the outside.",
+  "pattern": true
+ },
+ {
+  "k": "{0} y+ ≈ {1}; duvar fonksiyonları y+ ≲ 300 için geçerlidir. Duvar yakınını inceltin.",
+  "en": "{0} y+ ≈ {1}; wall functions are valid for y+ ≲ 300. Refine near the wall.",
+  "pattern": true
+ },
+ {
+  "k": "Kendi derlediğiniz çözücü — {0} tabanlı (şablonlar ve ön kontrol {1} gibi davranır).",
+  "en": "Your own compiled solver — based on {0} (templates and pre-flight check behave like {1}).",
+  "pattern": true
+ },
+ {
+  "k": "k = {0} ve |U| ≈ {1} m/s → I = √(2k/3)/|U| ≈ %{2}. Tipik değerler %1–10 aralığındadır.",
+  "en": "k = {0} and |U| ≈ {1} m/s → I = √(2k/3)/|U| ≈ {2}%. Typical values are in the range of 1–10%.",
+  "pattern": true
+ },
+ {
+  "k": "{0} gövde seçili. Boolean işlemi yapabilir, kopyalayabilir ya da silebilirsiniz.",
+  "en": "{0} bodies selected. You can perform a Boolean operation, copy, or delete them.",
+  "pattern": true
+ },
+ {
+  "k": "{0} · {1}_to_{2} — sıcaklık ve ısı akısı sürekli (turbulentTemperatureRadCoupledMixed)",
+  "en": "{0} · {1}_to_{2} — temperature and heat flux are continuous (turbulentTemperatureRadCoupledMixed)",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' ne projede ne de $FOAM_SRC lnInclude dizinlerinde var; adı kontrol edin.",
+  "en": "'{0}' is in neither the project nor the $FOAM_SRC lnInclude directories; check the name.",
+  "pattern": true
+ },
+ {
+  "k": "Değerler {0} dosyasından da okunuyor; buradaki girdiler onları geçersiz kılar.",
+  "en": "Values are also read from the {0} file; entries here override them.",
+  "pattern": true
+ },
+ {
+  "k": "{0} geçici (transient) bir çözücü; ddtSchemes 'Euler' veya 'backward' olmalı.",
+  "en": "{0} is a transient solver; ddtSchemes must be 'Euler' or 'backward'.",
+  "pattern": true
+ },
+ {
+  "k": "{0}: boyut {1} — milimetre olabilir. Dönüştür → ölçek 0.001 ile metreye çevirin.",
+  "en": "{0}: size {1} — may be millimeters. Convert to meters with Transform → scale 0.001.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' faceZone'u iki taraflı iç yamaya (baffle) çevrilecek: {1}_master / {2}_slave.",
+  "en": "The faceZone '{0}' will be converted to a two-sided internal patch (baffle): {1}_master / {2}_slave.",
+  "pattern": true
+ },
+ {
+  "k": "<h1>myFoam mühendislik özeti</h1><p>Vaka: {0}<br>Zaman: {1}<br>Oluşturulma: {2}</p>{3}",
+  "en": "<h1>myFoam engineering summary</h1><p>Case: {0}<br>Time: {1}<br>Created: {2}</p>{3}",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' bölgesinin mesh'i yok. Çok Bölge panelinde \"Bölgelere ayır\" çalıştırın.",
+  "en": "Region '{0}' has no mesh. Run \"Split into regions\" in the Multi-Region panel.",
+  "pattern": true
+ },
+ {
+  "k": "myFoam yalnızca bu bilgisayardan (127.0.0.1) dinler; --host {0} reddedildi.",
+  "en": "myFoam listens only on this computer (127.0.0.1); --host {0} rejected.",
+  "pattern": true
+ },
+ {
+  "k": "{0} kararlı bir çözücü; ddtSchemes default 'steadyState' olmalı (şu an '{1}').",
+  "en": "{0} is a steady solver; ddtSchemes default must be 'steadyState' (currently '{1}').",
+  "pattern": true
+ },
+ {
+  "k": "En büyük boyut {0} m (çok küçük): dosya zaten metreye çevrilmiş olabilir.",
+  "en": "Largest dimension is {0} m (very small): the file may already be converted to meters.",
+  "pattern": true
+ },
+ {
+  "k": "{0}Dağılım: arka plan ~{1}, yüzey/kenar ~{2}, bölgesel inceltme ~{3}, katmanlar ~{4}.",
+  "en": "{0}Distribution: background ~{1}, surface/edge ~{2}, regional refinement ~{3}, layers ~{4}.",
+  "pattern": true
+ },
+ {
+  "k": "snappyHexMeshDict → geometry '{0}' için constant/triSurface/{1} bulunamadı.",
+  "en": "snappyHexMeshDict → geometry '{0}': constant/triSurface/{1} not found.",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" çöpe taşınsın mı? (~/.myfoam/trash içine taşınır, geri alınabilir)",
+  "en": "Move \"{0}\" to trash? (moved into ~/.myfoam/trash, can be undone)",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' bilinen sınır koşulu tipleri arasında yok; yazım hatası olabilir.",
+  "en": "'{0}' is not among the known boundary condition types; may be a typo.",
+  "pattern": true
+ },
+ {
+  "k": "{0} + {1} için '{2}' terimi gerekli ama divSchemes içinde yok (default none).",
+  "en": "{0} + {1} requires the '{2}' term but it is not in divSchemes (default none).",
+  "pattern": true
+ },
+ {
+  "k": "Tahmin: U={0} m/s, ν={1} m²/s, {2} düz levha korelasyonu (duvar boyu ile Re).",
+  "en": "Estimate: U={0} m/s, ν={1} m²/s, {2} flat-plate correlation (Re with wall length).",
+  "pattern": true
+ },
+ {
+  "k": "{0}: '$internalField' makrosu liste (nonuniform) iç alanla kullanılmış",
+  "en": "{0}: '$internalField' macro used with a list (nonuniform) internal field",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] {0} bölme sayıları ({1}) {2} ile uyuşmuyor → method scotch yapıldı",
+  "en": "[myFoam] {0} subdomain counts ({1}) do not match {2} → method set to scotch",
+  "pattern": true
+ },
+ {
+  "k": "{0} alan güncellendi. Giriş hızı ve basınç değerlerini kontrol edin!",
+  "en": "{0} fields updated. Check the inlet velocity and pressure values!",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" CAD modeli silinsin mi? (dışa aktarılmış STL dosyası silinmez)",
+  "en": "Delete CAD model \"{0}\"? (the exported STL file is not deleted)",
+  "pattern": true
+ },
+ {
+  "k": "U = {0} '{1}' yüzeyine paralel; bu sınırdan neredeyse hiç debi geçmez.",
+  "en": "U = {0} is parallel to the surface of '{1}'; almost no flow passes through this boundary.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' yalnızca mesh tipi 'wall' olan yamalarda çalışır; '{1}' tipi '{2}'.",
+  "en": "'{0}' works only on patches of mesh type 'wall'; patch '{1}' is of type '{2}'.",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' OpenFOAM'da {1} modülünde (lib{2}.so). Make/options'a {3} eklenmeli.",
+  "en": "'{0}' is in OpenFOAM's {1} module (lib{2}.so). {3} must be added to Make/options.",
+  "pattern": true
+ },
+ {
+  "k": "Vaka {0} parçaya yeniden ayrıştırılsın mı? (decomposePar -force)",
+  "en": "Re-decompose the case into {0} parts? (decomposePar -force)",
+  "pattern": true
+ },
+ {
+  "k": "Bölge: {0} ({1}). Aşağıdaki ayarlar bu bölgenin dosyalarına yazılır",
+  "en": "Region: {0} ({1}). The settings below are written to this region's files",
+  "pattern": true
+ },
+ {
+  "k": "{0} tipinde '{1}' nesnesine erişilmeye çalışıldı ama bellekte yok.{2}",
+  "en": "Attempted to access object '{1}' of type {0}, but it is not in memory.{2}",
+  "pattern": true
+ },
+ {
+  "k": "locationInMesh seçili {0} akışla çelişiyor: nokta geometrinin {1}.",
+  "en": "The selected locationInMesh contradicts the {0} flow: the point is {1} the geometry.",
+  "pattern": true
+ },
+ {
+  "k": "Δp/L = {0} Pa/m → d = {1} 1/m², f = {2} 1/m (akış yönü); dik yönler ×{3}",
+  "en": "Δp/L = {0} Pa/m → d = {1} 1/m², f = {2} 1/m (flow direction); perpendicular directions ×{3}",
+  "pattern": true
+ },
+ {
+  "k": "Yakınsadı: residualControl ölçütleri {0} iterasyonda sağlandı.",
+  "en": "Converged: residualControl criteria met in {0} iterations.",
+  "pattern": true
+ },
+ {
+  "k": "residualControl tanımlı değil; residual en çok {0} dekad düştü",
+  "en": "residualControl not defined; residual dropped at most {0} decades",
+  "pattern": true
+ },
+ {
+  "k": "fvSolution → solvers içinde '{0}' alanı için çözücü ayarı yok.",
+  "en": "In fvSolution → solvers, '{0}' field has no solver settings.",
+  "pattern": true
+ },
+ {
+  "k": "Çözücü fvSolution içinde '{0}' değerini bekliyor ('{1}' altında).",
+  "en": "The solver expects '{0}' in fvSolution (under '{1}').",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' koşulu yalnızca mesh tipi '{1}' olan yamada kullanılabilir.",
+  "en": "'{0}' condition can be used only on a patch with mesh type '{1}'.",
+  "pattern": true
+ },
+ {
+  "k": "{0} iç alanı 0. Türbülans modeli sıfıra bölme hatasıyla çöker.",
+  "en": "{0} internal field is 0. The turbulence model crashes with a division-by-zero error.",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz bölge adı: '{0}' (harf ile başlamalı; harf, rakam, _)",
+  "en": "Invalid region name: '{0}' (must start with a letter; letters, digits, _)",
+  "pattern": true
+ },
+ {
+  "k": "Sunucu: myFoam {0} · {1} OpenFOAM uygulaması · {2} çekirdek · MPI: {3}",
+  "en": "Server: myFoam {0} · {1} OpenFOAM applications · {2} cores · MPI: {3}",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' geometrisi ve ilgili inceltme girdileri kaldırılsın mı?",
+  "en": "Remove geometry '{0}' and its related refinement entries?",
+  "pattern": true
+ },
+ {
+  "k": "{0}: son pencere ortalaması {1}, önceki pencereye göre değişim %{2}",
+  "en": "{0}: last window average {1}, change versus the previous window {2}%",
+  "pattern": true
+ },
+ {
+  "k": "Taşınım modeli {0}: değerleri Dosyalar panelinden düzenleyin.",
+  "en": "Transport model {0}: edit the values in the Files panel.",
+  "pattern": true
+ },
+ {
+  "k": "{0} üçgen: CAD içe aktarma için çok büyük (en fazla 400 000)",
+  "en": "{0} triangles: too large for CAD import (max 400 000)",
+  "pattern": true
+ },
+ {
+  "k": "fvSolution → solvers içinde '{0}' (ya da eşleşen regex) yok.",
+  "en": "No '{0}' (or a matching regex) in fvSolution → solvers.",
+  "pattern": true
+ },
+ {
+  "k": "Boyut {0}: büyük olasılıkla milimetre. \"mm → m\" ile çevirin.",
+  "en": "Dimension {0}: probably millimeters. Convert with \"mm → m\".",
+  "pattern": true
+ },
+ {
+  "k": "Yüzey kapalı değil: {0} açık kenar, {1} manifold olmayan kenar.",
+  "en": "Surface is not closed: {0} open edges, {1} non-manifold edges.",
+  "pattern": true
+ },
+ {
+  "k": "{0} (yakınsama kriteri — tüm alanlar sağlanınca çözüm durur)",
+  "en": "{0} (convergence criterion — the solution stops when all fields meet it)",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] writeNow ayarlanamadı ({0}); işlem sonlandırılıyor",
+  "en": "[myFoam] Could not set writeNow ({0}); terminating process",
+  "pattern": true
+ },
+ {
+  "k": "Her işlemciye en az ~20-50 bin hücre düşmesi verimlidir{0}.",
+  "en": "At least ~20-50k cells per processor is efficient{0}.",
+  "pattern": true
+ },
+ {
+  "k": "İlk sapma: '{0}' residual'ı t={1} civarında patladı (değer {2}).",
+  "en": "First deviation: '{0}' residual at t={1} blew up (value {2}).",
+  "pattern": true
+ },
+ {
+  "k": "{0}=0 türbülans modelinde sıfıra bölmeye yol açar (çökme).",
+  "en": "{0}=0 causes division by zero in the turbulence model (crash).",
+  "pattern": true
+ },
+ {
+  "k": "atası {0}: şablonlar, alanlar ve ön kontrol bu çözücü gibi",
+  "en": "parent {0}: templates, fields and pre-flight check behave like this solver",
+  "pattern": true
+ },
+ {
+  "k": "Vaka {0} parçaya ayrılmış ama {1} işlemciyle çalıştırılıyor.",
+  "en": "Case is split into {0} parts but is run with {1} processors.",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] decomposeParDict oluşturuldu ({0} parça, scotch)",
+  "en": "[myFoam] decomposeParDict created ({0} parts, scotch)",
+  "pattern": true
+ },
+ {
+  "k": "{0} alt bölge için mesh küçük ({1} hücre → işlemci başına ≈{2})",
+  "en": "Mesh is small for {0} subdomains ({1} cells → ≈{2} per processor)",
+  "pattern": true
+ },
+ {
+  "k": "Debi dengesi: giren {0} m³/s, çıkan {1} m³/s, net {2} m³/s ({3} {4}).",
+  "en": "Flow balance: in {0} m³/s, out {1} m³/s, net {2} m³/s ({3} {4}).",
+  "pattern": true
+ },
+ {
+  "k": "{0} kapalı değil: onarın ya da \"Yine de devam et\"i açın",
+  "en": "{0} is not closed: repair it or turn on \"Continue anyway\"",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] kullanıcı kütüphanesi taraması başarısız: {0}",
+  "en": "[myFoam] user library scan failed: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: fonksiyon nesnesi (foamNewFunctionObject şablonu)",
+  "en": "{0}: function object (foamNewFunctionObject template)",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' girdisi ';' ile bitmiyor (eksik noktalı virgül?)",
+  "en": "'{0}' entry does not end with ';' (missing semicolon?)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: y+ ≈ {1} — düşük-Re duvar yaklaşımı için çok yüksek",
+  "en": "{0}: y+ ≈ {1} — too high for a low-Re wall approach",
+  "pattern": true
+ },
+ {
+  "k": "fvSchemes içindeki '{0}' bu terim için geçerli değil.",
+  "en": "In fvSchemes, '{0}' is not valid for this term.",
+  "pattern": true
+ },
+ {
+  "k": "Hücre boyutu: {0} m · toplam ≈ {1} hücre · en-boy oranı {2}",
+  "en": "Cell size: {0} m · total ≈ {1} cells · aspect ratio {2}",
+  "pattern": true
+ },
+ {
+  "k": "Debi dengesizliği: net {0} m³/s ve basınç sınırı yok",
+  "en": "Flow rate imbalance: net {0} m³/s and no pressure boundary",
+  "pattern": true
+ },
+ {
+  "k": "{0}: y+ ≈ {1} — log-law duvar fonksiyonu için çok düşük",
+  "en": "{0}: y+ ≈ {1} — too low for a log-law wall function",
+  "pattern": true
+ },
+ {
+  "k": "{0} için beklenen dimensions [{1} 0 0], dosyada [{2} ...].",
+  "en": "Expected dimensions [{1} 0 0] for {0}, file has [{2} ...].",
+  "pattern": true
+ },
+ {
+  "k": "snappyHexMeshDict oluşturuldu{0}. locationInMesh = {1} {2}",
+  "en": "snappyHexMeshDict created{0}. locationInMesh = {1} {2}",
+  "pattern": true
+ },
+ {
+  "k": "thermophysicalProperties \"{0}\" ile değiştirilsin mi?",
+  "en": "Replace thermophysicalProperties with \"{0}\"?",
+  "pattern": true
+ },
+ {
+  "k": "{0}: başarısız — konsol/teşhis panelinde ayrıntı var",
+  "en": "{0}: failed — details in the console/Diagnostics panel",
+  "pattern": true
+ },
+ {
+  "k": "Arka plan hücresi {0} m → seviye {1}: {2} m, seviye {3}: {4} m.",
+  "en": "Background cell {0} m → level {1}: {2} m, level {3}: {4} m.",
+  "pattern": true
+ },
+ {
+  "k": "Tüm çalıştırmalar ({0} parça, zamana göre birleşik)",
+  "en": "All runs ({0} parts, merged by time)",
+  "pattern": true
+ },
+ {
+  "k": "{0} '$internalField' girdisi somut değere çevrildi",
+  "en": "{0} '$internalField' entry converted to a concrete value",
+  "pattern": true
+ },
+ {
+  "k": "{0}: surfaceNormalFixedValue pozitif (dışarı akış)",
+  "en": "{0}: surfaceNormalFixedValue is positive (outflow)",
+  "pattern": true
+ },
+ {
+  "k": "{0} kaynak kodu bulunamadı ($FOAM_SOLVERS içinde).",
+  "en": "{0} source code not found (in $FOAM_SOLVERS).",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' için gevşetme katsayısını 0.5-0.7'ye düşürün",
+  "en": "Reduce the relaxation factor for '{0}' to 0.5-0.7",
+  "pattern": true
+ },
+ {
+  "k": "processor klasörleri ({0}) ≠ numberOfSubdomains ({1})",
+  "en": "processor folders ({0}) ≠ numberOfSubdomains ({1})",
+  "pattern": true
+ },
+ {
+  "k": "Çözücü beklenmedik şekilde çöktü (çıkış kodu {0})",
+  "en": "Solver crashed unexpectedly (exit code {0})",
+  "pattern": true
+ },
+ {
+  "k": "lib{0}.so başka OpenFOAM sürümü için derlenmiş ({1})",
+  "en": "lib{0}.so was built for a different OpenFOAM version ({1})",
+  "pattern": true
+ },
+ {
+  "k": "Mesh'teki '{0}' ({1}) yaması {2}/{3} içinde tanımlı değil.",
+  "en": "Patch '{0}' ({1}) in the mesh is not defined in {2}/{3}.",
+  "pattern": true
+ },
+ {
+  "k": "son hücre {0} m, hücre oranı r={1} → simpleGrading {2}",
+  "en": "last cell {0} m, cell ratio r={1} → simpleGrading {2}",
+  "pattern": true
+ },
+ {
+  "k": "Bu vakanın kütüphaneleri (controlDict libs: {0})",
+  "en": "Libraries of this case (controlDict libs: {0})",
+  "pattern": true
+ },
+ {
+  "k": "decomposeParDict {0} parça, çalıştırma {1} işlemci",
+  "en": "decomposeParDict has {0} parts, run uses {1} processors",
+  "pattern": true
+ },
+ {
+  "k": "Çökmeden hemen önce '{0}' denklemi çözülüyordu.",
+  "en": "Just before the crash, the '{0}' equation was being solved.",
+  "pattern": true
+ },
+ {
+  "k": "Katmanlar: {0} × ilk {1} m, r={2} → snappyHexMeshDict",
+  "en": "Layers: {0} × first {1} m, r={2} → snappyHexMeshDict",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" boş (hesaplanamadı ya da geometrisi yok)",
+  "en": "\"{0}\" is empty (could not be computed or has no geometry)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} üçgen — boolean işlemleri yavaş olabilir",
+  "en": "{0}: {1} triangles — Boolean operations may be slow",
+  "pattern": true
+ },
+ {
+  "k": "(mevcut mesh: {0} hücre → önerilen ≤ {1} işlemci)",
+  "en": "(current mesh: {0} cells → recommended ≤ {1} processors)",
+  "pattern": true
+ },
+ {
+  "k": "controlDict 'libs' listesine lib{0}.so eklendi",
+  "en": "lib{0}.so added to controlDict 'libs' list",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' symmetryPlane düzlemsel değil (sapma {1}°)",
+  "en": "'{0}' symmetryPlane is not planar (deviation {1}°)",
+  "pattern": true
+ },
+ {
+  "k": "system/controlDict içinde '{0}' tanımlanmalı.",
+  "en": "In system/controlDict, '{0}' must be defined.",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] decomposeParDict güncellenemedi: {0}",
+  "en": "[myFoam] Could not update decomposeParDict: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: liste iç alan + '$internalField' makrosu",
+  "en": "{0}: list internal field + '$internalField' macro",
+  "pattern": true
+ },
+ {
+  "k": "(duvar hücresi {0} m; son katman ≈ 0.4 hücre)",
+  "en": "(wall cell {0} m; last layer ≈ 0.4 cell)",
+  "pattern": true
+ },
+ {
+  "k": "triSurface içinde kullanılmayan yüzeyler: {0}",
+  "en": "Unused surfaces in triSurface: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Miras: {0} (üzerine yazılan değerler aşağıda)",
+  "en": "Inherits: {0} (overridden values below)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: bu bölge türü için bilinmeyen malzeme '{1}'",
+  "en": "{0}: unknown material '{1}' for this region type",
+  "pattern": true
+ },
+ {
+  "k": "Nokta {0} blockMesh kutusunun [{1} – {2}] dışında.",
+  "en": "Point {0} is outside the blockMesh box [{1} – {2}].",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}: duvar fonksiyonu 'wall' olmayan yamada",
+  "en": "{0}/{1}: wall function on a non-'wall' patch",
+  "pattern": true
+ },
+ {
+  "k": "Bölgeler (ayrı solid → snappy yamaları): {0}",
+  "en": "Regions (separate solids → snappy patches): {0}",
+  "pattern": true
+ },
+ {
+  "k": "Mesh yamasını '{0}' tipine çevir (boundary)",
+  "en": "Change mesh patch to type '{0}' (boundary)",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] Mesh hazır: {0} hücre, {1} yüz, {2} yama",
+  "en": "[myFoam] Mesh ready: {0} cells, {1} faces, {2} patches",
+  "pattern": true
+ },
+ {
+  "k": "{0} kaydedilmedi. Değişiklikler atılsın mı?",
+  "en": "{0} is not saved. Discard changes?",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] UYARI: kütüphane yüklenemedi: {0}",
+  "en": "[myFoam] WARNING: library failed to load: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Duvar fonksiyonu duvar olmayan yamada: {0}",
+  "en": "Wall function on a non-wall patch: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Sorun bulundu: {0} — Teşhis paneline bakın",
+  "en": "Problem found: {0} — see the Diagnostics panel",
+  "pattern": true
+ },
+ {
+  "k": "Bölgesel inceltme (refinementRegions: {0})",
+  "en": "Region refinement (refinementRegions: {0})",
+  "pattern": true
+ },
+ {
+  "k": "Δy₁ = {0} m aktarıldı — duvar yönünü seçin",
+  "en": "Δy₁ = {0} m transferred — select the wall direction",
+  "pattern": true
+ },
+ {
+  "k": "İlk hücre ≈ {0} m; y+=1 için ≈ {1} m olmalı.",
+  "en": "First cell ≈ {0} m; should be ≈ {1} m for y+=1.",
+  "pattern": true
+ },
+ {
+  "k": "lib{0}.so hiçbir kütüphane dizininde yok.",
+  "en": "lib{0}.so is not in any library directory.",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} tabanlı {2} koşulu (foamNewBC şablonu)",
+  "en": "{0}: {1}-based {2} condition (foamNewBC template)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: alan boyutu mesh ile uyuşmuyor ({1} ≠ {2})",
+  "en": "{0}: field size does not match the mesh ({1} ≠ {2})",
+  "pattern": true
+ },
+ {
+  "k": "Yüzey inceltmesi yalnızca {0} hücre seçti",
+  "en": "Surface refinement selected only {0} cells",
+  "pattern": true
+ },
+ {
+  "k": "residualControl içinde {0} regex anahtarı",
+  "en": "{0} regex key in residualControl",
+  "pattern": true
+ },
+ {
+  "k": "{0} ({1}{2}) '{3}' alanını gerektiriyor ama {4}/{5} yok.",
+  "en": "{0} ({1}{2}) requires field '{3}' but {4}/{5} is missing.",
+  "pattern": true
+ },
+ {
+  "k": "{0} hücre, merkezde {1} m, hücre oranı r={2} → {3}",
+  "en": "{0} cells, {1} m at the center, cell ratio r={2} → {3}",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" hedefle kesişmiyor: çıkarma etkisiz",
+  "en": "\"{0}\" does not intersect the target: subtraction has no effect",
+  "pattern": true
+ },
+ {
+  "k": "· atası {0} (şablon ve ön kontrol mirası)",
+  "en": "· parent {0} (template and pre-flight inheritance)",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] y+ raporu: mesh okunamadı ({0})",
+  "en": "[myFoam] y+ report: mesh could not be read ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} son düzeltici adımında '{1}Final' arar.",
+  "en": "{0} searches in the final corrector step for '{1}Final'.",
+  "pattern": true
+ },
+ {
+  "k": "{0} tutorial'larından birini kopyalayın.",
+  "en": "Copy one of the {0} tutorials.",
+  "pattern": true
+ },
+ {
+  "k": "Kaydedildi ama sözdizimi hatası var: {0}",
+  "en": "Saved, but has a syntax error: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} silinsin mi? (yedeği geçmişte kalır)",
+  "en": "Delete {0}? (its backup remains in history)",
+  "pattern": true
+ },
+ {
+  "k": "Kaydedildi ama sözdizimi sorunu var: {0}",
+  "en": "Saved but there is a syntax issue: {0}",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' koşulları '{1}' yamasına kopyalandı:",
+  "en": "Copied '{0}' conditions to patch '{1}':",
+  "pattern": true
+ },
+ {
+  "k": "Sorunlu bölge: {0} = {1}, hücre {2} konumu ({3})",
+  "en": "Problem region: {0} = {1}, cell {2} at location ({3})",
+  "pattern": true
+ },
+ {
+  "k": "{0} sözlüğünde '{1}' bekleniyordu ama yok.",
+  "en": "In the {0} dictionary, '{1}' was expected but is missing.",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1}: inletOutlet için 'inletValue' yok",
+  "en": "{0}/{1}: no 'inletValue' for inletOutlet",
+  "pattern": true
+ },
+ {
+  "k": "Dağıtım: {0} · Vaka klasörü Windows'ta:",
+  "en": "Distribution: {0} · Case folder in Windows:",
+  "pattern": true
+ },
+ {
+  "k": "{0}: derleme başarısız — hatalara bakın",
+  "en": "{0}: build failed — see errors",
+  "pattern": true
+ },
+ {
+  "k": "{0} açık kenar, {1} manifold olmayan kenar",
+  "en": "{0} open edges, {1} non-manifold edges",
+  "pattern": true
+ },
+ {
+  "k": "süre: {0} s (inceltme {1}, snap {2}, katman {3})",
+  "en": "time: {0} s (refinement {1}, snap {2}, layers {3})",
+  "pattern": true
+ },
+ {
+  "k": "{0}: duvar hızının normal bileşeni var",
+  "en": "{0}: wall velocity has a normal component",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' için lineer çözücü tanımlı değil",
+  "en": "'{0}' has no linear solver defined",
+  "pattern": true
+ },
+ {
+  "k": "Re ≈ {0} ama akış laminer modelleniyor",
+  "en": "Re ≈ {0} but the flow is modeled as laminar",
+  "pattern": true
+ },
+ {
+  "k": "OpenFOAM {0} için web arayüzü · sürüm {1}",
+  "en": "Web interface for OpenFOAM {0} · version {1}",
+  "pattern": true
+ },
+ {
+  "k": "Kütlesel: giren {0} kg/s, çıkan {1} kg/s.",
+  "en": "Mass: in {0} kg/s, out {1} kg/s.",
+  "pattern": true
+ },
+ {
+  "k": "İç alan değerleri ({0}/ internalField)",
+  "en": "Internal field values ({0}/ internalField)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: 3B görünümde bir noktaya tıklayın",
+  "en": "{0}: click a point in the 3D view",
+  "pattern": true
+ },
+ {
+  "k": "{0}: nokta üç bileşenli olmalı (x y z)",
+  "en": "{0}: point must have three components (x y z)",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] y+ raporu hesaplanamadı: {0}",
+  "en": "[myFoam] y+ report could not be computed: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: giriş hızı alanın dışına bakıyor",
+  "en": "{0}: inlet velocity points out of the domain",
+  "pattern": true
+ },
+ {
+  "k": "Yakınsamadı: {0} residual'ı {1}, hedef {2}.",
+  "en": "Not converged: {0} residual is {1}, target {2}.",
+  "pattern": true
+ },
+ {
+  "k": "Sözdizimi hatası: '{0}' girdisi bozuk",
+  "en": "Syntax error: entry '{0}' is corrupt",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" hedefle kesişmiyor: kesişim boş",
+  "en": "\"{0}\" does not intersect the target: the intersection is empty",
+  "pattern": true
+ },
+ {
+  "k": "Hedef boş olduğundan \"{0}\" işlenemedi",
+  "en": "\"{0}\" could not be processed because the target is empty",
+  "pattern": true
+ },
+ {
+  "k": "Basınç düşümü: giriş ({0}) → çıkış ({1})",
+  "en": "Pressure drop: inlet ({0}) → outlet ({1})",
+  "pattern": true
+ },
+ {
+  "k": "her zaman: constant/polyMesh/sets/{0}",
+  "en": "always: constant/polyMesh/sets/{0}",
+  "pattern": true
+ },
+ {
+  "k": "· hedef Δy₁: y+≈1 → {0} m, y+≈30 → {1} m",
+  "en": "· target Δy₁: y+≈1 → {0} m, y+≈30 → {1} m",
+  "pattern": true
+ },
+ {
+  "k": "{0}: tür 'fluid' ya da 'solid' olmalı",
+  "en": "{0}: type must be 'fluid' or 'solid'",
+  "pattern": true
+ },
+ {
+  "k": "{0}: basınç sabit sınırda U da sabit",
+  "en": "{0}: pressure is fixed on a boundary where U is also fixed",
+  "pattern": true
+ },
+ {
+  "k": "{0}: '{1}' yaması için sınır koşulu yok",
+  "en": "{0}: '{1}' patch has no boundary condition",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' sözlüğü kapanmamış ('}' eksik)",
+  "en": "'{0}' dictionary is not closed ('}' missing)",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] {0} bitti (çıkış kodu {1}, {2} s)",
+  "en": "[myFoam] {0} finished (exit code {1}, {2} s)",
+  "pattern": true
+ },
+ {
+  "k": "Kendi derlediğiniz model (lib{0}.so)",
+  "en": "Your own compiled model (lib{0}.so)",
+  "pattern": true
+ },
+ {
+  "k": "lib{0}.so içindeki fonksiyon nesnesi",
+  "en": "function object in lib{0}.so",
+  "pattern": true
+ },
+ {
+  "k": "Tahmini Courant sayısı yüksek (≈{0})",
+  "en": "Estimated Courant number is high (≈{0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} dosyası olmadan çözücü çalışmaz.",
+  "en": "The solver cannot run without the {0} file.",
+  "pattern": true
+ },
+ {
+  "k": "Kendi derlediğiniz koşul — lib{0}.so",
+  "en": "Your own compiled condition — lib{0}.so",
+  "pattern": true
+ },
+ {
+  "k": "hedef Δy₁: y+≈1 → {0} m · y+≈30 → {1} m",
+  "en": "target Δy₁: y+≈1 → {0} m · y+≈30 → {1} m",
+  "pattern": true
+ },
+ {
+  "k": "{0}: arayüz {1} ısıl olarak bağlı değil",
+  "en": "{0}: interface {1} is not thermally coupled",
+  "pattern": true
+ },
+ {
+  "k": "… ve {0} duvar daha (Mesh → Kalite)",
+  "en": "… and {0} more walls (Mesh → Quality)",
+  "pattern": true
+ },
+ {
+  "k": "{0} çekirdek · {1} OpenFOAM uygulaması",
+  "en": "{0} cores · {1} OpenFOAM applications",
+  "pattern": true
+ },
+ {
+  "k": "controlDict libs: lib{0}.so eklendi",
+  "en": "controlDict libs: lib{0}.so added",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' bölge adı olarak kullanılamaz",
+  "en": "'{0}' cannot be used as a region name",
+  "pattern": true
+ },
+ {
+  "k": "{0} → {1} ({2} alan dosyası güncellendi)",
+  "en": "{0} → {1} ({2} field files updated)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: duvarda basınç sabitlenmiş ({1})",
+  "en": "{0}: pressure is fixed on a wall ({1})",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1} = {2} Pa — mutlak basınç olmalı",
+  "en": "{0}: {1} = {2} Pa — must be absolute pressure",
+  "pattern": true
+ },
+ {
+  "k": "r={0} > {1}: {2} yönünde {3} hücre önerilir",
+  "en": "r={0} > {1}: {3} cells recommended in the {2} direction",
+  "pattern": true
+ },
+ {
+  "k": "{0} içine eklenecek anahtar (ör. {1})",
+  "en": "Key to add to {0} (e.g. {1})",
+  "pattern": true
+ },
+ {
+  "k": "Bölge adı iki kez kullanılmış: {0}",
+  "en": "Region name used twice: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} koşullarını {1} yamasına kopyala",
+  "en": "Copy {0} conditions to patch {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} ↔ {1}: yüz sayıları farklı ({2} / {3})",
+  "en": "{0} ↔ {1}: face counts differ ({2} / {3})",
+  "pattern": true
+ },
+ {
+  "k": "{0}: noSlip ama mesh tipi 'patch'",
+  "en": "{0}: noSlip but mesh type is 'patch'",
+  "pattern": true
+ },
+ {
+  "k": "'{0}' adında bir proje zaten var.",
+  "en": "Project '{0}' already exists.",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen sınır koşulu tipi: {0}",
+  "en": "Unknown boundary condition type: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: pRefCell 0; pRefValue 0 ekle",
+  "en": "{0}: add pRefCell 0; pRefValue 0",
+  "pattern": true
+ },
+ {
+  "k": "Çok yüksek ortogonalsizlik ({0}°)",
+  "en": "Very high non-orthogonality ({0}°)",
+  "pattern": true
+ },
+ {
+  "k": "istenen hücrelerin %{0}'i eklendi",
+  "en": "{0}% of requested cells added",
+  "pattern": true
+ },
+ {
+  "k": "Desteklenmeyen yüzey formatı: {0}",
+  "en": "Unsupported surface format: {0}",
+  "pattern": true
+ }
+]

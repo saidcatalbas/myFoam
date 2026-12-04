@@ -2906,7 +2906,7 @@ export class Viewer3D {
   _legendLayout(range) {
     const th = this._theme, fmt = this._legend.format || formatNumber;
     const ctx = cssCtx();
-    const title = this._legend.title || '';
+    const title = tt(this._legend.title || '');   // measured as drawn: the translated title can be much longer
     const titleFont = `600 ${th.fsSm}px ${th.font}`;
     const tickFont = `${th.fsXs}px ${th.mono}`;
     const pad = 10, barW = 12, gap = title ? 8 : 0, lh = th.fsXs;
@@ -2928,7 +2928,7 @@ export class Viewer3D {
     ctx.font = titleFont;
     let titleText = title;
     let tw = title ? ctx.measureText(title).width : 0;
-    const maxTitle = 240;
+    const maxTitle = 320;   // English and German titles run longer than the Turkish ones
     if (tw > maxTitle) {
       while (titleText.length > 3 && ctx.measureText(titleText + '…').width > maxTitle) titleText = titleText.slice(0, -1);
       titleText += '…';
@@ -2959,7 +2959,7 @@ export class Viewer3D {
       ctx.fillStyle = th.text;
       ctx.textBaseline = 'top';
       ctx.textAlign = 'left';
-      ctx.fillText(tt(L.titleText), L.pad, L.pad);
+      ctx.fillText(L.titleText, L.pad, L.pad);
     }
     const bx = L.w - L.pad - L.barW, by = L.barY;
     if (this._bands > 0) {
@@ -3002,7 +3002,7 @@ export class Viewer3D {
       return;
     }
     const r = this.getScalarRange();
-    const key = `${r[0]}|${r[1]}|${this._cmapName}|${this._bands}|${this._legend.title}|${this._themeVer}|${this._dpr}|${Math.round(this._cssH)}`;
+    const key = `${r[0]}|${r[1]}|${this._cmapName}|${this._bands}|${tt(this._legend.title || '')}|${this._themeVer}|${this._dpr}|${Math.round(this._cssH)}`;
     if (key === this._legendKey) return;
     this._legendKey = key;
     const L = this._legendLayout(r);
@@ -3075,10 +3075,11 @@ export class Viewer3D {
 
   /**
    * Render a PNG of the view including legend, axes triad and markers.
-   * @param {{scale?:number}} [o] scale relative to the on-screen resolution
-   * @returns {Promise<Blob>}
+   * @param {{scale?:number, canvas?:boolean}} [o] scale relative to the on-screen resolution; canvas: return the
+   *   rendered 2D canvas instead of a PNG Blob (animation export)
+   * @returns {Promise<Blob|HTMLCanvasElement>}
    */
-  async screenshot({ scale = 1 } = {}) {
+  async screenshot({ scale = 1, canvas: asCanvas = false } = {}) {
     const gl = this.gl;
     if (!gl || this._lost) throw new Error('Viewer3D.screenshot: no WebGL context');
     if (!(this._cssW > 0 && this._cssH > 0)) throw new Error('Viewer3D.screenshot: viewer has no size');
@@ -3143,6 +3144,7 @@ export class Viewer3D {
       const L = this._legendLayout(this.getScalarRange());
       this._paintLegend(ctx, W - (L.w + 12) * s, H - (L.h + 12) * s, s, L);
     }
+    if (asCanvas) return out;
     return new Promise((resolve, reject) => out.toBlob((b) => (b ? resolve(b) : reject(new Error('Viewer3D.screenshot: encoding failed'))), 'image/png'));
   }
 

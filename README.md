@@ -8,8 +8,8 @@ User manual: [English](docs/manual/myFoam-Manual-EN.docx) / [Türkçe](docs/manu
 
 ![CAD panel: Ahmed body in a wind tunnel](docs/screenshots/en/01-cad.png)
 
-> The interface is available in **Turkish and English**: the **EN** / **TR** button in the top bar switches the
-> language at any time.
+> The interface is available in **Turkish, English, German, Spanish and Chinese**: the language button in the top
+> bar switches it at any time. Guided tours (the **Guide** button) walk you through each panel.
 
 ## What it does
 
@@ -18,12 +18,18 @@ User manual: [English](docs/manual/myFoam-Manual-EN.docx) / [Türkçe](docs/manu
 | **CAD** | Parametric solids (box, cylinder, sphere, cone, torus, pipe, wedge, bend, extruded/revolved profile, STL import), boolean union / subtract / intersect, patterns, transforms. Name faces by clicking them in 3D; names become mesh patches. Flow-domain (wind tunnel / channel) wizard. Exports closed, multi-region STL. |
 | **Geometry** | STL/OBJ/VTK import, closedness and normal checks, unit conversion, surfaceCheck / surfaceFeatureExtract. |
 | **Mesh** | blockMesh and snappyHexMesh wizards (refinement levels, layers from a target y+, `locationInMesh` by clicking in 3D), mesh import from Fluent/Gmsh/STAR/…, checkMesh with bad cells shown in 3D, cell-count estimate before meshing, automatic **y+ report** after every meshing job. |
-| **Physics** | 20+ solver templates, laminar/RAS/LES models, transport and thermophysical properties, MRF, porosity, fvOptions. Switching solver or model keeps your boundary conditions. |
-| **Conjugate heat transfer (CHT)** | Fluid and solid regions solved together (`chtMultiRegionSimpleFoam`, `chtMultiRegionFoam`): region list with materials and heat sources, cell zones from topoSet / snappyHexMesh seed points / imported meshes, one-click split into regions, thermally coupled interfaces, a region selector for every setup panel, temperature across all regions on one colour scale. OpenFOAM's CHT tutorials run as is. |
+| **Starter cases** | Ready, parameterised cases that mesh and run in one click: stirred tank with a sliding (AMI) rotor, oscillating and overset cylinders, a spring-mounted cylinder in vortex-induced vibration (6-DoF), particle-laden channel (MPPICFoam), methane–air counterflow flame (reactingFoam), cavitating venturi, condensation on a cold wall. |
+| **Physics** | 20+ solver templates, laminar/RAS/LES models, transport and thermophysical properties, MRF, porosity, fvOptions. Moving meshes (solid-body rotation and oscillation, AMI, overset, mesh deformation, 6-DoF bodies), Lagrangian particle clouds, combustion and chemistry, cavitation and phase change, each with its own form. Switching solver or model keeps your boundary conditions. |
+| **Conjugate heat transfer (CHT)** | Fluid and solid regions solved together (`chtMultiRegionSimpleFoam`, `chtMultiRegionFoam`): region list with materials and heat sources, cell zones from topoSet / snappyHexMesh seed points / imported meshes, one-click split into regions, thermally coupled interfaces, a region selector for every setup panel, temperature across all regions on one colour scale, thermal radiation (fvDOM / P1) with per-surface emissivity. Results: energy balance with a verdict, heat through every wall and interface, heat transfer coefficient h and Nusselt number, hottest point, wall heat flux in 3D. OpenFOAM's CHT tutorials run as is. |
 | **Boundary / initial conditions** | Assign roles (velocity inlet, pressure outlet, wall, slip, symmetry…) and every field's BCs are generated; 65 BC types; physics checks with one-click fixes; turbulence calculator. |
 | **Numerics / control** | Annotated fvSchemes / fvSolution editors with presets, 28 function-object templates, parallel decomposition. |
 | **Run** | Serial or MPI-parallel runs with live residuals, Courant number and remaining time; pre-flight check; "write and stop"; convergence verdict. |
-| **Results** | WebGL viewer: fields on surfaces, slices, clips, vectors, streamlines and iso-surfaces (computed by OpenFOAM), probes, line plots, statistics, engineering summary (flow balance, pressure drop, y+, Cd/Cl), VTK/EnSight export. |
+| **Results** | WebGL viewer: fields on surfaces, slices, clips, vectors, streamlines and iso-surfaces (computed by OpenFOAM), particles, moving meshes, probes, line plots, statistics, engineering summary (flow balance, pressure drop, y+, Cd/Cl), Cp / Cf along a surface cut, signal spectrum (FFT, Strouhal number), GIF / WebM animation export, VTK/EnSight export. |
+| **Studies** | Parametric studies (any boundary value, viscosity, heat power, mesh size or dictionary entry; full factorial or one at a time) run as variant copies, with a result table and plots. Mesh independence with the Grid Convergence Index (Celik et al. 2008). Side-by-side comparison of 2–4 cases. |
+| **Report** | One-click HTML and Word (DOCX) report: case setup, mesh, convergence, engineering summary, charts and 3D views with captions. |
+| **Validation** | Seven classic benchmark cases (lid-driven cavity vs. Ghia et al., Poiseuille, Blasius, cylinder Strouhal number, backward-facing step, composite wall) that build, run and compare themselves with the published data. |
+| **Remote runs** | Send a case to a Linux workstation or HPC cluster over SSH (key login only), with or without SLURM / PBS; follow residuals and logs, then download the results. |
+| **History** | Snapshots of a case's set-up, taken by hand or automatically before risky operations (template rewrite, solver or model switch, region changes); see what changed and restore all or some files. |
 | **Diagnostics** | Own debugging engine: reads logs and dictionaries, explains the error in plain language, points to the file, line, patch and 3D location, and fixes it in one click when possible. |
 | **Compiler** | Write your own boundary conditions, function objects and solvers (wmake projects) and coded entries — also on Windows, with g++ errors mapped back to your code. |
 
@@ -39,6 +45,9 @@ Lossless editing: forms change only the entry you edit inside OpenFOAM dictionar
 | ![Pressure and velocity](docs/screenshots/en/06-results.png) | ![Streamlines](docs/screenshots/en/07-streamlines.png) |
 | ![Engineering summary](docs/screenshots/en/08-engineering.png) | ![Diagnostics](docs/screenshots/en/09-diagnostics.png) |
 | ![Conjugate heat transfer: heated block in an air channel](docs/screenshots/en/11-cht.png) | ![Compiler](docs/screenshots/en/10-compiler.png) |
+| ![Starter cases](docs/screenshots/en/12-starters.png) | ![Particle-laden channel (MPPICFoam)](docs/screenshots/en/13-particles.png) |
+| ![Mesh independence (GCI)](docs/screenshots/en/14-gci.png) | ![Validation: lid-driven cavity, Re = 100](docs/screenshots/en/15-validation.png) |
+| ![CHT energy balance and heat transfer coefficient](docs/screenshots/en/16-cht-balance.png) | |
 
 ## Download and run (Windows 10/11, 64-bit)
 
@@ -53,6 +62,21 @@ can take ~30–60 s while Windows Defender scans the files; later starts take a 
 
 Your data: cases in `%USERPROFILE%\myFoam\cases`, settings in `%USERPROFILE%\.myfoam`. To uninstall, delete
 the folder (and optionally `%LOCALAPPDATA%\myFoam`).
+
+## Updates
+
+myFoam never goes online by itself. **Settings → Check for updates** asks GitHub for the latest release only
+when you press it and shows the release notes. In the Windows package, **Download and install** then fetches the
+new `myFoam.exe` next to the current one, checks its size and the SHA-256 digest GitHub publishes for the file
+(no digest or a wrong one: nothing is installed), swaps it in (the old exe is kept as `myFoam.old.exe` until the
+next start) and restarts myFoam. Your cases and settings are not touched.
+
+By hand: every release also publishes the plain `myFoam.exe` (and `SHA256SUMS.txt`). Most updates change only
+that file — download it from the [Releases](../../releases) page and replace the `myFoam.exe` in your myFoam
+folder. Small fixes the `runtime\` folder needs travel inside the exe and are applied at its first start (the
+runtime overlay, recorded in `runtime\.overlay-version`). When a release needs a new runtime (e.g. a new
+OpenFOAM), its notes say so and the updater points you to the full zip instead. `MYFOAM_UPDATE_URL` points the
+check at another release feed (a mirror; https only).
 
 ## Run from source
 
@@ -77,7 +101,27 @@ the C# compiler that ships with Windows (.NET Framework 4); the app files are em
 `tools\build_release.ps1` assembles the release folder and zip, `tools\native\build_runtime.ps1` rebuilds the
 runtime from the official downloads (checksums are verified).
 
-The server listens on `127.0.0.1` only and rejects requests whose `Host`/`Origin` is not local.
+The server listens on `127.0.0.1` only, rejects requests whose `Host`/`Origin` is not local and, on a computer
+shared by several users, refuses connections that come from another Windows/Linux user account.
+
+## Docker (Linux, macOS)
+
+The image holds Ubuntu 24.04, OpenFOAM v2606 from OpenCFD's apt repository and the myFoam server; the UI opens
+in your own browser.
+
+```bash
+docker build -t myfoam .
+docker run --rm -p 127.0.0.1:8642:8642 -v myfoam:/root/myFoam myfoam     # then open http://localhost:8642
+```
+
+- **Publish the port on `127.0.0.1` only**, as above. The API runs solvers and compiles code and has no login;
+  `-p 8642:8642` would offer it to your whole network.
+- Inside the container the server listens on `0.0.0.0`. myFoam allows that only when `MYFOAM_CONTAINER=1` is set
+  (the image does) *and* it really runs in a container (`/.dockerenv` or `/run/.containerenv`). The
+  `Host`/`Origin`/CSRF checks stay: open the UI as `http://localhost:<port>`, with the same port number outside
+  and inside (another port: `-p 127.0.0.1:9000:9000 -e MYFOAM_PORT=9000`).
+- The volume `/root/myFoam` keeps cases, source projects and settings. Add `-v myfoam-libs:/root/OpenFOAM` to keep
+  the libraries and solvers you compile, and `--shm-size=2g` for bigger parallel runs.
 
 ## Project layout
 
@@ -99,11 +143,18 @@ python3 tests/make_testcases.py      # copies a few OpenFOAM tutorials into ~/my
 python3 tests/test_foamdict_unit.py
 python3 tests/test_api_smoke.py      # starts its own server
 python3 tests/test_cht.py            # conjugate heat transfer end to end (starts its own server)
+python3 tests/test_validation.py     # benchmark cases against published data (a few minutes)
 node tests/cad/test_kernel.mjs
 ```
 
 On Windows, `tools\test-native.ps1 -Sandbox <dir> -Port <port> tests\test_x.py …` runs tests with the bundled
 runtime in an isolated home folder. The full list is in [docs/REFERANS.md](docs/REFERANS.md#testler).
+
+GitHub Actions ([.github/workflows/tests.yml](.github/workflows/tests.yml)) runs the fast tests on every push and
+pull request — Ubuntu 24.04 with OpenFOAM v2606 from OpenCFD's apt repository: test cases, dictionary parser,
+mesh readers, setup rules, update check, security, API smoke test and the CAD kernel — plus a lint job
+(`python -m compileall`, `node --check` on every `web/js` file). `tests/test_launcher.py` (Windows only) builds
+`myFoam.exe` and checks the runtime overlay and the update-and-restart cycle.
 
 ## License
 

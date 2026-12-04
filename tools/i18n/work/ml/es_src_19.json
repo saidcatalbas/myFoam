@@ -1,0 +1,15 @@
+[
+ {
+  "k": "Plastik (ABS)",
+  "en": "Plastic (ABS)"
+ },
+ {
+  "k": "Video kodlayıcı hazırlanıyor…",
+  "en": "Preparing the video encoder…"
+ },
+ {
+  "k": "Tarayıcının video kodlayıcısı {0} karenin yalnızca {1} tanesini kaydetti; yeniden deneyin ya da GIF seçin.",
+  "en": "The browser's video encoder recorded only {1} of {0} frames; try again or choose GIF.",
+  "pattern": true
+ }
+]

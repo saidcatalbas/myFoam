@@ -1,0 +1,15 @@
+[
+ {
+  "k": "hata",
+  "en": "error"
+ },
+ {
+  "k": "Ghia vd. (1982)",
+  "en": "Ghia et al. (1982)"
+ },
+ {
+  "k": "k_akışkan(Tref) = {0} W/m·K",
+  "en": "k_fluid(Tref) = {0} W/m·K",
+  "pattern": true
+ }
+]
