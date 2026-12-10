@@ -84,6 +84,7 @@ const P = {
   errorc: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9l6 6M15 9l-6 6',
   chevR: 'M9 6l6 6-6 6',
   chevD: 'M6 9l6 6 6-6',
+  chevU: 'M6 15l6-6 6 6',
   stop: 'M6 6h12v12H6z',
   pause: 'M7 5h3v14H7zM14 5h3v14h-3z',
   fit: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',

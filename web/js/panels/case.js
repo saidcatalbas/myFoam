@@ -279,7 +279,7 @@ function chtForm(root, st) {
   regs.appendChild(h('div.faint', 'Sütunlar: ad · tür · malzeme · ısı üretimi [W] (yalnız katı). İlk akışkan bölge, hiçbir hücre bölgesine girmeyen hücreleri alır.'));
   const meshForm = h('div.form',
     row('Kanal mesh\'i + katı bloklar (blockMesh + topoSet)', toggle(st.box, (v) => { st.box = v; redraw(); }),
-      'Hızlı kurulum: dikdörtgen bir kanal (x yönünde giriş/çıkış) ve içinde kutu biçimli katı bölgeler. Karmaşık geometride bunu kapatıp CAD/STL + snappyHexMesh kullanın; her bölgeye "Çok Bölge" panelinden bir nokta verin.'),
+      'Hızlı kurulum: dikdörtgen bir kanal (x yönünde giriş/çıkış) ve içinde kutu biçimli katı bölgeler. Karmaşık geometride bunu kapatın: CAD panelinde gövdeleri "Bölgelere ayır…" ile ayırıp "Çok bölgeli olarak dışa aktar" deyin (bölge noktaları kendiliğinden hesaplanır) ya da hazır STL + snappyHexMesh ile her bölgeye "Çok Bölge (CHT)" panelinden bir nokta verin.'),
     st.box ? row('Kanal min köşe', input(st.min, (v) => { st.min = v; }), null, { unit: 'm' }) : null,
     st.box ? row('Kanal maks köşe', input(st.max, (v) => { st.max = v; }), null, { unit: 'm' }) : null,
     st.box ? row('Hücre sayısı (nx ny nz)', input(st.cells, (v) => { st.cells = v; })) : null,

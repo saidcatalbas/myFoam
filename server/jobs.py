@@ -579,6 +579,7 @@ class JobManager:
         os.makedirs(logs_dir, exist_ok=True)
         self._pub(job)
         self._sync_decomposition(job)
+        self._sync_region_decomposition(job)
         ok = True
         for i, step in enumerate(job.steps):
             # after "write and stop" of a parallel solver the results are still in processor*: reconstruct them anyway
@@ -683,6 +684,18 @@ class JobManager:
                 self._emit(job, f"[myFoam] decomposeParDict numberOfSubdomains = {n}\n")
         except Exception as e:  # noqa
             self._emit(job, f"[myFoam] decomposeParDict güncellenemedi: {e}\n")
+
+    def _sync_region_decomposition(self, job):
+        """Multi-region case: decomposePar -allRegions wants a decomposeParDict in every system/<region> folder."""
+        if not any(s.parallel or s.app in ("decomposePar", "redistributePar") for s in job.steps):
+            return
+        try:
+            import cht
+            names = cht.sync_decompose(job.case)
+            if names:
+                self._emit(job, "[myFoam] bölge decomposeParDict dosyaları yazıldı: " + ", ".join(names) + "\n")
+        except Exception as e:  # noqa
+            self._emit(job, f"[myFoam] bölge decomposeParDict dosyaları yazılamadı: {e}\n")
 
     def _emit(self, job, text):
         BUS.publish({"type": "log", "job": job.id, "step": job.current, "text": text})

@@ -2,7 +2,7 @@
 // ve önbellekli değerlendirme. DOM'dan bağımsızdır (node ile test edilir).
 import {
   polygon, union, subtract, intersect, transform, trs, translation, axisRotation, mul, retag,
-  triangulate2d, area2, selfIntersects, toMesh, toSTL, bounds, planeOf,
+  triangulate2d, area2, selfIntersects, toMesh, toSTL, bounds, planeOf, interiorPoint, pointInSolid, outside, insideOrOn, lumps,
 } from './kernel.js';
 import { buildFeature, sketchRefs, featureFaceKeys, isSketchFeature, SKETCH_FEATURES } from './features.js';
 import { newSketchParams, polylineEnts, addEnt, mkLine } from './sketch.js';
@@ -21,6 +21,7 @@ export const KINDS = {
   import: { label: 'STL içe aktarma', icon: 'upload', faces: null },
   boolean: { label: 'Boolean', icon: 'union', faces: [] },
   pattern: { label: 'Dizi', icon: 'pattern', faces: [] },
+  partition: { label: 'Bölme (bölgeler)', icon: 'layers', faces: [] },
   sketch: { label: 'Taslak', icon: 'sketch', faces: [] },
   sk_extrude: { label: 'Çekme (taslaktan)', icon: 'extrude', faces: null },
   sk_revolve: { label: 'Döndürme (taslaktan)', icon: 'revolve', faces: null },
@@ -57,6 +58,9 @@ export const DEFAULTS = {
 
 export { SKETCH_FEATURES, isSketchFeature, sketchRefs };
 export const isSketch = (n) => !!n && n.kind === 'sketch';
+/** Bölme düğümü: çocukları örtüşmeyen ayrı gövdelere (bölgelere) ayırır; tek katı üretmez. */
+export const isPartition = (n) => !!n && n.kind === 'partition';
+export const REGION_KINDS = { fluid: 'akışkan', solid: 'katı' };
 
 /** OpenFOAM kelimesi (yama/bölge adı) */
 export function word(s) {
@@ -264,7 +268,7 @@ export function newNode(model, kind, extra = {}) {
   const base = KINDS[kind] ? KINDS[kind].label : kind;
   const used = new Set(model.nodes.map((n) => n.name));
   const stem = word({ box: 'kutu', cylinder: 'silindir', cone: 'koni', sphere: 'kure', torus: 'simit', tube: 'boru', wedge: 'kama',
-    extrude: 'profil', revolve: 'donel', bend: 'dirsek', import: 'stl', boolean: 'govde', pattern: 'dizi',
+    extrude: 'profil', revolve: 'donel', bend: 'dirsek', import: 'stl', boolean: 'govde', pattern: 'dizi', partition: 'bolme',
     sketch: 'taslak', sk_extrude: 'cekme', sk_revolve: 'donme', sweep: 'supurme', loft: 'loft' }[kind] || base);
   let i = 1;
   while (used.has(`${stem}${i}`)) i++;
@@ -274,6 +278,7 @@ export function newNode(model, kind, extra = {}) {
   };
   if (kind === 'import') node.split = true;
   if (kind === 'sketch') delete node.split;
+  if (kind === 'partition') { delete node.split; delete node.regions; node.parts = node.parts || {}; }
   model.nodes.push(node);
   return node;
 }
@@ -329,17 +334,43 @@ export function removeNode(model, id) {
   model.nodes = model.nodes.filter((n) => !del.has(n.id));
   // içi boşalan boolean/diziler de silinir
   for (const n of [...model.nodes]) {
-    if ((n.kind === 'boolean' && (!n.children || !n.children.length)) || (n.kind === 'pattern' && (!n.children || !n.children.length))) removeNode(model, n.id);
+    if (['boolean', 'pattern', 'partition'].includes(n.kind) && (!n.children || !n.children.length)) removeNode(model, n.id);
   }
 }
 
-/** Boolean düğümünü çöz: işlenenler yeniden üst düzeye çıkar */
+/** Boolean / dizi / bölme düğümünü çöz: işlenenler yeniden üst düzeye çıkar */
 export function dissolve(model, id) {
   const n = byId(model, id);
   if (!n || !n.children) return;
   const parent = parentOf(model, id);
   if (parent) parent.children.splice(parent.children.indexOf(id), 1, ...n.children);
   model.nodes = model.nodes.filter((x) => x.id !== id);
+}
+
+/**
+ * Düğümü alt ağacıyla birlikte kopyala (taslaklar paylaşılır, kopyalanmaz). Kopya, kaynağın ebeveynine kaynağın
+ * hemen ardına eklenir; bölme düğümünde bölge ayarları (parts) yeni çocuk kimliklerine taşınır. → yeni düğüm kimliği
+ */
+export function cloneSubtree(model, id) {
+  const rec = (sid) => {
+    const src = byId(model, sid);
+    const cp = newNode(model, src.kind);
+    const newId = cp.id;
+    Object.assign(cp, JSON.parse(JSON.stringify(src)), { id: newId, name: word(src.name + '_k') });
+    if (src.children) {
+      const map = {};
+      cp.children = src.children.map((c) => { const nc = rec(c); map[c] = nc; return nc; });
+      if (src.parts) {
+        cp.parts = {};
+        for (const [k, v] of Object.entries(src.parts)) if (map[k]) cp.parts[map[k]] = JSON.parse(JSON.stringify(v));
+      }
+    }
+    return newId;
+  };
+  const nid = rec(id);
+  const par = parentOf(model, id);
+  if (par && par.id !== nid) par.children.splice(par.children.indexOf(id) + 1, 0, nid);
+  return nid;
 }
 
 /** Adlandırma grubu: profil/döndürme gövdelerinde yan yüzler ('@sides') ve kapaklar ('@caps'); '@all' hepsi. */
@@ -367,6 +398,9 @@ export function regionName(node, key) {
 // boolean hesabını yeniden yaptırmaz.
 // ---------------------------------------------------------------------------
 export function srcTag(id, key) { return `${id}|${key}`; }
+/** Bölge arayüzü yüzlerinin sözde düğüm kimliği: etiket "@if|<arayüz yama adı>" (bkz. regionSurface) */
+export const IFACE = '@if';
+export const isInterfaceTag = (tag) => String(tag).startsWith(IFACE + '|');
 
 export function parseTag(tag) {
   const s = String(tag);
@@ -384,6 +418,7 @@ export function tagName(model, tag) {
 /** "kutu1 · x min" gibi okunur yüz etiketi */
 export function faceLabel(model, tag) {
   const { id, key } = parseTag(tag);
+  if (id === IFACE) return `arayüz · ${key}`;
   const n = id && byId(model, id);
   return `${n ? n.name : '?'} · ${FACE_LABELS[key] || key}`;
 }
@@ -432,7 +467,11 @@ function hash(s) {
 }
 
 export class Evaluator {
-  constructor() { this.cache = new Map(); this.imports = new Map(); this.errors = new Map(); this.notes = new Map(); this.meta = new Map(); this.resultMemo = null; }
+  constructor() {
+    this.cache = new Map(); this.imports = new Map(); this.errors = new Map(); this.notes = new Map(); this.meta = new Map(); this.resultMemo = null;
+    this.pieceCache = new Map();      // bölme düğümü anahtarı → [{ src, index, polys }]
+    this.regionMemo = null;
+  }
 
   /** import düğümleri için: path → {points: [[x,y,z]…], tris: [[i,j,k]…], regionIds, regions, version} */
   setImport(path, data) { this.imports.set(path, data); }
@@ -443,8 +482,8 @@ export class Evaluator {
     if (seen.has(id)) throw new Error('döngüsel referans');
     seen.add(id);
     // adlar geometriyi değiştirmez (etiketler kaynak yüz kimliğidir) → yeniden adlandırma önbelleği bozmaz
-    const { hidden, color, name, regions, split, ...rest } = n;
-    void hidden; void color; void name; void regions; void split;
+    const { hidden, color, name, regions, split, parts, ...rest } = n;
+    void hidden; void color; void name; void regions; void split; void parts;
     const ch = (n.children || []).map((c) => this.key(model, c, new Set(seen)));
     const imp = n.kind === 'import' ? (this.imports.get(n.params.path) || {}).version : '';
     // taslak tabanlı özellik: başvurulan taslakların içeriği anahtara girer (taslak düzenlenince yeniden hesaplanır)
@@ -465,42 +504,75 @@ export class Evaluator {
     const n = byId(model, id);
     let polys;
     this._note = null;
+    this._pieces = null;
     try {
       polys = this._compute(model, n);
       this.meta.set(k, { note: this._note });
     } catch (e) {
       this.meta.set(k, { error: e.message || String(e) });
       polys = [];
+      this._pieces = null;
     }
     this.cache.set(k, polys);
+    if (n && n.kind === 'partition') this.pieceCache.set(k, this._pieces || []);
+    this._pieces = null;
     this._applyMeta(id, k);
-    while (this.cache.size > 400) { const old = this.cache.keys().next().value; this.cache.delete(old); this.meta.delete(old); }
+    while (this.cache.size > 400) { const old = this.cache.keys().next().value; this.cache.delete(old); this.meta.delete(old); this.pieceCache.delete(old); }
     return polys;
   }
 
+  /**
+   * Bölme düğümünün parçaları: çocuk i'den, listede ondan SONRA gelen bütün çocuklar çıkarılır (kesişen hacim
+   * sonraki gövdenindir; son çocuk bütün kalır). Parçalar örtüşmez; ortak yüzeyleri bölge arayüzleridir.
+   * @returns {{src: string, index: number, polys: object[]}[]}
+   */
+  pieces(model, id) {
+    const n = byId(model, id);
+    if (!n || n.kind !== 'partition') return [];
+    const k = this.key(model, id);
+    this.solid(model, id);
+    if (!this.pieceCache.has(k)) { this.cache.delete(k); this.solid(model, id); }
+    return this.pieceCache.get(k) || [];
+  }
+
   /** Tüm düğümler (ve sonuç) önbellekte mi? (evet → doRedraw anında, eşzamanlı çalışabilir) */
+  /** Bütün bölme düğümlerinin parçaları önbellekte mi (bölge tablosu / renkleri hesap yapmadan çizilebilir mi)? */
+  hasPieces(model) {
+    try {
+      for (const n of model.nodes) if (n.kind === 'partition' && !this.pieceCache.has(this.key(model, n.id))) return false;
+      return true;
+    } catch { return false; }
+  }
+
   isCached(model) {
     try {
-      for (const n of model.nodes) if (!this.cache.has(this.key(model, n.id))) return false;
+      for (const n of model.nodes) {
+        const k = this.key(model, n.id);
+        if (!this.cache.has(k) || (n.kind === 'partition' && !this.pieceCache.has(k))) return false;
+      }
       return !!this.resultMemoFor(model);
     } catch { return false; }
   }
 
   /** Çalışan (worker) tarafından hesaplanmış girdileri içeri al. */
-  inject(entries, metas, resultKey, result) {
+  inject(entries, metas, resultKey, result, pieces) {
     for (const [k, polys] of entries) this.cache.set(k, polys);
     for (const [k, m] of metas) this.meta.set(k, m);
+    for (const [k, ps] of pieces || []) this.pieceCache.set(k, ps);
     if (resultKey && result) this.resultMemo = { key: resultKey, polys: result };
   }
 
-  /** Worker'ın geri göndereceği paket: model düğümlerinin önbellek girdileri. */
+  /** Worker'ın geri göndereceği paket: model düğümlerinin önbellek girdileri (bölme düğümlerinin parçalarıyla). */
   exportEntries(model) {
-    const entries = [], metas = [];
+    const entries = [], metas = [], pieces = [];
     for (const n of model.nodes) {
       const k = this.key(model, n.id);
-      if (this.cache.has(k)) { entries.push([k, this.cache.get(k)]); metas.push([k, this.meta.get(k) || {}]); }
+      if (!this.cache.has(k)) continue;
+      entries.push([k, this.cache.get(k)]);
+      metas.push([k, this.meta.get(k) || {}]);
+      if (n.kind === 'partition' && this.pieceCache.has(k)) pieces.push([k, this.pieceCache.get(k)]);
     }
-    return { entries, metas };
+    return { entries, metas, pieces };
   }
 
   _compute(model, n) {
@@ -527,6 +599,23 @@ export class Evaluator {
       else if (!acc.length) notes.push('Sonuç boş');
       if (notes.length) this._note = notes.join('; ');
       return transform(acc, M);
+    }
+    if (n.kind === 'partition') {
+      const ids = n.children || [];
+      const kids = ids.map((c) => this.solid(model, c));
+      const notes = [];
+      const pieces = ids.map((cid, i) => {
+        const cn = byId(model, cid);
+        const nm = cn ? cn.name : '?';
+        let acc = kids[i];
+        if (!acc.length) notes.push(`"${nm}" boş (hesaplanamadı ya da geometrisi yok)`);
+        for (let j = i + 1; j < ids.length && acc.length; j++) if (kids[j].length) acc = subtract(acc, kids[j]);
+        if (kids[i].length && !acc.length) notes.push(`"${nm}" tümüyle sonraki gövdelerin içinde kalıyor: bu bölge boş (sırayı değiştirin)`);
+        return { src: cid, index: i, polys: transform(acc, M) };
+      });
+      if (notes.length) this._note = notes.join('; ');
+      this._pieces = pieces;
+      return [].concat(...pieces.map((p) => p.polys));
     }
     if (n.kind === 'pattern') {
       const src = this.solid(model, (n.children || [])[0]);
@@ -573,9 +662,29 @@ export class Evaluator {
     return transform(local, M);
   }
 
-  /** Görünür üst düzey gövdeler (her biri ayrı ağ) */
+  /** Görünür üst düzey gövdeler (her biri ayrı ağ). Bölme düğümü her parçası için ayrı bir gövde verir (piece dolu). */
   bodies(model) {
-    return topLevel(model).filter((n) => !n.hidden).map((n) => ({ node: n, polys: this.solid(model, n.id) }));
+    const out = [];
+    for (const n of topLevel(model)) {
+      if (n.hidden) continue;
+      if (n.kind === 'partition') {
+        for (const p of this.pieces(model, n.id)) if (p.polys.length) out.push({ node: n, id: pieceId(n.id, p.src), piece: p, polys: p.polys });
+      } else out.push({ node: n, id: n.id, polys: this.solid(model, n.id) });
+    }
+    return out;
+  }
+
+  /** Düğümün tek katı karşılığı: bölme düğümünde çocukların birleşimi (parçaların toplam hacmi), diğerlerinde katının kendisi. */
+  whole(model, id) {
+    const n = byId(model, id);
+    if (!n || n.kind !== 'partition') return this.solid(model, id);
+    const k = this.key(model, id) + '|u';
+    if (this.cache.has(k)) return this.cache.get(k);
+    let acc = [];
+    for (const c of n.children || []) acc = union(acc, this.solid(model, c));
+    acc = transform(acc, nodeMatrix(n));
+    this.cache.set(k, acc);
+    return acc;
   }
 
   /** Dışa aktarılacak tek katı: görünür üst düzey gövdelerin birleşimi */
@@ -588,10 +697,226 @@ export class Evaluator {
     const key = topLevel(model).filter((n) => !n.hidden).map((n) => this.key(model, n.id)).join('+');
     if (this.resultMemo && this.resultMemo.key === key) return this.resultMemo.polys;
     let acc = [];
-    for (const b of this.bodies(model)) acc = union(acc, b.polys);
+    for (const n of topLevel(model)) if (!n.hidden) acc = union(acc, this.whole(model, n.id));
     this.resultMemo = { key, polys: acc };
     return acc;
   }
+}
+
+// ---------------------------------------------------------------------------
+// bölgeler (çok bölgeli model): bölme düğümlerinin parçaları
+// ---------------------------------------------------------------------------
+/** Parçanın sahne / gövde kimliği */
+export function pieceId(nodeId, src) { return `${nodeId}~${src}`; }
+
+/** Parçanın bölge ayarı: { name, kind } (ad verilmediyse kaynak gövdenin adı; tür verilmediyse null) */
+export function partInfo(model, node, src) {
+  const ch = byId(model, src);
+  const p = (node.parts || {})[src] || {};
+  const kind = p.kind === 'fluid' || p.kind === 'solid' ? p.kind : null;
+  return { name: word(p.name || (ch ? ch.name : src)), kind };
+}
+
+/** Parça ayarını değiştir (yalnızca verilen alanlar) */
+export function setPart(model, nodeId, src, patch) {
+  const n = byId(model, nodeId);
+  if (!n || n.kind !== 'partition') return;
+  n.parts = n.parts || {};
+  const cur = { ...(n.parts[src] || {}) };
+  for (const [k, v] of Object.entries(patch)) {
+    if (v === null || v === undefined || v === '') delete cur[k];
+    else cur[k] = k === 'name' ? word(v) : v;
+  }
+  n.parts[src] = cur;
+}
+
+/** Çıkarma (subtract) boolean'ını bölmeye çevir: hedef oyulmuş hâliyle, araçlar da ayrı gövde olarak kalır. */
+export function toPartition(model, id) {
+  const n = byId(model, id);
+  if (!n || n.kind !== 'boolean' || n.op !== 'subtract' || parentOf(model, id)) return null;
+  n.kind = 'partition';
+  delete n.op; delete n.split; delete n.regions;
+  n.params = {};
+  n.parts = n.parts || {};
+  reSuffix(model, n, 'fark', 'bolme');      // "boru_fark" artık bir fark değil: "boru_bolme"
+  return n;
+}
+
+/** Kendiliğinden verilmiş "<ad>_<from>" düğüm adını "<ad>_<to>" yap (kullanıcının verdiği adlara dokunulmaz) */
+function reSuffix(model, n, from, to) {
+  const m = new RegExp(`^(.*)_${from}\\d*$`).exec(n.name || '');
+  if (!m) return;
+  const used = new Set(model.nodes.filter((x) => x !== n).map((x) => x.name));
+  let name = `${m[1]}_${to}`;
+  for (let i = 2; used.has(name); i++) name = `${m[1]}_${to}${i}`;
+  n.name = name;
+}
+
+/** Bölmeyi yeniden çıkarma boolean'ına çevir (ilk gövde hedef, diğerleri araç). */
+export function toSubtract(model, id) {
+  const n = byId(model, id);
+  if (!n || n.kind !== 'partition') return null;
+  n.kind = 'boolean';
+  n.op = 'subtract';
+  n.split = false;
+  n.regions = {};
+  delete n.parts;
+  reSuffix(model, n, 'bolme', 'fark');
+  return n;
+}
+
+const RESERVED_REGION = new Set(['region0', 'polyMesh', 'triSurface', 'fluid_', 'solid_']);
+
+/**
+ * Görünür üst düzey bölme düğümlerinin dolu parçaları = bölgeler.
+ * own: parçanın kendi gövdesinden gelen yüzler (dışa aktarılan tekil yüz kümesi), cut: sonraki gövdelerin oyduğu
+ * yüzler (her zaman arayüz; aynı yüzey o gövdenin own kümesinde zaten vardır).
+ * Tür verilmemişse: inlet/outlet adlı yüzü olan parça akışkan, diğerleri katı sayılır.
+ */
+export function regionsOf(model, ev) {
+  const out = [];
+  const used = new Set();
+  for (const n of topLevel(model)) {
+    if (n.hidden || n.kind !== 'partition') continue;
+    for (const p of ev.pieces(model, n.id)) {
+      if (!p.polys.length) continue;
+      const sub = descendants(model, p.src);
+      sub.add(p.src);
+      const own = [], cut = [];
+      for (const q of p.polys) (sub.has(parseTag(q.tag).id) ? own : cut).push(q);
+      const info = partInfo(model, n, p.src);
+      let name = info.name;
+      if (RESERVED_REGION.has(name) || name.length > 60) name = word('bolge_' + name).slice(0, 60);
+      for (let i = 2; used.has(name.toLowerCase()); i++) name = `${info.name.slice(0, 56)}_${i}`;      // "Su" / "su": aynı klasör
+      used.add(name.toLowerCase());
+      let kind = info.kind;
+      if (!kind) kind = own.some((q) => /^(inlet|outlet|giris|cikis)/i.test(tagName(model, q.tag))) ? 'fluid' : 'solid';
+      out.push({ id: pieceId(n.id, p.src), node: n, src: p.src, index: p.index, name, kind, kindSet: !!info.kind, polys: p.polys, own, cut,
+        hollow: cut.length > 0 });
+    }
+  }
+  return out;
+}
+
+function polyArea(p) {
+  const v = p.v;
+  let a = 0;
+  for (let k = 1; k + 1 < v.length; k++) {
+    const ux = v[k][0] - v[0][0], uy = v[k][1] - v[0][1], uz = v[k][2] - v[0][2];
+    const wx = v[k + 1][0] - v[0][0], wy = v[k + 1][1] - v[0][1], wz = v[k + 1][2] - v[0][2];
+    a += Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx);
+  }
+  return a / 2;
+}
+
+/**
+ * Çok bölgeli dışa aktarım verisi.
+ *  surface : bütün bölgelerin sınır yüzleri; her yüzey YALNIZCA BİR kez bulunur (arayüzler dahil) ve yüzler bölge
+ *            sınırları boyunca bölünmüştür (uyumlu). Arayüz yüzleri "@if|arayuz_<a>_<b>" etiketini taşır (ayrı bir
+ *            STL solid'i olur; ad bilerek <a>_to_<b> değildir: o adları snappyHexMesh kendisi üretir).
+ *            snappyHexMesh bu yüzeylerle hacmi bölgelere ayırır (locationsInMesh).
+ *  regions : [{ id, name, kind, kindSet, src, index, node, polys, hollow, point, gap, neighbours: [{name, kind, area}],
+ *              free: çokgen[], contact: çokgen[] }]
+ *            point = bölgenin içinde duvarlardan uzak tohum noktası, gap = bölgenin en ince yerindeki kalınlık
+ *            (duvar / kanal; mesh çözünürlüğü buna göre seçilir), clearance = tohumun duvarlara uzaklığı,
+ *            neighbours = ortak yüzeyi olan bölgeler ve ortak alan (kesin),
+ *            free = bu bölgenin gövdesinden gelen ve hiçbir bölgeye değmeyen yüzler (gerçek dış sınır; kaynak etiketli),
+ *            contact = bu bölgenin gövdesinden gelen arayüz yüzleri (arayüz etiketli),
+ *            hollow = içinden başka bir gövde oyulmuş (3B'de yarı saydam çizilir).
+ *  interfaces : [{ name, a, b, area }] (a: listede üstteki, b: alttaki bölge adı)
+ *  others  : bölme dışında kalan görünür üst düzey gövdelerin adları (çok bölgeli dışa aktarıma girmezler)
+ *  problems: kullanıcıya gösterilecek uyarılar; blockers: bunlardan dışa aktarımı durduranlar (mesh bu modelle
+ *            doğru bölgelere ayrılamaz: tohumu olmayan / parçalanmış bölge, birden çok bölme)
+ */
+export function regionSurface(model, ev) {
+  const sig = topLevel(model).filter((n) => !n.hidden).map((n) => `${n.id}:${ev.key(model, n.id)}:${JSON.stringify(n.parts || null)}:${n.name}`).join('+')
+    + '|' + model.nodes.map((n) => `${n.name}:${JSON.stringify(n.regions || null)}:${n.split ? 1 : 0}`).join(',');
+  if (ev.regionMemo && ev.regionMemo.sig === sig) return ev.regionMemo.value;
+  const regs = regionsOf(model, ev);
+  const others = topLevel(model).filter((n) => !n.hidden && n.kind !== 'partition').map((n) => n.name);
+  const problems = [], blockers = [];
+  const block = (t) => { problems.push(t); blockers.push(t); };
+  const surface = [];
+  const N = regs.length;
+  const nb = regs.map(() => new Map());         // komşu bölge dizini → ortak alan
+  const add = (i, j, a) => { if (a > 0) { nb[i].set(j, (nb[i].get(j) || 0) + a); nb[j].set(i, (nb[j].get(i) || 0) + a); } };
+  const free = regs.map(() => []), contact = regs.map(() => []);
+  const interfaces = [];
+  // Bölgeler yalnızca kendi bölmesinin içinde birbirinden oyulur: iki ayrı bölmenin bölgeleri örtüşebilir
+  const partNodes = [...new Set(regs.map((r) => r.node))];
+  if (partNodes.length > 1) {
+    block(`Birden çok bölme düğümü görünür (${partNodes.map((n) => n.name).join(', ')}): bölgeler yalnızca kendi bölmesinin içinde birbirinden ayrılır, farklı bölmelerin bölgeleri üst üste binebilir. Bütün gövdeleri tek bölmede toplayın (bölme → Özellikler → "Gövde ekle") ya da diğer bölmeyi gizleyin.`);
+  }
+  // Her bölgenin KENDİ gövdesinden gelen yüzleri (oyuk yüzleri sonraki gövdenin yüzeyidir, onda zaten vardır)
+  // gövdelerin OYULMAMIŞ hâllerine göre sınıflanır: oyulmuş parçanın içbükey ağacı yerine küçük, basit ağaçlar.
+  // Sonraki (öncelikli) gövdeye yapışık yüz onundur; önceki gövdelerden, yüzün ötesindeki hacmin sahibi en alttaki
+  // (dizini en büyük) olandır: bu yüzden öncekiler sondan başa taranır.
+  // Geometri (yüzlerin sınıflanması, tohumlar, hacim sayısı) adlardan ve türlerden bağımsızdır: ayrı saklanır,
+  // bölgeyi yeniden adlandırmak ya da akışkan / katı yapmak hiçbir geometri hesabı yaptırmaz.
+  const gsig = partNodes.map((n) => `${n.id}:${ev.key(model, n.id)}`).join('+') + '|' + regs.map((r) => r.id).join(',');
+  let geo = ev.regionGeo && ev.regionGeo.sig === gsig ? ev.regionGeo.value : null;
+  if (!geo) {
+    geo = { free: regs.map(() => []), touch: regs.map(() => []), ip: [], lumps: [] };       // touch[i] = [{ j, polys, area }]
+    const origMemo = new Map();
+    const orig = (j) => {
+      if (!origMemo.has(j)) origMemo.set(j, transform(ev.solid(model, regs[j].src), nodeMatrix(regs[j].node)));
+      return origMemo.get(j);
+    };
+    const same = (i, j) => regs[i].node === regs[j].node;
+    for (let i = N - 1; i >= 0; i--) {
+      let own = regs[i].own;
+      for (let j = i + 1; j < N && own.length; j++) if (same(i, j)) own = outside(own, orig(j));
+      for (let j = i - 1; j >= 0 && own.length; j--) {
+        if (!same(i, j)) continue;
+        const on = insideOrOn(own, orig(j));
+        if (!on.length) continue;
+        let a = 0;
+        for (const q of on) a += polyArea(q);
+        own = outside(own, orig(j));
+        if (a > 0) geo.touch[i].push({ j, polys: on, area: a });
+      }
+      geo.free[i] = own;
+    }
+    regs.forEach((r, i) => { geo.ip[i] = interiorPoint(r.polys); geo.lumps[i] = lumps(r.polys); });
+    ev.regionGeo = { sig: gsig, value: geo };
+  }
+  const usedIf = new Set();
+  for (let i = N - 1; i >= 0; i--) {
+    free[i] = geo.free[i];
+    for (const t of geo.touch[i]) {
+      add(i, t.j, t.area);
+      const base = word(`arayuz_${regs[t.j].name}_${regs[i].name}`);
+      let nm = base;
+      for (let k = 2; usedIf.has(nm); k++) nm = `${base}_${k}`;       // (a | b_c) ile (a_b | c) aynı adı üretir
+      usedIf.add(nm);
+      interfaces.push({ name: nm, a: regs[t.j].name, b: regs[i].name, area: t.area });
+      const tag = srcTag(IFACE, nm);
+      for (const q of t.polys) contact[i].push({ v: q.v, n: q.n, w: q.w, tag });
+    }
+  }
+  const regions = regs.map((r, i) => {
+    for (const q of free[i]) surface.push(q);
+    for (const q of contact[i]) surface.push(q);
+    const ip = geo.ip[i];
+    if (!ip) block(`"${r.name}" bölgesinin içinde nokta bulunamadı (gövde kapalı değil ya da çok ince)`);
+    // sonraki gövdeler bölgeyi birbirine değmeyen parçalara bölmüşse tek tohum yalnızca birini doldurur
+    const nl = geo.lumps[i];
+    if (nl > 1) block(`"${r.name}" bölgesi birbirine değmeyen ${nl} ayrı hacimden oluşuyor (listede altındaki gövde onu ikiye bölüyor). Bölge noktası bunlardan yalnızca birine konabilir; diğeri mesh'te kaybolur. Her hacmi ayrı bir gövde olarak modelleyin ya da bölen gövdeyi kısaltın.`);
+    return { id: r.id, name: r.name, kind: r.kind, kindSet: r.kindSet, src: r.src, index: r.index, node: r.node, polys: r.polys,
+      hollow: r.hollow, point: ip ? ip.point : null, gap: ip ? ip.thin : 0, clearance: ip ? ip.clearance : 0, lumps: nl,
+      free: free[i], contact: contact[i] };
+  });
+  regions.forEach((r, i) => {
+    r.neighbours = [...nb[i].entries()].map(([j, a]) => ({ name: regions[j].name, kind: regions[j].kind, area: a }))
+      .sort((a, b) => b.area - a.area);
+  });
+  if (regions.length && !regions.some((r) => r.kind === 'fluid')) {
+    problems.push('Hiçbir bölge akışkan değil: yalnızca katılarda ısı iletimi çözülür. İçinden akış geçen bölgenin türünü "akışkan" yapın (bölme düğümü → Özellikler → Mesh bölgeleri).');
+  }
+  interfaces.reverse();
+  const value = { regions, surface, interfaces, others, problems, blockers };
+  ev.regionMemo = { sig, value };
+  return value;
 }
 
 function boxesOverlap(a, b) {
@@ -705,6 +1030,26 @@ export function legacyToSketch(model, id) {
   return { sketch: sk, node: n };
 }
 
+/**
+ * Çok bölgeli dışa aktarımın sunucuya giden hali (POST /api/cad/export_regions gövdesinin model kısmı), metre cinsinden:
+ *   regions    : [{ name, kind, point, gap, volume, patches }]   point = bölge noktası (locationsInMesh),
+ *                gap = en dar yerdeki kalınlık (mesh çözünürlüğü buna göre seçilir), patches = bölgenin kendi dış yamaları
+ *   interfaces : [{ name, a, b, area }]
+ *   stl        : tek ASCII STL (her yama ayrı solid, her arayüz bir kez)
+ * R = regionSurface(model, ev), named = namedMesh(model, toMesh(R.surface)); volumeOf(polys) verilmezse toMesh ile hesaplanır.
+ */
+export function regionExport(model, R, named, stem, volumeOf) {
+  const uf = model.unit === 'mm' ? 0.001 : 1;
+  const vol = volumeOf || ((polys) => toMesh(polys).volume);
+  return {
+    stl: toSTL(scaleMesh(named, uf), word(stem)),
+    regions: R.regions.map((r) => ({
+      name: r.name, kind: r.kind, point: r.point ? r.point.map((x) => +(x * uf).toPrecision(9)) : null, gap: r.gap * uf,
+      volume: vol(r.polys) * uf ** 3, patches: [...new Set(r.free.map((q) => tagName(model, q.tag)))] })),
+    interfaces: R.interfaces.map((q) => ({ name: q.name, a: q.a, b: q.b, area: q.area * uf * uf })),
+  };
+}
+
 /** Dışa aktarma ölçeği: model mm ise 0.001 ile çarpılmış kopya ağ (m cinsinden STL). */
 export function scaleMesh(me, f) {
   if (!f || f === 1) return me;
@@ -712,4 +1057,4 @@ export function scaleMesh(me, f) {
   return { ...me, positions, bounds: me.bounds ? me.bounds.map((v) => v.map((x) => x * f)) : me.bounds };
 }
 
-export { toMesh, toSTL, bounds, mul };
+export { toMesh, toSTL, bounds, mul, interiorPoint, pointInSolid };

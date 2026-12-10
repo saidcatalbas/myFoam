@@ -1,0 +1,467 @@
+[
+ {
+  "src": "): dönüştürmek için silinmeleri gerekir.",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "): yamalar",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": ". snappyHexMesh hücreleri bu bölge(ler)e ayıramadı; bölge noktalarını ve yüzey seviyesini kontrol edin.",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": ": bölge mesh'i YOK",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": ": bölgenin içinde bir nokta gerekli",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "Akış türü 'RAS' ya da 'laminar', model bilinen bir RAS modeli olmalı",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "Bu vaka tek bölgeli: çok bölgeli dışa aktarım için vakanın çok bölgeli (CHT) vakaya dönüştürülmesi gerekir.",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "Bu vaka çok bölgeli: bölge noktaları (locationsInMesh) CAD dışa aktarımından ya da Çok Bölge (CHT) panelinden gelir; tek bir locationInMesh yazılamaz.",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "Bölge / arayüz listesi biçimi geçersiz",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "Bölge mesh'i oluşmadı:",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "Bölgeler hatalı ayrıştı (yukarıdaki HATA satırlarına bakın).",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "Vakada tek bölgeli çözüm sonuçları var (",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "Vakada çalışan bir iş var: bitmesini bekleyin ya da durdurun",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "[myFoam] {0} ({1}): yamalar {2}",
+  "kind": "pattern",
+  "file": "server/app.py"
+ },
+ {
+  "src": "[myFoam] {0}: bölge mesh'i YOK",
+  "kind": "pattern",
+  "file": "server/app.py"
+ },
+ {
+  "src": "{0}: bölgenin içinde bir nokta gerekli",
+  "kind": "pattern",
+  "file": "server/app.py"
+ },
+ {
+  "src": "Çok bölgeli CAD dışa aktarımı öncesi",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "Çok bölgeli dışa aktarım için en az iki bölge gerekli",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "Çözücü chtMultiRegionSimpleFoam ya da chtMultiRegionFoam olmalı",
+  "kind": "exact",
+  "file": "server/app.py"
+ },
+ {
+  "src": "): Mesh paneli → snappyHexMesh sekmesinde sihirbazla yeniden oluşturun.",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "): iki yanındaki bölgeler ayrışmamış.",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": ". Arka plan kutusu modelin o kısmını kesiyor ya da yüzey bu mesh için çok küçük. Arka plan kutusunu modele göre yeniden oluşturun ve/veya yüzey seviyesini artırın (Mesh paneli → snappyHexMesh → \"Çözünürlüğü sihirbazla yeniden ayarla\").",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": ". Bölge noktası başka bir bölgenin hacmine düşmüş ya da bölge mesh'e göre çok ince.",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": ". Mesh bu bölgenin sınırını çözemeyecek kadar kaba.",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "Arayüz yüzeyi mesh'te duvar olarak kaldı (",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "Bilinmeyen çok bölgeli çözücü:",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "Bilinmeyen çok bölgeli çözücü: {0}",
+  "kind": "pattern",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "Bölge adları yalnızca büyük / küçük harfle ayrışamaz:",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "Bölge adları yalnızca büyük / küçük harfle ayrışamaz: {0}",
+  "kind": "pattern",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "Hücresi olmayan bölge:",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "Mesh, CAD modelinin son dışa aktarımından eski: bölgeler ya da yüzey adları değişmiş olabilir. Mesh'i yeniden oluşturun (Mesh paneli → snappyHexMesh → \"Mesh oluştur\").",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "Yüzey seviyesini artırın (en ince bölgede en az 4 hücre olmalı) ve mesh'i yeniden oluşturun: Mesh paneli → snappyHexMesh → \"Çözünürlüğü sihirbazla yeniden ayarla\".",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "arasında arayüz oluşmadı: modelde bu iki bölge birbirine değiyor ama mesh'te ortak yüzleri yok.",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "bölgesi arka plan kutusuna taşmış (",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "bölgesinde başka bölgeye ait yama var:",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "bölgesinde modeldeki yama mesh'te yok:",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "constant/triSurface/{0} dışa aktarımdan sonra değişti (dönüştürme, geri alma ya da dosyanın değiştirilmesi): bölge noktaları ve kalınlıklar önceki yüzeye ait. CAD panelinden yeniden dışa aktarın.",
+  "kind": "pattern",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "dışa aktarımdan sonra değişti (dönüştürme, geri alma ya da dosyanın değiştirilmesi): bölge noktaları ve kalınlıklar önceki yüzeye ait. CAD panelinden yeniden dışa aktarın.",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "snappyHexMeshDict, modelin önceki dışa aktarımındaki yüzey adlarını kullanıyor (",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "yaması kaldı): bölge noktası gövdenin dışında, yüzey bu bölgeyi kapatmıyor ya da arka plan kutusu modelden küçük (blockMeshDict kutusu modeli tümüyle içine almalı).",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "{0} bölgesi arka plan kutusuna taşmış (",
+  "kind": "pattern",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "{0} bölgesinde başka bölgeye ait yama var:",
+  "kind": "pattern",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "{0} bölgesinde modeldeki yama mesh'te yok:",
+  "kind": "pattern",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "{0} ile {1} arasında arayüz oluşmadı: modelde bu iki bölge birbirine değiyor ama mesh'te ortak yüzleri yok.",
+  "kind": "pattern",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "Çok Bölge (CHT) paneline git",
+  "kind": "exact",
+  "file": "server/cht.py"
+ },
+ {
+  "src": "[myFoam] bölge decomposeParDict dosyaları yazılamadı:",
+  "kind": "exact",
+  "file": "server/jobs.py"
+ },
+ {
+  "src": "[myFoam] bölge decomposeParDict dosyaları yazılamadı: {0}",
+  "kind": "pattern",
+  "file": "server/jobs.py"
+ },
+ {
+  "src": "[myFoam] bölge decomposeParDict dosyaları yazıldı:",
+  "kind": "exact",
+  "file": "server/jobs.py"
+ },
+ {
+  "src": "Bölge noktası arka plan mesh'inin dışında",
+  "kind": "exact",
+  "file": "server/validate.py"
+ },
+ {
+  "src": "] dışında: bu bölge mesh'te oluşmaz. Arka plan kutusunu modele göre yeniden oluşturun ya da modeli yeniden dışa aktarın.",
+  "kind": "exact",
+  "file": "server/validate.py"
+ },
+ {
+  "src": "bölgesinin noktası blockMesh kutusunun [",
+  "kind": "exact",
+  "file": "server/validate.py"
+ },
+ {
+  "src": "locationInMesh satırını sil",
+  "kind": "exact",
+  "file": "server/validate.py"
+ },
+ {
+  "src": "locationInMesh ve locationsInMesh birlikte tanımlı",
+  "kind": "exact",
+  "file": "server/validate.py"
+ },
+ {
+  "src": "snappyHexMesh ikisini birlikte kabul etmez ve durur. Çok bölgeli vakada yalnızca locationsInMesh (bölge noktaları) kalmalı.",
+  "kind": "exact",
+  "file": "server/validate.py"
+ },
+ {
+  "src": "{0} bölgesinin noktası blockMesh kutusunun [{1} – {2}] dışında: bu bölge mesh'te oluşmaz. Arka plan kutusunu modele göre yeniden oluşturun ya da modeli yeniden dışa aktarın.",
+  "kind": "pattern",
+  "file": "server/validate.py"
+ },
+ {
+  "src": "\"{0}\" bölgesi birbirine değmeyen {1} ayrı hacimden oluşuyor (listede altındaki gövde onu ikiye bölüyor). Bölge noktası bunlardan yalnızca birine konabilir; diğeri mesh'te kaybolur. Her hacmi ayrı bir gövde olarak modelleyin ya da bölen gövdeyi kısaltın.",
+  "kind": "pattern",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "\"{0}\" bölgesinin içinde nokta bulunamadı (gövde kapalı değil ya da çok ince)",
+  "kind": "pattern",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "\"{0}\" tümüyle sonraki gövdelerin içinde kalıyor: bu bölge boş (sırayı değiştirin)",
+  "kind": "pattern",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "Birden çok bölme düğümü görünür ({0}): bölgeler yalnızca kendi bölmesinin içinde birbirinden ayrılır, farklı bölmelerin bölgeleri üst üste binebilir. Bütün gövdeleri tek bölmede toplayın (bölme → Özellikler → \"Gövde ekle\") ya da diğer bölmeyi gizleyin.",
+  "kind": "pattern",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "Bölme (bölgeler)",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "Hiçbir bölge akışkan değil: yalnızca katılarda ısı iletimi çözülür. İçinden akış geçen bölgenin türünü \"akışkan\" yapın (bölme düğümü → Özellikler → Mesh bölgeleri).",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "arayüz · {0}",
+  "kind": "pattern",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "\"{0}\" akışkan bölgesinin giriş / çıkış yüzleri adlandırılmamış. Akış olacaksa Sınırlar bölümünde \"Yüz seçerek adlandır\" ile uç yüzlere inlet ve outlet adını verin (kapalı bir hacimse gerekmez).",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "\"Çıkar\" düğümü bölmeye çevrilir: hedef gövde oyulmuş hâliyle kalır, çıkarılan gövdeler de ayrı bölge olarak korunur.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "(ör. boru cidarı katı, içi akışkan: çok bölgeli / eşlenik ısı transferi modeli) bu düğümü bölgelere ayırın.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Ad (yama adlarında; bölge adı ayrıca verilmediyse onda da kullanılır):",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Akış",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Akışkan bölgelerin türbülans modeli; sonradan Fizik panelinden değiştirilebilir",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Aşağı (bu gövde bütün kalır, üsttekileri oyar)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Aşağı (önceliği yükselt: bu gövde bütün kalır)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bazı gövdeler boş kaldı (tümüyle altlarındaki gövdenin içinde): Özellikler bölümünde sırayı değiştirin",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bir bölgenin türü değişirse sözlükleri yeniden yazılır: malzeme, başlangıç sıcaklığı ve ısı kaynağı varsayılana döner.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bir satıra tıklayınca o bölge 3B görünümde vurgulanır. \"En dar yer\", bölgenin en ince yerindeki kalınlıktır (duvar, kanatçık ya da iki yüzey arasındaki aralık): mesh bu aralığa en az 4 hücre sığdıracak incelikte olmalıdır (sihirbaz inceltme seviyesini buna göre önerir).",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Birden çok bölme düğümü seçili: tek bir bölme seçin.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bu bölgeyi 3B görünümde gizle (yalnızca görünüm; dışa aktarımı etkilemez)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bu bölgeyi 3B görünümde göster",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bu düğüm zaten bölgelere ayrılmış: türleri Özellikler bölümünden değiştirin, yeni gövde eklemek için bölmeyle birlikte o gövdeyi de seçin.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bu model çok bölgeli olarak dışa aktarılamaz: {0}",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bu vaka tek bölgeli. Dışa aktarırken vaka çok bölgeli (eşlenik ısı transferi) vakaya dönüştürülür; önce onayınız istenir ve bir anlık görüntü alınır.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bu vaka şu an tek bölgeli ({0}). Bölgeli geometri ancak çok bölgeli (eşlenik ısı transferi, CHT) bir vakada kullanılabilir.",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölge adları birbirinden farklı olmalı",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölge adı (OpenFOAM bölge klasörünün adı olur)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölge arayüzü: mesh bölgelere ayrıldığında iki tarafta birbirine eşlenmiş (mappedWall) yamalara dönüşür; ısı bu yüzeyden geçer. Ad verilemez.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölge türü uyuşmuyor",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölge türü vakada ve CAD modelinde farklı (tür, Çok Bölge (CHT) panelinde değiştirilmiş):",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölgeler (sıra önemli)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölgeler birbirine değmiyor: aralarında arayüz oluşmaz, ısı geçişi hesaplanmaz. Gövdeleri temas edecek ya da iç içe olacak biçimde yerleştirin.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölgeler oluşturuldu ama model bu hâliyle dışa aktarılamaz: {0}",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölgelere ayır (çok bölgeli model)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölgelere ayır (çıkarılan gövdeyi koru)…",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölgelere ayırmak için en az iki gövde (ağaçta ya da 3B görünümde Ctrl+tık) ya da bir \"Çıkar\" düğümü seçin.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölgelere ayırmak için üst düzey gövdeleri seçin (bir işlemin içindeki gövdeyi önce \"Üst düzeye çıkar\").",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölgeye dönüştürülecek gövde…",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ }
+]

@@ -15,15 +15,18 @@ export default async function render(root, ctx) {
     return;
   }
   if (!st.isChtApp && !st.regions.length) {
-    root.appendChild(empty('Bu vaka tek bölgeli. Katı–akışkan ısı transferi için Vaka → Yeni vaka → chtMultiRegionSimpleFoam / chtMultiRegionFoam şablonuyla bölgeli bir vaka oluşturun.',
-      'layers', btn('Yeni vaka', () => navigate('case'), { small: true, icon: 'plus' })));
+    root.appendChild(empty('Bu vaka tek bölgeli. Katı–akışkan ısı transferi için iki yol var: CAD panelinde gövdeleri "Bölgelere ayır…" ile bölgelere ayırıp "Çok bölgeli olarak dışa aktar" derseniz bu vaka çok bölgeli vakaya dönüştürülür; ya da Vaka → Yeni vaka → chtMultiRegionSimpleFoam / chtMultiRegionFoam şablonuyla bölgeli bir vaka oluşturabilirsiniz.',
+      'layers', h('span.hstack', btn('CAD paneli', () => navigate('cad'), { small: true, icon: 'cad', primary: true }), btn('Yeni vaka', () => navigate('case'), { small: true, icon: 'plus' }))));
     return;
   }
   root.appendChild(h('div.info-box',
     'Katı–akışkan eşlenik ısı transferinde her bölgenin kendi mesh\'i, alanları ve ayarları vardır. Akış: genel mesh\'i oluşturun → ',
     'her bölge bir hücre bölgesi (cellZone) olsun → "Bölgelere ayır" → sınır koşulları. Üst çubuktaki "Bölge" seçimi Fizik, Sınır Koşulları, ',
     'Başlangıç, Şemalar ve Çözüm Ayarları panellerinin hangi bölgeyi gösterdiğini belirler.'));
-  for (const i of st.issues || []) root.appendChild(h(i.severity === 'warn' ? 'div.warn-box' : 'div.info-box', i.text));
+  for (const i of st.issues || []) root.appendChild(h(i.severity === 'error' ? 'div.error-box' : i.severity === 'warn' ? 'div.warn-box' : 'div.info-box', i.text));
+  // CAD panelinden çok bölgeli model geldiyse bölge noktaları ve arayüz beklentisi oradan gelir; denetim adımı da eklenir
+  const cad = st.cad || null;
+  const splitSteps = () => st.splitSteps;        // sunucu listesi bölge denetimiyle (chtCheck) biter
 
   // ---- region table (editable copy)
   const rows = st.regions.map((r) => ({ name: r.name, kind: r.kind, material: r.material || (r.kind === 'solid' ? 'aluminium' : 'air'),
@@ -32,7 +35,7 @@ export default async function render(root, ctx) {
   const tbl = h('div.stack');
   const save = async () => {
     try {
-      const body = { case: S.case, rest: rest || null, regions: rows.map((r) => ({ name: r.name.trim(), kind: r.kind, material: r.material,
+      const body = { case: S.case, rest: rest || '', regions: rows.map((r) => ({ name: r.name.trim(), kind: r.kind, material: r.material,
         T0: r.T0, power: r.kind === 'solid' ? r.power : 0, point: r.point.trim() || null })) };
       const res = await api.post('cht/regions', body);
       toast(`Bölgeler kaydedildi${res.written && res.written.length ? ` (${res.written.length} dosya)` : ''}`, 'ok');
@@ -76,17 +79,21 @@ export default async function render(root, ctx) {
   const msec = section('Mesh ve bölgelere ayırma', {});
   if (!st.globalMesh && !st.split) {
     const dicts = S.summary.dicts || {};
-    msec.body.appendChild(h('div.warn-box', 'Genel mesh yok. Önce blockMesh / snappyHexMesh ile mesh oluşturun.'));
+    const fromCad = !!(st.cad && st.cad.file);
+    msec.body.appendChild(h('div.warn-box', fromCad
+      ? `Genel mesh yok. Bölgeler CAD modelinden (${st.cad.file}) geliyor: mesh'i Mesh panelinin snappyHexMesh sekmesindeki çok bölgeli sihirbazla oluşturun; mesh'ten sonra bölgelere ayırma kendiliğinden yapılır.`
+      : 'Genel mesh yok. Önce blockMesh / snappyHexMesh ile mesh oluşturun.'));
     msec.body.appendChild(h('div.btn-row',
-      dicts['system/blockMeshDict'] && !dicts['system/snappyHexMeshDict'] ? btn('Mesh oluştur ve bölgelere ayır', async () => {
-        const steps = [{ app: 'blockMesh' }, ...(dicts['system/topoSetDict'] ? [{ app: 'topoSet' }] : []), ...st.splitSteps];
+      fromCad ? btn('Çok bölgeli mesh sihirbazı', () => navigate('mesh', 'snappy'), { small: true, primary: true, icon: 'wand' }) : null,
+      !fromCad && dicts['system/blockMeshDict'] && !dicts['system/snappyHexMeshDict'] ? btn('Mesh oluştur ve bölgelere ayır', async () => {
+        const steps = [{ app: 'blockMesh' }, ...(dicts['system/topoSetDict'] ? [{ app: 'topoSet' }] : []), ...splitSteps()];
         const j = await runSteps(steps, 'mesh + bölgeler');
         const r = await waitJob(j.id);
         await refreshSummary(); await refreshMesh();
         if (r.status === 'done') toast('Mesh oluşturuldu ve bölgelere ayrıldı. Sıradaki adım: sınır koşulları.', 'ok', 6000);
         ctx.rerender();
       }, { small: true, primary: true, icon: 'layers', title: 'blockMesh → topoSet (katı bloklar) → bölgelere ayır → bölge alanları' }) : null,
-      btn('Mesh paneline git', () => navigate('mesh'), { small: true, icon: 'grid' })));
+      fromCad ? null : btn('Mesh paneline git', () => navigate('mesh'), { small: true, icon: 'grid' })));
   } else {
     const names = new Set(st.regions.map((r) => r.name));
     const zl = h('div.list');
@@ -101,10 +108,11 @@ export default async function render(root, ctx) {
     if (st.unzoned) msec.body.appendChild(h('div.faint', `Zone'suz hücre: ${fmtN(st.unzoned)}${st.rest ? ` → ${st.rest}` : ' (bir akışkan bölgeye atanmalı)'}`));
     msec.body.appendChild(h('div.info-box',
       'Hücre bölgesi oluşturmanın yolları: (1) blockMesh + "Bölgeler & İşlemler" panelinde kutu/silindir seçip cellZone yapmak, ',
-      '(2) snappyHexMesh ile her bölgeye aşağıdaki "Snappy bölge noktaları"ndan bir nokta vermek, (3) zone\'lu bir mesh içe aktarmak (Fluent, STAR…).'));
+      '(2) snappyHexMesh ile her bölgeye aşağıdaki "Snappy bölge noktaları"ndan bir nokta vermek, (3) zone\'lu bir mesh içe aktarmak (Fluent, STAR…), ',
+      '(4) CAD panelinde gövdeleri "Bölgelere ayır…" ile bölgelere ayırıp "Çok bölgeli olarak dışa aktar" demek (noktalar kendiliğinden hesaplanır).'));
     msec.body.appendChild(h('div.btn-row',
       btn(st.split ? 'Yeniden bölgelere ayır' : 'Bölgelere ayır', async () => {
-        const j = await runSteps(st.splitSteps, 'bölgelere ayır');
+        const j = await runSteps(splitSteps(), 'bölgelere ayır');
         const r = await waitJob(j.id);
         await refreshSummary(); await refreshMesh();
         if (r.status === 'done') toast('Mesh bölgelere ayrıldı; arayüzler ısıl olarak bağlandı', 'ok');
@@ -119,7 +127,9 @@ export default async function render(root, ctx) {
 
   // ---- snappy seed points
   if (S.summary.dicts && S.summary.dicts['system/snappyHexMeshDict'] || (S.summary.surfaces || []).length) {
-    const ps = section('Snappy bölge noktaları', { open: rows.some((r) => r.point) },
+    const ps = section('Snappy bölge noktaları', { open: rows.some((r) => r.point) && !cad },
+      cad ? h('div.info-box', `Bu noktalar CAD modelinden (${cad.file}) kendiliğinden hesaplandı: her biri kendi bölgesinin en ferah yerindedir. Geometri değişirse elle düzeltmek yerine CAD panelinden yeniden dışa aktarın. `,
+        btn('CAD paneli', () => navigate('cad'), { small: true, icon: 'cad', cls: 'box-btn' })) : null,
       h('div.faint', 'snappyHexMesh her noktadan ulaşılabilen hücreleri o bölgenin zone\'una koyar (locationsInMesh). Nokta, bölgenin içinde ve bir hücre yüzeyinin üstünde olmamalı. Kaydedince snappyHexMeshDict güncellenir; Mesh panelindeki sihirbaz da bu noktaları kullanır.'));
     for (const r of rows) {
       ps.body.appendChild(h('label.row', h('span.row-label.mono', r.name, h('span.faint', ` (${KIND[r.kind]})`)),

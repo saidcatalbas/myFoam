@@ -2,6 +2,66 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
+## 1.10.0 — 2026-12-10
+
+- **Multi-region models in CAD** (*Split into regions…*): bodies that overlap or touch are kept as separate regions
+  that do not overlap, instead of being merged or consumed by a subtraction: the wall of a pipe stays a solid and the
+  volume inside it a fluid. The body lower in the list keeps the shared volume and the ones above are cut by it.
+  Every region has a name and a kind (fluid or solid) and is listed with its volume, its narrowest thickness and the
+  area it shares with each neighbour; regions are coloured by kind in the 3D view and the shared faces appear as
+  interfaces in the boundary list. A subtraction that was already made is converted in place from the properties of
+  the operation or from the tree menu, and back; the command is also offered where the need shows up (two bodies
+  selected, a single subtraction about to be exported, the flow-domain dialog). In that conversion the body that was
+  cut out starts as the fluid, new splits start with the largest body on top, and a body that ends up empty because
+  of the order, a model without any fluid region and a fluid without named inlet and outlet faces are reported.
+- **Multi-region export**: one command writes the surface (a single STL in which every patch is a solid and every
+  interface between two regions exists exactly once), the region list of the case and a point inside every region,
+  placed where the region is widest. A single-region case is converted to a conjugate heat transfer case in place
+  after a confirmation: the solver becomes `chtMultiRegionSimpleFoam` or `chtMultiRegionFoam`, the region
+  dictionaries are written, the single-region field files are removed and a snapshot is taken first. Exporting again
+  keeps the material, initial temperature and heat source of regions whose name and kind did not change, asks before
+  it overrides a kind that was changed in the case, and tells when the existing mesh or snappyHexMeshDict belongs to
+  the previous model.
+- **Region mesh wizard**: for such a model the snappyHexMesh wizard builds the background box around the model,
+  applies one refinement level to all surfaces and feature edges and proposes that level from the narrowest region
+  (about four cells across it; fewer than two is marked as an error). *Generate mesh* then splits the mesh into
+  regions, creates the region fields and checks the result. snappyHexMesh ends without an error even when two
+  regions run into each other, so a region without cells, an interface left as a wall, a patch that ended up in
+  another region, a patch of the model that is missing, a patch left over from the background box and an interface
+  that was not formed now fail the job and name the cause. A background box that is kept must contain the model.
+  Once the dictionary exists the tab shows the state of the regions, the resolution across the narrowest region and
+  the way back to the wizard.
+- **Mesh panel on multi-region cases**: the region points of the dictionary are listed in place of the single
+  `locationInMesh` editor, which wrote a keyword that snappyHexMesh refuses next to `locationsInMesh`; *find
+  automatically* and the pre-flight checks know both keywords (a region point outside the background box is reported
+  before meshing, for conjugate heat transfer cases too), and the leak check that assumed a single point is skipped.
+  Points written by hand in the dictionary are kept when a region is saved.
+- **Regions panel**: single-region cases are pointed to the CAD route, a case whose regions come from CAD is sent to
+  the region mesh wizard, mesh errors are shown as errors, and the region that receives the cells without a zone can
+  be cleared.
+- **Geometry panel**: the surface of a multi-region export is not scaled or moved in place, because the region points
+  stored with it would no longer match; a surface that changed after the export is reported.
+- **CAD panel**: dimensions, areas and volumes are labelled in the unit of the model, a body that contains the
+  selected one is drawn translucent, and hidden bodies are named next to the export button.
+- **Checks on the region model**: the thickness listed for a region and used by the wizard is the thinnest place of
+  the region (a fin, a sheet, the gap between a body and a wall), no longer the thickness at its widest spot. A
+  region that the bodies below it cut into separate volumes, and a model with more than one visible partition, stop
+  the export with the reason, because one region point can fill only one volume. Bodies picked for a second split
+  join the existing partition, a partition is not duplicated and cannot become the target of a sketch feature.
+  Region and interface names are unique regardless of case.
+- **Region surface**: models in which three faces meet along an edge (tubes whose caps are flush with the duct wall,
+  fins) were reported as having open edges although the regions were closed; the edge repair now covers them. The
+  region computation classifies the faces against the uncut bodies and keeps the geometry apart from names and
+  kinds: a box with a sphere inside went from 0.4 s to 0.07 s, with a finer sphere from 6.4 s to 0.17 s, and
+  renaming a region or changing its kind recomputes nothing.
+- **Multi-region cases on the server**: a region whose kind changes gets new field files (the old ones made the
+  solver stop at start-up); results in `processor*` folders count like time folders when a case is converted and
+  the old decomposition is removed; every region gets a `decomposeParDict`, which `decomposePar -allRegions` needs
+  for a parallel run; a copied case keeps its region set-up and the record of the export; an export is refused
+  while a job runs and its inputs are checked before anything is changed; a `topoSetDict` that defines cell zones
+  is put aside on export; the region check is part of the split steps everywhere, the Run panel included; a patch
+  from a surface added by hand to snappyHexMeshDict is no longer taken for a leak into the background box.
+
 ## 1.9.0 — 2026-12-10
 
 - **Sketches in CAD**: a 2D sketch editor on the XY, XZ or YZ plane (with an offset) or on the plane of a picked

@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import zlib
 
 import catalog as C
 import foamdict as fd
@@ -358,6 +359,10 @@ def _w(case, rel, obj, content, written, overwrite=True, cls="dictionary"):
     written.append(rel)
 
 
+# reserved device names of Windows: a folder with such a name cannot be created (constant/nul/…)
+DEVICE_RE = re.compile(r"^(con|prn|aux|nul|com[1-9]|lpt[1-9])$", re.I)
+
+
 def normalise_regions(items):
     """Validate the region list of a request: [{name, kind, material?, T0?, power?}]."""
     out, seen = [], set()
@@ -368,8 +373,10 @@ def normalise_regions(items):
             raise ChtError(f"Geçersiz bölge adı: '{name}' (harf ile başlamalı; harf, rakam, _)")
         if name in seen:
             raise ChtError(f"Bölge adı iki kez kullanılmış: {name}")
-        if name in ("region0", "polyMesh", "triSurface") or name in CONST_REGION:
+        if name in ("region0", "polyMesh", "triSurface") or name in CONST_REGION or DEVICE_RE.match(name):
             raise ChtError(f"'{name}' bölge adı olarak kullanılamaz")
+        if name.lower() in {x.lower() for x in seen}:      # one folder on Windows / macOS
+            raise ChtError(f"Bölge adları yalnızca büyük / küçük harfle ayrışamaz: {name}")
         if kind not in ("fluid", "solid"):
             raise ChtError(f"{name}: tür 'fluid' ya da 'solid' olmalı")
         seen.add(name)
@@ -496,7 +503,196 @@ def write_case(case, solver, regs, sim="RAS", model="kOmegaSST", preset="balance
         _w(case, "system/topoSetDict", "topoSetDict", {"actions": acts}, written)
     save_meta(case, {"rest": rest, "regions": {r["name"]: _meta_item(r) for r in regs}})
     os.makedirs(os.path.join(case, "0"), exist_ok=True)
+    written += [f"system/{n}/decomposeParDict" for n in sync_decompose(case)]
     return written
+
+
+# single-region files a CHT case must not keep: after splitMeshRegions the fields would be mapped into every region
+# (with 'calculated' interface entries) and shadow the per-region set-up
+SINGLE_CONST = ("transportProperties", "thermophysicalProperties", "turbulenceProperties", "momentumTransport",
+                "physicalProperties")
+
+
+def convert_case(case, solver, regs, sim="RAS", model="kOmegaSST", preset="balanced", backup=None):
+    """Turn a single-region case into a CHT case in place. Geometry, mesh and mesh dictionaries are kept; the solver
+    set-up is regenerated per region. The single-region field files (0/U, 0/p ...) and property dictionaries are
+    removed after a backup. Returns {"written": [...], "removed": [...]}."""
+    if solver not in CHT_SOLVERS:
+        raise ChtError(f"Bilinmeyen çok bölgeli çözücü: {solver}")
+    regs = normalise_regions(regs)
+    bk = backup or (lambda rel: None)
+    removed = []
+    np_, gravity = 4, "(0 -9.81 0)"
+    try:
+        np_ = int(float(fd.load(os.path.join(case, "system", "decomposeParDict")).get_text(["numberOfSubdomains"], "4")))
+    except Exception:  # noqa
+        pass
+    try:
+        gravity = fd.load(os.path.join(case, "constant", "g")).get_text(["value"], gravity) or gravity
+    except Exception:  # noqa
+        pass
+    for rel in ("system/controlDict", "system/fvSchemes", "system/fvSolution", "system/decomposeParDict", "constant/g"):
+        if os.path.isfile(os.path.join(case, rel)):
+            bk(rel)
+    for zd in ("0", "0.orig"):
+        d = os.path.join(case, zd)
+        if not os.path.isdir(d):
+            continue
+        for fn in sorted(os.listdir(d)):
+            if os.path.isfile(os.path.join(d, fn)):
+                bk(f"{zd}/{fn}")
+                os.remove(os.path.join(d, fn))
+                removed.append(f"{zd}/{fn}")
+    for fn in SINGLE_CONST:
+        if os.path.isfile(os.path.join(case, "constant", fn)):
+            bk("constant/" + fn)
+            os.remove(os.path.join(case, "constant", fn))
+            removed.append("constant/" + fn)
+    written = write_case(case, solver, regs, sim, model if sim != "laminar" else None, preset, gravity=gravity, np_=max(1, np_))
+    sp = os.path.join(case, "system", "snappyHexMeshDict")
+    if os.path.exists(sp) and any(r.get("point") for r in regs):
+        bk("system/snappyHexMeshDict")
+        doc = fd.load(sp)
+        apply_locations(doc, load_meta(case))
+        fd.save(doc)
+        written.append("system/snappyHexMeshDict")
+    return {"written": written, "removed": removed}
+
+
+def set_cad(case, info):
+    """Remember what the CAD panel exported for this case (file, per-region thickness / volume / patch names,
+    interfaces): the mesh wizard sizes the refinement from it and status() checks the finished mesh against it."""
+    meta = load_meta(case)
+    if info:
+        meta["cad"] = info
+    else:
+        meta.pop("cad", None)
+    save_meta(case, meta)
+    return meta
+
+
+_SIG = {}
+
+
+def file_sig(path):
+    """crc32 of a file (cached by mtime and size), None when it cannot be read. Independent of the file's time
+    stamp on purpose: copying or restoring a case must not look like a change."""
+    try:
+        st = os.stat(path)
+        key = (st.st_mtime_ns, st.st_size)
+        hit = _SIG.get(path)
+        if hit and hit[0] == key:
+            return hit[1]
+        crc = 0
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                crc = zlib.crc32(chunk, crc)
+        _SIG[path] = (key, crc)
+        return crc
+    except OSError:
+        return None
+
+
+def surface_changed(case, cad):
+    """True when constant/triSurface/<cad file> is no longer the file the CAD panel wrote (transformed, restored
+    from a backup, replaced): seed points, thickness and volumes stored with the export describe another surface."""
+    if not cad or not cad.get("file") or cad.get("sig") is None:
+        return False
+    now = file_sig(os.path.join(case, "constant", "triSurface", cad["file"]))
+    return now is not None and now != cad["sig"]
+
+
+def snappy_stale(case, cad):
+    """{gone, fresh} when system/snappyHexMeshDict was written for an earlier export of the CAD model: surface names
+    it still lists although the model no longer has them, and names of the model it does not know (their patches
+    would be called <file>_<name> and the region check would look for the wrong names). None when they agree."""
+    if not cad or not cad.get("file"):
+        return None
+    sp = os.path.join(case, "system", "snappyHexMeshDict")
+    if not os.path.exists(sp):
+        return None
+    try:
+        geo = fd.load(sp).to_json().get("geometry") or {}
+    except Exception:  # noqa
+        return None
+    ent = next((v for k, v in geo.items() if isinstance(v, dict) and fd.unquote(str(v.get("file", k))) == cad["file"]), None)
+    if ent is None:
+        return None
+    have = list(ent["regions"]) if isinstance(ent.get("regions"), dict) else []
+    want = []
+    for r in (cad.get("regions") or {}).values():
+        want += [p for p in r.get("patches") or [] if p not in want]
+    want += [i["name"] for i in cad.get("interfaces") or [] if i.get("name") and i["name"] not in want]
+    gone = [n for n in have if n not in want]
+    fresh = [n for n in want if n not in have]
+    return {"gone": gone, "fresh": fresh} if gone or fresh else None
+
+
+def cad_issues(case, cad, out_regs, zones, has_global):
+    """Checks of a meshed multi-region CAD export. Every failure mode of snappyHexMesh + locationsInMesh (seed points
+    in the same body, a wall thinner than two cells, a seed outside the geometry) ends with exit code 0 and
+    'Mesh OK', so the result itself has to be inspected."""
+    issues = []
+    if not cad:
+        return issues
+    creg = cad.get("regions") or {}
+    names = [r["name"] for r in out_regs]
+    ifaces = [i for i in (cad.get("interfaces") or []) if i.get("a") in names and i.get("b") in names]
+    coarse = ("Yüzey seviyesini artırın (en ince bölgede en az 4 hücre olmalı) ve mesh'i yeniden oluşturun: Mesh paneli → "
+              "snappyHexMesh → \"Çözünürlüğü sihirbazla yeniden ayarla\".")
+    by_name = {r["name"]: r for r in out_regs}
+    # patches of the background mesh (whatever they are called); extra surfaces of snappyHexMeshDict are not leftovers
+    box = {"background"}
+    try:
+        bj = fd.load(os.path.join(case, "system", "blockMeshDict")).to_json()
+        box.update(b["__name__"] for b in bj.get("boundary") or [] if isinstance(b, dict) and b.get("__name__"))
+    except Exception:  # noqa
+        pass
+    for v in creg.values():
+        box.difference_update(v.get("patches") or [])
+    if has_global:
+        # a zone that exists nowhere although others do, a zone without cells, or a region mesh without a single face
+        empty = [n for n in names if n in creg and ((zones and not zones.get(n)) or (by_name[n].get("split") and not by_name[n].get("patches")))]
+        if empty:
+            issues.append({"severity": "error", "text": "Hücresi olmayan bölge: " + ", ".join(empty)
+                           + ". Bölge noktası başka bir bölgenin hacmine düşmüş ya da bölge mesh'e göre çok ince. " + coarse})
+        try:
+            gb = pm.read_boundary(os.path.join(case, "constant", "polyMesh", "boundary"))
+        except Exception:  # noqa
+            gb = []
+        left = [b["name"] for b in gb if b["nFaces"] > 0 and b["name"] in {i.get("name") for i in ifaces}]
+        if left:
+            issues.append({"severity": "error", "text": "Arayüz yüzeyi mesh'te duvar olarak kaldı (" + ", ".join(left)
+                           + "): iki yanındaki bölgeler ayrışmamış. " + coarse})
+        if empty or left:
+            return issues           # the rest would only repeat the same cause
+    for n, r in by_name.items():
+        if not r.get("split") or n not in creg:
+            continue
+        mine = set(creg[n].get("patches") or [])
+        foreign = [p for p in r.get("patches") or [] if p not in mine and p not in r.get("interfaces", [])
+                   and any(p in (creg[o].get("patches") or []) for o in creg if o != n)]
+        if foreign:
+            issues.append({"severity": "warn", "text": f"{n} bölgesinde başka bölgeye ait yama var: " + ", ".join(foreign)
+                           + ". Mesh bu bölgenin sınırını çözemeyecek kadar kaba. " + coarse})
+        have = [p for p in r.get("patches") or [] if p not in (r.get("emptyPatches") or [])]
+        alien = [p for p in have if p in box and p not in r.get("interfaces", [])]
+        if alien:
+            issues.append({"severity": "error", "text": f"{n} bölgesi arka plan kutusuna taşmış (" + ", ".join(f"'{p}'" for p in alien)
+                           + " yaması kaldı): bölge noktası gövdenin dışında, yüzey bu bölgeyi kapatmıyor ya da arka plan kutusu "
+                           "modelden küçük (blockMeshDict kutusu modeli tümüyle içine almalı)."})
+        lost = [p for p in creg[n].get("patches") or [] if p not in have]
+        if lost:
+            issues.append({"severity": "error", "text": f"{n} bölgesinde modeldeki yama mesh'te yok: " + ", ".join(lost)
+                           + ". Arka plan kutusu modelin o kısmını kesiyor ya da yüzey bu mesh için çok küçük. "
+                           "Arka plan kutusunu modele göre yeniden oluşturun ve/veya yüzey seviyesini artırın "
+                           "(Mesh paneli → snappyHexMesh → \"Çözünürlüğü sihirbazla yeniden ayarla\")."})
+    for i in ifaces:
+        a, b = by_name[i["a"]], by_name[i["b"]]
+        if a.get("split") and b.get("split") and f"{i['a']}_to_{i['b']}" not in (a.get("patches") or []):
+            issues.append({"severity": "error", "text": f"{i['a']} ile {i['b']} arasında arayüz oluşmadı: modelde bu iki bölge "
+                           "birbirine değiyor ama mesh'te ortak yüzleri yok. " + coarse})
+    return issues
 
 
 def update_regions(case, solver, items, rest=None, backup=None, preset="balanced"):
@@ -509,6 +705,17 @@ def update_regions(case, solver, items, rest=None, backup=None, preset="balanced
     written = []
     backup and os.path.exists(os.path.join(case, "constant/regionProperties")) and backup("constant/regionProperties")
     write_props(case, [r["name"] for r in regs if r["kind"] == "fluid"], [r["name"] for r in regs if r["kind"] == "solid"])
+    # fluid <-> solid: the field files of the old kind (U and p_rgh of a former fluid, the coupling entries written
+    # for the other thermo type) make the solver stop at start-up; they are backed up and written again
+    flipped = [r["name"] for r in regs if r["name"] in known and known[r["name"]] != r["kind"]]
+    for n in flipped:
+        for z in ("0", "0.orig"):
+            d = os.path.join(case, z, n)
+            for f in (os.listdir(d) if os.path.isdir(d) else []):
+                if os.path.isfile(os.path.join(d, f)):
+                    backup and backup(f"{z}/{n}/{f}")
+                    os.remove(os.path.join(d, f))
+                    written.append(f"{z}/{n}/{f}")
     for r in regs:
         prev = old.get(r["name"]) or {}
         r["materialChanged"] = bool(prev) and prev.get("material") != r["material"] and r["material"] != "custom"
@@ -519,7 +726,7 @@ def update_regions(case, solver, items, rest=None, backup=None, preset="balanced
         write_region(case, solver, r, sim, model, preset, overwrite=fresh, written=written, backup=backup)
     if rest is None:
         rest = meta.get("rest")
-    if rest and rest not in [r["name"] for r in regs]:
+    if not rest or rest not in [r["name"] for r in regs]:       # "" = cleared on purpose (every cell is in a zone)
         rest = None
     write_rest_dict(case, regs, rest)
     meta.update({"rest": rest, "regions": {r["name"]: _meta_item(r) for r in regs}})
@@ -528,13 +735,16 @@ def update_regions(case, solver, items, rest=None, backup=None, preset="balanced
     if os.path.exists(sp) and any(r.get("point") for r in regs):
         backup and backup("system/snappyHexMeshDict")
         doc = fd.load(sp)
-        apply_locations(doc, meta)
+        apply_locations(doc, meta, keep_unknown=True, dropped=[n for n in old if n not in meta["regions"]])
         fd.save(doc)
         written.append("system/snappyHexMeshDict")
     # the monitors follow the region list
     cdp = os.path.join(case, "system", "controlDict")
     if os.path.exists(cdp):
         sync_monitors(case, regs)
+    if flipped:
+        setup_fields(case, only=flipped, backup=backup)      # regions that are already split get their new fields now
+    written += [f"system/{n}/decomposeParDict" for n in sync_decompose(case)]
     return written
 
 
@@ -550,12 +760,27 @@ def locations(meta):
     return [(v["point"], n) for n, v in (meta.get("regions") or {}).items() if v.get("point")]
 
 
-def apply_locations(doc_or_dict, meta):
+def apply_locations(doc_or_dict, meta, keep_unknown=False, dropped=()):
     """Multi-region snappyHexMesh: one seed point per region (locationsInMesh); every cell reachable from a point
-    becomes part of that region's cellZone, the surfaces between them become the interfaces."""
+    becomes part of that region's cellZone, the surfaces between them become the interfaces.
+    keep_unknown: seeds of names the case does not list as regions (e.g. 'none' for the unzoned part of a tutorial)
+    are kept too, except the names in `dropped` (regions removed just now)."""
     locs = locations(meta)
     if not locs:
         return False
+    # a seed written by hand for a region that has no stored point (tutorial cases) is kept, not dropped
+    if isinstance(doc_or_dict, dict):
+        old = (doc_or_dict.get("castellatedMeshControls") or {}).get("locationsInMesh")
+    else:
+        old = doc_or_dict.get(["castellatedMeshControls", "locationsInMesh"])
+    have = {n for _, n in locs}
+    for xyz, n in re.findall(r"\(\s*\(([^()]*)\)\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)", str(old or "")):
+        if n not in have and (n in (meta.get("regions") or {}) or (keep_unknown and n not in dropped)):
+            try:
+                locs.append((T.parse_vec(xyz), n))
+                have.add(n)
+            except Exception:  # noqa
+                pass
     txt = "(\n" + "\n".join(f"        ({T.vec(p)} {n})" for p, n in locs) + "\n    )"
     if isinstance(doc_or_dict, dict):
         cmc = doc_or_dict.setdefault("castellatedMeshControls", {})
@@ -659,6 +884,34 @@ def _app(case):
 
 def zero_dir(case):
     return "0" if os.path.isdir(os.path.join(case, "0")) or not os.path.isdir(os.path.join(case, "0.orig")) else "0.orig"
+
+
+def sync_decompose(case):
+    """decomposePar -allRegions reads system/<region>/decomposeParDict and has no fallback to system/decomposeParDict
+    (OpenFOAM.com): every region gets a copy of the case's dictionary. A region's own file is left alone as long as
+    it asks for the same number of subdomains. Returns the regions whose file was written."""
+    src = os.path.join(case, "system", "decomposeParDict")
+    if not os.path.exists(src) or not is_multi_region(case):
+        return []
+    nsub = lambda t: (re.search(r"numberOfSubdomains\s+(\d+)", t) or [None, None])[1]  # noqa: E731
+    try:
+        text = open(src, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return []
+    out = []
+    for r in regions(case):
+        d = os.path.join(case, "system", r["name"])
+        p = os.path.join(d, "decomposeParDict")
+        try:
+            if os.path.exists(p) and nsub(open(p, encoding="utf-8", errors="replace").read()) == nsub(text):
+                continue
+            os.makedirs(d, exist_ok=True)
+            with open(p, "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+            out.append(r["name"])
+        except OSError:
+            pass
+    return out
 
 
 def region_boundary(case, region):
@@ -788,6 +1041,7 @@ def status(case, mesh_zones=None, global_cells=None):
                 "power": m.get("power", 0), "point": m.get("point"), "zoneCells": zones.get(n), "split": has_mesh,
                 "source": "zone" if n in zones else ("rest" if n == rest else "none"),
                 "patches": [b["name"] for b in bnd or [] if b["type"] != "processor"],
+                "emptyPatches": [b["name"] for b in bnd or [] if b["type"] != "processor" and not b.get("nFaces")],
                 "interfaces": [b["name"] for b in bnd or [] if is_interface(b["name"], b["type"], n, others)],
                 "fields": sorted(f for f in os.listdir(os.path.join(case, zdir, n)))
                 if os.path.isdir(os.path.join(case, zdir, n)) else []}
@@ -801,14 +1055,33 @@ def status(case, mesh_zones=None, global_cells=None):
     elif global_cells is not None:
         unzoned = int(global_cells)
     issues = []
-    if regs and not split_all and gtime:
+    cad = meta.get("cad") if isinstance(meta.get("cad"), dict) else None
+    # the model was exported again after this mesh was made: zones, patch names and interfaces of the mesh describe
+    # the previous model, so none of the checks below can say anything about the new one
+    old_mesh = bool(cad and gtime and T.fnum(cad.get("time"), 0) > gtime)
+    if old_mesh:
+        issues.append({"severity": "warn", "text": "Mesh, CAD modelinin son dışa aktarımından eski: bölgeler ya da yüzey adları değişmiş "
+                       "olabilir. Mesh'i yeniden oluşturun (Mesh paneli → snappyHexMesh → \"Mesh oluştur\")."})
+    elif regs and not split_all and gtime:
         missing = [r["name"] for r in out_regs if r["source"] == "none"]
         if missing:
             issues.append({"severity": "warn", "text": "Mesh'te hücre bölgesi (cellZone) olmayan bölgeler: " + ", ".join(missing)})
     if stale:
         issues.append({"severity": "warn", "text": "Genel mesh, bölge mesh'lerinden yeni: bölgelere yeniden ayırın."})
-    return {"cht": True, "regions": out_regs, "zones": [{"name": k, "n": v} for k, v in zones.items()],
-            "rest": rest, "unzoned": unzoned, "zonedCells": zoned, "globalMesh": bool(gtime),
+    if cad and not stale and not old_mesh:
+        issues.extend(cad_issues(case, cad, out_regs, zones, bool(gtime)))
+    surf_changed = surface_changed(case, cad)
+    if surf_changed:
+        issues.append({"severity": "warn", "text": f"constant/triSurface/{cad['file']} dışa aktarımdan sonra değişti (dönüştürme, "
+                       "geri alma ya da dosyanın değiştirilmesi): bölge noktaları ve kalınlıklar önceki yüzeye ait. "
+                       "CAD panelinden yeniden dışa aktarın."})
+    sstale = snappy_stale(case, cad)
+    if sstale:
+        issues.append({"severity": "warn", "text": "snappyHexMeshDict, modelin önceki dışa aktarımındaki yüzey adlarını kullanıyor ("
+                       + ", ".join(sstale["fresh"] + sstale["gone"]) + "): Mesh paneli → snappyHexMesh sekmesinde sihirbazla yeniden oluşturun."})
+    return {"cht": True, "cad": cad, "seeded": [n for _, n in locations(meta)], "regions": out_regs, "zones": [{"name": k, "n": v} for k, v in zones.items()],
+            "rest": rest, "unzoned": unzoned, "zonedCells": zoned, "globalMesh": bool(gtime), "meshOlderThanCad": old_mesh, "snappyStale": sstale,
+            "cadFileChanged": surf_changed,
             "split": split_all, "stale": stale, "issues": issues, "splitSteps": split_steps(case, regs, rest),
             "materials": {"solid": {k: v["label"] for k, v in SOLID_MATERIALS.items()}, "fluid": dict(FLUID_MATERIALS)}}
 
@@ -823,7 +1096,7 @@ def validate(case):
         add(issue("cht-no-regions", "error", "Bölge tanımı yok",
                   "constant/regionProperties yok ya da boş. CHT çözücüsü hangi bölgelerin akışkan, hangilerinin katı "
                   "olduğunu bu dosyadan okur.", {"stage": "setup", "panel": "regions"},
-                  fixes=[{"label": "Bölgeler paneline git", "kind": "navigate", "panel": "regions"}]))
+                  fixes=[{"label": "Çok Bölge (CHT) paneline git", "kind": "navigate", "panel": "regions"}]))
         return out
     if not os.path.exists(os.path.join(case, "constant", "g")) and any(r["kind"] == "fluid" for r in regs):
         add(issue("cht-no-g", "error", "constant/g yok", "Akışkan bölgeleri yerçekimi vektörünü constant/g dosyasından okur "
@@ -839,7 +1112,7 @@ def validate(case):
                       f"Şu bölgelerin mesh'i yok: {', '.join(not_split)}. Genel mesh'teki hücre bölgeleri (cellZone) "
                       "splitMeshRegions ile ayrı mesh'lere bölünmeli.", {"stage": "mesh", "panel": "regions"},
                       fixes=[{"label": "Bölgelere ayır", "kind": "run", "steps": split_steps(case, regs)},
-                             {"label": "Bölgeler paneline git", "kind": "navigate", "panel": "regions"}]))
+                             {"label": "Çok Bölge (CHT) paneline git", "kind": "navigate", "panel": "regions"}]))
         else:
             add(issue("no-mesh", "error", "Mesh yok", "Önce genel mesh'i oluşturun (blockMesh / snappyHexMesh), sonra bölgelere ayırın.",
                       {"stage": "mesh", "panel": "mesh"}))
@@ -859,7 +1132,7 @@ def validate(case):
             p = os.path.join(case, rel)
             if not os.path.exists(p) or os.path.getsize(p) == 0:
                 fix = ({"label": "Şablondan oluştur", "kind": "action", "action": "regenerate", "what": rel}
-                       if rel.startswith("system/") else {"label": "Bölgeler paneline git", "kind": "navigate", "panel": "regions"})
+                       if rel.startswith("system/") else {"label": "Çok Bölge (CHT) paneline git", "kind": "navigate", "panel": "regions"})
                 add(issue("cht-missing-file", "error", f"{n}: {rel} yok", f"{rel} olmadan {n} bölgesi çözülemez.",
                           {"stage": "setup", "panel": "regions", "file": rel, "region": n}, fixes=[fix]))
                 continue
@@ -935,4 +1208,6 @@ def split_steps(case, regs=None, rest=None):
         steps.append({"app": "topoSet", "args": ["-dict", REST_DICT], "name": f"{rest}: bölgesiz hücreler"})
     steps.append({"app": "splitMeshRegions", "args": ["-cellZonesOnly", "-overwrite"]})
     steps.append({"fn": "chtFields", "name": "bölge alanları ve arayüz koşulları"})
+    # splitMeshRegions ends with 0 when a region got no cells or an interface stayed a wall: the result is checked
+    steps.append({"fn": "chtCheck", "name": "bölge denetimi"})
     return steps

@@ -29,6 +29,8 @@ function suggest() {
     if (has('system/topoSetDict.cht')) steps.push({ key: 'chtRest', app: 'topoSet', args: ['-dict', 'system/topoSetDict.cht'], name: 'topoSet (zone\'suz hücreler → akışkan bölge)', on: chtNeed });
     steps.push({ key: 'split', app: 'splitMeshRegions', args: ['-cellZonesOnly', '-overwrite'], on: chtNeed });
     steps.push({ key: 'chtFields', fn: 'chtFields', name: 'bölge alanları ve arayüz koşulları', on: chtNeed });
+    // splitMeshRegions hata vermeden yanlış ayırabilir (hücresiz bölge, duvar kalan arayüz): çözücüden önce denetlenir
+    steps.push({ key: 'chtCheck', fn: 'chtCheck', name: 'bölge denetimi', on: chtNeed });
   }
   if (has('system/setFieldsDict')) steps.push({ key: 'sf', app: 'setFields', on: !(sm.times.length > 1) });
   const si = solverInfo();

@@ -299,6 +299,235 @@ function insideSolid(G, pt) {
   return odd >= 2;
 }
 
+/** Nokta, çokgen listesiyle verilen kapalı katının içinde mi? */
+export function pointInSolid(polys, pt) {
+  return !!(polys && polys.length) && insideSolid(polys, pt);
+}
+
+/** Işının (o + t d, t > 0) katı yüzeyine ilk değdiği uzaklık (d birim vektör); değmiyorsa Infinity. */
+function firstHit(g, o, d) {
+  const { dim, csz, mn, mx } = g;
+  let t0 = 0, t1 = Infinity;
+  for (let k = 0; k < 3; k++) {
+    if (Math.abs(d[k]) < 1e-300) { if (o[k] < mn[k] || o[k] > mx[k]) return Infinity; continue; }
+    let a = (mn[k] - o[k]) / d[k], b = (mx[k] - o[k]) / d[k];
+    if (a > b) { const x = a; a = b; b = x; }
+    if (a > t0) t0 = a;
+    if (b < t1) t1 = b;
+  }
+  if (t1 < t0) return Infinity;
+  const idx = [0, 0, 0], step = [0, 0, 0], tMax = [0, 0, 0], tDel = [0, 0, 0];
+  for (let k = 0; k < 3; k++) {
+    const x = o[k] + d[k] * t0;
+    idx[k] = Math.min(dim[k] - 1, Math.max(0, Math.floor((x - mn[k]) / csz[k])));
+    if (d[k] > 0) { step[k] = 1; tDel[k] = csz[k] / d[k]; tMax[k] = t0 + (mn[k] + (idx[k] + 1) * csz[k] - x) / d[k]; }
+    else if (d[k] < 0) { step[k] = -1; tDel[k] = -csz[k] / d[k]; tMax[k] = t0 + (mn[k] + idx[k] * csz[k] - x) / d[k]; }
+    else { step[k] = 0; tDel[k] = Infinity; tMax[k] = Infinity; }
+  }
+  const stamp = ++g.stamp;
+  const tri = g.tri;
+  const tmin = 1e-12 * g.size;
+  let best = Infinity;
+  for (;;) {
+    const ci = idx[0] + dim[0] * (idx[1] + dim[1] * idx[2]);
+    for (let q = g.start[ci]; q < g.start[ci + 1]; q++) {
+      const t = g.items[q];
+      if (g.mark[t] === stamp) continue;
+      g.mark[t] = stamp;
+      const b = 9 * t;
+      const e1x = tri[b + 3] - tri[b], e1y = tri[b + 4] - tri[b + 1], e1z = tri[b + 5] - tri[b + 2];
+      const e2x = tri[b + 6] - tri[b], e2y = tri[b + 7] - tri[b + 1], e2z = tri[b + 8] - tri[b + 2];
+      const px = d[1] * e2z - d[2] * e2y, py = d[2] * e2x - d[0] * e2z, pz = d[0] * e2y - d[1] * e2x;
+      const det = e1x * px + e1y * py + e1z * pz;
+      if (Math.abs(det) < 1e-300) continue;
+      const inv = 1 / det;
+      const sx = o[0] - tri[b], sy = o[1] - tri[b + 1], sz = o[2] - tri[b + 2];
+      const u = (sx * px + sy * py + sz * pz) * inv;
+      if (u < -1e-9 || u > 1 + 1e-9) continue;
+      const qx = sy * e1z - sz * e1y, qy = sz * e1x - sx * e1z, qz = sx * e1y - sy * e1x;
+      const v = (d[0] * qx + d[1] * qy + d[2] * qz) * inv;
+      if (v < -1e-9 || u + v > 1 + 1e-9) continue;
+      const tt = (e2x * qx + e2y * qy + e2z * qz) * inv;
+      if (tt > tmin && tt < best) best = tt;
+    }
+    let ax = 0;
+    if (tMax[1] < tMax[ax]) ax = 1;
+    if (tMax[2] < tMax[ax]) ax = 2;
+    if (tMax[ax] > t1 || tMax[ax] > best) break;      // bulunan değme bu hücrenin içindeyse daha yakını olamaz
+    idx[ax] += step[ax];
+    if (idx[ax] < 0 || idx[ax] >= dim[ax]) break;
+    tMax[ax] += tDel[ax];
+  }
+  return best;
+}
+
+const PROBE = (() => {
+  const out = [];
+  for (const v of [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, -1, 0], [1, 0, 1], [1, 0, -1], [0, 1, 1], [0, 1, -1], [1, 1, 1], [1, 1, -1], [1, -1, 1], [-1, 1, 1]]) {
+    const l = Math.hypot(...v);
+    out.push(v.map((x) => x / l));
+  }
+  return out;
+})();
+
+/**
+ * Katının içinde, duvarlardan olabildiğince uzak bir nokta (snappyHexMesh bölge tohumu / locationInMesh).
+ * Aday: büyük yüzlerin ağırlık merkezinden içeri atılan ışının karşı duvara kadarki yolunun ortası; sonra nokta
+ * karşılıklı duvar çiftlerinin ortasına doğru birkaç adım kaydırılır. clearance = noktadan yüzeye (örneklenen
+ * yönlerdeki) en kısa uzaklık; 2 × clearance o bölgenin yerel kalınlığıdır.
+ * @returns {{point: number[], clearance: number} | null}
+ */
+export function interiorPoint(polys, opts = {}) {
+  if (!polys || !polys.length) return null;
+  const g = gridOf(polys);
+  const size = g.size;
+  const tiny = 1e-7 * size;
+  const neg = (d) => [-d[0], -d[1], -d[2]];
+  const clearanceAt = (q, extra) => {
+    let c = Infinity;
+    for (const d of extra ? [extra, ...PROBE] : PROBE) {
+      const a = firstHit(g, q, d), b = firstHit(g, q, neg(d));
+      if (a < c) c = a;
+      if (b < c) c = b;
+    }
+    return c;
+  };
+  // adaylar: alanı en büyük yüzler + düzenli aralıklı örnekler (küçük yüzlü ama geniş bölgeler kaçmasın)
+  const cand = polys.map((p, i) => {
+    const v = p.v;
+    let a = 0;
+    for (let k = 1; k + 1 < v.length; k++) {
+      const ux = v[k][0] - v[0][0], uy = v[k][1] - v[0][1], uz = v[k][2] - v[0][2];
+      const wx = v[k + 1][0] - v[0][0], wy = v[k + 1][1] - v[0][1], wz = v[k + 1][2] - v[0][2];
+      a += Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx);
+    }
+    return [a, i];
+  }).sort((x, y) => y[0] - x[0]);
+  const maxC = opts.candidates || 48;
+  const pickIx = new Set(cand.slice(0, maxC).map((x) => x[1]));
+  const stride = Math.max(1, Math.floor(polys.length / maxC));
+  for (let i = 0; i < polys.length; i += stride) pickIx.add(i);
+  let best = null;
+  for (const i of pickIx) {
+    const p = polys[i];
+    const c = [0, 0, 0];
+    for (const q of p.v) { c[0] += q[0]; c[1] += q[1]; c[2] += q[2]; }
+    const m = p.v.length;
+    const d = neg(p.n);
+    const o = [c[0] / m + d[0] * tiny, c[1] / m + d[1] * tiny, c[2] / m + d[2] * tiny];
+    const t = firstHit(g, o, d);
+    if (!isFinite(t) || t < 100 * tiny) continue;
+    const q = [o[0] + d[0] * t / 2, o[1] + d[1] * t / 2, o[2] + d[2] * t / 2];
+    if (!insideSolid(polys, q)) continue;
+    const cl = Math.min(t / 2, clearanceAt(q, d));
+    if (!best || cl > best.clearance) best = { point: q, clearance: cl, dir: d };
+  }
+  if (!best) return null;
+  // karşılıklı duvarların ortasına doğru kaydır (her eksen çifti için), açıklık arttıkça kabul et
+  for (let it = 0; it < 4; it++) {
+    let moved = false;
+    for (const d of [best.dir, ...PROBE]) {
+      const a = firstHit(g, best.point, d), b = firstHit(g, best.point, neg(d));
+      if (!isFinite(a) || !isFinite(b)) continue;
+      const s = (a - b) / 2;
+      if (Math.abs(s) < 1e-3 * best.clearance) continue;
+      const q = [best.point[0] + d[0] * s, best.point[1] + d[1] * s, best.point[2] + d[2] * s];
+      if (!insideSolid(polys, q)) continue;
+      const cl = clearanceAt(q, best.dir);
+      if (cl > best.clearance * (1 + 1e-6)) { best = { point: q, clearance: cl, dir: best.dir }; moved = true; }
+    }
+    if (!moved) break;
+  }
+  // arka plan ağının hücre yüzlerine denk gelmesin diye açıklığın küçük bir kesri kadar "yuvarlak olmayan" bir öteleme
+  const j = 0.02 * best.clearance;
+  const pt = [best.point[0] + 0.731 * j, best.point[1] + 0.517 * j, best.point[2] + 0.293 * j];
+  const point = insideSolid(polys, pt) ? pt : best.point;
+  // En ince yer: her yüzün ağırlık merkezinden içeri atılan ışının karşı duvara kadarki yolu (duvar / kanal kalınlığı).
+  // Tohum en ferah yerde durur, mesh çözünürlüğünü ise en ince yer belirler (kanatçık, sac, dar aralık).
+  let thin = Infinity;
+  const stride2 = Math.max(1, Math.floor(polys.length / (opts.thinSamples || 20000)));
+  for (let i = 0; i < polys.length; i += stride2) {
+    const p = polys[i];
+    const v = p.v;
+    let a2 = 0;
+    for (let k = 1; k + 1 < v.length; k++) {
+      const ux = v[k][0] - v[0][0], uy = v[k][1] - v[0][1], uz = v[k][2] - v[0][2];
+      const wx = v[k + 1][0] - v[0][0], wy = v[k + 1][1] - v[0][1], wz = v[k + 1][2] - v[0][2];
+      a2 += Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx);
+    }
+    if (!(a2 > 1e-12 * size * size)) continue;        // yozlaşmış yüzün normali güvenilmez
+    const c = [0, 0, 0];
+    for (const q of v) { c[0] += q[0]; c[1] += q[1]; c[2] += q[2]; }
+    const d = neg(p.n);
+    const t = firstHit(g, [c[0] / v.length + d[0] * tiny, c[1] / v.length + d[1] * tiny, c[2] / v.length + d[2] * tiny], d);
+    if (t > 1e-6 * size && t < thin) thin = t;
+  }
+  const clearance = clearanceAt(point, best.dir);
+  return { point: point.map((x) => +x.toPrecision(9)), clearance, thin: Math.min(thin, 2 * clearance) };
+}
+
+/**
+ * Kapalı bir katının birbirine değmeyen ayrı hacim sayısı: yüzeyin bağlı bileşenlerinden işaretli hacmi pozitif
+ * olanlar (iç boşlukların yüzeyi negatif çıkar, sayılmaz; delikli / halka kesitli gövdeler tek bileşendir).
+ */
+export function lumps(polys) {
+  if (!polys || !polys.length) return 0;
+  // Hızlı ön eleme (ağ kurmadan): köşeleri yuvarlanmış koordinatla eşleyen bileşen sayımı. Eşleşmeyen köşeler
+  // yüzünden bileşenleri yalnızca FAZLA sayabilir (her gerçek hacim en az bir pozitif parça verir), bu yüzden
+  // "en çok bir" sonucu kesindir; "birden çok" çıkarsa kaynaklı ağ ile doğrulanır.
+  {
+    const bb = bounds(polys);
+    const q = 1e-7 * sizeOf(bb);
+    const ids = new Map();
+    const par = [];
+    const find = (x) => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+    const vol = [];
+    const idOf = (p) => {
+      const k = `${Math.round(p[0] / q)},${Math.round(p[1] / q)},${Math.round(p[2] / q)}`;
+      let i = ids.get(k);
+      if (i === undefined) { i = par.length; ids.set(k, i); par.push(i); vol.push(0); }
+      return i;
+    };
+    const first = [];
+    for (const p of polys) {
+      const a = find(idOf(p.v[0]));
+      for (let k = 1; k < p.v.length; k++) par[find(idOf(p.v[k]))] = a;
+      first.push(a);
+    }
+    polys.forEach((p, n) => {
+      const v = p.v, A = v[0];
+      let s = 0;
+      for (let k = 1; k + 1 < v.length; k++) {
+        const B = v[k], C = v[k + 1];
+        s += A[0] * (B[1] * C[2] - B[2] * C[1]) - A[1] * (B[0] * C[2] - B[2] * C[0]) + A[2] * (B[0] * C[1] - B[1] * C[0]);
+      }
+      vol[find(first[n])] += s;
+    });
+    let tot = 0, n = 0;
+    for (let i = 0; i < par.length; i++) if (par[i] === i && vol[i] > 0) tot += vol[i];
+    for (let i = 0; i < par.length; i++) if (par[i] === i && vol[i] > 1e-9 * tot) n++;
+    if (n <= 1) return n;
+  }
+  const me = toMesh(polys);
+  const par = new Int32Array(me.nPoints);
+  for (let i = 0; i < par.length; i++) par[i] = i;
+  const find = (x) => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+  const T = me.tris, P = me.positions;
+  for (let t = 0; t < T.length; t += 3) { const a = find(T[t]); par[find(T[t + 1])] = a; par[find(T[t + 2])] = a; }
+  const vol = new Map();
+  for (let t = 0; t < T.length; t += 3) {
+    const i = 3 * T[t], j = 3 * T[t + 1], k = 3 * T[t + 2];
+    const v = P[i] * (P[j + 1] * P[k + 2] - P[j + 2] * P[k + 1]) - P[i + 1] * (P[j] * P[k + 2] - P[j + 2] * P[k])
+      + P[i + 2] * (P[j] * P[k + 1] - P[j + 1] * P[k]);
+    const r = find(T[t]);
+    vol.set(r, (vol.get(r) || 0) + v);
+  }
+  let tot = 0, n = 0;
+  for (const v of vol.values()) if (v > 0) tot += v;
+  for (const v of vol.values()) if (v > 1e-9 * tot) n++;        // kaynak hatasından doğan toz parçalar sayılmaz
+  return n;
+}
+
 /** Parça atılmalı mı? cls = { G, inverted }. Eş düzlemli parçalar yüzeyin kendi normali yönünde azıcık itilir. */
 function leafKill(r, cls) {
   const v = r.p.v;
@@ -430,6 +659,29 @@ export function subtract(a, b) {
     }
   }
   return a1.concat(b3);
+}
+
+/**
+ * a'nın yüzlerinden b katısının DIŞINDA kalan parçalar. b'nin içinde kalan ve b'nin bir yüzüne ters yönlü olarak
+ * yapışık (temas eden) parçalar atılır; çokgenler b'nin sınırı boyunca bölünür. a kapalı olmak zorunda değildir.
+ */
+export function outside(a, b) {
+  if (!a.length) return [];
+  if (!b.length || !prepare(a, b)) return a.slice();
+  const [ain, aout] = splitByBox(a, bounds(b), 10 * EPS);
+  if (!ain.length) return aout;
+  return aout.concat(b.length > 5000 ? clipLocal(ain, b, false) : clip(ain, buildTree(b)));
+}
+
+/** outside()'ın tümleyeni: a'nın yüzlerinden b'nin içinde kalan ya da b'nin yüzüne ters yönlü yapışık olan parçalar. */
+export function insideOrOn(a, b) {
+  if (!a.length || !b.length || !prepare(a, b)) return [];
+  const [ain] = splitByBox(a, bounds(b), 10 * EPS);
+  if (!ain.length) return [];
+  if (b.length > 5000) return clipLocal(ain, b, true);
+  const T = buildTree(b);
+  invertTree(T);
+  return clip(ain, T);
 }
 
 export function intersect(a, b) {
@@ -779,13 +1031,16 @@ export function toMesh(polys, opts = {}) {
   const bb = bounds(polys);
   const size = polys.length ? sizeOf(bb) : 1;
   if (opts.tol) return meshOnce(polys, opts, bb, opts.tol);
+  // Çok bölgeli yüzeyde (arayüz yüzleri "@if|…" etiketlidir) bir kenarda üç yüzün buluşması kusur değil kuraldır:
+  // tolerans yalnızca açık kenar sayısına göre seçilir (yoksa hep en kaba tolerans denenir ve seçilebilirdi).
+  const shared = opts.shared !== undefined ? !!opts.shared : polys.some((p) => typeof p.tag === 'string' && p.tag.startsWith('@if|'));
+  const scoreOf = (m) => (shared ? m.nOpen : m.nOpen + m.nNonManifold);
   let best = null;
   for (const f of [1e-6, 1e-5, 1e-7, 3e-5, 1e-4]) {
     const m = meshOnce(polys, opts, bb, Math.max(1e-12, f * size));
     m.tol = f;
-    const score = m.nOpen + m.nNonManifold;
-    if (!best || score < best.nOpen + best.nNonManifold) best = m;
-    if (score === 0) break;
+    if (!best || scoreOf(m) < scoreOf(best)) best = m;
+    if (scoreOf(m) === 0) break;
   }
   return best;
 }
@@ -843,7 +1098,10 @@ function meshOnce(polys, opts, bb, tol) {
     loops.push({ L, n: p.n, tag: tagIds.get(p.tag) });
   }
 
-  // 2) T-birleşim onarımı: eşi olmayan yönlü kenarların üzerindeki köşeleri kenara ekle
+  // 2) T-birleşim onarımı: eşi olmayan yönlü kenarların üzerindeki köşeleri kenara ekle. Üç yüzün buluştuğu
+  // kenarlarda (çok bölgeli yüzeyde arayüz kenarı: boru kapağı + arayüz + kanal duvarı) uzun kenar yanlış eşle
+  // "eşli" görünürken üçüncü yüz ortadan bölünmüş olabilir; bu yüzden eşli kenarlar da taranır, ama yalnızca eşi
+  // olmayan kenarların köşeleri için (kapalı, tek bölgeli ağlarda hiçbir şey değişmez, maliyet artmaz).
   const N = pts.length + 1;
   for (let iter = 0; iter < 4; iter++) {
     const edges = new Map();
@@ -853,21 +1111,32 @@ function meshOnce(polys, opts, bb, tol) {
     }
     const un = [];
     const vset = new Set();
+    const allE = [];
+    const vall = new Set();
     for (const lp of loops) {
       const L = lp.L;
       for (let i = 0; i < L.length; i++) {
         const a = L[i], b = L[(i + 1) % L.length];
+        allE.push([lp, i]);
+        vall.add(a);
         if (!edges.has(b * N + a)) { un.push([lp, i]); vset.add(a); vset.add(b); }
       }
     }
     if (!un.length) break;
-    const vs = [...vset].sort((p, q) => pts[p][0] - pts[q][0]);
-    const xs = vs.map((k) => pts[k][0]);
-    const lower = (x) => { let lo = 0, hi = xs.length; while (lo < hi) { const m = (lo + hi) >> 1; if (xs[m] < x) lo = m + 1; else hi = m; } return lo; };
+    const unKey = new Set(un.map(([lp, i]) => lp.L[i] * N + lp.L[(i + 1) % lp.L.length]));
+    const index = (set) => {
+      const vs = [...set].sort((p, q) => pts[p][0] - pts[q][0]);
+      const xs = vs.map((k) => pts[k][0]);
+      const lower = (x) => { let lo = 0, hi = xs.length; while (lo < hi) { const m = (lo + hi) >> 1; if (xs[m] < x) lo = m + 1; else hi = m; } return lo; };
+      return { vs, xs, lower };
+    };
+    const SU = index(vset), SA = index(vall);
     const inserts = new Map();          // loop → [[i, [[t,k],…]], …]
     let changed = false;
-    for (const [lp, i] of un) {
+    for (const [lp, i] of allE) {
       const a = lp.L[i], b = lp.L[(i + 1) % lp.L.length];
+      // eşi olmayan kenar: bütün köşeler aday; eşli kenar: yalnızca eşi olmayan kenarların köşeleri aday
+      const { vs, xs, lower } = unKey.has(a * N + b) ? SA : SU;
       const A = pts[a], B = pts[b];
       const d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]];
       const len2 = dot(d, d);

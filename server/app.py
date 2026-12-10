@@ -64,7 +64,7 @@ import peercheck  # noqa: E402
 import privacy  # noqa: E402
 
 WEB = os.path.normpath(os.path.join(HERE, "..", "web"))
-VERSION = "1.9.0"
+VERSION = "1.10.0"
 
 INFO_FIELDS = {"cellLevel", "pointLevel", "nSurfaceLayers", "thickness", "thicknessFraction", "layerThickness", "cellZone",
                "processorID", "cellDist", "nonOrthoAngle", "skewness", "cellVolume", "cellAspectRatio", "faceWeight", "cellShapes",
@@ -285,6 +285,8 @@ def api_case_create(q, body):
     elif mode == "clone":
         src = os.path.normpath(body["source"])
         CS.copy_tree(src, path, include_results=bool(body.get("withResults")))
+        import study as _study      # copy_tree leaves .myfoam (history, snapshots) out; the settings files in it are part of the set-up
+        _study._copy_meta(src, path)
     elif mode == "blank":
         CS.create_blank(path)
         T.write_case(path, body.get("solver", "simpleFoam"), body.get("simType", "RAS"), body.get("model", "kOmegaSST"),
@@ -1546,7 +1548,19 @@ def api_lineplot(q, body):
 def api_surface_info(q, body):
     c = need_case(q)
     s = SF.read_any(CS.safe_join(c, q["path"]))
-    return s.info()
+    info = s.info()
+    # multi-region CAD export: the interface is in the file once, so three faces meet along its rims (non-manifold on
+    # purpose). Such a surface counts as watertight when it has no open edge.
+    try:
+        cad = CH.load_meta(c).get("cad")
+        if isinstance(cad, dict) and cad.get("file") == os.path.basename(q["path"]):
+            info["multiRegion"] = True
+            # the divergence-theorem volume is meaningless with an internal sheet: use the CAD region volumes
+            vols = [v.get("volume") or 0 for v in (cad.get("regions") or {}).values()]
+            info["volume"] = sum(vols) if vols and not info["openEdges"] else None
+    except Exception:  # noqa
+        pass
+    return info
 
 
 @route("POST", "/api/surface/backup")
@@ -1729,6 +1743,119 @@ def api_cad_export_parts(q, body):
     if isinstance(body.get("model"), dict) and body.get("name"):
         api_cad_save(q, {"case": body["case"], "name": body["name"], "model": body["model"]})
     return {"ok": True, "files": out}
+
+
+@route("POST", "/api/cad/export_regions")
+def api_cad_export_regions(q, body):
+    """Multi-region CAD export in one step: the multi-solid STL (every interface exactly once) goes to
+    constant/triSurface, the region list (name, kind, seed point inside the body) becomes the case's region set-up.
+    A single-region case is converted to CHT in place when body.convert = {solver, simType, model} is given."""
+    c = need_case(body)
+    items = body.get("regions") or []
+    if len(items) < 2:
+        raise ApiError(400, "Çok bölgeli dışa aktarım için en az iki bölge gerekli")
+    fname = _cad_name(body.get("file") or body.get("name"))
+    if not fname.lower().endswith(".stl"):
+        fname += ".stl"
+    stl = body.get("stl") or ""
+    if not stl.lstrip().startswith("solid"):
+        raise ApiError(400, "STL verisi yok")
+    for r in items:
+        pt = r.get("point")
+        if not (isinstance(pt, (list, tuple)) and len(pt) == 3 and all(isinstance(x, (int, float)) and math.isfinite(x) for x in pt)):
+            raise ApiError(400, f"{r.get('name')}: bölgenin içinde bir nokta gerekli")
+    try:
+        norm = CH.normalise_regions(items)
+    except CH.ChtError as e:
+        raise ApiError(400, str(e))
+    # the record of the export (thickness, volume and patch names per region, interfaces): parsed before anything is
+    # written, so that a malformed request cannot leave a half converted case behind
+    try:
+        cad_regs = {}
+        for r in items:
+            cad_regs[str(r.get("name"))] = {"gap": T.fnum(r.get("gap", 0), 0), "volume": T.fnum(r.get("volume", 0), 0),
+                                            "patches": [str(x) for x in list(r.get("patches") or [])][:200]}
+        cad_ifaces = [{"name": str(i["name"]), "a": str(i["a"]), "b": str(i["b"]), "area": T.fnum(i.get("area", 0), 0)}
+                      for i in list(body.get("interfaces") or [])][:200]
+    except (TypeError, KeyError, AttributeError):
+        raise ApiError(400, "Bölge / arayüz listesi biçimi geçersiz")
+    app = DG.case_app(c)
+    is_cht = CH.is_cht_app(app)
+    conv = body.get("convert") if isinstance(body.get("convert"), dict) else None
+    if JM.running_for(c):      # a mesh job would go on with half of the old and half of the new files
+        raise ApiError(409, "Vakada çalışan bir iş var: bitmesini bekleyin ya da durdurun")
+    if not is_cht:
+        if not conv:
+            raise ApiError(409, "Bu vaka tek bölgeli: çok bölgeli dışa aktarım için vakanın çok bölgeli (CHT) vakaya dönüştürülmesi gerekir.")
+        if conv.get("solver") not in CH.CHT_SOLVERS:
+            raise ApiError(400, "Çözücü chtMultiRegionSimpleFoam ya da chtMultiRegionFoam olmalı")
+        if (conv.get("simType") or "RAS") not in ("RAS", "laminar") or not isinstance(conv.get("model") or "", str) \
+                or (conv.get("model") or "kOmegaSST") not in C.RAS_MODELS:
+            raise ApiError(400, "Akış türü 'RAS' ya da 'laminar', model bilinen bir RAS modeli olmalı")
+        times = [n for n in pm.time_dirs(c) if float(n) != 0]
+        for d in sorted(os.listdir(c)):         # results of a parallel run that were never reconstructed
+            if re.match(r"processor\d+$", d) and os.path.isdir(os.path.join(c, d)):
+                times += [f"{d}/{n}" for n in pm.time_dirs(os.path.join(c, d)) if float(n) != 0][:2]
+        if times and not conv.get("clearResults"):
+            raise ApiError(409, "Vakada tek bölgeli çözüm sonuçları var (" + ", ".join(times[:6])
+                           + "): dönüştürmek için silinmeleri gerekir.")
+    # the snapshot before a conversion is the way back to the single-region set-up: always taken; later exports into
+    # the converted case use the ordinary rate limit, so that iterating on the model does not push it out
+    SNAP.auto(c, "Çok bölgeli CAD dışa aktarımı öncesi", force=not is_cht)
+    bk = lambda rel: CS.backup(c, rel)  # noqa: E731
+    rel = "constant/triSurface/" + fname
+    p = CS.safe_join(c, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    if os.path.exists(p):
+        CS.backup(c, rel)
+    with open(p, "w", encoding="ascii", errors="replace", newline="\n") as f:
+        f.write(stl)
+    info = SF.read_any(p).info()
+    out = {"ok": True, "path": rel, "file": fname, "info": info, "converted": False, "removedRegions": []}
+    try:
+        if not is_cht:
+            # a single-region decomposition is useless to the multi-region solver (and "continue from processor*"
+            # would be offered for it): processor folders always go, time folders when the dialog said so
+            CS.clean(c, ["times", "processors"] if conv.get("clearResults") else ["processors"])
+            sim = conv.get("simType") or "RAS"
+            res = CH.convert_case(c, conv["solver"], norm, sim, conv.get("model") or "kOmegaSST", backup=bk)
+            out.update(converted=True, solver=conv["solver"], written=res["written"], removed=res["removed"])
+        else:
+            old = CH.load_meta(c).get("regions") or {}
+            known = {r["name"]: r["kind"] for r in CH.regions(c)}
+            merged = []
+            for r in norm:
+                prev = old.get(r["name"]) if known.get(r["name"]) == r["kind"] else None
+                if prev:                     # same region as before: keep its material, initial temperature and heat source
+                    r = dict(r, material=prev.get("material", r["material"]), T0=prev.get("T0", r["T0"]), power=prev.get("power", r["power"]))
+                merged.append(r)
+            out["removedRegions"] = [n for n in known if n not in {r["name"] for r in norm}]
+            rest = CH.load_meta(c).get("rest")
+            if rest not in [r["name"] for r in merged if r["kind"] == "fluid"]:      # the old "remaining cells" region is gone
+                rest = next((r["name"] for r in merged if r["kind"] == "fluid"), "")
+            out["written"] = CH.update_regions(c, app, merged, rest, backup=bk)
+            out["solver"] = app
+    except CH.ChtError as e:
+        raise ApiError(400, str(e))
+    # cellZones of an older set-up (the solid boxes of the template, made by topoSet) would be laid over the zones
+    # snappyHexMesh makes from the region points: the dictionary is put aside
+    tsd = os.path.join(c, "system", "topoSetDict")
+    try:
+        if os.path.exists(tsd) and re.search(r"cellZoneSet|setToCellZone", open(tsd, encoding="utf-8", errors="replace").read()):
+            bk("system/topoSetDict")
+            os.remove(tsd)
+            out["removedTopoSet"] = True
+    except OSError:
+        pass
+    gaps = [v["gap"] for v in cad_regs.values() if v["gap"] > 0]
+    CH.set_cad(c, {"file": fname, "model": body.get("name"), "regions": cad_regs, "minGap": min(gaps) if gaps else 0,
+                   "interfaces": cad_ifaces, "time": time.time(), "sig": CH.file_sig(p)})
+    if isinstance(body.get("model"), dict) and body.get("name"):
+        api_cad_save(q, {"case": body["case"], "name": body["name"], "model": body["model"]})
+    CACHE.invalidate(c)
+    out["snappyStale"] = CH.snappy_stale(c, CH.load_meta(c).get("cad"))
+    out["hasMesh"] = pm.exists(os.path.join(c, "constant", "polyMesh", "owner"))
+    return out
 
 
 @route("GET", "/api/cad/surface")
@@ -1916,8 +2043,14 @@ def api_mesh_diag(q, body):
         except Exception:  # noqa
             mvol = None
         svol = sum(s_.volume() for s_ in surfs if s_.edges_count()["open"] == 0) or None
-        iss = MD.region_check(c, mn, mx, b[:, 0].min(0), b[:, 1].max(0), bg[0], bg[1], mesh_volume=mvol, surf_volume=svol)
-        out["region"] = iss
+        try:
+            multi = fd.load(os.path.join(c, "system", "snappyHexMeshDict")).get(["castellatedMeshControls", "locationsInMesh"]) is not None
+        except Exception:  # noqa
+            multi = False
+        # multi-region: one seed per region, the surface holds internal interface sheets (no meaningful enclosed
+        # volume) and the advice below is about a single locationInMesh; the region check (chtCheck) covers it instead
+        if not multi:
+            out["region"] = MD.region_check(c, mn, mx, b[:, 0].min(0), b[:, 1].max(0), bg[0], bg[1], mesh_volume=mvol, surf_volume=svol)
     return out
 
 
@@ -2222,7 +2355,8 @@ def api_action(q, body):
             fd.save(doc)
         else:
             fd.write_text(p, fd.new_file_text("decomposeParDict", T.decompose_dict(n), location="system"))
-        job = JM.submit(c, [{"app": "decomposePar", "args": ["-force"]}], "decomposePar")
+        multi = CH.is_multi_region(c)       # region meshes are decomposed together, each with its own dictionary
+        job = JM.submit(c, [{"app": "decomposePar", "args": ["-force"] + (["-allRegions"] if multi else [])}], "decomposePar")
         return {"ok": True, "job": job.info()}
     if a == "regenerate":
         what = P.get("what") or body.get("what")
@@ -2258,6 +2392,13 @@ def api_action(q, body):
                     mode = "internal"
             except Exception:  # noqa
                 pass
+        try:
+            multi = os.path.exists(sp) and fd.load(sp).get(["castellatedMeshControls", "locationsInMesh"]) is not None
+        except Exception:  # noqa
+            multi = False
+        if multi:       # the two keywords are mutually exclusive: snappyHexMesh aborts when both are present
+            raise ApiError(400, "Bu vaka çok bölgeli: bölge noktaları (locationsInMesh) CAD dışa aktarımından ya da Çok Bölge "
+                                "(CHT) panelinden gelir; tek bir locationInMesh yazılamaz.")
         res = api_locate({}, {"case": c, "mode": mode})
         if os.path.exists(sp):
             CS.backup(c, "system/snappyHexMeshDict")
@@ -2362,6 +2503,29 @@ def _fn_cht_fields(case, spec, out):
 
 
 JM.register_fn("chtFields", _fn_cht_fields)
+
+
+def _fn_cht_check(case, spec, out):
+    """Last step of 'mesh + split': report what the region meshes look like and fail the job when a region is missing
+    (snappyHexMesh / splitMeshRegions exit with 0 in every one of these cases)."""
+    CACHE.invalidate(case)
+    st = api_cht({"case": case}, None)
+    for r in st["regions"]:
+        if r["split"]:
+            out(f"[myFoam] {r['name']} ({'akışkan' if r['kind'] == 'fluid' else 'katı'}): yamalar {', '.join(r['patches']) or '-'}")
+        else:
+            out(f"[myFoam] {r['name']}: bölge mesh'i YOK")
+    for i in st["issues"]:
+        out(f"[myFoam] {'HATA' if i['severity'] == 'error' else 'UYARI'}: {i['text']}")
+    missing = [r["name"] for r in st["regions"] if not r["split"]]
+    if missing:
+        raise RuntimeError("Bölge mesh'i oluşmadı: " + ", ".join(missing) + ". snappyHexMesh hücreleri bu bölge(ler)e ayıramadı; "
+                           "bölge noktalarını ve yüzey seviyesini kontrol edin.")
+    if any(i["severity"] == "error" for i in st["issues"]):
+        raise RuntimeError("Bölgeler hatalı ayrıştı (yukarıdaki HATA satırlarına bakın).")
+
+
+JM.register_fn("chtCheck", _fn_cht_check)
 
 
 @route("GET", "/api/zones")

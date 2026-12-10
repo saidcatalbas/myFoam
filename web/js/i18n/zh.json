@@ -3159,6 +3159,184 @@
   "Hücre listesini tek bir değerle değiştirir: sabit değerli bir sınırın (ör. giriş) değeri, yoksa sıfır. Mesh yeniden oluşturulduktan sonra eski listeler yeni mesh ile uyuşmaz.": "用单一值替换单元列表：取某个固定值边界（如入口）的值，否则为零。重新生成网格后，旧列表与新网格不再匹配。",
   "nonuniform (setFields, mapFields ya da potentialFoam ile yazılmış)": "非均匀（由 setFields、mapFields 或 potentialFoam 写入）",
   "ascii (okunabilir)": "ascii（可读）",
+  "): dönüştürmek için silinmeleri gerekir.": "）：转换前必须将其删除。",
+  "): yamalar": "）：边界面",
+  ". snappyHexMesh hücreleri bu bölge(ler)e ayıramadı; bölge noktalarını ve yüzey seviyesini kontrol edin.": "。snappyHexMesh 无法将单元分配给这些区域；请检查区域点和表面等级。",
+  ": bölge mesh'i YOK": "：没有区域网格",
+  ": bölgenin içinde bir nokta gerekli": "：需要一个位于区域内部的点",
+  "Akış türü 'RAS' ya da 'laminar', model bilinen bir RAS modeli olmalı": "流动类型必须为 'RAS' 或 'laminar'，且模型必须是已知的 RAS 模型",
+  "Bu vaka tek bölgeli: çok bölgeli dışa aktarım için vakanın çok bölgeli (CHT) vakaya dönüştürülmesi gerekir.": "此算例为单区域：多区域导出需要将算例转换为多区域（CHT）算例。",
+  "Bu vaka çok bölgeli: bölge noktaları (locationsInMesh) CAD dışa aktarımından ya da Çok Bölge (CHT) panelinden gelir; tek bir locationInMesh yazılamaz.": "此算例为多区域：区域点（locationsInMesh）来自 CAD 导出或“多区域（CHT）”面板；无法写入单个 locationInMesh。",
+  "Bölge / arayüz listesi biçimi geçersiz": "区域/界面列表格式无效",
+  "Bölge mesh'i oluşmadı:": "未生成区域网格：",
+  "Bölgeler hatalı ayrıştı (yukarıdaki HATA satırlarına bakın).": "区域拆分有误（请查看上方的“错误”行）。",
+  "Vakada tek bölgeli çözüm sonuçları var (": "算例中存在单区域求解结果（",
+  "Vakada çalışan bir iş var: bitmesini bekleyin ya da durdurun": "此算例中有作业正在运行：请等待其结束或将其停止",
+  "Çok bölgeli CAD dışa aktarımı öncesi": "多区域 CAD 导出前",
+  "Çok bölgeli dışa aktarım için en az iki bölge gerekli": "多区域导出至少需要两个区域",
+  "Çözücü chtMultiRegionSimpleFoam ya da chtMultiRegionFoam olmalı": "求解器必须为 chtMultiRegionSimpleFoam 或 chtMultiRegionFoam",
+  "): Mesh paneli → snappyHexMesh sekmesinde sihirbazla yeniden oluşturun.": "）：请在“网格”面板 → snappyHexMesh 标签页中用向导重新创建。",
+  "): iki yanındaki bölgeler ayrışmamış.": "）：其两侧的区域未被分开。",
+  ". Arka plan kutusu modelin o kısmını kesiyor ya da yüzey bu mesh için çok küçük. Arka plan kutusunu modele göre yeniden oluşturun ve/veya yüzey seviyesini artırın (Mesh paneli → snappyHexMesh → \"Çözünürlüğü sihirbazla yeniden ayarla\").": "。背景盒切掉了模型的这一部分，或者表面对此网格而言过小。请根据模型重新创建背景盒和/或提高表面等级（“网格”面板 → snappyHexMesh → “用向导重新调整分辨率”）。",
+  ". Bölge noktası başka bir bölgenin hacmine düşmüş ya da bölge mesh'e göre çok ince.": "。区域点落入了另一个区域的体积内，或者该区域相对于网格过薄。",
+  ". Mesh bu bölgenin sınırını çözemeyecek kadar kaba.": "。网格过粗，无法解析该区域的边界。",
+  "Arayüz yüzeyi mesh'te duvar olarak kaldı (": "界面表面在网格中仍为壁面（",
+  "Bilinmeyen çok bölgeli çözücü:": "未知的多区域求解器：",
+  "Bölge adları yalnızca büyük / küçük harfle ayrışamaz:": "区域名称不能仅以大小写区分：",
+  "Hücresi olmayan bölge:": "没有单元的区域：",
+  "Mesh, CAD modelinin son dışa aktarımından eski: bölgeler ya da yüzey adları değişmiş olabilir. Mesh'i yeniden oluşturun (Mesh paneli → snappyHexMesh → \"Mesh oluştur\").": "网格早于 CAD 模型的最近一次导出：区域或表面名称可能已更改。请重新生成网格（“网格”面板 → snappyHexMesh → “生成网格”）。",
+  "Yüzey seviyesini artırın (en ince bölgede en az 4 hücre olmalı) ve mesh'i yeniden oluşturun: Mesh paneli → snappyHexMesh → \"Çözünürlüğü sihirbazla yeniden ayarla\".": "请提高表面等级（最薄的区域至少应有 4 个单元）并重新生成网格：“网格”面板 → snappyHexMesh → “用向导重新调整分辨率”。",
+  "arasında arayüz oluşmadı: modelde bu iki bölge birbirine değiyor ama mesh'te ortak yüzleri yok.": "之间未形成界面：这两个区域在模型中相互接触，但在网格中没有公共面。",
+  "bölgesi arka plan kutusuna taşmış (": "区域溢出到了背景盒（",
+  "bölgesinde başka bölgeye ait yama var:": "区域中存在属于其他区域的边界面：",
+  "bölgesinde modeldeki yama mesh'te yok:": "区域中，模型里的边界面在网格中不存在：",
+  "dışa aktarımdan sonra değişti (dönüştürme, geri alma ya da dosyanın değiştirilmesi): bölge noktaları ve kalınlıklar önceki yüzeye ait. CAD panelinden yeniden dışa aktarın.": "在导出后发生了变化（变换、撤销或文件被替换）：区域点和厚度属于之前的表面。请从 CAD 面板重新导出。",
+  "snappyHexMeshDict, modelin önceki dışa aktarımındaki yüzey adlarını kullanıyor (": "snappyHexMeshDict 使用的是模型上一次导出时的表面名称（",
+  "yaması kaldı): bölge noktası gövdenin dışında, yüzey bu bölgeyi kapatmıyor ya da arka plan kutusu modelden küçük (blockMeshDict kutusu modeli tümüyle içine almalı).": "边界面残留）：区域点位于实体之外、表面未封闭该区域，或背景盒小于模型（blockMeshDict 盒必须完全包围模型）。",
+  "Çok Bölge (CHT) paneline git": "转到“多区域（CHT）”面板",
+  "[myFoam] bölge decomposeParDict dosyaları yazılamadı:": "[myFoam] 无法写入区域 decomposeParDict 文件：",
+  "[myFoam] bölge decomposeParDict dosyaları yazıldı:": "[myFoam] 已写入区域 decomposeParDict 文件：",
+  "Bölge noktası arka plan mesh'inin dışında": "区域点在背景网格之外",
+  "] dışında: bu bölge mesh'te oluşmaz. Arka plan kutusunu modele göre yeniden oluşturun ya da modeli yeniden dışa aktarın.": "] 之外：该区域不会在网格中形成。请根据模型重新创建背景盒，或重新导出模型。",
+  "bölgesinin noktası blockMesh kutusunun [": "区域的点位于 blockMesh 盒 [",
+  "locationInMesh satırını sil": "删除 locationInMesh 行",
+  "locationInMesh ve locationsInMesh birlikte tanımlı": "同时定义了 locationInMesh 和 locationsInMesh",
+  "snappyHexMesh ikisini birlikte kabul etmez ve durur. Çok bölgeli vakada yalnızca locationsInMesh (bölge noktaları) kalmalı.": "snappyHexMesh 不接受两者同时存在，会停止运行。多区域算例中应只保留 locationsInMesh（区域点）。",
+  "Bölme (bölgeler)": "分割（区域）",
+  "Hiçbir bölge akışkan değil: yalnızca katılarda ısı iletimi çözülür. İçinden akış geçen bölgenin türünü \"akışkan\" yapın (bölme düğümü → Özellikler → Mesh bölgeleri).": "没有流体区域：只求解固体中的热传导。请将有流动通过的区域的类型设为“流体”（分割节点 → 属性 → 网格区域）。",
+  "\"Çıkar\" düğümü bölmeye çevrilir: hedef gövde oyulmuş hâliyle kalır, çıkarılan gövdeler de ayrı bölge olarak korunur.": "“差集”节点将转换为分割：目标实体保持被挖切后的形态，被减去的实体也作为单独的区域保留。",
+  "(ör. boru cidarı katı, içi akışkan: çok bölgeli / eşlenik ısı transferi modeli) bu düğümü bölgelere ayırın.": "（例如管壁为固体、内部为流体：多区域/共轭传热模型），请将此节点拆分为区域。",
+  "Ad (yama adlarında; bölge adı ayrıca verilmediyse onda da kullanılır):": "名称（用于边界面名称；若未另行指定区域名称，也用作区域名称）：",
+  "Akış": "流动",
+  "Akışkan bölgelerin türbülans modeli; sonradan Fizik panelinden değiştirilebilir": "流体区域的湍流模型；之后可在“物理”面板中更改",
+  "Aşağı (bu gövde bütün kalır, üsttekileri oyar)": "下移（此实体保持完整，并挖切上方的实体）",
+  "Aşağı (önceliği yükselt: bu gövde bütün kalır)": "下移（提高优先级：此实体保持完整）",
+  "Bazı gövdeler boş kaldı (tümüyle altlarındaki gövdenin içinde): Özellikler bölümünde sırayı değiştirin": "部分实体为空（完全位于其下方的实体内部）：请在“属性”部分更改顺序",
+  "Bir bölgenin türü değişirse sözlükleri yeniden yazılır: malzeme, başlangıç sıcaklığı ve ısı kaynağı varsayılana döner.": "如果某个区域的类型发生更改，其字典将被重写：材料、初始温度和热源恢复为默认值。",
+  "Bir satıra tıklayınca o bölge 3B görünümde vurgulanır. \"En dar yer\", bölgenin en ince yerindeki kalınlıktır (duvar, kanatçık ya da iki yüzey arasındaki aralık): mesh bu aralığa en az 4 hücre sığdıracak incelikte olmalıdır (sihirbaz inceltme seviyesini buna göre önerir).": "点击一行会在三维视图中高亮显示该区域。“最窄处”是该区域最薄位置的厚度（壁、翅片或两个表面之间的间隙）：网格必须足够细，使该间隙内至少容纳 4 个单元（向导会据此建议加密等级）。",
+  "Birden çok bölme düğümü seçili: tek bir bölme seçin.": "选中了多个分割节点：请只选择一个分割。",
+  "Bu bölgeyi 3B görünümde gizle (yalnızca görünüm; dışa aktarımı etkilemez)": "在三维视图中隐藏此区域（仅影响显示；不影响导出）",
+  "Bu bölgeyi 3B görünümde göster": "在三维视图中显示此区域",
+  "Bu düğüm zaten bölgelere ayrılmış: türleri Özellikler bölümünden değiştirin, yeni gövde eklemek için bölmeyle birlikte o gövdeyi de seçin.": "此节点已拆分为区域：请在“属性”部分更改类型；要添加新实体，请将该实体与分割一起选中。",
+  "Bu vaka tek bölgeli. Dışa aktarırken vaka çok bölgeli (eşlenik ısı transferi) vakaya dönüştürülür; önce onayınız istenir ve bir anlık görüntü alınır.": "此算例为单区域。导出时，算例将转换为多区域（共轭传热）算例；会先征求您的确认并创建快照。",
+  "Bölge adları birbirinden farklı olmalı": "区域名称必须互不相同",
+  "Bölge adı (OpenFOAM bölge klasörünün adı olur)": "区域名称（将作为 OpenFOAM 区域文件夹的名称）",
+  "Bölge arayüzü: mesh bölgelere ayrıldığında iki tarafta birbirine eşlenmiş (mappedWall) yamalara dönüşür; ısı bu yüzeyden geçer. Ad verilemez.": "区域界面：网格拆分为区域后，它会变成两侧相互映射的（mappedWall）边界面；热量通过此表面传递。不能为其命名。",
+  "Bölge türü uyuşmuyor": "区域类型不一致",
+  "Bölge türü vakada ve CAD modelinde farklı (tür, Çok Bölge (CHT) panelinde değiştirilmiş):": "算例与 CAD 模型中的区域类型不同（类型已在“多区域（CHT）”面板中更改）：",
+  "Bölgeler (sıra önemli)": "区域（顺序很重要）",
+  "Bölgeler birbirine değmiyor: aralarında arayüz oluşmaz, ısı geçişi hesaplanmaz. Gövdeleri temas edecek ya da iç içe olacak biçimde yerleştirin.": "各区域互不接触：它们之间不会形成界面，也不会计算传热。请将实体放置为相互接触或相互嵌套。",
+  "Bölgelere ayır (çok bölgeli model)": "拆分为区域（多区域模型）",
+  "Bölgelere ayır (çıkarılan gövdeyi koru)…": "拆分为区域（保留被减去的实体）…",
+  "Bölgelere ayırmak için en az iki gövde (ağaçta ya da 3B görünümde Ctrl+tık) ya da bir \"Çıkar\" düğümü seçin.": "要拆分为区域，请至少选择两个实体（在树中选择，或在三维视图中 Ctrl+点击）或一个“差集”节点。",
+  "Bölgelere ayırmak için üst düzey gövdeleri seçin (bir işlemin içindeki gövdeyi önce \"Üst düzeye çıkar\").": "要拆分为区域，请选择顶层实体（位于操作内部的实体请先“提升到顶层”）。",
+  "Bölgeye dönüştürülecek gövde…": "要转换为区域的实体…",
+  "Bölme düğümü tek bir katı değildir; bu işleme giremez. Gövdelerini kullanmak için önce satır menüsünden \"Bölmeyi çöz\"ü seçin.": "分割节点不是单一实体，不能参与此操作。要使用其中的实体，请先在行菜单中选择“解除分割”。",
+  "Bölme düğümü tek bölge veriyor (bir gövde boş kaldı ya da bölmede tek gövde var): çok bölgeli dışa aktarım yapılamaz. Bölmeyi seçip Özellikler → \"Mesh bölgeleri\" listesinde sırayı düzeltin (içteki gövde altta olmalı). Aşağıdaki düğme tek parça STL yazar.": "分割节点只得到一个区域（某个实体为空，或分割中只有一个实体）：无法进行多区域导出。请选择该分割，并在 属性 → “网格区域” 列表中调整顺序（内部的实体必须在下方）。下面的按钮会写出单件 STL。",
+  "Bölme düğümü çoğaltılamaz: bölgeler tek bir bölmede toplanmalıdır. İçindeki gövdeyi çoğaltıp bölmeye \"Gövde ekle\" ile ekleyin.": "分割节点不能复制：区域必须集中在同一个分割中。请复制其中的实体，并用“添加实体”将其加入分割。",
+  "Bölmeyi çöz": "解除分割",
+  "Bölmeyi çöz (gövdeleri ayır)": "解除分割（分离实体）",
+  "CAD modelindeki türü yaz": "写入 CAD 模型中的类型",
+  "Dönüştür ve dışa aktar": "转换并导出",
+  "Dönüştürme şunları yapar:": "转换将执行以下操作：",
+  "Dışa aktarım: aşağıdaki \"Dışa aktar\" bölümünde \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve her bölgenin iç noktasını vakaya yazar.": "导出：下方“导出”部分中的“导出为多区域”会将表面、区域列表和每个区域的内部点写入算例。",
+  "En dar yer": "最窄处",
+  "Gövde ekle": "添加实体",
+  "Gövde katı olarak da çözülecekse (ör. boru cidarı ve içindeki akışkan: eşlenik ısı transferi) bunun yerine gövdeleri seçip \"Bölgelere ayır…\" kullanın.": "如果该实体也要作为固体求解（例如管壁及其内部的流体：共轭传热），请改为选择这些实体并使用“拆分为区域…”。",
+  "Gövdeler ayrı mesh bölgeleri (akışkan / katı) olacaksa birleştirmek ya da çıkarmak yerine bölgelere ayırın: hiçbir gövde silinmez, ortak yüzeyler arayüz olur.": "如果这些实体要成为独立的网格区域（流体/固体），请将它们拆分为区域，而不是合并或相减：不会删除任何实体，公共表面成为界面。",
+  "Gövdeler ayrı mesh bölgeleri olacaksa (ör. akışkan + katı: eşlenik ısı transferi) birleştirmek yerine bölgelere ayırın: ortak yüzeyler arayüz olur, bölge noktaları kendiliğinden hesaplanır.": "如果这些实体要成为独立的网格区域（例如流体 + 固体：共轭传热），请将它们拆分为区域而不是合并：公共表面成为界面，区域点自动计算。",
+  "Gövdeler oyulmamış özgün hâlleriyle üst düzeye döner": "实体以未被挖切的原始形态回到顶层",
+  "Hacim": "体积",
+  "Hedef gövde oyulmuş hâliyle kalır, çıkarılan gövdeler de ayrı bölge olur; ortak yüzeyleri bölge arayüzüdür": "目标实体保持被挖切后的形态，被减去的实体也成为单独的区域；它们的公共表面即区域界面",
+  "Hepsini göster": "全部显示",
+  "Hiçbir bölge akışkan değil: yalnızca katılarda ısı iletimi çözülür. İçinden akış geçen gövdenin türünü \"akışkan\" yapın.": "没有流体区域：只求解固体中的热传导。请将有流动通过的实体的类型设为“流体”。",
+  "Hiçbir bölgeye değmiyor": "不与任何区域接触",
+  "Kaynak gövdeyi seç (boyutlarını düzenlemek için)": "选择源实体（以编辑其尺寸）",
+  "Kesişen hacim listede ALTTA olan gövdeye verilir (alttaki bütün kalır, üsttekiler oyulur). Ad, OpenFOAM bölge klasörünün adıdır.": "相交体积归列表中位于下方的实体（下方的保持完整，上方的被挖切）。名称即 OpenFOAM 区域文件夹的名称。",
+  "Kesişen hacim listede ALTTA olan gövdeye verilir: en alttaki gövde bütün kalır, üsttekiler ondan oyulur.": "相交体积归列表中位于下方的实体：最下方的实体保持完整，上方的实体被它挖切。",
+  "Malzeme, başlangıç sıcaklığı ve ısı kaynağı bölge bölge buradan seçilir": "材料、初始温度和热源在此处逐区域选择",
+  "Mesh bölgeleri (sıra önemli)": "网格区域（顺序很重要）",
+  "Modelde zaten bölme düğümleri var: bölgeler tek bir bölmede toplanmalıdır. Gövdeleri mevcut bölmeye ekleyin (bölme → Özellikler → \"Gövde ekle\") ya da öbür bölmeleri gizleyin.": "模型中已有分割节点：区域必须集中在同一个分割中。请将实体添加到现有分割（分割 → 属性 → “添加实体”），或隐藏其他分割。",
+  "Seçilen üst düzey gövde listenin sonuna eklenir (bütün kalır, diğerleri ondan oyulur)": "所选顶层实体将添加到列表末尾（它保持完整，其他实体被它挖切）",
+  "Seçili gövdeler birbirini kesmeyen ayrı bölgelere ayrılır. Her bölge kendi mesh bölgesi (akışkan ya da katı) olur;": "所选实体将被拆分为互不相交的独立区域。每个区域成为各自的网格区域（流体或固体）；",
+  "Seçili gövdeleri birbirini kesmeyen ayrı bölgelere ayırır (çok bölgeli / eşlenik ısı transferi modeli): her gövde akışkan ya da katı bir mesh bölgesi olur, ortak yüzeyler arayüze dönüşür. Bir \"Çıkar\" düğümü seçiliyse çıkarılan gövde de korunur.": "将所选实体拆分为互不相交的独立区域（多区域/共轭传热模型）：每个实体成为一个流体或固体网格区域，公共表面变为界面。如果选中的是“差集”节点，被减去的实体也会保留。",
+  "Tek bir STL yazılır: her yama ayrı solid, bölgeler arası her arayüz yalnızca bir kez. Bölge adları, türleri ve her bölgenin iç noktası vakaya kaydedilir; snappyHexMesh hacmi bu noktalarla bölgelere ayırır.": "写出单个 STL：每个边界面为一个单独的 solid，区域之间的每个界面只出现一次。区域名称、类型和每个区域的内部点保存到算例中；snappyHexMesh 利用这些点将体积拆分为区域。",
+  "Tek bölgeli sınır koşulu / alan dosyaları (0/U, 0/p …) ve tek bölgeli malzeme sözlükleri kaldırılır: sınır koşulları mesh bölgelere ayrıldıktan sonra bölge bölge kurulur.": "单区域的边界条件/场文件（0/U、0/p …）和单区域的材料字典将被移除：边界条件在网格拆分为区域后逐区域设置。",
+  "Vakadaki mesh önceki modele ait: mesh'i yeniden oluşturun.": "算例中的网格属于之前的模型：请重新生成网格。",
+  "Vakadaki türü koru": "保留算例中的类型",
+  "Vakayı çok bölgeli vakaya dönüştür": "将算例转换为多区域算例",
+  "Yine de dışa aktar": "仍然导出",
+  "Yukarı (bu gövde alttakiler tarafından oyulur)": "上移（此实体被下方的实体挖切）",
+  "Yukarı (önceliği düşür: bu gövde alttakiler tarafından oyulur)": "上移（降低优先级：此实体被下方的实体挖切）",
+  "Yüzey adları değişti: mevcut snappyHexMeshDict eski adlarla yazılmış. Mesh panelinde \"Sihirbazla yeniden oluştur\" ile yenileyin.": "表面名称已更改：现有 snappyHexMeshDict 是用旧名称写的。请在“网格”面板中用“用向导重新创建”进行更新。",
+  "Yüzeyi constant/triSurface içine yazar, bölge listesini ve bölge noktalarını vakaya kaydeder": "将表面写入 constant/triSurface，并将区域列表和区域点保存到算例中",
+  "boş": "空",
+  "boş: bu gövde tümüyle alttaki gövdelerin içinde kalıyor": "空：此实体完全位于下方的实体内部",
+  "bölge arayüzü": "区域界面",
+  "bölgelerin ortak yüzeyleri ısı geçişinin hesaplandığı arayüzlere dönüşür.": "各区域的公共表面变为计算传热的界面。",
+  "bütün bölgeler kapalı ✓": "所有区域均封闭 ✓",
+  "chtMultiRegionFoam (zamana bağlı)": "chtMultiRegionFoam（瞬态）",
+  "chtMultiRegionSimpleFoam (kararlı hâl)": "chtMultiRegionSimpleFoam（定常）",
+  "hesaplanıyor…": "计算中…",
+  "hiçbir bölgeye değmiyor": "不与任何区域接触",
+  "system/topoSetDict içindeki hücre bölgesi (cellZone) tanımları kaldırıldı: bölgeler artık CAD modelinden geliyor (dosyanın eski hali Dosyalar panelindeki geçmişte durur).": "已移除 system/topoSetDict 中的单元区域（cellZone）定义：区域现在来自 CAD 模型（该文件的旧版本保留在“文件”面板的历史记录中）。",
+  "türbülanslı (k-ω SST)": "湍流（k-ω SST）",
+  "Çok bölgeli model (ör. boru cidarı + içindeki akışkan): gövdeleri seçip \"Bölgelere ayır…\"a basın. Gövdeler birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdeye verilir. Her bölgenin türünü (akışkan / katı) seçin, sonra Dışa aktar bölümündeki \"Çok bölgeli olarak dışa aktar\" ile yüzeyi, bölge listesini ve bölge noktalarını tek adımda vakaya yazın.": "多区域模型（例如管壁 + 其内部的流体）：选择实体并点击“拆分为区域…”。实体被拆分为互不相交的区域；相交体积归列表中位于下方的实体。选择每个区域的类型（流体/固体），然后用“导出”部分中的“导出为多区域”一步将表面、区域列表和区域点写入算例。",
+  "Çok bölgeli olarak dışa aktar": "导出为多区域",
+  "Çözücü çok bölgeli çözücü olur; her bölge için ayrı sözlükler (malzeme, şemalar, çözücü ayarları) yazılır.": "求解器变为多区域求解器；为每个区域分别写入字典（材料、离散格式、求解器设置）。",
+  "Çıkar işlemi tek bir katı bırakır: çıkarılan (araç) gövde modelden silinir. Araç gövde de ayrı bir bölge olarak kalsın istiyorsanız": "差集操作只留下一个实体：被减去的（工具）实体会从模型中删除。如果希望工具实体也作为单独的区域保留",
+  "Çıkarma işlemine çevir": "转换为差集操作",
+  "Çıkarma işlemine çevir (tek katı)": "转换为差集操作（单一实体）",
+  "Çıkarılan gövde de ayrı bir mesh bölgesi olacaksa (ör. borunun içindeki akışkan: eşlenik ısı transferi) çıkarma işlemini bölgelere ayırın.": "如果被减去的实体也要成为独立的网格区域（例如管道内的流体：共轭传热），请将差集操作拆分为区域。",
+  "Öncesinde vakanın anlık görüntüsü alınır; \"Anlık Görüntüler\" bölümünden geri dönebilirsiniz. Mesh ve geometri dosyalarına dokunulmaz.": "事先会创建算例快照；可从“快照”部分回退。网格和几何文件不受影响。",
+  "Örnek: boru cidarı (üstte, katı) ve içinden geçen akış hacmi (altta, akışkan). Yalnızca birbirine değen gövdeler (ör. kart üstünde çip) olduğu gibi kalır.": "示例：管壁（在上，固体）和流经其中的流动体积（在下，流体）。仅相互接触的实体（例如板上的芯片）保持原样。",
+  "İlk gövde hedef, diğerleri araç olur: tek katı kalır": "第一个实体为目标，其余为工具：只留下一个实体",
+  "Hızlı kurulum: dikdörtgen bir kanal (x yönünde giriş/çıkış) ve içinde kutu biçimli katı bölgeler. Karmaşık geometride bunu kapatın: CAD panelinde gövdeleri \"Bölgelere ayır…\" ile ayırıp \"Çok bölgeli olarak dışa aktar\" deyin (bölge noktaları kendiliğinden hesaplanır) ya da hazır STL + snappyHexMesh ile her bölgeye \"Çok Bölge (CHT)\" panelinden bir nokta verin.": "快速设置：矩形通道（x 方向入口/出口）及其内部的盒形固体区域。几何复杂时请关闭此项：在 CAD 面板中用“拆分为区域…”拆分实体并选择“导出为多区域”（区域点自动计算），或者使用现成的 STL + snappyHexMesh，并在“多区域（CHT）”面板中为每个区域指定一个点。",
+  "Bu dosya CAD panelinden çok bölgeli olarak yazıldı; bölge noktaları ve kalınlıklar modelle birlikte vakada kayıtlıdır. Ölçek, konum ya da birim değişecekse dosyayı burada dönüştürmeyin: CAD panelinde düzeltip (\"Model birimi\", gövde konumları) yeniden dışa aktarın.": "此文件是从 CAD 面板以多区域方式写出的；区域点和厚度随模型一起保存在算例中。如果需要更改比例、位置或单位，请不要在此处变换该文件：请在 CAD 面板中修正（“模型单位”、实体位置）后重新导出。",
+  "CAD paneli": "CAD 面板",
+  "Çok bölgeli CAD yüzeyi: bölge arayüzlerinin kenarlarında üç yüz birleşir (beklenen); açık kenar yok": "多区域 CAD 表面：区域界面的边上有三个面相交（符合预期）；没有开放边",
+  "çok bölgeli, kapalı": "多区域，封闭",
+  ". Sıradaki adım: Çok Bölge (CHT) panelinde malzeme ve ısı kaynağı, sonra sınır koşulları.": "。下一步：在“多区域（CHT）”面板中设置材料和热源，然后设置边界条件。",
+  "Arayüz yok (bölgeler birbirine değmiyor).": "没有界面（各区域互不接触）。",
+  "Arka plan hücre boyutu (m)": "背景单元尺寸 (m)",
+  "Arka plan kutusunu modele göre yeniden oluştur": "根据模型重新创建背景盒",
+  "Açıkken blockMeshDict modelin sınır kutusuna %2 payla yeniden yazılır (eski hali geçmişe yedeklenir). Kapalıyken mevcut blockMeshDict kullanılır.": "开启时，blockMeshDict 将按模型的包围盒加 2% 余量重写（旧版本备份到历史记录）。关闭时使用现有的 blockMeshDict。",
+  "Boş bırakılırsa modelin en uzun kenarının 1/20'si alınır. Bütün model bu boyuttaki küp hücrelerle başlar, yüzeylerde seviye kadar ikiye bölünür.": "留空时取模型最长边的 1/20。整个模型从该尺寸的立方体单元开始，在表面处按等级逐级对半细分。",
+  "Bu sözlük çok bölgeli mesh üretir.": "此字典生成多区域网格。",
+  "Bu vaka çok bölgeli ama snappyHexMeshDict içinde bölge noktaları (locationsInMesh) yok: mesh tek bölge olarak çıkar.": "此算例为多区域，但 snappyHexMeshDict 中没有区域点（locationsInMesh）：网格将生成为单个区域。",
+  "Bu vaka çok bölgeli.": "此算例为多区域。",
+  "Bölge noktaları (locationsInMesh)": "区域点（locationsInMesh）",
+  "Bütün yüzeylere aynı seviye uygulanır (bölge arayüzleri dahil). Boş bırakılırsa en ince bölgeye en az 4 hücre sığdıran en küçük seviye seçilir.": "所有表面使用相同的等级（包括区域界面）。留空时，选择能在最薄区域内容纳至少 4 个单元的最小等级。",
+  "Mesh bölgeleri:": "网格区域：",
+  "Mesh hazır ve bölgelere ayrıldı. Sıradaki adım: Çok Bölge (CHT) paneli (malzeme, ısı kaynağı), sonra sınır koşulları.": "网格已就绪并已拆分为区域。下一步：“多区域（CHT）”面板（材料、热源），然后是边界条件。",
+  "Mesh hazır ve bölgelere ayrıldı:": "网格已就绪并已拆分为区域：",
+  "Mesh'ten sonra bölgelere ayır": "网格生成后拆分为区域",
+  "Mevcut blockMeshDict kutusu modeli içine almıyor: kutuyu büyütün ya da arka plan kutusunu yeniden oluşturmayı açın.": "现有 blockMeshDict 盒未包围模型：请放大该盒，或开启重新创建背景盒。",
+  "Mevcut blockMeshDict tek kutu olarak okunamadı (değişkenli ya da çok bloklu): arka plan kutusu modele göre yeniden yazılacak (eski hali geçmişe yedeklenir).": "现有 blockMeshDict 无法作为单个盒读取（含变量或多个块）：背景盒将根据模型重写（旧版本备份到历史记录）。",
+  "Noktalar sözlükte elle yazılmıştır; \"Dosyalar\" panelinden düzenlenir.": "这些点是在字典中手动写入的；请在“文件”面板中编辑。",
+  "Noktalar sözlükte yazılıdır (system/snappyHexMeshDict). Çok Bölge (CHT) panelinde bir bölgeye nokta kaydederseniz o bölgenin satırı güncellenir.": "这些点写在字典中（system/snappyHexMeshDict）。如果在“多区域（CHT）”面板中为某个区域保存点，该区域的行将被更新。",
+  "Sihirbazla yeniden oluştur": "用向导重新创建",
+  "Sözlükteki locationsInMesh listesi boş ya da okunamadı.": "字典中的 locationsInMesh 列表为空或无法读取。",
+  "Sınır tabakası bu sihirbazda eklenmez; gerekirse sözlük oluşturulduktan sonra snappyHexMesh sekmesindeki \"Sınır tabakaları\" bölümünden açabilirsiniz.": "此向导不添加边界层；如有需要，可在字典创建后在 snappyHexMesh 标签页的“边界层”部分开启。",
+  "Sınırda: yaklaşık 4 hücre önerilir (seviyeyi bir artırın ya da arka plan hücresini küçültün).": "临界：建议约 4 个单元（将等级提高一级或减小背景单元）。",
+  "Yetersiz: 2 hücrenin altında bölgeler birbirine karışır, bölge yamaları kaybolur. Seviyeyi artırın ya da arka plan hücresini küçültün.": "不足：少于 2 个单元时区域会相互混合，区域边界面会丢失。请提高等级或减小背景单元。",
+  "Yine de oluştur": "仍然生成",
+  "Yüzey ve kenar seviyesi": "表面和边等级",
+  "snappyHexMesh mesh + bölgelere ayırma": "snappyHexMesh 网格 + 区域拆分",
+  "splitMeshRegions, bölge alanları ve arayüz koşulları, bölge denetimi": "splitMeshRegions、区域场和界面条件、区域检查",
+  "yok (tümüyle başka bölgelerin içinde)": "无（完全位于其他区域内部）",
+  "Çok bölgeli model sihirbazı (snappyHexMeshDict)": "多区域模型向导（snappyHexMeshDict）",
+  "Çözünürlüğü sihirbazla yeniden ayarla": "用向导重新调整分辨率",
+  "(2) snappyHexMesh ile her bölgeye aşağıdaki \"Snappy bölge noktaları\"ndan bir nokta vermek, (3) zone'lu bir mesh içe aktarmak (Fluent, STAR…),": "(2) 使用 snappyHexMesh，并在下方的“Snappy 区域点”中为每个区域指定一个点，(3) 导入带分区的网格（Fluent、STAR…），",
+  "(4) CAD panelinde gövdeleri \"Bölgelere ayır…\" ile bölgelere ayırıp \"Çok bölgeli olarak dışa aktar\" demek (noktalar kendiliğinden hesaplanır).": "(4) 在 CAD 面板中用“拆分为区域…”将实体拆分为区域并选择“导出为多区域”（点自动计算）。",
+  "Bu vaka tek bölgeli. Katı–akışkan ısı transferi için iki yol var: CAD panelinde gövdeleri \"Bölgelere ayır…\" ile bölgelere ayırıp \"Çok bölgeli olarak dışa aktar\" derseniz bu vaka çok bölgeli vakaya dönüştürülür; ya da Vaka → Yeni vaka → chtMultiRegionSimpleFoam / chtMultiRegionFoam şablonuyla bölgeli bir vaka oluşturabilirsiniz.": "此算例为单区域。固-流传热有两种方式：在 CAD 面板中用“拆分为区域…”将实体拆分为区域并选择“导出为多区域”，此算例就会转换为多区域算例；或者通过 算例 → 新建算例 → chtMultiRegionSimpleFoam / chtMultiRegionFoam 模板创建多区域算例。",
+  "Çok bölgeli mesh sihirbazı": "多区域网格向导",
+  "bölge denetimi": "区域检查",
+  "Bu seçenek dikdörtgen bir kanal ve içinde kutu biçimli katı bloklar için blockMesh + topoSet sözlüklerini hazırlar. Başka geometrilerde kapatın: bölgeleri CAD panelinde çizip \"Bölgelere ayır…\" ve \"Çok bölgeli olarak dışa aktar\" ile vakaya yazın (bölge noktaları kendiliğinden hesaplanır) ya da kendi STL dosyanızla her bölgeye Çok Bölge panelinden bir nokta verin.": "此选项为矩形通道及其内部的盒形固体块准备 blockMesh + topoSet 字典。其他几何请关闭：在 CAD 面板中绘制区域，并用“拆分为区域…”和“导出为多区域”写入算例（区域点自动计算），或者使用您自己的 STL 文件，并在“多区域”面板中为每个区域指定一个点。",
+  "Bölgelere ayır…": "拆分为区域…",
+  "Görünür gövdeler kapalı, çok yamalı (her yama adı ayrı solid) bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve yamaları gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin. Model bölgelere ayrılmışsa düğmenin adı \"Çok bölgeli olarak dışa aktar\" olur.": "可见实体以封闭的多边界面 STL（每个边界面名称为一个单独的 solid）写入 constant/triSurface；面板显示封闭性、体积和边界面。然后用“snappyHexMesh 向导”按钮进入网格步骤。如果模型已拆分为区域，该按钮的名称变为“导出为多区域”。",
+  "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.": "如果固体和流体要一起求解（例如管壁及其内部的流体），请使用“拆分为区域…”而不是“− 差集”：实体不会被删除，而是被拆分为互不相交的区域；相交体积留在列表中位于下方的实体中。\n如果已经做了差集操作，请选择该操作节点：“属性”部分中的“拆分为区域…”会将被减去的实体作为单独的区域恢复。随后“导出为多区域”将表面、区域列表和区域点写入算例。",
+  "Çok bölgeli model (katı + akışkan)": "多区域模型（固体 + 流体）",
   "'i katmanlandı": "%",
   "'ini dolduruyor: locationInMesh gövdenin İÇİNDE kalmış, arka plan yamaları (giriş/çıkış/yanlar) silinmiş. locationInMesh gövdenin DIŞINDA, kutunun içinde olmalı.": "% 的背景盒：locationInMesh 留在了物体内部，背景边界面（入口/出口/侧面）已被移除。locationInMesh 必须位于物体外部、盒子内部。",
   "). Çözücü bu hücrelerde sorun çıkarabilir.": "）。求解器在这些单元中可能出现问题。",
@@ -5375,7 +5553,9 @@
   "Daire (C)": "圆 (C)",
   "izleniyor": "监测中",
   "toplam": "合计",
-  "viskoz": "黏性"
+  "viskoz": "黏性",
+  "Ad": "名称",
+  "Yüz alanı": "面积"
  },
  "patterns": [
   [
@@ -5427,12 +5607,24 @@
    "{0} 中的列表包含 {1} 个值，但网格需要 {2} 个元素。该场文件是为另一个（旧）网格写入的：重新生成网格后遗留了旧的结果/信息场。此文件是 snappyHexMesh 写入的信息场，可以安全删除。"
   ],
   [
+   "Birden çok bölme düğümü görünür ({0}): bölgeler yalnızca kendi bölmesinin içinde birbirinden ayrılır, farklı bölmelerin bölgeleri üst üste binebilir. Bütün gövdeleri tek bölmede toplayın (bölme → Özellikler → \"Gövde ekle\") ya da diğer bölmeyi gizleyin.",
+   "可见多个分割节点（{0}）：区域只在各自的分割内部相互分开，不同分割的区域可能重叠。请将所有实体集中到同一个分割中（分割 → 属性 → “添加实体”），或隐藏其他分割。"
+  ],
+  [
+   "\"{0}\" bölgesi birbirine değmeyen {1} ayrı hacimden oluşuyor (listede altındaki gövde onu ikiye bölüyor). Bölge noktası bunlardan yalnızca birine konabilir; diğeri mesh'te kaybolur. Her hacmi ayrı bir gövde olarak modelleyin ya da bölen gövdeyi kısaltın.",
+   "区域 \"{0}\" 由 {1} 个互不接触的独立体积组成（列表中位于其下方的实体将其一分为二）。区域点只能放在其中一个内；另一个会在网格中丢失。请将每个体积建模为单独的实体，或缩短起分割作用的实体。"
+  ],
+  [
    "{0} sıkıştırılabilir/ısı transferi çözücülerinde mutlak basınçtır (atmosfer ≈ 100000 Pa). '{1}' sınırında {2} {3} Pa verilmiş; termo paketi negatif/sıfır yoğunlukla ilk adımda çöker. Kinematik basınç (m²/s²) yalnızca sıkıştırılamaz çözücülerde kullanılır.",
    "在可压缩/传热求解器中，{0} 为绝对压力（大气 ≈ 100000 Pa）。在边界 '{1}' 上给定了 {2} {3} Pa；热物理包在第一步会因负/零密度而崩溃。运动学压力（m²/s²）仅用于不可压缩求解器。"
   ],
   [
    "İstenen zamanda '{0}' alanı yok ya da yüklenmedi. postProcess fonksiyonları için alanlar '-fields ({1})' ile önceden yüklenmelidir; ayrıca seçilen zaman klasöründe dosyanın varlığını kontrol edin (paralel çözümde reconstructPar yapılmamış olabilir).",
    "在所请求的时间，'{0}' 场不存在或未加载。对于 postProcess 函数，必须使用 '-fields ({1})' 预先加载场；还请检查所选时间目录中文件是否存在（并行求解时可能未运行 reconstructPar）。"
+  ],
+  [
+   "Mevcut blockMeshDict kutusu {0} – {1} modeli tümüyle içine almıyor (model: {2} – {3}). Dışarıda kalan kısım mesh'e girmez, oradaki yamalar (ör. inlet) kaybolur. Kutuyu büyütün ya da \"Arka plan kutusunu modele göre yeniden oluştur\" seçeneğini açın.",
+   "现有 blockMeshDict 盒 {0} – {1} 未完全包围模型（模型：{2} – {3}）。留在外面的部分不会进入网格，那里的边界面（例如 inlet）会丢失。请放大该盒，或开启“根据模型重新创建背景盒”选项。"
   ],
   [
    "Tüm açık sınırlarda hız belirlenmiş ama giren ve çıkan debi eşit değil ({0}). Sıkıştırılamaz akışta süreklilik sağlanamaz; basınç denklemi yakınsamaz. Bir sınırı basınç çıkışı yapın (p fixedValue, U zeroGradient/inletOutlet).",
@@ -5451,6 +5643,14 @@
    "每个处理器低于约 2-5 万个单元时，通信开销会超过计算；并行运行可能比串行更慢。此网格建议：≤ {0} 个处理器。若要并行运行，请减小 numberOfSubdomains。"
   ],
   [
+   "{0}snappyHexMesh her noktadan ulaşılabilen hücreleri o bölgenin hücre bölgesi (cellZone) yapar; bölgeler arasında kalan yüzeyler arayüze dönüşür. Her nokta kendi bölgesinin içinde, duvarlardan uzakta olmalıdır.",
+   "{0}snappyHexMesh 将从每个点可到达的单元设为该区域的单元区域（cellZone）；区域之间的表面变为界面。每个点必须位于各自区域内部，并远离壁面。"
+  ],
+  [
+   "constant/triSurface/{0} dışa aktarımdan sonra değişti (dönüştürme, geri alma ya da dosyanın değiştirilmesi). Bölge noktaları ve kalınlıklar önceki yüzeye ait: mesh'ten önce CAD panelinden yeniden dışa aktarın.",
+   "constant/triSurface/{0} 在导出后发生了变化（变换、撤销或文件被替换）。区域点和厚度属于之前的表面：请在划分网格前从 CAD 面板重新导出。"
+  ],
+  [
    "Çözücü '{0}' terimi için bir şema arıyor fakat system/fvSchemes → {1} içinde bulunamadı (ve 'default none' olduğu için varsayılan da yok). Bu, seçilen çözücü/türbülans modeli ile şemalar uyumsuz olduğunda olur.",
    "求解器正在查找项 '{0}' 的格式，但 system/fvSchemes → {1} 未定义它（且由于 'default none' 没有默认值）。当所选求解器/湍流模型与离散格式不兼容时会出现此情况。"
   ],
@@ -5463,8 +5663,20 @@
    "在边界 '{0}' 上，U '{1}' 与 {2} '{3}' 均为梯度条件。通过该边界的流动未定义；出口请固定压力（fixedValue），入口请指定速度。对于壁面，请将网格类型设为 'wall'，U 设为 noSlip。"
   ],
   [
+   "{0} akışkan bölgesinde giriş / çıkış yaması yok: bütün dış yüzeyi duvar olur. Akış olacaksa CAD panelinde uç yüzleri inlet ve outlet olarak adlandırıp yeniden dışa aktarın (kapalı bir hacimse gerekmez).",
+   "流体区域 {0} 没有入口/出口边界面：其整个外表面将成为壁面。如果要有流动，请在 CAD 面板中将端面命名为 inlet 和 outlet 并重新导出（封闭体积则无需如此）。"
+  ],
+  [
    "{0}/{1} iç alanı nonuniform (liste) ve bazı sınır koşulları 'value $internalField;' kullanıyor. OpenFOAM v2606 bunu okurken 'compound has already been transferred' hatası verir (decomposePar/çözücü çöker).",
    "{0}/{1} 内部场为非均匀（列表），且部分边界条件使用 'value $internalField;'。读取时 OpenFOAM v2606 会报 'compound has already been transferred' 错误（decomposePar/求解器崩溃）。"
+  ],
+  [
+   "{0} bölge oluşturuldu: {1}. Önce akışkanın giriş / çıkış yüzlerine Sınırlar bölümünde \"Yüz seçerek adlandır\" ile inlet ve outlet adını verin; sonra Dışa aktar bölümünde \"Çok bölgeli olarak dışa aktar\".",
+   "已创建 {0} 个区域：{1}。请先在“边界”部分用“通过选择面命名”将流体的入口/出口面命名为 inlet 和 outlet；然后在“导出”部分使用“导出为多区域”。"
+  ],
+  [
+   "{0} akışkan bölgesinde giriş / çıkış yüzü adlandırılmamış: bölgenin bütün dış yüzleri tek bir duvar yaması olur ve akış tanımlanamaz (kapalı bir hacimse sorun değildir). Yine de dışa aktarılsın mı?",
+   "流体区域 {0} 中未命名入口/出口面：该区域的所有外表面将成为同一个壁面边界面，无法定义流动（封闭体积则没有问题）。仍然导出吗？"
   ],
   [
    "empty yamalarında {0} yüz var; tek hücre kalınlığındaki 2B bir mesh'te bu sayı 2 × hücre sayısı = {1} olmalı. Mesh ilgili yönde birden fazla hücre içeriyor olabilir ya da empty yanlış yamaya atanmış.",
@@ -5475,6 +5687,18 @@
    "{0} 平均 y+ ≈ {1}。'{2}' 假定处于对数区（y+ ≳ 30）；y+ < 11 时壁面剪应力的计算不正确。nutUSpaldingWallFunction 在整个 y+ 范围内都有效；或者加大第一层单元。"
   ],
   [
+   "constant/triSurface/{0} dışa aktarımdan sonra değişti (dönüştürme, geri alma ya da dosyanın değiştirilmesi): bölge noktaları ve kalınlıklar önceki yüzeye ait. CAD panelinden yeniden dışa aktarın.",
+   "constant/triSurface/{0} 在导出后发生了变化（变换、撤销或文件被替换）：区域点和厚度属于之前的表面。请从 CAD 面板重新导出。"
+  ],
+  [
+   "\"{0}\" akışkan bölgesinin giriş / çıkış yüzleri adlandırılmamış. Akış olacaksa Sınırlar bölümünde \"Yüz seçerek adlandır\" ile uç yüzlere inlet ve outlet adını verin (kapalı bir hacimse gerekmez).",
+   "流体区域 \"{0}\" 的入口/出口面尚未命名。如果要有流动，请在“边界”部分用“通过选择面命名”将端面命名为 inlet 和 outlet（封闭体积则无需如此）。"
+  ],
+  [
+   "Genel mesh yok. Bölgeler CAD modelinden ({0}) geliyor: mesh'i Mesh panelinin snappyHexMesh sekmesindeki çok bölgeli sihirbazla oluşturun; mesh'ten sonra bölgelere ayırma kendiliğinden yapılır.",
+   "没有全局网格。区域来自 CAD 模型（{0}）：请用“网格”面板 snappyHexMesh 标签页中的多区域向导生成网格；网格生成后会自动拆分为区域。"
+  ],
+  [
    "'{0}' sınırında U ({1}) ve {2} ({3}) birlikte belirlenmiş. Sıkıştırılamaz akışta bir sınırda ya hız ya basınç belirlenir; ikisi birden aşırı tanımlıdır ve süreklilik hatasına/ıraksamaya yol açabilir.",
    "在边界 '{0}' 上，同时指定了 U（{1}）和 {2}（{3}）。在不可压缩流动中，边界上要么指定速度，要么指定压力；两者同时指定会过约束，可能导致连续性误差/发散。"
   ],
@@ -5483,8 +5707,16 @@
    "'{0}' 只能用于对称矩阵（压力方程）。速度、湍流和能量方程产生非对称矩阵；请对它们使用 PBiCGStab、smoothSolver 或 GAMG。"
   ],
   [
+   "Bu noktalar CAD modelinden ({0}) kendiliğinden hesaplandı: her biri kendi bölgesinin en ferah yerindedir. Geometri değişirse elle düzeltmek yerine CAD panelinden yeniden dışa aktarın.",
+   "这些点由 CAD 模型（{0}）自动计算得到：每个点都位于其区域中最宽敞的位置。如果几何发生变化，请从 CAD 面板重新导出，而不要手动修改。"
+  ],
+  [
    "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış.",
    "{0} 列表包含 {1} 个值，但网格需要 {2} 个元素。该场文件是为另一个（旧）网格写出的：网格重新生成后遗留了旧的结果/信息场。"
+  ],
+  [
+   "Bu ayarla en ince bölgeye ({0} m) yaklaşık {1} hücre sığıyor: 2 hücrenin altında bölgeler birbirine karışır ve mesh'ten sonraki bölge denetimi hata verir. Yine de oluşturulsun mu?",
+   "按此设置，最薄区域（{0} m）内约可容纳 {1} 个单元：少于 2 个单元时区域会相互混合，网格生成后的区域检查会报错。仍然生成吗？"
   ],
   [
    "'{0}' alanında negatif değerler oluşuyor ve OpenFOAM bunları kırpıyor (bounding). Son: min {1}. Başlangıçta birkaç kez normaldir; sürekli oluyorsa türbülans çözümü sağlıksızdır.",
@@ -5503,12 +5735,24 @@
    "保留最近 {0} 个自动快照；手动创建和已固定的快照不会被自动删除。单个文件版本：文件 → 文件 → 历史版本。"
   ],
   [
+   "{0} bölgesinin noktası blockMesh kutusunun [{1} – {2}] dışında: bu bölge mesh'te oluşmaz. Arka plan kutusunu modele göre yeniden oluşturun ya da modeli yeniden dışa aktarın.",
+   "{0} 区域的点位于 blockMesh 盒 [{1} – {2}] 之外：该区域不会在网格中形成。请根据模型重新创建背景盒，或重新导出模型。"
+  ],
+  [
+   "{0} hazır; bölgeler ve bölge noktaları vakaya kaydedildi. Sıradaki adım mesh: sihirbaz bölgeleri tanır, mesh'ten sonra bölgelere ayırma adımlarını kendiliğinden ekler.",
+   "{0} 已就绪；区域和区域点已保存到算例中。下一步是网格：向导会识别这些区域，并在网格生成后自动添加区域拆分步骤。"
+  ],
+  [
    "controlDict 'libs' içindeki {0} hiçbir kütüphane dizininde yok ($FOAM_USER_LIBBIN, $FOAM_SITE_LIBBIN, $FOAM_LIBBIN). Yazım hatası ya da derlenmemiş bir proje olabilir.",
    "controlDict 'libs' 中的条目：{0} 不在任何库目录（$FOAM_USER_LIBBIN、$FOAM_SITE_LIBBIN、$FOAM_LIBBIN）中。可能是拼写错误或尚未构建的项目。"
   ],
   [
    "Tahmin: U = {0} m/s{1}, ν = {2} m²/s; gövdeler için düz levha, alanı boydan boya geçen duvarlar için kanal korelasyonu. Gerçek y+ çözümden sonra Kalite sekmesinde ölçülür.",
    "估算：U = {0} m/s{1}，ν = {2} m²/s；物体采用平板关联式，横跨整个区域的壁面采用通道关联式。实际 y+ 在求解后于“质量”选项卡中测量。"
+  ],
+  [
+   "Bölme dışında kalan gövdeler çok bölgeli dışa aktarıma girmez: {0}. Bölge olacaklarsa bölmeyi seçip Özellikler → \"Gövde ekle\" ile ekleyin; gerekmiyorlarsa gizleyin.",
+   "分割之外的实体不参与多区域导出：{0}。如果它们要成为区域，请选择分割并用 属性 → “添加实体” 添加；如果不需要，请将其隐藏。"
   ],
   [
    "Mesh'te '{0}' adlı bir yama var ama {1} dosyasının boundaryField bölümünde karşılığı yok. Mesh yeniden oluşturulduğunda (snappy/import) yama adları değişmiş olabilir.",
@@ -5535,8 +5779,16 @@
    "system/decomposeParDict numberOfSubdomains = {0}，但使用了 mpirun -np {1}。两者必须相同，并且必须用此数量重新运行 decomposePar。"
   ],
   [
+   "CAD modeli yeniden dışa aktarıldı ve yüzey adları değişti ({0}). Bu snappyHexMeshDict eski adlarla yazılmış: yama adları ve bölge denetimi yanlış çıkar.",
+   "CAD 模型已重新导出，表面名称发生了变化（{0}）。此 snappyHexMeshDict 是用旧名称写的：边界面名称和区域检查的结果将不正确。"
+  ],
+  [
    "Fark alanı yalnızca aynı mesh'i (aynı nokta ve hücreler) paylaşan vakalarda hesaplanır: {0}. Farklı mesh'ler için \"Çizgi boyunca\" sekmesini kullanın.",
    "差值场仅对共用同一网格（相同的点和单元）的算例计算：{0}。对于不同的网格，请使用“沿线”标签页。"
+  ],
+  [
+   "{0} boş kaldı: tümüyle listede altındaki gövdenin içinde. Özellikler → \"Mesh bölgeleri\" listesinde sırayı değiştirin (içteki gövde altta olmalı).",
+   "{0} 为空：它完全位于列表中其下方的实体内部。请在 属性 → “网格区域” 列表中更改顺序（内部的实体必须在下方）。"
   ],
   [
    "İlk katman Δs'nin {0} katı: snappy için çok ince; katman kapsaması düşebilir. relativeSizes false + yüzey seviyesini 1 artırmak yardımcı olur.",
@@ -5559,8 +5811,16 @@
    "'{0}' 边界面（{1}）：此求解器/场无法识别类型 '{2}'。可能是拼写错误，或者必须加载相关库才能使用该类型。{3}"
   ],
   [
+   "{0} dosya constant/triSurface içinde hazır. Aynı klasördeki eski birleşik STL de mesh'e girer: gerekmiyorsa Geometri panelinden silin.",
+   "{0} 个文件已在 constant/triSurface 中就绪。同一文件夹中旧的合并 STL 也会进入网格：如不需要，请在“几何”面板中删除。"
+  ],
+  [
    "{0} adım çözülecek ama sonuçlar her {1} adımda bir yazılıyor; son {2} adımın sonucu kaydedilmez (çözüm biter ama son durum diske yazılmaz).",
    "将求解 {0} 步，但每 {1} 步写出一次结果；最后 {2} 步的结果不会保存（求解会完成，但最终状态不会写入磁盘）。"
+  ],
+  [
+   "Kapalı olmayan bölge var ({0}): çok ince / teğet kesişimler olabilir. Gövdeleri biraz kaydırın ya da segment sayılarını eşitleyin.",
+   "存在未封闭的区域（{0}）：可能有非常薄/相切的相交。请稍微移动实体，或使分段数一致。"
   ],
   [
    "[myFoam] y+ tahmini — U = {0} m/s{1}, ν = {2} m²/s, duvar başına düz levha (gövde) / kanal (alanı boydan boya geçen duvar) korelasyonu",
@@ -5585,6 +5845,10 @@
   [
    "'{0}' bir duvar ama U={1} yüzeyin normaline {2}° açıda; duvardan kütle girer/çıkar. Hareketli duvar için hız yüzeye teğet olmalı.",
    "'{0}' 是壁面，但 U={1} 与表面法向成 {2}° 角；质量会通过壁面流入/流出。对于运动壁面，速度必须与表面相切。"
+  ],
+  [
+   "Bu vaka şu an tek bölgeli ({0}). Bölgeli geometri ancak çok bölgeli (eşlenik ısı transferi, CHT) bir vakada kullanılabilir.",
+   "此算例目前为单区域（{0}）。带区域的几何只能用于多区域（共轭传热，CHT）算例。"
   ],
   [
    "$FOAM_SRC içinde {0} türetilmiş koşul. Sınıf adları ve TypeName yeni ada çevrilir, Make/options modülüne göre hazırlanır.",
@@ -5627,6 +5891,10 @@
    "processor* 有 t={0}（最新已重构时间：{1}）：已跳过重新分解，将从中断处继续"
   ],
   [
+   "Vakanın bölge listesinde olmayan noktalar: {0} (mesh'te hücre bölgesi olur, ama çözücü bölgesi olarak tanımlı değil).",
+   "不在算例区域列表中的点：{0}（在网格中会成为单元区域，但未定义为求解器区域）。"
+  ],
+  [
    "Bölge: {0} ({1}) — değerler {2}/{3}/ içindeki alanlara yazılır. Diğer bölgeler için üst çubuktaki \"Bölge\" seçimini değiştirin.",
    "区域：{0}（{1}）— 值写入 {2}/{3}/ 中的场。要查看其他区域，请更改顶部栏中的“区域”选择。"
   ],
@@ -5643,12 +5911,20 @@
    "U = {0}，但边界面 '{1}' 的外法向 ≈ ({2})。流动是从此边界流出而不是流入。请检查速度矢量的符号。"
   ],
   [
+   "Sözlükteki nokta vakada kayıtlı noktadan farklı: {0} (sözlük elle düzenlenmiş; mesh sözlükteki noktayı kullanır).",
+   "字典中的点与算例中保存的点不同：{0}（字典经过手动编辑；网格使用字典中的点）。"
+  ],
+  [
    "Son katman çekirdek hücreden {0}× ince: ani geçiş. Katman sayısını/r'yi artırın ya da yüzey seviyesini yükseltin.",
    "最后一层比核心单元薄 {0} 倍：过渡突兀。请增加层数/r 或提高表面级别。"
   ],
   [
    "Seçilen aralıkta baskın frekansın yalnızca {0} periyodu var; daha uzun bir sinyal frekans çözünürlüğünü artırır.",
    "在所选范围内，主频只有 {0} 个周期；更长的信号会提高频率分辨率。"
+  ],
+  [
+   "Vakada tek bölgeli çözüm sonuçları var ({0}{1}). Dönüştürürken bu zaman dizinleri ve processor* klasörleri silinir.",
+   "算例中存在单区域求解结果（{0}{1}）。转换时将删除这些时间目录和 processor* 文件夹。"
   ],
   [
    "Kütüphane yalnızca {0} kullanıcı dizininde var; {1} ile çalışmaz (ABI farklı). Kaynağı bu sürümle yeniden derleyin.",
@@ -5665,6 +5941,14 @@
   [
    "Tahmin maxGlobalCells ({0}) değerini aşıyor: inceltme yarıda kesilir. Seviyeyi düşürün ya da sınırı yükseltin.",
    "估算值超过 maxGlobalCells（{0}）：加密将被提前中止。请降低级别或提高上限。"
+  ],
+  [
+   "{0} kapalı değil ({1} açık kenar): bölgeler birbirine sızar. CAD panelinde modeli düzeltip yeniden dışa aktarın.",
+   "{0} 未封闭（{1} 条开放边）：区域之间会相互泄漏。请在 CAD 面板中修正模型并重新导出。"
+  ],
+  [
+   "Geometri: {0}. Bölge noktaları CAD modelinden hesaplandı ve sözlüğe kendiliğinden yazılır (locationsInMesh).",
+   "几何：{0}。区域点由 CAD 模型计算得到，并自动写入字典（locationsInMesh）。"
   ],
   [
    "{0} dosyasının tüm boyutları ×{1} ile ölçeklensin mi? (öncesinde yedeklenir; \"Geri al (son yedek)\" ile dönülür)",
@@ -5687,6 +5971,10 @@
    "永久删除快照“{0}”？此操作无法撤销；算例自己的文件不会改变。"
   ],
   [
+   "{0} ile {1} arasında arayüz oluşmadı: modelde bu iki bölge birbirine değiyor ama mesh'te ortak yüzleri yok.",
+   "{0} 与 {1} 之间未形成界面：这两个区域在模型中相互接触，但在网格中没有公共面。"
+  ],
+  [
    "Tarayıcının video kodlayıcısı {0} karenin yalnızca {1} tanesini kaydetti; yeniden deneyin ya da GIF seçin.",
    "浏览器的视频编码器只录制了 {0} 帧中的 {1} 帧；请重试或选择 GIF。"
   ],
@@ -5701,6 +5989,10 @@
   [
    "'{0}' yamasındaki sınır koşulu '{1}' parametresini istiyor. Bu tip için gerekli tüm parametreleri girin.",
    "在边界面 '{0}' 上，边界条件需要参数 '{1}'。请输入此类型所需的所有参数。"
+  ],
+  [
+   "CAD panelinden çok bölgeli model dışa aktarıldı ({0}) ama bu snappyHexMeshDict o dosyayı kullanmıyor.",
+   "已从 CAD 面板导出多区域模型（{0}），但此 snappyHexMeshDict 未使用该文件。"
   ],
   [
    "{0} katman çok fazla (hücre sayısı ve snappy süresi). r'yi artırın ya da hedef y+'yı yeniden düşünün.",
@@ -5739,6 +6031,14 @@
    "区域：{0}（{1}）— system/{2}/fvSolution。要查看其他区域，请更改顶部栏中的“区域”选择。"
   ],
   [
+   "Noktalar CAD modelinden ({0}) hesaplandı: geometri değişince CAD panelinden yeniden dışa aktarın.",
+   "这些点由 CAD 模型（{0}）计算得到：几何更改后请从 CAD 面板重新导出。"
+  ],
+  [
+   "snappyHexMeshDict oluşturuldu{0}: yüzey seviyesi {1}, {2} bölge noktası. Sıradaki adım: \"Mesh oluştur\".",
+   "已创建 snappyHexMeshDict{0}：表面等级 {1}，{2} 个区域点。下一步：“生成网格”。"
+  ],
+  [
    "'{0}' için sınır koşulu tanımlı ama mesh'te böyle bir yama yok (eski isim olabilir). Zararsızdır.",
    "'{0}' 定义了边界条件，但网格中没有这样的边界面（可能是旧名称）。无害。"
   ],
@@ -5771,6 +6071,10 @@
    "已达到 endTime，但未满足 residualControl 准则。最高最终残差：{0} = {1}。"
   ],
   [
+   "{0} bölge oluşturuldu: {1}. Sıradaki adım: Dışa aktar bölümünde \"Çok bölgeli olarak dışa aktar\".",
+   "已创建 {0} 个区域：{1}。下一步：在“导出”部分使用“导出为多区域”。"
+  ],
+  [
    "{0} projesi çöpe taşınsın mı? (~/.myfoam/trash; derlenmiş kütüphane/uygulama yerinde kalır)",
    "将项目 {0} 移到回收站？（~/.myfoam/trash；已编译的库/应用程序保持原位）"
   ],
@@ -5785,6 +6089,10 @@
   [
    "Değerler her yöndeki hücre sayısının çarpanıdır (1 = mevcut, {0} hücre). Örnek: 0.5, 1, 2.",
    "数值是每个方向上单元数的倍数（1 = 当前，{0} 个单元）。示例：0.5, 1, 2。"
+  ],
+  [
+   "{0}: başka hiçbir bölgeye değmiyor; bu bölge(ler) ile diğerleri arasında ısı geçişi olmaz.",
+   "{0}：不与任何其他区域接触；这些区域与其他区域之间没有传热。"
   ],
   [
    "Hedef y+ ≈ {0} (U = {1} m/s, L = {2} m, ν = 1.5e-5): ilk katman Δy₁ = {3} m, {4} katman, büyüme oranı {5}",
@@ -5863,6 +6171,10 @@
    "细网格可接受：GCI {0}%（±{1}）。如需更精确的结果，请加密网格。"
   ],
   [
+   "\"{0}\" tümüyle sonraki gövdelerin içinde kalıyor: bu bölge boş (sırayı değiştirin)",
+   "\"{0}\" 完全位于其后的实体内部：此区域为空（请更改顺序）"
+  ],
+  [
    "Kendi derlediğiniz çözücü — {0} tabanlı (şablonlar ve ön kontrol {1} gibi davranır).",
    "您自己编译的求解器 — 基于 {0}（模板和运行前检查的行为与 {1} 相同）。"
   ],
@@ -5873,6 +6185,10 @@
   [
    "blockMeshDict bloklarının {0} tanesi çözümlenemedi (hücre sayısı/grading biçimi)",
    "blockMeshDict 中有 {0} 个块无法解析（单元数/grading 格式）"
+  ],
+  [
+   "Çözünürlük: yüzey seviyesi {0}, en ince bölgede kalınlık boyunca yaklaşık {1} hücre",
+   "分辨率：表面等级 {0}，最薄区域的厚度方向上约 {1} 个单元"
   ],
   [
    "{0} gövde seçili. Boolean işlemi yapabilir, kopyalayabilir ya da silebilirsiniz.",
@@ -5889,6 +6205,10 @@
   [
    "'{0}' ne projede ne de $FOAM_SRC lnInclude dizinlerinde var; adı kontrol edin.",
    "'{0}' 既不在项目中，也不在 $FOAM_SRC lnInclude 目录中；请检查名称。"
+  ],
+  [
+   "Modelde artık bulunmayan bölgeler listeden çıkarıldı: {0} (dosyaları duruyor).",
+   "已从列表中移除模型中不再存在的区域：{0}（其文件仍保留）。"
   ],
   [
    "Değerler {0} dosyasından da okunuyor; buradaki girdiler onları geçersiz kılar.",
@@ -5917,6 +6237,10 @@
   [
    "{0}: ifadede tırnak, $, #, ;, { } kullanılamaz ve parantezler dengeli olmalı",
    "{0}: 表达式中不允许使用引号、$、#、;、{ }，且括号必须配对"
+  ],
+  [
+   "\"{0}\" bölgesinin içinde nokta bulunamadı (gövde kapalı değil ya da çok ince)",
+   "在区域 \"{0}\" 内部未找到点（实体未封闭或过薄）"
   ],
   [
    "myFoam yalnızca bu bilgisayardan (127.0.0.1) dinler; --host {0} reddedildi.",
@@ -6031,6 +6355,10 @@
    "细网格足够：GCI {0}% — {1} 的数值不确定度约为 ±{2}。"
   ],
   [
+   "constant/triSurface içindeki diğer dosyalar bu mesh'e alınmaz: {0}.",
+   "constant/triSurface 中的其他文件不会纳入此网格：{0}。"
+  ],
+  [
    "'{0}' yalnızca mesh tipi 'wall' olan yamalarda çalışır; '{1}' tipi '{2}'.",
    "'{0}' 仅适用于网格类型为 'wall' 的边界面；边界面 '{1}' 的类型为 '{2}'。"
   ],
@@ -6049,6 +6377,10 @@
   [
    "'{0}' OpenFOAM'da {1} modülünde (lib{2}.so). Make/options'a {3} eklenmeli.",
    "'{0}' 位于 OpenFOAM 的 {1} 模块（lib{2}.so）中。必须将 {3} 添加到 Make/options。"
+  ],
+  [
+   "Sözlükte noktası olmayan bölge: {0}. Bu bölgeler mesh'te oluşmaz.",
+   "字典中没有点的区域：{0}。这些区域不会在网格中形成。"
   ],
   [
    "controlDict: startTime {0} bu kopyada yok → startFrom latestTime",
@@ -6081,6 +6413,10 @@
   [
    "{0} tipinde '{1}' nesnesine erişilmeye çalışıldı ama bellekte yok.{2}",
    "尝试访问类型为 {0} 的对象 '{1}'，但它不在内存中。{2}"
+  ],
+  [
+   "Bölgeler oluşturuldu ama model bu hâliyle dışa aktarılamaz: {0}",
+   "区域已创建，但模型在当前状态下无法导出：{0}"
   ],
   [
    "locationInMesh seçili {0} akışla çelişiyor: nokta geometrinin {1}.",
@@ -6199,6 +6535,10 @@
    "[myFoam] 无法设置 writeNow（{0}）；正在终止进程"
   ],
   [
+   "→ yüzey hücresi {0} m ile kalınlık boyunca yaklaşık {1} hücre.",
+   "→ 表面单元为 {0} m 时，厚度方向上约 {1} 个单元。"
+  ],
+  [
    "Her işlemciye en az ~20-50 bin hücre düşmesi verimlidir{0}.",
    "每个处理器至少约 2-5 万个单元才有效率{0}。"
   ],
@@ -6243,6 +6583,14 @@
    "[myFoam] 已创建 decomposeParDict（{0} 份，scotch）"
   ],
   [
+   "Bölge adları yalnızca büyük / küçük harfle ayrışamaz: {0}",
+   "区域名称不能仅以大小写区分：{0}"
+  ],
+  [
+   "[myFoam] bölge decomposeParDict dosyaları yazılamadı: {0}",
+   "[myFoam] 无法写入区域 decomposeParDict 文件：{0}"
+  ],
+  [
    "{0} alt bölge için mesh küçük ({1} hücre → işlemci başına ≈{2})",
    "对于 {0} 个子域，网格偏小（{1} 个单元 → 每个处理器约 {2}）"
   ],
@@ -6257,6 +6605,10 @@
   [
    "\"{0}\": loft kesitinde tek, deliksiz kapalı döngü olmalı",
    "\"{0}\": 放样截面必须是单个无孔的闭合环"
+  ],
+  [
+   "Vaka çok bölgeli (CHT) vakaya dönüştürüldü: çözücü {0}.",
+   "算例已转换为多区域（CHT）算例：求解器 {0}。"
   ],
   [
    "{0} kapalı değil: onarın ya da \"Yine de devam et\"i açın",
@@ -6365,6 +6717,10 @@
   [
    "Çözücü beklenmedik şekilde çöktü (çıkış kodu {0})",
    "求解器意外崩溃（退出代码 {0}）"
+  ],
+  [
+   "Bu model çok bölgeli olarak dışa aktarılamaz: {0}",
+   "此模型无法导出为多区域：{0}"
   ],
   [
    "lib{0}.so başka OpenFOAM sürümü için derlenmiş ({1})",
@@ -6559,6 +6915,10 @@
    "草图 \"{0}\" 中的区域与自身相交"
   ],
   [
+   "Yamalar (ayrı solid → snappy yamaları): {0}",
+   "边界面（单独的 solid → snappy 边界面）：{0}"
+  ],
+  [
    "[myFoam] Mesh hazır: {0} hücre, {1} yüz, {2} yama",
    "[myFoam] 网格就绪：{0} 个单元，{1} 个面，{2} 个边界面"
   ],
@@ -6593,6 +6953,18 @@
   [
    "{0}: çizgi adı '{1}' geçersiz veya yinelenmiş",
    "{0}: 线名称 '{1}' 无效或重复"
+  ],
+  [
+   "{0} bölgesinde başka bölgeye ait yama var:",
+   "区域 {0} 中存在属于其他区域的边界面："
+  ],
+  [
+   "{0} bölgesinde modeldeki yama mesh'te yok:",
+   "区域 {0} 中，模型里的边界面在网格中不存在："
+  ],
+  [
+   "{0}: yetersiz, bölgeler birbirine karışır.",
+   "{0}：不足，区域会相互混合。"
   ],
   [
    "Sorun bulundu: {0} — Teşhis paneline bakın",
@@ -6637,6 +7009,10 @@
   [
    "{0}: alan boyutu mesh ile uyuşmuyor ({1} ≠ {2})",
    "{0}：场大小与网格不匹配（{1} ≠ {2}）"
+  ],
+  [
+   "{0}: sınırda (yaklaşık 4 hücre önerilir).",
+   "{0}：临界（建议约 4 个单元）。"
   ],
   [
    "Yüzey inceltmesi yalnızca {0} hücre seçti",
@@ -6739,6 +7115,10 @@
    "在 {0} 字典中应有 '{1}'，但缺失。"
   ],
   [
+   "{0} bölgesi arka plan kutusuna taşmış (",
+   "区域 {0} 溢出到了背景盒（"
+  ],
+  [
    "{0}/{1}: inletOutlet için 'inletValue' yok",
    "{0}/{1}：inletOutlet 没有 'inletValue'"
   ],
@@ -6789,6 +7169,10 @@
   [
    "postProcess -list çalıştırılamadı: {0}",
    "无法运行 postProcess -list: {0}"
+  ],
+  [
+   "{0}: bölgenin içinde bir nokta gerekli",
+   "{0}：需要一个位于区域内部的点"
   ],
   [
    "Re ≈ {0} ama akış laminer modelleniyor",
@@ -6851,6 +7235,10 @@
    "语法错误：条目 '{0}' 已损坏"
   ],
   [
+   "çok bölgeli: {0} akışkan, {1} katı bölge",
+   "多区域：{0} 个流体区域，{1} 个固体区域"
+  ],
+  [
    "\"{0}\" hedefle kesişmiyor: kesişim boş",
    "\"{0}\" 与目标不相交：交集为空"
   ],
@@ -6901,6 +7289,10 @@
   [
    "Zaman listesinde geçersiz değer: {0}",
    "时间列表中的值无效: {0}"
+  ],
+  [
+   "Gizli gövdeler dışa aktarılmaz: {0}.",
+   "隐藏的实体不会导出：{0}。"
   ],
   [
    "Kendi derlediğiniz model (lib{0}.so)",
@@ -7029,6 +7421,10 @@
   [
    "Uzak çalıştırma başlatılamadı: {0}",
    "无法启动远程运行：{0}"
+  ],
+  [
+   "Bilinmeyen çok bölgeli çözücü: {0}",
+   "未知的多区域求解器：{0}"
   ],
   [
    "r={0} > {1}: {2} yönünde {3} hücre önerilir",
@@ -7367,6 +7763,10 @@
    "未知函数类型: {0}"
   ],
   [
+   "[myFoam] {0}: bölge mesh'i YOK",
+   "[myFoam] {0}：没有区域网格"
+  ],
+  [
    "{0}  Δy₁ ort {1} m (min {2} – maks {3})",
    "{0}  Δy₁ 平均 {1} m（最小 {2} – 最大 {3}）"
   ],
@@ -7545,6 +7945,10 @@
   [
    "{0}: en az bir çizgi gerekli",
    "{0}: 至少需要一条线"
+  ],
+  [
+   "{0}: vakada {1}, CAD modelinde {2}",
+   "{0}：算例中为 {1}，CAD 模型中为 {2}"
   ],
   [
    "önizleme desteklenmiyor: {0}",
@@ -7743,6 +8147,10 @@
    "{0}: 参数无效"
   ],
   [
+   "modelde artık olmayan: {0}",
+   "模型中已不存在：{0}"
+  ],
+  [
    "Başlangıç alanı eksik: {0}",
    "缺少初始场：{0}"
   ],
@@ -7825,6 +8233,14 @@
   [
    "{0}: en az bir yama seçin",
    "{0}: 请至少选择一个边界面片"
+  ],
+  [
+   "[myFoam] {0} ({1}): yamalar {2}",
+   "[myFoam] {0}（{1}）：边界面 {2}"
+  ],
+  [
+   "kapalı olmayan bölge: {0}",
+   "未封闭的区域：{0}"
   ],
   [
    "Kütüphane bulunamadı: {0}",
@@ -8045,6 +8461,10 @@
   [
    "{0}: üç bileşen gerekli",
    "{0}: 需要三个分量"
+  ],
+  [
+   "{0} yazıldı. Bölgeler: {1}",
+   "已写入 {0}。区域：{1}"
   ],
   [
    "'{0}' yamasını wall yap",
@@ -8343,6 +8763,10 @@
    "{0}: 需要一个整数"
   ],
   [
+   "sözlükte olmayan: {0}",
+   "不在字典中：{0}"
+  ],
+  [
    "Alan bulunamadı: {0}/{1}",
    "未找到场：{0}/{1}"
   ],
@@ -8459,6 +8883,14 @@
    "{0}: 无效选择 {1}"
   ],
   [
+   "En ince bölge{0}: {1} m",
+   "最薄区域{0}：{1} m"
+  ],
+  [
+   "mevcut kutudan ({0})",
+   "取自现有的盒（{0}）"
+  ],
+  [
    "Mesh bulunamadı: {0}",
    "未找到网格：{0}"
   ],
@@ -8545,6 +8977,10 @@
   [
    "{0}: vektör gerekli",
    "{0}: 需要一个矢量"
+  ],
+  [
+   "Komşu bölgeler: {0}",
+   "相邻区域：{0}"
   ],
   [
    "STL yüklenmedi: {0}",
@@ -8701,6 +9137,14 @@
   [
    "{0}: sayı gerekli",
    "{0}: 需要一个数字"
+  ],
+  [
+   "en dar yer ≈ {0} {1}",
+   "最窄处 ≈ {0} {1}"
+  ],
+  [
+   "Dış yamalar: {0}.",
+   "外部边界面：{0}。"
   ],
   [
    "{0} çözücüsü ekle",
@@ -8903,6 +9347,10 @@
    "{0}：添加 value"
   ],
   [
+   "Arayüzler: {0}.",
+   "界面：{0}。"
+  ],
+  [
    "Eksik şema: {0}",
    "缺少离散格式：{0}"
   ],
@@ -9015,6 +9463,18 @@
    "未找到 {0}"
   ],
   [
+   "{0} · hacim {1} {2}³",
+   "{0} · 体积 {1} {2}³"
+  ],
+  [
+   "otomatik ({0})",
+   "自动（{0}）"
+  ],
+  [
+   "{0} okunamadı.",
+   "无法读取 {0}。"
+  ],
+  [
    "Uygulandı: {0}",
    "已应用：{0}"
   ],
@@ -9085,6 +9545,14 @@
   [
    "Yan yüz ({0})",
    "侧面 ({0})"
+  ],
+  [
+   "{0} (akışkan)",
+   "{0}（流体）"
+  ],
+  [
+   "{0} okunamadı",
+   "无法读取 {0}"
   ],
   [
    "kalınlık %{0}",
@@ -9175,6 +9643,14 @@
    "{0}（第 {1} 行）"
   ],
   [
+   "arayüz · {0}",
+   "界面 · {0}"
+  ],
+  [
+   "{0} / {1} bölge",
+   "{0} / {1} 个区域"
+  ],
+  [
    "geometri {0}",
    "几何 {0}"
   ],
@@ -9263,6 +9739,14 @@
    "，{0} 个警告"
   ],
   [
+   "hacim {0} {1}³",
+   "体积 {0} {1}³"
+  ],
+  [
+   ", {0} hücre",
+   "，{0} 个单元"
+  ],
+  [
    "konum ({0})",
    "位置（{0}）"
   ],
@@ -9339,6 +9823,14 @@
    "幅值 {0}"
   ],
   [
+   "komşu: {0}",
+   "相邻：{0}"
+  ],
+  [
+   "{0} (katı)",
+   "{0}（固体）"
+  ],
+  [
    "{0} kaldır",
    "移除 {0}"
   ],
@@ -9405,6 +9897,10 @@
   [
    "Kare {0}/{1}",
    "帧 {0}/{1}"
+  ],
+  [
+   "{0} bölge",
+   "{0} 个区域"
   ],
   [
    "{0} {1} ekle",

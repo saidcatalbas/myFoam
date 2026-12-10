@@ -85,22 +85,25 @@ async function surfaceCard(f) {
   }
   const shown = scene.v.ids('geometry').some((id) => id.startsWith(`surf:${path}:`));
   head.append(
-    info.closed ? h('span.badge.ok', 'kapalı') : h('span.badge.warn', { title: `${info.openEdges} açık kenar, ${info.nonManifoldEdges} manifold olmayan kenar` }, 'açık'),
+    info.closed ? h('span.badge.ok', 'kapalı')
+      : info.multiRegion && !info.openEdges ? h('span.badge.ok', { title: 'Çok bölgeli CAD yüzeyi: bölge arayüzlerinin kenarlarında üç yüz birleşir (beklenen); açık kenar yok' }, 'çok bölgeli, kapalı')
+        : h('span.badge.warn', { title: `${info.openEdges} açık kenar, ${info.nonManifoldEdges} manifold olmayan kenar` }, 'açık'),
     iconBtn(shown ? 'eye' : 'eyeOff', 'Göster/gizle', async (e) => {
       const el = e.currentTarget;
       if (scene.v.ids('geometry').some((id) => id.startsWith(`surf:${path}:`))) { removeByPrefix(`surf:${path}:`); el.replaceChildren(icon('eyeOff', 16)); } else { await loadSurface(path); scene.v.fitView(); el.replaceChildren(icon('eye', 16)); }
     }),
+    // çok bölgeli CAD yüzeyi: bölge noktaları ve kalınlıklar vakada kayıtlı; dosya yerinde dönüştürülürse onlarla uyuşmaz
     iconBtn('dots', 'İşlemler', (e) => menu(e.currentTarget, [
-      { label: 'Dönüştür (ölçek/öteleme/döndürme)…', icon: 'arrow', onClick: () => transformDialog(f, info) },
+      info.multiRegion ? null : { label: 'Dönüştür (ölçek/öteleme/döndürme)…', icon: 'arrow', onClick: () => transformDialog(f, info) },
       { label: 'surfaceCheck çalıştır', icon: 'check', onClick: () => runSteps([{ app: 'surfaceCheck', args: [path] }], `surfaceCheck ${f}`) },
       { label: 'Bölgelere ayır (surfaceSplitByPatch)', onClick: () => runSteps([{ app: 'surfaceSplitByPatch', args: [path] }], 'surfaceSplitByPatch') },
-      { label: 'Yönlendirmeyi düzelt (surfaceOrient)', onClick: async () => { await backup(path); runSteps([{ app: 'surfaceOrient', args: [path, path, '(1e6 1e6 1e6)'] }], 'surfaceOrient'); } },
-      { label: 'Temizle (surfaceClean)', onClick: async () => { await backup(path); runSteps([{ app: 'surfaceClean', args: [path, '1e-8', '1e-8', path] }], 'surfaceClean'); } },
+      info.multiRegion ? null : { label: 'Yönlendirmeyi düzelt (surfaceOrient)', onClick: async () => { await backup(path); runSteps([{ app: 'surfaceOrient', args: [path, path, '(1e6 1e6 1e6)'] }], 'surfaceOrient'); } },
+      info.multiRegion ? null : { label: 'Temizle (surfaceClean)', onClick: async () => { await backup(path); runSteps([{ app: 'surfaceClean', args: [path, '1e-8', '1e-8', path] }], 'surfaceClean'); } },
       { label: 'Geri al (son yedek)', icon: 'undo', onClick: () => undoLast(f) },
       { label: 'İndir', icon: 'download', onClick: () => window.open(api.downloadUrl(S.case, path)) },
       '-',
       { label: 'Sil', icon: 'trash', danger: true, onClick: () => delSurface(f) },
-    ])),
+    ].filter(Boolean))),
   );
   const [mn, mx] = info.bounds;
   body.appendChild(h('div.kv',
@@ -113,8 +116,10 @@ async function surfaceCard(f) {
   const inverted = info.inverted === true || (typeof info.signedVolume === 'number' && info.signedVolume < 0);
   if (inverted) body.appendChild(h('div.warn-box', 'Normaller içe bakıyor — Yönlendirmeyi düzelt. ',
     btn('Yönlendirmeyi düzelt', async () => { await backup(path); const j = await runSteps([{ app: 'surfaceOrient', args: [path, path, '(1e6 1e6 1e6)'] }], 'surfaceOrient'); await waitJob(j.id); navigate('geometry'); }, { small: true })));
-  body.appendChild(unitRow(f, info));
-  if (!info.closed) body.appendChild(h('div.warn-box', `Yüzey kapalı değil: ${info.openEdges} açık kenar, ${info.nonManifoldEdges} manifold olmayan kenar. `,
+  body.appendChild(info.multiRegion ? h('div.kv.geo-unit', h('span', 'Birim'), h('span.hstack', h('span', 'metre (OpenFOAM SI)')),
+    h('span', ''), h('span.faint', 'Bu dosya CAD panelinden çok bölgeli olarak yazıldı; bölge noktaları ve kalınlıklar modelle birlikte vakada kayıtlıdır. Ölçek, konum ya da birim değişecekse dosyayı burada dönüştürmeyin: CAD panelinde düzeltip ("Model birimi", gövde konumları) yeniden dışa aktarın. ',
+      btn('CAD paneli', () => navigate('cad'), { small: true, icon: 'cad' }))) : unitRow(f, info));
+  if (!info.closed && !(info.multiRegion && !info.openEdges)) body.appendChild(h('div.warn-box', `Yüzey kapalı değil: ${info.openEdges} açık kenar, ${info.nonManifoldEdges} manifold olmayan kenar. `,
     'snappyHexMesh "inside/outside" bölge inceltmesi ve locationInMesh için kapalı yüzey gerekir. CAD tarafında boşlukları kapatın.'));
   return card;
 }

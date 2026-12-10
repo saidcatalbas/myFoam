@@ -1,0 +1,382 @@
+[
+ {
+  "src": "Bu dosya CAD panelinden çok bölgeli olarak yazıldı; bölge noktaları ve kalınlıklar modelle birlikte vakada kayıtlıdır. Ölçek, konum ya da birim değişecekse dosyayı burada dönüştürmeyin: CAD panelinde düzeltip (\"Model birimi\", gövde konumları) yeniden dışa aktarın.",
+  "kind": "exact",
+  "file": "web/js/panels/geometry.js"
+ },
+ {
+  "src": "CAD paneli",
+  "kind": "exact",
+  "file": "web/js/panels/geometry.js"
+ },
+ {
+  "src": "Çok bölgeli CAD yüzeyi: bölge arayüzlerinin kenarlarında üç yüz birleşir (beklenen); açık kenar yok",
+  "kind": "exact",
+  "file": "web/js/panels/geometry.js"
+ },
+ {
+  "src": "çok bölgeli, kapalı",
+  "kind": "exact",
+  "file": "web/js/panels/geometry.js"
+ },
+ {
+  "src": ", {0} hücre",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": ". Sıradaki adım: Çok Bölge (CHT) panelinde malzeme ve ısı kaynağı, sonra sınır koşulları.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Arayüz yok (bölgeler birbirine değmiyor).",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Arayüzler: {0}.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Arka plan hücre boyutu (m)",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Arka plan kutusunu modele göre yeniden oluştur",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Açıkken blockMeshDict modelin sınır kutusuna %2 payla yeniden yazılır (eski hali geçmişe yedeklenir). Kapalıyken mevcut blockMeshDict kullanılır.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Boş bırakılırsa modelin en uzun kenarının 1/20'si alınır. Bütün model bu boyuttaki küp hücrelerle başlar, yüzeylerde seviye kadar ikiye bölünür.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Bu ayarla en ince bölgeye ({0} m) yaklaşık {1} hücre sığıyor: 2 hücrenin altında bölgeler birbirine karışır ve mesh'ten sonraki bölge denetimi hata verir. Yine de oluşturulsun mu?",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Bu sözlük çok bölgeli mesh üretir.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Bu vaka çok bölgeli ama snappyHexMeshDict içinde bölge noktaları (locationsInMesh) yok: mesh tek bölge olarak çıkar.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Bu vaka çok bölgeli.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Bölge noktaları (locationsInMesh)",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Bütün yüzeylere aynı seviye uygulanır (bölge arayüzleri dahil). Boş bırakılırsa en ince bölgeye en az 4 hücre sığdıran en küçük seviye seçilir.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "CAD modeli yeniden dışa aktarıldı ve yüzey adları değişti ({0}). Bu snappyHexMeshDict eski adlarla yazılmış: yama adları ve bölge denetimi yanlış çıkar.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "CAD panelinden çok bölgeli model dışa aktarıldı ({0}) ama bu snappyHexMeshDict o dosyayı kullanmıyor.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Dış yamalar: {0}.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "En ince bölge{0}: {1} m",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Geometri: {0}. Bölge noktaları CAD modelinden hesaplandı ve sözlüğe kendiliğinden yazılır (locationsInMesh).",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Mesh bölgeleri:",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Mesh hazır ve bölgelere ayrıldı. Sıradaki adım: Çok Bölge (CHT) paneli (malzeme, ısı kaynağı), sonra sınır koşulları.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Mesh hazır ve bölgelere ayrıldı:",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Mesh'ten sonra bölgelere ayır",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Mevcut blockMeshDict kutusu modeli içine almıyor: kutuyu büyütün ya da arka plan kutusunu yeniden oluşturmayı açın.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Mevcut blockMeshDict kutusu {0} – {1} modeli tümüyle içine almıyor (model: {2} – {3}). Dışarıda kalan kısım mesh'e girmez, oradaki yamalar (ör. inlet) kaybolur. Kutuyu büyütün ya da \"Arka plan kutusunu modele göre yeniden oluştur\" seçeneğini açın.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Mevcut blockMeshDict tek kutu olarak okunamadı (değişkenli ya da çok bloklu): arka plan kutusu modele göre yeniden yazılacak (eski hali geçmişe yedeklenir).",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Noktalar CAD modelinden ({0}) hesaplandı: geometri değişince CAD panelinden yeniden dışa aktarın.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Noktalar sözlükte elle yazılmıştır; \"Dosyalar\" panelinden düzenlenir.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Noktalar sözlükte yazılıdır (system/snappyHexMeshDict). Çok Bölge (CHT) panelinde bir bölgeye nokta kaydederseniz o bölgenin satırı güncellenir.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Sihirbazla yeniden oluştur",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Sözlükte noktası olmayan bölge: {0}. Bu bölgeler mesh'te oluşmaz.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Sözlükteki locationsInMesh listesi boş ya da okunamadı.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Sözlükteki nokta vakada kayıtlı noktadan farklı: {0} (sözlük elle düzenlenmiş; mesh sözlükteki noktayı kullanır).",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Sınır tabakası bu sihirbazda eklenmez; gerekirse sözlük oluşturulduktan sonra snappyHexMesh sekmesindeki \"Sınır tabakaları\" bölümünden açabilirsiniz.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Sınırda: yaklaşık 4 hücre önerilir (seviyeyi bir artırın ya da arka plan hücresini küçültün).",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Vakanın bölge listesinde olmayan noktalar: {0} (mesh'te hücre bölgesi olur, ama çözücü bölgesi olarak tanımlı değil).",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Yetersiz: 2 hücrenin altında bölgeler birbirine karışır, bölge yamaları kaybolur. Seviyeyi artırın ya da arka plan hücresini küçültün.",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Yine de oluştur",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Yüzey ve kenar seviyesi",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "constant/triSurface içindeki diğer dosyalar bu mesh'e alınmaz: {0}.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "constant/triSurface/{0} dışa aktarımdan sonra değişti (dönüştürme, geri alma ya da dosyanın değiştirilmesi). Bölge noktaları ve kalınlıklar önceki yüzeye ait: mesh'ten önce CAD panelinden yeniden dışa aktarın.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "mevcut kutudan ({0})",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "modelde artık olmayan: {0}",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "otomatik ({0})",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "snappyHexMesh mesh + bölgelere ayırma",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "snappyHexMeshDict oluşturuldu{0}: yüzey seviyesi {1}, {2} bölge noktası. Sıradaki adım: \"Mesh oluştur\".",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "splitMeshRegions, bölge alanları ve arayüz koşulları, bölge denetimi",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "sözlükte olmayan: {0}",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "yok (tümüyle başka bölgelerin içinde)",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "{0} akışkan bölgesinde giriş / çıkış yaması yok: bütün dış yüzeyi duvar olur. Akış olacaksa CAD panelinde uç yüzleri inlet ve outlet olarak adlandırıp yeniden dışa aktarın (kapalı bir hacimse gerekmez).",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "{0} kapalı değil ({1} açık kenar): bölgeler birbirine sızar. CAD panelinde modeli düzeltip yeniden dışa aktarın.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "{0} okunamadı",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "{0} okunamadı.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "{0}: sınırda (yaklaşık 4 hücre önerilir).",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "{0}: yetersiz, bölgeler birbirine karışır.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "{0}snappyHexMesh her noktadan ulaşılabilen hücreleri o bölgenin hücre bölgesi (cellZone) yapar; bölgeler arasında kalan yüzeyler arayüze dönüşür. Her nokta kendi bölgesinin içinde, duvarlardan uzakta olmalıdır.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Çok bölgeli model sihirbazı (snappyHexMeshDict)",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Çözünürlük: yüzey seviyesi {0}, en ince bölgede kalınlık boyunca yaklaşık {1} hücre",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "Çözünürlüğü sihirbazla yeniden ayarla",
+  "kind": "exact",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "→ yüzey hücresi {0} m ile kalınlık boyunca yaklaşık {1} hücre.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ },
+ {
+  "src": "(2) snappyHexMesh ile her bölgeye aşağıdaki \"Snappy bölge noktaları\"ndan bir nokta vermek, (3) zone'lu bir mesh içe aktarmak (Fluent, STAR…),",
+  "kind": "exact",
+  "file": "web/js/panels/regions.js"
+ },
+ {
+  "src": "(4) CAD panelinde gövdeleri \"Bölgelere ayır…\" ile bölgelere ayırıp \"Çok bölgeli olarak dışa aktar\" demek (noktalar kendiliğinden hesaplanır).",
+  "kind": "exact",
+  "file": "web/js/panels/regions.js"
+ },
+ {
+  "src": "Bu noktalar CAD modelinden ({0}) kendiliğinden hesaplandı: her biri kendi bölgesinin en ferah yerindedir. Geometri değişirse elle düzeltmek yerine CAD panelinden yeniden dışa aktarın.",
+  "kind": "pattern",
+  "file": "web/js/panels/regions.js"
+ },
+ {
+  "src": "Bu vaka tek bölgeli. Katı–akışkan ısı transferi için iki yol var: CAD panelinde gövdeleri \"Bölgelere ayır…\" ile bölgelere ayırıp \"Çok bölgeli olarak dışa aktar\" derseniz bu vaka çok bölgeli vakaya dönüştürülür; ya da Vaka → Yeni vaka → chtMultiRegionSimpleFoam / chtMultiRegionFoam şablonuyla bölgeli bir vaka oluşturabilirsiniz.",
+  "kind": "exact",
+  "file": "web/js/panels/regions.js"
+ },
+ {
+  "src": "Genel mesh yok. Bölgeler CAD modelinden ({0}) geliyor: mesh'i Mesh panelinin snappyHexMesh sekmesindeki çok bölgeli sihirbazla oluşturun; mesh'ten sonra bölgelere ayırma kendiliğinden yapılır.",
+  "kind": "pattern",
+  "file": "web/js/panels/regions.js"
+ },
+ {
+  "src": "Çok bölgeli mesh sihirbazı",
+  "kind": "exact",
+  "file": "web/js/panels/regions.js"
+ },
+ {
+  "src": "bölge denetimi",
+  "kind": "exact",
+  "file": "web/js/panels/run.js"
+ },
+ {
+  "src": "Bu seçenek dikdörtgen bir kanal ve içinde kutu biçimli katı bloklar için blockMesh + topoSet sözlüklerini hazırlar. Başka geometrilerde kapatın: bölgeleri CAD panelinde çizip \"Bölgelere ayır…\" ve \"Çok bölgeli olarak dışa aktar\" ile vakaya yazın (bölge noktaları kendiliğinden hesaplanır) ya da kendi STL dosyanızla her bölgeye Çok Bölge panelinden bir nokta verin.",
+  "kind": "exact",
+  "file": "web/js/tours.js"
+ },
+ {
+  "src": "Bölgelere ayır…",
+  "kind": "exact",
+  "file": "web/js/tours.js"
+ },
+ {
+  "src": "Görünür gövdeler kapalı, çok yamalı (her yama adı ayrı solid) bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve yamaları gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin. Model bölgelere ayrılmışsa düğmenin adı \"Çok bölgeli olarak dışa aktar\" olur.",
+  "kind": "exact",
+  "file": "web/js/tours.js"
+ },
+ {
+  "src": "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.",
+  "kind": "exact",
+  "file": "web/js/tours.js"
+ },
+ {
+  "src": "Çok bölgeli model (katı + akışkan)",
+  "kind": "exact",
+  "file": "web/js/tours.js"
+ }
+]

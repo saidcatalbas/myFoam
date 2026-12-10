@@ -1,0 +1,442 @@
+[
+ {
+  "src": "Bölme düğümü tek bir katı değildir; bu işleme giremez. Gövdelerini kullanmak için önce satır menüsünden \"Bölmeyi çöz\"ü seçin.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölme düğümü tek bölge veriyor (bir gövde boş kaldı ya da bölmede tek gövde var): çok bölgeli dışa aktarım yapılamaz. Bölmeyi seçip Özellikler → \"Mesh bölgeleri\" listesinde sırayı düzeltin (içteki gövde altta olmalı). Aşağıdaki düğme tek parça STL yazar.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölme düğümü çoğaltılamaz: bölgeler tek bir bölmede toplanmalıdır. İçindeki gövdeyi çoğaltıp bölmeye \"Gövde ekle\" ile ekleyin.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölme dışında kalan gövdeler çok bölgeli dışa aktarıma girmez: {0}. Bölge olacaklarsa bölmeyi seçip Özellikler → \"Gövde ekle\" ile ekleyin; gerekmiyorlarsa gizleyin.",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölmeyi çöz",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bölmeyi çöz (gövdeleri ayır)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "CAD modelindeki türü yaz",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Dönüştür ve dışa aktar",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Dönüştürme şunları yapar:",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Dışa aktarım: aşağıdaki \"Dışa aktar\" bölümünde \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve her bölgenin iç noktasını vakaya yazar.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "En dar yer",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Gizli gövdeler dışa aktarılmaz: {0}.",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Gövde ekle",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Gövde katı olarak da çözülecekse (ör. boru cidarı ve içindeki akışkan: eşlenik ısı transferi) bunun yerine gövdeleri seçip \"Bölgelere ayır…\" kullanın.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Gövdeler ayrı mesh bölgeleri (akışkan / katı) olacaksa birleştirmek ya da çıkarmak yerine bölgelere ayırın: hiçbir gövde silinmez, ortak yüzeyler arayüz olur.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Gövdeler ayrı mesh bölgeleri olacaksa (ör. akışkan + katı: eşlenik ısı transferi) birleştirmek yerine bölgelere ayırın: ortak yüzeyler arayüz olur, bölge noktaları kendiliğinden hesaplanır.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Gövdeler oyulmamış özgün hâlleriyle üst düzeye döner",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Hacim",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Hedef gövde oyulmuş hâliyle kalır, çıkarılan gövdeler de ayrı bölge olur; ortak yüzeyleri bölge arayüzüdür",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Hepsini göster",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Hiçbir bölge akışkan değil: yalnızca katılarda ısı iletimi çözülür. İçinden akış geçen gövdenin türünü \"akışkan\" yapın.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Hiçbir bölgeye değmiyor",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Kapalı olmayan bölge var ({0}): çok ince / teğet kesişimler olabilir. Gövdeleri biraz kaydırın ya da segment sayılarını eşitleyin.",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Kaynak gövdeyi seç (boyutlarını düzenlemek için)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Kesişen hacim listede ALTTA olan gövdeye verilir (alttaki bütün kalır, üsttekiler oyulur). Ad, OpenFOAM bölge klasörünün adıdır.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Kesişen hacim listede ALTTA olan gövdeye verilir: en alttaki gövde bütün kalır, üsttekiler ondan oyulur.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Komşu bölgeler: {0}",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Malzeme, başlangıç sıcaklığı ve ısı kaynağı bölge bölge buradan seçilir",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Mesh bölgeleri (sıra önemli)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Modelde artık bulunmayan bölgeler listeden çıkarıldı: {0} (dosyaları duruyor).",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Modelde zaten bölme düğümleri var: bölgeler tek bir bölmede toplanmalıdır. Gövdeleri mevcut bölmeye ekleyin (bölme → Özellikler → \"Gövde ekle\") ya da öbür bölmeleri gizleyin.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Seçilen üst düzey gövde listenin sonuna eklenir (bütün kalır, diğerleri ondan oyulur)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Seçili gövdeler birbirini kesmeyen ayrı bölgelere ayrılır. Her bölge kendi mesh bölgesi (akışkan ya da katı) olur;",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Seçili gövdeleri birbirini kesmeyen ayrı bölgelere ayırır (çok bölgeli / eşlenik ısı transferi modeli): her gövde akışkan ya da katı bir mesh bölgesi olur, ortak yüzeyler arayüze dönüşür. Bir \"Çıkar\" düğümü seçiliyse çıkarılan gövde de korunur.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Tek bir STL yazılır: her yama ayrı solid, bölgeler arası her arayüz yalnızca bir kez. Bölge adları, türleri ve her bölgenin iç noktası vakaya kaydedilir; snappyHexMesh hacmi bu noktalarla bölgelere ayırır.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Tek bölgeli sınır koşulu / alan dosyaları (0/U, 0/p …) ve tek bölgeli malzeme sözlükleri kaldırılır: sınır koşulları mesh bölgelere ayrıldıktan sonra bölge bölge kurulur.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Vaka çok bölgeli (CHT) vakaya dönüştürüldü: çözücü {0}.",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Vakada tek bölgeli çözüm sonuçları var ({0}{1}). Dönüştürürken bu zaman dizinleri ve processor* klasörleri silinir.",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Vakadaki mesh önceki modele ait: mesh'i yeniden oluşturun.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Vakadaki türü koru",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Vakayı çok bölgeli vakaya dönüştür",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Yamalar (ayrı solid → snappy yamaları): {0}",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Yine de dışa aktar",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Yukarı (bu gövde alttakiler tarafından oyulur)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Yukarı (önceliği düşür: bu gövde alttakiler tarafından oyulur)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Yüzey adları değişti: mevcut snappyHexMeshDict eski adlarla yazılmış. Mesh panelinde \"Sihirbazla yeniden oluştur\" ile yenileyin.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Yüzeyi constant/triSurface içine yazar, bölge listesini ve bölge noktalarını vakaya kaydeder",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "boş",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "boş: bu gövde tümüyle alttaki gövdelerin içinde kalıyor",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "bölge arayüzü",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "bölgelerin ortak yüzeyleri ısı geçişinin hesaplandığı arayüzlere dönüşür.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "bütün bölgeler kapalı ✓",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "chtMultiRegionFoam (zamana bağlı)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "chtMultiRegionSimpleFoam (kararlı hâl)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "en dar yer ≈ {0} {1}",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "hacim {0} {1}³",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "hesaplanıyor…",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "hiçbir bölgeye değmiyor",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "kapalı olmayan bölge: {0}",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "komşu: {0}",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "system/topoSetDict içindeki hücre bölgesi (cellZone) tanımları kaldırıldı: bölgeler artık CAD modelinden geliyor (dosyanın eski hali Dosyalar panelindeki geçmişte durur).",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "türbülanslı (k-ω SST)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} (akışkan)",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} (katı)",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} / {1} bölge",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} akışkan bölgesinde giriş / çıkış yüzü adlandırılmamış: bölgenin bütün dış yüzleri tek bir duvar yaması olur ve akış tanımlanamaz (kapalı bir hacimse sorun değildir). Yine de dışa aktarılsın mı?",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} boş kaldı: tümüyle listede altındaki gövdenin içinde. Özellikler → \"Mesh bölgeleri\" listesinde sırayı değiştirin (içteki gövde altta olmalı).",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} bölge",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} bölge oluşturuldu: {1}. Sıradaki adım: Dışa aktar bölümünde \"Çok bölgeli olarak dışa aktar\".",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} bölge oluşturuldu: {1}. Önce akışkanın giriş / çıkış yüzlerine Sınırlar bölümünde \"Yüz seçerek adlandır\" ile inlet ve outlet adını verin; sonra Dışa aktar bölümünde \"Çok bölgeli olarak dışa aktar\".",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} dosya constant/triSurface içinde hazır. Aynı klasördeki eski birleşik STL de mesh'e girer: gerekmiyorsa Geometri panelinden silin.",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} hazır; bölgeler ve bölge noktaları vakaya kaydedildi. Sıradaki adım mesh: sihirbaz bölgeleri tanır, mesh'ten sonra bölgelere ayırma adımlarını kendiliğinden ekler.",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} yazıldı. Bölgeler: {1}",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} · hacim {1} {2}³",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0}: başka hiçbir bölgeye değmiyor; bu bölge(ler) ile diğerleri arasında ısı geçişi olmaz.",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0}: vakada {1}, CAD modelinde {2}",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Çok bölgeli model (ör. boru cidarı + içindeki akışkan): gövdeleri seçip \"Bölgelere ayır…\"a basın. Gövdeler birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdeye verilir. Her bölgenin türünü (akışkan / katı) seçin, sonra Dışa aktar bölümündeki \"Çok bölgeli olarak dışa aktar\" ile yüzeyi, bölge listesini ve bölge noktalarını tek adımda vakaya yazın.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Çok bölgeli olarak dışa aktar",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Çözücü çok bölgeli çözücü olur; her bölge için ayrı sözlükler (malzeme, şemalar, çözücü ayarları) yazılır.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Çıkar işlemi tek bir katı bırakır: çıkarılan (araç) gövde modelden silinir. Araç gövde de ayrı bir bölge olarak kalsın istiyorsanız",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Çıkarma işlemine çevir",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Çıkarma işlemine çevir (tek katı)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Çıkarılan gövde de ayrı bir mesh bölgesi olacaksa (ör. borunun içindeki akışkan: eşlenik ısı transferi) çıkarma işlemini bölgelere ayırın.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Öncesinde vakanın anlık görüntüsü alınır; \"Anlık Görüntüler\" bölümünden geri dönebilirsiniz. Mesh ve geometri dosyalarına dokunulmaz.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Örnek: boru cidarı (üstte, katı) ve içinden geçen akış hacmi (altta, akışkan). Yalnızca birbirine değen gövdeler (ör. kart üstünde çip) olduğu gibi kalır.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "çok bölgeli: {0} akışkan, {1} katı bölge",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "İlk gövde hedef, diğerleri araç olur: tek katı kalır",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Hızlı kurulum: dikdörtgen bir kanal (x yönünde giriş/çıkış) ve içinde kutu biçimli katı bölgeler. Karmaşık geometride bunu kapatın: CAD panelinde gövdeleri \"Bölgelere ayır…\" ile ayırıp \"Çok bölgeli olarak dışa aktar\" deyin (bölge noktaları kendiliğinden hesaplanır) ya da hazır STL + snappyHexMesh ile her bölgeye \"Çok Bölge (CHT)\" panelinden bir nokta verin.",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ }
+]

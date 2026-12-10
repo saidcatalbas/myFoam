@@ -123,7 +123,7 @@ def main():
         # --- node tests
         node = shutil.which("node")
         if node:
-            for f, args in (("test_kernel.mjs", []), ("test_features.mjs", []), ("bench_kernel.mjs", []), ("fuzz_kernel.mjs", ["300", "7"])):
+            for f, args in (("test_kernel.mjs", []), ("test_features.mjs", []), ("test_partition.mjs", []), ("bench_kernel.mjs", []), ("fuzz_kernel.mjs", ["300", "7"])):
                 pr = subprocess.run([node, os.path.join(HERE, "cad", f)] + args, capture_output=True, text=True, encoding="utf-8")
                 print("   " + (pr.stdout.strip().splitlines() or [""])[-1])
                 check(pr.returncode == 0, f"node {f}")

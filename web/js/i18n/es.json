@@ -3159,6 +3159,184 @@
   "Hücre listesini tek bir değerle değiştirir: sabit değerli bir sınırın (ör. giriş) değeri, yoksa sıfır. Mesh yeniden oluşturulduktan sonra eski listeler yeni mesh ile uyuşmaz.": "Sustituye la lista de celdas por un único valor: el de un contorno de valor fijo (p. ej., la entrada) o, si no hay, cero. Tras regenerar la malla, las listas antiguas ya no coinciden con la nueva malla.",
   "nonuniform (setFields, mapFields ya da potentialFoam ile yazılmış)": "no uniforme (escrito por setFields, mapFields o potentialFoam)",
   "ascii (okunabilir)": "ascii (legible)",
+  "): dönüştürmek için silinmeleri gerekir.": "): deben eliminarse antes de convertir.",
+  "): yamalar": "): patches",
+  ". snappyHexMesh hücreleri bu bölge(ler)e ayıramadı; bölge noktalarını ve yüzey seviyesini kontrol edin.": ". snappyHexMesh no pudo asignar celdas a esta(s) región(es); compruebe los puntos de región y el nivel de superficie.",
+  ": bölge mesh'i YOK": ": NO hay malla de región",
+  ": bölgenin içinde bir nokta gerekli": ": se requiere un punto dentro de la región",
+  "Akış türü 'RAS' ya da 'laminar', model bilinen bir RAS modeli olmalı": "El tipo de flujo debe ser 'RAS' o 'laminar', y el modelo debe ser un modelo RAS conocido",
+  "Bu vaka tek bölgeli: çok bölgeli dışa aktarım için vakanın çok bölgeli (CHT) vakaya dönüştürülmesi gerekir.": "Este caso es de una sola región: la exportación multirregión requiere convertir el caso en un caso multirregión (CHT).",
+  "Bu vaka çok bölgeli: bölge noktaları (locationsInMesh) CAD dışa aktarımından ya da Çok Bölge (CHT) panelinden gelir; tek bir locationInMesh yazılamaz.": "Este caso es multirregión: los puntos de región (locationsInMesh) provienen de la exportación CAD o del panel Multirregión (CHT); no se puede escribir un único locationInMesh.",
+  "Bölge / arayüz listesi biçimi geçersiz": "Formato de la lista de regiones / interfaces no válido",
+  "Bölge mesh'i oluşmadı:": "No se creó la malla de región:",
+  "Bölgeler hatalı ayrıştı (yukarıdaki HATA satırlarına bakın).": "Las regiones se separaron incorrectamente (vea las líneas ERROR de arriba).",
+  "Vakada tek bölgeli çözüm sonuçları var (": "El caso contiene resultados de solución de una sola región (",
+  "Vakada çalışan bir iş var: bitmesini bekleyin ya da durdurun": "Hay un trabajo en ejecución en este caso: espere a que termine o deténgalo",
+  "Çok bölgeli CAD dışa aktarımı öncesi": "Antes de la exportación CAD multirregión",
+  "Çok bölgeli dışa aktarım için en az iki bölge gerekli": "La exportación multirregión requiere al menos dos regiones",
+  "Çözücü chtMultiRegionSimpleFoam ya da chtMultiRegionFoam olmalı": "El solver debe ser chtMultiRegionSimpleFoam o chtMultiRegionFoam",
+  "): Mesh paneli → snappyHexMesh sekmesinde sihirbazla yeniden oluşturun.": "): vuelva a crearlo con el asistente en el panel Malla → pestaña snappyHexMesh.",
+  "): iki yanındaki bölgeler ayrışmamış.": "): las regiones a ambos lados no se separaron.",
+  ". Arka plan kutusu modelin o kısmını kesiyor ya da yüzey bu mesh için çok küçük. Arka plan kutusunu modele göre yeniden oluşturun ve/veya yüzey seviyesini artırın (Mesh paneli → snappyHexMesh → \"Çözünürlüğü sihirbazla yeniden ayarla\").": ". La caja de fondo corta esa parte del modelo, o la superficie es demasiado pequeña para esta malla. Vuelva a crear la caja de fondo a partir del modelo y/o aumente el nivel de superficie (panel Malla → snappyHexMesh → \"Reajustar la resolución con el asistente\").",
+  ". Bölge noktası başka bir bölgenin hacmine düşmüş ya da bölge mesh'e göre çok ince.": ". El punto de región ha caído dentro del volumen de otra región, o la región es demasiado delgada para la malla.",
+  ". Mesh bu bölgenin sınırını çözemeyecek kadar kaba.": ". La malla es demasiado gruesa para resolver el contorno de esta región.",
+  "Arayüz yüzeyi mesh'te duvar olarak kaldı (": "La superficie de interfaz quedó como pared en la malla (",
+  "Bilinmeyen çok bölgeli çözücü:": "Solver multirregión desconocido:",
+  "Bölge adları yalnızca büyük / küçük harfle ayrışamaz:": "Los nombres de región no pueden diferir solo en mayúsculas / minúsculas:",
+  "Hücresi olmayan bölge:": "Región sin celdas:",
+  "Mesh, CAD modelinin son dışa aktarımından eski: bölgeler ya da yüzey adları değişmiş olabilir. Mesh'i yeniden oluşturun (Mesh paneli → snappyHexMesh → \"Mesh oluştur\").": "La malla es anterior a la última exportación del modelo CAD: las regiones o los nombres de superficie pueden haber cambiado. Vuelva a generar la malla (panel Malla → snappyHexMesh → \"Generar malla\").",
+  "Yüzey seviyesini artırın (en ince bölgede en az 4 hücre olmalı) ve mesh'i yeniden oluşturun: Mesh paneli → snappyHexMesh → \"Çözünürlüğü sihirbazla yeniden ayarla\".": "Aumente el nivel de superficie (la región más delgada debe tener al menos 4 celdas) y vuelva a generar la malla: panel Malla → snappyHexMesh → \"Reajustar la resolución con el asistente\".",
+  "arasında arayüz oluşmadı: modelde bu iki bölge birbirine değiyor ama mesh'te ortak yüzleri yok.": "no se formó ninguna interfaz entre ellas: estas dos regiones se tocan en el modelo, pero no comparten caras en la malla.",
+  "bölgesi arka plan kutusuna taşmış (": "región: se ha desbordado hacia la caja de fondo (",
+  "bölgesinde başka bölgeye ait yama var:": "región: contiene un patch que pertenece a otra región:",
+  "bölgesinde modeldeki yama mesh'te yok:": "región: falta en la malla un patch del modelo:",
+  "dışa aktarımdan sonra değişti (dönüştürme, geri alma ya da dosyanın değiştirilmesi): bölge noktaları ve kalınlıklar önceki yüzeye ait. CAD panelinden yeniden dışa aktarın.": "cambió después de la exportación (transformación, deshacer o sustitución del archivo): los puntos de región y los espesores pertenecen a la superficie anterior. Vuelva a exportar desde el panel CAD.",
+  "snappyHexMeshDict, modelin önceki dışa aktarımındaki yüzey adlarını kullanıyor (": "snappyHexMeshDict usa los nombres de superficie de la exportación anterior del modelo (",
+  "yaması kaldı): bölge noktası gövdenin dışında, yüzey bu bölgeyi kapatmıyor ya da arka plan kutusu modelden küçük (blockMeshDict kutusu modeli tümüyle içine almalı).": "permanece como patch): el punto de región está fuera del cuerpo, la superficie no cierra esta región o la caja de fondo es más pequeña que el modelo (la caja de blockMeshDict debe contener completamente el modelo).",
+  "Çok Bölge (CHT) paneline git": "Ir al panel Multirregión (CHT)",
+  "[myFoam] bölge decomposeParDict dosyaları yazılamadı:": "[myFoam] no se pudieron escribir los archivos decomposeParDict de las regiones:",
+  "[myFoam] bölge decomposeParDict dosyaları yazıldı:": "[myFoam] archivos decomposeParDict de las regiones escritos:",
+  "Bölge noktası arka plan mesh'inin dışında": "El punto de región está fuera de la malla de fondo",
+  "] dışında: bu bölge mesh'te oluşmaz. Arka plan kutusunu modele göre yeniden oluşturun ya da modeli yeniden dışa aktarın.": "]: esta región no se formará en la malla. Vuelva a crear la caja de fondo a partir del modelo o exporte el modelo de nuevo.",
+  "bölgesinin noktası blockMesh kutusunun [": "región: el punto de región está fuera de la caja de blockMesh [",
+  "locationInMesh satırını sil": "Eliminar la línea locationInMesh",
+  "locationInMesh ve locationsInMesh birlikte tanımlı": "locationInMesh y locationsInMesh están definidos a la vez",
+  "snappyHexMesh ikisini birlikte kabul etmez ve durur. Çok bölgeli vakada yalnızca locationsInMesh (bölge noktaları) kalmalı.": "snappyHexMesh no acepta ambos a la vez y se detiene. En un caso multirregión solo debe quedar locationsInMesh (puntos de región).",
+  "Bölme (bölgeler)": "Partición (regiones)",
+  "Hiçbir bölge akışkan değil: yalnızca katılarda ısı iletimi çözülür. İçinden akış geçen bölgenin türünü \"akışkan\" yapın (bölme düğümü → Özellikler → Mesh bölgeleri).": "Ninguna región es de fluido: solo se resuelve la conducción de calor en los sólidos. Establezca en \"fluido\" el tipo de la región por la que pasa el flujo (nodo de partición → Propiedades → Regiones de malla).",
+  "\"Çıkar\" düğümü bölmeye çevrilir: hedef gövde oyulmuş hâliyle kalır, çıkarılan gövdeler de ayrı bölge olarak korunur.": "El nodo \"Resta\" se convierte en una partición: el cuerpo de destino se mantiene en su forma recortada y los cuerpos restados se conservan como regiones separadas.",
+  "(ör. boru cidarı katı, içi akışkan: çok bölgeli / eşlenik ısı transferi modeli) bu düğümü bölgelere ayırın.": "(p. ej., pared de tubería sólida, interior fluido: modelo multirregión / de transferencia de calor conjugada), divida este nodo en regiones.",
+  "Ad (yama adlarında; bölge adı ayrıca verilmediyse onda da kullanılır):": "Nombre (se usa en los nombres de patch; también como nombre de región si no se indica uno aparte):",
+  "Akış": "Flujo",
+  "Akışkan bölgelerin türbülans modeli; sonradan Fizik panelinden değiştirilebilir": "Modelo de turbulencia de las regiones de fluido; puede cambiarse más tarde en el panel Física",
+  "Aşağı (bu gövde bütün kalır, üsttekileri oyar)": "Abajo (este cuerpo queda entero y recorta los de encima)",
+  "Aşağı (önceliği yükselt: bu gövde bütün kalır)": "Abajo (subir prioridad: este cuerpo queda entero)",
+  "Bazı gövdeler boş kaldı (tümüyle altlarındaki gövdenin içinde): Özellikler bölümünde sırayı değiştirin": "Algunos cuerpos quedaron vacíos (totalmente dentro del cuerpo situado debajo): cambie el orden en la sección Propiedades",
+  "Bir bölgenin türü değişirse sözlükleri yeniden yazılır: malzeme, başlangıç sıcaklığı ve ısı kaynağı varsayılana döner.": "Si cambia el tipo de una región, sus diccionarios se reescriben: el material, la temperatura inicial y la fuente de calor vuelven a los valores predeterminados.",
+  "Bir satıra tıklayınca o bölge 3B görünümde vurgulanır. \"En dar yer\", bölgenin en ince yerindeki kalınlıktır (duvar, kanatçık ya da iki yüzey arasındaki aralık): mesh bu aralığa en az 4 hücre sığdıracak incelikte olmalıdır (sihirbaz inceltme seviyesini buna göre önerir).": "Al hacer clic en una fila, esa región se resalta en la vista 3D. \"Punto más estrecho\" es el espesor de la región en su parte más delgada (una pared, una aleta o la separación entre dos superficies): la malla debe ser lo bastante fina para que quepan al menos 4 celdas en esa separación (el asistente sugiere el nivel de refinamiento en consecuencia).",
+  "Birden çok bölme düğümü seçili: tek bir bölme seçin.": "Hay más de un nodo de partición seleccionado: seleccione una sola partición.",
+  "Bu bölgeyi 3B görünümde gizle (yalnızca görünüm; dışa aktarımı etkilemez)": "Ocultar esta región en la vista 3D (solo visualización; no afecta a la exportación)",
+  "Bu bölgeyi 3B görünümde göster": "Mostrar esta región en la vista 3D",
+  "Bu düğüm zaten bölgelere ayrılmış: türleri Özellikler bölümünden değiştirin, yeni gövde eklemek için bölmeyle birlikte o gövdeyi de seçin.": "Este nodo ya está dividido en regiones: cambie los tipos en la sección Propiedades; para añadir un cuerpo nuevo, seleccione ese cuerpo junto con la partición.",
+  "Bu vaka tek bölgeli. Dışa aktarırken vaka çok bölgeli (eşlenik ısı transferi) vakaya dönüştürülür; önce onayınız istenir ve bir anlık görüntü alınır.": "Este caso es de una sola región. Al exportar, el caso se convierte en un caso multirregión (transferencia de calor conjugada); antes se le pide confirmación y se toma una instantánea.",
+  "Bölge adları birbirinden farklı olmalı": "Los nombres de región deben ser distintos entre sí",
+  "Bölge adı (OpenFOAM bölge klasörünün adı olur)": "Nombre de región (será el nombre de la carpeta de región de OpenFOAM)",
+  "Bölge arayüzü: mesh bölgelere ayrıldığında iki tarafta birbirine eşlenmiş (mappedWall) yamalara dönüşür; ısı bu yüzeyden geçer. Ad verilemez.": "Interfaz de región: cuando la malla se divide en regiones, se convierte en un par de patches mapeados entre sí (mappedWall) a ambos lados; el calor pasa a través de esta superficie. No se le puede dar nombre.",
+  "Bölge türü uyuşmuyor": "El tipo de región no coincide",
+  "Bölge türü vakada ve CAD modelinde farklı (tür, Çok Bölge (CHT) panelinde değiştirilmiş):": "El tipo de región difiere entre el caso y el modelo CAD (el tipo se cambió en el panel Multirregión (CHT)):",
+  "Bölgeler (sıra önemli)": "Regiones (el orden importa)",
+  "Bölgeler birbirine değmiyor: aralarında arayüz oluşmaz, ısı geçişi hesaplanmaz. Gövdeleri temas edecek ya da iç içe olacak biçimde yerleştirin.": "Las regiones no se tocan entre sí: no se forma interfaz entre ellas y no se calcula la transferencia de calor. Coloque los cuerpos de modo que se toquen o queden uno dentro de otro.",
+  "Bölgelere ayır (çok bölgeli model)": "Dividir en regiones (modelo multirregión)",
+  "Bölgelere ayır (çıkarılan gövdeyi koru)…": "Dividir en regiones (conservar el cuerpo restado)…",
+  "Bölgelere ayırmak için en az iki gövde (ağaçta ya da 3B görünümde Ctrl+tık) ya da bir \"Çıkar\" düğümü seçin.": "Para dividir en regiones, seleccione al menos dos cuerpos (en el árbol o con Ctrl+clic en la vista 3D) o un nodo \"Resta\".",
+  "Bölgelere ayırmak için üst düzey gövdeleri seçin (bir işlemin içindeki gövdeyi önce \"Üst düzeye çıkar\").": "Para dividir en regiones, seleccione cuerpos de nivel superior (a un cuerpo que esté dentro de una operación aplíquele antes \"Promover a nivel superior\").",
+  "Bölgeye dönüştürülecek gövde…": "Cuerpo que se convertirá en región…",
+  "Bölme düğümü tek bir katı değildir; bu işleme giremez. Gövdelerini kullanmak için önce satır menüsünden \"Bölmeyi çöz\"ü seçin.": "Un nodo de partición no es un único sólido y no puede usarse en esta operación. Para usar sus cuerpos, elija antes \"Resolver partición\" en el menú de la fila.",
+  "Bölme düğümü tek bölge veriyor (bir gövde boş kaldı ya da bölmede tek gövde var): çok bölgeli dışa aktarım yapılamaz. Bölmeyi seçip Özellikler → \"Mesh bölgeleri\" listesinde sırayı düzeltin (içteki gövde altta olmalı). Aşağıdaki düğme tek parça STL yazar.": "El nodo de partición produce una sola región (un cuerpo quedó vacío o la partición tiene un solo cuerpo): la exportación multirregión no es posible. Seleccione la partición y corrija el orden en la lista Propiedades → \"Regiones de malla\" (el cuerpo interior debe estar abajo). El botón de abajo escribe un STL de una sola pieza.",
+  "Bölme düğümü çoğaltılamaz: bölgeler tek bir bölmede toplanmalıdır. İçindeki gövdeyi çoğaltıp bölmeye \"Gövde ekle\" ile ekleyin.": "Un nodo de partición no se puede duplicar: las regiones deben reunirse en una sola partición. Duplique el cuerpo que contiene y añádalo a la partición con \"Añadir cuerpo\".",
+  "Bölmeyi çöz": "Resolver partición",
+  "Bölmeyi çöz (gövdeleri ayır)": "Resolver partición (separar cuerpos)",
+  "CAD modelindeki türü yaz": "Escribir el tipo del modelo CAD",
+  "Dönüştür ve dışa aktar": "Convertir y exportar",
+  "Dönüştürme şunları yapar:": "La conversión hace lo siguiente:",
+  "Dışa aktarım: aşağıdaki \"Dışa aktar\" bölümünde \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve her bölgenin iç noktasını vakaya yazar.": "Exportación: en la sección \"Exportar\" de abajo, \"Exportar como multirregión\" escribe en el caso la superficie, la lista de regiones y el punto interior de cada región.",
+  "En dar yer": "Punto más estrecho",
+  "Gövde ekle": "Añadir cuerpo",
+  "Gövde katı olarak da çözülecekse (ör. boru cidarı ve içindeki akışkan: eşlenik ısı transferi) bunun yerine gövdeleri seçip \"Bölgelere ayır…\" kullanın.": "Si el cuerpo también va a resolverse como sólido (p. ej., una pared de tubería y el fluido de su interior: transferencia de calor conjugada), seleccione los cuerpos y use \"Dividir en regiones…\" en su lugar.",
+  "Gövdeler ayrı mesh bölgeleri (akışkan / katı) olacaksa birleştirmek ya da çıkarmak yerine bölgelere ayırın: hiçbir gövde silinmez, ortak yüzeyler arayüz olur.": "Si los cuerpos van a ser regiones de malla separadas (fluido / sólido), divídalos en regiones en lugar de unirlos o restarlos: no se elimina ningún cuerpo y las superficies compartidas pasan a ser interfaces.",
+  "Gövdeler ayrı mesh bölgeleri olacaksa (ör. akışkan + katı: eşlenik ısı transferi) birleştirmek yerine bölgelere ayırın: ortak yüzeyler arayüz olur, bölge noktaları kendiliğinden hesaplanır.": "Si los cuerpos van a ser regiones de malla separadas (p. ej., fluido + sólido: transferencia de calor conjugada), divídalos en regiones en lugar de unirlos: las superficies compartidas pasan a ser interfaces y los puntos de región se calculan automáticamente.",
+  "Gövdeler oyulmamış özgün hâlleriyle üst düzeye döner": "Los cuerpos vuelven al nivel superior en su forma original, sin recortar",
+  "Hacim": "Volumen",
+  "Hedef gövde oyulmuş hâliyle kalır, çıkarılan gövdeler de ayrı bölge olur; ortak yüzeyleri bölge arayüzüdür": "El cuerpo de destino se mantiene en su forma recortada y los cuerpos restados pasan a ser regiones separadas; sus superficies compartidas son interfaces de región",
+  "Hepsini göster": "Mostrar todo",
+  "Hiçbir bölge akışkan değil: yalnızca katılarda ısı iletimi çözülür. İçinden akış geçen gövdenin türünü \"akışkan\" yapın.": "Ninguna región es de fluido: solo se resuelve la conducción de calor en los sólidos. Establezca en \"fluido\" el tipo del cuerpo por el que pasa el flujo.",
+  "Hiçbir bölgeye değmiyor": "No toca ninguna región",
+  "Kaynak gövdeyi seç (boyutlarını düzenlemek için)": "Seleccionar el cuerpo de origen (para editar sus dimensiones)",
+  "Kesişen hacim listede ALTTA olan gövdeye verilir (alttaki bütün kalır, üsttekiler oyulur). Ad, OpenFOAM bölge klasörünün adıdır.": "El volumen de intersección se asigna al cuerpo que está MÁS ABAJO en la lista (el de abajo queda entero, los de arriba se recortan). El nombre es el de la carpeta de región de OpenFOAM.",
+  "Kesişen hacim listede ALTTA olan gövdeye verilir: en alttaki gövde bütün kalır, üsttekiler ondan oyulur.": "El volumen de intersección se asigna al cuerpo que está MÁS ABAJO en la lista: el cuerpo inferior queda entero y los de arriba se recortan con él.",
+  "Malzeme, başlangıç sıcaklığı ve ısı kaynağı bölge bölge buradan seçilir": "El material, la temperatura inicial y la fuente de calor se seleccionan aquí región por región",
+  "Mesh bölgeleri (sıra önemli)": "Regiones de malla (el orden importa)",
+  "Modelde zaten bölme düğümleri var: bölgeler tek bir bölmede toplanmalıdır. Gövdeleri mevcut bölmeye ekleyin (bölme → Özellikler → \"Gövde ekle\") ya da öbür bölmeleri gizleyin.": "El modelo ya tiene nodos de partición: las regiones deben reunirse en una sola partición. Añada los cuerpos a la partición existente (partición → Propiedades → \"Añadir cuerpo\") u oculte las demás particiones.",
+  "Seçilen üst düzey gövde listenin sonuna eklenir (bütün kalır, diğerleri ondan oyulur)": "El cuerpo de nivel superior seleccionado se añade al final de la lista (queda entero; los demás se recortan con él)",
+  "Seçili gövdeler birbirini kesmeyen ayrı bölgelere ayrılır. Her bölge kendi mesh bölgesi (akışkan ya da katı) olur;": "Los cuerpos seleccionados se dividen en regiones separadas que no se intersecan. Cada región pasa a ser su propia región de malla (de fluido o de sólido);",
+  "Seçili gövdeleri birbirini kesmeyen ayrı bölgelere ayırır (çok bölgeli / eşlenik ısı transferi modeli): her gövde akışkan ya da katı bir mesh bölgesi olur, ortak yüzeyler arayüze dönüşür. Bir \"Çıkar\" düğümü seçiliyse çıkarılan gövde de korunur.": "Divide los cuerpos seleccionados en regiones separadas que no se intersecan (modelo multirregión / de transferencia de calor conjugada): cada cuerpo pasa a ser una región de malla de fluido o de sólido, y las superficies compartidas se convierten en interfaces. Si hay seleccionado un nodo \"Resta\", el cuerpo restado también se conserva.",
+  "Tek bir STL yazılır: her yama ayrı solid, bölgeler arası her arayüz yalnızca bir kez. Bölge adları, türleri ve her bölgenin iç noktası vakaya kaydedilir; snappyHexMesh hacmi bu noktalarla bölgelere ayırır.": "Se escribe un único STL: cada patch es un solid independiente y cada interfaz entre regiones aparece una sola vez. Los nombres y tipos de región y el punto interior de cada región se guardan en el caso; snappyHexMesh divide el volumen en regiones con estos puntos.",
+  "Tek bölgeli sınır koşulu / alan dosyaları (0/U, 0/p …) ve tek bölgeli malzeme sözlükleri kaldırılır: sınır koşulları mesh bölgelere ayrıldıktan sonra bölge bölge kurulur.": "Se eliminan los archivos de condiciones de contorno / campos de una sola región (0/U, 0/p …) y los diccionarios de material de una sola región: las condiciones de contorno se configuran región por región una vez dividida la malla en regiones.",
+  "Vakadaki mesh önceki modele ait: mesh'i yeniden oluşturun.": "La malla del caso pertenece al modelo anterior: vuelva a generar la malla.",
+  "Vakadaki türü koru": "Mantener el tipo del caso",
+  "Vakayı çok bölgeli vakaya dönüştür": "Convertir el caso en un caso multirregión",
+  "Yine de dışa aktar": "Exportar de todos modos",
+  "Yukarı (bu gövde alttakiler tarafından oyulur)": "Arriba (este cuerpo es recortado por los de abajo)",
+  "Yukarı (önceliği düşür: bu gövde alttakiler tarafından oyulur)": "Arriba (bajar prioridad: este cuerpo es recortado por los de abajo)",
+  "Yüzey adları değişti: mevcut snappyHexMeshDict eski adlarla yazılmış. Mesh panelinde \"Sihirbazla yeniden oluştur\" ile yenileyin.": "Los nombres de superficie han cambiado: el snappyHexMeshDict existente se escribió con los nombres antiguos. Actualícelo con \"Volver a crear con el asistente\" en el panel Malla.",
+  "Yüzeyi constant/triSurface içine yazar, bölge listesini ve bölge noktalarını vakaya kaydeder": "Escribe la superficie en constant/triSurface y guarda en el caso la lista de regiones y los puntos de región",
+  "boş": "vacío",
+  "boş: bu gövde tümüyle alttaki gövdelerin içinde kalıyor": "vacío: este cuerpo queda totalmente dentro de los cuerpos situados debajo",
+  "bölge arayüzü": "interfaz de región",
+  "bölgelerin ortak yüzeyleri ısı geçişinin hesaplandığı arayüzlere dönüşür.": "las superficies compartidas de las regiones se convierten en interfaces donde se calcula la transferencia de calor.",
+  "bütün bölgeler kapalı ✓": "todas las regiones cerradas ✓",
+  "chtMultiRegionFoam (zamana bağlı)": "chtMultiRegionFoam (transitorio)",
+  "chtMultiRegionSimpleFoam (kararlı hâl)": "chtMultiRegionSimpleFoam (estacionario)",
+  "hesaplanıyor…": "calculando…",
+  "hiçbir bölgeye değmiyor": "no toca ninguna región",
+  "system/topoSetDict içindeki hücre bölgesi (cellZone) tanımları kaldırıldı: bölgeler artık CAD modelinden geliyor (dosyanın eski hali Dosyalar panelindeki geçmişte durur).": "Se eliminaron las definiciones de zonas de celdas (cellZone) de system/topoSetDict: las regiones proceden ahora del modelo CAD (la versión anterior del archivo se conserva en el historial del panel Archivos).",
+  "türbülanslı (k-ω SST)": "turbulento (k-ω SST)",
+  "Çok bölgeli model (ör. boru cidarı + içindeki akışkan): gövdeleri seçip \"Bölgelere ayır…\"a basın. Gövdeler birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdeye verilir. Her bölgenin türünü (akışkan / katı) seçin, sonra Dışa aktar bölümündeki \"Çok bölgeli olarak dışa aktar\" ile yüzeyi, bölge listesini ve bölge noktalarını tek adımda vakaya yazın.": "Modelo multirregión (p. ej., una pared de tubería + el fluido de su interior): seleccione los cuerpos y pulse \"Dividir en regiones…\". Los cuerpos se dividen en regiones que no se intersecan; el volumen de intersección se asigna al cuerpo que está más abajo en la lista. Elija el tipo de cada región (fluido / sólido) y después, con \"Exportar como multirregión\" en la sección Exportar, escriba en el caso la superficie, la lista de regiones y los puntos de región en un solo paso.",
+  "Çok bölgeli olarak dışa aktar": "Exportar como multirregión",
+  "Çözücü çok bölgeli çözücü olur; her bölge için ayrı sözlükler (malzeme, şemalar, çözücü ayarları) yazılır.": "El solver pasa a ser un solver multirregión; se escriben diccionarios independientes (material, esquemas, ajustes del solver) para cada región.",
+  "Çıkar işlemi tek bir katı bırakır: çıkarılan (araç) gövde modelden silinir. Araç gövde de ayrı bir bölge olarak kalsın istiyorsanız": "La Resta deja un único sólido: el cuerpo restado (herramienta) se elimina del modelo. Si quiere que el cuerpo herramienta permanezca también como región separada",
+  "Çıkarma işlemine çevir": "Convertir en operación de resta",
+  "Çıkarma işlemine çevir (tek katı)": "Convertir en operación de resta (un único sólido)",
+  "Çıkarılan gövde de ayrı bir mesh bölgesi olacaksa (ör. borunun içindeki akışkan: eşlenik ısı transferi) çıkarma işlemini bölgelere ayırın.": "Si el cuerpo restado también va a ser una región de malla separada (p. ej., el fluido del interior de una tubería: transferencia de calor conjugada), divida la operación de resta en regiones.",
+  "Öncesinde vakanın anlık görüntüsü alınır; \"Anlık Görüntüler\" bölümünden geri dönebilirsiniz. Mesh ve geometri dosyalarına dokunulmaz.": "Antes se toma una instantánea del caso; puede revertir desde la sección \"Instantáneas\". Los archivos de malla y de geometría no se tocan.",
+  "Örnek: boru cidarı (üstte, katı) ve içinden geçen akış hacmi (altta, akışkan). Yalnızca birbirine değen gövdeler (ör. kart üstünde çip) olduğu gibi kalır.": "Ejemplo: una pared de tubería (arriba, sólido) y el volumen de flujo que la atraviesa (abajo, fluido). Los cuerpos que solo se tocan entre sí (p. ej., un chip sobre una placa) se quedan como están.",
+  "İlk gövde hedef, diğerleri araç olur: tek katı kalır": "El primer cuerpo pasa a ser el objetivo y los demás, herramientas: queda un único sólido",
+  "Hızlı kurulum: dikdörtgen bir kanal (x yönünde giriş/çıkış) ve içinde kutu biçimli katı bölgeler. Karmaşık geometride bunu kapatın: CAD panelinde gövdeleri \"Bölgelere ayır…\" ile ayırıp \"Çok bölgeli olarak dışa aktar\" deyin (bölge noktaları kendiliğinden hesaplanır) ya da hazır STL + snappyHexMesh ile her bölgeye \"Çok Bölge (CHT)\" panelinden bir nokta verin.": "Configuración rápida: un canal rectangular (entrada/salida en la dirección x) con regiones sólidas en forma de caja en su interior. Para geometrías complejas, desactívela: en el panel CAD divida los cuerpos con \"Dividir en regiones…\" y elija \"Exportar como multirregión\" (los puntos de región se calculan automáticamente), o bien use un STL ya preparado + snappyHexMesh y asigne a cada región un punto desde el panel \"Multirregión (CHT)\".",
+  "Bu dosya CAD panelinden çok bölgeli olarak yazıldı; bölge noktaları ve kalınlıklar modelle birlikte vakada kayıtlıdır. Ölçek, konum ya da birim değişecekse dosyayı burada dönüştürmeyin: CAD panelinde düzeltip (\"Model birimi\", gövde konumları) yeniden dışa aktarın.": "Este archivo se escribió desde el panel CAD como multirregión; los puntos de región y los espesores están guardados en el caso junto con el modelo. Si hay que cambiar la escala, la posición o la unidad, no transforme el archivo aquí: corríjalo en el panel CAD (\"Unidad del modelo\", posiciones de los cuerpos) y vuelva a exportar.",
+  "CAD paneli": "Panel CAD",
+  "Çok bölgeli CAD yüzeyi: bölge arayüzlerinin kenarlarında üç yüz birleşir (beklenen); açık kenar yok": "Superficie CAD multirregión: en las aristas de las interfaces de región se unen tres caras (esperado); sin aristas abiertas",
+  "çok bölgeli, kapalı": "multirregión, cerrado",
+  ". Sıradaki adım: Çok Bölge (CHT) panelinde malzeme ve ısı kaynağı, sonra sınır koşulları.": ". Siguiente paso: material y fuente de calor en el panel Multirregión (CHT), después las condiciones de contorno.",
+  "Arayüz yok (bölgeler birbirine değmiyor).": "Sin interfaces (las regiones no se tocan entre sí).",
+  "Arka plan hücre boyutu (m)": "Tamaño de celda de fondo (m)",
+  "Arka plan kutusunu modele göre yeniden oluştur": "Volver a crear la caja de fondo a partir del modelo",
+  "Açıkken blockMeshDict modelin sınır kutusuna %2 payla yeniden yazılır (eski hali geçmişe yedeklenir). Kapalıyken mevcut blockMeshDict kullanılır.": "Si está activado, blockMeshDict se reescribe según la caja envolvente del modelo con un margen del 2 % (la versión anterior se guarda en el historial). Si está desactivado, se usa el blockMeshDict existente.",
+  "Boş bırakılırsa modelin en uzun kenarının 1/20'si alınır. Bütün model bu boyuttaki küp hücrelerle başlar, yüzeylerde seviye kadar ikiye bölünür.": "Si se deja vacío, se toma 1/20 del lado más largo del modelo. Todo el modelo parte de celdas cúbicas de este tamaño, que en las superficies se dividen en dos una vez por nivel.",
+  "Bu sözlük çok bölgeli mesh üretir.": "Este diccionario genera una malla multirregión.",
+  "Bu vaka çok bölgeli ama snappyHexMeshDict içinde bölge noktaları (locationsInMesh) yok: mesh tek bölge olarak çıkar.": "Este caso es multirregión, pero snappyHexMeshDict no tiene puntos de región (locationsInMesh): la malla resulta de una sola región.",
+  "Bu vaka çok bölgeli.": "Este caso es multirregión.",
+  "Bölge noktaları (locationsInMesh)": "Puntos de región (locationsInMesh)",
+  "Bütün yüzeylere aynı seviye uygulanır (bölge arayüzleri dahil). Boş bırakılırsa en ince bölgeye en az 4 hücre sığdıran en küçük seviye seçilir.": "Se aplica el mismo nivel a todas las superficies (incluidas las interfaces de región). Si se deja vacío, se elige el nivel más bajo con el que caben al menos 4 celdas en la región más delgada.",
+  "Mesh bölgeleri:": "Regiones de malla:",
+  "Mesh hazır ve bölgelere ayrıldı. Sıradaki adım: Çok Bölge (CHT) paneli (malzeme, ısı kaynağı), sonra sınır koşulları.": "Malla lista y dividida en regiones. Siguiente paso: el panel Multirregión (CHT) (material, fuente de calor), después las condiciones de contorno.",
+  "Mesh hazır ve bölgelere ayrıldı:": "Malla lista y dividida en regiones:",
+  "Mesh'ten sonra bölgelere ayır": "Dividir en regiones después del mallado",
+  "Mevcut blockMeshDict kutusu modeli içine almıyor: kutuyu büyütün ya da arka plan kutusunu yeniden oluşturmayı açın.": "La caja del blockMeshDict existente no contiene el modelo: amplíe la caja o active la opción de volver a crear la caja de fondo.",
+  "Mevcut blockMeshDict tek kutu olarak okunamadı (değişkenli ya da çok bloklu): arka plan kutusu modele göre yeniden yazılacak (eski hali geçmişe yedeklenir).": "El blockMeshDict existente no se pudo leer como una sola caja (usa variables o varios bloques): la caja de fondo se reescribirá a partir del modelo (la versión anterior se guarda en el historial).",
+  "Noktalar sözlükte elle yazılmıştır; \"Dosyalar\" panelinden düzenlenir.": "Los puntos se escribieron a mano en el diccionario; se editan desde el panel \"Archivos\".",
+  "Noktalar sözlükte yazılıdır (system/snappyHexMeshDict). Çok Bölge (CHT) panelinde bir bölgeye nokta kaydederseniz o bölgenin satırı güncellenir.": "Los puntos están escritos en el diccionario (system/snappyHexMeshDict). Si guarda un punto para una región en el panel Multirregión (CHT), se actualiza la línea de esa región.",
+  "Sihirbazla yeniden oluştur": "Volver a crear con el asistente",
+  "Sözlükteki locationsInMesh listesi boş ya da okunamadı.": "La lista locationsInMesh del diccionario está vacía o no se pudo leer.",
+  "Sınır tabakası bu sihirbazda eklenmez; gerekirse sözlük oluşturulduktan sonra snappyHexMesh sekmesindeki \"Sınır tabakaları\" bölümünden açabilirsiniz.": "Las capas límite no se añaden en este asistente; si hacen falta, puede activarlas en la sección \"Capas límite\" de la pestaña snappyHexMesh una vez creado el diccionario.",
+  "Sınırda: yaklaşık 4 hücre önerilir (seviyeyi bir artırın ya da arka plan hücresini küçültün).": "En el límite: se recomiendan unas 4 celdas (suba el nivel en uno o reduzca la celda de fondo).",
+  "Yetersiz: 2 hücrenin altında bölgeler birbirine karışır, bölge yamaları kaybolur. Seviyeyi artırın ya da arka plan hücresini küçültün.": "Insuficiente: con menos de 2 celdas las regiones se mezclan entre sí y los patches de región se pierden. Suba el nivel o reduzca la celda de fondo.",
+  "Yine de oluştur": "Generar de todos modos",
+  "Yüzey ve kenar seviyesi": "Nivel de superficie y de arista",
+  "snappyHexMesh mesh + bölgelere ayırma": "Malla snappyHexMesh + división en regiones",
+  "splitMeshRegions, bölge alanları ve arayüz koşulları, bölge denetimi": "splitMeshRegions, campos de región y condiciones de interfaz, comprobación de regiones",
+  "yok (tümüyle başka bölgelerin içinde)": "ninguno (totalmente dentro de otras regiones)",
+  "Çok bölgeli model sihirbazı (snappyHexMeshDict)": "Asistente de modelo multirregión (snappyHexMeshDict)",
+  "Çözünürlüğü sihirbazla yeniden ayarla": "Reajustar la resolución con el asistente",
+  "(2) snappyHexMesh ile her bölgeye aşağıdaki \"Snappy bölge noktaları\"ndan bir nokta vermek, (3) zone'lu bir mesh içe aktarmak (Fluent, STAR…),": "(2) asignar a cada región un punto de \"Puntos de región de Snappy\" más abajo con snappyHexMesh, (3) importar una malla con zonas (Fluent, STAR…),",
+  "(4) CAD panelinde gövdeleri \"Bölgelere ayır…\" ile bölgelere ayırıp \"Çok bölgeli olarak dışa aktar\" demek (noktalar kendiliğinden hesaplanır).": "(4) dividir los cuerpos en regiones con \"Dividir en regiones…\" en el panel CAD y elegir \"Exportar como multirregión\" (los puntos se calculan automáticamente).",
+  "Bu vaka tek bölgeli. Katı–akışkan ısı transferi için iki yol var: CAD panelinde gövdeleri \"Bölgelere ayır…\" ile bölgelere ayırıp \"Çok bölgeli olarak dışa aktar\" derseniz bu vaka çok bölgeli vakaya dönüştürülür; ya da Vaka → Yeni vaka → chtMultiRegionSimpleFoam / chtMultiRegionFoam şablonuyla bölgeli bir vaka oluşturabilirsiniz.": "Este caso es de una sola región. Hay dos formas de configurar la transferencia de calor sólido–fluido: si divide los cuerpos en regiones con \"Dividir en regiones…\" en el panel CAD y elige \"Exportar como multirregión\", este caso se convierte en un caso multirregión; o bien puede crear un caso multirregión mediante Caso → Nuevo caso → plantilla chtMultiRegionSimpleFoam / chtMultiRegionFoam.",
+  "Çok bölgeli mesh sihirbazı": "Asistente de malla multirregión",
+  "bölge denetimi": "comprobación de regiones",
+  "Bu seçenek dikdörtgen bir kanal ve içinde kutu biçimli katı bloklar için blockMesh + topoSet sözlüklerini hazırlar. Başka geometrilerde kapatın: bölgeleri CAD panelinde çizip \"Bölgelere ayır…\" ve \"Çok bölgeli olarak dışa aktar\" ile vakaya yazın (bölge noktaları kendiliğinden hesaplanır) ya da kendi STL dosyanızla her bölgeye Çok Bölge panelinden bir nokta verin.": "Esta opción prepara diccionarios blockMesh + topoSet para un canal rectangular con bloques sólidos en forma de caja en su interior. Desactívela para otras geometrías: dibuje las regiones en el panel CAD y escríbalas en el caso con \"Dividir en regiones…\" y \"Exportar como multirregión\" (los puntos de región se calculan automáticamente), o bien use su propio archivo STL y asigne a cada región un punto desde el panel Multirregión.",
+  "Bölgelere ayır…": "Dividir en regiones…",
+  "Görünür gövdeler kapalı, çok yamalı (her yama adı ayrı solid) bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve yamaları gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin. Model bölgelere ayrılmışsa düğmenin adı \"Çok bölgeli olarak dışa aktar\" olur.": "Los cuerpos visibles se escriben en constant/triSurface como un STL cerrado y con varios patches (cada nombre de patch es un solid independiente); el panel muestra el cierre, el volumen y los patches. Luego pase al paso de malla con el botón \"Asistente de snappyHexMesh\". Si el modelo está dividido en regiones, el botón se llama \"Exportar como multirregión\".",
+  "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.": "Si el sólido y el fluido van a resolverse juntos (p. ej., una pared de tubería y el fluido de su interior), use \"Dividir en regiones…\" en lugar de \"− Resta\": los cuerpos no se eliminan, se dividen en regiones que no se intersecan; el volumen de intersección se queda en el cuerpo que está más abajo en la lista.\nSi ya ha hecho la resta, seleccione el nodo de la operación: \"Dividir en regiones…\" en la sección Propiedades recupera el cuerpo restado como región separada. Después, \"Exportar como multirregión\" escribe en el caso la superficie, la lista de regiones y los puntos de región.",
+  "Çok bölgeli model (katı + akışkan)": "Modelo multirregión (sólido + fluido)",
   "'i katmanlandı": "%",
   "'ini dolduruyor: locationInMesh gövdenin İÇİNDE kalmış, arka plan yamaları (giriş/çıkış/yanlar) silinmiş. locationInMesh gövdenin DIŞINDA, kutunun içinde olmalı.": "% de la caja de fondo: locationInMesh quedó DENTRO del cuerpo, se eliminaron los patches de fondo (entrada/salida/laterales). locationInMesh debe estar FUERA del cuerpo, dentro de la caja.",
   "). Çözücü bu hücrelerde sorun çıkarabilir.": "). El solver puede tener problemas en estas celdas.",
@@ -5375,7 +5553,9 @@
   "Daire (C)": "Círculo (C)",
   "izleniyor": "monitorizando",
   "toplam": "total",
-  "viskoz": "viscosa"
+  "viskoz": "viscosa",
+  "Ad": "Nombre",
+  "Yüz alanı": "Área"
  },
  "patterns": [
   [
@@ -5427,12 +5607,24 @@
    "La lista de {0} contiene {1} valores, pero la malla espera {2} elementos. El archivo del campo se escribió para otra malla (antigua): quedaron campos de resultados/información antiguos tras regenerar la malla. Este archivo es un campo de información escrito por snappyHexMesh; se puede eliminar sin riesgo."
   ],
   [
+   "Birden çok bölme düğümü görünür ({0}): bölgeler yalnızca kendi bölmesinin içinde birbirinden ayrılır, farklı bölmelerin bölgeleri üst üste binebilir. Bütün gövdeleri tek bölmede toplayın (bölme → Özellikler → \"Gövde ekle\") ya da diğer bölmeyi gizleyin.",
+   "Hay más de un nodo de partición visible ({0}): las regiones solo se separan entre sí dentro de su propia partición, y las regiones de particiones distintas pueden solaparse. Reúna todos los cuerpos en una sola partición (partición → Propiedades → \"Añadir cuerpo\") u oculte la otra partición."
+  ],
+  [
+   "\"{0}\" bölgesi birbirine değmeyen {1} ayrı hacimden oluşuyor (listede altındaki gövde onu ikiye bölüyor). Bölge noktası bunlardan yalnızca birine konabilir; diğeri mesh'te kaybolur. Her hacmi ayrı bir gövde olarak modelleyin ya da bölen gövdeyi kısaltın.",
+   "La región \"{0}\" consta de {1} volúmenes separados que no se tocan entre sí (el cuerpo situado debajo de ella en la lista la divide en dos). El punto de región solo puede colocarse en uno de ellos; el otro se pierde en la malla. Modele cada volumen como un cuerpo independiente o acorte el cuerpo que la divide."
+  ],
+  [
    "{0} sıkıştırılabilir/ısı transferi çözücülerinde mutlak basınçtır (atmosfer ≈ 100000 Pa). '{1}' sınırında {2} {3} Pa verilmiş; termo paketi negatif/sıfır yoğunlukla ilk adımda çöker. Kinematik basınç (m²/s²) yalnızca sıkıştırılamaz çözücülerde kullanılır.",
    "{0} es presión absoluta en los solvers compresibles/de transferencia de calor (atmósfera ≈ 100000 Pa). En el contorno '{1}' se dio {2} {3} Pa; el paquete termo falla en el primer paso con densidad negativa/cero. La presión cinemática (m²/s²) se usa solo en solvers incompresibles."
   ],
   [
    "İstenen zamanda '{0}' alanı yok ya da yüklenmedi. postProcess fonksiyonları için alanlar '-fields ({1})' ile önceden yüklenmelidir; ayrıca seçilen zaman klasöründe dosyanın varlığını kontrol edin (paralel çözümde reconstructPar yapılmamış olabilir).",
    "En el tiempo solicitado, el campo '{0}' no existe o no se cargó. Para las funciones postProcess, los campos deben precargarse con '-fields ({1})'; compruebe también que el archivo existe en el directorio de tiempo seleccionado (puede que no se haya ejecutado reconstructPar en una resolución en paralelo)."
+  ],
+  [
+   "Mevcut blockMeshDict kutusu {0} – {1} modeli tümüyle içine almıyor (model: {2} – {3}). Dışarıda kalan kısım mesh'e girmez, oradaki yamalar (ör. inlet) kaybolur. Kutuyu büyütün ya da \"Arka plan kutusunu modele göre yeniden oluştur\" seçeneğini açın.",
+   "La caja del blockMeshDict existente {0} – {1} no contiene completamente el modelo (modelo: {2} – {3}). La parte que queda fuera no entra en la malla y los patches que haya allí (p. ej., inlet) se pierden. Amplíe la caja o active \"Volver a crear la caja de fondo a partir del modelo\"."
   ],
   [
    "Tüm açık sınırlarda hız belirlenmiş ama giren ve çıkan debi eşit değil ({0}). Sıkıştırılamaz akışta süreklilik sağlanamaz; basınç denklemi yakınsamaz. Bir sınırı basınç çıkışı yapın (p fixedValue, U zeroGradient/inletOutlet).",
@@ -5451,6 +5643,14 @@
    "Por debajo de ~20-50 mil celdas por procesador, el coste de comunicación supera al de cálculo; la ejecución en paralelo puede ser más lenta que la serie. Recomendado para esta malla: ≤ {0} procesadores. Si va a ejecutar en paralelo, reduzca numberOfSubdomains."
   ],
   [
+   "{0}snappyHexMesh her noktadan ulaşılabilen hücreleri o bölgenin hücre bölgesi (cellZone) yapar; bölgeler arasında kalan yüzeyler arayüze dönüşür. Her nokta kendi bölgesinin içinde, duvarlardan uzakta olmalıdır.",
+   "{0}snappyHexMesh convierte las celdas alcanzables desde cada punto en la zona de celdas (cellZone) de esa región; las superficies que quedan entre regiones se convierten en interfaces. Cada punto debe estar dentro de su propia región, lejos de las paredes."
+  ],
+  [
+   "constant/triSurface/{0} dışa aktarımdan sonra değişti (dönüştürme, geri alma ya da dosyanın değiştirilmesi). Bölge noktaları ve kalınlıklar önceki yüzeye ait: mesh'ten önce CAD panelinden yeniden dışa aktarın.",
+   "constant/triSurface/{0} cambió después de la exportación (transformación, deshacer o sustitución del archivo). Los puntos de región y los espesores pertenecen a la superficie anterior: vuelva a exportar desde el panel CAD antes de mallar."
+  ],
+  [
    "Çözücü '{0}' terimi için bir şema arıyor fakat system/fvSchemes → {1} içinde bulunamadı (ve 'default none' olduğu için varsayılan da yok). Bu, seçilen çözücü/türbülans modeli ile şemalar uyumsuz olduğunda olur.",
    "El solver busca un esquema para el término '{0}', pero system/fvSchemes → {1} no lo define (y no hay valor por defecto por 'default none'). Esto ocurre cuando el solver/modelo de turbulencia seleccionado y los esquemas son incompatibles."
   ],
@@ -5463,8 +5663,20 @@
    "En el contorno '{0}', U '{1}' y {2} '{3}': ambas son condiciones de gradiente. El flujo a través de este contorno no está definido; en una salida fije la presión (fixedValue), en una entrada especifique la velocidad. Para una pared, establezca el tipo de malla en 'wall' y U en noSlip."
   ],
   [
+   "{0} akışkan bölgesinde giriş / çıkış yaması yok: bütün dış yüzeyi duvar olur. Akış olacaksa CAD panelinde uç yüzleri inlet ve outlet olarak adlandırıp yeniden dışa aktarın (kapalı bir hacimse gerekmez).",
+   "La región de fluido {0} no tiene patch de entrada / salida: toda su superficie exterior pasa a ser pared. Si va a haber flujo, nombre las caras de los extremos como inlet y outlet en el panel CAD y vuelva a exportar (no es necesario si es un volumen cerrado)."
+  ],
+  [
    "{0}/{1} iç alanı nonuniform (liste) ve bazı sınır koşulları 'value $internalField;' kullanıyor. OpenFOAM v2606 bunu okurken 'compound has already been transferred' hatası verir (decomposePar/çözücü çöker).",
    "El campo interno de {0}/{1} es no uniforme (lista) y algunas condiciones de contorno usan 'value $internalField;'. OpenFOAM v2606 produce un error 'compound has already been transferred' al leerlo (decomposePar/solver falla)."
+  ],
+  [
+   "{0} bölge oluşturuldu: {1}. Önce akışkanın giriş / çıkış yüzlerine Sınırlar bölümünde \"Yüz seçerek adlandır\" ile inlet ve outlet adını verin; sonra Dışa aktar bölümünde \"Çok bölgeli olarak dışa aktar\".",
+   "{0} regiones creadas: {1}. Primero nombre las caras de entrada / salida del fluido como inlet y outlet con \"Nombrar seleccionando caras\" en la sección Contornos; después use \"Exportar como multirregión\" en la sección Exportar."
+  ],
+  [
+   "{0} akışkan bölgesinde giriş / çıkış yüzü adlandırılmamış: bölgenin bütün dış yüzleri tek bir duvar yaması olur ve akış tanımlanamaz (kapalı bir hacimse sorun değildir). Yine de dışa aktarılsın mı?",
+   "No se ha nombrado ninguna cara de entrada / salida en la región de fluido {0}: todas las caras exteriores de la región pasan a ser un único patch de pared y no se puede definir el flujo (no es un problema si es un volumen cerrado). ¿Exportar de todos modos?"
   ],
   [
    "empty yamalarında {0} yüz var; tek hücre kalınlığındaki 2B bir mesh'te bu sayı 2 × hücre sayısı = {1} olmalı. Mesh ilgili yönde birden fazla hücre içeriyor olabilir ya da empty yanlış yamaya atanmış.",
@@ -5475,6 +5687,18 @@
    "{0} y+ medio ≈ {1}. '{2}' supone la región logarítmica (y+ ≳ 30); con y+ < 11 el esfuerzo cortante en la pared se calcula incorrectamente. nutUSpaldingWallFunction es válida en todo el rango de y+; o bien aumente la primera celda."
   ],
   [
+   "constant/triSurface/{0} dışa aktarımdan sonra değişti (dönüştürme, geri alma ya da dosyanın değiştirilmesi): bölge noktaları ve kalınlıklar önceki yüzeye ait. CAD panelinden yeniden dışa aktarın.",
+   "constant/triSurface/{0} cambió después de la exportación (transformación, deshacer o sustitución del archivo): los puntos de región y los espesores pertenecen a la superficie anterior. Vuelva a exportar desde el panel CAD."
+  ],
+  [
+   "\"{0}\" akışkan bölgesinin giriş / çıkış yüzleri adlandırılmamış. Akış olacaksa Sınırlar bölümünde \"Yüz seçerek adlandır\" ile uç yüzlere inlet ve outlet adını verin (kapalı bir hacimse gerekmez).",
+   "Las caras de entrada / salida de la región de fluido \"{0}\" no están nombradas. Si va a haber flujo, use \"Nombrar seleccionando caras\" en la sección Contornos para nombrar las caras de los extremos como inlet y outlet (no es necesario si es un volumen cerrado)."
+  ],
+  [
+   "Genel mesh yok. Bölgeler CAD modelinden ({0}) geliyor: mesh'i Mesh panelinin snappyHexMesh sekmesindeki çok bölgeli sihirbazla oluşturun; mesh'ten sonra bölgelere ayırma kendiliğinden yapılır.",
+   "No hay malla global. Las regiones proceden del modelo CAD ({0}): genere la malla con el asistente multirregión de la pestaña snappyHexMesh del panel Malla; la división en regiones se hace automáticamente después del mallado."
+  ],
+  [
    "'{0}' sınırında U ({1}) ve {2} ({3}) birlikte belirlenmiş. Sıkıştırılamaz akışta bir sınırda ya hız ya basınç belirlenir; ikisi birden aşırı tanımlıdır ve süreklilik hatasına/ıraksamaya yol açabilir.",
    "En el contorno '{0}', se especifican tanto U ({1}) como {2} ({3}). En flujo incompresible se especifica la velocidad o la presión en un contorno; ambas a la vez está sobreespecificado y puede causar un error de continuidad/divergencia."
   ],
@@ -5483,8 +5707,16 @@
    "'{0}' solo puede usarse con matrices simétricas (ecuación de presión). Las ecuaciones de velocidad, turbulencia y energía producen matrices asimétricas; use PBiCGStab, smoothSolver o GAMG para ellas."
   ],
   [
+   "Bu noktalar CAD modelinden ({0}) kendiliğinden hesaplandı: her biri kendi bölgesinin en ferah yerindedir. Geometri değişirse elle düzeltmek yerine CAD panelinden yeniden dışa aktarın.",
+   "Estos puntos se calcularon automáticamente a partir del modelo CAD ({0}): cada uno está en la parte más holgada de su región. Si la geometría cambia, vuelva a exportar desde el panel CAD en lugar de corregirlos a mano."
+  ],
+  [
    "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış.",
    "La lista {0} contiene {1} valores, pero la malla espera {2} elementos. El archivo de campo se escribió para otra malla (antigua): quedaron campos de resultados/información antiguos tras regenerar la malla."
+  ],
+  [
+   "Bu ayarla en ince bölgeye ({0} m) yaklaşık {1} hücre sığıyor: 2 hücrenin altında bölgeler birbirine karışır ve mesh'ten sonraki bölge denetimi hata verir. Yine de oluşturulsun mu?",
+   "Con este ajuste caben unas {1} celdas en la región más delgada ({0} m): con menos de 2 celdas las regiones se mezclan entre sí y la comprobación de regiones posterior al mallado da error. ¿Generar de todos modos?"
   ],
   [
    "'{0}' alanında negatif değerler oluşuyor ve OpenFOAM bunları kırpıyor (bounding). Son: min {1}. Başlangıçta birkaç kez normaldir; sürekli oluyorsa türbülans çözümü sağlıksızdır.",
@@ -5503,12 +5735,24 @@
    "Se conservan las últimas {0} instantáneas automáticas; las manuales y las fijadas no se eliminan automáticamente. Para versiones de archivos individuales: Archivos → archivo → Historial de versiones."
   ],
   [
+   "{0} bölgesinin noktası blockMesh kutusunun [{1} – {2}] dışında: bu bölge mesh'te oluşmaz. Arka plan kutusunu modele göre yeniden oluşturun ya da modeli yeniden dışa aktarın.",
+   "El punto de la región {0} está fuera de la caja de blockMesh [{1} – {2}]: esta región no se formará en la malla. Vuelva a crear la caja de fondo a partir del modelo o exporte el modelo de nuevo."
+  ],
+  [
+   "{0} hazır; bölgeler ve bölge noktaları vakaya kaydedildi. Sıradaki adım mesh: sihirbaz bölgeleri tanır, mesh'ten sonra bölgelere ayırma adımlarını kendiliğinden ekler.",
+   "{0} listo; las regiones y los puntos de región se guardaron en el caso. El siguiente paso es la malla: el asistente reconoce las regiones y añade automáticamente los pasos de división en regiones después del mallado."
+  ],
+  [
    "controlDict 'libs' içindeki {0} hiçbir kütüphane dizininde yok ($FOAM_USER_LIBBIN, $FOAM_SITE_LIBBIN, $FOAM_LIBBIN). Yazım hatası ya da derlenmemiş bir proje olabilir.",
    "La entrada de 'libs' en controlDict: {0} no está en ningún directorio de bibliotecas ($FOAM_USER_LIBBIN, $FOAM_SITE_LIBBIN, $FOAM_LIBBIN). Puede ser un error tipográfico o un proyecto sin compilar."
   ],
   [
    "Tahmin: U = {0} m/s{1}, ν = {2} m²/s; gövdeler için düz levha, alanı boydan boya geçen duvarlar için kanal korelasyonu. Gerçek y+ çözümden sonra Kalite sekmesinde ölçülür.",
    "Estimación: U = {0} m/s{1}, ν = {2} m²/s; correlación de placa plana para cuerpos, correlación de canal para paredes que abarcan todo el dominio. El y+ real se mide en la pestaña Calidad tras resolver."
+  ],
+  [
+   "Bölme dışında kalan gövdeler çok bölgeli dışa aktarıma girmez: {0}. Bölge olacaklarsa bölmeyi seçip Özellikler → \"Gövde ekle\" ile ekleyin; gerekmiyorlarsa gizleyin.",
+   "Los cuerpos que quedan fuera de la partición no se incluyen en la exportación multirregión: {0}. Si deben ser regiones, seleccione la partición y añádalos con Propiedades → \"Añadir cuerpo\"; si no hacen falta, ocúltelos."
   ],
   [
    "Mesh'te '{0}' adlı bir yama var ama {1} dosyasının boundaryField bölümünde karşılığı yok. Mesh yeniden oluşturulduğunda (snappy/import) yama adları değişmiş olabilir.",
@@ -5535,8 +5779,16 @@
    "system/decomposeParDict numberOfSubdomains = {0}, pero se usó mpirun -np {1}. Ambos deben coincidir, y decomposePar debe volver a ejecutarse con este número."
   ],
   [
+   "CAD modeli yeniden dışa aktarıldı ve yüzey adları değişti ({0}). Bu snappyHexMeshDict eski adlarla yazılmış: yama adları ve bölge denetimi yanlış çıkar.",
+   "El modelo CAD se exportó de nuevo y los nombres de superficie cambiaron ({0}). Este snappyHexMeshDict se escribió con los nombres antiguos: los nombres de patch y la comprobación de regiones saldrán mal."
+  ],
+  [
    "Fark alanı yalnızca aynı mesh'i (aynı nokta ve hücreler) paylaşan vakalarda hesaplanır: {0}. Farklı mesh'ler için \"Çizgi boyunca\" sekmesini kullanın.",
    "El campo de diferencia solo se calcula para casos que comparten la misma malla (mismos puntos y celdas): {0}. Para mallas distintas, use la pestaña \"A lo largo de una línea\"."
+  ],
+  [
+   "{0} boş kaldı: tümüyle listede altındaki gövdenin içinde. Özellikler → \"Mesh bölgeleri\" listesinde sırayı değiştirin (içteki gövde altta olmalı).",
+   "{0} quedó vacío: está totalmente dentro del cuerpo situado debajo en la lista. Cambie el orden en la lista Propiedades → \"Regiones de malla\" (el cuerpo interior debe estar abajo)."
   ],
   [
    "İlk katman Δs'nin {0} katı: snappy için çok ince; katman kapsaması düşebilir. relativeSizes false + yüzey seviyesini 1 artırmak yardımcı olur.",
@@ -5559,8 +5811,16 @@
    "Patch '{0}' ({1}): el tipo '{2}' no se reconoce para este solver/campo. Puede ser un error tipográfico, o este tipo no puede usarse a menos que se cargue la biblioteca correspondiente.{3}"
   ],
   [
+   "{0} dosya constant/triSurface içinde hazır. Aynı klasördeki eski birleşik STL de mesh'e girer: gerekmiyorsa Geometri panelinden silin.",
+   "{0} archivos listos en constant/triSurface. El antiguo STL fusionado de la misma carpeta también entra en la malla: elimínelo desde el panel Geometría si no hace falta."
+  ],
+  [
    "{0} adım çözülecek ama sonuçlar her {1} adımda bir yazılıyor; son {2} adımın sonucu kaydedilmez (çözüm biter ama son durum diske yazılmaz).",
    "Se resolverán {0} pasos, pero los resultados se escriben cada {1} pasos; el resultado de los últimos {2} pasos no se guarda (la solución termina pero el estado final no se escribe en disco)."
+  ],
+  [
+   "Kapalı olmayan bölge var ({0}): çok ince / teğet kesişimler olabilir. Gövdeleri biraz kaydırın ya da segment sayılarını eşitleyin.",
+   "Hay una región que no está cerrada ({0}): puede haber intersecciones muy delgadas / tangentes. Desplace un poco los cuerpos o iguale los números de segmentos."
   ],
   [
    "[myFoam] y+ tahmini — U = {0} m/s{1}, ν = {2} m²/s, duvar başına düz levha (gövde) / kanal (alanı boydan boya geçen duvar) korelasyonu",
@@ -5585,6 +5845,10 @@
   [
    "'{0}' bir duvar ama U={1} yüzeyin normaline {2}° açıda; duvardan kütle girer/çıkar. Hareketli duvar için hız yüzeye teğet olmalı.",
    "'{0}' es una pared, pero U={1} forma {2}° con la normal a la superficie; entra/sale masa a través de la pared. Para una pared móvil la velocidad debe ser tangente a la superficie."
+  ],
+  [
+   "Bu vaka şu an tek bölgeli ({0}). Bölgeli geometri ancak çok bölgeli (eşlenik ısı transferi, CHT) bir vakada kullanılabilir.",
+   "Este caso es actualmente de una sola región ({0}). La geometría con regiones solo puede usarse en un caso multirregión (transferencia de calor conjugada, CHT)."
   ],
   [
    "$FOAM_SRC içinde {0} türetilmiş koşul. Sınıf adları ve TypeName yeni ada çevrilir, Make/options modülüne göre hazırlanır.",
@@ -5627,6 +5891,10 @@
    "processor* tiene t={0} (último tiempo reconstruido: {1}): se omite la redescomposición, se reanudará donde se quedó"
   ],
   [
+   "Vakanın bölge listesinde olmayan noktalar: {0} (mesh'te hücre bölgesi olur, ama çözücü bölgesi olarak tanımlı değil).",
+   "Puntos que no están en la lista de regiones del caso: {0} (pasan a ser zonas de celdas en la malla, pero no están definidos como regiones del solver)."
+  ],
+  [
    "Bölge: {0} ({1}) — değerler {2}/{3}/ içindeki alanlara yazılır. Diğer bölgeler için üst çubuktaki \"Bölge\" seçimini değiştirin.",
    "Región: {0} ({1}) — los valores se escriben en los campos de {2}/{3}/. Para ver otras regiones, cambie la selección \"Región\" de la barra superior."
   ],
@@ -5643,12 +5911,20 @@
    "U = {0}, pero la normal exterior del patch '{1}' ≈ ({2}). El flujo sale por este contorno en lugar de entrar. Compruebe el signo del vector de velocidad."
   ],
   [
+   "Sözlükteki nokta vakada kayıtlı noktadan farklı: {0} (sözlük elle düzenlenmiş; mesh sözlükteki noktayı kullanır).",
+   "El punto del diccionario difiere del punto guardado en el caso: {0} (el diccionario se editó a mano; la malla usa el punto del diccionario)."
+  ],
+  [
    "Son katman çekirdek hücreden {0}× ince: ani geçiş. Katman sayısını/r'yi artırın ya da yüzey seviyesini yükseltin.",
    "La última capa es {0}× más delgada que la celda del núcleo: transición brusca. Aumente el número de capas/r o suba el nivel de superficie."
   ],
   [
    "Seçilen aralıkta baskın frekansın yalnızca {0} periyodu var; daha uzun bir sinyal frekans çözünürlüğünü artırır.",
    "La frecuencia dominante tiene solo {0} periodos en el rango seleccionado; una señal más larga aumenta la resolución en frecuencia."
+  ],
+  [
+   "Vakada tek bölgeli çözüm sonuçları var ({0}{1}). Dönüştürürken bu zaman dizinleri ve processor* klasörleri silinir.",
+   "El caso contiene resultados de solución de una sola región ({0}{1}). Durante la conversión se eliminan estos directorios de tiempo y las carpetas processor*."
   ],
   [
    "Kütüphane yalnızca {0} kullanıcı dizininde var; {1} ile çalışmaz (ABI farklı). Kaynağı bu sürümle yeniden derleyin.",
@@ -5665,6 +5941,14 @@
   [
    "Tahmin maxGlobalCells ({0}) değerini aşıyor: inceltme yarıda kesilir. Seviyeyi düşürün ya da sınırı yükseltin.",
    "La estimación supera maxGlobalCells ({0}): el refinamiento se interrumpirá. Reduzca el nivel o aumente el límite."
+  ],
+  [
+   "{0} kapalı değil ({1} açık kenar): bölgeler birbirine sızar. CAD panelinde modeli düzeltip yeniden dışa aktarın.",
+   "{0} no está cerrada ({1} aristas abiertas): las regiones se filtran unas en otras. Corrija el modelo en el panel CAD y vuelva a exportar."
+  ],
+  [
+   "Geometri: {0}. Bölge noktaları CAD modelinden hesaplandı ve sözlüğe kendiliğinden yazılır (locationsInMesh).",
+   "Geometría: {0}. Los puntos de región se calcularon a partir del modelo CAD y se escriben automáticamente en el diccionario (locationsInMesh)."
   ],
   [
    "{0} dosyasının tüm boyutları ×{1} ile ölçeklensin mi? (öncesinde yedeklenir; \"Geri al (son yedek)\" ile dönülür)",
@@ -5687,6 +5971,10 @@
    "¿Eliminar permanentemente la instantánea \"{0}\"? No se puede deshacer; los archivos propios del caso no se modifican."
   ],
   [
+   "{0} ile {1} arasında arayüz oluşmadı: modelde bu iki bölge birbirine değiyor ama mesh'te ortak yüzleri yok.",
+   "No se formó ninguna interfaz entre {0} y {1}: estas dos regiones se tocan en el modelo, pero no comparten caras en la malla."
+  ],
+  [
    "Tarayıcının video kodlayıcısı {0} karenin yalnızca {1} tanesini kaydetti; yeniden deneyin ya da GIF seçin.",
    "El codificador de vídeo del navegador solo grabó {1} de {0} fotogramas; inténtelo de nuevo o elija GIF."
   ],
@@ -5701,6 +5989,10 @@
   [
    "'{0}' yamasındaki sınır koşulu '{1}' parametresini istiyor. Bu tip için gerekli tüm parametreleri girin.",
    "En el patch '{0}', la condición de contorno requiere el parámetro '{1}'. Introduzca todos los parámetros que requiere este tipo."
+  ],
+  [
+   "CAD panelinden çok bölgeli model dışa aktarıldı ({0}) ama bu snappyHexMeshDict o dosyayı kullanmıyor.",
+   "Se exportó un modelo multirregión desde el panel CAD ({0}), pero este snappyHexMeshDict no usa ese archivo."
   ],
   [
    "{0} katman çok fazla (hücre sayısı ve snappy süresi). r'yi artırın ya da hedef y+'yı yeniden düşünün.",
@@ -5739,6 +6031,14 @@
    "Región: {0} ({1}) — system/{2}/fvSolution. Para ver otras regiones, cambie la selección \"Región\" de la barra superior."
   ],
   [
+   "Noktalar CAD modelinden ({0}) hesaplandı: geometri değişince CAD panelinden yeniden dışa aktarın.",
+   "Los puntos se calcularon a partir del modelo CAD ({0}): cuando cambie la geometría, vuelva a exportar desde el panel CAD."
+  ],
+  [
+   "snappyHexMeshDict oluşturuldu{0}: yüzey seviyesi {1}, {2} bölge noktası. Sıradaki adım: \"Mesh oluştur\".",
+   "snappyHexMeshDict creado{0}: nivel de superficie {1}, {2} puntos de región. Siguiente paso: \"Generar malla\"."
+  ],
+  [
    "'{0}' için sınır koşulu tanımlı ama mesh'te böyle bir yama yok (eski isim olabilir). Zararsızdır.",
    "'{0}' tiene una condición de contorno definida, pero no existe tal patch en la malla (puede ser un nombre antiguo). Inofensivo."
   ],
@@ -5771,6 +6071,10 @@
    "Se alcanzó endTime pero no se cumplieron los criterios de residualControl. Residuo final más alto: {0} = {1}."
   ],
   [
+   "{0} bölge oluşturuldu: {1}. Sıradaki adım: Dışa aktar bölümünde \"Çok bölgeli olarak dışa aktar\".",
+   "{0} regiones creadas: {1}. Siguiente paso: \"Exportar como multirregión\" en la sección Exportar."
+  ],
+  [
    "{0} projesi çöpe taşınsın mı? (~/.myfoam/trash; derlenmiş kütüphane/uygulama yerinde kalır)",
    "¿Mover el proyecto {0} a la papelera? (~/.myfoam/trash; la biblioteca/aplicación compilada se queda en su sitio)"
   ],
@@ -5785,6 +6089,10 @@
   [
    "Değerler her yöndeki hücre sayısının çarpanıdır (1 = mevcut, {0} hücre). Örnek: 0.5, 1, 2.",
    "Los valores son multiplicadores del número de celdas en cada dirección (1 = actual, {0} celdas). Ejemplo: 0.5, 1, 2."
+  ],
+  [
+   "{0}: başka hiçbir bölgeye değmiyor; bu bölge(ler) ile diğerleri arasında ısı geçişi olmaz.",
+   "{0}: no toca ninguna otra región; no hay transferencia de calor entre esta(s) región(es) y las demás."
   ],
   [
    "Hedef y+ ≈ {0} (U = {1} m/s, L = {2} m, ν = 1.5e-5): ilk katman Δy₁ = {3} m, {4} katman, büyüme oranı {5}",
@@ -5863,6 +6171,10 @@
    "Malla fina aceptable: GCI {0} % (±{1}). Refine la malla para un resultado más preciso."
   ],
   [
+   "\"{0}\" tümüyle sonraki gövdelerin içinde kalıyor: bu bölge boş (sırayı değiştirin)",
+   "\"{0}\" queda totalmente dentro de los cuerpos posteriores: esta región está vacía (cambie el orden)"
+  ],
+  [
    "Kendi derlediğiniz çözücü — {0} tabanlı (şablonlar ve ön kontrol {1} gibi davranır).",
    "Su propio solver compilado — basado en {0} (las plantillas y la comprobación previa se comportan como {1})."
   ],
@@ -5873,6 +6185,10 @@
   [
    "blockMeshDict bloklarının {0} tanesi çözümlenemedi (hücre sayısı/grading biçimi)",
    "No se pudieron interpretar {0} de los bloques del blockMeshDict (formato de número de celdas/grading)"
+  ],
+  [
+   "Çözünürlük: yüzey seviyesi {0}, en ince bölgede kalınlık boyunca yaklaşık {1} hücre",
+   "Resolución: nivel de superficie {0}, unas {1} celdas a lo largo del espesor en la región más delgada"
   ],
   [
    "{0} gövde seçili. Boolean işlemi yapabilir, kopyalayabilir ya da silebilirsiniz.",
@@ -5889,6 +6205,10 @@
   [
    "'{0}' ne projede ne de $FOAM_SRC lnInclude dizinlerinde var; adı kontrol edin.",
    "'{0}' no está ni en el proyecto ni en los directorios lnInclude de $FOAM_SRC; compruebe el nombre."
+  ],
+  [
+   "Modelde artık bulunmayan bölgeler listeden çıkarıldı: {0} (dosyaları duruyor).",
+   "Las regiones que ya no están en el modelo se quitaron de la lista: {0} (sus archivos se conservan)."
   ],
   [
    "Değerler {0} dosyasından da okunuyor; buradaki girdiler onları geçersiz kılar.",
@@ -5917,6 +6237,10 @@
   [
    "{0}: ifadede tırnak, $, #, ;, { } kullanılamaz ve parantezler dengeli olmalı",
    "{0}: no se permiten comillas, $, #, ;, { } en la expresión y los paréntesis deben estar balanceados"
+  ],
+  [
+   "\"{0}\" bölgesinin içinde nokta bulunamadı (gövde kapalı değil ya da çok ince)",
+   "No se encontró ningún punto dentro de la región \"{0}\" (el cuerpo no está cerrado o es demasiado delgado)"
   ],
   [
    "myFoam yalnızca bu bilgisayardan (127.0.0.1) dinler; --host {0} reddedildi.",
@@ -6031,6 +6355,10 @@
    "Malla fina suficiente: GCI {0} % — la incertidumbre numérica de {1} es de aproximadamente ±{2}."
   ],
   [
+   "constant/triSurface içindeki diğer dosyalar bu mesh'e alınmaz: {0}.",
+   "Los demás archivos de constant/triSurface no se incluyen en esta malla: {0}."
+  ],
+  [
    "'{0}' yalnızca mesh tipi 'wall' olan yamalarda çalışır; '{1}' tipi '{2}'.",
    "'{0}' solo funciona en patches de tipo de malla 'wall'; el patch '{1}' es de tipo '{2}'."
   ],
@@ -6049,6 +6377,10 @@
   [
    "'{0}' OpenFOAM'da {1} modülünde (lib{2}.so). Make/options'a {3} eklenmeli.",
    "'{0}' está en el módulo {1} de OpenFOAM (lib{2}.so). Hay que añadir {3} a Make/options."
+  ],
+  [
+   "Sözlükte noktası olmayan bölge: {0}. Bu bölgeler mesh'te oluşmaz.",
+   "Regiones sin punto en el diccionario: {0}. Estas regiones no se forman en la malla."
   ],
   [
    "controlDict: startTime {0} bu kopyada yok → startFrom latestTime",
@@ -6081,6 +6413,10 @@
   [
    "{0} tipinde '{1}' nesnesine erişilmeye çalışıldı ama bellekte yok.{2}",
    "Se intentó acceder al objeto '{1}' de tipo {0}, pero no está en memoria.{2}"
+  ],
+  [
+   "Bölgeler oluşturuldu ama model bu hâliyle dışa aktarılamaz: {0}",
+   "Las regiones se crearon, pero el modelo no puede exportarse tal como está: {0}"
   ],
   [
    "locationInMesh seçili {0} akışla çelişiyor: nokta geometrinin {1}.",
@@ -6199,6 +6535,10 @@
    "[myFoam] No se pudo establecer writeNow ({0}); terminando el proceso"
   ],
   [
+   "→ yüzey hücresi {0} m ile kalınlık boyunca yaklaşık {1} hücre.",
+   "→ con una celda de superficie de {0} m, unas {1} celdas a lo largo del espesor."
+  ],
+  [
    "Her işlemciye en az ~20-50 bin hücre düşmesi verimlidir{0}.",
    "Al menos ~20-50 mil celdas por procesador es eficiente{0}."
   ],
@@ -6243,6 +6583,14 @@
    "[myFoam] decomposeParDict creado ({0} partes, scotch)"
   ],
   [
+   "Bölge adları yalnızca büyük / küçük harfle ayrışamaz: {0}",
+   "Los nombres de región no pueden diferir solo en mayúsculas / minúsculas: {0}"
+  ],
+  [
+   "[myFoam] bölge decomposeParDict dosyaları yazılamadı: {0}",
+   "[myFoam] no se pudieron escribir los archivos decomposeParDict de las regiones: {0}"
+  ],
+  [
    "{0} alt bölge için mesh küçük ({1} hücre → işlemci başına ≈{2})",
    "La malla es pequeña para {0} subdominios ({1} celdas → ≈{2} por procesador)"
   ],
@@ -6257,6 +6605,10 @@
   [
    "\"{0}\": loft kesitinde tek, deliksiz kapalı döngü olmalı",
    "\"{0}\": una sección de recubrimiento (loft) debe tener un único bucle cerrado sin huecos"
+  ],
+  [
+   "Vaka çok bölgeli (CHT) vakaya dönüştürüldü: çözücü {0}.",
+   "Caso convertido en un caso multirregión (CHT): solver {0}."
   ],
   [
    "{0} kapalı değil: onarın ya da \"Yine de devam et\"i açın",
@@ -6365,6 +6717,10 @@
   [
    "Çözücü beklenmedik şekilde çöktü (çıkış kodu {0})",
    "El solver falló inesperadamente (código de salida {0})"
+  ],
+  [
+   "Bu model çok bölgeli olarak dışa aktarılamaz: {0}",
+   "Este modelo no puede exportarse como multirregión: {0}"
   ],
   [
    "lib{0}.so başka OpenFOAM sürümü için derlenmiş ({1})",
@@ -6559,6 +6915,10 @@
    "Las regiones del croquis \"{0}\" se autointersectan"
   ],
   [
+   "Yamalar (ayrı solid → snappy yamaları): {0}",
+   "Patches (solid independiente → patches de snappy): {0}"
+  ],
+  [
    "[myFoam] Mesh hazır: {0} hücre, {1} yüz, {2} yama",
    "[myFoam] Malla lista: {0} celdas, {1} caras, {2} patches"
   ],
@@ -6593,6 +6953,18 @@
   [
    "{0}: çizgi adı '{1}' geçersiz veya yinelenmiş",
    "{0}: el nombre de línea '{1}' no es válido o está duplicado"
+  ],
+  [
+   "{0} bölgesinde başka bölgeye ait yama var:",
+   "La región {0} contiene un patch que pertenece a otra región:"
+  ],
+  [
+   "{0} bölgesinde modeldeki yama mesh'te yok:",
+   "Región {0}: falta en la malla un patch del modelo:"
+  ],
+  [
+   "{0}: yetersiz, bölgeler birbirine karışır.",
+   "{0}: insuficiente, las regiones se mezclan entre sí."
   ],
   [
    "Sorun bulundu: {0} — Teşhis paneline bakın",
@@ -6637,6 +7009,10 @@
   [
    "{0}: alan boyutu mesh ile uyuşmuyor ({1} ≠ {2})",
    "{0}: el tamaño del campo no coincide con la malla ({1} ≠ {2})"
+  ],
+  [
+   "{0}: sınırda (yaklaşık 4 hücre önerilir).",
+   "{0}: en el límite (se recomiendan unas 4 celdas)."
   ],
   [
    "Yüzey inceltmesi yalnızca {0} hücre seçti",
@@ -6739,6 +7115,10 @@
    "En el diccionario {0} se esperaba '{1}', pero falta."
   ],
   [
+   "{0} bölgesi arka plan kutusuna taşmış (",
+   "La región {0} se ha desbordado hacia la caja de fondo ("
+  ],
+  [
    "{0}/{1}: inletOutlet için 'inletValue' yok",
    "{0}/{1}: falta 'inletValue' para inletOutlet"
   ],
@@ -6789,6 +7169,10 @@
   [
    "postProcess -list çalıştırılamadı: {0}",
    "No se pudo ejecutar postProcess -list: {0}"
+  ],
+  [
+   "{0}: bölgenin içinde bir nokta gerekli",
+   "{0}: se requiere un punto dentro de la región"
   ],
   [
    "Re ≈ {0} ama akış laminer modelleniyor",
@@ -6851,6 +7235,10 @@
    "Error de sintaxis: la entrada '{0}' está dañada"
   ],
   [
+   "çok bölgeli: {0} akışkan, {1} katı bölge",
+   "multirregión: {0} regiones de fluido, {1} de sólido"
+  ],
+  [
    "\"{0}\" hedefle kesişmiyor: kesişim boş",
    "\"{0}\" no interseca el objetivo: la intersección está vacía"
   ],
@@ -6901,6 +7289,10 @@
   [
    "Zaman listesinde geçersiz değer: {0}",
    "Valor no válido en la lista de tiempos: {0}"
+  ],
+  [
+   "Gizli gövdeler dışa aktarılmaz: {0}.",
+   "Los cuerpos ocultos no se exportan: {0}."
   ],
   [
    "Kendi derlediğiniz model (lib{0}.so)",
@@ -7029,6 +7421,10 @@
   [
    "Uzak çalıştırma başlatılamadı: {0}",
    "No se pudo iniciar la ejecución remota: {0}"
+  ],
+  [
+   "Bilinmeyen çok bölgeli çözücü: {0}",
+   "Solver multirregión desconocido: {0}"
   ],
   [
    "r={0} > {1}: {2} yönünde {3} hücre önerilir",
@@ -7367,6 +7763,10 @@
    "tipo de función desconocido: {0}"
   ],
   [
+   "[myFoam] {0}: bölge mesh'i YOK",
+   "[myFoam] {0}: NO hay malla de región"
+  ],
+  [
    "{0}  Δy₁ ort {1} m (min {2} – maks {3})",
    "{0}  Δy₁ medio {1} m (mín. {2} – máx. {3})"
   ],
@@ -7545,6 +7945,10 @@
   [
    "{0}: en az bir çizgi gerekli",
    "{0}: se requiere al menos una línea"
+  ],
+  [
+   "{0}: vakada {1}, CAD modelinde {2}",
+   "{0}: {1} en el caso, {2} en el modelo CAD"
   ],
   [
    "önizleme desteklenmiyor: {0}",
@@ -7743,6 +8147,10 @@
    "{0}: los parámetros no son válidos"
   ],
   [
+   "modelde artık olmayan: {0}",
+   "ya no están en el modelo: {0}"
+  ],
+  [
    "Başlangıç alanı eksik: {0}",
    "Falta el campo inicial: {0}"
   ],
@@ -7825,6 +8233,14 @@
   [
    "{0}: en az bir yama seçin",
    "{0}: seleccione al menos un patch"
+  ],
+  [
+   "[myFoam] {0} ({1}): yamalar {2}",
+   "[myFoam] {0} ({1}): patches {2}"
+  ],
+  [
+   "kapalı olmayan bölge: {0}",
+   "región no cerrada: {0}"
   ],
   [
    "Kütüphane bulunamadı: {0}",
@@ -8045,6 +8461,10 @@
   [
    "{0}: üç bileşen gerekli",
    "{0}: se requieren tres componentes"
+  ],
+  [
+   "{0} yazıldı. Bölgeler: {1}",
+   "{0} escrito. Regiones: {1}"
   ],
   [
    "'{0}' yamasını wall yap",
@@ -8343,6 +8763,10 @@
    "{0}: se requiere un entero"
   ],
   [
+   "sözlükte olmayan: {0}",
+   "no están en el diccionario: {0}"
+  ],
+  [
    "Alan bulunamadı: {0}/{1}",
    "Campo no encontrado: {0}/{1}"
   ],
@@ -8459,6 +8883,14 @@
    "{0}: selección no válida {1}"
   ],
   [
+   "En ince bölge{0}: {1} m",
+   "Región más delgada{0}: {1} m"
+  ],
+  [
+   "mevcut kutudan ({0})",
+   "de la caja existente ({0})"
+  ],
+  [
    "Mesh bulunamadı: {0}",
    "Malla no encontrada: {0}"
   ],
@@ -8545,6 +8977,10 @@
   [
    "{0}: vektör gerekli",
    "{0}: se requiere un vector"
+  ],
+  [
+   "Komşu bölgeler: {0}",
+   "Regiones vecinas: {0}"
   ],
   [
    "STL yüklenmedi: {0}",
@@ -8701,6 +9137,14 @@
   [
    "{0}: sayı gerekli",
    "{0}: se requiere un número"
+  ],
+  [
+   "en dar yer ≈ {0} {1}",
+   "punto más estrecho ≈ {0} {1}"
+  ],
+  [
+   "Dış yamalar: {0}.",
+   "Patches exteriores: {0}."
   ],
   [
    "{0} çözücüsü ekle",
@@ -8903,6 +9347,10 @@
    "{0}: añada value"
   ],
   [
+   "Arayüzler: {0}.",
+   "Interfaces: {0}."
+  ],
+  [
    "Eksik şema: {0}",
    "Falta el esquema: {0}"
   ],
@@ -9015,6 +9463,18 @@
    "{0} no encontrado"
   ],
   [
+   "{0} · hacim {1} {2}³",
+   "{0} · volumen {1} {2}³"
+  ],
+  [
+   "otomatik ({0})",
+   "auto ({0})"
+  ],
+  [
+   "{0} okunamadı.",
+   "No se pudo leer {0}."
+  ],
+  [
    "Uygulandı: {0}",
    "Aplicado: {0}"
   ],
@@ -9085,6 +9545,14 @@
   [
    "Yan yüz ({0})",
    "Cara lateral ({0})"
+  ],
+  [
+   "{0} (akışkan)",
+   "{0} (fluido)"
+  ],
+  [
+   "{0} okunamadı",
+   "No se pudo leer {0}"
   ],
   [
    "kalınlık %{0}",
@@ -9175,6 +9643,14 @@
    "{0} (línea {1})"
   ],
   [
+   "arayüz · {0}",
+   "interfaz · {0}"
+  ],
+  [
+   "{0} / {1} bölge",
+   "{0} / {1} regiones"
+  ],
+  [
    "geometri {0}",
    "geometría {0}"
   ],
@@ -9263,6 +9739,14 @@
    ", {0} advertencias"
   ],
   [
+   "hacim {0} {1}³",
+   "volumen {0} {1}³"
+  ],
+  [
+   ", {0} hücre",
+   ", {0} celdas"
+  ],
+  [
    "konum ({0})",
    "ubicación ({0})"
   ],
@@ -9339,6 +9823,14 @@
    "amplitud {0}"
   ],
   [
+   "komşu: {0}",
+   "vecinos: {0}"
+  ],
+  [
+   "{0} (katı)",
+   "{0} (sólido)"
+  ],
+  [
    "{0} kaldır",
    "Quitar {0}"
   ],
@@ -9405,6 +9897,10 @@
   [
    "Kare {0}/{1}",
    "Fotograma {0}/{1}"
+  ],
+  [
+   "{0} bölge",
+   "{0} regiones"
   ],
   [
    "{0} {1} ekle",

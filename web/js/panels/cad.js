@@ -10,6 +10,7 @@ import {
   facesOf, parsePoints, formatPoints, toMesh, toSTL, word, namedMesh, tagName, faceLabel, setFaceName,
   bounds, addTunnel, scaleMesh, groupOf, GROUP_LABELS, parseTag,
   sketches, sketchUsers, deleteBlockers, legacyToSketch, isSketch, isSketchFeature, sketchRefs,
+  isPartition, regionsOf, regionSurface, regionExport, toPartition, toSubtract, cloneSubtree, partInfo, setPart, pieceId, descendants, isInterfaceTag,
 } from '../cad/model.js';
 import { analyze, planeLabel, sketchCurves, newSketchParams, sketchBBox, tessEnt, isClosedEnt } from '../cad/sketch.js';
 import { openSketcher } from '../cad/sketcher.js';
@@ -34,6 +35,24 @@ function nameColor(name) {
 }
 const css = (c) => `rgb(${c.map((x) => Math.round(x * 255)).join(',')})`;
 const ROLE = { target: [0.95, 0.78, 0.30], union: [0.35, 0.80, 0.45], subtract: [0.95, 0.35, 0.30], intersect: [0.45, 0.62, 1.0], pattern: [0.75, 0.55, 0.95] };
+// bölge renkleri: akışkanlar mavi tonları, katılar sıcak tonlar (aynı türden birden çok bölge ayırt edilsin)
+const FLUID_PAL = [[0.36, 0.62, 0.94], [0.30, 0.78, 0.86], [0.52, 0.56, 0.95], [0.35, 0.72, 0.70]];
+const SOLID_PAL = [[0.84, 0.60, 0.34], [0.72, 0.72, 0.76], [0.88, 0.48, 0.42], [0.78, 0.70, 0.40], [0.70, 0.55, 0.80]];
+const KIND_LABEL = { fluid: 'akışkan', solid: 'katı' };
+/** Model birimi etiketi: ölçü alanları ve alan / hacim değerleri model biriminde gösterilir (STL her zaman metre yazılır) */
+const unitOf = () => (ST.model && ST.model.unit === 'mm' ? 'mm' : 'm');
+/** Vakanın çözücüsü çok bölgeli mi? Sunucu dönüştürme gereğine çözücüye bakarak karar verir; panel de aynısını yapar
+ *  (constant/regionProperties'i olup çözücüsü başka olan vaka dönüştürme penceresine gider). */
+const chtApp = () => /^chtMultiRegion(Simple)?Foam$/.test((S.summary && S.summary.application) || '');
+function regionColor(kind, k) { const pal = kind === 'fluid' ? FLUID_PAL : SOLID_PAL; return pal[k % pal.length]; }
+const IFACE_COL = [0.74, 0.46, 0.88];      // bölge arayüzleri
+/** Bölge kimliği → renk (aynı türden bölgeler sırayla farklı ton alır) */
+function regionColors(R) {
+  const out = new Map();
+  let kf = 0, ks = 0;
+  if (R) for (const r of R.regions) out.set(r.id, regionColor(r.kind, r.kind === 'fluid' ? kf++ : ks++));
+  return out;
+}
 const OTHER_GROUPS = ['patches', 'geometry', 'features', 'slice', 'glyphs', 'post', 'sets', 'helpers'];
 const ADD = ['box', 'cylinder', 'sphere', 'cone', 'torus', 'tube', 'bend', 'wedge'];
 
@@ -76,16 +95,22 @@ function wkStart() {
   const want = [];
   for (const id of ST.sel) { want.push(id); const n = byId(ST.model, id); if (n && n.children) want.push(...n.children); }
   const rm = ST.ev.resultMemo;
-  w.postMessage({ id: WK.id, model: ST.model, imports, have: [...ST.ev.cache.keys()], haveResult: rm ? rm.key : null, want });
+  w.postMessage({ id: WK.id, model: ST.model, imports, have: [...ST.ev.cache.keys()], havePieces: [...ST.ev.pieceCache.keys()], haveResult: rm ? rm.key : null, want });
 }
 
 function wkDone(d) {
   WK.busy = false;
   clearTimeout(WK.chipT);
   if (d.error) { WK.failed = true; WK.w = null; if (HOOK) { HOOK.chip(null); HOOK.sync(); } return; }
-  ST.ev.inject(d.entries, d.metas, d.resultKey, d.result);
+  ST.ev.inject(d.entries, d.metas, d.resultKey, d.result, d.pieces);
   for (const [k, me] of d.meshes) {
-    const polys = k === 'result' ? (ST.ev.resultMemo && ST.ev.resultMemo.polys) : ST.ev.cache.get(k);
+    let polys;
+    if (k === 'result') polys = ST.ev.resultMemo && ST.ev.resultMemo.polys;
+    else if (k.includes('#')) {       // bölme parçası: anahtar#sıra
+      const [kk, ix] = k.split('#');
+      const pc = (ST.ev.pieceCache.get(kk) || [])[+ix];
+      polys = pc && pc.polys;
+    } else polys = ST.ev.cache.get(k);
     if (polys) ST.meshes.set(polys, me);
   }
   ST.cost = performance.now() - WK.t0;
@@ -98,12 +123,18 @@ function wkDone(d) {
 const ST = {
   case: null, name: null, model: null, sel: [], hist: [], fut: [], ev: new Evaluator(), meshes: new WeakMap(),
   faceMode: false, faceSel: [], showOthers: false, saveState: '', lastSaved: '', fitted: false, cost: 0, showSketches: false,
+  piece: null,                // seçili bölme parçası (kaynak gövde kimliği) — yalnızca vurgulama için
+  pieceHidden: new Set(),     // 3B görünümde gizlenen parçalar (yalnızca görünüm; dışa aktarımı etkilemez)
+  partNote: null,             // "Bölgelere ayır" sonrası, parçalar hesaplanınca verilecek bildirim
+  ioAck: new Set(),           // giriş / çıkış adı olmadan dışa aktarımı onaylanan akışkan bölgeler
+  exported: null,             // son çok bölgeli dışa aktarımın sonucu { name, json, r }
 };
 
 export default async function render(root, ctx) {
   const sc = scope();
   if (ST.case !== S.case) {
-    Object.assign(ST, { case: S.case, name: null, model: null, sel: [], hist: [], fut: [], ev: new Evaluator(), fitted: false, faceMode: false, faceSel: [] });
+    Object.assign(ST, { case: S.case, name: null, model: null, sel: [], hist: [], fut: [], ev: new Evaluator(), fitted: false, faceMode: false, faceSel: [],
+      piece: null, pieceHidden: new Set(), partNote: null, ioAck: new Set(), exported: null });
   }
   await refreshSummary().catch(() => {});
   if (!ST.model) await openInitial();
@@ -146,6 +177,8 @@ export default async function render(root, ctx) {
     btn('∪ Birleştir', () => boolOp('union'), { small: true, title: 'Seçili gövdeleri birleştir (Ctrl+tık ile çoklu seçim)' }),
     btn('− Çıkar', () => boolOp('subtract'), { small: true, title: 'İlk seçilenden diğerlerini çıkar' }),
     btn('∩ Kesiştir', () => boolOp('intersect'), { small: true, title: 'Seçili gövdelerin ortak hacmi' }),
+    btn('Bölgelere ayır…', () => partitionDialog(), { small: true, icon: 'layers',
+      title: 'Seçili gövdeleri birbirini kesmeyen ayrı bölgelere ayırır (çok bölgeli / eşlenik ısı transferi modeli): her gövde akışkan ya da katı bir mesh bölgesi olur, ortak yüzeyler arayüze dönüşür. Bir "Çıkar" düğümü seçiliyse çıkarılan gövde de korunur.' }),
     btn('Akış alanı…', () => tunnelDialog(), { small: true, icon: 'box', title: 'Seçili gövdeyi tünel/kanal kutusuyla çevreleyip çıkarır (inlet/outlet/sides yamaları hazır)' }),
     btn('Dizi', () => patternOp(), { small: true, icon: 'pattern', title: 'Doğrusal ya da dairesel kopya dizisi' }),
     btn('Kopyala', () => duplicate(), { small: true, icon: 'copy', title: 'Ctrl+D' }),
@@ -175,6 +208,7 @@ export default async function render(root, ctx) {
       'Sınırları adlandırmak için Sınırlar bölümünde "Yüz seçerek adlandır"a basın, 3B görünümde yüzlere tıklayın (Ctrl+tık: birden çok) ve ad verin (ör. inlet, outlet, walls). ',
       'Aynı adı taşıyan yüzler STL\'de tek solid, snappyHexMesh\'te tek yama olur ve yama adı tam olarak bu ad olur. ',
       'Kısayollar: Ctrl+Z / Ctrl+Y, Delete, Ctrl+D, Esc (seçimi bırak / yüz seçiminden çık). ',
+      'Çok bölgeli model (ör. boru cidarı + içindeki akışkan): gövdeleri seçip "Bölgelere ayır…"a basın. Gövdeler birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdeye verilir. Her bölgenin türünü (akışkan / katı) seçin, sonra Dışa aktar bölümündeki "Çok bölgeli olarak dışa aktar" ile yüzeyi, bölge listesini ve bölge noktalarını tek adımda vakaya yazın. ',
       'Taslaklar: "Taslak…" ile bir düzlem (XY, XZ, YZ ya da bir gövde yüzü) seçip düzenleyicide çizin; sonra taslağı seçip Çek / Döndürerek / Süpür / Loft ile katı oluşturun. Taslak değişince katı kendiliğinden güncellenir; yan yüzler taslak varlık kimliğiyle (e1, e2…) adlandırılır.')));
 
   // --- scene ----------------------------------------------------------------------------------
@@ -192,9 +226,10 @@ export default async function render(root, ctx) {
       return;
     }
     if (!hit || !hit.id || !hit.id.startsWith('cad')) { if (!multi) setSel([]); return; }
-    const id = hit.id.split(':')[1];
+    // bölme parçası "cad:<bölme>~<gövde>": bölme düğümü seçilir, tıklanan parça bölge tablosunda vurgulanır
+    const [id, pc] = hit.id.split(':')[1].split('~');
     if (multi) setSel(ST.sel.includes(id) ? ST.sel.filter((x) => x !== id) : [...ST.sel, id]);
-    else setSel([id]);
+    else setSel([id], pc || null);
   });
   const onKey = (e) => {
     const t = e.target;
@@ -523,7 +558,7 @@ export default async function render(root, ctx) {
   /** Taslak tabanlı özelliği mevcut bir gövdeyle birleştir / ondan çıkar / kesiştir (boolean düğümü: hedef önce). */
   function featureBoolean(featId, targetId, op) {
     const f = byId(ST.model, featId), tgt = byId(ST.model, targetId);
-    if (!f || !tgt) return;
+    if (!f || !tgt || !noPartition([targetId])) return;
     let node;
     commit((m) => {
       node = newNode(m, 'boolean', { op, children: [targetId, featId] });
@@ -555,8 +590,150 @@ export default async function render(root, ctx) {
 
   function isBody(id) { const n = byId(ST.model, id); return !!n && !isSketch(n); }
 
+  /** Bölme düğümü tek katı değildir: boolean / dizi / akış alanı işlemlerine girmez. */
+  function noPartition(ids) {
+    if (!ids.some((id) => isPartition(byId(ST.model, id)))) return true;
+    toast('Bölme düğümü tek bir katı değildir; bu işleme giremez. Gövdelerini kullanmak için önce satır menüsünden "Bölmeyi çöz"ü seçin.', 'warn', 6000);
+    return false;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // bölgelere ayırma (çok bölgeli model)
+  // ---------------------------------------------------------------------------------------------
+  /** Gövdenin yüzlerinde inlet/outlet adı varsa akışkan, yoksa katı varsayılır (kullanıcı pencerede değiştirir). */
+  function guessKind(id) {
+    const sub = descendants(ST.model, id);
+    sub.add(id);
+    for (const sid of sub) {
+      const n = byId(ST.model, sid);
+      if (!n) continue;
+      if (/akis|akış|fluid|hava|su$|^su|air|water|gaz/i.test(n.name) && sid === id) return 'fluid';
+      for (const v of Object.values(n.regions || {})) if (/^(inlet|outlet|giris|cikis)/i.test(String(v))) return 'fluid';
+    }
+    return 'solid';
+  }
+
+  /**
+   * "Bölgelere ayır" penceresi. Seçim: (a) iki ya da daha çok üst düzey gövde → yeni bölme düğümü,
+   * (b) tek bir üst düzey "Çıkar" düğümü → aynı düğüm bölmeye çevrilir (araç gövdeler de korunur),
+   * (c) bir bölme düğümü (+ başka gövdeler) → seçili gövdeler o bölmeye eklenir.
+   */
+  function partitionDialog(fromId) {
+    const m = ST.model;
+    const picked = (fromId ? [fromId] : ST.sel).filter(isBody);
+    const tops = picked.filter((id) => !parentOf(m, id));
+    if (tops.length !== picked.length) { toast('Bölgelere ayırmak için üst düzey gövdeleri seçin (bir işlemin içindeki gövdeyi önce "Üst düzeye çıkar").', 'warn', 6000); return; }
+    const parts = tops.filter((id) => isPartition(byId(m, id)));
+    const subs = tops.filter((id) => { const n = byId(m, id); return n.kind === 'boolean' && n.op === 'subtract'; });
+    let mode, target = null, ids;
+    if (parts.length === 1 && tops.length > 1) { mode = 'add'; target = parts[0]; ids = [...byId(m, target).children, ...tops.filter((id) => id !== target)]; }
+    else if (parts.length) { toast(parts.length > 1 ? 'Birden çok bölme düğümü seçili: tek bir bölme seçin.' : 'Bu düğüm zaten bölgelere ayrılmış: türleri Özellikler bölümünden değiştirin, yeni gövde eklemek için bölmeyle birlikte o gövdeyi de seçin.', 'info', 6000); return; }
+    else if (tops.length === 1 && subs.length === 1) { mode = 'convert'; target = tops[0]; ids = byId(m, target).children.slice(); }
+    else if (tops.length >= 2) { mode = 'new'; ids = tops.slice(); }
+    else {
+      toast('Bölgelere ayırmak için en az iki gövde (ağaçta ya da 3B görünümde Ctrl+tık) ya da bir "Çıkar" düğümü seçin.', 'warn', 6000);
+      return;
+    }
+    // İkinci bir bölme birincisiyle örtüşürdü (bölgeler yalnızca kendi bölmesinde ayrılır): seçilen gövdeler mevcut bölmeye eklenir
+    const existing = topLevel(m).filter((x) => isPartition(x) && !x.hidden);
+    if (mode === 'new' && existing.length === 1) { mode = 'add'; target = existing[0].id; ids = [...existing[0].children, ...tops]; }
+    else if ((mode === 'new' || mode === 'convert') && existing.length) {
+      toast('Modelde zaten bölme düğümleri var: bölgeler tek bir bölmede toplanmalıdır. Gövdeleri mevcut bölmeye ekleyin (bölme → Özellikler → "Gövde ekle") ya da öbür bölmeleri gizleyin.', 'warn', 9000);
+      return;
+    }
+    const old = target ? (byId(m, target).parts || {}) : {};
+    const UL = m.unit === 'mm' ? 'mm' : 'm';
+    const volOf = (id) => { try { return meshOf(ST.ev.solid(m, id)).volume; } catch { return null; } };
+    const rows = ids.map((id) => {
+      const n = byId(m, id);
+      const o = old[id] || {};
+      return { id, body: n.name, name: o.name || n.name, kind: o.kind || guessKind(id), vol: volOf(id) };
+    });
+    // yeni bölme: büyük gövde üstte başlar (içindeki küçük gövdeler onu oyar). İçteki gövde üstte kalsaydı tümüyle silinirdi.
+    if (mode === 'new') rows.sort((a, b) => (b.vol ?? 0) - (a.vol ?? 0));
+    // çıkarma düğümü: çıkarılan boşluk çoğunlukla akış hacmidir (boru içi). Adlardan tür çıkmıyorsa araç gövdeler akışkan başlar.
+    if (mode === 'convert' && !Object.keys(old).length && !rows.some((r) => r.kind === 'fluid')) rows.slice(1).forEach((r) => { r.kind = 'fluid'; });
+    const list = h('div.stack.cad-parts');
+    const draw = () => {
+      clear(list);
+      rows.forEach((r, i) => {
+        list.appendChild(h('div.cad-part',
+          h('span.cad-role', String(i + 1)),
+          input(r.name, (v) => { r.name = word(v); }, { cls: 'mono', title: 'Bölge adı (OpenFOAM bölge klasörünün adı olur)' }),
+          select([['fluid', 'akışkan'], ['solid', 'katı']], r.kind, (v) => { r.kind = v; draw(); }),
+          iconBtn('chevU', 'Yukarı (önceliği düşür: bu gövde alttakiler tarafından oyulur)', () => { if (i > 0) { [rows[i - 1], rows[i]] = [rows[i], rows[i - 1]]; draw(); } }, { size: 13 }),
+          iconBtn('chevD', 'Aşağı (önceliği yükselt: bu gövde bütün kalır)', () => { if (i < rows.length - 1) { [rows[i], rows[i + 1]] = [rows[i + 1], rows[i]]; draw(); } }, { size: 13 })));
+        list.appendChild(h('div.faint.cad-part-sub', r.vol != null ? `${r.body} · hacim ${fmt(r.vol, 4)} ${UL}³` : r.body));
+      });
+      if (!rows.some((r) => r.kind === 'fluid')) {
+        list.appendChild(h('div.warn-box', 'Hiçbir bölge akışkan değil: yalnızca katılarda ısı iletimi çözülür. İçinden akış geçen gövdenin türünü "akışkan" yapın.'));
+      }
+    };
+    draw();
+    const body = h('div.stack',
+      h('div.info-box',
+        'Seçili gövdeler birbirini kesmeyen ayrı bölgelere ayrılır. Her bölge kendi mesh bölgesi (akışkan ya da katı) olur; ',
+        'bölgelerin ortak yüzeyleri ısı geçişinin hesaplandığı arayüzlere dönüşür.'),
+      h('div.form-heading', 'Bölgeler (sıra önemli)'),
+      list,
+      h('div.faint', 'Kesişen hacim listede ALTTA olan gövdeye verilir: en alttaki gövde bütün kalır, üsttekiler ondan oyulur. ',
+        'Örnek: boru cidarı (üstte, katı) ve içinden geçen akış hacmi (altta, akışkan). Yalnızca birbirine değen gövdeler (ör. kart üstünde çip) olduğu gibi kalır.'),
+      mode === 'convert' ? h('div.faint', '"Çıkar" düğümü bölmeye çevrilir: hedef gövde oyulmuş hâliyle kalır, çıkarılan gövdeler de ayrı bölge olarak korunur.') : null);
+    modal({ title: 'Bölgelere ayır (çok bölgeli model)', body, actions: [{ label: 'Vazgeç' }, { label: 'Bölgelere ayır', primary: true, onClick: () => {
+      const names = rows.map((r) => word(r.name));
+      if (new Set(names).size !== names.length) { toast('Bölge adları birbirinden farklı olmalı', 'warn'); return false; }
+      let node;
+      commit((mm) => {
+        if (mode === 'new') {
+          node = newNode(mm, 'partition', { children: rows.map((r) => r.id) });
+          node.params = {};
+        } else {
+          node = mode === 'convert' ? toPartition(mm, target) : byId(mm, target);
+          node.children = rows.map((r) => r.id);
+        }
+        node.parts = {};
+        // ad gövde adıyla aynıysa saklanmaz: gövde sonradan yeniden adlandırılırsa bölge adı da onu izler
+        for (const r of rows) { const nm = word(r.name); node.parts[r.id] = nm === byId(mm, r.id).name ? { kind: r.kind } : { name: nm, kind: r.kind }; }
+      });
+      ST.partNote = { id: node.id, rows: rows.map((r) => ({ id: r.id, name: word(r.name), kind: r.kind })) };   // parçalar hesaplanınca bildirilir (partNote)
+      setSel([node.id]);
+      return true;
+    } }] });
+  }
+
+  /** Giriş / çıkış adı taşıyan dış yüzü olmayan akışkan bölgelerin adları (bütün dış yüzleri tek duvar yaması olur) */
+  function fluidsWithoutIO(R) {
+    const out = [];
+    for (const r of R.regions) {
+      if (r.kind !== 'fluid' || !r.free.length) continue;
+      const names = new Set(r.free.map((q) => tagName(ST.model, q.tag)));
+      if (![...names].some((x) => /inlet|outlet|giris|cikis/i.test(x))) out.push(r.name);
+    }
+    return out;
+  }
+
+  /** "Bölgelere ayır" sonrası bildirim: parçalar hesaplanınca kaç bölgenin oluştuğunu söyler; boş kalan gövde varsa uyarır */
+  function partNote(R) {
+    const pn = ST.partNote;
+    if (!pn || !R) return;
+    ST.partNote = null;
+    const got = new Set(R.regions.filter((r) => r.node.id === pn.id).map((r) => r.src));
+    const empty = pn.rows.filter((r) => !got.has(r.id));
+    if (empty.length) {
+      toast(`${empty.map((r) => r.name).join(', ')} boş kaldı: tümüyle listede altındaki gövdenin içinde. Özellikler → "Mesh bölgeleri" listesinde sırayı değiştirin (içteki gövde altta olmalı).`, 'warn', 12000);
+      return;
+    }
+    // model bu hâliyle dışa aktarılamıyorsa "oluşturuldu, sıradaki adım dışa aktarım" demek yanıltır
+    if (R.blockers.length) { toast(`Bölgeler oluşturuldu ama model bu hâliyle dışa aktarılamaz: ${R.blockers[0]}`, 'warn', 14000); return; }
+    const list = pn.rows.map((r) => `${r.name} (${KIND_LABEL[r.kind]})`).join(', ');
+    const io = fluidsWithoutIO(R).length;
+    toast(io ? `${pn.rows.length} bölge oluşturuldu: ${list}. Önce akışkanın giriş / çıkış yüzlerine Sınırlar bölümünde "Yüz seçerek adlandır" ile inlet ve outlet adını verin; sonra Dışa aktar bölümünde "Çok bölgeli olarak dışa aktar".`
+      : `${pn.rows.length} bölge oluşturuldu: ${list}. Sıradaki adım: Dışa aktar bölümünde "Çok bölgeli olarak dışa aktar".`, 'ok', 10000);
+  }
+
   function boolOp(op) {
     const ids = ST.sel.filter(isBody);
+    if (!noPartition(ids)) return;
     if (ids.length < 2) { toast('Boolean için en az iki gövde seçin (ağaçta ya da 3B görünümde Ctrl+tık).', 'warn'); return; }
     // yalnızca üst düzey gövdeler ya da aynı ebeveynin çocukları
     const parents = new Set(ids.map((id) => (parentOf(ST.model, id) || {}).id || ''));
@@ -579,6 +756,7 @@ export default async function render(root, ctx) {
 
   function tunnelDialog() {
     const ids = ST.sel.filter((id) => isBody(id) && !parentOf(ST.model, id));
+    if (!noPartition(ids)) return;
     if (!ids.length) { toast('Önce çevrelenecek üst düzey gövde(ler)i seçin (ağaçta ya da 3B görünümde).', 'warn'); return; }
     const o = { mode: 'external', up: 3, down: 6, side: 2, top: 3, bottom: 3, ground: false, symmetry: false, offset: 0.1 };
     const k = (label, key, help) => row(label, num(o[key], (v) => { o[key] = Math.max(0, v); }), help, { unit: '×' });
@@ -600,7 +778,8 @@ export default async function render(root, ctx) {
     };
     const body = h('div.form',
       row('Tür', select([['external', 'Dış akış (araç, kanat… çevresinde)'], ['internal', 'İç akış (gövdeyi ince bir kutuyla sar)']], o.mode, (v) => { o.mode = v; body2(); })),
-      h('div.faint', 'Akış +x yönündedir. Kutu x min = inlet, x maks = outlet olur; gövde yüzeyleri kendi adlarını korur.'));
+      h('div.faint', 'Akış +x yönündedir. Kutu x min = inlet, x maks = outlet olur; gövde yüzeyleri kendi adlarını korur.'),
+      h('div.faint', 'Gövde katı olarak da çözülecekse (ör. boru cidarı ve içindeki akışkan: eşlenik ısı transferi) bunun yerine gövdeleri seçip "Bölgelere ayır…" kullanın.'));
     body2();
     body.appendChild(dyn);
     modal({ title: 'Akış alanı oluştur', body, actions: [{ label: 'Vazgeç' }, { label: 'Oluştur', primary: true, onClick: () => {
@@ -657,6 +836,7 @@ export default async function render(root, ctx) {
 
   function patternOp() {
     const ids = ST.sel.filter(isBody);
+    if (!noPartition(ids)) return;
     if (ids.length !== 1) { toast('Dizi için tek gövde seçin', 'warn'); return; }
     let node;
     commit((m) => {
@@ -669,24 +849,18 @@ export default async function render(root, ctx) {
   }
 
   function duplicate() {
-    const ids = ST.sel.filter((id) => byId(ST.model, id));
+    let ids = ST.sel.filter((id) => byId(ST.model, id));
+    if (ids.some((id) => isPartition(byId(ST.model, id)))) {
+      // kopya bölme aslıyla örtüşür ve bölgeler yalnızca kendi bölmesinde ayrılır: çoğaltılmaz
+      toast('Bölme düğümü çoğaltılamaz: bölgeler tek bir bölmede toplanmalıdır. İçindeki gövdeyi çoğaltıp bölmeye "Gövde ekle" ile ekleyin.', 'warn', 8000);
+      ids = ids.filter((id) => !isPartition(byId(ST.model, id)));
+    }
     if (!ids.length) return;
     const created = [];
     commit((m) => {
-      const cloneRec = (id) => {
-        const src = byId(m, id);
-        const cp = newNode(m, src.kind);
-        const { id: newId, name } = cp;
-        Object.assign(cp, JSON.parse(JSON.stringify(src)), { id: newId, name: word(src.name + '_k') });
-        void name;
-        if (src.children) cp.children = src.children.map(cloneRec);
-        return cp.id;
-      };
       for (const id of ids) {
-        const nid = cloneRec(id);
+        const nid = cloneSubtree(m, id);
         const n = byId(m, nid);
-        const par = parentOf(m, id);
-        if (par && par.id !== nid) par.children.splice(par.children.indexOf(id) + 1, 0, nid);
         // kopyayı biraz kaydır ki görünsün
         const sz = bodySize(id);
         n.tf = n.tf || { t: [0, 0, 0], r: [0, 0, 0], s: [1, 1, 1] };
@@ -719,8 +893,9 @@ export default async function render(root, ctx) {
     } catch { return 1; }
   }
 
-  function setSel(ids) {
+  function setSel(ids, piece = null) {
     ST.sel = ids.filter((id) => byId(ST.model, id));
+    ST.piece = ST.sel.length === 1 && isPartition(byId(ST.model, ST.sel[0])) ? piece : null;
     drawTree();
     drawProps();
     redraw();
@@ -744,6 +919,8 @@ export default async function render(root, ctx) {
       tree.appendChild(empty('Model boş. Yukarıdan bir gövde ekleyin.', 'cad'));
       return;
     }
+    let regNow = [];
+    if (m.nodes.some(isPartition) && ST.ev.hasPieces(m)) { try { regNow = regionsOf(m, ST.ev); } catch { regNow = []; } }
     const rowOf = (n, depth, role) => {
       const err = ST.ev.errors.get(n.id);
       const note = ST.ev.notes.get(n.id);
@@ -751,7 +928,14 @@ export default async function render(root, ctx) {
         n.kind === 'boolean' ? h('span.cad-op', { union: '∪', subtract: '−', intersect: '∩' }[n.op] || '?') : icon(KINDS[n.kind] ? KINDS[n.kind].icon : 'cube', 14),
         h('span.grow.cad-name', n.name),
         isSketch(n) ? h('span.cad-plane', planeLabel(n.params.plane)) : null,
-        role ? h('span.cad-role', role) : null,
+        isPartition(n) ? (() => {
+          const all = (n.children || []).length;
+          const real = ST.ev.hasPieces(m) ? regNow.filter((x) => x.node.id === n.id).length : all;
+          return h('span.cad-role', { class: real < all ? 'warn' : '', title: real < all ? 'Bazı gövdeler boş kaldı (tümüyle altlarındaki gövdenin içinde): Özellikler bölümünde sırayı değiştirin' : '' },
+            real < all ? `${real} / ${all} bölge` : `${all} bölge`);
+        })() : null,
+        role && role.region ? h('span.cad-role', { class: 'cad-kind-' + role.kind, title: `Bölge: ${role.region}` }, KIND_LABEL[role.kind]) : null,
+        role && !role.region ? h('span.cad-role', role) : null,
         err ? h('span.badge.error', 'hata') : null,
         !err && ST.ev.notes.get(n.id) ? h('span.badge.warn', { title: ST.ev.notes.get(n.id) }, '⚠') : null,
         isSketch(n) ? h('button.eye', { type: 'button', title: 'Taslağı düzenle', onclick: (e) => { e.stopPropagation(); editSketch(n.id); } }, icon('sketch', 13)) : null,
@@ -772,6 +956,7 @@ export default async function render(root, ctx) {
         let rl = null;
         if (n.kind === 'boolean') rl = i === 0 ? 'hedef' : ({ union: '+ ekle', subtract: '− araç', intersect: '∩ araç' }[n.op]);
         if (n.kind === 'pattern') rl = 'kaynak';
+        if (isPartition(n)) { const rg = regNow.find((x) => x.node.id === n.id && x.src === c); rl = rg ? { region: rg.name, kind: rg.kind } : 'boş'; }
         rowOf(ch, depth + 1, rl);
       });
     };
@@ -794,7 +979,9 @@ export default async function render(root, ctx) {
       { label: 'Yeniden adlandır…', onClick: () => rename(n) },
       { label: 'Kopyala', icon: 'copy', onClick: () => { setSel([n.id]); duplicate(); } },
       { label: 'Odaklan', icon: 'fit', onClick: () => fit([n.id]) },
-      n.children ? { label: n.kind === 'boolean' ? 'Boolean\'ı çöz (işlenenleri ayır)' : 'Diziyi çöz', onClick: () => { commit((m) => dissolve(m, n.id)); setSel(n.children.slice()); } } : null,
+      n.kind === 'boolean' && n.op === 'subtract' && isTop ? { label: 'Bölgelere ayır (çıkarılan gövdeyi koru)…', icon: 'layers', onClick: () => partitionDialog(n.id) } : null,
+      isPartition(n) ? { label: 'Çıkarma işlemine çevir (tek katı)', onClick: () => { commit((m) => toSubtract(m, n.id)); setSel([n.id]); } } : null,
+      n.children ? { label: n.kind === 'boolean' ? 'Boolean\'ı çöz (işlenenleri ayır)' : isPartition(n) ? 'Bölmeyi çöz (gövdeleri ayır)' : 'Diziyi çöz', onClick: () => { commit((m) => dissolve(m, n.id)); setSel(n.children.slice()); } } : null,
       !isTop ? { label: 'Üst düzeye çıkar (işlemden ayır)', onClick: () => {
         commit((m) => {
           const p = byId(m, par.id);
@@ -809,7 +996,7 @@ export default async function render(root, ctx) {
   }
 
   async function rename(n) {
-    const v = await promptDialog('Ad (bölge/yama adlarında kullanılır):', n.name);
+    const v = await promptDialog('Ad (yama adlarında; bölge adı ayrıca verilmediyse onda da kullanılır):', n.name);
     if (!v) return;
     commit((m) => { byId(m, n.id).name = word(v); });
   }
@@ -821,20 +1008,27 @@ export default async function render(root, ctx) {
     clear(props);
     const ids = ST.sel.filter((id) => byId(ST.model, id));
     if (!ids.length) { props.appendChild(h('div.muted', 'Düzenlemek için ağaçtan ya da 3B görünümden bir gövde seçin.')); return; }
-    if (ids.length > 1) { props.appendChild(h('div.muted', `${ids.length} gövde seçili. Boolean işlemi yapabilir, kopyalayabilir ya da silebilirsiniz.`)); return; }
+    if (ids.length > 1) {
+      props.appendChild(h('div.muted', `${ids.length} gövde seçili. Boolean işlemi yapabilir, kopyalayabilir ya da silebilirsiniz.`));
+      if (ids.every((id) => !parentOf(ST.model, id)) && !ids.some((id) => isPartition(byId(ST.model, id)))) {
+        props.appendChild(h('div.info-box', 'Gövdeler ayrı mesh bölgeleri (akışkan / katı) olacaksa birleştirmek ya da çıkarmak yerine bölgelere ayırın: hiçbir gövde silinmez, ortak yüzeyler arayüz olur. ',
+          btn('Bölgelere ayır…', () => partitionDialog(), { small: true, icon: 'layers', cls: 'box-btn' })));
+      }
+      return;
+    }
     const n = byId(ST.model, ids[0]);
     const set = (fn) => commit((m) => fn(byId(m, n.id)));
     const f = h('div.form');
     f.appendChild(row('Ad', input(n.name, (v) => set((x) => { x.name = word(v); })), 'Bölge (yama) adları bu addan türetilir'));
     const P = n.params || {};
-    const numRow = (label, key, help, unit = 'm', opt = {}) => f.appendChild(row(label, num(P[key] ?? (key === 'angle' ? 360 : P[key]), (v) => set((x) => { x.params[key] = opt.int ? Math.max(opt.min ?? 1, Math.round(v)) : v; }), opt), help, { unit }));
+    const numRow = (label, key, help, unit = unitOf(), opt = {}) => f.appendChild(row(label, num(P[key] ?? (key === 'angle' ? 360 : P[key]), (v) => set((x) => { x.params[key] = opt.int ? Math.max(opt.min ?? 1, Math.round(v)) : v; }), opt), help, { unit }));
     if (isSketch(n)) {
       sketchProps(n, f, set);
       props.appendChild(f);
       return;
     }
     if (n.kind === 'box') {
-      f.appendChild(row('Boyut (dx dy dz)', vec3(P.size, (v) => set((x) => { x.params.size = v.map(Math.abs); })), null, { unit: 'm' }));
+      f.appendChild(row('Boyut (dx dy dz)', vec3(P.size, (v) => set((x) => { x.params.size = v.map(Math.abs); })), null, { unit: unitOf() }));
     } else if (n.kind === 'cylinder') {
       numRow('Yarıçap', 'r'); numRow('Yükseklik', 'h'); numRow('Segment', 'n', 'Çevredeki yüz sayısı (pürüzsüzlük)', '', { int: true, min: 3 });
     } else if (n.kind === 'cone') {
@@ -852,7 +1046,7 @@ export default async function render(root, ctx) {
       numRow('Segment (yay)', 'm', 'Yay boyunca dilim sayısı', '', { int: true, min: 1 });
       f.appendChild(h('div.faint', 'Giriş ucu (R 0 0) merkezli, y=0 düzleminde; akış +y yönünde döner. Silindiri ucuna "Y" ekseniyle yerleştirin.'));
     } else if (n.kind === 'wedge') {
-      f.appendChild(row('Boyut (x y z)', vec3(P.size, (v) => set((x) => { x.params.size = v.map(Math.abs); })), 'Dik üçgen kesit x–y düzleminde, z kalınlık', { unit: 'm' }));
+      f.appendChild(row('Boyut (x y z)', vec3(P.size, (v) => set((x) => { x.params.size = v.map(Math.abs); })), 'Dik üçgen kesit x–y düzleminde, z kalınlık', { unit: unitOf() }));
     } else if (n.kind === 'extrude' || n.kind === 'revolve') {
       const ta = h('textarea.inp.cad-pts', { rows: 3, spellcheck: false }, formatPoints(P.pts));
       ta.addEventListener('change', () => {
@@ -890,15 +1084,24 @@ export default async function render(root, ctx) {
           i > 0 ? iconBtn('arrow', 'Hedef yap', () => set((x) => { const a = x.children; a.unshift(a.splice(i, 1)[0]); }), { size: 13 }) : null));
       });
       f.appendChild(row('İşlenenler', lst, 'Çıkar işleminde ilk gövde hedef, diğerleri araçtır. Sıra önemli.'));
+      if (n.op === 'subtract' && !parentOf(ST.model, n.id)) {
+        f.appendChild(h('div.info-box',
+          'Çıkar işlemi tek bir katı bırakır: çıkarılan (araç) gövde modelden silinir. Araç gövde de ayrı bir bölge olarak kalsın istiyorsanız ',
+          '(ör. boru cidarı katı, içi akışkan: çok bölgeli / eşlenik ısı transferi modeli) bu düğümü bölgelere ayırın.'));
+        f.appendChild(h('div.btn-row', btn('Bölgelere ayır…', () => partitionDialog(n.id), { small: true, primary: true, icon: 'layers',
+          title: 'Hedef gövde oyulmuş hâliyle kalır, çıkarılan gövdeler de ayrı bölge olur; ortak yüzeyleri bölge arayüzüdür' })));
+      }
+    } else if (isPartition(n)) {
+      partitionProps(n, f, set);
     } else if (n.kind === 'pattern') {
       f.appendChild(row('Dizi tipi', select([['linear', 'Doğrusal'], ['polar', 'Dairesel']], P.mode, (v) => set((x) => { x.params.mode = v; }))));
       numRow('Adet (kaynak dahil)', 'count', null, '', { int: true, min: 1 });
       if (P.mode === 'polar') {
         f.appendChild(row('Eksen', select([['x', 'x'], ['y', 'y'], ['z', 'z']], P.axis || 'z', (v) => set((x) => { x.params.axis = v; }))));
         numRow('Toplam açı', 'angle', '360 → tam çevre eşit aralıklı', '°');
-        f.appendChild(row('Merkez', vec3(P.centre || [0, 0, 0], (v) => set((x) => { x.params.centre = v; })), null, { unit: 'm' }));
+        f.appendChild(row('Merkez', vec3(P.centre || [0, 0, 0], (v) => set((x) => { x.params.centre = v; })), null, { unit: unitOf() }));
       } else {
-        f.appendChild(row('Adım (dx dy dz)', vec3(P.step || [1, 0, 0], (v) => set((x) => { x.params.step = v; })), 'Ardışık kopyalar arası öteleme', { unit: 'm' }));
+        f.appendChild(row('Adım (dx dy dz)', vec3(P.step || [1, 0, 0], (v) => set((x) => { x.params.step = v; })), 'Ardışık kopyalar arası öteleme', { unit: unitOf() }));
       }
     }
     props.appendChild(f);
@@ -906,8 +1109,8 @@ export default async function render(root, ctx) {
     // transform
     const tf = n.tf || { t: [0, 0, 0], r: [0, 0, 0], s: [1, 1, 1] };
     const tfForm = h('div.form',
-      h('div.form-heading', n.kind === 'boolean' || n.kind === 'pattern' ? 'Dönüşüm (sonuca uygulanır, orijine göre)' : 'Konum ve yön'),
-      row(n.kind === 'extrude' || n.kind === 'revolve' || n.kind === 'import' || isSketchFeature(n) ? 'Öteleme' : 'Merkez', vec3(tf.t, (v) => set((x) => { x.tf.t = v; })), null, { unit: 'm' }),
+      h('div.form-heading', n.kind === 'boolean' || n.kind === 'pattern' || isPartition(n) ? 'Dönüşüm (sonuca uygulanır, orijine göre)' : 'Konum ve yön'),
+      row(n.kind === 'extrude' || n.kind === 'revolve' || n.kind === 'import' || isSketchFeature(n) ? 'Öteleme' : 'Merkez', vec3(tf.t, (v) => set((x) => { x.tf.t = v; })), null, { unit: unitOf() }),
       row('Döndürme (x y z)', vec3(tf.r, (v) => set((x) => { x.tf.r = v; }), { step: 15 }), 'Derece; önce x, sonra y, sonra z ekseni etrafında', { unit: '°' }),
       row('Ölçek (x y z)', vec3(tf.s, (v) => set((x) => { x.tf.s = v.map((a) => (a === 0 ? 1 : a)); }), { step: 0.1 }), 'Negatif değer aynalar (ör. y = −1 → xz düzlemine göre ayna)'),
       h('div.btn-row',
@@ -923,12 +1126,12 @@ export default async function render(root, ctx) {
       const half = P.size.map((s) => Math.abs(s) / 2);
       const mn = tf.t.map((c, i) => c - half[i]), mx = tf.t.map((c, i) => c + half[i]);
       props.appendChild(h('div.form',
-        row('Min köşe', vec3(mn, (v) => set((x) => { const M = mx; x.params.size = v.map((a, i) => Math.abs(M[i] - a)); x.tf.t = v.map((a, i) => (a + M[i]) / 2); })), 'Kutuyu köşe koordinatlarıyla tanımlayın (ör. akış alanı)', { unit: 'm' }),
-        row('Maks köşe', vec3(mx, (v) => set((x) => { const N = mn; x.params.size = v.map((a, i) => Math.abs(a - N[i])); x.tf.t = v.map((a, i) => (a + N[i]) / 2); })), null, { unit: 'm' })));
+        row('Min köşe', vec3(mn, (v) => set((x) => { const M = mx; x.params.size = v.map((a, i) => Math.abs(M[i] - a)); x.tf.t = v.map((a, i) => (a + M[i]) / 2); })), 'Kutuyu köşe koordinatlarıyla tanımlayın (ör. akış alanı)', { unit: unitOf() }),
+        row('Maks köşe', vec3(mx, (v) => set((x) => { const N = mn; x.params.size = v.map((a, i) => Math.abs(a - N[i])); x.tf.t = v.map((a, i) => (a + N[i]) / 2); })), null, { unit: unitOf() })));
     }
 
     // regions
-    if (!['boolean', 'pattern'].includes(n.kind)) {
+    if (!['boolean', 'pattern', 'partition'].includes(n.kind)) {
       const faces = facesOf(n, ST.ev.imports.get(P.path), ST.model);
       const rg = h('div.form', h('div.form-heading', 'Yüzey bölgeleri (snappy yama adları)'),
         h('div.faint', 'Daha kolayı: Sınırlar bölümünde "Yüz seçerek adlandır"a basıp yüzlere 3B görünümde tıklayın.'),
@@ -965,6 +1168,69 @@ export default async function render(root, ctx) {
     else if (ST.ev.notes.get(n.id)) props.appendChild(h('div.warn-box', '⚠ ' + ST.ev.notes.get(n.id)));
   }
 
+  /** Bölme düğümü: bölge tablosu (ad, tür, sıra, görünürlük), gövde ekleme, çözme. */
+  function partitionProps(n, f, set) {
+    const m = ST.model;
+    let R = null;
+    if (ST.ev.hasPieces(m)) { try { R = regionSurface(m, ST.ev); } catch { R = null; } }
+    if (!R) ST.propsPending = true;        // hesap bitince (doRedraw) özellikler yeniden çizilir
+    const pcs = R ? new Map(ST.ev.pieces(m, n.id).map((p) => [p.src, p])) : new Map();
+    const rcol = regionColors(R);
+    const U = m.unit === 'mm' ? 'mm' : 'm';
+    const lst = h('div.stack.cad-parts');
+    (n.children || []).forEach((c, i) => {
+      const ch = byId(m, c);
+      if (!ch) return;
+      const info = partInfo(m, n, c);
+      const rg = R && R.regions.find((x) => x.node.id === n.id && x.src === c);
+      const kind = rg ? rg.kind : (info.kind || 'solid');
+      const pid = pieceId(n.id, c);
+      const col = rcol.get(pid) || [0.5, 0.5, 0.5];
+      const pc = pcs.get(c);
+      const me = pc && pc.polys.length ? meshOf(pc.polys) : null;
+      const hid = ST.pieceHidden.has(pid);
+      lst.appendChild(h('div.cad-part', { class: ST.piece === c ? 'sel' : '' },
+        h('span.cad-swatch', { style: { background: css(col) } }),
+        input(info.name, (v) => set((x) => setPart({ nodes: [x] }, x.id, c, { name: v === ch.name ? null : v })), { cls: 'mono' }),
+        select([['fluid', 'akışkan'], ['solid', 'katı']], kind, (v) => set((x) => setPart({ nodes: [x] }, x.id, c, { kind: v }))),
+        iconBtn('chevU', 'Yukarı (bu gövde alttakiler tarafından oyulur)', () => set((x) => { const a = x.children; if (i > 0) [a[i - 1], a[i]] = [a[i], a[i - 1]]; }), { size: 13 }),
+        iconBtn('chevD', 'Aşağı (bu gövde bütün kalır, üsttekileri oyar)', () => set((x) => { const a = x.children; if (i < a.length - 1) [a[i], a[i + 1]] = [a[i + 1], a[i]]; }), { size: 13 }),
+        iconBtn(hid ? 'eyeOff' : 'eye', hid ? 'Bu bölgeyi 3B görünümde göster' : 'Bu bölgeyi 3B görünümde gizle (yalnızca görünüm; dışa aktarımı etkilemez)', () => {
+          if (hid) ST.pieceHidden.delete(pid); else ST.pieceHidden.add(pid);
+          drawProps(); redraw();
+        }, { size: 13 }),
+        iconBtn('target', 'Kaynak gövdeyi seç (boyutlarını düzenlemek için)', () => setSel([c]), { size: 13 })));
+      const sub = [];
+      if (!R) sub.push('hesaplanıyor…');
+      else if (!rg) sub.push('boş: bu gövde tümüyle alttaki gövdelerin içinde kalıyor');
+      else {
+        if (me) sub.push(`hacim ${fmt(me.volume, 4)} ${U}³`);
+        if (rg.gap > 0) sub.push(`en dar yer ≈ ${fmt(rg.gap, 3)} ${U}`);
+        sub.push(rg.neighbours.length ? `komşu: ${rg.neighbours.map((q) => `${q.name} (${fmt(q.area, 3)} ${U}²)`).join(', ')}` : 'hiçbir bölgeye değmiyor');
+      }
+      lst.appendChild(h('div.faint.cad-part-sub', { class: rg ? '' : 'warn' }, `${ch.name} → ${sub.join(' · ')}`));
+    });
+    f.appendChild(h('div.form-heading', 'Mesh bölgeleri (sıra önemli)'));
+    f.appendChild(lst);
+    f.appendChild(h('div.faint', 'Kesişen hacim listede ALTTA olan gövdeye verilir (alttaki bütün kalır, üsttekiler oyulur). Ad, OpenFOAM bölge klasörünün adıdır.'));
+    const free = topLevel(m).filter((x) => x.id !== n.id && !isPartition(x));
+    if (free.length) {
+      f.appendChild(row('Gövde ekle', select([['', 'Bölgeye dönüştürülecek gövde…'], ...free.map((x) => [x.id, x.name])], '', (v) => {
+        if (!v) return;
+        commit((mm) => { const x = byId(mm, n.id); x.children.push(v); x.parts = x.parts || {}; x.parts[v] = { kind: guessKind(v) }; });
+      }), 'Seçilen üst düzey gövde listenin sonuna eklenir (bütün kalır, diğerleri ondan oyulur)'));
+    }
+    if (R) {
+      for (const p of R.problems) f.appendChild(h(R.blockers.includes(p) ? 'div.error-box' : 'div.warn-box', p));
+      const lonely = R.regions.filter((x) => x.node.id === n.id && !x.neighbours.length);
+      if (R.regions.length > 1 && lonely.length) f.appendChild(h('div.warn-box', `${lonely.map((x) => x.name).join(', ')}: başka hiçbir bölgeye değmiyor; bu bölge(ler) ile diğerleri arasında ısı geçişi olmaz.`));
+    }
+    f.appendChild(h('div.btn-row',
+      btn('Bölmeyi çöz', () => { const kids = n.children.slice(); commit((mm) => dissolve(mm, n.id)); setSel(kids); }, { small: true, title: 'Gövdeler oyulmamış özgün hâlleriyle üst düzeye döner' }),
+      btn('Çıkarma işlemine çevir', () => { commit((mm) => toSubtract(mm, n.id)); setSel([n.id]); }, { small: true, ghost: true, title: 'İlk gövde hedef, diğerleri araç olur: tek katı kalır' })));
+    f.appendChild(h('div.faint', 'Dışa aktarım: aşağıdaki "Dışa aktar" bölümünde "Çok bölgeli olarak dışa aktar" yüzeyi, bölge listesini ve her bölgenin iç noktasını vakaya yazar.'));
+  }
+
   function sketchProps(n, f, set) {
     const P = n.params;
     const pl = P.plane || { type: 'XY', offset: 0 };
@@ -975,9 +1241,9 @@ export default async function render(root, ctx) {
       x.params.plane = v === 'custom' ? o : { type: v, offset: Number(o.offset) || 0 };
     }))));
     f.appendChild(row(pl.type === 'custom' ? 'Normal boyunca kaydırma' : 'Düzlem konumu', num(pl.offset || 0, (v) => set((x) => { x.params.plane.offset = v; })),
-      'XY: z, XZ: y, YZ: x koordinatı; yüz düzleminde normal yönünde kaydırma', { unit: 'm' }));
+      'XY: z, XZ: y, YZ: x koordinatı; yüz düzleminde normal yönünde kaydırma', { unit: unitOf() }));
     if (pl.type === 'custom') {
-      f.appendChild(row('Başlangıç noktası', vec3(pl.origin, (v) => set((x) => { x.params.plane.origin = v; })), 'Taslağın (0, 0) noktası', { unit: 'm' }));
+      f.appendChild(row('Başlangıç noktası', vec3(pl.origin, (v) => set((x) => { x.params.plane.origin = v; })), 'Taslağın (0, 0) noktası', { unit: unitOf() }));
       f.appendChild(row('Normal', vec3(pl.normal, (v) => set((x) => { x.params.plane.normal = v; })), 'Çekme "normal yönünde" bu yöne gider'));
       f.appendChild(row('Taslak x yönü', vec3(pl.xdir, (v) => set((x) => { x.params.plane.xdir = v; })), 'Normale dik olmalı; değilse izdüşümü alınır'));
     }
@@ -996,7 +1262,7 @@ export default async function render(root, ctx) {
     const ts = P.tess || {};
     f.appendChild(row('Eğri çözünürlüğü', select([['n', 'Tam çember başına segment'], ['tol', 'Kiriş toleransı']], ts.mode || 'n',
       (v) => set((x) => { x.params.tess = { ...(x.params.tess || {}), mode: v }; })), 'Yay, daire ve eğriler katı oluşturulurken bu ayarla çokgenleştirilir'));
-    if (ts.mode === 'tol') f.appendChild(row('Kiriş toleransı', num(ts.tol ?? 0.001, (v) => { if (v > 0) set((x) => { x.params.tess = { ...(x.params.tess || {}), tol: v }; }); }), 'Yay ile kirişi arasındaki en büyük uzaklık', { unit: 'm' }));
+    if (ts.mode === 'tol') f.appendChild(row('Kiriş toleransı', num(ts.tol ?? 0.001, (v) => { if (v > 0) set((x) => { x.params.tess = { ...(x.params.tess || {}), tol: v }; }); }), 'Yay ile kirişi arasındaki en büyük uzaklık', { unit: unitOf() }));
     else f.appendChild(row('Segment (tam çember)', num(ts.n ?? 64, (v) => set((x) => { x.params.tess = { ...(x.params.tess || {}), n: Math.max(3, Math.round(v)) }; }), { int: true })));
     const users = sketchUsers(ST.model, n.id);
     const ul = h('div.cad-sklist');
@@ -1082,7 +1348,7 @@ export default async function render(root, ctx) {
       f.appendChild(h('div.info-box', h('span', 'Bu özellik bir boolean işleminin parçası:'), ' ', h('b', par.name)));
       f.appendChild(h('div.btn-row', btn('Boolean düğümünü seç', () => setSel([par.id]), { small: true })));
     } else {
-      const targets = topLevel(m).filter((x) => x.id !== n.id);
+      const targets = topLevel(m).filter((x) => x.id !== n.id && !isPartition(x));      // bölme işlem hedefi olamaz (bölgeler kaybolurdu)
       if (targets.length) {
         let op = 'union', tgt = targets[0].id;
         f.appendChild(h('div.form-heading', 'Mevcut gövdeyle işlem'));
@@ -1148,29 +1414,55 @@ export default async function render(root, ctx) {
     scene.v.clear('cad');
     let bodies = [];
     try { bodies = ST.ev.bodies(m); } catch (e) { toast(e.message, 'error'); }
+    const R = regionData();
+    const rmap = new Map(R ? R.regions.map((r) => [r.id, r]) : []);
+    const rcol = regionColors(R);
     if (ST.faceMode) {
-      // yüz seçim kipi: her kaynak yüz ayrı nesne, yama adının rengiyle; seçili yüzler sarı
+      // yüz seçim kipi: her kaynak yüz ayrı nesne, yama adının rengiyle; seçili yüzler sarı.
+      // Bölme parçalarında yalnızca gerçek dış sınır yüzleri seçilebilir; arayüzler ayrı (mor) çizilir.
       faceObjs.clear();
-      for (const b of bodies) addFaces(b.node, meshOf(b.polys));
+      for (const b of bodies) {
+        if (!b.piece) { addFaces(b.node.id, b.node.name, meshOf(b.polys)); continue; }
+        const rg = rmap.get(b.id);
+        if (!rg || ST.pieceHidden.has(b.id)) continue;
+        addFaces(b.id, rg.name, meshOf(rg.free));
+        if (rg.contact.length) addInterface(b.id, meshOf(rg.contact));
+      }
       refreshTree();
       drawResult(performance.now() - t0);
+      if (ST.propsPending) { ST.propsPending = false; drawProps(); }
+      partNote(R);
       return;
     }
+    // seçili gövde başka bir gövdenin içindeyse (ör. borunun içindeki akışkan silindiri) dıştaki yarı saydam çizilir
+    const meshes = bodies.map((b) => meshOf(b.polys));
+    const selBox = bodies.map((b, i) => (!b.piece && ST.sel.includes(b.node.id) && meshes[i].nTriangles ? meshes[i].bounds : null)).filter(Boolean);
+    const holdsSel = (me) => me.nTriangles > 0 && selBox.some((sb) => sb[0].every((x, k) => x >= me.bounds[0][k] - 1e-9) && sb[1].every((x, k) => x <= me.bounds[1][k] + 1e-9));
     bodies.forEach((b, i) => {
-      const me = meshOf(b.polys);
+      const me = meshes[i];
       const sel = ST.sel.includes(b.node.id);
-      addBody(`cad:${b.node.id}`, me, sel ? SEL : (b.node.color || PALETTE[i % PALETTE.length]), { name: b.node.name, sel, opacity: sel && ST.sel.length === 1 && b.node.children ? 0.5 : 1 });
       keep.add(b.node.id);
+      if (b.piece) {
+        // bölge: türüne göre renk; içinden başka gövde oyulmuşsa yarı saydam (içteki bölge görünsün)
+        if (ST.pieceHidden.has(b.id)) return;
+        const rg = rmap.get(b.id);
+        const pick = sel && ST.piece === b.piece.src;
+        const nm = !rg ? b.node.name : rg.kind === 'fluid' ? `${rg.name} (akışkan)` : `${rg.name} (katı)`;
+        addBody(`cad:${b.id}`, me, pick ? SEL : (rcol.get(b.id) || PALETTE[i % PALETTE.length]), { name: nm, sel, opacity: rg && rg.hollow && !pick ? 0.42 : 1 });
+        return;
+      }
+      addBody(`cad:${b.node.id}`, me, sel ? SEL : (b.node.color || PALETTE[i % PALETTE.length]), { name: b.node.name, sel,
+        opacity: sel && ST.sel.length === 1 && b.node.children ? 0.5 : (!sel && holdsSel(me) ? 0.35 : 1) });
     });
     // seçili düğümün işlenenleri / seçili alt düğüm: saydam "hayalet"
     for (const id of ST.sel) {
       const n = byId(m, id);
       if (!n) continue;
       if (!keep.has(id)) {
-        const me = meshOf(ST.ev.solid(m, id));
+        const me = meshOf(isPartition(n) ? ST.ev.whole(m, id) : ST.ev.solid(m, id));
         addBody(`cad:${id}`, me, SEL, { name: n.name, opacity: 0.45, ghost: true });
       }
-      if (n.children && ST.sel.length === 1) {
+      if (n.children && ST.sel.length === 1 && !isPartition(n)) {
         n.children.forEach((c, i) => {
           const cn = byId(m, c);
           if (!cn) return;
@@ -1184,7 +1476,15 @@ export default async function render(root, ctx) {
     drawResult(performance.now() - t0);
     drawTree();
     const sig = JSON.stringify([...ST.ev.errors, ...ST.ev.notes]);
-    if (sig !== ST.noteSig) { ST.noteSig = sig; drawProps(); }
+    if (sig !== ST.noteSig || ST.propsPending) { ST.noteSig = sig; ST.propsPending = false; drawProps(); }
+    partNote(R);
+  }
+
+  /** Görünür bölme düğümlerinin bölge verisi (yoksa null). Parçalar önbellekteyse hesap gerektirmez. */
+  function regionData() {
+    const m = ST.model;
+    if (!m || !topLevel(m).some((n) => isPartition(n) && !n.hidden)) return null;
+    try { return regionSurface(m, ST.ev); } catch (e) { console.warn(e); return null; }
   }
 
   /** Taslak eğrileri (3B): seçili taslaklar, seçili özelliğin taslakları ve henüz kullanılmayan taslaklar; "tümü" açıksa hepsi */
@@ -1217,7 +1517,7 @@ export default async function render(root, ctx) {
     }
   }
 
-  function addFaces(node, me) {
+  function addFaces(base, bodyName, me) {
     if (!me.nTriangles) return;
     const P = me.positions;
     for (let r = 0; r < me.regions.length; r++) {
@@ -1236,14 +1536,21 @@ export default async function render(root, ctx) {
       }
       if (!ind.length) continue;
       const name = tagName(ST.model, tag);
-      const id = `cad:${node.id}:f${r}`;
+      const id = `cad:${base}:f${r}`;
       scene.v.addMesh(id, { positions: Float32Array.from(pos), indices: Uint32Array.from(ind), color: ST.faceSel.includes(tag) ? FSEL : nameColor(name),
         name: `${faceLabel(ST.model, tag)} → ${name}`, group: 'cad', colorBy: 'solid', representation: 'surface' });
       faceObjs.set(id, tag);
     }
     if (me.featureEdges.length) {
-      scene.v.addLines(`cadE:${node.id}`, { positions: Float32Array.from(P), indices: me.featureEdges, color: [0.08, 0.09, 0.11], width: 1.4, group: 'cad', pickable: false, name: `${node.name} kenarlar` });
+      scene.v.addLines(`cadE:${base}`, { positions: Float32Array.from(P), indices: me.featureEdges, color: [0.08, 0.09, 0.11], width: 1.4, group: 'cad', pickable: false, name: `${bodyName} kenarlar` });
     }
+  }
+
+  /** Bölge arayüzü (yüz seçim kipinde): seçilemez, ayrı renkte. */
+  function addInterface(base, me) {
+    if (!me.nTriangles) return;
+    scene.v.addMesh(`cad:${base}:if`, { positions: Float32Array.from(me.positions), indices: me.tris, color: IFACE_COL, name: 'bölge arayüzü',
+      group: 'cad', colorBy: 'solid', representation: 'surface', pickable: false });
   }
 
   function setFaceMode(on) {
@@ -1365,15 +1672,25 @@ export default async function render(root, ctx) {
       const bx = P[3 * k] - P[3 * i], by = P[3 * k + 1] - P[3 * i + 1], bz = P[3 * k + 2] - P[3 * i + 2];
       g.area += 0.5 * Math.hypot(ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx);
     }
-    const tbl = h('table.tbl.cad-bnd', h('tr', h('th', ''), h('th', 'Yama adı'), h('th', 'Yüz'), h('th', 'Alan'), h('th', '')));
+    const tbl = h('table.tbl.cad-bnd', h('tr', h('th', ''), h('th', 'Yama adı'), h('th', 'Yüz'), h('th', 'Yüz alanı'), h('th', '')));
     for (const g of groups) {
       const tags = [...g.tags];
+      if (tags.length && tags.every(isInterfaceTag)) {
+        // bölge arayüzü: ad verilemez, mesh bölgelere ayrılınca iki yanda eşlenmiş yamalara dönüşür
+        tbl.appendChild(h('tr.cad-if', { title: 'Bölge arayüzü: mesh bölgelere ayrıldığında iki tarafta birbirine eşlenmiş (mappedWall) yamalara dönüşür; ısı bu yüzeyden geçer. Ad verilemez.' },
+          h('td', h('span.cad-swatch', { style: { background: css(IFACE_COL) } })),
+          h('td.mono', g.name, ' ', h('span.cad-role', 'arayüz')),
+          h('td.num', ''),
+          h('td.num', fmt(g.area, 3) + ` ${unitOf()}²`),
+          h('td', '')));
+        continue;
+      }
       const selAll = ST.faceMode && tags.length && tags.every((t) => ST.faceSel.includes(t));
       const tr = h('tr', { class: selAll ? 'sel' : '', title: tags.map((t) => faceLabel(ST.model, t)).join('\n') },
         h('td', h('span.cad-swatch', { style: { background: css(nameColor(g.name)) } })),
         h('td.mono', g.name),
         h('td.num', String(tags.length)),
-        h('td.num', fmt(g.area, 3) + ' m²'),
+        h('td.num', fmt(g.area, 3) + ` ${unitOf()}²`),
         h('td', iconBtn('file', 'Bu yamayı yeniden adlandır', async (e) => {
           e.stopPropagation();
           const v = await promptDialog(`"${g.name}" yamasının yeni adı (${tags.length} yüz):`, g.name);
@@ -1406,6 +1723,46 @@ export default async function render(root, ctx) {
   }
 
   // (lastResult: see top)
+  /** Gizli üst düzey gövdeler dışa aktarılmaz: adlarını ve "hepsini göster"i veren satır (yoksa null) */
+  function hiddenNote() {
+    const hid = topLevel(ST.model).filter((n) => n.hidden && !isSketch(n));
+    if (!hid.length) return null;
+    return h('div.faint', `Gizli gövdeler dışa aktarılmaz: ${hid.map((n) => n.name).join(', ')}. `,
+      btn('Hepsini göster', () => commit((mm) => { for (const n of topLevel(mm)) if (!isSketch(n)) n.hidden = false; }), { small: true, ghost: true }));
+  }
+
+  /** Çok bölgeli dışa aktarımdan sonraki "sıradaki adım" kutusu (model değişmediği sürece yeniden çizimlerde de gösterilir) */
+  function afterExport(r) {
+    return [
+      h('div.ok-box', r.converted ? `Vaka çok bölgeli (CHT) vakaya dönüştürüldü: çözücü ${r.solver}. ` : null,
+        `${r.path} hazır; bölgeler ve bölge noktaları vakaya kaydedildi. Sıradaki adım mesh: sihirbaz bölgeleri tanır, mesh'ten sonra bölgelere ayırma adımlarını kendiliğinden ekler.`),
+      r.removedRegions && r.removedRegions.length ? h('div.faint', `Modelde artık bulunmayan bölgeler listeden çıkarıldı: ${r.removedRegions.join(', ')} (dosyaları duruyor).`) : null,
+      r.snappyStale ? h('div.warn-box', 'Yüzey adları değişti: mevcut snappyHexMeshDict eski adlarla yazılmış. Mesh panelinde "Sihirbazla yeniden oluştur" ile yenileyin.')
+        : (r.hasMesh ? h('div.info-box', 'Vakadaki mesh önceki modele ait: mesh\'i yeniden oluşturun.') : null),
+      r.removedTopoSet ? h('div.faint', 'system/topoSetDict içindeki hücre bölgesi (cellZone) tanımları kaldırıldı: bölgeler artık CAD modelinden geliyor (dosyanın eski hali Dosyalar panelindeki geçmişte durur).') : null,
+      h('div.btn-row',
+        btn('snappyHexMesh sihirbazı', () => navigate('mesh', 'snappy'), { small: true, icon: 'grid', primary: true }),
+        btn('Çok Bölge (CHT) paneli', () => navigate('regions'), { small: true, icon: 'layers', title: 'Malzeme, başlangıç sıcaklığı ve ısı kaynağı bölge bölge buradan seçilir' }),
+        btn('Geometri paneli', () => navigate('geometry'), { small: true, icon: 'cube' })),
+    ].filter(Boolean);
+  }
+
+  /** Vakadaki bölge türü CAD modelindekinden farklı (Çok Bölge (CHT) panelinde değiştirilmiş) → 'case' | 'model' | null */
+  function kindDialog(diff) {
+    return new Promise((resolve) => {
+      let done = false;
+      const fin = (v) => { if (!done) { done = true; resolve(v); } };
+      const body = h('div.stack',
+        h('div.warn-box', 'Bölge türü vakada ve CAD modelinde farklı (tür, Çok Bölge (CHT) panelinde değiştirilmiş):'),
+        h('ul', ...diff.map((d) => h('li', `${d.r.name}: vakada ${KIND_LABEL[d.was]}, CAD modelinde ${KIND_LABEL[d.r.kind]}`))),
+        h('div.faint', 'Bir bölgenin türü değişirse sözlükleri yeniden yazılır: malzeme, başlangıç sıcaklığı ve ısı kaynağı varsayılana döner.'));
+      modal({ title: 'Bölge türü uyuşmuyor', body, onClose: () => fin(null), actions: [
+        { label: 'Vazgeç', onClick: () => fin(null) },
+        { label: 'CAD modelindeki türü yaz', onClick: () => fin('model') },
+        { label: 'Vakadaki türü koru', primary: true, onClick: () => fin('case') }] });
+    });
+  }
+
   function drawResult(ms) {
     clear(result);
     clear(exportBox);
@@ -1418,6 +1775,8 @@ export default async function render(root, ctx) {
       return;
     }
     const t0 = performance.now();
+    const R = regionData();
+    if (R && R.regions.length >= 2) { drawRegionResult(m, R, ms); return; }
     const polys = ST.ev.result(m);
     const raw = meshOf(polys);
     const me = namedMesh(m, raw);      // kaynak yüzler → yama adları
@@ -1441,8 +1800,9 @@ export default async function render(root, ctx) {
       h('span', 'Hacim / alan'), h('span', `${fmt(me.volume, 5)} ${U}³ / ${fmt(me.area, 5)} ${U}²`),
       h('span', 'Sınır kutusu'), h('span', `(${mn.map((x) => fmt(x, 4)).join(' ')}) – (${mx.map((x) => fmt(x, 4)).join(' ')})`),
       h('span', 'Boyut'), h('span', mx.map((x, i) => fmt(x - mn[i], 4)).join(' × ') + ' ' + U),
-      h('span', 'Bölgeler'), h('span', me.regions.join(', ')),
+      h('span', 'Yamalar'), h('span', me.regions.join(', ')),
       h('span', 'Süre'), h('span', `${tm.toFixed(0)} ms`)));
+    if (R) for (const pr of R.problems) result.appendChild(h(R.blockers.includes(pr) ? 'div.error-box' : 'div.warn-box', pr));
     if (!closed) result.appendChild(h('div.warn-box', 'Sonuç tam kapalı değil (çok ince/teğet kesişimler olabilir). snappyHexMesh çoğu durumda yine çalışır; sorun olursa gövdeleri biraz kaydırın ya da segment sayısını değiştirin.'));
     if (uf === 1 && Math.max(...mx.map((x, i) => x - mn[i])) > 50) result.appendChild(h('div.warn-box', 'Boyutlar büyük: OpenFOAM metre kullanır. Milimetre ile çizdiyseniz aşağıda "Model birimi"ni mm yapın (dışa aktarımda ×0.001 uygulanır).'));
 
@@ -1453,8 +1813,16 @@ export default async function render(root, ctx) {
     exportBox.append(
       h('div.form', row('Model birimi', select([['m', 'metre (m)'], ['mm', 'milimetre (mm) → STL ×0.001 ile metreye çevrilir']], m.unit || 'm', (v) => commit((mm) => { mm.unit = v; })), 'STL her zaman metre olarak yazılır (OpenFOAM SI)'),
         row('Dosya adı', h('span.hstack.grow', fileIn, h('span.faint', '.stl')), 'constant/triSurface/<ad>.stl olarak yazılır (varsa yedeklenip üzerine yazılır)')),
-      h('div.faint', `Bölgeler (ayrı solid → snappy yamaları): ${me.regions.join(', ')}`),
+      h('div.faint', `Yamalar (ayrı solid → snappy yamaları): ${me.regions.join(', ')}`),
       tops.length > 1 ? h('div.faint', 'Not: görünür üst düzey gövdeler dışa aktarımda tek STL içinde birleştirilir. Her gövdeyi ayrı dosyaya yazmak için "Gövdeleri ayrı yaz" düğmesini kullanın (ör. araç ayrı, tünel ayrı).') : null,
+      tops.length > 1 && !tops.some(isPartition) ? h('div.info-box',
+        'Gövdeler ayrı mesh bölgeleri olacaksa (ör. akışkan + katı: eşlenik ısı transferi) birleştirmek yerine bölgelere ayırın: ortak yüzeyler arayüz olur, bölge noktaları kendiliğinden hesaplanır. ',
+        btn('Bölgelere ayır…', () => { ST.sel = tops.map((x) => x.id); partitionDialog(); }, { small: true, icon: 'layers', cls: 'box-btn' })) : null,
+      tops.length === 1 && tops[0].kind === 'boolean' && tops[0].op === 'subtract' ? h('div.info-box',
+        'Çıkarılan gövde de ayrı bir mesh bölgesi olacaksa (ör. borunun içindeki akışkan: eşlenik ısı transferi) çıkarma işlemini bölgelere ayırın. ',
+        btn('Bölgelere ayır…', () => partitionDialog(tops[0].id), { small: true, icon: 'layers', cls: 'box-btn' })) : null,
+      tops.some(isPartition) ? h('div.warn-box', 'Bölme düğümü tek bölge veriyor (bir gövde boş kaldı ya da bölmede tek gövde var): çok bölgeli dışa aktarım yapılamaz. Bölmeyi seçip Özellikler → "Mesh bölgeleri" listesinde sırayı düzeltin (içteki gövde altta olmalı). Aşağıdaki düğme tek parça STL yazar.') : null,
+      hiddenNote(),
       h('div.btn-row',
         btn('triSurface\'e kaydet', async () => {
           const fname = word(st.file);
@@ -1475,13 +1843,18 @@ export default async function render(root, ctx) {
         tops.length > 1 ? btn('Gövdeleri ayrı yaz', async () => {
           const fname = word(st.file);
           const parts = tops.map((nd) => {
-            const mm = namedMesh(m, meshOf(ST.ev.solid(m, nd.id)));
+            const mm = namedMesh(m, meshOf(ST.ev.whole(m, nd.id)));
             return { file: `${fname}_${nd.name}`, stl: toSTL(scaleMesh(mm, uf), word(nd.name)) };
           });
           const r = await api.post('cad/export_parts', { case: S.case, name: ST.name, parts, model: ST.model });
           ST.lastSaved = JSON.stringify(ST.model);
           await refreshSummary().catch(() => {});
           toast(`${r.files.length} dosya yazıldı: ${r.files.map((x) => x.file).join(', ')}`, 'ok', 7000);
+          clear(after);
+          after.append(h('div.ok-box', `${r.files.length} dosya constant/triSurface içinde hazır. Aynı klasördeki eski birleşik STL de mesh'e girer: gerekmiyorsa Geometri panelinden silin.`),
+            h('div.btn-row',
+              btn('snappyHexMesh sihirbazı', () => navigate('mesh', 'snappy'), { small: true, icon: 'grid', primary: true }),
+              btn('Geometri paneli', () => navigate('geometry'), { small: true, icon: 'cube' })));
         }, { icon: 'save', title: 'Her üst düzey gövde constant/triSurface/<ad>_<gövde>.stl olarak ayrı yazılır' }) : null,
         btn('STL indir', () => {
           const blob = new Blob([toSTL(scaleMesh(me, uf), word(st.file))], { type: 'model/stl' });
@@ -1491,7 +1864,170 @@ export default async function render(root, ctx) {
     const after = h('div.stack');
     exportBox.appendChild(after);
   }
+
+  /**
+   * Çok bölgeli model (bölme düğümü, ≥ 2 bölge): sonuç özeti bölge tablosu + arayüzlerdir; dışa aktarım tek adımda
+   * yüzeyi (arayüzler tek kopya), bölge listesini ve bölge noktalarını vakaya yazar.
+   */
+  function drawRegionResult(m, R, ms) {
+    const t0 = performance.now();
+    const raw = meshOf(R.surface);
+    const me = namedMesh(m, raw);
+    lastResult = raw;
+    lastNamed = me;
+    if (ST.faceSel.length) {
+      const present = new Set(raw.regions);
+      const keep = ST.faceSel.filter((t) => present.has(t));
+      if (keep.length !== ST.faceSel.length) ST.faceSel = keep;
+    }
+    drawBoundaries();
+    const U = m.unit === 'mm' ? 'mm' : 'm';
+    const uf = m.unit === 'mm' ? 0.001 : 1;
+    const rcol = regionColors(R);
+    const [mn, mx] = me.bounds;
+    const nf = R.regions.filter((r) => r.kind === 'fluid').length, ns = R.regions.length - nf;
+    const open = [];
+    const tbl = h('table.tbl.cad-bnd.cad-reg', h('tr', h('th', ''), h('th', 'Bölge'), h('th', 'Tür'), h('th', 'Hacim'), h('th', 'En dar yer')));
+    for (const r of R.regions) {
+      const pm = meshOf(r.polys);
+      if (pm.nOpen || pm.nNonManifold) open.push(r.name);
+      const tr = h('tr', { class: ST.sel.includes(r.node.id) && ST.piece === r.src ? 'sel' : '',
+        title: r.neighbours.length ? `Komşu bölgeler: ${r.neighbours.map((q) => q.name).join(', ')}` : 'Hiçbir bölgeye değmiyor' },
+        h('td', h('span.cad-swatch', { style: { background: css(rcol.get(r.id) || [0.5, 0.5, 0.5]) } })),
+        h('td.mono', r.name),
+        h('td', r.kind === 'fluid' ? 'akışkan' : 'katı'),
+        h('td.num', `${fmt(pm.volume, 4)} ${U}³`),
+        h('td.num', r.gap > 0 ? `${fmt(r.gap, 3)} ${U}` : '–'));
+      tr.addEventListener('click', () => setSel([r.node.id], r.src));
+      tbl.appendChild(tr);
+    }
+    const patchNames = me.regions.filter((nm, i) => !isInterfaceTag(raw.regions[firstTagOf(me, i)]));
+    const tm = ms + performance.now() - t0;
+    const ok = raw.nOpen === 0 && !open.length;
+    result.appendChild(h('div.kv',
+      h('span', 'Model'), h('span', `çok bölgeli: ${nf} akışkan, ${ns} katı bölge`),
+      h('span', 'Üçgen / nokta'), h('span', `${me.nTriangles.toLocaleString(mfLocale())} / ${me.nPoints.toLocaleString(mfLocale())}`),
+      h('span', 'Kapalılık'), h('span', ok ? h('span.badge.ok', 'bütün bölgeler kapalı ✓') : h('span.badge.error', open.length ? `kapalı olmayan bölge: ${open.join(', ')}` : `${raw.nOpen} açık kenar`)),
+      h('span', 'Arayüzler'), h('span', R.interfaces.length ? R.interfaces.map((q) => `${q.a} ↔ ${q.b} (${fmt(q.area, 3)} ${U}²)`).join(', ') : 'yok'),
+      h('span', 'Sınır kutusu'), h('span', `(${mn.map((x) => fmt(x, 4)).join(' ')}) – (${mx.map((x) => fmt(x, 4)).join(' ')})`),
+      h('span', 'Boyut'), h('span', mx.map((x, i) => fmt(x - mn[i], 4)).join(' × ') + ' ' + U),
+      h('span', 'Yamalar'), h('span', patchNames.join(', ') || '–'),
+      h('span', 'Süre'), h('span', `${tm.toFixed(0)} ms`)));
+    result.appendChild(tbl);
+    result.appendChild(h('div.faint', 'Bir satıra tıklayınca o bölge 3B görünümde vurgulanır. "En dar yer", bölgenin en ince yerindeki kalınlıktır (duvar, kanatçık ya da iki yüzey arasındaki aralık): mesh bu aralığa en az 4 hücre sığdıracak incelikte olmalıdır (sihirbaz inceltme seviyesini buna göre önerir).'));
+    if (!R.interfaces.length) result.appendChild(h('div.warn-box', 'Bölgeler birbirine değmiyor: aralarında arayüz oluşmaz, ısı geçişi hesaplanmaz. Gövdeleri temas edecek ya da iç içe olacak biçimde yerleştirin.'));
+    if (open.length) result.appendChild(h('div.warn-box', `Kapalı olmayan bölge var (${open.join(', ')}): çok ince / teğet kesişimler olabilir. Gövdeleri biraz kaydırın ya da segment sayılarını eşitleyin.`));
+    for (const pr of R.problems) result.appendChild(h(R.blockers.includes(pr) ? 'div.error-box' : 'div.warn-box', pr));
+    if (R.others.length) result.appendChild(h('div.warn-box', `Bölme dışında kalan gövdeler çok bölgeli dışa aktarıma girmez: ${R.others.join(', ')}. Bölge olacaklarsa bölmeyi seçip Özellikler → "Gövde ekle" ile ekleyin; gerekmiyorlarsa gizleyin.`));
+    const noIO = fluidsWithoutIO(R);
+    for (const r of R.regions) {
+      if (noIO.includes(r.name)) {
+        result.appendChild(h('div.info-box', `"${r.name}" akışkan bölgesinin giriş / çıkış yüzleri adlandırılmamış. Akış olacaksa Sınırlar bölümünde "Yüz seçerek adlandır" ile uç yüzlere inlet ve outlet adını verin (kapalı bir hacimse gerekmez).`));
+      }
+    }
+    if (uf === 1 && Math.max(...mx.map((x, i) => x - mn[i])) > 50) result.appendChild(h('div.warn-box', 'Boyutlar büyük: OpenFOAM metre kullanır. Milimetre ile çizdiyseniz aşağıda "Model birimi"ni mm yapın (dışa aktarımda ×0.001 uygulanır).'));
+
+    // dışa aktarım
+    if (ST.exportFor !== ST.name) { ST.exportFor = ST.name; ST.exportFile = m.exportFile || ST.name || 'model'; }
+    const st = { get file() { return ST.exportFile; }, set file(v) { ST.exportFile = v; } };
+    const fileIn = input(st.file, (v) => { st.file = word(v); fileIn.value = st.file; });
+    const after = h('div.stack');
+    const convInfo = chtApp() ? null
+      : h('div.info-box', 'Bu vaka tek bölgeli. Dışa aktarırken vaka çok bölgeli (eşlenik ısı transferi) vakaya dönüştürülür; önce onayınız istenir ve bir anlık görüntü alınır.');
+    const doExport = async () => {
+      if (R.blockers.length) { toast(`Bu model çok bölgeli olarak dışa aktarılamaz: ${R.blockers[0]}`, 'error', 12000); return; }
+      const fname = word(st.file);
+      // giriş / çıkış adı olmayan akışkan: bütün dış yüzleri tek duvar yaması olur → bir kez sor
+      const noIO = fluidsWithoutIO(R).filter((x) => !ST.ioAck.has(x));
+      if (noIO.length) {
+        if (!await confirmDialog(`${noIO.map((x) => `"${x}"`).join(', ')} akışkan bölgesinde giriş / çıkış yüzü adlandırılmamış: bölgenin bütün dış yüzleri tek bir duvar yaması olur ve akış tanımlanamaz (kapalı bir hacimse sorun değildir). Yine de dışa aktarılsın mı?`, { ok: 'Yine de dışa aktar' })) return;
+        for (const x of noIO) ST.ioAck.add(x);
+      }
+      let convert = null;
+      const kindFix = new Map();
+      if (!chtApp()) {      // her tıklamada güncel durum: ilk dışa aktarım vakayı dönüştürmüş olabilir
+        convert = await convertDialog(R);
+        if (!convert) return;
+      } else {
+        // tür Çok Bölge (CHT) panelinde değiştirilmiş olabilir: sessizce geri çevirme (malzeme / kaynak ayarı da sıfırlanırdı)
+        const now = await api.get('cht', { case: S.case }).catch(() => null);
+        const diff = R.regions.map((r) => ({ r, was: now ? (now.regions.find((x) => x.name === r.name) || {}).kind : null })).filter((d) => d.was && d.was !== d.r.kind);
+        if (diff.length) {
+          const pick = await kindDialog(diff);
+          if (!pick) return;
+          if (pick === 'case') {
+            for (const d of diff) kindFix.set(d.r.name, d.was);
+            commit((mm) => { for (const d of diff) setPart(mm, d.r.node.id, d.r.src, { kind: d.was }); }, { redraw: false });
+          }
+        }
+      }
+      const pay = regionExport(m, R, me, fname, (polys) => meshOf(polys).volume);
+      for (const x of pay.regions) if (kindFix.has(x.name)) x.kind = kindFix.get(x.name);
+      commit((mm) => { mm.exportFile = fname; }, { redraw: false });
+      const r = await api.post('cad/export_regions', { case: S.case, name: ST.name, file: fname, model: ST.model, convert, ...pay });
+      ST.lastSaved = JSON.stringify(ST.model);
+      setStatus('kaydedildi');
+      await refreshSummary().catch(() => {});
+      const list = pay.regions.map((x) => `${x.name} (${KIND_LABEL[x.kind]})`).join(', ');
+      toast(`${r.path} yazıldı. Bölgeler: ${list}`, 'ok', 9000);
+      if (convInfo) convInfo.style.display = 'none';
+      ST.exported = { name: ST.name, json: ST.lastSaved, r };
+      clear(after);
+      after.append(...afterExport(r));
+      if (kindFix.size) drawAll(false);        // ağaçtaki tür etiketleri ve renkler düzeltilen türe göre yenilensin
+    };
+    exportBox.append(
+      h('div.form', row('Model birimi', select([['m', 'metre (m)'], ['mm', 'milimetre (mm) → STL ×0.001 ile metreye çevrilir']], m.unit || 'm', (v) => commit((mm) => { mm.unit = v; })), 'STL her zaman metre olarak yazılır (OpenFOAM SI)'),
+        row('Dosya adı', h('span.hstack.grow', fileIn, h('span.faint', '.stl')), 'constant/triSurface/<ad>.stl olarak yazılır (varsa yedeklenip üzerine yazılır)')),
+      h('div.faint', 'Tek bir STL yazılır: her yama ayrı solid, bölgeler arası her arayüz yalnızca bir kez. Bölge adları, türleri ve her bölgenin iç noktası vakaya kaydedilir; snappyHexMesh hacmi bu noktalarla bölgelere ayırır.'),
+      convInfo,
+      h('div.btn-row',
+        btn('Çok bölgeli olarak dışa aktar', doExport, { primary: true, icon: 'layers', title: 'Yüzeyi constant/triSurface içine yazar, bölge listesini ve bölge noktalarını vakaya kaydeder' }),
+        btn('STL indir', () => {
+          const blob = new Blob([toSTL(scaleMesh(me, uf), word(st.file))], { type: 'model/stl' });
+          const a = h('a', { href: URL.createObjectURL(blob), download: word(st.file) + '.stl' });
+          a.click();
+        }, { icon: 'download' })),
+      hiddenNote(),
+      after);
+    // model son dışa aktarımdan beri değişmediyse "sıradaki adım" kutusu yeniden çizimlerde de kalır
+    if (ST.exported && ST.exported.name === ST.name && ST.exported.json === JSON.stringify(ST.model)) after.append(...afterExport(ST.exported.r));
+  }
+
+  /** Tek bölgeli vakayı çok bölgeliye dönüştürme onayı → { solver, simType, model } | null */
+  function convertDialog(R) {
+    return new Promise((resolve) => {
+      const app = (S.summary && S.summary.application) || '?';
+      const o = { solver: /pimple|piso|ico|inter|rhoPimple|buoyantPimple|chtMultiRegionFoam/i.test(app) ? 'chtMultiRegionFoam' : 'chtMultiRegionSimpleFoam', flow: 'RAS' };
+      let done = false;
+      const fin = (v) => { if (!done) { done = true; resolve(v); } };
+      const hasFluid = R.regions.some((r) => r.kind === 'fluid');
+      // tek bölgeli çözümün zaman dizinleri çok bölgeli vakada okunamaz: dönüştürürken silinir (anlık görüntüde kalır)
+      const times = [...((S.summary && S.summary.times) || []), ...((S.summary && S.summary.processorTimes) || []).map((t) => `processor*/${t}`)]
+        .filter((t) => Number(String(t).split('/').pop()) !== 0);
+      const body = h('div.stack',
+        h('div.info-box', `Bu vaka şu an tek bölgeli (${app}). Bölgeli geometri ancak çok bölgeli (eşlenik ısı transferi, CHT) bir vakada kullanılabilir.`),
+        h('div', 'Dönüştürme şunları yapar:'),
+        h('ul.cad-ul',
+          h('li', 'Çözücü çok bölgeli çözücü olur; her bölge için ayrı sözlükler (malzeme, şemalar, çözücü ayarları) yazılır.'),
+          h('li', 'Tek bölgeli sınır koşulu / alan dosyaları (0/U, 0/p …) ve tek bölgeli malzeme sözlükleri kaldırılır: sınır koşulları mesh bölgelere ayrıldıktan sonra bölge bölge kurulur.'),
+          h('li', 'Öncesinde vakanın anlık görüntüsü alınır; "Anlık Görüntüler" bölümünden geri dönebilirsiniz. Mesh ve geometri dosyalarına dokunulmaz.')),
+        times.length ? h('div.warn-box', `Vakada tek bölgeli çözüm sonuçları var (${times.slice(0, 6).join(', ')}${times.length > 6 ? ' …' : ''}). Dönüştürürken bu zaman dizinleri ve processor* klasörleri silinir.`) : null,
+        h('div.form',
+          row('Çözücü', select([['chtMultiRegionSimpleFoam', 'chtMultiRegionSimpleFoam (kararlı hâl)'], ['chtMultiRegionFoam', 'chtMultiRegionFoam (zamana bağlı)']], o.solver, (v) => { o.solver = v; })),
+          hasFluid ? row('Akış', select([['RAS', 'türbülanslı (k-ω SST)'], ['laminar', 'laminer']], o.flow, (v) => { o.flow = v; }), 'Akışkan bölgelerin türbülans modeli; sonradan Fizik panelinden değiştirilebilir') : null));
+      modal({ title: 'Vakayı çok bölgeli vakaya dönüştür', body, onClose: () => fin(null), actions: [
+        { label: 'Vazgeç', onClick: () => fin(null) },
+        { label: 'Dönüştür ve dışa aktar', primary: true, onClick: () => fin({ solver: o.solver, simType: o.flow, model: o.flow === 'RAS' ? 'kOmegaSST' : null, clearResults: times.length > 0 }) }] });
+    });
+  }
   void lastResult;
+}
+
+/** Adlandırılmış ağda i. yamanın ilk kaynak etiketinin dizini (yama → kaynak yüz) */
+function firstTagOf(me, i) {
+  for (let t = 0; t < me.tags.length; t++) if (me.tags[t] === i) return me.faceOf[t];
+  return 0;
 }
 
 // -------------------------------------------------------------------------------------------------

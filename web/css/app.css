@@ -699,3 +699,23 @@ a.hist-undo { font-weight: 600; margin-left: 4px; }
 .mphys-note { margin-bottom: 2px; }
 .mphys-info { font-size: var(--fs-sm); overflow-wrap: anywhere; }
 /* ==== end:mphys ==== */
+/* ==== track:cadregions ==== */
+.cad-parts { gap: 3px; width: 100%; }
+.cad-part { display: flex; align-items: center; gap: 4px; padding: 2px 3px; border-radius: var(--radius-sm); }
+.cad-part.sel { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+.cad-part > .inp { flex: 1; min-width: 70px; }
+.cad-part > select.inp { flex: 0 0 84px; }
+.cad-part > .cad-swatch, .cad-part > .cad-role { flex: none; }
+.cad-part > .cad-role { min-width: 12px; text-align: center; }
+.cad-part-sub { padding: 0 3px 4px 21px; font-size: var(--fs-xs, 11px); line-height: 1.35; overflow-wrap: anywhere; }
+.cad-part-sub.warn, .cad-role.warn { color: var(--warn, #d9a441); }
+.cad-role.cad-kind-fluid, .cad-role.cad-kind-solid { padding: 0 6px; border-radius: 8px; border: 1px solid var(--border); }
+.cad-role.cad-kind-fluid { color: #5c9ef0; border-color: #5c9ef066; }
+.cad-role.cad-kind-solid { color: #d69957; border-color: #d6995766; }
+.cad-reg { margin-top: 6px; }
+.cad-reg td:nth-child(2) { width: 100%; }
+.cad-bnd tr.cad-if { cursor: default; }
+.cad-bnd tr.cad-if td { color: var(--text-dim); }
+.cad-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-sm); line-height: 1.45; }
+.btn.box-btn { display: flex; width: fit-content; margin-top: 6px; }
+/* ==== end:cadregions ==== */

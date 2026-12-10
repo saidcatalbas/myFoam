@@ -58,7 +58,10 @@ def validate(case, mesh_cache):
     steady = s.get("steady")
     if fam == "cht":
         import cht   # multi-region: fields, BCs and numerics live per region
-        return out + cht.validate(case)
+        # the mesh dictionaries are shared with the single-region flow: a seed point outside the background box or a
+        # missing surface file stops snappyHexMesh here too
+        return (out + validate_snappy(case, _load(case, "system/snappyHexMeshDict"), _load(case, "system/blockMeshDict"), mesh_cache)
+                + cht.validate(case))
 
     # ---- syntax of main dicts
     docs = {}
@@ -676,6 +679,32 @@ def validate_snappy(case, sh, bm, mesh_cache):
                                      {"stage": "mesh", "panel": "mesh", "file": "system/snappyHexMeshDict", "path": ["castellatedMeshControls", "features"]},
                                      fixes=[{"label": "surfaceFeatureExtract çalıştır", "kind": "run", "steps": [{"app": "surfaceFeatureExtract"}]}]))
     loc = cmc.get("locationInMesh")
+    multi = cmc.get("locationsInMesh")
+    if loc and multi is not None:
+        out.append(issue("snappy-loc-both", "error", "locationInMesh ve locationsInMesh birlikte tanımlı",
+                         "snappyHexMesh ikisini birlikte kabul etmez ve durur. Çok bölgeli vakada yalnızca locationsInMesh (bölge noktaları) kalmalı.",
+                         {"stage": "mesh", "panel": "mesh", "file": "system/snappyHexMeshDict",
+                          "path": ["castellatedMeshControls", "locationInMesh"]},
+                         fixes=[{"label": "locationInMesh satırını sil", "kind": "dict", "file": "system/snappyHexMeshDict",
+                                 "ops": [{"op": "delete", "path": ["castellatedMeshControls", "locationInMesh"]}]}]))
+    if multi is not None and not loc and bm is not None:
+        try:
+            bj = bm.to_json()
+            verts = [T.parse_vec(x) for x in re.findall(r"\(([^()]*)\)", bj.get("vertices", ""))]
+            sc = T.fnum(bj.get("scale", bj.get("convertToMeters", "1")), 1)
+            pts = re.findall(r"\(\s*\(([^()]*)\)\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)", str(multi))
+            if verts:
+                v = np.array(verts) * sc
+                mn, mx = v.min(0), v.max(0)
+                bad = [name for xyz, name in pts if not np.all((np.array(T.parse_vec(xyz)) > mn) & (np.array(T.parse_vec(xyz)) < mx))]
+                if bad:
+                    out.append(issue("snappy-loc-outside", "error", "Bölge noktası arka plan mesh'inin dışında",
+                                     f"{', '.join(bad)} bölgesinin noktası blockMesh kutusunun [{mn.tolist()} – {mx.tolist()}] dışında: "
+                                     "bu bölge mesh'te oluşmaz. Arka plan kutusunu modele göre yeniden oluşturun ya da modeli yeniden dışa aktarın.",
+                                     {"stage": "mesh", "panel": "mesh", "file": "system/snappyHexMeshDict",
+                                      "path": ["castellatedMeshControls", "locationsInMesh"], "focus": "snappy"}))
+        except Exception:  # noqa
+            pass
     if loc and bm is not None:
         p = T.parse_vec(loc)
         try:

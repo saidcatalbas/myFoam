@@ -1,6 +1,6 @@
 # Text of the user manuals (tools/manual/build_manual.py).
 # Inline markup: *italic* for interface labels, file names and terms. Block kinds: h1, h2, p, steps, fig, table, refs.
-VERSION = "1.9.0"
+VERSION = "1.10.0"
 AUTHOR = "Salih Said ÇATALBAŞ"
 CONTACT = "saidcatalbas@gmail.com"
 
@@ -166,6 +166,59 @@ TR = {
               "ad verir. *triSurface'e kaydet* komutu modeli *constant/triSurface* klasörüne çok bölgeli bir STL "
               "dosyası olarak yazar: her yüz adı STL dosyasında ayrı bir bölge olur ve *snappyHexMesh* bu bölgeleri "
               "ayrı yamalar olarak oluşturur."),
+        ("h2", "Çok bölgeli modeller: bölgelere ayırma", "cad-regions"),
+        ("p", "Çıkarma işlemi tek bir katı bırakır: araç olarak kullanılan gövde modelden silinir. Katı–akışkan eşlenik "
+              "ısı transferi gibi çok bölgeli problemlerde ise iç içe olan ya da birbirine değen gövdelerin her biri "
+              "ayrı bir bölge olarak korunmalıdır; örneğin bir borunun cidarı katı, içindeki hacim akışkan bölgedir. "
+              "*Bölgelere ayır…* komutu, seçilen gövdelerden bu amaçla bir *bölme* düğümü oluşturur. Bölme düğümünde "
+              "gövdeler birbirini kesmeyen parçalara ayrılır: kesişen hacim listede altta olan gövdeye verilir, üstteki "
+              "gövdeler ondan oyulur. İç içe iki silindirde dıştaki silindir üste, içteki silindir alta yazıldığında "
+              "üstteki halka biçimli cidara dönüşür, alttaki ise bütün olarak iç hacmi verir ({F:20-cad-regions}). "
+              "Çıkarma işlemi daha önce yapılmışsa işlem düğümünün *Özellikler* bölümündeki *Bölgelere ayır…* düğmesi "
+              "düğümü bölmeye çevirir ve çıkarılan gövdeyi ayrı bir bölge olarak geri getirir; bu durumda çıkarılan "
+              "gövde akışkan bölge olarak önerilir. Sıra yanlış kurulduğunda, yani içteki gövde üstte kaldığında, o "
+              "gövdeden geriye hacim kalmaz; program bunu model ağacında ve bölge listesinde bildirir."),
+        ("fig", "20-cad-regions.png", "İç içe iki silindirden oluşturulan iki bölgeli model: katı boru cidarı (*boru*) "
+                                   "ve akışkan iç hacim (*akiskan*). Solda bölge listesi, yama adları ve arayüz satırı "
+                                   "görülmektedir."),
+        ("p", "Her bölgenin adı ve türü (akışkan ya da katı) bölme düğümünün özelliklerinde verilir; ad, OpenFOAM'da "
+              "bölge klasörünün adı olur. Program her bölgenin hacmini, en dar yerindeki kalınlığı ve komşularıyla "
+              "ortak yüzey alanını gösterir. İki bölgenin ortak yüzeyi *arayüz* olarak işaretlenir ve *Sınırlar* "
+              "listesinde ayrı bir satırda yer alır. Arayüzlere ad verilmez; hesaplama ağı bölgelere ayrıldığında bu "
+              "yüzeyler *<a>_to_<b>* yamalarına dönüşür. Bölgelerin dışa bakan yüzleri diğer modellerde olduğu gibi "
+              "adlandırılır; akışkan bölgenin giriş ve çıkış yüzlerine *inlet* ve *outlet* adlarının verilmesi önerilir. "
+              "Bu adlar verilmeden dışa aktarılan akışkan bölgenin bütün dış yüzeyi tek bir duvar yaması olur; program "
+              "dışa aktarmadan önce bunu sorar. Hiçbir bölgenin akışkan olmadığı model de ayrıca belirtilir."),
+        ("p", "Listede gösterilen kalınlık bölgenin en ince yerindeki değerdir: bir kanatçığın ya da sacın kalınlığı, "
+              "bir gövde ile duvar arasında kalan aralık. Hesaplama ağının çözünürlüğü bu değere göre önerilir. İki "
+              "durumda model dışa aktarılmaz ve neden bölge listesinde hata olarak gösterilir. Birincisi, bir bölgenin "
+              "altındaki gövdeler tarafından birbirine değmeyen ayrı hacimlere bölünmesidir; örneğin kanalı boydan boya "
+              "kesen bir plaka akışkanı ikiye ayırır. Bölge noktası bu hacimlerden yalnızca birini doldurabildiğinden "
+              "her hacim ayrı bir gövde olarak modellenmelidir. İkincisi, modelde birden çok görünür bölme düğümünün "
+              "bulunmasıdır: bütün bölgeler tek bir bölmede toplanmalıdır. Bu nedenle ikinci kez *Bölgelere ayır…* "
+              "komutu verildiğinde seçilen gövdeler var olan bölmeye eklenir."),
+        ("p", "*Çok bölgeli olarak dışa aktar* komutu üç işi birlikte yapar. Model *constant/triSurface* klasörüne tek "
+              "bir STL dosyası olarak yazılır; dosyada her yama ayrı bir bölgedir ve iki bölge arasındaki her arayüz "
+              "yalnızca bir kez bulunur. Bölgelerin adları ve türleri vakanın bölge listesine işlenir. Her bölgenin "
+              "içinde, duvarlardan en uzak yerde bir nokta hesaplanır ve *snappyHexMesh* sözlüğünün *locationsInMesh* "
+              "girdisi için saklanır. Vaka tek bölgeli ise komut, onay alındıktan sonra vakayı çok bölgeli vakaya "
+              "dönüştürür: çözücü *chtMultiRegionSimpleFoam* ya da *chtMultiRegionFoam* olur, bölge sözlükleri yazılır "
+              "ve tek bölgeli alan dosyaları kaldırılır. Dönüştürmeden önce vakanın anlık görüntüsü alınır."),
+        ("p", "*Mesh* panelindeki sihirbaz çok bölgeli modeli tanır. Arka plan kutusu modelin sınır kutusuna göre "
+              "oluşturulur; bütün yüzeylere ve keskin kenarlara aynı inceltme seviyesi uygulanır. Seviye, en ince "
+              "bölgenin kalınlığı boyunca yaklaşık dört hücre bulunacak biçimde önerilir. İki hücrenin altında "
+              "*snappyHexMesh* hata vermeden bölgeleri birbirine karıştırabildiğinden sihirbaz bu durumu ayrıca "
+              "belirtir. *Mesh oluştur* komutu ağ üretiminden sonra *splitMeshRegions* aracını, bölge alanlarının "
+              "oluşturulmasını ve bir bölge denetimini kendiliğinden çalıştırır ({F:21-region-mesh}). Denetim; hücresi "
+              "olmayan bölgeleri, ağda duvar olarak kalan arayüzleri, başka bir bölgeye taşan yamaları, ağda bulunmayan "
+              "model yamalarını, arka plan kutusundan kalan yamaları ve oluşmayan arayüzleri bildirir ve bu durumlarda "
+              "işi başarısız sayar. Mevcut arka plan kutusu korunacaksa kutunun modeli tümüyle içine alması gerekir. "
+              "Sözlük oluşturulduktan sonra *snappyHexMesh* sekmesi bölgelerin durumunu ve en ince bölgedeki hücre "
+              "sayısını gösterir; çözünürlük buradaki düğmeyle sihirbaza dönülerek yeniden ayarlanır. Model yeniden "
+              "dışa aktarıldığında eski ağ ve eski sözlük ayrıca bildirilir. Malzemeler, ısı kaynakları ve sınır "
+              "koşulları Bölüm {S:cht-regions'te} anlatıldığı gibi bölge bölge tanımlanır."),
+        ("fig", "21-region-mesh.png", "Bölgelere ayrılmış hesaplama ağı ve *Çok Bölge (CHT)* paneli: iki bölge, hücre "
+                                   "bölgeleri ve *akiskan_to_boru* / *boru_to_akiskan* arayüz yamaları."),
         ("h2", "Sınırlamalar"),
         ("p", "Taslak düzenleyicisinde bir kısıt çözücü bulunmaz: geometri doğrudan düzenlenir, uç noktaları çakışan "
               "varlıklar birlikte taşınır, ancak ölçüler ve geometrik ilişkiler (paralellik, teğetlik, eşit uzunluk "
@@ -459,7 +512,7 @@ TR = {
               "(*0/<bölge>*), fiziksel özellikleri (*constant/<bölge>*) ve sayısal ayarları (*system/<bölge>*) bulunur; "
               "bölgelerin türleri *constant/regionProperties* dosyasında listelenir. Bölgelerin temas ettiği yüzeylerde "
               "sıcaklık ve ısı akısının sürekliliği *turbulentTemperatureRadCoupledMixed* sınır koşuluyla sağlanır."),
-        ("h2", "6.1 Bölgelerin tanımlanması"),
+        ("h2", "6.1 Bölgelerin tanımlanması", "cht-regions"),
         ("p", "Yeni bir CHT vakası, *Yeni vaka* sihirbazında bu iki çözücüden biri seçilerek oluşturulur. Sihirbazda her "
               "bölgenin adı, türü (akışkan ya da katı), malzemesi ve katı bölgeler için hacimsel ısı üretimi girilir. "
               "Program bölgelerin özellik ve ayar dosyalarını oluşturur ve vakayı *Çok Bölge (CHT)* panelinde açar. "
@@ -472,6 +525,9 @@ TR = {
             "hacminin yüzeyleri bölgeleri birbirinden ayırır.",
             "Hücre bölgeleri tanımlı olarak içe aktarılan bir ağ ile (örneğin Fluent veya STAR-CCM+ ağları).",
         ]),
+        ("p", "Bölgelerin geometrisi *CAD* panelinde hazırlanıyorsa ikinci yolun bütün adımları *Çok bölgeli olarak dışa "
+              "aktar* komutuyla kendiliğinden yapılır (Bölüm {S:cad-regions}): yüzey, bölge listesi ve bölge noktaları "
+              "modelden üretilir, tek bölgeli bir vaka da bu sırada çok bölgeli vakaya dönüştürülebilir."),
         ("p", "Hiçbir hücre bölgesine girmeyen hücreler, seçilen bir akışkan bölgeye katılır. *Bölgelere ayır* komutu "
               "*splitMeshRegions* aracını çalıştırır, her bölgenin ağını ayrı olarak yazar, bölge alanlarını oluşturur ve "
               "bölgeler arasındaki yamaları (*<a>_to_<b>*) ısıl olarak bağlar. Üst çubuktaki *Bölge* seçimi, *Fizik*, "
@@ -1037,6 +1093,63 @@ EN = {
               "command writes the model to the *constant/triSurface* folder as a multi-region STL file: every face name "
               "becomes a separate region of the STL file, and *snappyHexMesh* creates these regions as separate "
               "patches."),
+        ("h2", "Multi-region models: splitting into regions", "cad-regions"),
+        ("p", "A subtraction leaves a single solid: the body used as the tool is removed from the model. In multi-region "
+              "problems such as conjugate heat transfer, however, nested or touching bodies must each be kept as a "
+              "separate region; the wall of a pipe, for example, is a solid region and the volume inside it a fluid "
+              "region. For this purpose the *Split into regions…* command creates a *partition* node from the selected "
+              "bodies. In a partition node the bodies are divided into parts that do not overlap: the shared volume is "
+              "given to the body lower in the list, and the bodies above it are cut by it. With two nested cylinders, "
+              "writing the outer cylinder first and the inner one below it turns the former into the annular wall and "
+              "leaves the latter whole as the inner volume ({F:20-cad-regions}). If the subtraction has already been "
+              "made, the *Split into regions…* button in the *Properties* section of the operation converts the node "
+              "into a partition and brings the subtracted body back as a separate region; in this case the subtracted "
+              "body is proposed as the fluid region. If the order is wrong, that is, if the inner body is above the "
+              "outer one, no volume is left of it; the program reports this in the model tree and in the region list."),
+        ("fig", "20-cad-regions.png", "A two-region model made from two nested cylinders: the solid pipe wall (*boru*) and "
+                                   "the fluid volume inside it (*akiskan*). The region list, the patch names and the "
+                                   "interface row are shown on the left."),
+        ("p", "The name and kind (fluid or solid) of every region are given in the properties of the partition node; the "
+              "name becomes the name of the region folder in OpenFOAM. The program shows the volume of every region, "
+              "the thickness at its narrowest place and the area it shares with each neighbour. The surface shared by "
+              "two regions is marked as an *interface* and appears on a separate row of the *Boundaries* list. "
+              "Interfaces are not named; when the mesh is split into regions they become the *<a>_to_<b>* patches. "
+              "The outward faces of the regions are named as in any other model; naming the inlet and outlet faces of a "
+              "fluid region *inlet* and *outlet* is recommended. Without these names the whole outer surface of an "
+              "exported fluid region becomes a single wall patch; the program asks before such an export. A model in "
+              "which no region is a fluid is reported as well."),
+        ("p", "The thickness in the list is the value at the thinnest place of the region: the thickness of a fin or a "
+              "sheet, the gap left between a body and a wall. The mesh resolution is proposed from this value. In two "
+              "cases the model is not exported and the reason is shown as an error in the region list. The first is a "
+              "region that the bodies below it cut into separate volumes that do not touch; a plate that crosses a "
+              "duct from wall to wall, for example, divides the fluid in two. A region point can fill only one of these "
+              "volumes, so every volume has to be modelled as a body of its own. The second is a model with more than "
+              "one visible partition node: all regions have to be in a single partition. For that reason the bodies "
+              "selected for a second *Split into regions…* command are added to the existing partition."),
+        ("p", "The *Export as multi-region* command does three things at once. The model is written to the "
+              "*constant/triSurface* folder as a single STL file in which every patch is a separate region and every "
+              "interface between two regions exists exactly once. The names and kinds of the regions are entered in "
+              "the region list of the case. Inside every region a point is computed at the place farthest from the "
+              "walls and stored for the *locationsInMesh* entry of the *snappyHexMesh* dictionary. If the case is a "
+              "single-region case, the command converts it to a multi-region case after a confirmation: the solver "
+              "becomes *chtMultiRegionSimpleFoam* or *chtMultiRegionFoam*, the region dictionaries are written and the "
+              "single-region field files are removed. A snapshot of the case is taken before the conversion."),
+        ("p", "The wizard of the *Mesh* panel recognises a multi-region model. The background box is built from the "
+              "bounding box of the model, and the same refinement level is applied to all surfaces and sharp edges. The "
+              "level is proposed so that about four cells lie across the thinnest region. Below two cells "
+              "*snappyHexMesh* can let regions run into each other without reporting an error, so the wizard marks "
+              "this case separately. After meshing, the *Generate mesh* command runs *splitMeshRegions*, creates the "
+              "region fields and performs a region check ({F:21-region-mesh}). The check reports regions without "
+              "cells, interfaces left as walls in the mesh, patches that ended up in another region, patches of the "
+              "model that are missing in the mesh, patches left over from the background box and interfaces that were "
+              "not formed, and fails the job in these cases. If the existing background box is kept, it must contain "
+              "the whole model. Once the dictionary exists, the *snappyHexMesh* tab shows the state of the regions and "
+              "the number of cells across the thinnest region; the resolution is adjusted by returning to the wizard "
+              "with the button given there. When the model is exported again, a mesh and a dictionary that belong to "
+              "the previous model are reported. Materials, heat sources and boundary conditions are then defined "
+              "region by region as described in Section {S:cht-regions}."),
+        ("fig", "21-region-mesh.png", "The mesh split into regions and the *Multi-Region (CHT)* panel: two regions, the "
+                                   "cell zones and the *akiskan_to_boru* / *boru_to_akiskan* interface patches."),
         ("h2", "Limitations"),
         ("p", "The sketch editor has no constraint solver: geometry is edited directly and entities with coincident "
               "end points move together, but dimensions and geometric relations (parallelism, tangency, equal length "
@@ -1337,7 +1450,7 @@ EN = {
               "kinds of the regions are listed in *constant/regionProperties*. On the surfaces where regions meet, the "
               "continuity of temperature and heat flux is ensured by the *turbulentTemperatureRadCoupledMixed* boundary "
               "condition."),
-        ("h2", "6.1 Defining the regions"),
+        ("h2", "6.1 Defining the regions", "cht-regions"),
         ("p", "A new CHT case is created by choosing one of these two solvers in the *New case* wizard. The wizard asks "
               "for the name, kind (fluid or solid) and material of every region and, for solid regions, the volumetric "
               "heat generation. The program creates the property and settings files of the regions and opens the case in "
@@ -1350,6 +1463,10 @@ EN = {
             "parts and of the flow volume separate the regions.",
             "With an imported mesh that already defines cell zones (for example Fluent or STAR-CCM+ meshes).",
         ]),
+        ("p", "When the geometry of the regions is prepared in the *CAD* panel, all steps of the second way are carried "
+              "out by the *Export as multi-region* command (Section {S:cad-regions}): the surface, the region list and "
+              "the region points are produced from the model, and a single-region case can be converted to a "
+              "multi-region case at the same time."),
         ("p", "Cells that belong to no cell zone are added to a chosen fluid region. The *Split into regions* command runs "
               "*splitMeshRegions*, writes the mesh of every region separately, creates the region fields and couples the "
               "patches between regions (*<a>_to_<b>*) thermally. The *Region* selector in the top bar determines which "
