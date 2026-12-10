@@ -55,9 +55,9 @@ $pyc = @(Get-ChildItem (Join-Path $rtDst 'python') -Recurse -Directory -Filter '
 foreach ($d in $pyc) { Remove-Item -LiteralPath $d.FullName -Recurse -Force }
 Write-Host ("  __pycache__ temizlendi: {0} klasör" -f $pyc.Count)
 
-# user manuals (Word) next to the exe
+# user manuals (Word and PDF) next to the exe
 $man = Join-Path $root 'docs\manual'
-if (Test-Path $man) { Get-ChildItem $man -Filter '*.docx' | ForEach-Object { Copy-Item $_.FullName $dist -Force } }
+if (Test-Path $man) { Get-ChildItem $man -File | Where-Object { $_.Extension -in '.docx', '.pdf' } | ForEach-Object { Copy-Item $_.FullName $dist -Force } }
 
 # ---- licences
 $enc = New-Object Text.UTF8Encoding $true
@@ -136,7 +136,7 @@ Kaldırma
   Bu klasörü silin. İsterseniz %LOCALAPPDATA%\myFoam (günlük ve önbellek) klasörünü de silin.
 
 Kılavuz ve lisans
-  Kullanım kılavuzu: myFoam-Kilavuz-TR.docx (English: myFoam-Manual-EN.docx)
+  Kullanım kılavuzu: myFoam-Kilavuz-TR.pdf / .docx (English: myFoam-Manual-EN.pdf / .docx)
   myFoam'un kendi kodu kamu malıdır (The Unlicense): dilediğiniz gibi kullanın, değiştirin, paylaşın.
   Paketteki üçüncü taraf bileşenlerin lisansları: lisanslar\
   Kaynak kodu: GitHub'daki myFoam deposu.
