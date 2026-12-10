@@ -272,7 +272,15 @@ export default async function render(root, ctx) {
     const last = localStorage.getItem('myfoam.cad.' + S.case);
     const name = list.find((m) => m.name === last) ? last : (list[0] && list[0].name);
     if (name) await loadModel(name);
-    else { ST.name = 'model'; ST.model = newModel('model'); ST.lastSaved = JSON.stringify(ST.model); }
+    else { ST.name = 'model'; ST.model = newModel('model'); ST.lastSaved = JSON.stringify(ST.model); resetView(); }
+  }
+
+  /** Modele özgü görünüm durumu: düğüm kimlikleri her modelde n1'den başlar, başka modele taşınmamalı */
+  function resetView() {
+    ST.piece = null;
+    ST.pieceHidden = new Set();
+    ST.partNote = null;
+    ST.ioAck = new Set();
   }
 
   async function loadModel(name) {
@@ -284,6 +292,7 @@ export default async function render(root, ctx) {
     ST.faceSel = [];
     ST.hist = [];
     ST.fut = [];
+    resetView();
     ST.lastSaved = JSON.stringify(ST.model);
     ST.fitted = false;
     localStorage.setItem('myfoam.cad.' + S.case, name);
@@ -321,6 +330,7 @@ export default async function render(root, ctx) {
     ST.name = word(n);
     ST.model = newModel(ST.name);
     ST.sel = []; ST.faceSel = []; ST.hist = []; ST.fut = [];
+    resetView();
     ST.lastSaved = '';
     scheduleSave();
     localStorage.setItem('myfoam.cad.' + S.case, ST.name);
@@ -371,6 +381,7 @@ export default async function render(root, ctx) {
     fn(ST.model);
     const after = JSON.stringify(ST.model);
     if (before === after) return;
+    ST.sel = ST.sel.filter((id) => byId(ST.model, id));       // silinen / çözülen düğüm seçimde kalmasın
     ST.hist.push(before);
     if (ST.hist.length > 200) ST.hist.shift();
     ST.fut = [];
@@ -463,9 +474,13 @@ export default async function render(root, ctx) {
     const hit = await pickPoint('point', '3B görünümde taslak düzlemi olacak düz bir gövde yüzüne tıklayın (Esc: iptal)');
     if (!hit) return;
     const parts = String(hit.id || '').split(':');
-    const node = parts[0] === 'cad' ? byId(ST.model, parts[1]) : null;
-    if (!node || isSketch(node) || !(hit.triangle >= 0)) { toast('Bir gövdenin yüzüne tıklayın', 'warn'); return; }
-    const me = meshOf(ST.ev.solid(ST.model, node.id));
+    // bölme parçalarının sahne kimliği cad:<bölme>~<gövde>: üçgen numarası o parçanın çizilen mesh'ine aittir
+    const key = parts[0] === 'cad' ? (parts[1] || '') : '';
+    const [nid, src] = key.split('~');
+    const node = key ? byId(ST.model, nid) : null;
+    const body = src ? ST.ev.bodies(ST.model).find((b) => b.id === key) : null;
+    if (!node || isSketch(node) || !(hit.triangle >= 0) || (src && !body)) { toast('Bir gövdenin yüzüne tıklayın', 'warn'); return; }
+    const me = meshOf(body ? body.polys : ST.ev.solid(ST.model, node.id));
     const P = me.positions, T = me.tris;
     const tri = (k) => [0, 1, 2].map((c) => { const v = T[3 * k + c]; return [P[3 * v], P[3 * v + 1], P[3 * v + 2]]; });
     const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -620,7 +635,7 @@ export default async function render(root, ctx) {
    */
   function partitionDialog(fromId) {
     const m = ST.model;
-    const picked = (fromId ? [fromId] : ST.sel).filter(isBody);
+    const picked = (fromId ? [].concat(fromId) : ST.sel).filter(isBody);
     const tops = picked.filter((id) => !parentOf(m, id));
     if (tops.length !== picked.length) { toast('Bölgelere ayırmak için üst düzey gövdeleri seçin (bir işlemin içindeki gövdeyi önce "Üst düzeye çıkar").', 'warn', 6000); return; }
     const parts = tops.filter((id) => isPartition(byId(m, id)));
@@ -731,6 +746,14 @@ export default async function render(root, ctx) {
       : `${pn.rows.length} bölge oluşturuldu: ${list}. Sıradaki adım: Dışa aktar bölümünde "Çok bölgeli olarak dışa aktar".`, 'ok', 10000);
   }
 
+  /** Bölmenin çocuğu bir işlemle sarılınca bölgenin adı ve türü yeni düğüme geçer (yoksa akışkan bölge sessizce katı olurdu) */
+  function keepRegion(m, par, oldId, newId) {
+    if (!par || !isPartition(par)) return;
+    const pi = partInfo(m, par, oldId);
+    par.parts = par.parts || {};
+    par.parts[newId] = pi.kind ? { name: pi.name, kind: pi.kind } : { name: pi.name };
+  }
+
   function boolOp(op) {
     const ids = ST.sel.filter(isBody);
     if (!noPartition(ids)) return;
@@ -747,6 +770,7 @@ export default async function render(root, ctx) {
         const i = par.children.indexOf(ids[0]);
         par.children = par.children.filter((c) => !ids.includes(c));
         par.children.splice(Math.min(i, par.children.length), 0, node.id);
+        keepRegion(m, par, ids[0], node.id);
       }
       const first = byId(m, ids[0]);
       node.name = word(`${first.name}_${{ union: 'birlesim', subtract: 'fark', intersect: 'kesisim' }[op]}`);
@@ -823,6 +847,7 @@ export default async function render(root, ctx) {
             const nm = JSON.parse(JSON.stringify(r.model));
             commit((m) => { for (const kk of Object.keys(m)) delete m[kk]; Object.assign(m, nm); });
             ST.sel = [];
+            resetView();
             await loadImports();
             drawAll();
             fit();
@@ -843,7 +868,7 @@ export default async function render(root, ctx) {
       const par = parentOf(m, ids[0]);
       node = newNode(m, 'pattern', { children: [ids[0]] });
       node.params = { mode: 'linear', count: 3, step: [1.5, 0, 0], axis: 'z', angle: 360, centre: [0, 0, 0] };
-      if (par) par.children.splice(par.children.indexOf(ids[0]), 1, node.id);
+      if (par) { par.children.splice(par.children.indexOf(ids[0]), 1, node.id); keepRegion(m, par, ids[0], node.id); }
     });
     setSel([node.id]);
   }
@@ -914,7 +939,7 @@ export default async function render(root, ctx) {
   function drawTree() {
     clear(tree);
     const m = ST.model;
-    selInfo.textContent = ST.sel.length > 1 ? `${ST.sel.length} gövde seçili (sıra: ${ST.sel.map((id) => byId(m, id).name).join(' → ')})` : '';
+    selInfo.textContent = ST.sel.length > 1 ? `${ST.sel.length} gövde seçili (sıra: ${ST.sel.map((id) => byId(m, id)).filter(Boolean).map((n) => n.name).join(' → ')})` : '';
     if (!m.nodes.length) {
       tree.appendChild(empty('Model boş. Yukarıdan bir gövde ekleyin.', 'cad'));
       return;
@@ -1817,7 +1842,7 @@ export default async function render(root, ctx) {
       tops.length > 1 ? h('div.faint', 'Not: görünür üst düzey gövdeler dışa aktarımda tek STL içinde birleştirilir. Her gövdeyi ayrı dosyaya yazmak için "Gövdeleri ayrı yaz" düğmesini kullanın (ör. araç ayrı, tünel ayrı).') : null,
       tops.length > 1 && !tops.some(isPartition) ? h('div.info-box',
         'Gövdeler ayrı mesh bölgeleri olacaksa (ör. akışkan + katı: eşlenik ısı transferi) birleştirmek yerine bölgelere ayırın: ortak yüzeyler arayüz olur, bölge noktaları kendiliğinden hesaplanır. ',
-        btn('Bölgelere ayır…', () => { ST.sel = tops.map((x) => x.id); partitionDialog(); }, { small: true, icon: 'layers', cls: 'box-btn' })) : null,
+        btn('Bölgelere ayır…', () => partitionDialog(tops.map((x) => x.id)), { small: true, icon: 'layers', cls: 'box-btn' })) : null,
       tops.length === 1 && tops[0].kind === 'boolean' && tops[0].op === 'subtract' ? h('div.info-box',
         'Çıkarılan gövde de ayrı bir mesh bölgesi olacaksa (ör. borunun içindeki akışkan: eşlenik ısı transferi) çıkarma işlemini bölgelere ayırın. ',
         btn('Bölgelere ayır…', () => partitionDialog(tops[0].id), { small: true, icon: 'layers', cls: 'box-btn' })) : null,
@@ -1825,6 +1850,7 @@ export default async function render(root, ctx) {
       hiddenNote(),
       h('div.btn-row',
         btn('triSurface\'e kaydet', async () => {
+          if (WK.busy || !ST.ev.isCached(ST.model) || lastNamed !== me) { toast('Model değişti ve sonuç henüz güncellenmedi: hesaplama bitince yeniden deneyin.', 'warn', 7000); return; }
           const fname = word(st.file);
           const stl = toSTL(scaleMesh(me, uf), fname);
           commit((mm) => { mm.exportFile = fname; }, { redraw: false });
@@ -1841,6 +1867,7 @@ export default async function render(root, ctx) {
               btn('Geometri paneli', () => navigate('geometry'), { small: true, icon: 'cube' })));
         }, { primary: true, icon: 'save' }),
         tops.length > 1 ? btn('Gövdeleri ayrı yaz', async () => {
+          if (WK.busy || !ST.ev.isCached(ST.model) || lastNamed !== me) { toast('Model değişti ve sonuç henüz güncellenmedi: hesaplama bitince yeniden deneyin.', 'warn', 7000); return; }
           const fname = word(st.file);
           const parts = tops.map((nd) => {
             const mm = namedMesh(m, meshOf(ST.ev.whole(m, nd.id)));
@@ -1934,7 +1961,12 @@ export default async function render(root, ctx) {
     const after = h('div.stack');
     const convInfo = chtApp() ? null
       : h('div.info-box', 'Bu vaka tek bölgeli. Dışa aktarırken vaka çok bölgeli (eşlenik ısı transferi) vakaya dönüştürülür; önce onayınız istenir ve bir anlık görüntü alınır.');
+    // Tıklama, bekleyen yeniden hesaplama Sonuç bölümünü yenilemeden gelebilir (ağır model, açık onay penceresi):
+    // eski yüzey / bölge noktaları yeni model kaydıyla birlikte yazılmamalı
+    const stale = () => WK.busy || !ST.ev.isCached(ST.model) || regionData() !== R;
+    const staleStop = () => { if (!stale()) return false; toast('Model değişti ve sonuç henüz güncellenmedi: hesaplama bitince yeniden deneyin.', 'warn', 7000); return true; };
     const doExport = async () => {
+      if (staleStop()) return;
       if (R.blockers.length) { toast(`Bu model çok bölgeli olarak dışa aktarılamaz: ${R.blockers[0]}`, 'error', 12000); return; }
       const fname = word(st.file);
       // giriş / çıkış adı olmayan akışkan: bütün dış yüzleri tek duvar yaması olur → bir kez sor
@@ -1942,19 +1974,21 @@ export default async function render(root, ctx) {
       if (noIO.length) {
         if (!await confirmDialog(`${noIO.map((x) => `"${x}"`).join(', ')} akışkan bölgesinde giriş / çıkış yüzü adlandırılmamış: bölgenin bütün dış yüzleri tek bir duvar yaması olur ve akış tanımlanamaz (kapalı bir hacimse sorun değildir). Yine de dışa aktarılsın mı?`, { ok: 'Yine de dışa aktar' })) return;
         for (const x of noIO) ST.ioAck.add(x);
+        if (staleStop()) return;
       }
       let convert = null;
       const kindFix = new Map();
       if (!chtApp()) {      // her tıklamada güncel durum: ilk dışa aktarım vakayı dönüştürmüş olabilir
         convert = await convertDialog(R);
-        if (!convert) return;
+        if (!convert || staleStop()) return;
       } else {
         // tür Çok Bölge (CHT) panelinde değiştirilmiş olabilir: sessizce geri çevirme (malzeme / kaynak ayarı da sıfırlanırdı)
         const now = await api.get('cht', { case: S.case }).catch(() => null);
+        if (staleStop()) return;
         const diff = R.regions.map((r) => ({ r, was: now ? (now.regions.find((x) => x.name === r.name) || {}).kind : null })).filter((d) => d.was && d.was !== d.r.kind);
         if (diff.length) {
           const pick = await kindDialog(diff);
-          if (!pick) return;
+          if (!pick || staleStop()) return;
           if (pick === 'case') {
             for (const d of diff) kindFix.set(d.r.name, d.was);
             commit((mm) => { for (const d of diff) setPart(mm, d.r.node.id, d.r.src, { kind: d.was }); }, { redraw: false });

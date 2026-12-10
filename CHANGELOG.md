@@ -49,6 +49,12 @@ All notable changes to myFoam. Dates are in YYYY-MM-DD.
   the export with the reason, because one region point can fill only one volume. Bodies picked for a second split
   join the existing partition, a partition is not duplicated and cannot become the target of a sketch feature.
   Region and interface names are unique regardless of case.
+- **CAD panel, found in review**: an export clicked while the model is still being recomputed is refused, so the
+  surface and region points of the previous geometry are never written next to the new model; dissolving or
+  deleting a node while several are selected no longer leaves the tree empty; *Split into regions…* in the export
+  section no longer changes the selection; a Boolean or an array made on a body inside a partition keeps the name
+  and kind of its region; regions hidden in the 3D view are shown again when another model is opened; a sketch can
+  be placed on a face of a region.
 - **Region surface**: models in which three faces meet along an edge (tubes whose caps are flush with the duct wall,
   fins) were reported as having open edges although the regions were closed; the edge repair now covers them. The
   region computation classifies the faces against the uncut bodies and keeps the geometry apart from names and

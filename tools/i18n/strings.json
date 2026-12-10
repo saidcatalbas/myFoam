@@ -29113,6 +29113,13 @@
 ]
 },
 {
+"src": "Model değişti ve sonuç henüz güncellenmedi: hesaplama bitince yeniden deneyin.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Model işlemleri",
 "kind": "exact",
 "files": [
