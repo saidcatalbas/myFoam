@@ -4,6 +4,8 @@ import {
   polygon, union, subtract, intersect, transform, trs, translation, axisRotation, mul, retag,
   triangulate2d, area2, selfIntersects, toMesh, toSTL, bounds, planeOf,
 } from './kernel.js';
+import { buildFeature, sketchRefs, featureFaceKeys, isSketchFeature, SKETCH_FEATURES } from './features.js';
+import { newSketchParams, polylineEnts, addEnt, mkLine } from './sketch.js';
 
 export const KINDS = {
   box: { label: 'Kutu', icon: 'box', faces: ['xmin', 'xmax', 'ymin', 'ymax', 'zmin', 'zmax'] },
@@ -15,10 +17,15 @@ export const KINDS = {
   wedge: { label: 'Kama', icon: 'wedge', faces: ['bottom', 'back', 'slope', 'left', 'right'] },
   bend: { label: 'Dirsek', icon: 'tube', faces: ['inlet', 'outlet', 'wall'] },
   extrude: { label: 'Profil çekme', icon: 'extrude', faces: null },
-  revolve: { label: 'Döndürme', icon: 'revolve', faces: null },
+  revolve: { label: 'Döndürme (nokta listesi)', icon: 'revolve', faces: null },
   import: { label: 'STL içe aktarma', icon: 'upload', faces: null },
   boolean: { label: 'Boolean', icon: 'union', faces: [] },
   pattern: { label: 'Dizi', icon: 'pattern', faces: [] },
+  sketch: { label: 'Taslak', icon: 'sketch', faces: [] },
+  sk_extrude: { label: 'Çekme (taslaktan)', icon: 'extrude', faces: null },
+  sk_revolve: { label: 'Döndürme (taslaktan)', icon: 'revolve', faces: null },
+  sweep: { label: 'Süpürme', icon: 'sweep', faces: null },
+  loft: { label: 'Loft (kesitler arası geçiş)', icon: 'loft', faces: null },
 };
 
 export const OPS = { union: 'Birleştir (∪)', subtract: 'Çıkar (−)', intersect: 'Kesiştir (∩)' };
@@ -27,7 +34,7 @@ export const FACE_LABELS = {
   xmin: 'x min', xmax: 'x maks', ymin: 'y min', ymax: 'y maks', zmin: 'z min (alt)', zmax: 'z maks (üst)',
   bottom: 'alt kapak', top: 'üst kapak', side: 'yan yüzey', surface: 'yüzey', outer: 'dış yüzey', inner: 'iç yüzey',
   back: 'arka', slope: 'eğik yüz', left: 'sol', right: 'sağ', inlet: 'giriş ucu', outlet: 'çıkış ucu', wall: 'duvar',
-  capA: 'başlangıç kapağı', capB: 'bitiş kapağı',
+  capA: 'başlangıç kapağı', capB: 'bitiş kapağı', start: 'başlangıç kapağı', end: 'bitiş kapağı',
 };
 
 export const DEFAULTS = {
@@ -41,7 +48,15 @@ export const DEFAULTS = {
   bend: { R: 0.5, r: 0.1, angle: 90, n: 48, m: 24 },
   extrude: { pts: [[0, 0], [1, 0], [1, 0.5], [0.5, 0.8], [0, 0.5]], h: 0.3 },
   revolve: { pts: [[0, 0], [0.4, 0], [0.4, 0.2], [0.15, 0.5], [0.15, 1], [0, 1]], n: 48, angle: 360 },
+  sketch: newSketchParams(),
+  sk_extrude: { sketch: null, regionSel: null, dir: 'normal', d: 0.5, d2: 0.25, draft: 0 },
+  sk_revolve: { sketch: null, regionSel: null, axis: 'y', angle: 360, n: 48 },
+  sweep: { profile: null, path: null, regionSel: null },
+  loft: { sections: [] },
 };
+
+export { SKETCH_FEATURES, isSketchFeature, sketchRefs };
+export const isSketch = (n) => !!n && n.kind === 'sketch';
 
 /** OpenFOAM kelimesi (yama/bölge adı) */
 export function word(s) {
@@ -223,7 +238,7 @@ export function parsePoints(text) {
 export function formatPoints(pts) { return (pts || []).map((q) => `(${q[0]} ${q[1]})`).join(' '); }
 
 /** Profil düğümlerinin yüz anahtarları (kenar başına). */
-export function facesOf(node, importInfo) {
+export function facesOf(node, importInfo, model) {
   const k = KINDS[node.kind];
   if (k && k.faces) return k.faces;
   if (node.kind === 'extrude') return ['bottom', 'top', ...cleanProfile(node.params.pts).map((_, i) => `side${i + 1}`)];
@@ -232,6 +247,7 @@ export function facesOf(node, importInfo) {
     return [...cleanProfile(node.params.pts).map((_, i) => `seg${i + 1}`), ...(a > 0 && a < 360 ? ['capA', 'capB'] : [])];
   }
   if (node.kind === 'import') return (importInfo && importInfo.regions) || [];
+  if (isSketchFeature(node)) return model ? featureFaceKeys(model, node) : [];
   return [];
 }
 
@@ -248,7 +264,8 @@ export function newNode(model, kind, extra = {}) {
   const base = KINDS[kind] ? KINDS[kind].label : kind;
   const used = new Set(model.nodes.map((n) => n.name));
   const stem = word({ box: 'kutu', cylinder: 'silindir', cone: 'koni', sphere: 'kure', torus: 'simit', tube: 'boru', wedge: 'kama',
-    extrude: 'profil', revolve: 'donel', bend: 'dirsek', import: 'stl', boolean: 'govde', pattern: 'dizi' }[kind] || base);
+    extrude: 'profil', revolve: 'donel', bend: 'dirsek', import: 'stl', boolean: 'govde', pattern: 'dizi',
+    sketch: 'taslak', sk_extrude: 'cekme', sk_revolve: 'donme', sweep: 'supurme', loft: 'loft' }[kind] || base);
   let i = 1;
   while (used.has(`${stem}${i}`)) i++;
   const node = {
@@ -256,6 +273,7 @@ export function newNode(model, kind, extra = {}) {
     tf: { t: [0, 0, 0], r: [0, 0, 0], s: [1, 1, 1] }, split: false, regions: {}, hidden: false, ...extra,
   };
   if (kind === 'import') node.split = true;
+  if (kind === 'sketch') delete node.split;
   model.nodes.push(node);
   return node;
 }
@@ -267,10 +285,34 @@ export function parentOf(model, id) {
   return model.nodes.find((n) => (n.children || []).includes(id));
 }
 
+/** Üst düzey gövdeler (taslaklar gövde değildir, burada yer almaz) */
 export function topLevel(model) {
   const used = new Set();
   for (const n of model.nodes) for (const c of n.children || []) used.add(c);
-  return model.nodes.filter((n) => !used.has(n.id));
+  return model.nodes.filter((n) => !used.has(n.id) && n.kind !== 'sketch');
+}
+
+/** Modeldeki taslaklar */
+export function sketches(model) { return model.nodes.filter((n) => n.kind === 'sketch'); }
+
+/** Taslağı kullanan özellik düğümleri */
+export function sketchUsers(model, sketchId) { return model.nodes.filter((n) => sketchRefs(n).includes(sketchId)); }
+
+/**
+ * Silinecek düğümler içinde, silinmeyecek bir özelliğin kullandığı taslak var mı?
+ * @returns {{sketch, users}[]} engeller (boşsa silinebilir)
+ */
+export function deleteBlockers(model, ids) {
+  const del = new Set();
+  for (const id of ids) { del.add(id); for (const d of descendants(model, id)) del.add(d); }
+  const out = [];
+  for (const id of del) {
+    const n = byId(model, id);
+    if (!n || n.kind !== 'sketch') continue;
+    const users = sketchUsers(model, id).filter((u) => !del.has(u.id));
+    if (users.length) out.push({ sketch: n, users });
+  }
+  return out;
 }
 
 export function descendants(model, id, acc = new Set()) {
@@ -304,6 +346,7 @@ export function dissolve(model, id) {
 export function groupOf(node, key) {
   if (node.kind === 'extrude') return /^side\d+$/.test(key) ? '@sides' : '@caps';
   if (node.kind === 'revolve') return /^seg\d+$/.test(key) ? '@sides' : '@caps';
+  if (isSketchFeature(node)) return ['top', 'bottom', 'start', 'end'].includes(key) ? '@caps' : '@sides';
   return null;
 }
 
@@ -404,7 +447,9 @@ export class Evaluator {
     void hidden; void color; void name; void regions; void split;
     const ch = (n.children || []).map((c) => this.key(model, c, new Set(seen)));
     const imp = n.kind === 'import' ? (this.imports.get(n.params.path) || {}).version : '';
-    return hash(JSON.stringify(rest) + '|' + ch.join(',') + '|' + imp);
+    // taslak tabanlı özellik: başvurulan taslakların içeriği anahtara girer (taslak düzenlenince yeniden hesaplanır)
+    const sk = sketchRefs(n).map((sid) => { const s = byId(model, sid); return s && s.kind === 'sketch' ? JSON.stringify(s.params) : 'missing'; });
+    return hash(JSON.stringify(rest) + '|' + ch.join(',') + '|' + imp + (sk.length ? '|' + sk.join('|') : ''));
   }
 
   _applyMeta(id, k) {
@@ -504,6 +549,13 @@ export class Evaluator {
       return transform(acc, M);
     }
     let local;
+    if (n.kind === 'sketch') return [];
+    if (isSketchFeature(n)) {
+      const r = buildFeature(model, n);
+      if (r.note) this._note = r.note;
+      local = retag(r.polys, (key) => srcTag(n.id, key));
+      return transform(local, M);
+    }
     if (n.kind === 'import') {
       const d = this.imports.get(n.params.path);
       if (!d) throw new Error(`STL yüklenmedi: ${n.params.path}`);
@@ -594,6 +646,63 @@ export function addTunnel(model, ids, bb, opts = {}) {
   bool.params = {};
   bool.name = word(`akis_alani_${first ? first.name : ''}`);
   return { tunnel, bool };
+}
+
+/**
+ * Eski (nokta listeli) profil çekme / döndürme düğümünü taslak + taslak tabanlı özelliğe çevirir (yalnızca kullanıcı
+ * isteyince). Düğüm kimliği korunur (boolean içindeki yeri değişmez); yüz adları yeni anahtarlara taşınır
+ * (sideK / segK → eK, capA/capB → start/end). Geometri aynı kalır. → { sketch, node }
+ */
+export function legacyToSketch(model, id) {
+  const n = byId(model, id);
+  if (!n || (n.kind !== 'extrude' && n.kind !== 'revolve')) throw new Error('Yalnızca nokta listeli profil çekme / döndürme dönüştürülebilir');
+  let pts = cleanProfile(n.params.pts);
+  if (n.kind === 'revolve') pts = pts.map((q) => [Math.max(0, q[0]), q[1]]);
+  if (pts.length < 3) throw new Error('Profil en az 3 nokta olmalı');
+  const tf = n.tf || { t: [0, 0, 0], r: [0, 0, 0], s: [1, 1, 1] };
+  const unitScale = (tf.s || [1, 1, 1]).every((x) => Math.abs(x - 1) < 1e-12);
+  const lu = [1, 0, 0], lv = n.kind === 'extrude' ? [0, 1, 0] : [0, 0, 1];
+  let plane, shift = [0, 0], keepTf = false;
+  if (unitScale) {
+    const M = trs(tf.t || [0, 0, 0], tf.r || [0, 0, 0], [1, 1, 1]);
+    const ap = (v) => [0, 1, 2].map((i) => M[4 * i] * v[0] + M[4 * i + 1] * v[1] + M[4 * i + 2] * v[2]);
+    const O = [M[3], M[7], M[11]];
+    const U = ap(lu), V = ap(lv);
+    const near = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < 1e-12);
+    const std = [['XY', [1, 0, 0], [0, 1, 0], 2], ['XZ', [1, 0, 0], [0, 0, 1], 1], ['YZ', [0, 1, 0], [0, 0, 1], 0]]
+      .find(([, u, v]) => near(U, u) && near(V, v));
+    if (std) {
+      plane = { type: std[0], offset: O[std[3]] };
+      shift = [dot3(O, std[1]), dot3(O, std[2])];
+    } else {
+      plane = { type: 'custom', origin: O, normal: [U[1] * V[2] - U[2] * V[1], U[2] * V[0] - U[0] * V[2], U[0] * V[1] - U[1] * V[0]], xdir: U, offset: 0 };
+    }
+  } else {
+    plane = { type: n.kind === 'extrude' ? 'XY' : 'XZ', offset: 0 };
+    keepTf = true;
+  }
+  const params = newSketchParams(plane);
+  for (const e of polylineEnts(pts.map((q) => [q[0] + shift[0], q[1] + shift[1]]), true)) addEnt(params, e);
+  let axis = 'y';
+  if (n.kind === 'revolve' && (shift[0] || shift[1])) axis = addEnt(params, mkLine([shift[0], shift[1]], [shift[0], shift[1] + 1], true)).id;
+  const sk = newNode(model, 'sketch', { name: word(`${n.name}_taslak`), params });
+  const old = n.regions || {};
+  const regions = {};
+  for (const [k, v] of Object.entries(old)) {
+    const m = /^(?:side|seg)(\d+)$/.exec(k);
+    regions[m ? `e${m[1]}` : ({ capA: 'start', capB: 'end' }[k] || k)] = v;
+  }
+  if (n.kind === 'extrude') {
+    const h = Number(n.params.h) || 0;
+    n.kind = 'sk_extrude';
+    n.params = { sketch: sk.id, regionSel: null, dir: h >= 0 ? 'normal' : 'reverse', d: Math.abs(h), d2: 0, draft: 0 };
+  } else {
+    n.kind = 'sk_revolve';
+    n.params = { sketch: sk.id, regionSel: null, axis, angle: n.params.angle ?? 360, n: n.params.n ?? 48 };
+  }
+  n.regions = regions;
+  n.tf = keepTf ? JSON.parse(JSON.stringify(tf)) : { t: [0, 0, 0], r: [0, 0, 0], s: [1, 1, 1] };
+  return { sketch: sk, node: n };
 }
 
 /** Dışa aktarma ölçeği: model mm ise 0.001 ile çarpılmış kopya ağ (m cinsinden STL). */

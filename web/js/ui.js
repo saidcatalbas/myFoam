@@ -126,6 +126,26 @@ const P = {
   pattern: 'M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4z',
   redo: 'M15 7l5 5-5 5M20 12H9a5 5 0 0 0 0 10h2',
   move: 'M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3',
+  // taslak (sketch) düzenleyicisi
+  sketch: 'M2 18l10 4 10-4-10-4zM15 3l3 3-7 7H8v-3z',
+  sweep: 'M5 19C5 11 10 6 18 6M3 19a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  loft: 'M3 19h8l2-3H5zM14 6a4 2 0 1 0 8 0 4 2 0 1 0-8 0M5 16l9-10M13 16l9-10',
+  cursor: 'M6 3l13 8-6 1.5-3 6.5z',
+  skLine: 'M5 19 19 5M3 17h4v4H3zM17 3h4v4h-4z',
+  skArc: 'M4 18a8 8 0 0 1 16 0M3 17h2v2H3zM19 17h2v2h-2zM11 9h2v2h-2z',
+  skArcC: 'M4 18a8 8 0 0 1 16 0M12 18h.01M12 18 6.5 12.5',
+  skCircle: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 12h.01',
+  skRect: 'M4 6h16v12H4z',
+  skRectC: 'M4 6h16v12H4zM10 12h4M12 10v4',
+  skPoly: 'M12 3l8 4.5v9L12 21l-8-4.5v-9z',
+  skSpline: 'M3 18c3-10 7-10 9-4s6 6 9-6',
+  skPoint: 'M12 12h.01M8 8l8 8M16 8l-8 8',
+  skFillet: 'M4 20V11a7 7 0 0 1 7-7h9',
+  skChamfer: 'M4 20V10l6-6h10',
+  skMirror: 'M12 3v2M12 9v2M12 15v2M12 21v-1M9 6 4 18h5zM15 6l5 12h-5z',
+  skOffset: 'M3 3h18v18H3zM8 8h8v8H8z',
+  skRotate: 'M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5',
+  skCons: 'M4 20l3-3M9 15l3-3M14 10l3-3M19 5l1-1',
 };
 
 export function icon(name, size = 16, cls = '') {
@@ -449,6 +469,16 @@ export function duration(sec) {
   const m = Math.floor(sec / 60);
   if (m < 60) return `${m} dk ${Math.round(sec % 60)} s`;
   return `${Math.floor(m / 60)} sa ${m % 60} dk`;
+}
+
+/** Progress of a job in percent from its time window, or null. A window of zero length (a post-processing run at a
+ * single time: startTime = endTime) counts as done once that time is reached, instead of 0/0 = NaN. */
+export function jobPercent(j) {
+  if (!j || j.lastTime == null || !j.endTime) return null;
+  const t0 = j.startTime || 0, span = j.endTime - t0;
+  if (!(span > 0)) return j.lastTime >= j.endTime ? 100 : 0;
+  const p = ((j.lastTime - t0) / span) * 100;
+  return isFinite(p) ? Math.min(100, Math.max(0, p)) : null;
 }
 
 export function unq(s) { return typeof s === 'string' ? s.replace(/^"(.*)"$/, '$1') : s; }

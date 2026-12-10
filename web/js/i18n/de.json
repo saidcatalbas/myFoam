@@ -2503,6 +2503,662 @@
   "Trend giderme": "Trendbereinigung",
   "Tebrikler!": "Herzlichen Glückwunsch!",
   "Denetleniyor…": "Wird geprüft…",
+  "Ofset": "Versatz",
+  "Aynı ad birden çok fonksiyonda:": "Gleicher Name in mehr als einer Funktion:",
+  "Bu ad için yapılandırılmış fonksiyon dosyası yok": "Keine konfigurierte Funktionsdatei für diesen Namen",
+  "Bu vakada çalışan bir iş var; bitmesini bekleyin veya durdurun": "In diesem Fall läuft ein Job; warten Sie, bis er beendet ist, oder stoppen Sie ihn",
+  "Dosya çok büyük": "Datei zu groß",
+  "Fonksiyon ayarlarında hata:": "Fehler in den Funktionseinstellungen:",
+  "Fonksiyon seçilmedi": "Keine Funktion ausgewählt",
+  "Son işlem (": "Nachbearbeitung (",
+  "Yalnızca postProcessing altındaki dosyalar okunabilir": "Nur Dateien unter postProcessing können gelesen werden",
+  "controlDict'te application yok; çözücü gerektiren fonksiyonlar çalıştırılamaz": "Keine Anwendung in controlDict; Funktionen, die einen Löser benötigen, können nicht ausgeführt werden",
+  "funcs bir liste olmalı": "funcs muss eine Liste sein",
+  "op: add veya remove": "op: add oder remove",
+  "parallel: auto, serial veya parallel": "parallel: auto, serial oder parallel",
+  "postProcess -list çalıştırılamadı:": "postProcess -list konnte nicht ausgeführt werden:",
+  "Çalıştırılacak etkin fonksiyon yok": "Keine aktivierte Funktion zum Ausführen",
+  "Çözücü bulunamadı:": "Löser nicht gefunden:",
+  "' geçersiz veya yinelenmiş": "' ist ungültig oder doppelt",
+  "' için yama seçin": "' einen Patch auswählen",
+  "': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli": "': Der Name muss mit einem Buchstaben beginnen und darf nur Buchstaben, Ziffern und _ enthalten",
+  "': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli (en çok 48)": "': Der Name muss mit einem Buchstaben beginnen und darf nur Buchstaben, Ziffern und _ enthalten (max. 48)",
+  "(processor* klasörlerinde)": "(in den Ordnern processor*)",
+  "-1 saf dönme, 0 basit kayma, 1 saf uzama.": "-1 reine Rotation, 0 einfache Scherung, 1 reine Dehnung.",
+  "3B görünümden seçilebilir.": "Kann in der 3D-Ansicht ausgewählt werden.",
+  ": Ad(argümanlar) biçiminde olmalı; tırnak, $, #, ;, { } kullanılamaz": ": muss die Form Name(Argumente) haben; Anführungszeichen, $, #, ;, { } sind nicht erlaubt",
+  ": bilinmeyen parametre tipi": ": unbekannter Parametertyp",
+  ": bilinmeyen yüzey tipi": ": unbekannter Oberflächentyp",
+  ": boyut [kg m s K mol A cd] biçiminde 7 sayı olmalı": ": Dimensionen müssen 7 Zahlen in der Form [kg m s K mol A cd] sein",
+  ": duvar yaması yok; yama seçin": ": kein Wand-Patch; Patch auswählen",
+  ": en az": ": mindestens",
+  ": en az bir alan seçin": ": mindestens ein Feld auswählen",
+  ": en az bir nokta gerekli": ": mindestens ein Punkt erforderlich",
+  ": en az bir yama seçin": ": mindestens einen Patch auswählen",
+  ": en az bir yüzey gerekli": ": mindestens eine Oberfläche erforderlich",
+  ": en az bir çizgi gerekli": ": mindestens eine Linie erforderlich",
+  ": en az birini seçin": ": mindestens eines davon auswählen",
+  ": geçersiz ad '": ": ungültiger Name '",
+  ": geçersiz sayı '": ": ungültige Zahl '",
+  ": geçersiz seçim": ": ungültige Auswahl",
+  ": geçersiz seçim '": ": ungültige Auswahl '",
+  ": ifade boş": ": Ausdruck ist leer",
+  ": ifadede tırnak, $, #, ;, { } kullanılamaz ve parantezler dengeli olmalı": ": Anführungszeichen, $, #, ;, { } sind im Ausdruck nicht erlaubt, und Klammern müssen ausgeglichen sein",
+  ": iki farklı yama seçin": ": zwei verschiedene Patches auswählen",
+  ": işlenemeyen tür": ": nicht unterstützter Typ",
+  ": parametreler geçersiz": ": Parameter sind ungültig",
+  ": parametreler çok büyük": ": Parameter sind zu groß",
+  ": pozitif olmalı": ": muss positiv sein",
+  ": sayı gerekli": ": eine Zahl erforderlich",
+  ": tam sayı gerekli": ": eine ganze Zahl erforderlich",
+  ": vektör gerekli": ": ein Vektor erforderlich",
+  ": yüzey adı '": ": Oberflächenname '",
+  ": çizgi adı '": ": Linienname '",
+  ": üç bileşen gerekli": ": drei Komponenten erforderlich",
+  "<ad>": "<name>",
+  "<alan>Mean, <alan>Prime2Mean": "<field>Mean, <field>Prime2Mean",
+  "<alan>x, <alan>y, <alan>z": "<field>x, <field>y, <field>z",
+  "<çizgi>_<alanlar>.xy / .csv": "<line>_<fields>.xy / .csv",
+  "Ad(argümanlar) biçiminde; liste kurulu OpenFOAM'dan okunur.": "In der Form Name(Argumente); die Liste wird aus der installierten OpenFOAM-Version gelesen.",
+  "Akı (phi) veya vektör alanın diverjansı; süreklilik denetimi için div(phi).": "Divergenz eines Flusses (phi) oder eines Vektorfelds; div(phi) zur Kontinuitätsprüfung.",
+  "Akı alanı": "Flussfeld",
+  "Akım fonksiyonu ψ (2B)": "Stromfunktion ψ (2D)",
+  "Akım çizgileri, eş-değer yüzeyleri ve kesit düzlemleri; VTK olarak yazılır, 3B görünümde açılır.": "Stromlinien, Isoflächen und Schnittebenen; als VTK geschrieben und in der 3D-Ansicht geöffnet.",
+  "Alan integrali": "Flächenintegral",
+  "Alan istatistikleri (ortalama, varyans)": "Feldstatistik (Mittelwert, Varianz)",
+  "Alan-ağırlıklı": "Flächengewichtet",
+  "Alan-ağırlıklı ortalama": "Flächengewichteter Mittelwert",
+  "Alanlar (en az 2)": "Felder (mindestens 2)",
+  "Alanların minimum ve maksimum değeri ve konumu.": "Minimal- und Maximalwert der Felder und ihre Position.",
+  "Aritmetik": "Arithmetisch",
+  "Aritmetik ortalama": "Arithmetischer Mittelwert",
+  "Aynı tipteki alanları toplar.": "Summiert Felder desselben Typs.",
+  "Ağırlık": "Gewicht",
+  "Basınç alanı": "Druckfeld",
+  "Basınç düşümü (iki yama arası)": "Druckabfall (zwischen zwei Patches)",
+  "Basınç: statik/toplam, Cp/Cp0": "Druck: statisch/gesamt, Cp/Cp0",
+  "Bileşen bileşen": "Komponentenweise",
+  "Bileşen bileşen (skalerde işaretli değer)": "Komponentenweise (vorzeichenbehafteter Wert bei Skalaren)",
+  "Bileşenler (x, y, z)": "Komponenten (x, y, z)",
+  "Bir alanın büyüklüğü, ör. hız büyüklüğü mag(U).": "Betrag eines Feldes, z. B. Geschwindigkeitsbetrag mag(U).",
+  "Bir skaler alanın hücre değerlerinin dağılımı (eşit genişlikli kutular).": "Verteilung der Zellwerte eines Skalarfelds (Klassen gleicher Breite).",
+  "Bir skaler alanın sabit değer yüzeyi (ör. Q = 100, p = 0).": "Fläche konstanten Wertes eines Skalarfelds (z. B. Q = 100, p = 0).",
+  "Bir veya daha çok çizgi boyunca değerler.": "Werte entlang einer oder mehrerer Linien.",
+  "Boş = alanın maksimumu.": "Leer = Feldmaximum.",
+  "Boş = alanın minimumu.": "Leer = Feldminimum.",
+  "Boş = boyutsuz. Ör. [0 2 -2 0 0 0 0] (kinematik basınç).": "Leer = dimensionslos. Z. B. [0 2 -2 0 0 0 0] (kinematischer Druck).",
+  "Boş = tüm hacim.": "Leer = gesamtes Volumen.",
+  "Boş bırakılırsa tüm duvar yamaları.": "Alle Wand-Patches, wenn leer.",
+  "Büyüklük |a|": "Betrag |a|",
+  "Büyüklükler": "Größen",
+  "Cm (sapma)": "Cm (Gieren)",
+  "Cm (yunuslama)": "Cm (Nicken)",
+  "Cs (yan kuvvet)": "Cs (Seitenkraft)",
+  "Debi için phi; ortalama için p, U, T …": "phi für Durchfluss; p, U, T … für Mittelwerte",
+  "Debi, yüzey/hacim ortalamaları, basınç düşümü, min/maks, histogram, zaman ortalaması.": "Durchfluss, Flächen-/Volumenmittel, Druckabfall, Min/Max, Histogramm, Zeitmittel.",
+  "Debi-ağırlıklı (phi)": "Durchflussgewichtet (phi)",
+  "Debi-ağırlıklı alan ortalaması (phi)": "Durchflussgewichteter Feldmittelwert (phi)",
+  "Değişim katsayısı": "Variationskoeffizient",
+  "Diverjans ∇·a": "Divergenz ∇·a",
+  "Duvar kayma gerilmesi vektörü (sıkıştırılamazda kinematik, m²/s²).": "Wandschubspannungsvektor (kinematisch bei inkompressibel, m²/s²).",
+  "Duvar kayma gerilmesi τw": "Wandschubspannung τw",
+  "Duvar ve ısı büyüklükleri": "Wand- und Wärmegrößen",
+  "Duvar ısı akısı q": "Wandwärmestromdichte q",
+  "Duvardaki ilk hücrenin boyutsuz uzaklığı; duvar fonksiyonu için 30–300, düşük-Re için ≈1.": "Dimensionsloser Abstand der ersten Zelle zur Wand; 30–300 für Wandfunktionen, ≈1 für niedrige Re.",
+  "Duvarlardaki ısı akısı [W/m²]; termofiziksel model gerekir.": "Wärmestromdichte an den Wänden [W/m²]; erfordert ein thermophysikalisches Modell.",
+  "Düzgün (nPoints nokta)": "Gleichmäßig (nPoints Punkte)",
+  "Düzgünlük indeksi": "Gleichförmigkeitsindex",
+  "Düzlem kesiti üzerinde alanlar (VTK).": "Felder auf einem Ebenenschnitt (VTK).",
+  "Enstrofi ½|ω|²": "Enstrophie ½|ω|²",
+  "Geçerli bir zaman seçin": "Gültige Zeit auswählen",
+  "Girdap yapılarını gösterir: Q > 0 dönmenin şekil değiştirmeye baskın olduğu bölgeler.": "Zeigt Wirbelstrukturen: Q > 0 markiert Bereiche, in denen die Rotation überwiegt.",
+  "Girdap çekirdekleri λ2 < 0 bölgeleridir (Jeong–Hussain).": "Wirbelkerne sind die Bereiche mit λ2 < 0 (Jeong–Hussain).",
+  "Girdaplılık büyüklüğünün karesinin yarısı.": "Die Hälfte des Quadrats des Wirbelstärkebetrags.",
+  "Girdaplılık ω = ∇×U": "Wirbelstärke ω = ∇×U",
+  "Gradyan ∇a": "Gradient ∇a",
+  "Görselleştirme (3B)": "Visualisierung (3D)",
+  "Hacim değeri (ortalama, integral)": "Volumenwert (Mittelwert, Integral)",
+  "Hacim integrali": "Volumenintegral",
+  "Hacim-ağırlıklı": "Volumengewichtet",
+  "Hacim-ağırlıklı ortalama": "Volumengewichteter Mittelwert",
+  "Her yama için ayrı: phi + toplam = debi; alan-ağırlıklı ortalama; min/maks.": "Pro Patch: phi + Summe = Durchfluss; flächengewichteter Mittelwert; Min/Max.",
+  "Her zaman eşit (postProcess için önerilir)": "Zu jeder Zeit gleich (empfohlen für postProcess)",
+  "Herhangi bir OpenFOAM fonksiyonu": "Beliebige OpenFOAM-Funktion",
+  "Hesap": "Berechnung",
+  "Hücre Courant sayısı Co = |U|Δt/Δx (yüz akısından).": "Zellen-Courant-Zahl Co = |U|Δt/Δx (aus dem Flächenfluss).",
+  "Hücre başına adım": "Schritte pro Zelle",
+  "Hücre bölgesi": "Zellzone",
+  "Hücre hacimleri": "Zellvolumen",
+  "Hücre hacimlerini alan olarak yazar (V).": "Schreibt die Zellvolumen als Feld (V).",
+  "Hücre merkezleri": "Zellmittelpunkte",
+  "Hücre merkezlerini alan olarak yazar (C, Cx, Cy, Cz).": "Schreibt die Zellmittelpunkte als Felder (C, Cx, Cy, Cz).",
+  "Hücre yüz orta noktaları": "Zellflächenmittelpunkte",
+  "Hız alanının rotasyoneli.": "Rotation des Geschwindigkeitsfelds.",
+  "Hız ve basınçtan yeni hacim alanları üretir; zaman klasörlerine yazılır ve Sonuçlar panelinde görünür.": "Leitet neue Volumenfelder aus Geschwindigkeit und Druck ab; in die Zeitordner geschrieben und im Panel Ergebnisse angezeigt.",
+  "Isı taşınım katsayısı h": "Wärmeübergangskoeffizient h",
+  "Işınım akısı alanı": "Strahlungsflussfeld",
+  "Işınım yoksa olduğu gibi bırakın.": "Unverändert lassen, wenn keine Strahlung vorhanden ist.",
+  "Katsayılar": "Koeffizienten",
+  "Kendi formülünüzle yeni alan: ör. p + 0.5*magSqr(U), mag(U)/10, pos().x().": "Neues Feld aus einer eigenen Formel: z. B. p + 0.5*magSqr(U), mag(U)/10, pos().x().",
+  "Kesit düzlemleri, eş-değer yüzeyleri ve yamalar üzerinde alanlar (VTK).": "Felder auf Schnittebenen, Isoflächen und Patches (VTK).",
+  "Kip": "Modus",
+  "Kurulu OpenFOAM'daki yapılandırılmış fonksiyonlardan biri, ör. flowRatePatch(name=outlet).": "Eine der konfigurierten Funktionen der installierten OpenFOAM-Version, z. B. flowRatePatch(name=outlet).",
+  "Kutu sayısı": "Anzahl der Klassen",
+  "Kuvvet katsayıları Cd, Cl, Cm": "Kraftbeiwerte Cd, Cl, Cm",
+  "Kuvvet ve moment": "Kraft und Moment",
+  "Maksimum": "Maximum",
+  "Min / maks (konumlu)": "Min / Max (mit Position)",
+  "Min, maks, ortalama ve varyans; hacim-ağırlıklı ortalama seçilebilir.": "Min, Max, Mittelwert und Varianz; ein volumengewichteter Mittelwert ist wählbar.",
+  "Moment katsayıları için (ör. veter).": "Für Momentenbeiwerte (z. B. Sehnenlänge).",
+  "Noktalarda (prob), çizgiler boyunca (grafik) veya yüzeylerde (VTK) değer okuma.": "Werte an Punkten (Sonden), entlang von Linien (Diagramme) oder auf Oberflächen (VTK) lesen.",
+  "Noktalardaki değerler (en yakın hücre); zaman serisi tablosu.": "Werte an Punkten (nächste Zelle); Zeitreihentabelle.",
+  "Normal integral (vektör)": "Normalenintegral (Vektor)",
+  "Okunacak alanlar": "Zu lesende Felder",
+  "OpenFOAM ifade dili: alan adları, + - * /, mag(), magSqr(), sqrt(), pos(), vol(), karşılaştırma ve ?: … Tırnak, $, # ve ; kullanılamaz.": "Ausdruckssprache von OpenFOAM: Feldnamen, + - * /, mag(), magSqr(), sqrt(), pos(), vol(), Vergleiche und ?: … Anführungszeichen, $, # und ; sind nicht erlaubt.",
+  "Orta nokta + yüzler": "Mittelpunkt + Flächen",
+  "Ortalama tipi": "Mittelungsart",
+  "Peclet sayısı": "Péclet-Zahl",
+  "Referans alan Aref": "Referenzfläche Aref",
+  "Referans basınç": "Referenzdruck",
+  "Referans basınç pRef": "Referenzdruck pRef",
+  "Referans uzunluk lRef": "Referenzlänge lRef",
+  "Reynolds gerilme tensörü R": "Reynolds-Spannungstensor R",
+  "Reynolds gerilmesi R": "Reynolds-Spannung R",
+  "Sabit referans sıcaklık Tref": "Konstante Referenztemperatur Tref",
+  "Serbest -func": "Freies -func",
+  "Serbest akış basıncı p∞": "Freistromdruck p∞",
+  "Serbest akış hızı U∞": "Freistromgeschwindigkeit U∞",
+  "Seçilen her yama için ayrı bir tablo yazılır.": "Für jeden ausgewählten Patch wird eine eigene Tabelle geschrieben.",
+  "Seçilen zamanlarda veri yok": "Keine Daten zu den ausgewählten Zeiten",
+  "Seçili duvarlardaki basınç ve viskoz kuvvetler, katsayılar (Cd, Cl, Cm).": "Druck- und Viskositätskräfte auf den ausgewählten Wänden, Beiwerte (Cd, Cl, Cm).",
+  "Seçili yamalardaki basınç + viskoz kuvvet ve moment [N, N·m].": "Druck- + Viskositätskraft und Moment auf den ausgewählten Patches [N, N·m].",
+  "Seçili zamanlar boyunca ortalama (ve RMS) alanlar: UMean, UPrime2Mean … Zaman aralığı seçin.": "Gemittelte (und RMS-)Felder über die ausgewählten Zeiten: UMean, UPrime2Mean … Zeitbereich auswählen.",
+  "Seçili zamanlarda bulunmayan alanlar okunmayacak": "Zu den ausgewählten Zeiten fehlende Felder werden nicht gelesen",
+  "Skaler alanın gradyanı (vektör) veya vektör alanın gradyanı (tensör).": "Gradient eines Skalarfelds (Vektor) oder eines Vektorfelds (Tensor).",
+  "Statik basınç": "Statischer Druck",
+  "Statik veya toplam basınç ve basınç katsayıları; kinematik basınç rhoInf ile ölçeklenir.": "Statischer oder Gesamtdruck und Druckbeiwerte; der kinematische Druck wird mit rhoInf skaliert.",
+  "Sürükleme için ön kesit alanı, kanat için kanat alanı.": "Stirnfläche für den Widerstand, Flügelfläche für einen Flügel.",
+  "Sürükleme yönüne dik olmalı.": "Muss senkrecht zur Widerstandsrichtung stehen.",
+  "Sürükleme/kaldırma/moment katsayıları; referans hız, alan ve uzunluk gerekir.": "Widerstands-/Auftriebs-/Momentenbeiwerte; Referenzgeschwindigkeit, -fläche und -länge sind erforderlich.",
+  "Sıcaklık alanı": "Temperaturfeld",
+  "Sıkıştırılamaz çözücülerde basınç kinematiktir (p/ρ): rhoInf ile gerçek yoğunluk verilir.": "Bei inkompressiblen Lösern ist der Druck kinematisch (p/ρ): geben Sie mit rhoInf die reale Dichte an.",
+  "Taşınan alanlar": "Transportierte Felder",
+  "Tohum": "Startwert",
+  "Tohum noktaları": "Startpunkte",
+  "Tohum çizgisi veya noktalarından başlayan akım çizgileri (VTK).": "Stromlinien ausgehend von einer Startlinie oder Startpunkten (VTK).",
+  "Toplam (phi ile debi)": "Summe (Durchfluss mit phi)",
+  "Toplam basınç katsayısı Cp0": "Gesamtdruckbeiwert Cp0",
+  "Toplam basınç p0 = p + ½ρ|U|²": "Gesamtdruck p0 = p + ½ρ|U|²",
+  "Toplam/statik basınca eklenir.": "Wird zum Gesamt-/statischen Druck addiert.",
+  "Tüm alan veya bir hücre bölgesi üzerinde hacim ortalaması / integrali.": "Volumenmittel / -integral über das gesamte Gebiet oder eine Zellzone.",
+  "Türbülans modelinden Reynolds gerilmesi (simetrik tensör).": "Reynolds-Spannung aus dem Turbulenzmodell (symmetrischer Tensor).",
+  "Türbülans modelinin büyüklüklerini alan olarak yazar (k, ε, ω, νt, νeff, R, I, L …).": "Schreibt die Größen des Turbulenzmodells als Felder (k, ε, ω, νt, νeff, R, I, L …).",
+  "Türbülans/ısıl modele ihtiyaç duyar: çözücü '-postProcess' kipinde çalıştırılır.": "Benötigt ein Turbulenz-/thermisches Modell: der Löser läuft im Modus '-postProcess'.",
+  "Türetilmiş alanlar": "Abgeleitete Felder",
+  "Uzunluk ölçeği L": "Längenmaß L",
+  "Vaka ayrıştırılmamış (processor* yok); paralel çalıştırılamaz": "Der Fall ist nicht zerlegt (kein processor*); kann nicht parallel laufen",
+  "Vektör için önce Büyüklük, ör. mag(U).": "Bei einem Vektor zuerst Betrag verwenden, z. B. mag(U).",
+  "Vektör/tensör alanını bileşenlerine ayırır (Ux, Uy, Uz).": "Zerlegt ein Vektor-/Tensorfeld in seine Komponenten (Ux, Uy, Uz).",
+  "Yalnızca sıkıştırılabilir (termofiziksel modelli) çözücüler.": "Nur Löser für kompressible Strömung (thermophysikalisches Modell).",
+  "Yama 1 (giriş)": "Patch 1 (Einlass)",
+  "Yama 1 ortalaması − yama 2 ortalaması (multiFieldValue, subtract).": "Mittelwert Patch 1 − Mittelwert Patch 2 (multiFieldValue, subtract).",
+  "Yama 2 (çıkış)": "Patch 2 (Auslass)",
+  "Yama değeri (debi, ortalama, min/maks)": "Patch-Wert (Durchfluss, Mittelwert, Min/Max)",
+  "Yeni alan adı": "Neuer Feldname",
+  "Yerel (komşu hücre) sıcaklığı": "Lokale Temperatur (Nachbarzelle)",
+  "Yoğunluk": "Dichte",
+  "Yüz Peclet sayısı (taşınım/yayınım); viskoziteyi modelden okur.": "Flächen-Péclet-Zahl (Konvektion/Diffusion); liest die Viskosität aus dem Modell.",
+  "Yüz kesişimleri": "Flächenschnittpunkte",
+  "Yüzeyde gösterilecek alanlar": "Auf der Oberfläche anzuzeigende Felder",
+  "Yüzeyler": "Oberflächen",
+  "Yüzeyler (kesit, eş-yüzey, yama)": "Oberflächen (Schnitt, Isofläche, Patch)",
+  "Zaman adımıyla": "Nach Zeitschritt",
+  "Zaman aralığı a:b biçiminde olmalı (ör. 100:500, :200, 300:)": "Der Zeitbereich muss die Form a:b haben (z. B. 100:500, :200, 300:)",
+  "Zaman listesi sayılardan oluşmalı (ör. 100, 200, 300)": "Die Zeitliste muss aus Zahlen bestehen (z. B. 100, 200, 300)",
+  "Zaman listesinde geçersiz değer:": "Ungültiger Wert in der Zeitliste:",
+  "alan gerekli": "Feld ist erforderlich",
+  "bilinmeyen fonksiyon türü:": "unbekannter Funktionstyp:",
+  "bilinmeyen zaman seçimi:": "unbekannte Zeitauswahl:",
+  "devRhoReff (sıkıştırılabilir)": "devRhoReff (kompressibel)",
+  "div(<alan>)": "div(<field>)",
+  "fonksiyon kimliği geçersiz veya yinelenmiş": "Funktions-ID ist ungültig oder doppelt",
+  "fonksiyon tanımı geçersiz": "Funktionsdefinition ist ungültig",
+  "fonksiyona bağlı": "hängt von der Funktion ab",
+  "grad(<alan>)": "grad(<field>)",
+  "h = q / (Tw − Tref) seçili yamalarda; termofiziksel model gerekir.": "h = q / (Tw − Tref) an den ausgewählten Patches; erfordert ein thermophysikalisches Modell.",
+  "mag(<alan>)": "mag(<field>)",
+  "p, p_rgh veya total(p) (önce Basınç fonksiyonu).": "p, p_rgh oder total(p) (zuerst Druckfunktion).",
+  "phi: yüz akısı (yüzey alanı), U: hacim alanı.": "phi: Flächenfluss (Oberflächenfeld), U: Volumenfeld.",
+  "postProcess (alanları diskten okur)": "postProcess (liest die Felder von der Festplatte)",
+  "postProcess -func ile kurulu OpenFOAM'un yapılandırılmış fonksiyonlarından birini çalıştırır.": "Führt eine der konfigurierten Funktionen der installierten OpenFOAM-Version mit postProcess -func aus.",
+  "postProcessing/<ad>/<t>/<yüzey>.vtp": "postProcessing/<name>/<t>/<surface>.vtp",
+  "reconstructPar (yeni alanları birleştir)": "reconstructPar (neue Felder rekonstruieren)",
+  "rho (alan)": "rho (Feld)",
+  "rhoInf (sıkıştırılamaz: sabit ρ∞)": "rhoInf (inkompressibel: konstantes ρ∞)",
+  "surfaceFieldValue.dat (yama başına)": "surfaceFieldValue.dat (pro Patch)",
+  "wallHeatFlux (+ tablo)": "wallHeatFlux (+ Tabelle)",
+  "wallShearStress (+ tablo)": "wallShearStress (+ Tabelle)",
+  "yPlus (+ yPlus.dat tablo)": "yPlus (+ yPlus.dat-Tabelle)",
+  "|toplam|": "|gesamt|",
+  "Çizgi (eşit aralıklı)": "Linie (gleichmäßig verteilt)",
+  "Çizgi başlangıcı": "Linienanfang",
+  "Çizgi bitişi": "Linienende",
+  "Çizgi grafikleri (sets)": "Liniendiagramme (Sets)",
+  "Çizgiler": "Linien",
+  "Çözücü -postProcess (türbülans/termo modeli gerekir)": "Löser -postProcess (Turbulenz-/thermisches Modell erforderlich)",
+  "Çözücü bilinmiyor (controlDict application); çözücü gerektiren fonksiyonlar çalıştırılamaz": "Löser unbekannt (controlDict application); Funktionen, die einen Löser benötigen, können nicht ausgeführt werden",
+  "Çıkarma a − b": "Subtraktion a − b",
+  "Ömür (adım)": "Lebensdauer (Schritte)",
+  "Örnekleme": "Abtastung",
+  "Örneklenecek / yazılacak alanlar.": "Zu abtastende / schreibende Felder.",
+  "İfade ile alan (exprField)": "Feld aus Ausdruck (exprField)",
+  "İfadede geçen alanlar (postProcess kipinde önceden okunur).": "Im Ausdruck verwendete Felder (vorher im postProcess-Modus gelesen).",
+  "İki boyutlu akışlarda akım fonksiyonu (nokta alanı).": "Stromfunktion für zweidimensionale Strömungen (Punktfeld).",
+  "İki yönlü": "Bidirektional",
+  "İlk alandan diğerlerini çıkarır (aynı tip).": "Subtrahiert die anderen vom ersten Feld (gleicher Typ).",
+  "İntegraller ve istatistikler": "Integrale und Statistik",
+  "İstatistikler": "Statistik",
+  "İzantropik basınç (sıkıştırılabilir)": "Isentroper Druck (kompressibel)",
+  "αeff (sıkıştırılabilir)": "αeff (kompressibel)",
+  "αt (sıkıştırılabilir)": "αt (kompressibel)",
+  "λ2 kriteri": "λ2-Kriterium",
+  "μeff (sıkıştırılabilir)": "μeff (kompressibel)",
+  "μt (sıkıştırılabilir)": "μt (kompressibel)",
+  "Aynı taslak loft'ta iki kez kullanılamaz": "Dieselbe Skizze kann in einem Loft nicht zweimal verwendet werden",
+  "Başvurulan taslak bulunamadı (silinmiş olabilir)": "Referenzierte Skizze nicht gefunden (möglicherweise gelöscht)",
+  "Döndürme ekseni bulunamadı (taslakta bir çizgi seçin)": "Rotationsachse nicht gefunden (Linie in der Skizze auswählen)",
+  "Eksen çizgisinin uzunluğu sıfır": "Achsenlinie hat die Länge null",
+  "Eğim açısı bu profil için çok büyük (kenar kayboluyor)": "Der Entformungswinkel ist für dieses Profil zu groß (Kante verschwindet)",
+  "Eğim açısı bu profil için çok büyük (kesit kayboluyor)": "Der Entformungswinkel ist für dieses Profil zu groß (Querschnitt verschwindet)",
+  "Eğim açısı bu profil için çok büyük (kesit kendini kesiyor)": "Der Entformungswinkel ist für dieses Profil zu groß (Querschnitt schneidet sich selbst)",
+  "Eğim açısı ±89°'den küçük olmalı": "Der Entformungswinkel muss kleiner als ±89° sein",
+  "Eğim açısı: profilde çok sivri bir köşe var": "Entformungswinkel: Das Profil hat eine sehr scharfe Ecke",
+  "Loft için en az iki kesit taslağı seçin": "Wählen Sie mindestens zwei Querschnittsskizzen für den Loft aus",
+  "Loft kesitleri aynı yerde": "Die Loft-Querschnitte liegen an derselben Stelle",
+  "Profil döndürme ekseni üzerinde": "Das Profil liegt auf der Rotationsachse",
+  "Profil döndürme ekseninin iki yanına taşıyor": "Das Profil kreuzt beide Seiten der Rotationsachse",
+  "Profil düzlemi yolun başlangıcına dik değil: profil, yola dik düzleme izdüşürüldü": "Die Profilebene steht nicht senkrecht zum Pfadanfang: Das Profil wurde auf die Ebene senkrecht zum Pfad projiziert",
+  "Profil ve yol farklı taslaklar olmalı": "Profil und Pfad müssen verschiedene Skizzen sein",
+  "Seçili bölge taslakta yok": "Der gewählte Bereich liegt nicht in der Skizze",
+  "Süpürme için profil ve yol taslağı seçin": "Wählen Sie für den Sweep eine Profil- und eine Pfadskizze aus",
+  "Taslak seçilmedi: Özellikler bölümünden bir taslak seçin": "Keine Skizze ausgewählt: Wählen Sie im Abschnitt Eigenschaften eine Skizze aus",
+  "Yol kendi üzerine geri dönüyor (180° köşe)": "Der Pfad knickt in sich selbst zurück (180°-Ecke)",
+  "Yol çok kısa": "Der Pfad ist zu kurz",
+  "Çekme aralığı boş (iki mesafenin toplamı pozitif olmalı)": "Der Extrusionsbereich ist leer (die Summe der beiden Abstände muss positiv sein)",
+  "Çekme mesafesi sıfır olamaz": "Der Extrusionsabstand darf nicht null sein",
+  "Özelliğin hacmi sıfır": "Das Feature-Volumen ist null",
+  "Delik dış sınıra bağlanamadı (profil kendini kesiyor olabilir)": "Das Loch konnte nicht mit der Außenkontur verbunden werden (das Profil schneidet sich möglicherweise selbst)",
+  "Kapak üçgenlenemedi (profil kendini kesiyor olabilir)": "Die Abdeckung konnte nicht trianguliert werden (das Profil schneidet sich möglicherweise selbst)",
+  "Döndürme (nokta listesi)": "Rotieren (Punktliste)",
+  "Döndürme (taslaktan)": "Rotieren (aus Skizze)",
+  "Loft (kesitler arası geçiş)": "Loft (Übergang zwischen Querschnitten)",
+  "Süpürme": "Sweep",
+  "Taslak": "Skizze",
+  "Yalnızca nokta listeli profil çekme / döndürme dönüştürülebilir": "Nur Extrudieren-/Rotieren-Profile mit Punktliste können konvertiert werden",
+  "Çekme (taslaktan)": "Extrudieren (aus Skizze)",
+  "Ayna ekseni bir çizgi olmalı": "Die Spiegelachse muss eine Linie sein",
+  "Ayna çizgisinin uzunluğu sıfır": "Die Spiegellinie hat die Länge null",
+  "Bu köşeye bu yarıçapta yuvarlama sığmıyor": "Eine Verrundung mit diesem Radius passt nicht in diese Ecke",
+  "Eğri (spline) kırpılamaz; silebilir ya da noktalarını düzenleyebilirsiniz": "Ein Spline kann nicht getrimmt werden; Sie können ihn löschen oder seine Punkte bearbeiten",
+  "Köşe bulunamadı": "Ecke nicht gefunden",
+  "Ofset bir yayın yarıçapını sıfırlıyor: mesafeyi küçültün": "Der Versatz reduziert einen Bogenradius auf null: Abstand verringern",
+  "Ofset dairenin yarıçapını sıfırlıyor": "Der Versatz reduziert den Kreisradius auf null",
+  "Ofset mesafesi bu döngü için çok büyük": "Der Versatzabstand ist für diese Schleife zu groß",
+  "Ofset mesafesi sıfır olamaz": "Der Versatzabstand darf nicht null sein",
+  "Pah mesafesi kenarlardan uzun": "Der Fasenabstand ist länger als die Kanten",
+  "Pah mesafesi pozitif olmalı": "Der Fasenabstand muss positiv sein",
+  "Seçilen varlık kapalı bir döngüye ait değil (yardımcı olmayan, kapalı bir profil seçin)": "Das gewählte Element gehört nicht zu einer geschlossenen Schleife (geschlossenes Profil ohne Konstruktionselemente wählen)",
+  "Tek yaydan oluşan döngü ofsetlenemez": "Eine Schleife aus einem einzelnen Bogen kann nicht versetzt werden",
+  "Yarıçap pozitif olmalı": "Der Radius muss positiv sein",
+  "Yol taslağı boş": "Die Pfadskizze ist leer",
+  "Yol taslağında birbirine bağlı olmayan parçalar var": "Die Pfadskizze hat getrennte Teile",
+  "Yol taslağında dallanma var: yol tek bir zincir olmalı": "Die Pfadskizze hat eine Verzweigung: Der Pfad muss eine einzelne Kette sein",
+  "Yol taslağında tek bir zincir olmalı": "Die Pfadskizze muss eine einzelne Kette enthalten",
+  "Yol taslağında tek bir zincir olmalı (kapalı daire/eğri başka varlıkla birlikte kullanılamaz)": "Die Pfadskizze muss eine einzelne Kette enthalten (ein geschlossener Kreis/eine geschlossene Kurve kann nicht mit anderen Elementen kombiniert werden)",
+  "yüz düzlemi": "Flächenebene",
+  "\"(x y) (x y) …\" biçiminde nokta listesi (eski profil biçimi). Ardışık noktalar çizgiyle birleştirilir.": "Punktliste in der Form \"(x y) (x y) …\" (altes Profilformat). Aufeinanderfolgende Punkte werden durch Linien verbunden.",
+  "\"(x y) (x y) …\" nokta listesinden çoklu çizgi ekle": "Polylinie aus einer Punktliste \"(x y) (x y) …\" hinzufügen",
+  "ASCII DXF dosyasından LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE, SPLINE": "LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE, SPLINE aus einer ASCII-DXF-Datei",
+  "Araç": "Werkzeug",
+  "Asılları koru": "Originale behalten",
+  "Ayna (M)": "Spiegeln (M)",
+  "Ayna: aynalanacak varlıkları seçin, sonra ayna ekseni olacak çizgiye tıklayın (Shift+tık: seçime ekle/çıkar)": "Spiegeln: Wählen Sie die zu spiegelnden Elemente und klicken Sie dann auf die Linie, die als Spiegelachse dienen soll (Umschalt+Klick: zur Auswahl hinzufügen/entfernen)",
+  "Açık uç var: profil kapanmıyor (kırmızı halkalar). Uçları birleştirin ya da açık çizgileri yardımcı yapın.": "Offenes Ende: Das Profil schließt sich nicht (rote Ringe). Verbinden Sie die Enden oder machen Sie die offenen Linien zu Konstruktionslinien.",
+  "Açıkken asıllar yerinde kalır, kopyalar eklenir": "Wenn aktiv, bleiben die Originale an ihrem Platz und Kopien werden hinzugefügt",
+  "Başlangıç (x y)": "Start (x y)",
+  "Başlangıç açısı": "Startwinkel",
+  "Başlangıç sabit kalır": "Start bleibt fest",
+  "Bir sonraki noktayı yazın ve Enter'a basın": "Nächsten Punkt eingeben und Enter drücken",
+  "Bitiş (x y)": "Ende (x y)",
+  "Bitiş açısı": "Endwinkel",
+  "Boyut (dosya biriminde)": "Größe (in Dateieinheiten)",
+  "Burada tam iki çizgi/yayın buluştuğu bir köşe yok": "Hier gibt es keine Ecke, an der genau zwei Linien/Bögen zusammentreffen",
+  "DXF dosyasında desteklenen varlık bulunamadı (LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE, SPLINE; ASCII)": "Keine unterstützten Elemente in der DXF-Datei gefunden (LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE, SPLINE; ASCII)",
+  "DXF içe aktar": "DXF importieren",
+  "Daire": "Kreis",
+  "Daire: merkez": "Kreis: Mittelpunkt",
+  "Daire: çevre üzerinde bir nokta (tek sayı = yarıçap)": "Kreis: ein Punkt auf dem Umfang (einzelne Zahl = Radius)",
+  "Dallanma: bir noktada ikiden çok kenar buluşuyor (turuncu halkalar). Fazla kenarı kırpın ya da yardımcı yapın.": "Verzweigung: Mehr als zwei Kanten treffen sich an einem Punkt (orange Ringe). Trimmen Sie die überzählige Kante oder machen Sie sie zur Konstruktionslinie.",
+  "Dikdörtgen: bir köşe": "Rechteck: eine Ecke",
+  "Dikdörtgen: iki köşe (R)": "Rechteck: zwei Ecken (R)",
+  "Dikdörtgen: ilk köşe": "Rechteck: erste Ecke",
+  "Dikdörtgen: karşı köşe (@dx dy ile boyut yazılabilir)": "Rechteck: gegenüberliegende Ecke (Größe mit @dx dy eingebbar)",
+  "Dikdörtgen: merkez": "Rechteck: Mittelpunkt",
+  "Dikdörtgen: merkez ve köşe": "Rechteck: Mittelpunkt und Ecke",
+  "Dikdörtgenin genişliği ya da yüksekliği sıfır": "Breite oder Höhe des Rechtecks ist null",
+  "Dosyanın birimi": "Einheiten der Datei",
+  "Döndür: hedef açı (referans noktasının gideceği yer)": "Drehen: Zielwinkel (wohin der Referenzpunkt geht)",
+  "Döndür: referans noktası": "Drehen: Referenzpunkt",
+  "Döndür: varlıkları seçin, sonra dönme merkezine tıklayın": "Drehen: Elemente auswählen, dann auf den Drehpunkt klicken",
+  "Döngü": "Schleife",
+  "Düzgün çokgen (P)": "Regelmäßiges Polygon (P)",
+  "Eklenecek varlık bulunamadı": "Keine hinzuzufügenden Elemente gefunden",
+  "En az 2 nokta gerekli": "Mindestens 2 Punkte erforderlich",
+  "Eğri (spline)": "Kurve (Spline)",
+  "Eğri (spline): noktalardan geçer (S)": "Kurve (Spline): verläuft durch Punkte (S)",
+  "Eğri bu noktalardan geçer": "Die Kurve verläuft durch diese Punkte",
+  "Eğri için en az 2 nokta gerekli": "Für eine Kurve sind mindestens 2 Punkte erforderlich",
+  "Eğri çözünürlüğü": "Kurvenauflösung",
+  "Eğri: ilk nokta": "Kurve: erster Punkt",
+  "Eğri: sonraki noktalar. Çift tık, Enter ya da sağ tık bitirir; ilk noktaya tıklamak eğriyi kapatır": "Kurve: weitere Punkte. Doppelklick, Enter oder Rechtsklick beendet; ein Klick auf den ersten Punkt schließt die Kurve",
+  "Geometri tam saklanır; çokgenleştirme yalnızca katı oluşturulurken uygulanır.": "Die Geometrie wird exakt gespeichert; die Polygonisierung erfolgt erst beim Erzeugen des Körpers.",
+  "Izgara yakalama": "Rasterfang",
+  "Kapalı": "Geschlossen",
+  "Kapalı (son nokta ilkine bağlanır)": "Geschlossen (letzter Punkt verbindet sich mit dem ersten)",
+  "Kapalı bölge": "Geschlossener Bereich",
+  "Kapalı bölge yok. Çekme / döndürme için kapalı bir profil çizin; süpürme yolu ve eksenler açık olabilir.": "Kein geschlossener Bereich. Zeichnen Sie für Extrudieren/Rotieren ein geschlossenes Profil; Sweep-Pfade und Achsen dürfen offen sein.",
+  "Kapalı döngü ofseti (O)": "Versatz geschlossene Schleife (O)",
+  "Kapalıysa varlıklar aynalanıp yerinden taşınır": "Bei geschlossener Option werden Elemente gespiegelt und von ihrer Stelle verschoben",
+  "Kaydetmeden kapat": "Schließen ohne Speichern",
+  "Kenar sayısı": "Anzahl der Seiten",
+  "Kenarlar kesişiyor: profil kendini kesiyor (kırmızı ×). Kırp aracıyla fazlalıkları silin.": "Kanten schneiden sich: Das Profil schneidet sich selbst (rotes ×). Löschen Sie den Überschuss mit dem Werkzeug Trimmen.",
+  "Kimlik": "ID",
+  "Kimlikler, katının yan yüz adlarında kullanılır (ör. çekme1_e3).": "IDs werden in den Seitenflächennamen des Körpers verwendet (z. B. extrude1_e3).",
+  "Kiriş toleransı": "Sehnentoleranz",
+  "Konum (x y)": "Position (x y)",
+  "Koordinat anlaşılamadı. Örnekler: \"0.5 0.2\", \"@0.1 0\", \"@0.25<30\", ya da tek sayı (uzunluk / yarıçap)": "Koordinate nicht verstanden. Beispiele: \"0.5 0.2\", \"@0.1 0\", \"@0.25<30\" oder eine einzelne Zahl (Länge / Radius)",
+  "Köşe yuvarlama (F)": "Verrundung (F)",
+  "Köşe yuvarlama: iki çizgi/yayın buluştuğu köşeye tıklayın (yarıçap sağda)": "Verrundung: Klicken Sie auf die Ecke, an der zwei Linien/Bögen zusammentreffen (Radius rechts)",
+  "Köşeden her iki kenar boyunca": "Entlang beider Kanten von der Ecke aus",
+  "Kırp (T)": "Trimmen (T)",
+  "Kırp: silinecek parçaya tıklayın (parça, varlığın diğer varlıklarla en yakın kesişimleri arasıdır)": "Trimmen: Klicken Sie auf das zu löschende Stück (ein Stück liegt zwischen den nächsten Schnittpunkten des Elements mit anderen Elementen)",
+  "Merkez (x y)": "Mittelpunkt (x y)",
+  "Mesafe": "Abstand",
+  "Nesne yakalama": "Objektfang",
+  "Nokta: konuma tıklayın": "Punkt: Position anklicken",
+  "Noktalar (x y)…": "Punkte (x y)…",
+  "Noktalardan çoklu çizgi": "Polylinie aus Punkten",
+  "Ofset: kapalı bir döngünün herhangi bir kenarına tıklayın (mesafe sağda: + dışa, − içe)": "Versatz: Klicken Sie auf eine beliebige Kante einer geschlossenen Schleife (Abstand rechts: + nach außen, − nach innen)",
+  "Pah": "Fase",
+  "Pah: iki çizgi/yayın buluştuğu köşeye tıklayın (mesafe sağda)": "Fase: Klicken Sie auf die Ecke, an der zwei Linien/Bögen zusammentreffen (Abstand rechts)",
+  "Pozitif: döngünün dışına, negatif: içine": "Positiv: außerhalb der Schleife, negativ: innerhalb",
+  "Profil": "Profil",
+  "Profile girmez; eksen / yol / kılavuz olarak kullanılır": "Nicht Teil des Profils; wird als Achse / Pfad / Führung verwendet",
+  "Saat yönü tersine pozitif": "Gegen den Uhrzeigersinn ist positiv",
+  "Seç ve sürükle (Esc)": "Auswählen und ziehen (Esc)",
+  "Seçili varlık": "Ausgewähltes Element",
+  "Seçili varlık yok. Düzenlemek için bir varlığa tıklayın.": "Kein Element ausgewählt. Klicken Sie auf ein Element, um es zu bearbeiten.",
+  "Seçili varlıkları sil (Delete)": "Ausgewählte Elemente löschen (Delete)",
+  "Seçili varlıkları yardımcı yap / normal yap (X)": "Ausgewählte Elemente in Konstruktion / normal umschalten (X)",
+  "Seçiliyi döndür": "Auswahl drehen",
+  "Seçiliyi ötele": "Auswahl versetzen",
+  "Süpürme açısı": "Überstreichwinkel",
+  "Sığdır (Home)": "Einpassen (Home)",
+  "Tam çember başına segment": "Segmente pro Vollkreis",
+  "Tam çember bu kadar kenarla çokgenleşir; yaylar açılarıyla orantılı": "Ein Vollkreis wird mit so vielen Kanten polygonisiert; Bögen proportional zu ihren Winkeln",
+  "Taslak kaydedildi, ancak profil kendini kesiyor: katı oluşturulamayabilir": "Skizze gespeichert, aber das Profil schneidet sich selbst: Der Körper lässt sich möglicherweise nicht erzeugen",
+  "Taslak metre cinsindendir; değerler bu çarpanla ölçeklenir": "Die Skizze ist in Metern; die Werte werden mit diesem Faktor skaliert",
+  "Taslaktaki değişiklikler kaydedilmeden kapatılsın mı?": "Schließen, ohne die Änderungen an der Skizze zu speichern?",
+  "Taslağı kaydet ve kapat": "Skizze speichern und schließen",
+  "Taşı / kopyala": "Verschieben / Kopieren",
+  "Taşı: hedef noktaya tıklayın (@dx dy yazılabilir)": "Verschieben: Zielpunkt anklicken (@dx dy eingebbar)",
+  "Taşı: taşınacak varlıkları seçin, sonra taban noktasına tıklayın (Shift+tık: seçime ekle/çıkar)": "Verschieben: Wählen Sie die zu verschiebenden Elemente und klicken Sie dann auf den Basispunkt (Umschalt+Klick: zur Auswahl hinzufügen/entfernen)",
+  "Tıkla: seç (Shift: ekle/çıkar) · sürükle: taşı (bağlı uçlar izler) · uç noktayı sürükle: köşeyi taşı · boşlukta sürükle: kutu seçimi (soldan sağa: tamamen içindekiler, sağdan sola: değenler) · çift tık: bağlı zinciri seç": "Klick: auswählen (Umschalt: hinzufügen/entfernen) · Ziehen: verschieben (verbundene Enden folgen) · Endpunkt ziehen: Ecke verschieben · Ziehen auf leerer Fläche: Rahmenauswahl (von links nach rechts: vollständig innen, von rechts nach links: berührend) · Doppelklick: verbundene Kette auswählen",
+  "Uzunluk": "Länge",
+  "Uç / orta / merkez / kesişim noktalarına yakala": "Fangen an End-/Mittel-/Zentrums-/Schnittpunkten",
+  "Varlık": "Element",
+  "Varlıklar": "Elemente",
+  "Yardımcı": "Konstruktion",
+  "Yardımcı olarak çiz": "Als Konstruktion zeichnen",
+  "Yardımcı varlık": "Konstruktionselement",
+  "Yardımcı varlıklar profile girmez; döndürme ekseni ya da süpürme yolu olarak kullanılabilir (X)": "Konstruktionselemente gehören nicht zum Profil; sie können als Rotationsachse oder Sweep-Pfad verwendet werden (X)",
+  "Yardımcı yap / kaldır": "Konstruktion umschalten",
+  "Yay": "Bogen",
+  "Yay başlangıçtan bitişe saat yönü tersine gider": "Der Bogen verläuft gegen den Uhrzeigersinn vom Start zum Ende",
+  "Yay bütünüyle taşınır": "Der gesamte Bogen wird verschoben",
+  "Yay ile kirişi arasındaki en büyük uzaklık": "Maximaler Abstand zwischen dem Bogen und seiner Sehne",
+  "Yay: başlangıç noktası": "Bogen: Startpunkt",
+  "Yay: başlangıç noktası (yarıçapı belirler; tek sayı = yarıçap)": "Bogen: Startpunkt (legt den Radius fest; einzelne Zahl = Radius)",
+  "Yay: başlangıç, bitiş, ara nokta (A)": "Bogen: Start, Ende, Mittelpunkt (A)",
+  "Yay: bitiş noktası": "Bogen: Endpunkt",
+  "Yay: bitiş noktası. Fareyi yayın gitmesini istediğiniz yönde döndürün": "Bogen: Endpunkt. Drehen Sie die Maus in die gewünschte Richtung des Bogens",
+  "Yay: merkez": "Bogen: Mittelpunkt",
+  "Yay: merkez, başlangıç, bitiş": "Bogen: Mittelpunkt, Start, Ende",
+  "Yay: yayın geçtiği bir nokta": "Bogen: ein Punkt, durch den der Bogen verläuft",
+  "Yeni varlıklar normal çizilecek": "Neue Elemente werden normal gezeichnet",
+  "Yeni varlıklar yardımcı olarak çizilecek": "Neue Elemente werden als Konstruktion gezeichnet",
+  "inç (in)": "Zoll (in)",
+  "kesişim": "Schnittpunkt",
+  "milimetre (mm)": "Millimeter (mm)",
+  "orta nokta": "Mittelpunkt",
+  "uç nokta": "Endpunkt",
+  "x ekseninden saat yönü tersine; başlangıç sabit": "Gegen den Uhrzeigersinn von der x-Achse; Start bleibt fest",
+  "x y   ·   @dx dy   ·   @uzunluk<açı   ·   uzunluk": "x y   ·   @dx dy   ·   @Länge<Winkel   ·   Länge",
+  "Çizgi": "Linie",
+  "Çizgi (L)": "Linie (L)",
+  "Çizgi: başlangıç noktasına tıklayın (ya da aşağıya koordinat yazın)": "Linie: Startpunkt anklicken (oder unten Koordinaten eingeben)",
+  "Çizgi: sonraki nokta (zincir sürer). Başlangıca tıklamak döngüyü kapatır; sağ tık ya da Esc bitirir. Tek sayı = bu uzunlukta, fare yönünde": "Linie: nächster Punkt (Kette wird fortgesetzt). Klick auf den Start schließt die Schleife; Rechtsklick oder Esc beendet. Einzelne Zahl = diese Länge in Mausrichtung",
+  "Çokgen: bir köşe (kenar sayısı sağdaki seçeneklerde; tek sayı = çevrel yarıçap)": "Polygon: eine Ecke (Anzahl der Seiten in den Optionen rechts; einzelne Zahl = Umkreisradius)",
+  "Çokgen: merkez": "Polygon: Mittelpunkt",
+  "Öteleme (dx dy)": "Versatz (dx dy)",
+  "Üç nokta aynı doğru üzerinde: yay çizilemez": "Drei Punkte sind kollinear: Ein Bogen kann nicht gezeichnet werden",
+  "çeyrek nokta": "Quadrantenpunkt",
+  "ızgara": "Raster",
+  "Son İşlem Fonksiyonları": "Funktionen der Nachbearbeitung",
+  "360 = tam devir; daha küçük açı başlangıç/bitiş kapaklı dilim verir": "360 = voller Umlauf; ein kleinerer Winkel ergibt ein Segment mit Start-/Endabdeckung",
+  "3B görünümde taslak düzlemi olacak düz bir gövde yüzüne tıklayın (Esc: iptal)": "Klicken Sie in der 3D-Ansicht auf eine ebene Körperfläche, die als Skizzenebene dienen soll (Esc: abbrechen)",
+  "Açık uç var: profil kapanmıyor. Çekme ve döndürme yalnızca kapalı bölgeleri kullanır.": "Offenes Ende: Das Profil schließt sich nicht. Extrudieren und Rotieren verwenden nur geschlossene Bereiche.",
+  "Başlangıç noktası": "Startpunkt",
+  "Bir düzlemde 2B taslak çizin: çizgi, yay, daire, dikdörtgen, eğri, köşe yuvarlama, kırpma, ofset…": "Zeichnen Sie eine 2D-Skizze auf einer Ebene: Linie, Bogen, Kreis, Rechteck, Kurve, Verrundung, Trimmen, Versatz…",
+  "Bir gövde yüzünün düzleminde…": "Auf der Ebene einer Körperfläche…",
+  "Bir gövdenin yüzüne tıklayın": "Fläche eines Körpers anklicken",
+  "Birleştir (ekle)": "Vereinigung (hinzufügen)",
+  "Boolean düğümünü seç": "Boolean-Knoten auswählen",
+  "Bu taslak henüz bir katıda kullanılmıyor.": "Diese Skizze wird noch nicht in einem Körper verwendet.",
+  "Bu taslaktan döndür": "Aus dieser Skizze rotieren",
+  "Bu taslaktan çek": "Aus dieser Skizze extrudieren",
+  "Bu özellik bir boolean işleminin parçası:": "Dieses Feature ist Teil einer Boolean-Operation:",
+  "Bu üçgenin normali belirlenemedi": "Die Normale dieses Dreiecks konnte nicht bestimmt werden",
+  "Döndürerek": "Rotieren",
+  "Düzlem": "Ebene",
+  "Düzlem konumu": "Ebenenversatz",
+  "Eski yöntem: profil noktalarını \"(x y) (x y) …\" metni olarak girin": "Alte Methode: Profilpunkte als Text \"(x y) (x y) …\" eingeben",
+  "Eğim açısı (draft)": "Entformungswinkel (Schräge)",
+  "Gövde yüzü düzlemi": "Körperflächenebene",
+  "Gövdeden çıkar (kes)": "Vom Körper abziehen (Ausschnitt)",
+  "Hedef gövde": "Zielkörper",
+  "Her kesit taslağı tek bir kapalı döngü içermeli (delik yok). Ardışık kesitler düz yüzlerle bağlanır.": "Jede Querschnittsskizze muss eine einzelne geschlossene Schleife enthalten (keine Löcher). Aufeinanderfolgende Querschnitte werden durch ebene Flächen verbunden.",
+  "Kesit ekle…": "Querschnitt hinzufügen…",
+  "Kesiti çıkar": "Querschnitt entfernen",
+  "Kesitler (sırayla)": "Querschnitte (der Reihe nach)",
+  "Kesiştir (ortak hacim)": "Schnittmenge (gemeinsames Volumen)",
+  "Kullanan özellikler": "Features, die sie verwenden",
+  "Kullanılan bir taslak silinemez": "Eine verwendete Skizze kann nicht gelöscht werden",
+  "Loft için kesit taslaklarını Özellikler bölümünden sırayla ekleyin (ya da önce Ctrl+tık ile seçin).": "Fügen Sie die Loft-Querschnittsskizzen der Reihe nach im Abschnitt Eigenschaften hinzu (oder wählen Sie sie vorher mit Strg+Klick aus).",
+  "Mevcut gövdeyle işlem": "Mit vorhandenem Körper verknüpfen",
+  "Nokta listesi düzenlenebilir bir taslağa dönüştürüldü; gövde artık bu taslaktan oluşturuluyor (Ctrl+Z ile geri alınabilir).": "Die Punktliste wurde in eine bearbeitbare Skizze umgewandelt; der Körper wird jetzt aus dieser Skizze erzeugt (mit Strg+Z rückgängig zu machen).",
+  "Nokta listesinden…": "Aus Punktliste…",
+  "Nokta listesini düzenlenebilir bir taslağa ve taslaktan çekme/döndürme özelliğine dönüştürür; geometri ve yüz adları korunur": "Wandelt die Punktliste in eine bearbeitbare Skizze und ein Skizzen-Extrudieren/-Rotieren-Feature um; Geometrie und Flächennamen bleiben erhalten",
+  "Normal boyunca kaydırma": "Versatz entlang der Normalen",
+  "Normal yönünde": "Entlang der Normalen",
+  "Normale dik olmalı; değilse izdüşümü alınır": "Muss senkrecht zur Normalen stehen; sonst wird projiziert",
+  "Pozitif: kesit ilerledikçe daralır; negatif: genişler; 0: düz çekme": "Positiv: verengt sich entlang des Querschnitts; negativ: erweitert sich; 0: gerade Extrusion",
+  "Profil döndür": "Profil rotieren",
+  "Profil eksenin yalnızca bir yanında olmalı; eksen üzerindeki kenarlar kapalı uç verir": "Das Profil muss auf nur einer Seite der Achse liegen; Kanten auf der Achse erzeugen geschlossene Enden",
+  "Profil taslağı": "Profilskizze",
+  "Profil taslağını başka bir taslaktaki yol boyunca süpürür (önce profil, sonra yol taslağını Ctrl+tık ile seçin)": "Sweept die Profilskizze entlang des Pfads in einer anderen Skizze (zuerst Strg+Klick auf das Profil, dann auf die Pfadskizze)",
+  "Profil yolun başına taşınmaz: profil taslağını yolun başlangıç noktasında, yola dik bir düzleme çizin. Kesit yol boyunca en az dönen çerçeveyle taşınır.": "Das Profil wird nicht an den Pfadanfang verschoben: Zeichnen Sie die Profilskizze am Pfadanfangspunkt auf einer Ebene senkrecht zum Pfad. Der Querschnitt wird mit einem minimal rotierenden Bezugssystem entlang des Pfads geführt.",
+  "Segment (tam devir)": "Segmente (voller Umlauf)",
+  "Segment (tam çember)": "Segmente (Vollkreis)",
+  "Seçilen yüz tam düz değil: tıklanan üçgenin düzlemi kullanıldı": "Die gewählte Fläche ist nicht exakt eben: Die Ebene des angeklickten Dreiecks wurde verwendet",
+  "Seçili taslağın kapalı bölgelerini düzleme dik çeker (delikler korunur)": "Extrudiert die geschlossenen Bereiche der gewählten Skizze senkrecht zur Ebene (Löcher bleiben erhalten)",
+  "Simetrik (iki yana yarı yarıya)": "Symmetrisch (je zur Hälfte nach jeder Seite)",
+  "Sonuç bir boolean düğümü olur (hedef önce, bu özellik araç); sonradan çözülebilir": "Das Ergebnis wird ein Boolean-Knoten (zuerst das Ziel, dieses Feature ist das Werkzeug); er kann später aufgelöst werden",
+  "Süpür": "Sweep",
+  "Süpürülecek kesit (kapalı bölge); yolun başlangıcına dik ve orada olmalı": "Zu sweepender Querschnitt (geschlossener Bereich); muss am Pfadanfang liegen und senkrecht dazu stehen",
+  "Taslak bölgesini taslağın x / y ekseni ya da bir yardımcı çizgi etrafında döndürür": "Rotiert den Skizzenbereich um die x-/y-Achse der Skizze oder eine Konstruktionslinie",
+  "Taslak düzenleyicide aç (taslağa dönüştür)…": "Im Skizzeneditor öffnen (in Skizze umwandeln)…",
+  "Taslak düzenleyicide aç…": "Im Skizzeneditor öffnen…",
+  "Taslak kenarları kesişiyor: profil kendini kesiyor.": "Skizzenkanten schneiden sich: Das Profil schneidet sich selbst.",
+  "Taslak normali: XY → +z, XZ → −y, YZ → +x, yüz düzleminde yüzün dış normali": "Skizzennormale: XY → +z, XZ → −y, YZ → +x; auf einer Flächenebene die Außennormale der Fläche",
+  "Taslak x yönü": "x-Richtung der Skizze",
+  "Taslaklar": "Skizzen",
+  "Taslaklar: \"Taslak…\" ile bir düzlem (XY, XZ, YZ ya da bir gövde yüzü) seçip düzenleyicide çizin; sonra taslağı seçip Çek / Döndürerek / Süpür / Loft ile katı oluşturun. Taslak değişince katı kendiliğinden güncellenir; yan yüzler taslak varlık kimliğiyle (e1, e2…) adlandırılır.": "Skizzen: Wählen Sie mit \"Skizze…\" eine Ebene (XY, XZ, YZ oder eine Körperfläche) und zeichnen Sie im Editor; wählen Sie dann die Skizze und erzeugen Sie mit Extrudieren / Rotieren / Sweep / Loft einen Körper. Ändert sich die Skizze, wird der Körper automatisch aktualisiert; Seitenflächen werden nach der Element-ID der Skizze benannt (e1, e2…).",
+  "Taslaktaki kapalı bölgelerden hangileri kullanılsın (bölge kimliği: dış sınırındaki en küçük numaralı varlık)": "Welche geschlossenen Bereiche der Skizze verwendet werden (Bereichs-ID: das Element mit der niedrigsten Nummer an seiner Außenkontur)",
+  "Taslağı 3B görünümde gizle": "Skizze in der 3D-Ansicht ausblenden",
+  "Taslağı 3B görünümde göster": "Skizze in der 3D-Ansicht anzeigen",
+  "Taslağı düzenle": "Skizze bearbeiten",
+  "Taslağı düzenle…": "Skizze bearbeiten…",
+  "Taslağın (0, 0) noktası": "Skizzenpunkt (0, 0)",
+  "Taslağın x ekseni": "x-Achse der Skizze",
+  "Taslağın y ekseni": "y-Achse der Skizze",
+  "Ters yönde": "In umgekehrter Richtung",
+  "Ters yöndeki mesafe": "Abstand in umgekehrter Richtung",
+  "Tüm taslakları 3B görünümde göster/gizle (kullanılmayan ve seçili taslaklar her zaman görünür)": "Alle Skizzen in der 3D-Ansicht ein-/ausblenden (unbenutzte und ausgewählte Skizzen sind immer sichtbar)",
+  "XY düzlemi (üstten, normal +z)": "XY-Ebene (Draufsicht, Normale +z)",
+  "XY: z, XZ: y, YZ: x koordinatı; yüz düzleminde normal yönünde kaydırma": "XY: z, XZ: y, YZ: x-Koordinate; auf einer Flächenebene Versatz entlang der Normalen",
+  "XZ düzlemi (önden, normal −y)": "XZ-Ebene (Vorderansicht, Normale −y)",
+  "YZ düzlemi (yandan, normal +x)": "YZ-Ebene (Seitenansicht, Normale +x)",
+  "Yardımcı varlıklar varsa yalnızca onlar, yoksa tüm varlıklar tek bir açık ya da kapalı zincir oluşturmalı": "Sind Konstruktionselemente vorhanden, müssen nur diese, sonst alle Elemente eine einzelne offene oder geschlossene Kette bilden",
+  "Yay, daire ve eğriler katı oluşturulurken bu ayarla çokgenleştirilir": "Bögen, Kreise und Kurven werden beim Erzeugen des Körpers mit dieser Einstellung polygonisiert",
+  "Yol taslağı": "Pfadskizze",
+  "Çek": "Extrudieren",
+  "Çekme \"normal yönünde\" bu yöne gider": "Extrudieren \"entlang der Normalen\" verläuft in diese Richtung",
+  "Çift tık da düzenleyiciyi açar": "Doppelklick öffnet ebenfalls den Editor",
+  "Önce bir taslak oluşturun (\"Taslak…\" düğmesi), sonra taslağı seçip bu işlemi uygulayın.": "Erstellen Sie zuerst eine Skizze (Schaltfläche \"Skizze…\"), wählen Sie sie dann aus und wenden Sie diese Operation an.",
+  "İki ya da daha çok kesit taslağı arasında geçiş katısı (kesitleri sırayla Ctrl+tık ile seçin)": "Übergangskörper zwischen zwei oder mehr Querschnittsskizzen (Strg+Klick auf die Querschnitte der Reihe nach)",
+  "İki yöne ayrı mesafe": "Getrennte Abstände in zwei Richtungen",
+  "— taslak seçin —": "— Skizze auswählen —",
+  "Git": "Gehe zu",
+  "0 zamanını da dahil et": "Zeit 0 einbeziehen",
+  "3B görünümden seç": "Aus 3D-Ansicht auswählen",
+  "3B'de gizle": "In 3D ausblenden",
+  "3B'den nokta ekle": "Punkt aus 3D hinzufügen",
+  "Ad harfle başlamalı; yalnızca harf, rakam ve _ (en çok 48 karakter).": "Der Name muss mit einem Buchstaben beginnen; nur Buchstaben, Ziffern und _ (max. 48 Zeichen).",
+  "Alan yalnızca processor* klasörlerinde; reconstructPar ile birleştirin": "Feld existiert nur in den Ordnern processor*; mit reconstructPar zusammenführen",
+  "Ara: ad, açıklama…": "Suchen: Name, Beschreibung…",
+  "Argüman yok.": "Keine Argumente.",
+  "Argümanlar:": "Argumente:",
+  "Ayrıştırılmış": "Zerlegt",
+  "Ayrıştırılmış vakada seçili zamanlar yalnızca processor* klasörlerinde ise fonksiyonlar mpiexec ile paralel çalışır.": "In einem zerlegten Fall werden die Funktionen parallel mit mpiexec ausgeführt, wenn die ausgewählten Zeiten nur in processor*-Ordnern liegen.",
+  "Basınç katsayısı Cp": "Druckbeiwert Cp",
+  "Beklenen alanlar": "Erwartete Felder",
+  "Bir son işlem zaten çalışıyor": "Eine Nachbearbeitung läuft bereits",
+  "Bu ad başka bir fonksiyonda kullanılıyor.": "Dieser Name wird von einer anderen Funktion verwendet.",
+  "Bu fonksiyon listeden silinsin mi? (Daha önce yazılmış çıktılar silinmez.)": "Diese Funktion aus der Liste löschen? (Früher geschriebene Ausgaben werden nicht gelöscht.)",
+  "Bu fonksiyon system/controlDict içinde de var (çözüm sırasında çalışır)": "Diese Funktion existiert auch in system/controlDict (läuft während der Lösung)",
+  "Bu çalıştırmada dosya çıktısı bulunamadı (log'a bakın).": "In diesem Lauf wurde keine Dateiausgabe gefunden (siehe Protokoll).",
+  "Diğer işlemler": "Weitere Operationen",
+  "Diğer yeni dosyalar": "Weitere neue Dateien",
+  "En son zaman": "Letzte Zeit",
+  "Etkin / devre dışı": "Aktiviert / deaktiviert",
+  "Etkin fonksiyon yok": "Keine aktivierten Funktionen",
+  "Etkin fonksiyon:": "Aktivierte Funktion:",
+  "Etkin fonksiyonları çalıştır": "Aktivierte Funktionen ausführen",
+  "Eş-değer yüzeyi": "Isofläche",
+  "Eşleşen fonksiyon yok.": "Keine passenden Funktionen.",
+  "Fonksiyon ekle": "Funktion hinzufügen",
+  "Fonksiyon kataloğu": "Funktionskatalog",
+  "Fonksiyonlar": "Funktionen",
+  "Giriş/çıkış debisi": "Ein-/Auslass-Durchfluss",
+  "Hazır başlangıçlar": "Vorlagen",
+  "Henüz fonksiyon yok. Hazır başlangıçlardan birini seçin veya \"Fonksiyon ekle\" ile katalogdan ekleyin.": "Noch keine Funktionen. Wählen Sie eine Vorlage oder fügen Sie mit \"Funktion hinzufügen\" eine aus dem Katalog hinzu.",
+  "Henüz çalıştırılmadı. Fonksiyonları ekleyip \"Etkin fonksiyonları çalıştır\" deyin.": "Noch nicht ausgeführt. Fügen Sie Funktionen hinzu und klicken Sie auf \"Aktivierte Funktionen ausführen\".",
+  "Hız büyüklüğü |U|": "Geschwindigkeitsbetrag |U|",
+  "Kullanım:": "Verwendung:",
+  "Kutu:": "Quader:",
+  "Kuvvet katsayıları": "Kraftbeiwerte",
+  "Listede olmayan bir ad yazıp Enter": "Geben Sie einen Namen ein, der nicht in der Liste steht, und drücken Sie Enter",
+  "Listeye ekle": "Zur Liste hinzufügen",
+  "Log dosyasını aç": "Protokolldatei öffnen",
+  "Logları teşhis motoruyla incele": "Protokolle mit der Diagnose-Engine analysieren",
+  "Noktayı kaldır": "Punkt entfernen",
+  "Normal bu eksen boyunca": "Normale entlang dieser Achse",
+  "Okunan alanlar": "Gelesene Felder",
+  "Ortalama": "Mittelwert",
+  "Ortalama sıcaklık": "Mitteltemperatur",
+  "Otomatik (veri yalnızca processor* içindeyse paralel)": "Auto (parallel nur, wenn Daten nur in processor* liegen)",
+  "Paralel (processor* verisi)": "Parallel (processor*-Daten)",
+  "Prob değerleri": "Sondenwerte",
+  "Sayısal sütun yok.": "Keine numerischen Spalten.",
+  "Seri (birleştirilmiş veri)": "Seriell (rekonstruierte Daten)",
+  "Seçili zaman:": "Ausgewählte Zeit:",
+  "Son": "Letzte",
+  "Son işlem tamamlanamadı; çıktılardaki hata ayrıntısına bakın": "Die Nachbearbeitung konnte nicht abgeschlossen werden; siehe die Fehlerdetails in den Ausgaben",
+  "Son işlem tamamlandı": "Nachbearbeitung abgeschlossen",
+  "Sonra birleştir (reconstructPar)": "Danach rekonstruieren (reconstructPar)",
+  "Sonuçlar panelinde seçili zaman": "Im Panel Ergebnisse ausgewählte Zeit",
+  "Sonuçlarda göster": "In Ergebnisse anzeigen",
+  "Sözlük önizlemesi": "Wörterbuchvorschau",
+  "Sözlüğü göster": "Wörterbuch anzeigen",
+  "Sıcaklık min/maks": "Temperatur min/max",
+  "Tek zaman": "Einzelne Zeit",
+  "Termofiziksel (sıkıştırılabilir / ısı) model gerekir": "Ein thermophysikalisches (kompressibles / Wärme-)Modell ist erforderlich",
+  "Toplam hücre:": "Zellen gesamt:",
+  "Tümünü 3B'de göster": "Alle in 3D anzeigen",
+  "Türbülans / termofiziksel model gerekir: çözücü -postProcess kipinde çalışır": "Ein Turbulenz-/thermophysikalisches Modell ist erforderlich: Der Löser läuft im Modus -postProcess",
+  "Vakada zaman klasörü yok; önce çözümü çalıştırın.": "Der Fall hat kein Zeitverzeichnis; führen Sie zuerst die Lösung aus.",
+  "Virgülle ayrılmış zaman değerleri.": "Kommagetrennte Zeitwerte.",
+  "Yalnızca bunu çalıştır": "Nur dieses ausführen",
+  "Yama(lar)": "Patch(es)",
+  "Yapılandırma dosyası": "Konfigurationsdatei",
+  "Yeni / güncellenen alanlar": "Neue / aktualisierte Felder",
+  "Yeni alanları Sonuçlar panelinde görmek için gerekir.": "Erforderlich, um die neuen Felder im Panel Ergebnisse zu sehen.",
+  "Yüzeyi kaldır": "Oberfläche entfernen",
+  "Zaman aralığı": "Zeitbereich",
+  "Zaman değeri": "Zeitwert",
+  "Zaman listesi": "Zeitliste",
+  "Zaman ortalaması (fieldAverage) için aralık veya tüm zamanlar seçin.": "Für die Zeitmittelung (fieldAverage) einen Bereich oder alle Zeiten auswählen.",
+  "atlandı": "übersprungen",
+  "başka ad…": "anderer Name…",
+  "birleştirilmedi": "nicht rekonstruiert",
+  "controlDict girdisi": "controlDict-Eintrag",
+  "controlDict'e ekle (çözüm sırasında çalışsın)": "Zu controlDict hinzufügen (läuft während der Lösung)",
+  "controlDict'e eklendi; çözüm sırasında her zaman adımında çalışır": "Zu controlDict hinzugefügt; läuft während der Lösung in jedem Zeitschritt",
+  "controlDict'ten kaldır": "Aus controlDict entfernen",
+  "controlDict'ten kaldırıldı": "Aus controlDict entfernt",
+  "kutu orta noktası": "Quadermittelpunkt",
+  "postProcess yardımcı programıyla çalışır": "Läuft mit dem Dienstprogramm postProcess",
+  "renk alanı": "Farbfeld",
+  "seçenek yok": "keine Optionen",
+  "sırada": "in Warteschlange",
+  "tüm duvarlar": "alle Wände",
+  "yama yok": "keine Patches",
+  "Çalıştırma": "Ausführen",
+  "Çalıştırma sözlüğü": "Dictionary ausführen",
+  "Çalıştırılan komutlar": "Ausgeführte Befehle",
+  "Çizgi ekle": "Linie hinzufügen",
+  "Çizgiyi kaldır": "Linie entfernen",
+  "Çoğalt": "Duplizieren",
+  "Çözücü bu OpenFOAM kurulumunda bulunamadı; çözücü gerektiren fonksiyonlar (y+, duvar kayma gerilmesi, kuvvetler…) çalışmaz:": "Der Löser wurde in dieser OpenFOAM-Installation nicht gefunden; Funktionen, die einen Löser benötigen (y+, Wandschubspannung, Kräfte…), werden nicht ausgeführt:",
+  "Çıktı klasörü postProcessing/<ad> olur. Harfle başlar; harf, rakam ve _ içerir.": "Das Ausgabeverzeichnis lautet postProcessing/<name>. Beginnt mit einem Buchstaben; enthält Buchstaben, Ziffern und _.",
+  "Çıktı:": "Ausgabe:",
+  "Çıktılar": "Ausgaben",
+  "Çıktıları yeniden tara": "Ausgaben neu einlesen",
+  "Önce bir vaka açın.": "Öffnen Sie zuerst einen Fall.",
+  "çözücü -postProcess": "Löser -postProcess",
+  "Şablonu kullan": "Vorlage verwenden",
+  "— tüm hacim —": "— gesamtes Volumen —",
+  "— yama seçin —": "— Patch auswählen —",
+  "Diğer fonksiyonlar": "Weitere Funktionen",
+  "OpenFOAM son işlem (akım çizgisi, eş-yüzey)": "OpenFOAM-Nachbearbeitung (Stromlinie, Isofläche)",
+  "Son işlem başarısız (log'a bakın)": "Nachbearbeitung fehlgeschlagen (siehe Protokoll)",
+  "Son İşlem Fonksiyonları'nı aç": "Funktionen der Nachbearbeitung öffnen",
+  "y+, duvar kayma gerilmesi, Q-kriteri, Cp, debi, kuvvet katsayıları, problar, çizgi grafikleri, kesit düzlemleri ve diğer tüm OpenFOAM fonksiyonları \"Son İşlem Fonksiyonları\" panelinde yapılandırılıp çalıştırılır.": "y+, Wandschubspannung, Q-Kriterium, Cp, Durchfluss, Kraftbeiwerte, Sonden, Liniendiagramme, Schnittebenen und alle weiteren OpenFOAM-Funktionen werden im Panel \"Funktionen der Nachbearbeitung\" konfiguriert und ausgeführt.",
+  "İç alanı uniform değere çevir (giriş değeri ya da sıfır)": "Inneres Feld einheitlich machen (Einlasswert oder null)",
+  "Hücre listesini tek bir değerle değiştirir: sabit değerli bir sınırın (ör. giriş) değeri, yoksa sıfır. Mesh yeniden oluşturulduktan sonra eski listeler yeni mesh ile uyuşmaz.": "Ersetzt die Zellliste durch einen einzigen Wert: den Wert eines Rands mit festem Wert (z. B. des Einlasses), sonst null. Nach der Neuerzeugung des Netzes passen alte Listen nicht mehr zum neuen Netz.",
+  "nonuniform (setFields, mapFields ya da potentialFoam ile yazılmış)": "nicht einheitlich (von setFields, mapFields oder potentialFoam geschrieben)",
+  "ascii (okunabilir)": "ascii (lesbar)",
   "'i katmanlandı": "%",
   "'ini dolduruyor: locationInMesh gövdenin İÇİNDE kalmış, arka plan yamaları (giriş/çıkış/yanlar) silinmiş. locationInMesh gövdenin DIŞINDA, kutunun içinde olmalı.": "% der Hintergrundbox: locationInMesh blieb INNERHALB des Körpers, die Hintergrund-Patches (Einlass/Auslass/Seiten) wurden entfernt. locationInMesh muss AUSSERHALB des Körpers, aber innerhalb der Box liegen.",
   "). Çözücü bu hücrelerde sorun çıkarabilir.": "). Der Löser kann in diesen Zellen Probleme haben.",
@@ -4696,7 +5352,30 @@
   "dev/dk": "U/min",
   "tur": "Umdr.",
   "hata": "Fehler",
-  "Ghia vd. (1982)": "Ghia u. a. (1982)"
+  "Ghia vd. (1982)": "Ghia u. a. (1982)",
+  "kaydediliyor…": "speichern…",
+  "kaydedilmedi…": "nicht gespeichert…",
+  "kaydedildi": "gespeichert",
+  "Izgaraya yakala (G)": "Am Raster fangen (G)",
+  "Izgara": "Raster",
+  "Simit (torus)": "Torus",
+  "Ayna…": "Spiegeln…",
+  "Q-kriteri": "Q-Kriterium",
+  "ortalama": "Mittelwert",
+  "varyans": "Varianz",
+  "termo": "Thermo",
+  "Varyans (Prime2Mean)": "Varianz (Prime2Mean)",
+  "TASLAKLAR": "SKIZZEN",
+  "postProcessing/<ad>/<t>/<alan>": "postProcessing/<Name>/<t>/<Feld>",
+  "postProcessing/sets/<ad>/<t>/*.vtp": "postProcessing/sets/<Name>/<t>/*.vtp",
+  "postProcessing/<ad>/<t>/iso.vtp": "postProcessing/<Name>/<t>/iso.vtp",
+  "postProcessing/<ad>/<t>/plane.vtp": "postProcessing/<Name>/<t>/plane.vtp",
+  "Toplama a + b": "Addition a + b",
+  "Uniform yap": "Einheitlich machen",
+  "Daire (C)": "Kreis (C)",
+  "izleniyor": "überwacht",
+  "toplam": "gesamt",
+  "viskoz": "viskos"
  },
  "patterns": [
   [
@@ -4732,12 +5411,20 @@
    "Behälter 2 mm × 10 mm (2D, {0} Zellen), FC-72-Dampf {1} K, Sättigungstemperatur {2} K. Die linke Wand (coldWall) hat {3} K: Liegt die Wand unter der Sättigungstemperatur, kondensiert der Dampf und es bildet sich ein Flüssigkeitsfilm (alpha.liquid); liegt sie darüber, verdampft die Flüssigkeit. Der obere Patch ist zur Atmosphäre hin offen. Einstellungen: Bereich Physik → Phasenwechsel (constant/phaseChangeProperties, thermophysicalProperties)."
   ],
   [
+   "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış (ör. önceki mesh'te potentialFoam, setFields ya da bir çözüm tarafından). İç alanı uniform bir değerle yeniden oluşturun (Başlangıç panelinde \"Uniform yap\") ya da mapFields ile yeni mesh'e aktarın.",
+   "Die Liste in {0} enthält {1} Werte, das Netz erwartet jedoch {2} Elemente. Die Felddatei wurde für ein anderes (altes) Netz geschrieben (z. B. von potentialFoam, setFields oder einer Lösung auf dem vorherigen Netz). Erzeugen Sie das innere Feld mit einem einheitlichen Wert neu (\"Einheitlich machen\" im Bereich Anfangsbedingungen) oder übertragen Sie es mit mapFields auf das neue Netz."
+  ],
+  [
    "2 cm × 2 cm karşıt akışlı difüzyon alevi (2B, {0} hücre). Soldan metan ({1} m/s, {2} K), sağdan hava ({3} m/s, {4} K) girer; üst ve alt yamalar çıkıştır. Alan {5} K ile ateşlenir; tek adımlı metan kimyası (CH4 + 2 O2 → CO2 + 2 H2O). Sonuçlar'da T, CO2 ve H2O alanlarına bakın. Ayarlar: Fizik paneli → Yanma ve kimya.",
    "2 cm × 2 cm Gegenstrom-Diffusionsflamme (2D, {0} Zellen). Von links strömt Methan ({1} m/s, {2} K), von rechts Luft ({3} m/s, {4} K) ein; der obere und der untere Patch sind Auslässe. Das Gebiet wird bei {5} K gezündet; einstufige Methanchemie (CH4 + 2 O2 → CO2 + 2 H2O). Sehen Sie sich in Ergebnisse die Felder T, CO2 und H2O an. Einstellungen: Bereich Physik → Verbrennung und Chemie."
   ],
   [
    "${0} bir tam sayı olarak tanımlı değil ({1}); #calc/#eval ifadeleri ölçeklenemez. Hücre boyutunu belirleyen girdiyi (ör. cellWidth) 'Herhangi bir sözlük girdisi' parametresiyle değiştiren tek parametreli bir çalışma kurun; GCI o çalışmada da hesaplanabilir.",
    "${0} ist nicht als ganze Zahl definiert ({1}); #calc/#eval-Ausdrücke lassen sich nicht skalieren. Richten Sie eine Studie mit einem Parameter ein, die den Eintrag, der die Zellgröße bestimmt (z. B. cellWidth), über den Parameter 'Beliebiger Dictionary-Eintrag' ändert; der GCI kann auch in dieser Studie berechnet werden."
+  ],
+  [
+   "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış. Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; silinmesi güvenlidir.",
+   "Die Liste in {0} enthält {1} Werte, das Netz erwartet jedoch {2} Elemente. Die Felddatei wurde für ein anderes (altes) Netz geschrieben: Nach der Neuerzeugung des Netzes sind alte Ergebnis-/Infofelder übrig geblieben. Diese Datei ist ein von snappyHexMesh geschriebenes Infofeld; sie kann gefahrlos gelöscht werden."
   ],
   [
    "{0} sıkıştırılabilir/ısı transferi çözücülerinde mutlak basınçtır (atmosfer ≈ 100000 Pa). '{1}' sınırında {2} {3} Pa verilmiş; termo paketi negatif/sıfır yoğunlukla ilk adımda çöker. Kinematik basınç (m²/s²) yalnızca sıkıştırılamaz çözücülerde kullanılır.",
@@ -4992,6 +5679,10 @@
    "Die Prozentwerte beziehen sich auf Fall {0}; sie werden aus den Feldern zur letzten Zeit berechnet (wie unter Ergebnisse → Technische Zusammenfassung)."
   ],
   [
+   "\"{0}\" taslağı silinemez: {1} bu taslağı kullanıyor. Önce o özellikleri silin ya da başka bir taslağa bağlayın.",
+   "Skizze \"{0}\" kann nicht gelöscht werden: {1} verwendet diese Skizze. Löschen Sie zuerst diese Features oder verknüpfen Sie sie mit einer anderen Skizze."
+  ],
+  [
    "\"{0}\" anlık görüntüsü kalıcı olarak silinsin mi? Bu işlem geri alınamaz; vakanın kendi dosyaları değişmez.",
    "Snapshot „{0}“ endgültig löschen? Dies kann nicht rückgängig gemacht werden; die eigenen Dateien des Falls bleiben unverändert."
   ],
@@ -5224,6 +5915,10 @@
    "Die Region '{0}' hat kein Netz. Führen Sie im Panel Mehrregionen „In Regionen aufteilen“ aus."
   ],
   [
+   "{0}: ifadede tırnak, $, #, ;, { } kullanılamaz ve parantezler dengeli olmalı",
+   "{0}: Anführungszeichen, $, #, ;, { } sind im Ausdruck nicht erlaubt, und Klammern müssen ausgeglichen sein"
+  ],
+  [
    "myFoam yalnızca bu bilgisayardan (127.0.0.1) dinler; --host {0} reddedildi.",
    "myFoam lauscht nur auf diesem Rechner (127.0.0.1); --host {0} abgelehnt."
   ],
@@ -5238,6 +5933,10 @@
   [
    "myFoam {0} kuruldu ve doğrulandı (SHA-256). Yeniden başlatınca etkinleşir.",
    "myFoam {0} wurde installiert und verifiziert (SHA-256). Wird nach einem Neustart wirksam."
+  ],
+  [
+   "'{0}': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli (en çok 48)",
+   "'{0}': Der Name muss mit einem Buchstaben beginnen und darf nur Buchstaben, Ziffern und _ enthalten (max. 48)"
   ],
   [
    "[myFoam] anlık görüntü: {0} ({1} dosya) — Geçmiş panelinden geri dönülebilir",
@@ -5262,6 +5961,10 @@
   [
    "Görünür mertebe p = {0} beklenenden yüksek; sonucu dikkatle yorumlayın.",
    "Scheinbare Ordnung p = {0} ist höher als erwartet; interpretieren Sie das Ergebnis mit Vorsicht."
+  ],
+  [
+   "{0}: Ad(argümanlar) biçiminde olmalı; tırnak, $, #, ;, { } kullanılamaz",
+   "{0}: muss die Form Name(Argumente) haben; Anführungszeichen, $, #, ;, { } sind nicht erlaubt"
   ],
   [
    "'{0}' bilinen sınır koşulu tipleri arasında yok; yazım hatası olabilir.",
@@ -5360,6 +6063,10 @@
    "Auf den Zustand „{0}“ zurückgesetzt: {1} Dateien wiederhergestellt, {2} Dateien entfernt."
   ],
   [
+   "\"{0}\": {1} açık uç, {2} dallanma — kapalı olmayan çizgiler yok sayıldı",
+   "\"{0}\": {1} offene(s) Ende(n), {2} Verzweigung(en) — nicht geschlossene Linien ignoriert"
+  ],
+  [
    "Vaka {0} parçaya yeniden ayrıştırılsın mı? (decomposePar -force)",
    "Den Fall in {0} Teile neu zerlegen? (decomposePar -force)"
   ],
@@ -5416,6 +6123,10 @@
    "Der Löser erwartet '{0}' in fvSolution (unter '{1}')."
   ],
   [
+   "'{0}': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli",
+   "'{0}': Der Name muss mit einem Buchstaben beginnen und darf nur Buchstaben, Ziffern und _ enthalten"
+  ],
+  [
    "'{0}' koşulu yalnızca mesh tipi '{1}' olan yamada kullanılabilir.",
    "Die Bedingung '{0}' kann nur an einem Patch mit Netztyp '{1}' verwendet werden."
   ],
@@ -5470,6 +6181,10 @@
   [
    "{0} (yakınsama kriteri — tüm alanlar sağlanınca çözüm durur)",
    "{0} (Konvergenzkriterium — die Lösung stoppt, wenn alle Felder es erfüllen)"
+  ],
+  [
+   "Çalışıyor — {0} adım, en yüksek residual {1} = {2} ({3} dekad düştü).",
+   "Läuft — {0} Schritte, höchstes Residuum {1} = {2} (um {3} Dekaden gefallen)."
   ],
   [
    "{0}: {1} nonuniform değer ortalamayla değiştirildi (yeni mesh)",
@@ -5540,6 +6255,10 @@
    "Geschätztes y+ (Korrelation für ebene Platte / Kanal, U = {0} m/s)"
   ],
   [
+   "\"{0}\": loft kesitinde tek, deliksiz kapalı döngü olmalı",
+   "\"{0}\": Ein Loft-Querschnitt muss eine einzelne geschlossene Schleife ohne Löcher haben"
+  ],
+  [
    "{0} kapalı değil: onarın ya da \"Yine de devam et\"i açın",
    "{0} ist nicht geschlossen: Reparieren Sie es oder aktivieren Sie „Trotzdem fortfahren“"
   ],
@@ -5566,6 +6285,10 @@
   [
    "'{0}' girdisi ';' ile bitmiyor (eksik noktalı virgül?)",
    "Der Eintrag '{0}' endet nicht mit ';' (fehlendes Semikolon?)"
+  ],
+  [
+   "{0}: boyut [kg m s K mol A cd] biçiminde 7 sayı olmalı",
+   "{0}: Dimensionen müssen 7 Zahlen in der Form [kg m s K mol A cd] sein"
   ],
   [
    "{0}: y+ ≈ {1} — düşük-Re duvar yaklaşımı için çok yüksek",
@@ -5784,6 +6507,10 @@
    "{0}: unbekanntes Material '{1}' für diesen Regionstyp"
   ],
   [
+   "Çalışıyor — {0} adım, en yüksek residual {1} = {2}.",
+   "Läuft — {0} Schritte, höchstes Residuum {1} = {2}."
+  ],
+  [
    "Bu uzak klasörde bitmemiş bir iş var ({0}, {1})",
    "In diesem Remote-Ordner gibt es einen unfertigen Job ({0}, {1})"
   ],
@@ -5828,6 +6555,10 @@
    "Netz-Patch auf Typ '{0}' ändern (boundary)"
   ],
   [
+   "\"{0}\" taslağındaki bölgeler kendini kesiyor",
+   "Bereiche in Skizze \"{0}\" schneiden sich selbst"
+  ],
+  [
    "[myFoam] Mesh hazır: {0} hücre, {1} yüz, {2} yama",
    "[myFoam] Netz bereit: {0} Zellen, {1} Flächen, {2} Patches"
   ],
@@ -5854,6 +6585,14 @@
   [
    "Duvar fonksiyonu duvar olmayan yamada: {0}",
    "Wandfunktion an einem Nicht-Wand-Patch: {0}"
+  ],
+  [
+   "{0}: yüzey adı '{1}' geçersiz veya yinelenmiş",
+   "{0}: Oberflächenname '{1}' ist ungültig oder doppelt"
+  ],
+  [
+   "{0}: çizgi adı '{1}' geçersiz veya yinelenmiş",
+   "{0}: Linienname '{1}' ist ungültig oder doppelt"
   ],
   [
    "Sorun bulundu: {0} — Teşhis paneline bakın",
@@ -6048,6 +6787,10 @@
    "Für '{0}' ist kein linearer Löser definiert"
   ],
   [
+   "postProcess -list çalıştırılamadı: {0}",
+   "postProcess -list konnte nicht ausgeführt werden: {0}"
+  ],
+  [
    "Re ≈ {0} ama akış laminer modelleniyor",
    "Re ≈ {0}, aber die Strömung wird als laminar modelliert"
   ],
@@ -6156,6 +6899,10 @@
    "[myFoam] {0} beendet (Exit-Code {1}, {2} s)"
   ],
   [
+   "Zaman listesinde geçersiz değer: {0}",
+   "Ungültiger Wert in der Zeitliste: {0}"
+  ],
+  [
    "Kendi derlediğiniz model (lib{0}.so)",
    "Ihr eigenes kompiliertes Modell (lib{0}.so)"
   ],
@@ -6214,6 +6961,14 @@
   [
    "giriş kesitinin hidrolik çapı ({0})",
    "hydraulischer Durchmesser des Einlassquerschnitts ({0})"
+  ],
+  [
+   "Aynı ad birden çok fonksiyonda: {0}",
+   "Gleicher Name in mehr als einer Funktion: {0}"
+  ],
+  [
+   "\"{0}\": kendini kesen {1} bölge atlandı",
+   "\"{0}\": {1} sich selbst schneidende(r) Bereich(e) übersprungen"
   ],
   [
    "… ve {0} duvar daha (Mesh → Kalite)",
@@ -6288,6 +7043,10 @@
    "Regionsname doppelt verwendet: {0}"
   ],
   [
+   "OpenFOAM katsayı dosyası (t={0}): {1}",
+   "OpenFOAM-Koeffizientendatei (t={0}): {1}"
+  ],
+  [
    "{0} koşullarını {1} yamasına kopyala",
    "Bedingungen von {0} auf Patch {1} kopieren"
   ],
@@ -6358,6 +7117,14 @@
   [
    "Çok yüksek ortogonalsizlik ({0}°)",
    "Sehr hohe Nichtorthogonalität ({0}°)"
+  ],
+  [
+   "{0}: duvar yaması yok; yama seçin",
+   "{0}: kein Wand-Patch; Patch auswählen"
+  ],
+  [
+   "\"{0}\" taslağında kapalı bölge yok",
+   "\"{0}\" hat keinen geschlossenen Bereich in seiner Skizze"
   ],
   [
    "istenen hücrelerin %{0}'i eklendi",
@@ -6524,6 +7291,10 @@
    "decomposePar -force ({0} Teile)"
   ],
   [
+   "{0}: bilinmeyen parametre tipi {1}",
+   "{0}: unbekannter Parametertyp {1}"
+  ],
+  [
    "{0} -postProcess (kuvvetler t={1})",
    "{0} -postProcess (Kräfte t={1})"
   ],
@@ -6590,6 +7361,10 @@
   [
    "Çözücü {0} zamanında çöktü ({1}).",
    "Der Löser ist bei Zeit {0} abgestürzt ({1})."
+  ],
+  [
+   "bilinmeyen fonksiyon türü: {0}",
+   "unbekannter Funktionstyp: {0}"
   ],
   [
    "{0}  Δy₁ ort {1} m (min {2} – maks {3})",
@@ -6680,6 +7455,10 @@
    "lib{0}.so zur libs-Liste hinzufügen"
   ],
   [
+   "{0} -postProcess ({1} fonksiyon)",
+   "{0} -postProcess ({1} Funktionen)"
+  ],
+  [
    "{0}: '{1}' için sınır koşulu yok",
    "{0}: '{1}' hat keine Randbedingung"
   ],
@@ -6750,6 +7529,22 @@
   [
    "— en yakın sınır '{0}' ({1} m).",
    "— nächster Rand '{0}' ({1} m)."
+  ],
+  [
+   "bilinmeyen zaman seçimi: {0}",
+   "unbekannte Zeitauswahl: {0}"
+  ],
+  [
+   "{0}: en az bir nokta gerekli",
+   "{0}: mindestens ein Punkt erforderlich"
+  ],
+  [
+   "{0}: en az bir yüzey gerekli",
+   "{0}: mindestens eine Oberfläche erforderlich"
+  ],
+  [
+   "{0}: en az bir çizgi gerekli",
+   "{0}: mindestens eine Linie erforderlich"
   ],
   [
    "önizleme desteklenmiyor: {0}",
@@ -6864,6 +7659,18 @@
    "k_Fluid(Tref) = {0} W/m·K"
   ],
   [
+   "postProcess ({0} fonksiyon)",
+   "postProcess ({0} Funktionen)"
+  ],
+  [
+   "{0}: bilinmeyen yüzey tipi {1}",
+   "{0}: unbekannter Oberflächentyp {1}"
+  ],
+  [
+   "{0}: parametreler çok büyük",
+   "{0}: Parameter sind zu groß"
+  ],
+  [
    "yüzlerin %{0}'i katmanlandı",
    "{0}% der Flächen mit Schichten"
   ],
@@ -6926,6 +7733,14 @@
   [
    "Kütüphane yüklenemedi: {0}",
    "Bibliothek konnte nicht geladen werden: {0}"
+  ],
+  [
+   "{0}: iki farklı yama seçin",
+   "{0}: zwei verschiedene Patches auswählen"
+  ],
+  [
+   "{0}: parametreler geçersiz",
+   "{0}: Parameter sind ungültig"
   ],
   [
    "Başlangıç alanı eksik: {0}",
@@ -6998,6 +7813,18 @@
   [
    "Yüksek en-boy oranı ({0})",
    "Hohes Seitenverhältnis ({0})"
+  ],
+  [
+   "Son işlem ({0} fonksiyon)",
+   "Nachbearbeitung ({0} Funktionen)"
+  ],
+  [
+   "{0}: en az bir alan seçin",
+   "{0}: mindestens ein Feld auswählen"
+  ],
+  [
+   "{0}: en az bir yama seçin",
+   "{0}: mindestens einen Patch auswählen"
   ],
   [
    "Kütüphane bulunamadı: {0}",
@@ -7104,6 +7931,14 @@
    "Objekt '{0}' nicht gefunden"
   ],
   [
+   "{0}: en az {1} alan gerekli",
+   "{0}: mindestens {1} Felder erforderlich"
+  ],
+  [
+   "{0}: {1}: geçersiz seçim '{2}'",
+   "{0}: {1}: ungültige Auswahl '{2}'"
+  ],
+  [
    "{0} bir cellSet değil ({1})",
    "{0} ist kein cellSet ({1})"
   ],
@@ -7198,6 +8033,18 @@
   [
    "{0}: {1} koşulunun kopyası",
    "{0}: {1} Bedingung kopieren"
+  ],
+  [
+   "{0}: '{1}' için yama seçin",
+   "{0}: Patch für '{1}' auswählen"
+  ],
+  [
+   "{0}: en az birini seçin",
+   "{0}: mindestens eines davon auswählen"
+  ],
+  [
+   "{0}: üç bileşen gerekli",
+   "{0}: drei Komponenten erforderlich"
   ],
   [
    "'{0}' yamasını wall yap",
@@ -7340,6 +8187,14 @@
    "Hohe Schiefe ({0})"
   ],
   [
+   "Çözücü bulunamadı: {0}",
+   "Löser nicht gefunden: {0}"
+  ],
+  [
+   "bilinmeyen özellik {0}",
+   "unbekanntes Feature {0}"
+  ],
+  [
    "yüzey dosyası yok: {0}",
    "Oberflächendatei fehlt: {0}"
   ],
@@ -7476,6 +8331,18 @@
    "Speichern fehlgeschlagen ({0}): {1}"
   ],
   [
+   "{0}: geçersiz sayı '{1}'",
+   "{0}: ungültige Zahl '{1}'"
+  ],
+  [
+   "{0}: işlenemeyen tür {1}",
+   "{0}: nicht unterstützter Typ {1}"
+  ],
+  [
+   "{0}: tam sayı gerekli",
+   "{0}: eine ganze Zahl erforderlich"
+  ],
+  [
    "Alan bulunamadı: {0}/{1}",
    "Feld nicht gefunden: {0}/{1}"
   ],
@@ -7536,6 +8403,10 @@
    "Region nicht gefunden: {0}"
   ],
   [
+   "Çalışıyor — {0} adım.",
+   "Läuft — {0} Schritte."
+  ],
+  [
    "Vaka bulunamadı: {0}",
    "Fall nicht gefunden: {0}"
   ],
@@ -7582,6 +8453,10 @@
   [
    "bilinmeyen işlem {0}",
    "unbekannte Operation {0}"
+  ],
+  [
+   "{0}: geçersiz seçim {1}",
+   "{0}: ungültige Auswahl {1}"
   ],
   [
    "Mesh bulunamadı: {0}",
@@ -7660,6 +8535,18 @@
    "Korrigieren als '{0}'"
   ],
   [
+   "{0}: geçersiz ad '{1}'",
+   "{0}: ungültiger Name '{1}'"
+  ],
+  [
+   "{0}: pozitif olmalı",
+   "{0}: muss positiv sein"
+  ],
+  [
+   "{0}: vektör gerekli",
+   "{0}: ein Vektor erforderlich"
+  ],
+  [
    "STL yüklenmedi: {0}",
    "STL nicht geladen: {0}"
   ],
@@ -7732,6 +8619,10 @@
    "[myFoam] FEHLER: {0}"
   ],
   [
+   "Yardımcı çizgi {0}",
+   "Konstruktionslinie {0}"
+  ],
+  [
    "{0} kaynaktan eski",
    "{0} ist älter als der Quellcode"
   ],
@@ -7750,6 +8641,10 @@
   [
    "· hacim {0} m³ (%{1})",
    "· Volumen {0} m³ ({1} %)"
+  ],
+  [
+   "{0} = {1} ↕ değişiyor",
+   "{0} = {1} ↕ ändert sich"
   ],
   [
    "'{0}' sayı olmalı",
@@ -7802,6 +8697,10 @@
   [
    "({0} dekad düştü)",
    "({0} Dekaden)"
+  ],
+  [
+   "{0}: sayı gerekli",
+   "{0}: eine Zahl erforderlich"
   ],
   [
    "{0} çözücüsü ekle",
@@ -8060,6 +8959,10 @@
    "Patches (t={0})"
   ],
   [
+   "{0} = {1} ✓ oturdu",
+   "{0} = {1} ✓ eingeschwungen"
+  ],
+  [
    "Doğrulama: {0}",
    "Validierung: {0}"
   ],
@@ -8098,6 +9001,18 @@
   [
    "çıkış kodu {0}",
    "Exit-Code {0}"
+  ],
+  [
+   "{0}: ifade boş",
+   "{0}: Ausdruck ist leer"
+  ],
+  [
+   "Son işlem: {0}",
+   "Nachbearbeitung: {0}"
+  ],
+  [
+   "{0} bulunamadı",
+   "{0} nicht gefunden"
   ],
   [
    "Uygulandı: {0}",
@@ -8166,6 +9081,10 @@
   [
    "Parametre {0}",
    "Parameter {0}"
+  ],
+  [
+   "Yan yüz ({0})",
+   "Seitenfläche ({0})"
   ],
   [
    "kalınlık %{0}",
@@ -8392,6 +9311,10 @@
    "vor {0} Std."
   ],
   [
+   "kalan ≈ {0}",
+   "verbleibend ≈ {0}"
+  ],
+  [
    "Bölge: {0}",
    "Region: {0}"
   ],
@@ -8458,6 +9381,10 @@
   [
    "{0} milyon",
    "{0} Millionen"
+  ],
+  [
+   "{0} sa {1} dk",
+   "{0} h {1} Min."
   ],
   [
    "Şekil {0}",
@@ -8530,6 +9457,10 @@
   [
    "{0} satır",
    "{0} Zeilen"
+  ],
+  [
+   "{0} dk {1} s",
+   "{0} Min. {1} s"
   ],
   [
    "Debi {0}",

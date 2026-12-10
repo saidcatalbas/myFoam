@@ -1,0 +1,70 @@
+[
+ {
+  "k": "kaydediliyor…",
+  "en": "saving…"
+ },
+ {
+  "k": "kaydedilmedi…",
+  "en": "not saved…"
+ },
+ {
+  "k": "kaydedildi",
+  "en": "saved"
+ },
+ {
+  "k": "Izgaraya yakala (G)",
+  "en": "Snap to grid (G)"
+ },
+ {
+  "k": "Izgara",
+  "en": "Grid"
+ },
+ {
+  "k": "Simit (torus)",
+  "en": "Torus"
+ },
+ {
+  "k": "Ayna…",
+  "en": "Mirror…"
+ },
+ {
+  "k": "Q-kriteri",
+  "en": "Q criterion"
+ },
+ {
+  "k": "ortalama",
+  "en": "mean"
+ },
+ {
+  "k": "varyans",
+  "en": "variance"
+ },
+ {
+  "k": "termo",
+  "en": "thermo"
+ },
+ {
+  "k": "Varyans (Prime2Mean)",
+  "en": "Variance (Prime2Mean)"
+ },
+ {
+  "k": "TASLAKLAR",
+  "en": "SKETCHES"
+ },
+ {
+  "k": "postProcessing/<ad>/<t>/<alan>",
+  "en": "postProcessing/<name>/<t>/<field>"
+ },
+ {
+  "k": "postProcessing/sets/<ad>/<t>/*.vtp",
+  "en": "postProcessing/sets/<name>/<t>/*.vtp"
+ },
+ {
+  "k": "postProcessing/<ad>/<t>/iso.vtp",
+  "en": "postProcessing/<name>/<t>/iso.vtp"
+ },
+ {
+  "k": "postProcessing/<ad>/<t>/plane.vtp",
+  "en": "postProcessing/<name>/<t>/plane.vtp"
+ }
+]

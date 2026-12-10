@@ -491,12 +491,18 @@ def analyze_fatal(case, fatal_text, app=None, log_line=None):
             fixes.append({"label": "Mesh bilgi alanlarını (cellLevel, nSurfaceLayers…) sil", "kind": "action", "action": "deleteInfoFields", "time": tdir})
         if os.path.isdir(os.path.join(case, "0.orig")):
             fixes.append({"label": "0.orig → 0 kopyala (alanları sıfırla)", "kind": "action", "action": "restore0"})
+        if not info and file_rel and dpath == ["internalField"]:
+            fixes.append({"label": "İç alanı uniform değere çevir (giriş değeri ya da sıfır)", "kind": "action",
+                          "action": "uniformInternal", "file": file_rel})
         out.append(issue("field-size-mismatch", "error", f"{fld}: alan boyutu mesh ile uyuşmuyor ({got} ≠ {exp})",
-                         f"{file_rel} içindeki liste {got} değer içeriyor ama mesh {exp} eleman bekliyor. Alan dosyası başka (eski) bir "
-                         "mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış." +
-                         (" Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; silinmesi güvenlidir." if info else
-                          " Alanı uniform bir değerle yeniden oluşturun ya da mapFields ile yeni mesh'e aktarın."),
-                         dict(where, field=fld, panel="boundary" if not info else "mesh"), evidence, fixes=fixes))
+                         (f"{file_rel} içindeki liste {got} değer içeriyor ama mesh {exp} eleman bekliyor. Alan dosyası başka (eski) bir "
+                          "mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış. Bu dosya "
+                          "snappyHexMesh'in yazdığı bir bilgi alanı; silinmesi güvenlidir.") if info else
+                         (f"{file_rel} içindeki liste {got} değer içeriyor ama mesh {exp} eleman bekliyor. Alan dosyası başka (eski) bir "
+                          "mesh için yazılmış (ör. önceki mesh'te potentialFoam, setFields ya da bir çözüm tarafından). İç alanı uniform "
+                          "bir değerle yeniden oluşturun (Başlangıç panelinde \"Uniform yap\") ya da mapFields ile yeni mesh'e aktarın."),
+                         dict(where, field=fld, panel="mesh" if info else ("initial" if dpath == ["internalField"] else "boundary")), evidence,
+                         fixes=fixes))
         return out
 
     # --- $internalField macro with a nonuniform list --------------------------------------

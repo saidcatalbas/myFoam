@@ -1,0 +1,1257 @@
+[
+ {
+  "k": "Tam çember başına segment",
+  "en": "Segments per full circle"
+ },
+ {
+  "k": "Tam çember bu kadar kenarla çokgenleşir; yaylar açılarıyla orantılı",
+  "en": "A full circle is polygonized with this many edges; arcs are proportional to their angles"
+ },
+ {
+  "k": "Taslak kaydedildi, ancak profil kendini kesiyor: katı oluşturulamayabilir",
+  "en": "Sketch saved, but the profile intersects itself: the solid may fail to build"
+ },
+ {
+  "k": "Taslak metre cinsindendir; değerler bu çarpanla ölçeklenir",
+  "en": "The sketch is in meters; values are scaled by this factor"
+ },
+ {
+  "k": "Taslaktaki değişiklikler kaydedilmeden kapatılsın mı?",
+  "en": "Close without saving the changes to the sketch?"
+ },
+ {
+  "k": "Taslağı kaydet ve kapat",
+  "en": "Save sketch and close"
+ },
+ {
+  "k": "Taşı / kopyala",
+  "en": "Move / copy"
+ },
+ {
+  "k": "Taşı: hedef noktaya tıklayın (@dx dy yazılabilir)",
+  "en": "Move: click the target point (you can type @dx dy)"
+ },
+ {
+  "k": "Taşı: taşınacak varlıkları seçin, sonra taban noktasına tıklayın (Shift+tık: seçime ekle/çıkar)",
+  "en": "Move: select the entities to move, then click the base point (Shift+click: add/remove from selection)"
+ },
+ {
+  "k": "Tıkla: seç (Shift: ekle/çıkar) · sürükle: taşı (bağlı uçlar izler) · uç noktayı sürükle: köşeyi taşı · boşlukta sürükle: kutu seçimi (soldan sağa: tamamen içindekiler, sağdan sola: değenler) · çift tık: bağlı zinciri seç",
+  "en": "Click: select (Shift: add/remove) · drag: move (connected ends follow) · drag an endpoint: move the corner · drag on empty space: box select (left to right: fully inside, right to left: touching) · double-click: select the connected chain"
+ },
+ {
+  "k": "Uzunluk",
+  "en": "Length"
+ },
+ {
+  "k": "Uç / orta / merkez / kesişim noktalarına yakala",
+  "en": "Snap to end / mid / center / intersection points"
+ },
+ {
+  "k": "Varlık",
+  "en": "Entity"
+ },
+ {
+  "k": "Varlıklar",
+  "en": "Entities"
+ },
+ {
+  "k": "Yardımcı",
+  "en": "Construction"
+ },
+ {
+  "k": "Yardımcı olarak çiz",
+  "en": "Draw as construction"
+ },
+ {
+  "k": "Yardımcı varlık",
+  "en": "Construction entity"
+ },
+ {
+  "k": "Yardımcı varlıklar profile girmez; döndürme ekseni ya da süpürme yolu olarak kullanılabilir (X)",
+  "en": "Construction entities are not part of the profile; they can be used as a revolve axis or sweep path (X)"
+ },
+ {
+  "k": "Yardımcı yap / kaldır",
+  "en": "Toggle construction"
+ },
+ {
+  "k": "Yay",
+  "en": "Arc"
+ },
+ {
+  "k": "Yay başlangıçtan bitişe saat yönü tersine gider",
+  "en": "The arc runs counterclockwise from start to end"
+ },
+ {
+  "k": "Yay bütünüyle taşınır",
+  "en": "The whole arc is moved"
+ },
+ {
+  "k": "Yay ile kirişi arasındaki en büyük uzaklık",
+  "en": "Maximum distance between the arc and its chord"
+ },
+ {
+  "k": "Yay: başlangıç noktası",
+  "en": "Arc: start point"
+ },
+ {
+  "k": "Yay: başlangıç noktası (yarıçapı belirler; tek sayı = yarıçap)",
+  "en": "Arc: start point (defines the radius; single number = radius)"
+ },
+ {
+  "k": "Yay: başlangıç, bitiş, ara nokta (A)",
+  "en": "Arc: start, end, mid point (A)"
+ },
+ {
+  "k": "Yay: bitiş noktası",
+  "en": "Arc: end point"
+ },
+ {
+  "k": "Yay: bitiş noktası. Fareyi yayın gitmesini istediğiniz yönde döndürün",
+  "en": "Arc: end point. Rotate the mouse in the direction you want the arc to go"
+ },
+ {
+  "k": "Yay: merkez",
+  "en": "Arc: center"
+ },
+ {
+  "k": "Yay: merkez, başlangıç, bitiş",
+  "en": "Arc: center, start, end"
+ },
+ {
+  "k": "Yay: yayın geçtiği bir nokta",
+  "en": "Arc: a point the arc passes through"
+ },
+ {
+  "k": "Yeni varlıklar normal çizilecek",
+  "en": "New entities will be drawn as normal"
+ },
+ {
+  "k": "Yeni varlıklar yardımcı olarak çizilecek",
+  "en": "New entities will be drawn as construction"
+ },
+ {
+  "k": "inç (in)",
+  "en": "inch (in)"
+ },
+ {
+  "k": "kesişim",
+  "en": "intersection"
+ },
+ {
+  "k": "milimetre (mm)",
+  "en": "millimeter (mm)"
+ },
+ {
+  "k": "orta nokta",
+  "en": "midpoint"
+ },
+ {
+  "k": "uç nokta",
+  "en": "endpoint"
+ },
+ {
+  "k": "x ekseninden saat yönü tersine; başlangıç sabit",
+  "en": "Counterclockwise from the x axis; start stays fixed"
+ },
+ {
+  "k": "x y   ·   @dx dy   ·   @uzunluk<açı   ·   uzunluk",
+  "en": "x y   ·   @dx dy   ·   @length<angle   ·   length"
+ },
+ {
+  "k": "Çizgi",
+  "en": "Line"
+ },
+ {
+  "k": "Çizgi (L)",
+  "en": "Line (L)"
+ },
+ {
+  "k": "Çizgi: başlangıç noktasına tıklayın (ya da aşağıya koordinat yazın)",
+  "en": "Line: click the start point (or type coordinates below)"
+ },
+ {
+  "k": "Çizgi: sonraki nokta (zincir sürer). Başlangıca tıklamak döngüyü kapatır; sağ tık ya da Esc bitirir. Tek sayı = bu uzunlukta, fare yönünde",
+  "en": "Line: next point (chain continues). Clicking the start closes the loop; right-click or Esc finishes. Single number = this length, in the mouse direction"
+ },
+ {
+  "k": "Çokgen: bir köşe (kenar sayısı sağdaki seçeneklerde; tek sayı = çevrel yarıçap)",
+  "en": "Polygon: one corner (number of sides in the options on the right; single number = circumradius)"
+ },
+ {
+  "k": "Çokgen: merkez",
+  "en": "Polygon: center"
+ },
+ {
+  "k": "Öteleme (dx dy)",
+  "en": "Offset (dx dy)"
+ },
+ {
+  "k": "Üç nokta aynı doğru üzerinde: yay çizilemez",
+  "en": "Three points are collinear: an arc cannot be drawn"
+ },
+ {
+  "k": "çeyrek nokta",
+  "en": "quadrant point"
+ },
+ {
+  "k": "ızgara",
+  "en": "grid"
+ },
+ {
+  "k": "Son İşlem Fonksiyonları",
+  "en": "Post-processing Functions"
+ },
+ {
+  "k": "360 = tam devir; daha küçük açı başlangıç/bitiş kapaklı dilim verir",
+  "en": "360 = full revolution; a smaller angle gives a slice with start/end caps"
+ },
+ {
+  "k": "3B görünümde taslak düzlemi olacak düz bir gövde yüzüne tıklayın (Esc: iptal)",
+  "en": "In the 3D view, click a flat body face to use as the sketch plane (Esc: cancel)"
+ },
+ {
+  "k": "Açık uç var: profil kapanmıyor. Çekme ve döndürme yalnızca kapalı bölgeleri kullanır.",
+  "en": "Open end: the profile does not close. Extrude and revolve use only closed regions."
+ },
+ {
+  "k": "Başlangıç noktası",
+  "en": "Start point"
+ },
+ {
+  "k": "Bir düzlemde 2B taslak çizin: çizgi, yay, daire, dikdörtgen, eğri, köşe yuvarlama, kırpma, ofset…",
+  "en": "Draw a 2D sketch on a plane: line, arc, circle, rectangle, curve, fillet, trim, offset…"
+ },
+ {
+  "k": "Bir gövde yüzünün düzleminde…",
+  "en": "On the plane of a body face…"
+ },
+ {
+  "k": "Bir gövdenin yüzüne tıklayın",
+  "en": "Click a face of a body"
+ },
+ {
+  "k": "Birleştir (ekle)",
+  "en": "Union (add)"
+ },
+ {
+  "k": "Boolean düğümünü seç",
+  "en": "Select Boolean node"
+ },
+ {
+  "k": "Bu taslak henüz bir katıda kullanılmıyor.",
+  "en": "This sketch is not used in a solid yet."
+ },
+ {
+  "k": "Bu taslaktan döndür",
+  "en": "Revolve from this sketch"
+ },
+ {
+  "k": "Bu taslaktan çek",
+  "en": "Extrude from this sketch"
+ },
+ {
+  "k": "Bu özellik bir boolean işleminin parçası:",
+  "en": "This feature is part of a Boolean operation:"
+ },
+ {
+  "k": "Bu üçgenin normali belirlenemedi",
+  "en": "Could not determine the normal of this triangle"
+ },
+ {
+  "k": "Döndürerek",
+  "en": "Revolve"
+ },
+ {
+  "k": "Düzlem",
+  "en": "Plane"
+ },
+ {
+  "k": "Düzlem konumu",
+  "en": "Plane offset"
+ },
+ {
+  "k": "Eski yöntem: profil noktalarını \"(x y) (x y) …\" metni olarak girin",
+  "en": "Legacy method: enter the profile points as \"(x y) (x y) …\" text"
+ },
+ {
+  "k": "Eğim açısı (draft)",
+  "en": "Draft angle (draft)"
+ },
+ {
+  "k": "Gövde yüzü düzlemi",
+  "en": "Body face plane"
+ },
+ {
+  "k": "Gövdeden çıkar (kes)",
+  "en": "Subtract from body (cut)"
+ },
+ {
+  "k": "Hedef gövde",
+  "en": "Target body"
+ },
+ {
+  "k": "Her kesit taslağı tek bir kapalı döngü içermeli (delik yok). Ardışık kesitler düz yüzlerle bağlanır.",
+  "en": "Each section sketch must contain a single closed loop (no holes). Consecutive sections are joined by flat faces."
+ },
+ {
+  "k": "Kesit ekle…",
+  "en": "Add section…"
+ },
+ {
+  "k": "Kesiti çıkar",
+  "en": "Remove section"
+ },
+ {
+  "k": "Kesitler (sırayla)",
+  "en": "Sections (in order)"
+ },
+ {
+  "k": "Kesiştir (ortak hacim)",
+  "en": "Intersect (common volume)"
+ },
+ {
+  "k": "Kullanan özellikler",
+  "en": "Features using it"
+ },
+ {
+  "k": "Kullanılan bir taslak silinemez",
+  "en": "A sketch in use cannot be deleted"
+ },
+ {
+  "k": "Loft için kesit taslaklarını Özellikler bölümünden sırayla ekleyin (ya da önce Ctrl+tık ile seçin).",
+  "en": "Add the loft section sketches in order from the Properties section (or Ctrl+click to select them first)."
+ },
+ {
+  "k": "Mevcut gövdeyle işlem",
+  "en": "Operate with existing body"
+ },
+ {
+  "k": "Nokta listesi düzenlenebilir bir taslağa dönüştürüldü; gövde artık bu taslaktan oluşturuluyor (Ctrl+Z ile geri alınabilir).",
+  "en": "The point list was converted to an editable sketch; the body is now built from this sketch (can be undone with Ctrl+Z)."
+ },
+ {
+  "k": "Nokta listesinden…",
+  "en": "From point list…"
+ },
+ {
+  "k": "Nokta listesini düzenlenebilir bir taslağa ve taslaktan çekme/döndürme özelliğine dönüştürür; geometri ve yüz adları korunur",
+  "en": "Converts the point list into an editable sketch and a sketch extrude/revolve feature; geometry and face names are preserved"
+ },
+ {
+  "k": "Normal boyunca kaydırma",
+  "en": "Offset along normal"
+ },
+ {
+  "k": "Normal yönünde",
+  "en": "Along the normal"
+ },
+ {
+  "k": "Normale dik olmalı; değilse izdüşümü alınır",
+  "en": "Must be perpendicular to the normal; otherwise it is projected"
+ },
+ {
+  "k": "Pozitif: kesit ilerledikçe daralır; negatif: genişler; 0: düz çekme",
+  "en": "Positive: narrows along the section; negative: widens; 0: straight extrude"
+ },
+ {
+  "k": "Profil döndür",
+  "en": "Revolve profile"
+ },
+ {
+  "k": "Profil eksenin yalnızca bir yanında olmalı; eksen üzerindeki kenarlar kapalı uç verir",
+  "en": "The profile must lie on only one side of the axis; edges on the axis produce closed ends"
+ },
+ {
+  "k": "Profil taslağı",
+  "en": "Profile sketch"
+ },
+ {
+  "k": "Profil taslağını başka bir taslaktaki yol boyunca süpürür (önce profil, sonra yol taslağını Ctrl+tık ile seçin)",
+  "en": "Sweeps the profile sketch along the path in another sketch (Ctrl+click the profile first, then the path sketch)"
+ },
+ {
+  "k": "Profil yolun başına taşınmaz: profil taslağını yolun başlangıç noktasında, yola dik bir düzleme çizin. Kesit yol boyunca en az dönen çerçeveyle taşınır.",
+  "en": "The profile is not moved to the path start: draw the profile sketch at the path start point, on a plane perpendicular to the path. The section is carried along the path with a minimally rotating frame."
+ },
+ {
+  "k": "Segment (tam devir)",
+  "en": "Segments (full revolution)"
+ },
+ {
+  "k": "Segment (tam çember)",
+  "en": "Segments (full circle)"
+ },
+ {
+  "k": "Seçilen yüz tam düz değil: tıklanan üçgenin düzlemi kullanıldı",
+  "en": "The selected face is not perfectly flat: the plane of the clicked triangle was used"
+ },
+ {
+  "k": "Seçili taslağın kapalı bölgelerini düzleme dik çeker (delikler korunur)",
+  "en": "Extrudes the closed regions of the selected sketch perpendicular to the plane (holes are preserved)"
+ },
+ {
+  "k": "Simetrik (iki yana yarı yarıya)",
+  "en": "Symmetric (half to each side)"
+ },
+ {
+  "k": "Sonuç bir boolean düğümü olur (hedef önce, bu özellik araç); sonradan çözülebilir",
+  "en": "The result becomes a Boolean node (target first, this feature is the tool); it can be resolved later"
+ },
+ {
+  "k": "Süpür",
+  "en": "Sweep"
+ },
+ {
+  "k": "Süpürülecek kesit (kapalı bölge); yolun başlangıcına dik ve orada olmalı",
+  "en": "Section to sweep (closed region); must be at the path start and perpendicular to it"
+ },
+ {
+  "k": "Taslak bölgesini taslağın x / y ekseni ya da bir yardımcı çizgi etrafında döndürür",
+  "en": "Revolves the sketch region about the sketch x / y axis or a construction line"
+ },
+ {
+  "k": "Taslak düzenleyicide aç (taslağa dönüştür)…",
+  "en": "Open in sketch editor (convert to sketch)…"
+ },
+ {
+  "k": "Taslak düzenleyicide aç…",
+  "en": "Open in sketch editor…"
+ },
+ {
+  "k": "Taslak kenarları kesişiyor: profil kendini kesiyor.",
+  "en": "Sketch edges intersect: the profile intersects itself."
+ },
+ {
+  "k": "Taslak normali: XY → +z, XZ → −y, YZ → +x, yüz düzleminde yüzün dış normali",
+  "en": "Sketch normal: XY → +z, XZ → −y, YZ → +x; on a face plane, the outward normal of the face"
+ },
+ {
+  "k": "Taslak x yönü",
+  "en": "Sketch x direction"
+ },
+ {
+  "k": "Taslaklar",
+  "en": "Sketches"
+ },
+ {
+  "k": "Taslaklar: \"Taslak…\" ile bir düzlem (XY, XZ, YZ ya da bir gövde yüzü) seçip düzenleyicide çizin; sonra taslağı seçip Çek / Döndürerek / Süpür / Loft ile katı oluşturun. Taslak değişince katı kendiliğinden güncellenir; yan yüzler taslak varlık kimliğiyle (e1, e2…) adlandırılır.",
+  "en": "Sketches: choose a plane (XY, XZ, YZ or a body face) with \"Sketch…\" and draw in the editor; then select the sketch and create a solid with Extrude / Revolve / Sweep / Loft. When the sketch changes the solid updates automatically; side faces are named after the sketch entity ID (e1, e2…)."
+ },
+ {
+  "k": "Taslaktaki kapalı bölgelerden hangileri kullanılsın (bölge kimliği: dış sınırındaki en küçük numaralı varlık)",
+  "en": "Which closed regions of the sketch to use (region ID: the lowest-numbered entity on its outer boundary)"
+ },
+ {
+  "k": "Taslağı 3B görünümde gizle",
+  "en": "Hide sketch in the 3D view"
+ },
+ {
+  "k": "Taslağı 3B görünümde göster",
+  "en": "Show sketch in the 3D view"
+ },
+ {
+  "k": "Taslağı düzenle",
+  "en": "Edit sketch"
+ },
+ {
+  "k": "Taslağı düzenle…",
+  "en": "Edit sketch…"
+ },
+ {
+  "k": "Taslağın (0, 0) noktası",
+  "en": "Sketch point (0, 0)"
+ },
+ {
+  "k": "Taslağın x ekseni",
+  "en": "Sketch x axis"
+ },
+ {
+  "k": "Taslağın y ekseni",
+  "en": "Sketch y axis"
+ },
+ {
+  "k": "Ters yönde",
+  "en": "In reverse direction"
+ },
+ {
+  "k": "Ters yöndeki mesafe",
+  "en": "Distance in reverse direction"
+ },
+ {
+  "k": "Tüm taslakları 3B görünümde göster/gizle (kullanılmayan ve seçili taslaklar her zaman görünür)",
+  "en": "Show/hide all sketches in the 3D view (unused and selected sketches are always visible)"
+ },
+ {
+  "k": "XY düzlemi (üstten, normal +z)",
+  "en": "XY plane (top view, normal +z)"
+ },
+ {
+  "k": "XY: z, XZ: y, YZ: x koordinatı; yüz düzleminde normal yönünde kaydırma",
+  "en": "XY: z, XZ: y, YZ: x coordinate; on a face plane, offset along the normal"
+ },
+ {
+  "k": "XZ düzlemi (önden, normal −y)",
+  "en": "XZ plane (front view, normal −y)"
+ },
+ {
+  "k": "YZ düzlemi (yandan, normal +x)",
+  "en": "YZ plane (side view, normal +x)"
+ },
+ {
+  "k": "Yardımcı varlıklar varsa yalnızca onlar, yoksa tüm varlıklar tek bir açık ya da kapalı zincir oluşturmalı",
+  "en": "If there are construction entities, only they, otherwise all entities, must form a single open or closed chain"
+ },
+ {
+  "k": "Yay, daire ve eğriler katı oluşturulurken bu ayarla çokgenleştirilir",
+  "en": "Arcs, circles and curves are polygonized with this setting when the solid is built"
+ },
+ {
+  "k": "Yol taslağı",
+  "en": "Path sketch"
+ },
+ {
+  "k": "Çek",
+  "en": "Extrude"
+ },
+ {
+  "k": "Çekme \"normal yönünde\" bu yöne gider",
+  "en": "Extrude \"along normal\" goes in this direction"
+ },
+ {
+  "k": "Çift tık da düzenleyiciyi açar",
+  "en": "Double-click also opens the editor"
+ },
+ {
+  "k": "Önce bir taslak oluşturun (\"Taslak…\" düğmesi), sonra taslağı seçip bu işlemi uygulayın.",
+  "en": "First create a sketch (the \"Sketch…\" button), then select the sketch and apply this operation."
+ },
+ {
+  "k": "İki ya da daha çok kesit taslağı arasında geçiş katısı (kesitleri sırayla Ctrl+tık ile seçin)",
+  "en": "Transition solid between two or more section sketches (Ctrl+click the sections in order)"
+ },
+ {
+  "k": "İki yöne ayrı mesafe",
+  "en": "Separate distances in two directions"
+ },
+ {
+  "k": "— taslak seçin —",
+  "en": "— select a sketch —"
+ },
+ {
+  "k": "0 zamanını da dahil et",
+  "en": "Include time 0"
+ },
+ {
+  "k": "3B görünümden seç",
+  "en": "Select from 3D view"
+ },
+ {
+  "k": "3B'de gizle",
+  "en": "Hide in 3D"
+ },
+ {
+  "k": "3B'den nokta ekle",
+  "en": "Add point from 3D"
+ },
+ {
+  "k": "Ad harfle başlamalı; yalnızca harf, rakam ve _ (en çok 48 karakter).",
+  "en": "Name must start with a letter; only letters, digits and _ (max 48 characters)."
+ },
+ {
+  "k": "Alan yalnızca processor* klasörlerinde; reconstructPar ile birleştirin",
+  "en": "Field exists only in processor* folders; merge with reconstructPar"
+ },
+ {
+  "k": "Ara: ad, açıklama…",
+  "en": "Search: name, description…"
+ },
+ {
+  "k": "Argüman yok.",
+  "en": "No arguments."
+ },
+ {
+  "k": "Argümanlar:",
+  "en": "Arguments:"
+ },
+ {
+  "k": "Ayrıştırılmış",
+  "en": "Decomposed"
+ },
+ {
+  "k": "Ayrıştırılmış vakada seçili zamanlar yalnızca processor* klasörlerinde ise fonksiyonlar mpiexec ile paralel çalışır.",
+  "en": "In a decomposed case, if the selected times are only in processor* folders, the functions run in parallel with mpiexec."
+ },
+ {
+  "k": "Basınç katsayısı Cp",
+  "en": "Pressure coefficient Cp"
+ },
+ {
+  "k": "Beklenen alanlar",
+  "en": "Expected fields"
+ },
+ {
+  "k": "Bir son işlem zaten çalışıyor",
+  "en": "A post-processing run is already in progress"
+ },
+ {
+  "k": "Bu ad başka bir fonksiyonda kullanılıyor.",
+  "en": "This name is used by another function."
+ },
+ {
+  "k": "Bu fonksiyon listeden silinsin mi? (Daha önce yazılmış çıktılar silinmez.)",
+  "en": "Delete this function from the list? (Output written earlier is not deleted.)"
+ },
+ {
+  "k": "Bu fonksiyon system/controlDict içinde de var (çözüm sırasında çalışır)",
+  "en": "This function also exists in system/controlDict (runs during the solution)"
+ },
+ {
+  "k": "Bu çalıştırmada dosya çıktısı bulunamadı (log'a bakın).",
+  "en": "No file output was found in this run (see the log)."
+ },
+ {
+  "k": "Diğer işlemler",
+  "en": "Other operations"
+ },
+ {
+  "k": "Diğer yeni dosyalar",
+  "en": "Other new files"
+ },
+ {
+  "k": "En son zaman",
+  "en": "Latest time"
+ },
+ {
+  "k": "Etkin / devre dışı",
+  "en": "Enabled / disabled"
+ },
+ {
+  "k": "Etkin fonksiyon yok",
+  "en": "No enabled functions"
+ },
+ {
+  "k": "Etkin fonksiyon:",
+  "en": "Enabled function:"
+ },
+ {
+  "k": "Etkin fonksiyonları çalıştır",
+  "en": "Run enabled functions"
+ },
+ {
+  "k": "Eş-değer yüzeyi",
+  "en": "Iso-surface"
+ },
+ {
+  "k": "Eşleşen fonksiyon yok.",
+  "en": "No matching functions."
+ },
+ {
+  "k": "Fonksiyon ekle",
+  "en": "Add function"
+ },
+ {
+  "k": "Fonksiyon kataloğu",
+  "en": "Function catalog"
+ },
+ {
+  "k": "Fonksiyonlar",
+  "en": "Functions"
+ },
+ {
+  "k": "Giriş/çıkış debisi",
+  "en": "Inlet/outlet flow rate"
+ },
+ {
+  "k": "Hazır başlangıçlar",
+  "en": "Starters"
+ },
+ {
+  "k": "Henüz fonksiyon yok. Hazır başlangıçlardan birini seçin veya \"Fonksiyon ekle\" ile katalogdan ekleyin.",
+  "en": "No functions yet. Choose one of the starters or add one from the catalog with \"Add function\"."
+ },
+ {
+  "k": "Henüz çalıştırılmadı. Fonksiyonları ekleyip \"Etkin fonksiyonları çalıştır\" deyin.",
+  "en": "Not run yet. Add functions and click \"Run enabled functions\"."
+ },
+ {
+  "k": "Hız büyüklüğü |U|",
+  "en": "Velocity magnitude |U|"
+ },
+ {
+  "k": "Kullanım:",
+  "en": "Usage:"
+ },
+ {
+  "k": "Kutu:",
+  "en": "Box:"
+ },
+ {
+  "k": "Kuvvet katsayıları",
+  "en": "Force coefficients"
+ },
+ {
+  "k": "Listede olmayan bir ad yazıp Enter",
+  "en": "Type a name not in the list and press Enter"
+ },
+ {
+  "k": "Listeye ekle",
+  "en": "Add to list"
+ },
+ {
+  "k": "Log dosyasını aç",
+  "en": "Open log file"
+ },
+ {
+  "k": "Logları teşhis motoruyla incele",
+  "en": "Analyze logs with the diagnostics engine"
+ },
+ {
+  "k": "Noktayı kaldır",
+  "en": "Remove point"
+ },
+ {
+  "k": "Normal bu eksen boyunca",
+  "en": "Normal along this axis"
+ },
+ {
+  "k": "Okunan alanlar",
+  "en": "Fields read"
+ },
+ {
+  "k": "Ortalama",
+  "en": "Average"
+ },
+ {
+  "k": "Ortalama sıcaklık",
+  "en": "Average temperature"
+ },
+ {
+  "k": "Otomatik (veri yalnızca processor* içindeyse paralel)",
+  "en": "Auto (parallel only if data is only in processor*)"
+ },
+ {
+  "k": "Paralel (processor* verisi)",
+  "en": "Parallel (processor* data)"
+ },
+ {
+  "k": "Prob değerleri",
+  "en": "Probe values"
+ },
+ {
+  "k": "Sayısal sütun yok.",
+  "en": "No numeric columns."
+ },
+ {
+  "k": "Seri (birleştirilmiş veri)",
+  "en": "Serial (reconstructed data)"
+ },
+ {
+  "k": "Seçili zaman:",
+  "en": "Selected time:"
+ },
+ {
+  "k": "Son",
+  "en": "Last"
+ },
+ {
+  "k": "Son işlem tamamlanamadı; çıktılardaki hata ayrıntısına bakın",
+  "en": "Post-processing could not be completed; see the error details in the outputs"
+ },
+ {
+  "k": "Son işlem tamamlandı",
+  "en": "Post-processing complete"
+ },
+ {
+  "k": "Sonra birleştir (reconstructPar)",
+  "en": "Reconstruct afterwards (reconstructPar)"
+ },
+ {
+  "k": "Sonuçlar panelinde seçili zaman",
+  "en": "Time selected in the Results panel"
+ },
+ {
+  "k": "Sonuçlarda göster",
+  "en": "Show in Results"
+ },
+ {
+  "k": "Sözlük önizlemesi",
+  "en": "Dictionary preview"
+ },
+ {
+  "k": "Sözlüğü göster",
+  "en": "Show dictionary"
+ },
+ {
+  "k": "Sıcaklık min/maks",
+  "en": "Temperature min/max"
+ },
+ {
+  "k": "Tek zaman",
+  "en": "Single time"
+ },
+ {
+  "k": "Termofiziksel (sıkıştırılabilir / ısı) model gerekir",
+  "en": "A thermophysical (compressible / heat) model is required"
+ },
+ {
+  "k": "Toplam hücre:",
+  "en": "Total cells:"
+ },
+ {
+  "k": "Tümünü 3B'de göster",
+  "en": "Show all in 3D"
+ },
+ {
+  "k": "Türbülans / termofiziksel model gerekir: çözücü -postProcess kipinde çalışır",
+  "en": "A turbulence / thermophysical model is required: the solver runs in -postProcess mode"
+ },
+ {
+  "k": "Vakada zaman klasörü yok; önce çözümü çalıştırın.",
+  "en": "The case has no time directory; run the solution first."
+ },
+ {
+  "k": "Virgülle ayrılmış zaman değerleri.",
+  "en": "Comma-separated time values."
+ },
+ {
+  "k": "Yalnızca bunu çalıştır",
+  "en": "Run only this"
+ },
+ {
+  "k": "Yama(lar)",
+  "en": "Patch(es)"
+ },
+ {
+  "k": "Yapılandırma dosyası",
+  "en": "Configuration file"
+ },
+ {
+  "k": "Yeni / güncellenen alanlar",
+  "en": "New / updated fields"
+ },
+ {
+  "k": "Yeni alanları Sonuçlar panelinde görmek için gerekir.",
+  "en": "Required to see the new fields in the Results panel."
+ },
+ {
+  "k": "Yüzeyi kaldır",
+  "en": "Remove surface"
+ },
+ {
+  "k": "Zaman aralığı",
+  "en": "Time range"
+ },
+ {
+  "k": "Zaman değeri",
+  "en": "Time value"
+ },
+ {
+  "k": "Zaman listesi",
+  "en": "Time list"
+ },
+ {
+  "k": "Zaman ortalaması (fieldAverage) için aralık veya tüm zamanlar seçin.",
+  "en": "For time averaging (fieldAverage), select a range or all times."
+ },
+ {
+  "k": "atlandı",
+  "en": "skipped"
+ },
+ {
+  "k": "başka ad…",
+  "en": "other name…"
+ },
+ {
+  "k": "birleştirilmedi",
+  "en": "not reconstructed"
+ },
+ {
+  "k": "controlDict girdisi",
+  "en": "controlDict entry"
+ },
+ {
+  "k": "controlDict'e ekle (çözüm sırasında çalışsın)",
+  "en": "Add to controlDict (run during the solution)"
+ },
+ {
+  "k": "controlDict'e eklendi; çözüm sırasında her zaman adımında çalışır",
+  "en": "Added to controlDict; runs every time step during the solution"
+ },
+ {
+  "k": "controlDict'ten kaldır",
+  "en": "Remove from controlDict"
+ },
+ {
+  "k": "controlDict'ten kaldırıldı",
+  "en": "Removed from controlDict"
+ },
+ {
+  "k": "kutu orta noktası",
+  "en": "box center"
+ },
+ {
+  "k": "postProcess yardımcı programıyla çalışır",
+  "en": "Runs with the postProcess utility"
+ },
+ {
+  "k": "renk alanı",
+  "en": "color field"
+ },
+ {
+  "k": "seçenek yok",
+  "en": "no options"
+ },
+ {
+  "k": "sırada",
+  "en": "queued"
+ },
+ {
+  "k": "tüm duvarlar",
+  "en": "all walls"
+ },
+ {
+  "k": "yama yok",
+  "en": "no patches"
+ },
+ {
+  "k": "Çalıştırma",
+  "en": "Run"
+ },
+ {
+  "k": "Çalıştırma sözlüğü",
+  "en": "Run dictionary"
+ },
+ {
+  "k": "Çalıştırılan komutlar",
+  "en": "Commands run"
+ },
+ {
+  "k": "Çizgi ekle",
+  "en": "Add line"
+ },
+ {
+  "k": "Çizgiyi kaldır",
+  "en": "Remove line"
+ },
+ {
+  "k": "Çoğalt",
+  "en": "Duplicate"
+ },
+ {
+  "k": "Çözücü bu OpenFOAM kurulumunda bulunamadı; çözücü gerektiren fonksiyonlar (y+, duvar kayma gerilmesi, kuvvetler…) çalışmaz:",
+  "en": "The solver was not found in this OpenFOAM installation; functions that require a solver (y+, wall shear stress, forces…) will not run:"
+ },
+ {
+  "k": "Çıktı klasörü postProcessing/<ad> olur. Harfle başlar; harf, rakam ve _ içerir.",
+  "en": "The output directory will be postProcessing/<name>. Starts with a letter; contains letters, digits and _."
+ },
+ {
+  "k": "Çıktı:",
+  "en": "Output:"
+ },
+ {
+  "k": "Çıktılar",
+  "en": "Outputs"
+ },
+ {
+  "k": "Çıktıları yeniden tara",
+  "en": "Rescan outputs"
+ },
+ {
+  "k": "Önce bir vaka açın.",
+  "en": "Open a case first."
+ },
+ {
+  "k": "çözücü -postProcess",
+  "en": "solver -postProcess"
+ },
+ {
+  "k": "Şablonu kullan",
+  "en": "Use template"
+ },
+ {
+  "k": "— tüm hacim —",
+  "en": "— whole volume —"
+ },
+ {
+  "k": "— yama seçin —",
+  "en": "— select a patch —"
+ },
+ {
+  "k": "Diğer fonksiyonlar",
+  "en": "Other functions"
+ },
+ {
+  "k": "OpenFOAM son işlem (akım çizgisi, eş-yüzey)",
+  "en": "OpenFOAM post-processing (streamline, iso-surface)"
+ },
+ {
+  "k": "Son işlem başarısız (log'a bakın)",
+  "en": "Post-processing failed (see the log)"
+ },
+ {
+  "k": "Son İşlem Fonksiyonları'nı aç",
+  "en": "Open Post-processing Functions"
+ },
+ {
+  "k": "y+, duvar kayma gerilmesi, Q-kriteri, Cp, debi, kuvvet katsayıları, problar, çizgi grafikleri, kesit düzlemleri ve diğer tüm OpenFOAM fonksiyonları \"Son İşlem Fonksiyonları\" panelinde yapılandırılıp çalıştırılır.",
+  "en": "y+, wall shear stress, Q-criterion, Cp, flow rate, force coefficients, probes, line plots, cutting planes and all other OpenFOAM functions are configured and run in the \"Post-processing Functions\" panel."
+ },
+ {
+  "k": "\"{0}\" taslağı silinemez: {1} bu taslağı kullanıyor. Önce o özellikleri silin ya da başka bir taslağa bağlayın.",
+  "en": "Sketch \"{0}\" cannot be deleted: {1} uses this sketch. Delete those features first or link them to another sketch.",
+  "pattern": true
+ },
+ {
+  "k": "{0}: ifadede tırnak, $, #, ;, { } kullanılamaz ve parantezler dengeli olmalı",
+  "en": "{0}: quotes, $, #, ;, { } are not allowed in the expression and parentheses must be balanced",
+  "pattern": true
+ },
+ {
+  "k": "'{0}': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli (en çok 48)",
+  "en": "'{0}': name must start with a letter and contain only letters, digits and _ (max 48)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: Ad(argümanlar) biçiminde olmalı; tırnak, $, #, ;, { } kullanılamaz",
+  "en": "{0}: must have the form Name(arguments); quotes, $, #, ;, { } are not allowed",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\": {1} açık uç, {2} dallanma — kapalı olmayan çizgiler yok sayıldı",
+  "en": "\"{0}\": {1} open end(s), {2} branch(es) — non-closed lines ignored",
+  "pattern": true
+ },
+ {
+  "k": "'{0}': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli",
+  "en": "'{0}': name must start with a letter and contain only letters, digits and _",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\": loft kesitinde tek, deliksiz kapalı döngü olmalı",
+  "en": "\"{0}\": a loft section must have a single closed loop without holes",
+  "pattern": true
+ },
+ {
+  "k": "{0}: boyut [kg m s K mol A cd] biçiminde 7 sayı olmalı",
+  "en": "{0}: dimensions must be 7 numbers in the form [kg m s K mol A cd]",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" taslağındaki bölgeler kendini kesiyor",
+  "en": "Regions in sketch \"{0}\" intersect themselves",
+  "pattern": true
+ },
+ {
+  "k": "{0}: yüzey adı '{1}' geçersiz veya yinelenmiş",
+  "en": "{0}: surface name '{1}' is invalid or duplicated",
+  "pattern": true
+ },
+ {
+  "k": "{0}: çizgi adı '{1}' geçersiz veya yinelenmiş",
+  "en": "{0}: line name '{1}' is invalid or duplicated",
+  "pattern": true
+ },
+ {
+  "k": "postProcess -list çalıştırılamadı: {0}",
+  "en": "Could not run postProcess -list: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Zaman listesinde geçersiz değer: {0}",
+  "en": "Invalid value in the time list: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Aynı ad birden çok fonksiyonda: {0}",
+  "en": "Same name in more than one function: {0}",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\": kendini kesen {1} bölge atlandı",
+  "en": "\"{0}\": {1} self-intersecting region(s) skipped",
+  "pattern": true
+ },
+ {
+  "k": "{0}: duvar yaması yok; yama seçin",
+  "en": "{0}: no wall patch; select a patch",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" taslağında kapalı bölge yok",
+  "en": "\"{0}\" has no closed region in its sketch",
+  "pattern": true
+ },
+ {
+  "k": "{0}: bilinmeyen parametre tipi {1}",
+  "en": "{0}: unknown parameter type {1}",
+  "pattern": true
+ },
+ {
+  "k": "bilinmeyen fonksiyon türü: {0}",
+  "en": "unknown function type: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} -postProcess ({1} fonksiyon)",
+  "en": "{0} -postProcess ({1} functions)",
+  "pattern": true
+ },
+ {
+  "k": "bilinmeyen zaman seçimi: {0}",
+  "en": "unknown time selection: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: en az bir nokta gerekli",
+  "en": "{0}: at least one point is required",
+  "pattern": true
+ },
+ {
+  "k": "{0}: en az bir yüzey gerekli",
+  "en": "{0}: at least one surface is required",
+  "pattern": true
+ },
+ {
+  "k": "{0}: en az bir çizgi gerekli",
+  "en": "{0}: at least one line is required",
+  "pattern": true
+ },
+ {
+  "k": "postProcess ({0} fonksiyon)",
+  "en": "postProcess ({0} functions)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: bilinmeyen yüzey tipi {1}",
+  "en": "{0}: unknown surface type {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: parametreler çok büyük",
+  "en": "{0}: parameters are too large",
+  "pattern": true
+ },
+ {
+  "k": "{0}: iki farklı yama seçin",
+  "en": "{0}: select two different patches",
+  "pattern": true
+ },
+ {
+  "k": "{0}: parametreler geçersiz",
+  "en": "{0}: parameters are invalid",
+  "pattern": true
+ },
+ {
+  "k": "Son işlem ({0} fonksiyon)",
+  "en": "Post-processing ({0} functions)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: en az bir alan seçin",
+  "en": "{0}: select at least one field",
+  "pattern": true
+ },
+ {
+  "k": "{0}: en az bir yama seçin",
+  "en": "{0}: select at least one patch",
+  "pattern": true
+ },
+ {
+  "k": "{0}: en az {1} alan gerekli",
+  "en": "{0}: at least {1} fields are required",
+  "pattern": true
+ },
+ {
+  "k": "{0}: {1}: geçersiz seçim '{2}'",
+  "en": "{0}: {1}: invalid selection '{2}'",
+  "pattern": true
+ },
+ {
+  "k": "{0}: '{1}' için yama seçin",
+  "en": "{0}: select a patch for '{1}'",
+  "pattern": true
+ },
+ {
+  "k": "{0}: en az birini seçin",
+  "en": "{0}: select at least one of them",
+  "pattern": true
+ },
+ {
+  "k": "{0}: üç bileşen gerekli",
+  "en": "{0}: three components are required",
+  "pattern": true
+ },
+ {
+  "k": "Çözücü bulunamadı: {0}",
+  "en": "Solver not found: {0}",
+  "pattern": true
+ },
+ {
+  "k": "bilinmeyen özellik {0}",
+  "en": "unknown feature {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: geçersiz sayı '{1}'",
+  "en": "{0}: invalid number '{1}'",
+  "pattern": true
+ },
+ {
+  "k": "{0}: işlenemeyen tür {1}",
+  "en": "{0}: unsupported type {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: tam sayı gerekli",
+  "en": "{0}: an integer is required",
+  "pattern": true
+ },
+ {
+  "k": "{0}: geçersiz seçim {1}",
+  "en": "{0}: invalid selection {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: geçersiz ad '{1}'",
+  "en": "{0}: invalid name '{1}'",
+  "pattern": true
+ },
+ {
+  "k": "{0}: pozitif olmalı",
+  "en": "{0}: must be positive",
+  "pattern": true
+ },
+ {
+  "k": "{0}: vektör gerekli",
+  "en": "{0}: a vector is required",
+  "pattern": true
+ },
+ {
+  "k": "Yardımcı çizgi {0}",
+  "en": "Construction line {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: sayı gerekli",
+  "en": "{0}: a number is required",
+  "pattern": true
+ },
+ {
+  "k": "{0}: ifade boş",
+  "en": "{0}: expression is empty",
+  "pattern": true
+ },
+ {
+  "k": "Son işlem: {0}",
+  "en": "Post-processing: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Yan yüz ({0})",
+  "en": "Side face ({0})",
+  "pattern": true
+ }
+]

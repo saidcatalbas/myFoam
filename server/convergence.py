@@ -171,8 +171,13 @@ def summary(case, mon, app=None, running=False, rc=None):
                 level = "warn"
     elif running:
         v, level = "running", "info"
-        text = f"Çalışıyor — {n} adım" + (f", en yüksek residual {worst['field']} = {worst['last']:.2g}" if worst else "") + \
-               (f" ({mdec:.1f} dekad düştü)" if mdec is not None else "") + "."
+        # whole sentences (not concatenated pieces) so the interface dictionaries can translate them
+        if worst and mdec is not None:
+            text = f"Çalışıyor — {n} adım, en yüksek residual {worst['field']} = {worst['last']:.2g} ({mdec:.1f} dekad düştü)."
+        elif worst:
+            text = f"Çalışıyor — {n} adım, en yüksek residual {worst['field']} = {worst['last']:.2g}."
+        else:
+            text = f"Çalışıyor — {n} adım."
     elif not steady:
         v, level = "transient", "info"
         text = "Geçici (transient) çözüm: residual yakınsama ölçütü değildir."

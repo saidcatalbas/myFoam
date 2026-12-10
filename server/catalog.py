@@ -584,7 +584,7 @@ POSTPROCESS_FUNCS = ["yPlus", "wallShearStress", "Q", "vorticity", "CourantNo", 
                      "components(U)", "grad(p)", "div(phi)", "writeCellCentres", "writeCellVolumes", "turbulenceFields",
                      "wallHeatFlux", "pressure", "PecletNo", "streamFunction", "R", "add(U1,U2)", "subtract(p,pRef)",
                      "flowType", "heatTransferCoeff", "fieldMinMax", "XiReactionRate", "age", "Curle", "momentum",
-                     "particleDistribution", "processorField", "proudmanAcousticPower", "randomise", "scale(p,2)",
+                     "particleDistribution", "processorField", "proudmanAcousticPower", "randomise",
                      "surfaceInterpolate", "wallBoundedStreamLine", "zeroGradient", "ddt(p)", "derivedFields"]
 
 # ---------------------------------------------------------------------------

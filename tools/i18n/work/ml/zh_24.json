@@ -1,0 +1,19 @@
+{
+ "kaydediliyor…": "正在保存…",
+ "kaydedilmedi…": "未保存…",
+ "kaydedildi": "已保存",
+ "Izgaraya yakala (G)": "捕捉到网格 (G)",
+ "Izgara": "网格",
+ "Simit (torus)": "圆环",
+ "Ayna…": "镜像…",
+ "Q-kriteri": "Q 准则",
+ "ortalama": "平均值",
+ "varyans": "方差",
+ "termo": "热物性",
+ "Varyans (Prime2Mean)": "方差 (Prime2Mean)",
+ "TASLAKLAR": "草图",
+ "postProcessing/<ad>/<t>/<alan>": "postProcessing/<名称>/<t>/<场>",
+ "postProcessing/sets/<ad>/<t>/*.vtp": "postProcessing/sets/<名称>/<t>/*.vtp",
+ "postProcessing/<ad>/<t>/iso.vtp": "postProcessing/<名称>/<t>/iso.vtp",
+ "postProcessing/<ad>/<t>/plane.vtp": "postProcessing/<名称>/<t>/plane.vtp"
+}

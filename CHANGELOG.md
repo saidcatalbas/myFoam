@@ -2,6 +2,38 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
+## 1.9.0 — 2026-12-10
+
+- **Sketches in CAD**: a 2D sketch editor on the XY, XZ or YZ plane (with an offset) or on the plane of a picked
+  body face. Lines, arcs (three-point and centre), circles, rectangles, regular polygons, splines and points;
+  construction geometry; fillet, chamfer, trim, mirror, offset of a closed loop, move/copy and rotate; snapping to
+  end, mid, centre, quadrant and intersection points and to the grid, with horizontal/vertical inference; typed
+  coordinates (`x y`, `@dx dy`, `@length<angle`); numeric editing of the selection; undo/redo; point-list and DXF
+  import. Closed loops become regions with holes and islands; open ends, branches and crossings are marked.
+- **Solids from sketches**: extrude (one side, reversed, symmetric or two distances, with draft), revolve (about a
+  sketch axis or a construction line), sweep (profile along a path) and loft (through ordered sections), each
+  joined, cut or intersected with an existing body. Solids follow sketch changes; side faces are named after the
+  sketch entities, so patch names survive edits. Old point-list profiles can be converted into sketches.
+- **Post-processing functions** (new panel): a catalogue of OpenFOAM function objects set up from forms and run with
+  `postProcess` or `<solver> -postProcess` — derived fields (vorticity, Q, λ2, gradients, Courant, Péclet and Mach
+  numbers, total pressure, Cp), wall quantities (y+, wall shear stress, heat flux, heat transfer coefficient), forces
+  and coefficients, surface and volume statistics, pressure drop, histograms, time averages, probes, line and
+  surface sampling, streamlines, iso-surfaces, cutting planes and any `-func` of the installed OpenFOAM. Time
+  selection, parallel runs on decomposed cases, CHT regions, dictionary preview, adding a function to
+  `controlDict`; tables are plotted, fields open in Results.
+- **Initial conditions**: the *Make uniform* button and the new *uniformInternal* fix of the diagnostics panel replace
+  an internal value list that no longer fits the mesh (for example after re-meshing) with a uniform value taken from a
+  fixed-value boundary, or zero of the field's type; the old file is backed up. The diagnostics now name this size
+  mismatch ("field size does not match the mesh") with the file and line instead of the generic solver error.
+- **Run monitor**: the remaining-time estimate uses the solver's execution time per step (it was based on the wrong
+  column and could be off by orders of magnitude); the status line and the residual chips are translated.
+- **Progress of single-time jobs**: a post-processing or force run at one time (start = end) showed "%NaN" in the
+  console bar, the run panel and the validation cards; it now shows 100 % once that time is reached.
+- **Post-processing tables**: per-component min/max vectors (wall shear stress, fieldMinMax in component mode) no longer
+  get a magnitude column, which belonged to no face and could make "min" larger than "max".
+- **User manuals** rewritten (Turkish and English, Word and PDF): Times New Roman 12 pt, figures at 600 dpi, new
+  chapters on sketches and post-processing, and the Ahmed body example rebuilt from sketches and re-run.
+
 ## 1.8.0 — 2026-12-04
 
 - **CHT results**: an energy balance for multi-region cases (heat sources, enthalpy flow through inlets and outlets,

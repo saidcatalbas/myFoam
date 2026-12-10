@@ -1,0 +1,46 @@
+[
+ {
+  "k": "izleniyor",
+  "en": "monitoring"
+ },
+ {
+  "k": "Çalışıyor — {0} adım, en yüksek residual {1} = {2} ({3} dekad düştü).",
+  "en": "Running — {0} steps, highest residual {1} = {2} (dropped by {3} decades).",
+  "pattern": true
+ },
+ {
+  "k": "Çalışıyor — {0} adım, en yüksek residual {1} = {2}.",
+  "en": "Running — {0} steps, highest residual {1} = {2}.",
+  "pattern": true
+ },
+ {
+  "k": "Çalışıyor — {0} adım.",
+  "en": "Running — {0} steps.",
+  "pattern": true
+ },
+ {
+  "k": "{0} = {1} ↕ değişiyor",
+  "en": "{0} = {1} ↕ changing",
+  "pattern": true
+ },
+ {
+  "k": "{0} = {1} ✓ oturdu",
+  "en": "{0} = {1} ✓ settled",
+  "pattern": true
+ },
+ {
+  "k": "kalan ≈ {0}",
+  "en": "remaining ≈ {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} sa {1} dk",
+  "en": "{0} h {1} min",
+  "pattern": true
+ },
+ {
+  "k": "{0} dk {1} s",
+  "en": "{0} min {1} s",
+  "pattern": true
+ }
+]

@@ -1,0 +1,1602 @@
+[
+ {
+  "k": "Aynı ad birden çok fonksiyonda:",
+  "en": "Same name in more than one function:"
+ },
+ {
+  "k": "Bu ad için yapılandırılmış fonksiyon dosyası yok",
+  "en": "No configured function file for this name"
+ },
+ {
+  "k": "Bu vakada çalışan bir iş var; bitmesini bekleyin veya durdurun",
+  "en": "A job is running in this case; wait for it to finish or stop it"
+ },
+ {
+  "k": "Dosya çok büyük",
+  "en": "File too large"
+ },
+ {
+  "k": "Fonksiyon ayarlarında hata:",
+  "en": "Error in function settings:"
+ },
+ {
+  "k": "Fonksiyon seçilmedi",
+  "en": "No function selected"
+ },
+ {
+  "k": "Son işlem (",
+  "en": "Post-processing ("
+ },
+ {
+  "k": "Yalnızca postProcessing altındaki dosyalar okunabilir",
+  "en": "Only files under postProcessing can be read"
+ },
+ {
+  "k": "controlDict'te application yok; çözücü gerektiren fonksiyonlar çalıştırılamaz",
+  "en": "No application in controlDict; functions that need a solver cannot be run"
+ },
+ {
+  "k": "funcs bir liste olmalı",
+  "en": "funcs must be a list"
+ },
+ {
+  "k": "op: add veya remove",
+  "en": "op: add or remove"
+ },
+ {
+  "k": "parallel: auto, serial veya parallel",
+  "en": "parallel: auto, serial or parallel"
+ },
+ {
+  "k": "postProcess -list çalıştırılamadı:",
+  "en": "Could not run postProcess -list:"
+ },
+ {
+  "k": "Çalıştırılacak etkin fonksiyon yok",
+  "en": "No enabled function to run"
+ },
+ {
+  "k": "Çözücü bulunamadı:",
+  "en": "Solver not found:"
+ },
+ {
+  "k": "' geçersiz veya yinelenmiş",
+  "en": "' is invalid or duplicated"
+ },
+ {
+  "k": "' için yama seçin",
+  "en": "' select a patch"
+ },
+ {
+  "k": "': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli",
+  "en": "': name must start with a letter and contain only letters, digits and _"
+ },
+ {
+  "k": "': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli (en çok 48)",
+  "en": "': name must start with a letter and contain only letters, digits and _ (max 48)"
+ },
+ {
+  "k": "(processor* klasörlerinde)",
+  "en": "(in the processor* folders)"
+ },
+ {
+  "k": "-1 saf dönme, 0 basit kayma, 1 saf uzama.",
+  "en": "-1 pure rotation, 0 simple shear, 1 pure strain."
+ },
+ {
+  "k": "3B görünümden seçilebilir.",
+  "en": "Can be picked from the 3D view."
+ },
+ {
+  "k": ": Ad(argümanlar) biçiminde olmalı; tırnak, $, #, ;, { } kullanılamaz",
+  "en": ": must have the form Name(arguments); quotes, $, #, ;, { } are not allowed"
+ },
+ {
+  "k": ": bilinmeyen parametre tipi",
+  "en": ": unknown parameter type"
+ },
+ {
+  "k": ": bilinmeyen yüzey tipi",
+  "en": ": unknown surface type"
+ },
+ {
+  "k": ": boyut [kg m s K mol A cd] biçiminde 7 sayı olmalı",
+  "en": ": dimensions must be 7 numbers in the form [kg m s K mol A cd]"
+ },
+ {
+  "k": ": duvar yaması yok; yama seçin",
+  "en": ": no wall patch; select a patch"
+ },
+ {
+  "k": ": en az",
+  "en": ": at least"
+ },
+ {
+  "k": ": en az bir alan seçin",
+  "en": ": select at least one field"
+ },
+ {
+  "k": ": en az bir nokta gerekli",
+  "en": ": at least one point is required"
+ },
+ {
+  "k": ": en az bir yama seçin",
+  "en": ": select at least one patch"
+ },
+ {
+  "k": ": en az bir yüzey gerekli",
+  "en": ": at least one surface is required"
+ },
+ {
+  "k": ": en az bir çizgi gerekli",
+  "en": ": at least one line is required"
+ },
+ {
+  "k": ": en az birini seçin",
+  "en": ": select at least one of them"
+ },
+ {
+  "k": ": geçersiz ad '",
+  "en": ": invalid name '"
+ },
+ {
+  "k": ": geçersiz sayı '",
+  "en": ": invalid number '"
+ },
+ {
+  "k": ": geçersiz seçim",
+  "en": ": invalid selection"
+ },
+ {
+  "k": ": geçersiz seçim '",
+  "en": ": invalid selection '"
+ },
+ {
+  "k": ": ifade boş",
+  "en": ": expression is empty"
+ },
+ {
+  "k": ": ifadede tırnak, $, #, ;, { } kullanılamaz ve parantezler dengeli olmalı",
+  "en": ": quotes, $, #, ;, { } are not allowed in the expression and parentheses must be balanced"
+ },
+ {
+  "k": ": iki farklı yama seçin",
+  "en": ": select two different patches"
+ },
+ {
+  "k": ": işlenemeyen tür",
+  "en": ": unsupported type"
+ },
+ {
+  "k": ": parametreler geçersiz",
+  "en": ": parameters are invalid"
+ },
+ {
+  "k": ": parametreler çok büyük",
+  "en": ": parameters are too large"
+ },
+ {
+  "k": ": pozitif olmalı",
+  "en": ": must be positive"
+ },
+ {
+  "k": ": sayı gerekli",
+  "en": ": a number is required"
+ },
+ {
+  "k": ": tam sayı gerekli",
+  "en": ": an integer is required"
+ },
+ {
+  "k": ": vektör gerekli",
+  "en": ": a vector is required"
+ },
+ {
+  "k": ": yüzey adı '",
+  "en": ": surface name '"
+ },
+ {
+  "k": ": çizgi adı '",
+  "en": ": line name '"
+ },
+ {
+  "k": ": üç bileşen gerekli",
+  "en": ": three components are required"
+ },
+ {
+  "k": "<ad>",
+  "en": "<name>"
+ },
+ {
+  "k": "<alan>Mean, <alan>Prime2Mean",
+  "en": "<field>Mean, <field>Prime2Mean"
+ },
+ {
+  "k": "<alan>x, <alan>y, <alan>z",
+  "en": "<field>x, <field>y, <field>z"
+ },
+ {
+  "k": "<çizgi>_<alanlar>.xy / .csv",
+  "en": "<line>_<fields>.xy / .csv"
+ },
+ {
+  "k": "Ad(argümanlar) biçiminde; liste kurulu OpenFOAM'dan okunur.",
+  "en": "In the form Name(arguments); the list is read from the installed OpenFOAM."
+ },
+ {
+  "k": "Akı (phi) veya vektör alanın diverjansı; süreklilik denetimi için div(phi).",
+  "en": "Divergence of a flux (phi) or a vector field; div(phi) for a continuity check."
+ },
+ {
+  "k": "Akı alanı",
+  "en": "Flux field"
+ },
+ {
+  "k": "Akım fonksiyonu ψ (2B)",
+  "en": "Stream function ψ (2D)"
+ },
+ {
+  "k": "Akım çizgileri, eş-değer yüzeyleri ve kesit düzlemleri; VTK olarak yazılır, 3B görünümde açılır.",
+  "en": "Streamlines, iso-surfaces and cutting planes; written as VTK and opened in the 3D view."
+ },
+ {
+  "k": "Alan integrali",
+  "en": "Area integral"
+ },
+ {
+  "k": "Alan istatistikleri (ortalama, varyans)",
+  "en": "Field statistics (mean, variance)"
+ },
+ {
+  "k": "Alan-ağırlıklı",
+  "en": "Area-weighted"
+ },
+ {
+  "k": "Alan-ağırlıklı ortalama",
+  "en": "Area-weighted average"
+ },
+ {
+  "k": "Alanlar (en az 2)",
+  "en": "Fields (at least 2)"
+ },
+ {
+  "k": "Alanların minimum ve maksimum değeri ve konumu.",
+  "en": "Minimum and maximum value of the fields and their location."
+ },
+ {
+  "k": "Aritmetik",
+  "en": "Arithmetic"
+ },
+ {
+  "k": "Aritmetik ortalama",
+  "en": "Arithmetic mean"
+ },
+ {
+  "k": "Aynı tipteki alanları toplar.",
+  "en": "Sums fields of the same type."
+ },
+ {
+  "k": "Ağırlık",
+  "en": "Weight"
+ },
+ {
+  "k": "Basınç alanı",
+  "en": "Pressure field"
+ },
+ {
+  "k": "Basınç düşümü (iki yama arası)",
+  "en": "Pressure drop (between two patches)"
+ },
+ {
+  "k": "Basınç: statik/toplam, Cp/Cp0",
+  "en": "Pressure: static/total, Cp/Cp0"
+ },
+ {
+  "k": "Bileşen bileşen",
+  "en": "Component-wise"
+ },
+ {
+  "k": "Bileşen bileşen (skalerde işaretli değer)",
+  "en": "Component-wise (signed value for scalars)"
+ },
+ {
+  "k": "Bileşenler (x, y, z)",
+  "en": "Components (x, y, z)"
+ },
+ {
+  "k": "Bir alanın büyüklüğü, ör. hız büyüklüğü mag(U).",
+  "en": "Magnitude of a field, e.g. velocity magnitude mag(U)."
+ },
+ {
+  "k": "Bir skaler alanın hücre değerlerinin dağılımı (eşit genişlikli kutular).",
+  "en": "Distribution of the cell values of a scalar field (equal-width bins)."
+ },
+ {
+  "k": "Bir skaler alanın sabit değer yüzeyi (ör. Q = 100, p = 0).",
+  "en": "Constant-value surface of a scalar field (e.g. Q = 100, p = 0)."
+ },
+ {
+  "k": "Bir veya daha çok çizgi boyunca değerler.",
+  "en": "Values along one or more lines."
+ },
+ {
+  "k": "Boş = alanın maksimumu.",
+  "en": "Empty = field maximum."
+ },
+ {
+  "k": "Boş = alanın minimumu.",
+  "en": "Empty = field minimum."
+ },
+ {
+  "k": "Boş = boyutsuz. Ör. [0 2 -2 0 0 0 0] (kinematik basınç).",
+  "en": "Empty = dimensionless. E.g. [0 2 -2 0 0 0 0] (kinematic pressure)."
+ },
+ {
+  "k": "Boş = tüm hacim.",
+  "en": "Empty = whole volume."
+ },
+ {
+  "k": "Boş bırakılırsa tüm duvar yamaları.",
+  "en": "All wall patches if left empty."
+ },
+ {
+  "k": "Büyüklük |a|",
+  "en": "Magnitude |a|"
+ },
+ {
+  "k": "Büyüklükler",
+  "en": "Quantities"
+ },
+ {
+  "k": "Cm (sapma)",
+  "en": "Cm (yaw)"
+ },
+ {
+  "k": "Cm (yunuslama)",
+  "en": "Cm (pitch)"
+ },
+ {
+  "k": "Cs (yan kuvvet)",
+  "en": "Cs (side force)"
+ },
+ {
+  "k": "Debi için phi; ortalama için p, U, T …",
+  "en": "phi for flow rate; p, U, T … for averages"
+ },
+ {
+  "k": "Debi, yüzey/hacim ortalamaları, basınç düşümü, min/maks, histogram, zaman ortalaması.",
+  "en": "Flow rate, surface/volume averages, pressure drop, min/max, histogram, time average."
+ },
+ {
+  "k": "Debi-ağırlıklı (phi)",
+  "en": "Flow-rate-weighted (phi)"
+ },
+ {
+  "k": "Debi-ağırlıklı alan ortalaması (phi)",
+  "en": "Flow-rate-weighted field average (phi)"
+ },
+ {
+  "k": "Değişim katsayısı",
+  "en": "Coefficient of variation"
+ },
+ {
+  "k": "Diverjans ∇·a",
+  "en": "Divergence ∇·a"
+ },
+ {
+  "k": "Duvar kayma gerilmesi vektörü (sıkıştırılamazda kinematik, m²/s²).",
+  "en": "Wall shear stress vector (kinematic for incompressible, m²/s²)."
+ },
+ {
+  "k": "Duvar kayma gerilmesi τw",
+  "en": "Wall shear stress τw"
+ },
+ {
+  "k": "Duvar ve ısı büyüklükleri",
+  "en": "Wall and heat quantities"
+ },
+ {
+  "k": "Duvar ısı akısı q",
+  "en": "Wall heat flux q"
+ },
+ {
+  "k": "Duvardaki ilk hücrenin boyutsuz uzaklığı; duvar fonksiyonu için 30–300, düşük-Re için ≈1.",
+  "en": "Dimensionless distance of the first cell at the wall; 30–300 for wall functions, ≈1 for low-Re."
+ },
+ {
+  "k": "Duvarlardaki ısı akısı [W/m²]; termofiziksel model gerekir.",
+  "en": "Heat flux at the walls [W/m²]; requires a thermophysical model."
+ },
+ {
+  "k": "Düzgün (nPoints nokta)",
+  "en": "Uniform (nPoints points)"
+ },
+ {
+  "k": "Düzgünlük indeksi",
+  "en": "Uniformity index"
+ },
+ {
+  "k": "Düzlem kesiti üzerinde alanlar (VTK).",
+  "en": "Fields on a plane section (VTK)."
+ },
+ {
+  "k": "Enstrofi ½|ω|²",
+  "en": "Enstrophy ½|ω|²"
+ },
+ {
+  "k": "Geçerli bir zaman seçin",
+  "en": "Select a valid time"
+ },
+ {
+  "k": "Girdap yapılarını gösterir: Q > 0 dönmenin şekil değiştirmeye baskın olduğu bölgeler.",
+  "en": "Shows vortex structures: Q > 0 marks regions where rotation dominates strain."
+ },
+ {
+  "k": "Girdap çekirdekleri λ2 < 0 bölgeleridir (Jeong–Hussain).",
+  "en": "Vortex cores are the regions where λ2 < 0 (Jeong–Hussain)."
+ },
+ {
+  "k": "Girdaplılık büyüklüğünün karesinin yarısı.",
+  "en": "Half the square of the vorticity magnitude."
+ },
+ {
+  "k": "Girdaplılık ω = ∇×U",
+  "en": "Vorticity ω = ∇×U"
+ },
+ {
+  "k": "Gradyan ∇a",
+  "en": "Gradient ∇a"
+ },
+ {
+  "k": "Görselleştirme (3B)",
+  "en": "Visualization (3D)"
+ },
+ {
+  "k": "Hacim değeri (ortalama, integral)",
+  "en": "Volume value (average, integral)"
+ },
+ {
+  "k": "Hacim integrali",
+  "en": "Volume integral"
+ },
+ {
+  "k": "Hacim-ağırlıklı",
+  "en": "Volume-weighted"
+ },
+ {
+  "k": "Hacim-ağırlıklı ortalama",
+  "en": "Volume-weighted average"
+ },
+ {
+  "k": "Her yama için ayrı: phi + toplam = debi; alan-ağırlıklı ortalama; min/maks.",
+  "en": "Per patch: phi + sum = flow rate; area-weighted average; min/max."
+ },
+ {
+  "k": "Her zaman eşit (postProcess için önerilir)",
+  "en": "Equal at every time (recommended for postProcess)"
+ },
+ {
+  "k": "Herhangi bir OpenFOAM fonksiyonu",
+  "en": "Any OpenFOAM function"
+ },
+ {
+  "k": "Hesap",
+  "en": "Calculation"
+ },
+ {
+  "k": "Hücre Courant sayısı Co = |U|Δt/Δx (yüz akısından).",
+  "en": "Cell Courant number Co = |U|Δt/Δx (from the face flux)."
+ },
+ {
+  "k": "Hücre başına adım",
+  "en": "Steps per cell"
+ },
+ {
+  "k": "Hücre bölgesi",
+  "en": "Cell zone"
+ },
+ {
+  "k": "Hücre hacimleri",
+  "en": "Cell volumes"
+ },
+ {
+  "k": "Hücre hacimlerini alan olarak yazar (V).",
+  "en": "Writes the cell volumes as a field (V)."
+ },
+ {
+  "k": "Hücre merkezleri",
+  "en": "Cell centres"
+ },
+ {
+  "k": "Hücre merkezlerini alan olarak yazar (C, Cx, Cy, Cz).",
+  "en": "Writes the cell centres as fields (C, Cx, Cy, Cz)."
+ },
+ {
+  "k": "Hücre yüz orta noktaları",
+  "en": "Cell face midpoints"
+ },
+ {
+  "k": "Hız alanının rotasyoneli.",
+  "en": "Curl of the velocity field."
+ },
+ {
+  "k": "Hız ve basınçtan yeni hacim alanları üretir; zaman klasörlerine yazılır ve Sonuçlar panelinde görünür.",
+  "en": "Derives new volume fields from velocity and pressure; written to the time folders and shown in the Results panel."
+ },
+ {
+  "k": "Isı taşınım katsayısı h",
+  "en": "Heat transfer coefficient h"
+ },
+ {
+  "k": "Işınım akısı alanı",
+  "en": "Radiation flux field"
+ },
+ {
+  "k": "Işınım yoksa olduğu gibi bırakın.",
+  "en": "Leave as is if there is no radiation."
+ },
+ {
+  "k": "Katsayılar",
+  "en": "Coefficients"
+ },
+ {
+  "k": "Kendi formülünüzle yeni alan: ör. p + 0.5*magSqr(U), mag(U)/10, pos().x().",
+  "en": "New field from your own formula: e.g. p + 0.5*magSqr(U), mag(U)/10, pos().x()."
+ },
+ {
+  "k": "Kesit düzlemleri, eş-değer yüzeyleri ve yamalar üzerinde alanlar (VTK).",
+  "en": "Fields on cutting planes, iso-surfaces and patches (VTK)."
+ },
+ {
+  "k": "Kip",
+  "en": "Mode"
+ },
+ {
+  "k": "Kurulu OpenFOAM'daki yapılandırılmış fonksiyonlardan biri, ör. flowRatePatch(name=outlet).",
+  "en": "One of the configured functions of the installed OpenFOAM, e.g. flowRatePatch(name=outlet)."
+ },
+ {
+  "k": "Kutu sayısı",
+  "en": "Number of bins"
+ },
+ {
+  "k": "Kuvvet katsayıları Cd, Cl, Cm",
+  "en": "Force coefficients Cd, Cl, Cm"
+ },
+ {
+  "k": "Kuvvet ve moment",
+  "en": "Force and moment"
+ },
+ {
+  "k": "Maksimum",
+  "en": "Maximum"
+ },
+ {
+  "k": "Min / maks (konumlu)",
+  "en": "Min / max (with location)"
+ },
+ {
+  "k": "Min, maks, ortalama ve varyans; hacim-ağırlıklı ortalama seçilebilir.",
+  "en": "Min, max, mean and variance; a volume-weighted average can be selected."
+ },
+ {
+  "k": "Moment katsayıları için (ör. veter).",
+  "en": "For moment coefficients (e.g. chord)."
+ },
+ {
+  "k": "Noktalarda (prob), çizgiler boyunca (grafik) veya yüzeylerde (VTK) değer okuma.",
+  "en": "Read values at points (probes), along lines (plots) or on surfaces (VTK)."
+ },
+ {
+  "k": "Noktalardaki değerler (en yakın hücre); zaman serisi tablosu.",
+  "en": "Values at points (nearest cell); time-series table."
+ },
+ {
+  "k": "Normal integral (vektör)",
+  "en": "Normal integral (vector)"
+ },
+ {
+  "k": "Okunacak alanlar",
+  "en": "Fields to read"
+ },
+ {
+  "k": "OpenFOAM ifade dili: alan adları, + - * /, mag(), magSqr(), sqrt(), pos(), vol(), karşılaştırma ve ?: … Tırnak, $, # ve ; kullanılamaz.",
+  "en": "OpenFOAM expression language: field names, + - * /, mag(), magSqr(), sqrt(), pos(), vol(), comparisons and ?: … Quotes, $, # and ; are not allowed."
+ },
+ {
+  "k": "Orta nokta + yüzler",
+  "en": "Midpoint + faces"
+ },
+ {
+  "k": "Ortalama tipi",
+  "en": "Average type"
+ },
+ {
+  "k": "Peclet sayısı",
+  "en": "Peclet number"
+ },
+ {
+  "k": "Referans alan Aref",
+  "en": "Reference area Aref"
+ },
+ {
+  "k": "Referans basınç",
+  "en": "Reference pressure"
+ },
+ {
+  "k": "Referans basınç pRef",
+  "en": "Reference pressure pRef"
+ },
+ {
+  "k": "Referans uzunluk lRef",
+  "en": "Reference length lRef"
+ },
+ {
+  "k": "Reynolds gerilme tensörü R",
+  "en": "Reynolds stress tensor R"
+ },
+ {
+  "k": "Reynolds gerilmesi R",
+  "en": "Reynolds stress R"
+ },
+ {
+  "k": "Sabit referans sıcaklık Tref",
+  "en": "Constant reference temperature Tref"
+ },
+ {
+  "k": "Serbest -func",
+  "en": "Free -func"
+ },
+ {
+  "k": "Serbest akış basıncı p∞",
+  "en": "Freestream pressure p∞"
+ },
+ {
+  "k": "Serbest akış hızı U∞",
+  "en": "Freestream velocity U∞"
+ },
+ {
+  "k": "Seçilen her yama için ayrı bir tablo yazılır.",
+  "en": "A separate table is written for each selected patch."
+ },
+ {
+  "k": "Seçilen zamanlarda veri yok",
+  "en": "No data at the selected times"
+ },
+ {
+  "k": "Seçili duvarlardaki basınç ve viskoz kuvvetler, katsayılar (Cd, Cl, Cm).",
+  "en": "Pressure and viscous forces on the selected walls, coefficients (Cd, Cl, Cm)."
+ },
+ {
+  "k": "Seçili yamalardaki basınç + viskoz kuvvet ve moment [N, N·m].",
+  "en": "Pressure + viscous force and moment on the selected patches [N, N·m]."
+ },
+ {
+  "k": "Seçili zamanlar boyunca ortalama (ve RMS) alanlar: UMean, UPrime2Mean … Zaman aralığı seçin.",
+  "en": "Averaged (and RMS) fields over the selected times: UMean, UPrime2Mean … Select a time range."
+ },
+ {
+  "k": "Seçili zamanlarda bulunmayan alanlar okunmayacak",
+  "en": "Fields missing at the selected times will not be read"
+ },
+ {
+  "k": "Skaler alanın gradyanı (vektör) veya vektör alanın gradyanı (tensör).",
+  "en": "Gradient of a scalar field (vector) or of a vector field (tensor)."
+ },
+ {
+  "k": "Statik basınç",
+  "en": "Static pressure"
+ },
+ {
+  "k": "Statik veya toplam basınç ve basınç katsayıları; kinematik basınç rhoInf ile ölçeklenir.",
+  "en": "Static or total pressure and pressure coefficients; kinematic pressure is scaled with rhoInf."
+ },
+ {
+  "k": "Sürükleme için ön kesit alanı, kanat için kanat alanı.",
+  "en": "Frontal area for drag, wing area for a wing."
+ },
+ {
+  "k": "Sürükleme yönüne dik olmalı.",
+  "en": "Must be perpendicular to the drag direction."
+ },
+ {
+  "k": "Sürükleme/kaldırma/moment katsayıları; referans hız, alan ve uzunluk gerekir.",
+  "en": "Drag/lift/moment coefficients; reference velocity, area and length are required."
+ },
+ {
+  "k": "Sıcaklık alanı",
+  "en": "Temperature field"
+ },
+ {
+  "k": "Sıkıştırılamaz çözücülerde basınç kinematiktir (p/ρ): rhoInf ile gerçek yoğunluk verilir.",
+  "en": "In incompressible solvers pressure is kinematic (p/ρ): give the real density with rhoInf."
+ },
+ {
+  "k": "Taşınan alanlar",
+  "en": "Transported fields"
+ },
+ {
+  "k": "Tohum",
+  "en": "Seed"
+ },
+ {
+  "k": "Tohum noktaları",
+  "en": "Seed points"
+ },
+ {
+  "k": "Tohum çizgisi veya noktalarından başlayan akım çizgileri (VTK).",
+  "en": "Streamlines starting from a seed line or points (VTK)."
+ },
+ {
+  "k": "Toplam (phi ile debi)",
+  "en": "Sum (flow rate with phi)"
+ },
+ {
+  "k": "Toplam basınç katsayısı Cp0",
+  "en": "Total pressure coefficient Cp0"
+ },
+ {
+  "k": "Toplam basınç p0 = p + ½ρ|U|²",
+  "en": "Total pressure p0 = p + ½ρ|U|²"
+ },
+ {
+  "k": "Toplam/statik basınca eklenir.",
+  "en": "Added to the total/static pressure."
+ },
+ {
+  "k": "Tüm alan veya bir hücre bölgesi üzerinde hacim ortalaması / integrali.",
+  "en": "Volume average / integral over the whole domain or a cell zone."
+ },
+ {
+  "k": "Türbülans modelinden Reynolds gerilmesi (simetrik tensör).",
+  "en": "Reynolds stress from the turbulence model (symmetric tensor)."
+ },
+ {
+  "k": "Türbülans modelinin büyüklüklerini alan olarak yazar (k, ε, ω, νt, νeff, R, I, L …).",
+  "en": "Writes the turbulence model quantities as fields (k, ε, ω, νt, νeff, R, I, L …)."
+ },
+ {
+  "k": "Türbülans/ısıl modele ihtiyaç duyar: çözücü '-postProcess' kipinde çalıştırılır.",
+  "en": "Needs a turbulence/thermal model: the solver is run in '-postProcess' mode."
+ },
+ {
+  "k": "Türetilmiş alanlar",
+  "en": "Derived fields"
+ },
+ {
+  "k": "Uzunluk ölçeği L",
+  "en": "Length scale L"
+ },
+ {
+  "k": "Vaka ayrıştırılmamış (processor* yok); paralel çalıştırılamaz",
+  "en": "Case is not decomposed (no processor*); cannot run in parallel"
+ },
+ {
+  "k": "Vektör için önce Büyüklük, ör. mag(U).",
+  "en": "For a vector, use Magnitude first, e.g. mag(U)."
+ },
+ {
+  "k": "Vektör/tensör alanını bileşenlerine ayırır (Ux, Uy, Uz).",
+  "en": "Splits a vector/tensor field into its components (Ux, Uy, Uz)."
+ },
+ {
+  "k": "Yalnızca sıkıştırılabilir (termofiziksel modelli) çözücüler.",
+  "en": "Compressible (thermophysical model) solvers only."
+ },
+ {
+  "k": "Yama 1 (giriş)",
+  "en": "Patch 1 (inlet)"
+ },
+ {
+  "k": "Yama 1 ortalaması − yama 2 ortalaması (multiFieldValue, subtract).",
+  "en": "Patch 1 average − patch 2 average (multiFieldValue, subtract)."
+ },
+ {
+  "k": "Yama 2 (çıkış)",
+  "en": "Patch 2 (outlet)"
+ },
+ {
+  "k": "Yama değeri (debi, ortalama, min/maks)",
+  "en": "Patch value (flow rate, average, min/max)"
+ },
+ {
+  "k": "Yeni alan adı",
+  "en": "New field name"
+ },
+ {
+  "k": "Yerel (komşu hücre) sıcaklığı",
+  "en": "Local (neighbour cell) temperature"
+ },
+ {
+  "k": "Yoğunluk",
+  "en": "Density"
+ },
+ {
+  "k": "Yüz Peclet sayısı (taşınım/yayınım); viskoziteyi modelden okur.",
+  "en": "Face Peclet number (convection/diffusion); reads the viscosity from the model."
+ },
+ {
+  "k": "Yüz kesişimleri",
+  "en": "Face intersections"
+ },
+ {
+  "k": "Yüzeyde gösterilecek alanlar",
+  "en": "Fields to show on the surface"
+ },
+ {
+  "k": "Yüzeyler",
+  "en": "Surfaces"
+ },
+ {
+  "k": "Yüzeyler (kesit, eş-yüzey, yama)",
+  "en": "Surfaces (cut, iso-surface, patch)"
+ },
+ {
+  "k": "Zaman adımıyla",
+  "en": "By time step"
+ },
+ {
+  "k": "Zaman aralığı a:b biçiminde olmalı (ör. 100:500, :200, 300:)",
+  "en": "Time range must have the form a:b (e.g. 100:500, :200, 300:)"
+ },
+ {
+  "k": "Zaman listesi sayılardan oluşmalı (ör. 100, 200, 300)",
+  "en": "Time list must consist of numbers (e.g. 100, 200, 300)"
+ },
+ {
+  "k": "Zaman listesinde geçersiz değer:",
+  "en": "Invalid value in the time list:"
+ },
+ {
+  "k": "alan gerekli",
+  "en": "field is required"
+ },
+ {
+  "k": "bilinmeyen fonksiyon türü:",
+  "en": "unknown function type:"
+ },
+ {
+  "k": "bilinmeyen zaman seçimi:",
+  "en": "unknown time selection:"
+ },
+ {
+  "k": "devRhoReff (sıkıştırılabilir)",
+  "en": "devRhoReff (compressible)"
+ },
+ {
+  "k": "div(<alan>)",
+  "en": "div(<field>)"
+ },
+ {
+  "k": "fonksiyon kimliği geçersiz veya yinelenmiş",
+  "en": "function ID is invalid or duplicated"
+ },
+ {
+  "k": "fonksiyon tanımı geçersiz",
+  "en": "function definition is invalid"
+ },
+ {
+  "k": "fonksiyona bağlı",
+  "en": "depends on the function"
+ },
+ {
+  "k": "grad(<alan>)",
+  "en": "grad(<field>)"
+ },
+ {
+  "k": "h = q / (Tw − Tref) seçili yamalarda; termofiziksel model gerekir.",
+  "en": "h = q / (Tw − Tref) on the selected patches; requires a thermophysical model."
+ },
+ {
+  "k": "mag(<alan>)",
+  "en": "mag(<field>)"
+ },
+ {
+  "k": "p, p_rgh veya total(p) (önce Basınç fonksiyonu).",
+  "en": "p, p_rgh or total(p) (Pressure function first)."
+ },
+ {
+  "k": "phi: yüz akısı (yüzey alanı), U: hacim alanı.",
+  "en": "phi: face flux (surface field), U: volume field."
+ },
+ {
+  "k": "postProcess (alanları diskten okur)",
+  "en": "postProcess (reads the fields from disk)"
+ },
+ {
+  "k": "postProcess -func ile kurulu OpenFOAM'un yapılandırılmış fonksiyonlarından birini çalıştırır.",
+  "en": "Runs one of the configured functions of the installed OpenFOAM with postProcess -func."
+ },
+ {
+  "k": "postProcessing/<ad>/<t>/<yüzey>.vtp",
+  "en": "postProcessing/<name>/<t>/<surface>.vtp"
+ },
+ {
+  "k": "reconstructPar (yeni alanları birleştir)",
+  "en": "reconstructPar (reconstruct the new fields)"
+ },
+ {
+  "k": "rho (alan)",
+  "en": "rho (field)"
+ },
+ {
+  "k": "rhoInf (sıkıştırılamaz: sabit ρ∞)",
+  "en": "rhoInf (incompressible: constant ρ∞)"
+ },
+ {
+  "k": "surfaceFieldValue.dat (yama başına)",
+  "en": "surfaceFieldValue.dat (per patch)"
+ },
+ {
+  "k": "wallHeatFlux (+ tablo)",
+  "en": "wallHeatFlux (+ table)"
+ },
+ {
+  "k": "wallShearStress (+ tablo)",
+  "en": "wallShearStress (+ table)"
+ },
+ {
+  "k": "yPlus (+ yPlus.dat tablo)",
+  "en": "yPlus (+ yPlus.dat table)"
+ },
+ {
+  "k": "|toplam|",
+  "en": "|total|"
+ },
+ {
+  "k": "Çizgi (eşit aralıklı)",
+  "en": "Line (evenly spaced)"
+ },
+ {
+  "k": "Çizgi başlangıcı",
+  "en": "Line start"
+ },
+ {
+  "k": "Çizgi bitişi",
+  "en": "Line end"
+ },
+ {
+  "k": "Çizgi grafikleri (sets)",
+  "en": "Line plots (sets)"
+ },
+ {
+  "k": "Çizgiler",
+  "en": "Lines"
+ },
+ {
+  "k": "Çözücü -postProcess (türbülans/termo modeli gerekir)",
+  "en": "Solver -postProcess (turbulence/thermal model required)"
+ },
+ {
+  "k": "Çözücü bilinmiyor (controlDict application); çözücü gerektiren fonksiyonlar çalıştırılamaz",
+  "en": "Solver unknown (controlDict application); functions that need a solver cannot be run"
+ },
+ {
+  "k": "Çıkarma a − b",
+  "en": "Subtraction a − b"
+ },
+ {
+  "k": "Ömür (adım)",
+  "en": "Lifetime (steps)"
+ },
+ {
+  "k": "Örnekleme",
+  "en": "Sampling"
+ },
+ {
+  "k": "Örneklenecek / yazılacak alanlar.",
+  "en": "Fields to sample / write."
+ },
+ {
+  "k": "İfade ile alan (exprField)",
+  "en": "Field from expression (exprField)"
+ },
+ {
+  "k": "İfadede geçen alanlar (postProcess kipinde önceden okunur).",
+  "en": "Fields used in the expression (read beforehand in postProcess mode)."
+ },
+ {
+  "k": "İki boyutlu akışlarda akım fonksiyonu (nokta alanı).",
+  "en": "Stream function for two-dimensional flows (point field)."
+ },
+ {
+  "k": "İki yönlü",
+  "en": "Bidirectional"
+ },
+ {
+  "k": "İlk alandan diğerlerini çıkarır (aynı tip).",
+  "en": "Subtracts the others from the first field (same type)."
+ },
+ {
+  "k": "İntegraller ve istatistikler",
+  "en": "Integrals and statistics"
+ },
+ {
+  "k": "İstatistikler",
+  "en": "Statistics"
+ },
+ {
+  "k": "İzantropik basınç (sıkıştırılabilir)",
+  "en": "Isentropic pressure (compressible)"
+ },
+ {
+  "k": "αeff (sıkıştırılabilir)",
+  "en": "αeff (compressible)"
+ },
+ {
+  "k": "αt (sıkıştırılabilir)",
+  "en": "αt (compressible)"
+ },
+ {
+  "k": "λ2 kriteri",
+  "en": "λ2 criterion"
+ },
+ {
+  "k": "μeff (sıkıştırılabilir)",
+  "en": "μeff (compressible)"
+ },
+ {
+  "k": "μt (sıkıştırılabilir)",
+  "en": "μt (compressible)"
+ },
+ {
+  "k": "Aynı taslak loft'ta iki kez kullanılamaz",
+  "en": "The same sketch cannot be used twice in a loft"
+ },
+ {
+  "k": "Başvurulan taslak bulunamadı (silinmiş olabilir)",
+  "en": "Referenced sketch not found (it may have been deleted)"
+ },
+ {
+  "k": "Döndürme ekseni bulunamadı (taslakta bir çizgi seçin)",
+  "en": "Revolve axis not found (select a line in the sketch)"
+ },
+ {
+  "k": "Eksen çizgisinin uzunluğu sıfır",
+  "en": "Axis line has zero length"
+ },
+ {
+  "k": "Eğim açısı bu profil için çok büyük (kenar kayboluyor)",
+  "en": "Draft angle is too large for this profile (edge vanishes)"
+ },
+ {
+  "k": "Eğim açısı bu profil için çok büyük (kesit kayboluyor)",
+  "en": "Draft angle is too large for this profile (section vanishes)"
+ },
+ {
+  "k": "Eğim açısı bu profil için çok büyük (kesit kendini kesiyor)",
+  "en": "Draft angle is too large for this profile (section self-intersects)"
+ },
+ {
+  "k": "Eğim açısı ±89°'den küçük olmalı",
+  "en": "Draft angle must be less than ±89°"
+ },
+ {
+  "k": "Eğim açısı: profilde çok sivri bir köşe var",
+  "en": "Draft angle: the profile has a very sharp corner"
+ },
+ {
+  "k": "Loft için en az iki kesit taslağı seçin",
+  "en": "Select at least two section sketches for the loft"
+ },
+ {
+  "k": "Loft kesitleri aynı yerde",
+  "en": "Loft sections are at the same location"
+ },
+ {
+  "k": "Profil döndürme ekseni üzerinde",
+  "en": "Profile lies on the revolve axis"
+ },
+ {
+  "k": "Profil döndürme ekseninin iki yanına taşıyor",
+  "en": "Profile crosses to both sides of the revolve axis"
+ },
+ {
+  "k": "Profil düzlemi yolun başlangıcına dik değil: profil, yola dik düzleme izdüşürüldü",
+  "en": "Profile plane is not perpendicular to the path start: the profile was projected onto the plane perpendicular to the path"
+ },
+ {
+  "k": "Profil ve yol farklı taslaklar olmalı",
+  "en": "Profile and path must be different sketches"
+ },
+ {
+  "k": "Seçili bölge taslakta yok",
+  "en": "Selected region is not in the sketch"
+ },
+ {
+  "k": "Süpürme için profil ve yol taslağı seçin",
+  "en": "Select a profile and a path sketch for the sweep"
+ },
+ {
+  "k": "Taslak seçilmedi: Özellikler bölümünden bir taslak seçin",
+  "en": "No sketch selected: select a sketch in the Properties section"
+ },
+ {
+  "k": "Yol kendi üzerine geri dönüyor (180° köşe)",
+  "en": "Path doubles back on itself (180° corner)"
+ },
+ {
+  "k": "Yol çok kısa",
+  "en": "Path is too short"
+ },
+ {
+  "k": "Çekme aralığı boş (iki mesafenin toplamı pozitif olmalı)",
+  "en": "Extrude range is empty (the sum of the two distances must be positive)"
+ },
+ {
+  "k": "Çekme mesafesi sıfır olamaz",
+  "en": "Extrude distance cannot be zero"
+ },
+ {
+  "k": "Özelliğin hacmi sıfır",
+  "en": "Feature volume is zero"
+ },
+ {
+  "k": "Delik dış sınıra bağlanamadı (profil kendini kesiyor olabilir)",
+  "en": "Hole could not be connected to the outer boundary (the profile may self-intersect)"
+ },
+ {
+  "k": "Kapak üçgenlenemedi (profil kendini kesiyor olabilir)",
+  "en": "Cap could not be triangulated (the profile may self-intersect)"
+ },
+ {
+  "k": "Döndürme (nokta listesi)",
+  "en": "Revolve (point list)"
+ },
+ {
+  "k": "Döndürme (taslaktan)",
+  "en": "Revolve (from sketch)"
+ },
+ {
+  "k": "Loft (kesitler arası geçiş)",
+  "en": "Loft (transition between sections)"
+ },
+ {
+  "k": "Süpürme",
+  "en": "Sweep"
+ },
+ {
+  "k": "Taslak",
+  "en": "Sketch"
+ },
+ {
+  "k": "Yalnızca nokta listeli profil çekme / döndürme dönüştürülebilir",
+  "en": "Only extrude / revolve profiles with a point list can be converted"
+ },
+ {
+  "k": "Çekme (taslaktan)",
+  "en": "Extrude (from sketch)"
+ },
+ {
+  "k": "Ayna ekseni bir çizgi olmalı",
+  "en": "Mirror axis must be a line"
+ },
+ {
+  "k": "Ayna çizgisinin uzunluğu sıfır",
+  "en": "Mirror line has zero length"
+ },
+ {
+  "k": "Bu köşeye bu yarıçapta yuvarlama sığmıyor",
+  "en": "A fillet of this radius does not fit this corner"
+ },
+ {
+  "k": "Eğri (spline) kırpılamaz; silebilir ya da noktalarını düzenleyebilirsiniz",
+  "en": "A spline cannot be trimmed; you can delete it or edit its points"
+ },
+ {
+  "k": "Köşe bulunamadı",
+  "en": "Corner not found"
+ },
+ {
+  "k": "Ofset bir yayın yarıçapını sıfırlıyor: mesafeyi küçültün",
+  "en": "Offset reduces an arc radius to zero: reduce the distance"
+ },
+ {
+  "k": "Ofset dairenin yarıçapını sıfırlıyor",
+  "en": "Offset reduces the circle radius to zero"
+ },
+ {
+  "k": "Ofset mesafesi bu döngü için çok büyük",
+  "en": "Offset distance is too large for this loop"
+ },
+ {
+  "k": "Ofset mesafesi sıfır olamaz",
+  "en": "Offset distance cannot be zero"
+ },
+ {
+  "k": "Pah mesafesi kenarlardan uzun",
+  "en": "Chamfer distance is longer than the edges"
+ },
+ {
+  "k": "Pah mesafesi pozitif olmalı",
+  "en": "Chamfer distance must be positive"
+ },
+ {
+  "k": "Seçilen varlık kapalı bir döngüye ait değil (yardımcı olmayan, kapalı bir profil seçin)",
+  "en": "Selected entity does not belong to a closed loop (select a closed, non-construction profile)"
+ },
+ {
+  "k": "Tek yaydan oluşan döngü ofsetlenemez",
+  "en": "A loop made of a single arc cannot be offset"
+ },
+ {
+  "k": "Yarıçap pozitif olmalı",
+  "en": "Radius must be positive"
+ },
+ {
+  "k": "Yol taslağı boş",
+  "en": "Path sketch is empty"
+ },
+ {
+  "k": "Yol taslağında birbirine bağlı olmayan parçalar var",
+  "en": "Path sketch has disconnected parts"
+ },
+ {
+  "k": "Yol taslağında dallanma var: yol tek bir zincir olmalı",
+  "en": "Path sketch has a branch: the path must be a single chain"
+ },
+ {
+  "k": "Yol taslağında tek bir zincir olmalı",
+  "en": "Path sketch must contain a single chain"
+ },
+ {
+  "k": "Yol taslağında tek bir zincir olmalı (kapalı daire/eğri başka varlıkla birlikte kullanılamaz)",
+  "en": "Path sketch must contain a single chain (a closed circle/curve cannot be combined with other entities)"
+ },
+ {
+  "k": "yüz düzlemi",
+  "en": "face plane"
+ },
+ {
+  "k": "\"(x y) (x y) …\" biçiminde nokta listesi (eski profil biçimi). Ardışık noktalar çizgiyle birleştirilir.",
+  "en": "Point list in the form \"(x y) (x y) …\" (legacy profile format). Consecutive points are joined by lines."
+ },
+ {
+  "k": "\"(x y) (x y) …\" nokta listesinden çoklu çizgi ekle",
+  "en": "Add a polyline from a \"(x y) (x y) …\" point list"
+ },
+ {
+  "k": "ASCII DXF dosyasından LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE, SPLINE",
+  "en": "LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE, SPLINE from an ASCII DXF file"
+ },
+ {
+  "k": "Araç",
+  "en": "Tool"
+ },
+ {
+  "k": "Asılları koru",
+  "en": "Keep originals"
+ },
+ {
+  "k": "Ayna (M)",
+  "en": "Mirror (M)"
+ },
+ {
+  "k": "Ayna: aynalanacak varlıkları seçin, sonra ayna ekseni olacak çizgiye tıklayın (Shift+tık: seçime ekle/çıkar)",
+  "en": "Mirror: select the entities to mirror, then click the line to use as the mirror axis (Shift+click: add/remove from selection)"
+ },
+ {
+  "k": "Açık uç var: profil kapanmıyor (kırmızı halkalar). Uçları birleştirin ya da açık çizgileri yardımcı yapın.",
+  "en": "Open end: the profile does not close (red rings). Join the ends or make the open lines construction."
+ },
+ {
+  "k": "Açıkken asıllar yerinde kalır, kopyalar eklenir",
+  "en": "When on, originals stay in place and copies are added"
+ },
+ {
+  "k": "Başlangıç (x y)",
+  "en": "Start (x y)"
+ },
+ {
+  "k": "Başlangıç açısı",
+  "en": "Start angle"
+ },
+ {
+  "k": "Başlangıç sabit kalır",
+  "en": "Start stays fixed"
+ },
+ {
+  "k": "Bir sonraki noktayı yazın ve Enter'a basın",
+  "en": "Type the next point and press Enter"
+ },
+ {
+  "k": "Bitiş (x y)",
+  "en": "End (x y)"
+ },
+ {
+  "k": "Bitiş açısı",
+  "en": "End angle"
+ },
+ {
+  "k": "Boyut (dosya biriminde)",
+  "en": "Size (in file units)"
+ },
+ {
+  "k": "Burada tam iki çizgi/yayın buluştuğu bir köşe yok",
+  "en": "There is no corner here where exactly two lines/arcs meet"
+ },
+ {
+  "k": "DXF dosyasında desteklenen varlık bulunamadı (LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE, SPLINE; ASCII)",
+  "en": "No supported entities found in the DXF file (LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE, SPLINE; ASCII)"
+ },
+ {
+  "k": "DXF içe aktar",
+  "en": "Import DXF"
+ },
+ {
+  "k": "Daire",
+  "en": "Circle"
+ },
+ {
+  "k": "Daire: merkez",
+  "en": "Circle: center"
+ },
+ {
+  "k": "Daire: çevre üzerinde bir nokta (tek sayı = yarıçap)",
+  "en": "Circle: a point on the circumference (single number = radius)"
+ },
+ {
+  "k": "Dallanma: bir noktada ikiden çok kenar buluşuyor (turuncu halkalar). Fazla kenarı kırpın ya da yardımcı yapın.",
+  "en": "Branch: more than two edges meet at a point (orange rings). Trim the extra edge or make it construction."
+ },
+ {
+  "k": "Dikdörtgen: bir köşe",
+  "en": "Rectangle: one corner"
+ },
+ {
+  "k": "Dikdörtgen: iki köşe (R)",
+  "en": "Rectangle: two corners (R)"
+ },
+ {
+  "k": "Dikdörtgen: ilk köşe",
+  "en": "Rectangle: first corner"
+ },
+ {
+  "k": "Dikdörtgen: karşı köşe (@dx dy ile boyut yazılabilir)",
+  "en": "Rectangle: opposite corner (you can type the size with @dx dy)"
+ },
+ {
+  "k": "Dikdörtgen: merkez",
+  "en": "Rectangle: center"
+ },
+ {
+  "k": "Dikdörtgen: merkez ve köşe",
+  "en": "Rectangle: center and corner"
+ },
+ {
+  "k": "Dikdörtgenin genişliği ya da yüksekliği sıfır",
+  "en": "Rectangle width or height is zero"
+ },
+ {
+  "k": "Dosyanın birimi",
+  "en": "Units of the file"
+ },
+ {
+  "k": "Döndür: hedef açı (referans noktasının gideceği yer)",
+  "en": "Rotate: target angle (where the reference point goes)"
+ },
+ {
+  "k": "Döndür: referans noktası",
+  "en": "Rotate: reference point"
+ },
+ {
+  "k": "Döndür: varlıkları seçin, sonra dönme merkezine tıklayın",
+  "en": "Rotate: select the entities, then click the rotation center"
+ },
+ {
+  "k": "Döngü",
+  "en": "Loop"
+ },
+ {
+  "k": "Düzgün çokgen (P)",
+  "en": "Regular polygon (P)"
+ },
+ {
+  "k": "Eklenecek varlık bulunamadı",
+  "en": "No entities found to add"
+ },
+ {
+  "k": "En az 2 nokta gerekli",
+  "en": "At least 2 points required"
+ },
+ {
+  "k": "Eğri (spline)",
+  "en": "Curve (spline)"
+ },
+ {
+  "k": "Eğri (spline): noktalardan geçer (S)",
+  "en": "Curve (spline): passes through points (S)"
+ },
+ {
+  "k": "Eğri bu noktalardan geçer",
+  "en": "The curve passes through these points"
+ },
+ {
+  "k": "Eğri için en az 2 nokta gerekli",
+  "en": "At least 2 points required for a curve"
+ },
+ {
+  "k": "Eğri çözünürlüğü",
+  "en": "Curve resolution"
+ },
+ {
+  "k": "Eğri: ilk nokta",
+  "en": "Curve: first point"
+ },
+ {
+  "k": "Eğri: sonraki noktalar. Çift tık, Enter ya da sağ tık bitirir; ilk noktaya tıklamak eğriyi kapatır",
+  "en": "Curve: next points. Double-click, Enter or right-click finishes; clicking the first point closes the curve"
+ },
+ {
+  "k": "Geometri tam saklanır; çokgenleştirme yalnızca katı oluşturulurken uygulanır.",
+  "en": "Geometry is stored exactly; polygonization is applied only when the solid is built."
+ },
+ {
+  "k": "Izgara yakalama",
+  "en": "Grid snap"
+ },
+ {
+  "k": "Kapalı",
+  "en": "Closed"
+ },
+ {
+  "k": "Kapalı (son nokta ilkine bağlanır)",
+  "en": "Closed (last point connects to the first)"
+ },
+ {
+  "k": "Kapalı bölge",
+  "en": "Closed region"
+ },
+ {
+  "k": "Kapalı bölge yok. Çekme / döndürme için kapalı bir profil çizin; süpürme yolu ve eksenler açık olabilir.",
+  "en": "No closed region. Draw a closed profile for extrude / revolve; sweep paths and axes may be open."
+ },
+ {
+  "k": "Kapalı döngü ofseti (O)",
+  "en": "Closed loop offset (O)"
+ },
+ {
+  "k": "Kapalıysa varlıklar aynalanıp yerinden taşınır",
+  "en": "When closed, entities are mirrored and moved from their place"
+ },
+ {
+  "k": "Kaydetmeden kapat",
+  "en": "Close without saving"
+ },
+ {
+  "k": "Kenar sayısı",
+  "en": "Number of sides"
+ },
+ {
+  "k": "Kenarlar kesişiyor: profil kendini kesiyor (kırmızı ×). Kırp aracıyla fazlalıkları silin.",
+  "en": "Edges intersect: the profile intersects itself (red ×). Delete the excess with the Trim tool."
+ },
+ {
+  "k": "Kimlik",
+  "en": "ID"
+ },
+ {
+  "k": "Kimlikler, katının yan yüz adlarında kullanılır (ör. çekme1_e3).",
+  "en": "IDs are used in the side-face names of the solid (e.g. extrude1_e3)."
+ },
+ {
+  "k": "Kiriş toleransı",
+  "en": "Chord tolerance"
+ },
+ {
+  "k": "Konum (x y)",
+  "en": "Position (x y)"
+ },
+ {
+  "k": "Koordinat anlaşılamadı. Örnekler: \"0.5 0.2\", \"@0.1 0\", \"@0.25<30\", ya da tek sayı (uzunluk / yarıçap)",
+  "en": "Coordinate not understood. Examples: \"0.5 0.2\", \"@0.1 0\", \"@0.25<30\", or a single number (length / radius)"
+ },
+ {
+  "k": "Köşe yuvarlama (F)",
+  "en": "Fillet (F)"
+ },
+ {
+  "k": "Köşe yuvarlama: iki çizgi/yayın buluştuğu köşeye tıklayın (yarıçap sağda)",
+  "en": "Fillet: click the corner where two lines/arcs meet (radius on the right)"
+ },
+ {
+  "k": "Köşeden her iki kenar boyunca",
+  "en": "Along both edges from the corner"
+ },
+ {
+  "k": "Kırp (T)",
+  "en": "Trim (T)"
+ },
+ {
+  "k": "Kırp: silinecek parçaya tıklayın (parça, varlığın diğer varlıklarla en yakın kesişimleri arasıdır)",
+  "en": "Trim: click the piece to delete (a piece lies between the entity's nearest intersections with other entities)"
+ },
+ {
+  "k": "Merkez (x y)",
+  "en": "Center (x y)"
+ },
+ {
+  "k": "Mesafe",
+  "en": "Distance"
+ },
+ {
+  "k": "Nesne yakalama",
+  "en": "Object snap"
+ },
+ {
+  "k": "Nokta: konuma tıklayın",
+  "en": "Point: click the location"
+ },
+ {
+  "k": "Noktalar (x y)…",
+  "en": "Points (x y)…"
+ },
+ {
+  "k": "Noktalardan çoklu çizgi",
+  "en": "Polyline from points"
+ },
+ {
+  "k": "Ofset: kapalı bir döngünün herhangi bir kenarına tıklayın (mesafe sağda: + dışa, − içe)",
+  "en": "Offset: click any edge of a closed loop (distance on the right: + outward, − inward)"
+ },
+ {
+  "k": "Pah",
+  "en": "Chamfer"
+ },
+ {
+  "k": "Pah: iki çizgi/yayın buluştuğu köşeye tıklayın (mesafe sağda)",
+  "en": "Chamfer: click the corner where two lines/arcs meet (distance on the right)"
+ },
+ {
+  "k": "Pozitif: döngünün dışına, negatif: içine",
+  "en": "Positive: outside the loop, negative: inside"
+ },
+ {
+  "k": "Profil",
+  "en": "Profile"
+ },
+ {
+  "k": "Profile girmez; eksen / yol / kılavuz olarak kullanılır",
+  "en": "Not part of the profile; used as an axis / path / guide"
+ },
+ {
+  "k": "Saat yönü tersine pozitif",
+  "en": "Counterclockwise is positive"
+ },
+ {
+  "k": "Seç ve sürükle (Esc)",
+  "en": "Select and drag (Esc)"
+ },
+ {
+  "k": "Seçili varlık",
+  "en": "Selected entity"
+ },
+ {
+  "k": "Seçili varlık yok. Düzenlemek için bir varlığa tıklayın.",
+  "en": "No entity selected. Click an entity to edit it."
+ },
+ {
+  "k": "Seçili varlıkları sil (Delete)",
+  "en": "Delete selected entities (Delete)"
+ },
+ {
+  "k": "Seçili varlıkları yardımcı yap / normal yap (X)",
+  "en": "Make selected entities construction / normal (X)"
+ },
+ {
+  "k": "Seçiliyi döndür",
+  "en": "Rotate selection"
+ },
+ {
+  "k": "Seçiliyi ötele",
+  "en": "Offset selection"
+ },
+ {
+  "k": "Süpürme açısı",
+  "en": "Sweep angle"
+ },
+ {
+  "k": "Sığdır (Home)",
+  "en": "Fit (Home)"
+ }
+]

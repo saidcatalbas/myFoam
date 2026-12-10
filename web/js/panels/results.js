@@ -1,6 +1,6 @@
 // Sonuçlar paneli: görselleştirme ve son işlem
 import { api } from '../api.js';
-import { S, runSteps, waitJob, refreshSummary, refreshMesh, scope, solverInfo, regions, isMultiRegion } from '../store.js';
+import { S, emit, runSteps, waitJob, trackJob, refreshSummary, refreshMesh, scope, solverInfo, regions, isMultiRegion } from '../store.js';
 import { h, btn, icon, iconBtn, section, toast, row, input, select, toggle, vecInput, clear, fmt, empty, modal, tabs } from '../ui.js';
 import { Plot } from '../plot.js';
 import { scene, loadBoundary, loadSlice, loadGlyphs, loadVtk, marker, pickPoint, applyRange, addLine, refreshTree } from '../scene.js';
@@ -25,7 +25,6 @@ const firstFluid = () => (regions().find((r) => r.split && r.kind === 'fluid') |
 /** Region for requests that need exactly one region (glyphs, postProcess): the selected one, else the first fluid. */
 const oneRegion = () => (multi() ? (R.region === 'all' ? firstFluid() : R.region) : '');
 const sceneRegions = () => (multi() ? (R.region === 'all' ? { regions: splitRegions() } : { region: R.region }) : {});
-const regionArgs = () => (multi() ? ['-region', oneRegion()] : []);
 
 async function fetchFields(t) {
   if (!multi()) return (await api.get('fields', { case: S.case, time: t })).fields[t] || [];
@@ -62,7 +61,7 @@ function restoreScene(hidden) {
   refreshTree();
 }
 
-export default async function render(root) {
+export default async function render(root, ctx = {}) {
   const sc = scope();
   const sm = S.summary;
   if (!S.mesh) await refreshMesh();
@@ -75,9 +74,14 @@ export default async function render(root) {
   }
   const st = scene.state;
   const times = sm.times;
+  // opened from another panel on a field (Son İşlem Fonksiyonları → "Sonuçlarda göster"): {field, time, region}
+  const want = ctx && ctx.focus && typeof ctx.focus === 'object' && !Array.isArray(ctx.focus) && ctx.focus.field ? ctx.focus : null;
+  if (want && want.time && times.includes(want.time)) st.time = want.time;
   if (st.time === 'latest' || !times.includes(st.time)) st.time = times[times.length - 1] || '0';
+  if (want && want.region && multi() && splitRegions().includes(want.region)) R.region = want.region;
   if (multi() && R.region !== 'all' && !splitRegions().includes(R.region)) R.region = 'all';
   let flist = await fetchFields(st.time);
+  if (want && flist.some((f) => f.name === want.field)) { st.field = want.field; st.range = null; R.autoRange = true; }
   if (!st.field || !flist.some((f) => f.name === st.field)) {
     const pref = multi() ? ['T', 'U', 'p_rgh', 'p'] : ['U', 'p', 'p_rgh', 'T', 'alpha.water', 'k'];
     st.field = (pref.map((p) => flist.find((f) => f.name === p)).find(Boolean) || flist[0] || {}).name || null;
@@ -85,7 +89,7 @@ export default async function render(root) {
   const isVec = () => { const f = flist.find((x) => x.name === st.field); return f && f.class.includes('Vector'); };
 
   // ---- view: the 3D scene starts empty; the user picks Mesh or Sonuç
-  R.view = 'none'; R.slice.on = false; R.glyph.on = false; R.playing = false;
+  R.view = want && st.field === want.field ? 'field' : 'none'; R.slice.on = false; R.glyph.on = false; R.playing = false;
   const hidden = hideScene();
   const VIEWS = ['none', 'mesh', 'field'];
   const viewBar = tabs([
@@ -295,25 +299,24 @@ export default async function render(root) {
 
 // ---------------------------------------------------------------------------
 function ofPostSection(getTime, vecFields) {
-  const sec = section('OpenFOAM son işlem (akım çizgisi, eş-yüzey, fonksiyonlar)', { open: false });
+  const sec = section('OpenFOAM son işlem (akım çizgisi, eş-yüzey)', { open: false });
   const b = S.mesh.bounds;
   const c = [0, 1, 2].map((i) => (b[0][i] + b[1][i]) / 2);
   const sl = { start: [b[0][0] + (b[1][0] - b[0][0]) * 0.02, b[0][1], c[2]], end: [b[0][0] + (b[1][0] - b[0][0]) * 0.02, b[1][1], c[2]], n: 40, field: 'U' };
   const iso = { field: 'p', value: '0' };
-  const runPost = async (name, fo, fields) => {
-    await api.post('dict/write', { case: S.case, path: `system/myFoamPost_${name}`, object: `myFoamPost_${name}`, content: { functions: { [name]: fo } } });
-    const t = getTime();
-    const avail = new Set((S.summary.fields || []).map((f) => f.name));
-    const load = [...new Set(fields)].filter((f) => avail.has(f) || !avail.size);
-    const j = await runSteps([{ app: 'postProcess', args: ['-dict', `system/myFoamPost_${name}`, '-time', t, '-fields', `(${load.join(' ')})`, ...regionArgs()] }], `postProcess ${name}`);
-    const r = await waitJob(j.id);
-    if (r.status !== 'done') return;
-    const pp = await api.get('pp/list', { case: S.case });
-    const files = pp.items.filter((x) => x.kind === 'vtk' && (x.path.startsWith(`postProcessing/${name}/`) || x.path.includes(`/${name}/`)))
-      .sort((a, b2) => b2.mtime - a.mtime);
+  // quick tools run through the "Son İşlem Fonksiyonları" runner (server/postproc.py writes the dictionary, picks
+  // serial / parallel and collects the VTK outputs); they are not added to that panel's saved list
+  const runPost = async (fn) => {
+    const r = await api.post('post/run', { case: S.case, funcs: [fn], times: { mode: 'time', value: getTime() }, region: oneRegion(),
+      title: `Son işlem: ${fn.name}` });
+    for (const w of r.plan.warnings || []) toast(`${w.msg}: ${(w.fields || []).join(' ')}`, 'warn', 6000);
+    emit('job-started', r.job);
+    const j = await trackJob(r.job);
+    const last = await api.get('post/last', { case: S.case });
+    if (j.status !== 'done' || (last.steps || []).some((s) => s.status === 'failed')) { toast('Son işlem başarısız (log\'a bakın)', 'error'); return; }
+    const files = ((last.result && last.result.byFunction[fn.name]) || { vtk: [] }).vtk;
     if (!files.length) { toast('Çıktı bulunamadı (log\'a bakın)', 'warn'); return; }
-    const newest = files[0].mtime;
-    for (const f of files.filter((x) => newest - x.mtime < 30)) await loadVtk(f.path, { name: `${name}: ${f.file}`, width: 2 });
+    for (const f of files) await loadVtk(f.path, { name: `${fn.name}: ${f.file}`, width: 2 });
   };
   const slStart = vecInput(sl.start, (v) => { sl.start = v.match(/-?[\d.e+-]+/g).map(Number); addLine('seedLine', sl.start, sl.end); });
   const slEnd = vecInput(sl.end, (v) => { sl.end = v.match(/-?[\d.e+-]+/g).map(Number); addLine('seedLine', sl.start, sl.end); });
@@ -323,38 +326,19 @@ function ofPostSection(getTime, vecFields) {
       row('Tohum çizgisi başlangıç', h('span.hstack.grow', slStart, iconBtn('target', '3B\'den seç', async () => { const hh = await pickPoint('point'); if (hh) { sl.start = hh.point; slStart.setValue(hh.point); addLine('seedLine', sl.start, sl.end); } }))),
       row('Tohum çizgisi bitiş', h('span.hstack.grow', slEnd, iconBtn('target', '3B\'den seç', async () => { const hh = await pickPoint('point'); if (hh) { sl.end = hh.point; slEnd.setValue(hh.point); addLine('seedLine', sl.start, sl.end); } }))),
       row('Tohum sayısı', input(String(sl.n), (v) => { sl.n = Math.max(2, +v || 40); }, { cls: 'num' }))),
-    h('div.btn-row.end', btn('Akım çizgisi oluştur', () => runPost('streamLines', {
-      type: 'streamLine', libs: '(fieldFunctionObjects)', setFormat: 'vtk', U: sl.field, trackForward: 'true', fields: '(U p)',
-      lifeTime: '10000', nSubCycle: '5', cloud: 'particleTracks', bounds: `(${b[0].join(' ')}) (${b[1].join(' ')})`,
-      seedSampleSet: { type: 'uniform', axis: 'distance', start: `(${sl.start.join(' ')})`, end: `(${sl.end.join(' ')})`, nPoints: String(sl.n) },
-    }, [sl.field, 'U', 'p']), { small: true, icon: 'wind', primary: true })),
+    h('div.btn-row.end', btn('Akım çizgisi oluştur', () => runPost({
+      kind: 'streamLine', name: 'streamLines', params: { U: sl.field, fields: ['U', 'p'], seed: 'line', start: sl.start, end: sl.end, nPoints: sl.n },
+    }), { small: true, icon: 'wind', primary: true })),
     h('div.form-heading', 'Eş-değer yüzeyi (isoSurface)'),
     h('div.form', row('Alan', input(iso.field, (v) => { iso.field = v; })), row('Değer', input(iso.value, (v) => { iso.value = v; }, { cls: 'num' }))),
-    h('div.btn-row.end', btn('Eş-yüzey oluştur', () => runPost('isoSurfaces', {
-      type: 'surfaces', libs: '(sampling)', surfaceFormat: 'vtk', formatOptions: { vtk: { legacy: 'true', format: 'ascii' } },
-      interpolationScheme: 'cellPoint', fields: `(${iso.field} U p)`,
-      surfaces: { iso1: { type: 'isoSurface', isoField: iso.field, isoValue: iso.value, interpolate: 'true' } },
-    }, [iso.field, 'U', 'p']), { small: true, primary: true })),
+    h('div.btn-row.end', btn('Eş-yüzey oluştur', () => runPost({
+      kind: 'isoSurface', name: 'isoSurfaces', params: { isoField: iso.field.trim(), isoValue: iso.value, fields: [...new Set([iso.field.trim(), 'U', 'p'])] },
+    }), { small: true, primary: true })),
+    h('div.form-heading', 'Diğer fonksiyonlar'),
+    h('div.info-box', h('span', 'y+, duvar kayma gerilmesi, Q-kriteri, Cp, debi, kuvvet katsayıları, problar, çizgi grafikleri, kesit düzlemleri ve diğer tüm OpenFOAM fonksiyonları "Son İşlem Fonksiyonları" panelinde yapılandırılıp çalıştırılır.'),
+      h('div.btn-row', { style: { marginTop: '6px' } }, btn('Son İşlem Fonksiyonları\'nı aç', () => navigate('post'), { small: true, icon: 'wand' }))),
   );
-  // function runner
-  const funcs = S.catalog.POSTPROCESS_FUNCS;
-  const fst = { func: 'yPlus', latest: true };
-  const NEEDS_SOLVER = ['yPlus', 'wallShearStress', 'turbulenceFields', 'wallHeatFlux', 'R'];
-  sec.body.append(h('div.form-heading', 'postProcess fonksiyonları'),
-    h('div.form', row('Fonksiyon', h('span.combo', (() => {
-      const dl = h('datalist', { id: 'dl-ppf' }, funcs.map((f) => h('option', { value: f })));
-      return [input(fst.func, (v) => { fst.func = v; }, { list: 'dl-ppf' }), dl];
-    })()), 'Türbülans modeli gerektirenler (yPlus, wallShearStress…) çözücüyle "-postProcess" kipinde çalıştırılır.'),
-    row('Yalnızca seçili zaman', toggle(fst.latest, (v) => { fst.latest = v; }))),
-    h('div.btn-row.end', btn('Çalıştır', async () => {
-      const name = fst.func.split('(')[0];
-      const args = ['-func', fst.func, ...regionArgs()];
-      if (fst.latest) args.push('-time', getTime());
-      const steps = NEEDS_SOLVER.includes(name) ? [{ app: S.summary.application, args: ['-postProcess', ...args] }] : [{ app: 'postProcess', args }];
-      const j = await runSteps(steps, `postProcess ${fst.func}`);
-      const r = await waitJob(j.id);
-      if (r.status === 'done') { toast('Tamamlandı — yeni alanlar alan listesinde', 'ok'); navigate('results'); }
-    }, { small: true, icon: 'play' })));
+  void vecFields;
   return sec;
 }
 

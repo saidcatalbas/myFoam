@@ -1,0 +1,51 @@
+/* CAD sketcher and sketch-based features (owned by the sketch track). */
+
+/* --- taslak düzenleyicisi (tam ekran katman) --- */
+.sk-overlay { position: fixed; inset: 0; z-index: 850; background: rgba(0, 0, 0, .5); padding: 14px; display: flex; backdrop-filter: blur(2px); }
+.sk-win { flex: 1; min-width: 0; display: grid; grid-template-rows: auto 1fr auto; background: var(--panel); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
+.sk-head { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--bg-elev); min-width: 0; flex-wrap: wrap; }
+.sk-head > b { font-size: 14px; }
+.sk-head .ico { color: var(--accent); }
+.sk-head-sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
+.sk-tog { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--text-dim); cursor: pointer; user-select: none; }
+.sk-body { display: grid; grid-template-columns: 46px minmax(0, 1fr) 340px; min-height: 0; }
+.sk-tools { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-right: 1px solid var(--border); background: var(--bg-elev); overflow-y: auto; }
+.sk-tool { width: 36px; height: 34px; flex: none; display: grid; place-items: center; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text-dim); cursor: pointer; padding: 0; }
+.sk-tool:hover { background: var(--panel-3); color: var(--text); }
+.sk-tool.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.sk-tool-sep { width: 26px; height: 1px; flex: none; background: var(--border); margin: 4px 0; }
+.sk-canvas-wrap { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.sk-canvas { display: block; touch-action: none; cursor: crosshair; }
+.sk-side { overflow-y: auto; border-left: 1px solid var(--border); padding: 8px 10px 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sk-sec { display: flex; flex-direction: column; gap: 6px; }
+.sk-sec-title { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .6px; color: var(--text-faint); border-bottom: 1px solid var(--border); padding-bottom: 3px; }
+.sk-tool-name { font-weight: 600; font-size: var(--fs-sm); }
+.sk-side .row { grid-template-columns: minmax(96px, 42%) 1fr; }
+.sk-vec { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; }
+.sk-num { min-width: 0; }
+.sk-pts { width: 100%; height: auto; min-height: 64px; resize: vertical; font-family: var(--mono); font-size: var(--fs-sm); padding: 4px 6px; }
+.sk-region { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: var(--radius-sm); font-size: var(--fs-sm); border: 1px solid var(--border); cursor: default; }
+.sk-region:hover { background: var(--accent-soft); border-color: var(--accent); }
+.sk-region.bad { border-color: var(--danger); color: var(--danger); }
+.sk-list { max-height: 240px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.sk-li { display: flex; align-items: center; gap: 8px; padding: 2px 8px; font-size: var(--fs-sm); cursor: pointer; }
+.sk-li:hover { background: var(--panel-2); }
+.sk-li.sel { background: var(--accent-soft); }
+.sk-li .mono { min-width: 42px; }
+.sk-status { display: flex; align-items: center; gap: 12px; padding: 5px 10px; border-top: 1px solid var(--border); background: var(--bg-elev); font-size: var(--fs-sm); min-width: 0; }
+.sk-hint { flex: 1 1 0; min-width: 0; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sk-snap { color: #e8b923; min-width: 84px; text-align: right; white-space: nowrap; }
+.sk-xy { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.sk-xy .mono { display: inline-block; min-width: 72px; }
+.sk-coord-in { width: 300px; height: 26px; font-family: var(--mono); font-size: var(--fs-sm); }
+
+/* --- CAD paneli: taslaklar ve taslak tabanlı özellikler --- */
+.cad-group { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .6px; color: var(--text-faint); padding: 6px 6px 2px; }
+.cad-row .cad-plane { font-size: var(--fs-xs); color: var(--text-faint); font-family: var(--mono); }
+.cad-skchecks { display: flex; flex-direction: column; gap: 2px; }
+.cad-skcheck { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); cursor: pointer; }
+.cad-skcheck .mono { min-width: 36px; }
+.cad-sklist { display: flex; flex-direction: column; gap: 3px; }
+.cad-sklist .hstack { padding: 2px 4px; border-radius: var(--radius-sm); }
+.cad-sklist .hstack:hover { background: var(--panel-2); }
+.cad-skthumb { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); display: block; }

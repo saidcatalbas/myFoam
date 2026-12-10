@@ -1,0 +1,75 @@
+/* Post-processing functions panel (owned by the post track). */
+.post-top { display: flex; flex-direction: column; gap: 6px; }
+.post-info { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.post-info .chip b, .post-run-head .chip b { color: var(--text); font-weight: 600; }
+
+/* configured functions */
+.post-fns { display: flex; flex-direction: column; gap: 6px; }
+.post-fn { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
+.post-fn:hover { border-color: var(--border-strong); }
+.post-fn.off { opacity: .55; }
+.post-fn-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.post-fn-title { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.post-fn-title .mono { font-weight: 600; }
+.post-fn-title .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-fn-sub { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.post-kv { display: inline-flex; gap: 4px; align-items: baseline; font-size: var(--fs-xs); color: var(--text-faint); max-width: 100%; }
+.post-kv b { color: var(--text-dim); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+.post-empty { display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
+.post-quick { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
+.post-details > summary { cursor: pointer; color: var(--text-dim); font-size: var(--fs-sm); padding: 4px 0; }
+.post-count { font-size: var(--fs-sm); margin-right: auto; }
+
+/* editor */
+.post-editor { border: 1px solid var(--accent); border-radius: var(--radius); background: var(--panel); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.post-editor-head { display: flex; align-items: center; gap: 8px; }
+.post-wide .row-ctl { display: block; }
+.post-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; width: 100%; }
+.post-chip { border: 1px solid var(--border); background: var(--panel-2); color: var(--text-dim); border-radius: 12px; padding: 1px 9px; font-size: var(--fs-sm); font-family: var(--mono); cursor: pointer; line-height: 20px; }
+.post-chip:hover { border-color: var(--border-strong); color: var(--text); }
+.post-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.post-chip-inp { width: 130px; height: 24px; flex: none; }
+.post-items { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.post-item { display: flex; align-items: center; gap: 6px; }
+.post-item.col { flex-direction: column; align-items: stretch; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px; background: var(--bg-elev); }
+.post-item .hstack { gap: 6px; }
+.post-idx { width: 24px; flex: none; }
+.post-lab { width: 70px; flex: none; }
+.post-name { width: 120px; flex: none; }
+.post-n { width: 80px; flex: none; }
+.post-hint { width: 100%; }
+.post-hint code { background: var(--bg); padding: 1px 5px; border-radius: 3px; }
+.post-pre { margin: 0; max-height: 320px; overflow: auto; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 8px; font-family: var(--mono); font-size: var(--fs-xs); white-space: pre; }
+
+/* catalog */
+.post-cat { display: flex; flex-direction: column; gap: 12px; max-height: 62vh; overflow: auto; padding-right: 4px; }
+.post-cat-group { display: flex; flex-direction: column; gap: 4px; }
+.post-cat-title { font-weight: 600; }
+.post-cat-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin-top: 2px; }
+.post-cat-item { text-align: left; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); padding: 7px 9px; cursor: pointer; color: var(--text); display: flex; flex-direction: column; gap: 3px; font: inherit; }
+.post-cat-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+.post-cat-head { display: flex; gap: 6px; align-items: center; }
+.post-cat-help { color: var(--text-dim); font-size: var(--fs-xs); line-height: 1.4; }
+.post-cat-out { font-size: var(--fs-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* outputs */
+.post-run-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.post-steps { display: flex; flex-direction: column; gap: 3px; margin-bottom: 6px; }
+.post-step { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); }
+.post-tail { max-height: 220px; color: var(--danger); }
+.post-fields { display: flex; flex-direction: column; gap: 3px; }
+.post-field { display: flex; align-items: center; gap: 10px; padding: 3px 6px; border-radius: var(--radius-sm); }
+.post-field:hover { background: var(--panel-2); }
+.post-field > b { min-width: 120px; }
+.post-field > .mono.faint { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-out-fn { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.post-out-head { display: flex; gap: 8px; align-items: baseline; }
+.post-tbl { max-height: 260px; overflow: auto; }
+.post-hist { display: flex; align-items: flex-end; gap: 1px; height: 140px; border-bottom: 1px solid var(--border-strong); padding: 4px 2px 0; background: var(--bg); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.post-hist-bar { flex: 1; min-width: 2px; background: var(--accent); opacity: .8; border-radius: 2px 2px 0 0; }
+.post-hist-bar:hover { opacity: 1; background: var(--warn); }
+.post-hist-axis { display: flex; justify-content: space-between; font-size: var(--fs-xs); padding: 2px 2px 4px; }
+.post-vtk { display: flex; flex-direction: column; gap: 4px; }
+.post-vtk-row { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); }
+.post-vtk-row .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-vtk-field .inp { width: 140px; height: 24px; }

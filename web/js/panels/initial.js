@@ -1,6 +1,6 @@
 // Başlangıç koşulları paneli
 import { api } from '../api.js';
-import { S, loadDict, invalidateDicts, setDict, dictOps, runSteps, waitJob, refreshSummary, getIn, scope, solvedFields, R, isMultiRegion, regionInfo, regionKind } from '../store.js';
+import { S, loadDict, invalidateDicts, regionPath, setDict, dictOps, runSteps, waitJob, refreshSummary, getIn, scope, solvedFields, R, isMultiRegion, regionInfo, regionKind } from '../store.js';
 import { h, btn, icon, iconBtn, section, toast, row, select, input, vecInput, clear, confirmDialog, fmt, empty, toggle } from '../ui.js';
 import { uniformInput, fieldIsVector } from '../forms.js';
 import { addBoxOutline, scene } from '../scene.js';
@@ -15,7 +15,7 @@ function zeroDir() {
   return t[0] || '0';
 }
 
-export default async function render(root) {
+export default async function render(root, ctx) {
   const sc = scope();
   const zdir = zeroDir();
   const multi = isMultiRegion();
@@ -38,7 +38,17 @@ export default async function render(root) {
     const v = d.data ? d.data.internalField : '';
     const isBig = v && typeof v === 'object';
     const fi = S.catalog.FIELD_INFO[f];
-    isec.body.appendChild(row(f, isBig ? h('span.muted', 'nonuniform (setFields/mapFields ile oluşturulmuş)') :
+    const rel = regionPath(`${zdir}/${f}`);
+    const toUniform = async () => {
+      const r = await api.post('action', { case: S.case, action: 'uniformInternal', params: { file: rel } });
+      invalidateDicts(rel);
+      toast(r.message || 'uniform', 'ok');
+      if (ctx && ctx.rerender) ctx.rerender(); else { clear(root); render(root); }
+    };
+    isec.body.appendChild(row(f, isBig ? h('div', { style: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' } },
+      h('span.muted', 'nonuniform (setFields, mapFields ya da potentialFoam ile yazılmış)'),
+      btn('Uniform yap', toUniform, { small: true, icon: 'wand',
+        title: 'Hücre listesini tek bir değerle değiştirir: sabit değerli bir sınırın (ör. giriş) değeri, yoksa sıfır. Mesh yeniden oluşturulduktan sonra eski listeler yeni mesh ile uyuşmaz.' })) :
       uniformInput(v, fieldIsVector(f), (nv) => setDict(`${zdir}/${f}`, ['internalField'], nv || 'uniform 0')),
     fi ? `${fi.label} [${fi.unit}]` : null, { focus: `${zdir}/${f}:internalField` }));
   }

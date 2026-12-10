@@ -1,0 +1,49 @@
+[
+ {
+  "k": "Ofset",
+  "en": "Offset"
+ },
+ {
+  "k": "Git",
+  "en": "Go to"
+ },
+ {
+  "k": "İç alanı uniform değere çevir (giriş değeri ya da sıfır)",
+  "en": "Make the internal field uniform (inlet value or zero)"
+ },
+ {
+  "k": "Hücre listesini tek bir değerle değiştirir: sabit değerli bir sınırın (ör. giriş) değeri, yoksa sıfır. Mesh yeniden oluşturulduktan sonra eski listeler yeni mesh ile uyuşmaz.",
+  "en": "Replaces the cell list with a single value: the value of a fixed-value boundary (e.g. the inlet), otherwise zero. After the mesh is regenerated, old lists no longer match the new mesh."
+ },
+ {
+  "k": "nonuniform (setFields, mapFields ya da potentialFoam ile yazılmış)",
+  "en": "nonuniform (written by setFields, mapFields or potentialFoam)"
+ },
+ {
+  "k": "ascii (okunabilir)",
+  "en": "ascii (readable)"
+ },
+ {
+  "k": "Uniform yap",
+  "en": "Make uniform"
+ },
+ {
+  "k": "Daire (C)",
+  "en": "Circle (C)"
+ },
+ {
+  "k": "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış (ör. önceki mesh'te potentialFoam, setFields ya da bir çözüm tarafından). İç alanı uniform bir değerle yeniden oluşturun (Başlangıç panelinde \"Uniform yap\") ya da mapFields ile yeni mesh'e aktarın.",
+  "en": "The list in {0} contains {1} values, but the mesh expects {2} elements. The field file was written for a different (old) mesh (e.g. by potentialFoam, setFields or a solution on the previous mesh). Recreate the internal field with a uniform value (\"Make uniform\" in the Initial Conditions panel) or map it onto the new mesh with mapFields.",
+  "pattern": true
+ },
+ {
+  "k": "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış. Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; silinmesi güvenlidir.",
+  "en": "The list in {0} contains {1} values, but the mesh expects {2} elements. The field file was written for a different (old) mesh: old result/info fields were left over after the mesh was regenerated. This file is an info field written by snappyHexMesh; it is safe to delete.",
+  "pattern": true
+ },
+ {
+  "k": "{0} bulunamadı",
+  "en": "{0} not found",
+  "pattern": true
+ }
+]

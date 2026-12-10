@@ -9,3 +9,4 @@
 *.jpg binary
 *.docx binary
 *.stl -text
+*.pdf binary

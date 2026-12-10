@@ -609,6 +609,163 @@ export function selfIntersects(pts) {
 }
 
 // ---------------------------------------------------------------------------
+// 2B delikli çokgen üçgenlemesi (taslak kapakları): delikler köprüyle dış sınıra bağlanır, sonra kulak kırpılır
+// ---------------------------------------------------------------------------
+const orient2 = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+
+function ringArea(pts, ix) {
+  let a = 0;
+  for (let i = 0; i < ix.length; i++) { const p = pts[ix[i]], q = pts[ix[(i + 1) % ix.length]]; a += p[0] * q[1] - q[0] * p[1]; }
+  return a / 2;
+}
+
+/** a–b ile c–d kesişiyor mu (uç noktalar ortaksa sayılmaz; bir köşenin açık segment üzerinde olması sayılır) */
+function blocks(a, b, c, d, eps) {
+  const same = (p, q) => p[0] === q[0] && p[1] === q[1];
+  if (same(a, c) || same(a, d) || same(b, c) || same(b, d)) return false;
+  const d1 = orient2(c, d, a), d2 = orient2(c, d, b), d3 = orient2(a, b, c), d4 = orient2(a, b, d);
+  if (((d1 > eps && d2 < -eps) || (d1 < -eps && d2 > eps)) && ((d3 > eps && d4 < -eps) || (d3 < -eps && d4 > eps))) return true;
+  const onAB = (p, e) => Math.abs(e) <= eps && (p[0] - a[0]) * (p[0] - b[0]) + (p[1] - a[1]) * (p[1] - b[1]) < 0;
+  return onAB(c, d3) || onAB(d, d4);
+}
+
+/**
+ * rings[0] dış sınır, rings[1…] delikler (yönleri önemsiz) → saat yönü tersi üçgenler [[i,j,k],…]; indeksler halkaların
+ * art arda eklendiği nokta dizisine göredir. Üçgenlerin toplam alanı bölgeninkini tutmazsa hata fırlatır.
+ */
+export function triangulateRings(rings) {
+  const pts = [];
+  const idxs = [];
+  for (const r of rings) { const b = pts.length; for (const p of r) pts.push(p); idxs.push(r.map((_, i) => b + i)); }
+  if (!idxs.length || idxs[0].length < 3) return [];
+  let span = 0;
+  for (const p of pts) span = Math.max(span, Math.abs(p[0]), Math.abs(p[1]));
+  let mn = [Infinity, Infinity], mx = [-Infinity, -Infinity];
+  for (const p of pts) { mn = [Math.min(mn[0], p[0]), Math.min(mn[1], p[1])]; mx = [Math.max(mx[0], p[0]), Math.max(mx[1], p[1])]; }
+  const size = Math.max(mx[0] - mn[0], mx[1] - mn[1], 1e-300);
+  const epsA = 1e-13 * Math.max(size * size, span * span * 1e-3);
+  let outer = idxs[0];
+  const aOut = ringArea(pts, outer);
+  if (aOut < 0) outer = outer.slice().reverse();
+  let target = Math.abs(aOut);
+  const holes = [];
+  for (const hl of idxs.slice(1)) {
+    if (hl.length < 3) continue;
+    const a = ringArea(pts, hl);
+    if (!a) continue;
+    target -= Math.abs(a);
+    holes.push(a > 0 ? hl.slice().reverse() : hl.slice());
+  }
+  const maxX = (ix) => { let m = -Infinity; for (const i of ix) m = Math.max(m, pts[i][0]); return m; };
+  holes.sort((p, q) => maxX(q) - maxX(p));
+  let ring = outer;
+  for (let hi = 0; hi < holes.length; hi++) {
+    const hole = holes[hi];
+    let mi = 0;
+    for (let k = 1; k < hole.length; k++) {
+      const a = pts[hole[k]], b = pts[hole[mi]];
+      if (a[0] > b[0] || (a[0] === b[0] && a[1] < b[1])) mi = k;
+    }
+    const M = pts[hole[mi]];
+    const order = ring.map((_, k) => k);
+    const d2 = (k) => { const p = pts[ring[k]]; return (p[0] - M[0]) ** 2 + (p[1] - M[1]) ** 2; };
+    order.sort((p, q) => d2(p) - d2(q));
+    let done = false;
+    for (const k of order) {
+      const A = pts[ring[(k + ring.length - 1) % ring.length]], P = pts[ring[k]], B = pts[ring[(k + 1) % ring.length]];
+      const convex = orient2(A, P, B) >= 0;
+      const l1 = orient2(A, P, M) > 0, l2 = orient2(P, B, M) > 0;
+      if (convex ? !(l1 && l2) : !(l1 || l2)) continue;
+      let hit = false;
+      const test = (ix) => {
+        for (let i = 0; i < ix.length && !hit; i++) if (blocks(P, M, pts[ix[i]], pts[ix[(i + 1) % ix.length]], epsA)) hit = true;
+      };
+      test(ring);
+      for (let j = hi; j < holes.length && !hit; j++) test(holes[j]);
+      if (hit) continue;
+      const rot = hole.slice(mi).concat(hole.slice(0, mi));
+      ring = ring.slice(0, k + 1).concat(rot, [hole[mi], ring[k]], ring.slice(k + 1));
+      done = true;
+      break;
+    }
+    if (!done) throw new Error('Delik dış sınıra bağlanamadı (profil kendini kesiyor olabilir)');
+  }
+  const tris = earClip(ring, pts, epsA);
+  let sum = 0;
+  for (const [i, j, k] of tris) sum += orient2(pts[i], pts[j], pts[k]) / 2;
+  if (Math.abs(sum - target) > 1e-7 * Math.max(Math.abs(target), size * size * 1e-6)) throw new Error('Kapak üçgenlenemedi (profil kendini kesiyor olabilir)');
+  return tris;
+}
+
+function earClip(ring, pts, epsA) {
+  const n = ring.length;
+  const P = (i) => pts[ring[i]];
+  const prev = new Int32Array(n), next = new Int32Array(n);
+  for (let i = 0; i < n; i++) { prev[i] = (i + n - 1) % n; next[i] = (i + 1) % n; }
+  const alive = new Uint8Array(n).fill(1);
+  const reflex = new Set();
+  const upd = (i) => { if (orient2(P(prev[i]), P(i), P(next[i])) <= epsA) reflex.add(i); else reflex.delete(i); };
+  for (let i = 0; i < n; i++) upd(i);
+  const same = (p, q) => p[0] === q[0] && p[1] === q[1];
+  const isEar = (b) => {
+    const a = prev[b], c = next[b];
+    const A = P(a), B = P(b), C = P(c);
+    if (orient2(A, B, C) <= epsA) return false;
+    const x0 = Math.min(A[0], B[0], C[0]), x1 = Math.max(A[0], B[0], C[0]), y0 = Math.min(A[1], B[1], C[1]), y1 = Math.max(A[1], B[1], C[1]);
+    for (const j of reflex) {
+      if (j === a || j === b || j === c || !alive[j]) continue;
+      const Q = P(j);
+      if (Q[0] < x0 || Q[0] > x1 || Q[1] < y0 || Q[1] > y1) continue;
+      if (same(Q, A) || same(Q, B) || same(Q, C)) continue;
+      const o1 = orient2(A, B, Q), o2 = orient2(B, C, Q), o3 = orient2(C, A, Q);
+      if (o1 > epsA && o2 > epsA && o3 > epsA) return false;
+      if (Math.abs(o3) <= epsA && o1 > -epsA && o2 > -epsA) return false;      // köşegen (A–C) üzerinde
+    }
+    return true;
+  };
+  const remove = (i) => { alive[i] = 0; reflex.delete(i); next[prev[i]] = next[i]; prev[next[i]] = prev[i]; };
+  const out = [];
+  let cur = 0, count = n, stall = 0;
+  while (count > 3) {
+    if (isEar(cur)) {
+      const a = prev[cur], c = next[cur];
+      out.push([ring[a], ring[cur], ring[c]]);
+      remove(cur);
+      count--;
+      upd(a); upd(c);
+      cur = c;
+      stall = 0;
+      continue;
+    }
+    cur = next[cur];
+    if (++stall < count) continue;
+    stall = 0;
+    // kulak yok: önce eşdoğrusal (sıfır alanlı) köşe at, yoksa en büyük dışbükey üçgeni zorla kırp
+    let j = cur, fixed = false;
+    for (let s = 0; s < count; s++) {
+      if (Math.abs(orient2(P(prev[j]), P(j), P(next[j]))) <= epsA) { const nx = next[j]; remove(j); count--; upd(prev[nx]); upd(nx); cur = nx; fixed = true; break; }
+      j = next[j];
+    }
+    if (fixed) continue;
+    let best = -1, bestA = epsA;
+    j = cur;
+    for (let s = 0; s < count; s++) { const a = orient2(P(prev[j]), P(j), P(next[j])); if (a > bestA) { bestA = a; best = j; } j = next[j]; }
+    if (best < 0) break;
+    const a = prev[best], c = next[best];
+    out.push([ring[a], ring[best], ring[c]]);
+    remove(best);
+    count--;
+    upd(a); upd(c);
+    cur = c;
+  }
+  if (count === 3) {
+    const a = prev[cur], c = next[cur];
+    if (orient2(P(a), P(cur), P(c)) > epsA) out.push([ring[a], ring[cur], ring[c]]);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
 // katı → kapalı üçgen ağı
 // ---------------------------------------------------------------------------
 /**

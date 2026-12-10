@@ -1,0 +1,2217 @@
+[
+{
+"src": "Connection",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Foam",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Host",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Lref",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Only the local UI (same origin) and local non-browser tools may call the API.\n\n        Blocks DNS rebinding (Host), cross-site requests (Origin, incl. \"null\" from sandboxed iframes, file://\n        pages and redirects; Sec-Fetch-Site) and CSRF: a browser request that changes something must carry the\n        custom X-myFoam header, which other origins can only send after a preflight this server never grants.",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Origin",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Sec-Fetch-Mode",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Sec-Fetch-Site",
+"kind": "exact",
+"file": "server/app.py"
+},
+{
+"src": "Physics-level boundary condition suitability checks (non-blocking warnings).\n\nUses the mesh (patch normals, areas, first-cell wall distance) together with the field files to\nspot set-ups that are syntactically valid but physically questionable: inlet velocity pointing\nout of the domain, net mass imbalance without a pressure boundary, over/under-specified patches,\nwall-function / y+ mismatches, implausible inlet turbulence, non-planar symmetry planes ...\nEvery issue is a warning or info — never an error — so runs are not blocked.",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "in(let|flow)|giris",
+"kind": "exact",
+"file": "server/bccheck.py"
+},
+{
+"src": "Allrun",
+"kind": "exact",
+"file": "server/cases.py"
+},
+{
+"src": "Casson",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Curle",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Euler",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Histogram",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Lagrangian",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Limit",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Minmod",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Ofset",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Poisson",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Smagorinsky",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Uref",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Zref",
+"kind": "exact",
+"file": "server/catalog.py"
+},
+{
+"src": "Coupled",
+"kind": "exact",
+"file": "server/cht.py"
+},
+{
+"src": "Phi",
+"kind": "exact",
+"file": "server/cht.py"
+},
+{
+"src": "Tnbr",
+"kind": "exact",
+"file": "server/cht.py"
+},
+{
+"src": "Qboundary",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Qfrom",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Qrad",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Qto",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Tbulk",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Tmax",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Tmean",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Tmin",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Tref",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Wrad",
+"kind": "exact",
+"file": "server/cht_balance.py"
+},
+{
+"src": "Radiation",
+"kind": "exact",
+"file": "server/cht_radiation.py"
+},
+{
+"src": "Coded",
+"kind": "exact",
+"file": "server/coded.py"
+},
+{
+"src": "Detail",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Patch",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "{VAR: (start, end, tokens)} for `VAR = a \\ b` style assignments (continuations joined).",
+"kind": "exact",
+"file": "server/devtools.py"
+},
+{
+"src": "Final",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "From",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Killed",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Valid",
+"kind": "exact",
+"file": "server/diagnose.py"
+},
+{
+"src": "Moving meshes (track \"physics\"):\n  * ready starter cases (starters_motion.py): sliding AMI mixer, deforming mesh around an oscillating cylinder,\n    overset cylinder — served by ext_starters.py (GET /api/starters, POST /api/starters/create)\n  * catalog additions: overPimpleDyMFoam, the overset patch / BC type, moving-mesh boundary roles\n  * GET/POST /api/motion: constant/dynamicMeshDict of an open case for the Physics panel's \"Hareketli mesh\" section",
+"kind": "exact",
+"file": "server/ext_motion.py"
+},
+{
+"src": "Aynı ad birden çok fonksiyonda:",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "Aynı ad birden çok fonksiyonda: {0}",
+"kind": "pattern",
+"file": "server/ext_post.py"
+},
+{
+"src": "Bu ad için yapılandırılmış fonksiyon dosyası yok",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "Bu vakada çalışan bir iş var; bitmesini bekleyin veya durdurun",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "Dosya çok büyük",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "Fonksiyon ayarlarında hata:",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "Fonksiyon seçilmedi",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "Routes of the \"Son İşlem Fonksiyonları\" panel (logic in postproc.py).\n\n  GET  /api/post/catalog                     -> {groups, entries, solverFuncs}\n  GET  /api/post/state?case=&region=         -> {funcs, settings, context: {times, fields, patches, walls, zones, bounds,\n                                                 centre, application, solverOk, inControlDict, regions}}\n  POST /api/post/save                        {case, funcs, settings?} -> {funcs, settings}\n  POST /api/post/preview                     {case, func, region?} -> {func, mode, needs, outputs, text, controlText}\n  POST /api/post/run                         {case, funcs?|ids?, times: {mode, value, zero}, region?,\n                                              parallel: auto|serial|parallel, reconstruct?} -> {job, plan}\n  GET  /api/post/last?case=&refresh=         -> {run, job, steps, result} of the latest run (outputs collected\n                                                once the job has ended)\n  GET  /api/post/table?case=&path=&fields=   -> normalised table {x, series:[{name, x, y}], nRows, meta} of a file\n                                                under postProcessing/\n  GET  /api/post/funcs?case=                 -> {funcs: [...]} installed configured functions (postProcess -list)\n  GET  /api/post/funchint?name=              -> {name, description, args, call, text, file}\n  POST /api/post/controldict                 {case, ids?|funcs?, region?, op: add|remove} -> {names}",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "Son işlem (",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "Son işlem ({0} fonksiyon)",
+"kind": "pattern",
+"file": "server/ext_post.py"
+},
+{
+"src": "Wall",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "Yalnızca postProcessing altındaki dosyalar okunabilir",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "controlDict'te application yok; çözücü gerektiren fonksiyonlar çalıştırılamaz",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "funcs bir liste olmalı",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "op: add veya remove",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "parallel: auto, serial veya parallel",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "postProcess -list çalıştırılamadı:",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "postProcess -list çalıştırılamadı: {0}",
+"kind": "pattern",
+"file": "server/ext_post.py"
+},
+{
+"src": "Çalıştırılacak etkin fonksiyon yok",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "Çözücü bulunamadı:",
+"kind": "exact",
+"file": "server/ext_post.py"
+},
+{
+"src": "Çözücü bulunamadı: {0}",
+"kind": "pattern",
+"file": "server/ext_post.py"
+},
+{
+"src": "Update routes (Settings → \"Güncellemeleri denetle\"). Logic lives in updater.py.\n\n  GET  /api/update/status    where the server runs from (exe / dev / source), no network\n  POST /api/update/check     queries the release feed ONCE (user pressed the button)\n  POST /api/update/install   downloads + verifies (SHA-256, size) + swaps myFoam.exe; body {tag} = the release shown\n  POST /api/update/restart   the server exits with updater.RESTART_EXIT_CODE; myFoam.exe then restarts itself\n\nPOST only for everything that goes to the network or changes files: browsers must send the X-myFoam header for it\n(CSRF guard in app.py), so another web page can't make myFoam download anything.",
+"kind": "exact",
+"file": "server/ext_update.py"
+},
+{
+"src": "Doc",
+"kind": "exact",
+"file": "server/foamdict.py"
+},
+{
+"src": "Bin",
+"kind": "exact",
+"file": "server/foamenv.py"
+},
+{
+"src": "Mingw",
+"kind": "exact",
+"file": "server/foamenv.py"
+},
+{
+"src": "Opt",
+"kind": "exact",
+"file": "server/foamenv.py"
+},
+{
+"src": "Infinity",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "Signal",
+"kind": "exact",
+"file": "server/jobs.py"
+},
+{
+"src": "Aborted",
+"kind": "exact",
+"file": "server/logparse.py"
+},
+{
+"src": "Surface",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "inlet|outlet|inflow|outflow|giris|cikis|farfield|atmosphere",
+"kind": "exact",
+"file": "server/meshdiag.py"
+},
+{
+"src": "Lsource",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "Usource",
+"kind": "exact",
+"file": "server/meshops.py"
+},
+{
+"src": "Moving-mesh set-up of an existing case (constant/dynamicMeshDict) for the \"Hareketli mesh\" section of the Physics\npanel: read the current motion (solid body rotation / oscillation of a cellZone, overset zone motion, mesh\ndeformation…), and write a solid-body motion back. Plain functions; the routes are in ext_motion.py.",
+"kind": "exact",
+"file": "server/motionsetup.py"
+},
+{
+"src": "Cmix",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Distribution",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Kunz",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Merkle",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Properties",
+"kind": "exact",
+"file": "server/mphys.py"
+},
+{
+"src": "Serve only connections opened by the SAME operating-system user.\n\nAny account logged in on the same computer can reach 127.0.0.1:<port>, and myFoam's API runs programs with the\nserver user's rights. So every incoming loopback connection is mapped to the process that opened it and that\nprocess's user is compared with ours.\n\nWindows: GetExtendedTcpTable (owner PID of the client socket) -> process token user SID. If the token can't be\nread (e.g. an elevated process of the same user), the Windows session id must match ours.\nLinux: /proc/net/tcp{,6} gives the uid of the client socket. Connections of root are allowed; a connection whose\nowner can't be found (e.g. forwarded into WSL from Windows) is allowed — on Linux only a KNOWN other user is\nrefused. Other platforms: no check.\n\nMYFOAM_PEERCHECK=0 turns the check off (for debugging; set only by whoever starts the server).",
+"kind": "exact",
+"file": "server/peercheck.py"
+},
+{
+"src": "Tensor",
+"kind": "exact",
+"file": "server/polymesh.py"
+},
+{
+"src": "' geçersiz veya yinelenmiş",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "' için yama seçin",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli (en çok 48)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "'{0}': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "'{0}': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli (en çok 48)",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "(processor* klasörlerinde)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "-1 saf dönme, 0 basit kayma, 1 saf uzama.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "3B görünümden seçilebilir.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": Ad(argümanlar) biçiminde olmalı; tırnak, $, #, ;, { } kullanılamaz",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": bilinmeyen parametre tipi",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": bilinmeyen yüzey tipi",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": boyut [kg m s K mol A cd] biçiminde 7 sayı olmalı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": duvar yaması yok; yama seçin",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": en az",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": en az bir alan seçin",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": en az bir nokta gerekli",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": en az bir yama seçin",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": en az bir yüzey gerekli",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": en az bir çizgi gerekli",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": en az birini seçin",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": geçersiz ad '",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": geçersiz sayı '",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": geçersiz seçim",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": geçersiz seçim '",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": ifade boş",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": ifadede tırnak, $, #, ;, { } kullanılamaz ve parantezler dengeli olmalı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": iki farklı yama seçin",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": işlenemeyen tür",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": parametreler geçersiz",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": parametreler çok büyük",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": pozitif olmalı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": sayı gerekli",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": tam sayı gerekli",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": vektör gerekli",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": yüzey adı '",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": çizgi adı '",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": ": üç bileşen gerekli",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "<ad>",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "<alan>Mean, <alan>Prime2Mean",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "<alan>x, <alan>y, <alan>z",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "<çizgi>_<alanlar>.xy / .csv",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Ad(argümanlar) biçiminde; liste kurulu OpenFOAM'dan okunur.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Akı (phi) veya vektör alanın diverjansı; süreklilik denetimi için div(phi).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Akı alanı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Akım fonksiyonu ψ (2B)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Akım çizgileri, eş-değer yüzeyleri ve kesit düzlemleri; VTK olarak yazılır, 3B görünümde açılır.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Alan integrali",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Alan istatistikleri (ortalama, varyans)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Alan-ağırlıklı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Alan-ağırlıklı ortalama",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Alanlar (en az 2)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Alanların minimum ve maksimum değeri ve konumu.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Aritmetik",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Aritmetik ortalama",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Aynı tipteki alanları toplar.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Ağırlık",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Basınç alanı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Basınç düşümü (iki yama arası)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Basınç: statik/toplam, Cp/Cp0",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Bileşen bileşen",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Bileşen bileşen (skalerde işaretli değer)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Bileşenler (x, y, z)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Bir alanın büyüklüğü, ör. hız büyüklüğü mag(U).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Bir skaler alanın hücre değerlerinin dağılımı (eşit genişlikli kutular).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Bir skaler alanın sabit değer yüzeyi (ör. Q = 100, p = 0).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Bir veya daha çok çizgi boyunca değerler.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Boş = alanın maksimumu.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Boş = alanın minimumu.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Boş = boyutsuz. Ör. [0 2 -2 0 0 0 0] (kinematik basınç).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Boş = tüm hacim.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Boş bırakılırsa tüm duvar yamaları.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Büyüklük |a|",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Büyüklükler",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Cm (sapma)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Cm (yunuslama)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Coeff",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Cs (yan kuvvet)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Debi için phi; ortalama için p, U, T …",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Debi, yüzey/hacim ortalamaları, basınç düşümü, min/maks, histogram, zaman ortalaması.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Debi-ağırlıklı (phi)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Debi-ağırlıklı alan ortalaması (phi)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Değişim katsayısı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Diverjans ∇·a",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Duvar kayma gerilmesi vektörü (sıkıştırılamazda kinematik, m²/s²).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Duvar kayma gerilmesi τw",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Duvar ve ısı büyüklükleri",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Duvar ısı akısı q",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Duvardaki ilk hücrenin boyutsuz uzaklığı; duvar fonksiyonu için 30–300, düşük-Re için ≈1.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Duvarlardaki ısı akısı [W/m²]; termofiziksel model gerekir.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Düzgün (nPoints nokta)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Düzgünlük indeksi",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Düzlem kesiti üzerinde alanlar (VTK).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Enstrofi ½|ω|²",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Geçerli bir zaman seçin",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Girdap yapılarını gösterir: Q > 0 dönmenin şekil değiştirmeye baskın olduğu bölgeler.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Girdap çekirdekleri λ2 < 0 bölgeleridir (Jeong–Hussain).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Girdaplılık büyüklüğünün karesinin yarısı.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Girdaplılık ω = ∇×U",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Gradyan ∇a",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Görselleştirme (3B)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hacim değeri (ortalama, integral)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hacim integrali",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hacim-ağırlıklı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hacim-ağırlıklı ortalama",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Her yama için ayrı: phi + toplam = debi; alan-ağırlıklı ortalama; min/maks.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Her zaman eşit (postProcess için önerilir)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Herhangi bir OpenFOAM fonksiyonu",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hesap",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hücre Courant sayısı Co = |U|Δt/Δx (yüz akısından).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hücre başına adım",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hücre bölgesi",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hücre hacimleri",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hücre hacimlerini alan olarak yazar (V).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hücre merkezleri",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hücre merkezlerini alan olarak yazar (C, Cx, Cy, Cz).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hücre yüz orta noktaları",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hız alanının rotasyoneli.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Hız ve basınçtan yeni hacim alanları üretir; zaman klasörlerine yazılır ve Sonuçlar panelinde görünür.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Isı taşınım katsayısı h",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Işınım akısı alanı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Işınım yoksa olduğu gibi bırakın.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Katsayılar",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Kendi formülünüzle yeni alan: ör. p + 0.5*magSqr(U), mag(U)/10, pos().x().",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Kesit düzlemleri, eş-değer yüzeyleri ve yamalar üzerinde alanlar (VTK).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Kip",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Kurulu OpenFOAM'daki yapılandırılmış fonksiyonlardan biri, ör. flowRatePatch(name=outlet).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Kutu sayısı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Kuvvet katsayıları Cd, Cl, Cm",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Kuvvet ve moment",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Maksimum",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Mean",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Min / maks (konumlu)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Min, maks, ortalama ve varyans; hacim-ağırlıklı ortalama seçilebilir.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Minimum",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Moment katsayıları için (ör. veter).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Noktalarda (prob), çizgiler boyunca (grafik) veya yüzeylerde (VTK) değer okuma.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Noktalardaki değerler (en yakın hücre); zaman serisi tablosu.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Normal integral (vektör)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Okunacak alanlar",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "OpenFOAM ifade dili: alan adları, + - * /, mag(), magSqr(), sqrt(), pos(), vol(), karşılaştırma ve ?: … Tırnak, $, # ve ; kullanılamaz.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "OpenFOAM post-processing functions without writing dictionaries (\"Son İşlem Fonksiyonları\" panel).\n\n* CATALOG / GROUPS      — every supported function: parameter form (types, defaults, units, help), the fields it\n                          needs, whether it runs inside the solver (`<solver> -postProcess`: it needs the\n                          turbulence / thermo model) or with the `postProcess` utility, and what it produces.\n* clean(fn, ctx)        — validates one configured function ({id, kind, name, enabled, params}); raises PostError.\n* render(fn, ctx)       — function-object dictionaries {foName: {...}} (JSON tree for foamdict) of one function.\n* plan(case, fns, opt)  — writes system/myFoamPost (utility) and system/myFoamPostSolver (solver) and returns the\n                          job steps: solver step first (its outputs can feed the utility functions), then postProcess,\n                          optional reconstructPar for decomposed-only cases, then the collector step.\n* collect(case, ...)    — what a run produced: new/updated volume fields per time, postProcessing tables (with\n                          last / mean values), sets, probes, VTK surfaces / streamlines, histograms, failed steps.\n* load / save           — the per-case function list (<case>/.myfoam/post.json).\n\nNative-Windows rules kept here: no regex keys in generated dictionaries (the mingw runtime crashes on the second\nregex it evaluates), no coded function objects, `libs (name)` with plain library names.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Orta nokta + yüzler",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Ortalama tipi",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Peclet sayısı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Referans alan Aref",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Referans basınç",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Referans basınç pRef",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Referans uzunluk lRef",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Reynolds gerilme tensörü R",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Reynolds gerilmesi R",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Sabit referans sıcaklık Tref",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Serbest -func",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Serbest akış basıncı p∞",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Serbest akış hızı U∞",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Seçilen her yama için ayrı bir tablo yazılır.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Seçilen zamanlarda veri yok",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Seçili duvarlardaki basınç ve viskoz kuvvetler, katsayılar (Cd, Cl, Cm).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Seçili yamalardaki basınç + viskoz kuvvet ve moment [N, N·m].",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Seçili zamanlar boyunca ortalama (ve RMS) alanlar: UMean, UPrime2Mean … Zaman aralığı seçin.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Seçili zamanlarda bulunmayan alanlar okunmayacak",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Skaler alanın gradyanı (vektör) veya vektör alanın gradyanı (tensör).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Statik basınç",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Statik veya toplam basınç ve basınç katsayıları; kinematik basınç rhoInf ile ölçeklenir.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Sürükleme için ön kesit alanı, kanat için kanat alanı.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Sürükleme yönüne dik olmalı.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Sürükleme/kaldırma/moment katsayıları; referans hız, alan ve uzunluk gerekir.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Sıcaklık alanı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Sıkıştırılamaz çözücülerde basınç kinematiktir (p/ρ): rhoInf ile gerçek yoğunluk verilir.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Taşınan alanlar",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Tohum",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Tohum noktaları",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Tohum çizgisi veya noktalarından başlayan akım çizgileri (VTK).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Toplam (phi ile debi)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Toplam basınç katsayısı Cp0",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Toplam basınç p0 = p + ½ρ|U|²",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Toplam/statik basınca eklenir.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Tracks",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Tüm alan veya bir hücre bölgesi üzerinde hacim ortalaması / integrali.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Türbülans modelinden Reynolds gerilmesi (simetrik tensör).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Türbülans modelinin büyüklüklerini alan olarak yazar (k, ε, ω, νt, νeff, R, I, L …).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Türbülans/ısıl modele ihtiyaç duyar: çözücü '-postProcess' kipinde çalıştırılır.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Türetilmiş alanlar",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Uzunluk ölçeği L",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Vaka ayrıştırılmamış (processor* yok); paralel çalıştırılamaz",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Vektör için önce Büyüklük, ör. mag(U).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Vektör/tensör alanını bileşenlerine ayırır (Ux, Uy, Uz).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yalnızca sıkıştırılabilir (termofiziksel modelli) çözücüler.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yama 1 (giriş)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yama 1 ortalaması − yama 2 ortalaması (multiFieldValue, subtract).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yama 2 (çıkış)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yama değeri (debi, ortalama, min/maks)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yeni alan adı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yerel (komşu hücre) sıcaklığı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yoğunluk",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yüz Peclet sayısı (taşınım/yayınım); viskoziteyi modelden okur.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yüz kesişimleri",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yüzeyde gösterilecek alanlar",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yüzeyler",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Yüzeyler (kesit, eş-yüzey, yama)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Zaman adımıyla",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Zaman aralığı a:b biçiminde olmalı (ör. 100:500, :200, 300:)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Zaman listesi sayılardan oluşmalı (ör. 100, 200, 300)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Zaman listesinde geçersiz değer:",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Zaman listesinde geçersiz değer: {0}",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "alan gerekli",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "bilinmeyen fonksiyon türü:",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "bilinmeyen fonksiyon türü: {0}",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "bilinmeyen zaman seçimi:",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "bilinmeyen zaman seçimi: {0}",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "devRhoReff (sıkıştırılabilir)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "div(<alan>)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "fonksiyon kimliği geçersiz veya yinelenmiş",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "fonksiyon tanımı geçersiz",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "fonksiyona bağlı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "grad(<alan>)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "h = q / (Tw − Tref) seçili yamalarda; termofiziksel model gerekir.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "mag(<alan>)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "p, p_rgh veya total(p) (önce Basınç fonksiyonu).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "phi: yüz akısı (yüzey alanı), U: hacim alanı.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "postProcess (alanları diskten okur)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "postProcess ({0} fonksiyon)",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "postProcess -func ile kurulu OpenFOAM'un yapılandırılmış fonksiyonlarından birini çalıştırır.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "postProcessing/<ad>/<t>/<yüzey>.vtp",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "reconstructPar (yeni alanları birleştir)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "rho (alan)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "rhoInf (sıkıştırılamaz: sabit ρ∞)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "surfaceFieldValue.dat (yama başına)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "wallHeatFlux (+ tablo)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "wallShearStress (+ tablo)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "yPlus (+ yPlus.dat tablo)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "{0} -postProcess ({1} fonksiyon)",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: '{1}' için yama seçin",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: Ad(argümanlar) biçiminde olmalı; tırnak, $, #, ;, { } kullanılamaz",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: bilinmeyen parametre tipi {1}",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: bilinmeyen yüzey tipi {1}",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: boyut [kg m s K mol A cd] biçiminde 7 sayı olmalı",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: duvar yaması yok; yama seçin",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: en az bir alan seçin",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: en az bir nokta gerekli",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: en az bir yama seçin",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: en az bir yüzey gerekli",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: en az bir çizgi gerekli",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: en az birini seçin",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: en az {1} alan gerekli",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: geçersiz ad '{1}'",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: geçersiz sayı '{1}'",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: geçersiz seçim {1}",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: ifade boş",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: ifadede tırnak, $, #, ;, { } kullanılamaz ve parantezler dengeli olmalı",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: iki farklı yama seçin",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: işlenemeyen tür {1}",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: parametreler geçersiz",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: parametreler çok büyük",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: pozitif olmalı",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: sayı gerekli",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: tam sayı gerekli",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: vektör gerekli",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: yüzey adı '{1}' geçersiz veya yinelenmiş",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: {1}: geçersiz seçim '{2}'",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: çizgi adı '{1}' geçersiz veya yinelenmiş",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "{0}: üç bileşen gerekli",
+"kind": "pattern",
+"file": "server/postproc.py"
+},
+{
+"src": "|toplam|",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Çizgi (eşit aralıklı)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Çizgi başlangıcı",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Çizgi bitişi",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Çizgi grafikleri (sets)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Çizgiler",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Çözücü -postProcess (türbülans/termo modeli gerekir)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Çözücü bilinmiyor (controlDict application); çözücü gerektiren fonksiyonlar çalıştırılamaz",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Çıkarma a − b",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Ömür (adım)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Örnekleme",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Örneklenecek / yazılacak alanlar.",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "İfade ile alan (exprField)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "İfadede geçen alanlar (postProcess kipinde önceden okunur).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "İki boyutlu akışlarda akım fonksiyonu (nokta alanı).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "İki yönlü",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "İlk alandan diğerlerini çıkarır (aynı tip).",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "İntegraller ve istatistikler",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "İstatistikler",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "İzantropik basınç (sıkıştırılabilir)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "αeff (sıkıştırılabilir)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "αt (sıkıştırılabilir)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "λ2 kriteri",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "μeff (sıkıştırılabilir)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "μt (sıkıştırılabilir)",
+"kind": "exact",
+"file": "server/postproc.py"
+},
+{
+"src": "Allclean",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "Allpre",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "if [ $rc -ne 0 ]; then",
+"kind": "exact",
+"file": "server/remote.py"
+},
+{
+"src": "<!DOCTYPE html>\n<html lang=\"",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "<!DOCTYPE html>\n<html lang=\"{0}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+"kind": "pattern",
+"file": "server/report.py"
+},
+{
+"src": "Assessment",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Caption",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Case",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Category",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Cells",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Contents",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Convergence",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Extent",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Faces",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Generated",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Heading",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Images",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Imbalance",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Inlets",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Kind",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Log",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Material",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Muted",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Notes",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Outlets",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Parallel",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Patches",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Points",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Qin",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Qout",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Quantity",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Region",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Regions",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Results",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Scheme",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Series",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Solver",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Spacer",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Steps",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Tavg",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Term",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Title",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Transport",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Turbulence",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Uavg",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Umag",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "en-US",
+"kind": "exact",
+"file": "server/report.py"
+},
+{
+"src": "Out",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "Uvec",
+"kind": "exact",
+"file": "server/results_eng.py"
+},
+{
+"src": "Label of a snapshot without the pre-restore/undo prefixes (\"Geri yükleme öncesi — X\" → \"X\").",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "çğıöşüÇĞİÖŞÜ",
+"kind": "exact",
+"file": "server/snapshots.py"
+},
+{
+"src": "Tair",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Tfuel",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Tign",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Twall",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Uair",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Ufuel",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": "Ydefault",
+"kind": "exact",
+"file": "server/starters_mphys.py"
+},
+{
+"src": ".ac",
+"kind": "exact",
+"file": "server/surfaces.py"
+},
+{
+"src": "Lines",
+"kind": "exact",
+"file": "server/surfaces.py"
+},
+{
+"src": "Name",
+"kind": "exact",
+"file": "server/surfaces.py"
+},
+{
+"src": "Polys",
+"kind": "exact",
+"file": "server/surfaces.py"
+},
+{
+"src": "Aplus",
+"kind": "exact",
+"file": "server/templates.py"
+},
+{
+"src": "Cdelta",
+"kind": "exact",
+"file": "server/templates.py"
+},
+{
+"src": "Kurganov",
+"kind": "exact",
+"file": "server/templates.py"
+},
+{
+"src": "Accept",
+"kind": "exact",
+"file": "server/updater.py"
+},
+{
+"src": "Gauss",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Schemes",
+"kind": "exact",
+"file": "server/validate.py"
+},
+{
+"src": "Hup",
+"kind": "exact",
+"file": "server/validation.py"
+}
+]

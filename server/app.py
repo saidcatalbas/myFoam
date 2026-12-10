@@ -64,7 +64,7 @@ import peercheck  # noqa: E402
 import privacy  # noqa: E402
 
 WEB = os.path.normpath(os.path.join(HERE, "..", "web"))
-VERSION = "1.8.0"
+VERSION = "1.9.0"
 
 INFO_FIELDS = {"cellLevel", "pointLevel", "nSurfaceLayers", "thickness", "thicknessFraction", "layerThickness", "cellZone",
                "processorID", "cellDist", "nonOrthoAngle", "skewness", "cellVolume", "cellAspectRatio", "faceWeight", "cellShapes",
@@ -572,6 +572,23 @@ def concretize_macros(bc, internal_text, is_vec):
     uniform = internal_text.strip().startswith("uniform")
     repl = internal_text.strip() if uniform else ("uniform (0 0 0)" if is_vec else "uniform 0")
     return {k: (repl if v == "$internalField" else v) for k, v in bc.items()}
+
+
+def _uniform_guess(doc):
+    """Uniform value for a field whose internal list no longer fits the mesh: the value of the first fixedValue-like
+    boundary with a uniform value (e.g. the inlet velocity), otherwise zero of the field's type."""
+    cls = str(doc.get(["FoamFile", "class"]) or "")
+    bf = doc.get(["boundaryField"]) or {}
+    if isinstance(bf, dict):
+        for _name, e in bf.items():
+            if not isinstance(e, dict):
+                continue
+            v = e.get("value")
+            if e.get("type") in ("fixedValue", "uniformFixedValue", "freestream", "freestreamVelocity", "freestreamPressure") \
+                    and isinstance(v, str) and v.strip().startswith("uniform"):
+                return v.strip()
+    n = pm.field_ncomp(cls)
+    return "uniform 0" if n == 1 else "uniform (" + " ".join(["0"] * n) + ")"
 
 
 def fix_internal_macros(c, rel):
@@ -2252,6 +2269,17 @@ def api_action(q, body):
         files = P.get("files") or ([P.get("file")] if P.get("file") else [])
         n = sum(fix_internal_macros(c, f) for f in files)
         return {"ok": True, "message": f"{n} '$internalField' girdisi somut değere çevrildi"}
+    if a == "uniformInternal":
+        rel = (P.get("file") or "").replace("\\", "/")
+        p = CS.safe_join(c, rel)
+        if not rel or not os.path.isfile(p):
+            raise ApiError(404, f"{rel or '?'} bulunamadı")
+        doc = fd.load(p)
+        val = str(P.get("value") or "").strip() or _uniform_guess(doc)
+        CS.backup(c, rel)
+        doc.set(["internalField"], val)
+        fd.save(doc)
+        return {"ok": True, "message": f"{rel}: internalField {val}"}
     if a == "deleteInfoFields":
         zdir = P.get("time") or "0"
         removed = []

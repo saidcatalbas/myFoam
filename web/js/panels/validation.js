@@ -3,7 +3,7 @@
 // Vaka açık olmadan da çalışır; son değerlendirme vakanın .myfoam/validation.json dosyasında saklanır.
 import { api } from '../api.js';
 import { S, scope, openCase, runSteps } from '../store.js';
-import { h, btn, badge, toast, clear, fmt, ago, spinner, iconBtn, icon, confirmDialog } from '../ui.js';
+import { h, btn, badge, toast, clear, fmt, ago, spinner, iconBtn, icon, confirmDialog, jobPercent } from '../ui.js';
 import { Plot } from '../plot.js';
 import { navigate } from '../actions.js';
 
@@ -168,10 +168,7 @@ export default async function render(root, ctx) {
       if (!j || !['running', 'queued'].includes(j.status)) return;
       const steps = j.steps || [];
       const cur = steps[j.current];
-      let pct = null;
-      if (j.lastTime != null && j.endTime) {
-        pct = Math.min(100, Math.max(0, ((j.lastTime - (j.startTime || 0)) / (j.endTime - (j.startTime || 0))) * 100));
-      }
+      const pct = jobPercent(j);
       const stepNo = Math.max(1, (j.current ?? 0) + 1);
       prog.append(
         h('div.hstack', spinner(),

@@ -5,7 +5,7 @@ kurun, çözün, son işlemini yapın ve hatalarını ayıklayın. Windows'ta ku
 ya da yönetici izni gerekmez.**
 
 [English](README.md) · [Sürüm notları](CHANGELOG.md) · [Bildirimler](NOTICE.md) · [Güvenlik](SECURITY.md) ·
-Kullanım kılavuzu: [Türkçe](docs/manual/myFoam-Kilavuz-TR.docx) / [English](docs/manual/myFoam-Manual-EN.docx) ·
+Kullanım kılavuzu: Türkçe ([PDF](docs/manual/myFoam-Kilavuz-TR.pdf), [Word](docs/manual/myFoam-Kilavuz-TR.docx)) / English ([PDF](docs/manual/myFoam-Manual-EN.pdf), [Word](docs/manual/myFoam-Manual-EN.docx)) ·
 Teknik başvuru: [docs/REFERANS.md](docs/REFERANS.md)
 
 ![CAD paneli: rüzgar tünelinde Ahmed gövdesi](docs/screenshots/01-cad.png)
@@ -14,7 +14,7 @@ Teknik başvuru: [docs/REFERANS.md](docs/REFERANS.md)
 
 | Adım | myFoam'da |
 |---|---|
-| **CAD** | Parametrik katılar (kutu, silindir, küre, koni, simit, boru, kama, dirsek, profil çekme/döndürme, STL içe aktarma), birleştir / çıkar / kesiştir, dizi, dönüşümler. Yüzlere 3B'de tıklayarak ad verin; adlar mesh yamaları olur. Akış alanı (rüzgar tüneli / kanal) sihirbazı. Kapalı, çok bölgeli STL dışa aktarır. |
+| **CAD** | XY / XZ / YZ düzlemlerinde ya da bir gövde yüzünde 2B taslak (çizgi, yay, daire, dikdörtgen, çokgen, eğri; köşe yuvarlama, pah, kırpma, ayna, ofset; yakalama, sayısal koordinat girişi, DXF ve nokta listesi içe aktarma) ve taslaktan katı: çekme (eğimli), döndürme, süpürme, loft. Parametrik katılar (kutu, silindir, küre, koni, simit, boru, kama, dirsek, STL içe aktarma), birleştir / çıkar / kesiştir, dizi, dönüşümler. Yüzlere 3B'de tıklayarak ad verin; adlar mesh yamaları olur. Akış alanı (rüzgar tüneli / kanal) sihirbazı. Kapalı, çok bölgeli STL dışa aktarır. |
 | **Geometri** | STL/OBJ/VTK içe aktarma, kapalılık ve normal denetimi, birim dönüştürme, surfaceCheck / surfaceFeatureExtract. |
 | **Mesh** | blockMesh ve snappyHexMesh sihirbazları (inceltme seviyeleri, hedef y+'dan katmanlar, `locationInMesh`'i 3B'de tıklayarak koyma), Fluent/Gmsh/STAR/… mesh içe aktarma, kötü hücreleri 3B'de gösteren checkMesh, mesh'ten önce hücre sayısı tahmini, her mesh işinden sonra otomatik **y+ raporu**. |
 | **Hazır başlangıç vakaları** | Tek tıkla mesh'lenip çözülen, parametreli hazır vakalar: kayan (AMI) rotorlu karıştırma tankı, salınan ve overset silindir, girdap kaynaklı titreşimde yaylı silindir (6 serbestlik derecesi), parçacıklı kanal (MPPICFoam), metan–hava karşıt akış alevi (reactingFoam), kavitasyonlu venturi, soğuk duvarda yoğuşma. |
@@ -24,6 +24,7 @@ Teknik başvuru: [docs/REFERANS.md](docs/REFERANS.md)
 | **Sayısal ayarlar / kontrol** | Açıklamalı fvSchemes / fvSolution düzenleyicileri ve önayarlar, 28 fonksiyon nesnesi şablonu, paralel ayrıştırma. |
 | **Çalıştırma** | Seri ya da MPI ile paralel çözüm; canlı residual, Courant sayısı ve kalan süre; ön kontrol; "yaz ve durdur"; yakınsama kararı. |
 | **Sonuçlar** | WebGL görüntüleyici: yüzeylerde alanlar, kesit, kırpma, vektörler, akım çizgileri ve eş-yüzeyler (OpenFOAM hesaplar), parçacıklar, hareketli mesh, prob, çizgi grafiği, istatistik, mühendislik özeti (debi dengesi, basınç düşümü, y+, Cd/Cl), yüzey kesiti boyunca Cp / Cf, sinyal spektrumu (FFT, Strouhal sayısı), GIF / WebM animasyon, VTK/EnSight dışa aktarma. |
+| **Son işlem fonksiyonları** | OpenFOAM fonksiyon nesnelerinden oluşan bir katalog, formdan `postProcess` ya da `<çözücü> -postProcess` ile çalışır: türetilmiş alanlar (girdaplılık, Q, λ2, gradyanlar, Courant/Péclet sayıları, toplam ve statik basınç, Cp), duvar büyüklükleri (y+, duvar kayma gerilmesi, ısı akısı), kuvvetler ve katsayılar, yüzey ve hacim istatistikleri, basınç düşümü, problar, çizgi ve yüzey örnekleme, akım çizgileri, eş-yüzeyler ve kesit düzlemleri; zaman aralığı, paralel çalışma ve CHT bölgeleri desteklenir. Tablolar çizilir, alanlar Sonuçlar'da açılır. |
 | **Çalışmalar** | Parametrik çalışma (herhangi bir sınır değeri, viskozite, ısı gücü, mesh boyutu ya da sözlük girdisi; tam faktöriyel ya da tek tek) varyant kopyalarında çözülür; sonuç tablosu ve grafikler. Ağ Yakınsama İndeksi (GCI, Celik vd. 2008) ile mesh bağımsızlığı. 2–4 vakanın yan yana karşılaştırması. |
 | **Rapor** | Tek tıkla HTML ve Word (DOCX) raporu: vaka kurulumu, mesh, yakınsama, mühendislik özeti, grafikler ve açıklamalı 3B görünümler. |
 | **Doğrulama** | Kendini kurup çözen ve yayımlanmış verilerle karşılaştıran yedi klasik test vakası: kapak sürüklemeli kavite (Ghia vd.), Poiseuille, Blasius, silindir Strouhal sayısı, geriye dönük basamak, kompozit duvar. |
@@ -49,7 +50,8 @@ Kayıpsız düzenleme: formlar OpenFOAM sözlüklerinde yalnızca değiştirdiğ
 | ![Eşlenik ısı transferi: hava kanalında ısıtılan blok](docs/screenshots/11-cht.png) | ![Derleyici](docs/screenshots/10-compiler.png) |
 | ![Hazır başlangıç vakaları](docs/screenshots/12-starters.png) | ![Parçacıklı kanal akışı (MPPICFoam)](docs/screenshots/13-particles.png) |
 | ![Mesh bağımsızlığı (GCI)](docs/screenshots/14-gci.png) | ![Doğrulama: kapak sürüklemeli kavite, Re = 100](docs/screenshots/15-validation.png) |
-| ![CHT enerji dengesi ve ısı taşınım katsayısı](docs/screenshots/16-cht-balance.png) | |
+| ![CHT enerji dengesi ve ısı taşınım katsayısı](docs/screenshots/16-cht-balance.png) | ![Taslak düzenleyici: Ahmed gövdesinin yan profili](docs/screenshots/17-cad-sketch.png) |
+| ![İki taslağın çekilmesiyle oluşan katı](docs/screenshots/18-cad-solid.png) | ![Son işlem fonksiyonları](docs/screenshots/19-post.png) |
 
 ## İndirme ve çalıştırma (Windows 10/11, 64 bit)
 

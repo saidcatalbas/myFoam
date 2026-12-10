@@ -1,0 +1,19 @@
+{
+ "kaydediliyor…": "guardando…",
+ "kaydedilmedi…": "sin guardar…",
+ "kaydedildi": "guardado",
+ "Izgaraya yakala (G)": "Ajustar a la rejilla (G)",
+ "Izgara": "Rejilla",
+ "Simit (torus)": "Toro",
+ "Ayna…": "Simetría…",
+ "Q-kriteri": "Criterio Q",
+ "ortalama": "media",
+ "varyans": "varianza",
+ "termo": "termo",
+ "Varyans (Prime2Mean)": "Varianza (Prime2Mean)",
+ "TASLAKLAR": "CROQUIS",
+ "postProcessing/<ad>/<t>/<alan>": "postProcessing/<nombre>/<t>/<campo>",
+ "postProcessing/sets/<ad>/<t>/*.vtp": "postProcessing/sets/<nombre>/<t>/*.vtp",
+ "postProcessing/<ad>/<t>/iso.vtp": "postProcessing/<nombre>/<t>/iso.vtp",
+ "postProcessing/<ad>/<t>/plane.vtp": "postProcessing/<nombre>/<t>/plane.vtp"
+}

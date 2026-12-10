@@ -1,0 +1,13 @@
+{
+ "Ofset": "Versatz",
+ "Git": "Gehe zu",
+ "İç alanı uniform değere çevir (giriş değeri ya da sıfır)": "Inneres Feld einheitlich machen (Einlasswert oder null)",
+ "Hücre listesini tek bir değerle değiştirir: sabit değerli bir sınırın (ör. giriş) değeri, yoksa sıfır. Mesh yeniden oluşturulduktan sonra eski listeler yeni mesh ile uyuşmaz.": "Ersetzt die Zellliste durch einen einzigen Wert: den Wert eines Rands mit festem Wert (z. B. des Einlasses), sonst null. Nach der Neuerzeugung des Netzes passen alte Listen nicht mehr zum neuen Netz.",
+ "nonuniform (setFields, mapFields ya da potentialFoam ile yazılmış)": "nicht einheitlich (von setFields, mapFields oder potentialFoam geschrieben)",
+ "ascii (okunabilir)": "ascii (lesbar)",
+ "Uniform yap": "Einheitlich machen",
+ "Daire (C)": "Kreis (C)",
+ "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış (ör. önceki mesh'te potentialFoam, setFields ya da bir çözüm tarafından). İç alanı uniform bir değerle yeniden oluşturun (Başlangıç panelinde \"Uniform yap\") ya da mapFields ile yeni mesh'e aktarın.": "Die Liste in {0} enthält {1} Werte, das Netz erwartet jedoch {2} Elemente. Die Felddatei wurde für ein anderes (altes) Netz geschrieben (z. B. von potentialFoam, setFields oder einer Lösung auf dem vorherigen Netz). Erzeugen Sie das innere Feld mit einem einheitlichen Wert neu (\"Einheitlich machen\" im Bereich Anfangsbedingungen) oder übertragen Sie es mit mapFields auf das neue Netz.",
+ "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış. Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; silinmesi güvenlidir.": "Die Liste in {0} enthält {1} Werte, das Netz erwartet jedoch {2} Elemente. Die Felddatei wurde für ein anderes (altes) Netz geschrieben: Nach der Neuerzeugung des Netzes sind alte Ergebnis-/Infofelder übrig geblieben. Diese Datei ist ein von snappyHexMesh geschriebenes Infofeld; sie kann gefahrlos gelöscht werden.",
+ "{0} bulunamadı": "{0} nicht gefunden"
+}

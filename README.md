@@ -4,7 +4,7 @@
 CFD cases from one window. On Windows it runs out of the box: no WSL, no OpenFOAM installation, no admin rights.**
 
 [Türkçe](README.tr.md) · [Changelog](CHANGELOG.md) · [Notices](NOTICE.md) · [Security](SECURITY.md) ·
-User manual: [English](docs/manual/myFoam-Manual-EN.docx) / [Türkçe](docs/manual/myFoam-Kilavuz-TR.docx)
+User manual: English ([PDF](docs/manual/myFoam-Manual-EN.pdf), [Word](docs/manual/myFoam-Manual-EN.docx)) / Türkçe ([PDF](docs/manual/myFoam-Kilavuz-TR.pdf), [Word](docs/manual/myFoam-Kilavuz-TR.docx))
 
 ![CAD panel: Ahmed body in a wind tunnel](docs/screenshots/en/01-cad.png)
 
@@ -15,7 +15,7 @@ User manual: [English](docs/manual/myFoam-Manual-EN.docx) / [Türkçe](docs/manu
 
 | Step | In myFoam |
 |---|---|
-| **CAD** | Parametric solids (box, cylinder, sphere, cone, torus, pipe, wedge, bend, extruded/revolved profile, STL import), boolean union / subtract / intersect, patterns, transforms. Name faces by clicking them in 3D; names become mesh patches. Flow-domain (wind tunnel / channel) wizard. Exports closed, multi-region STL. |
+| **CAD** | 2D sketches on the XY / XZ / YZ planes or on a body face (lines, arcs, circles, rectangles, polygons, splines; fillet, chamfer, trim, mirror, offset; snapping, typed coordinates, DXF and point-list import) turned into solids by extrude (with draft), revolve, sweep and loft. Parametric solids (box, cylinder, sphere, cone, torus, pipe, wedge, bend, STL import), boolean union / subtract / intersect, patterns, transforms. Name faces by clicking them in 3D; names become mesh patches. Flow-domain (wind tunnel / channel) wizard. Exports closed, multi-region STL. |
 | **Geometry** | STL/OBJ/VTK import, closedness and normal checks, unit conversion, surfaceCheck / surfaceFeatureExtract. |
 | **Mesh** | blockMesh and snappyHexMesh wizards (refinement levels, layers from a target y+, `locationInMesh` by clicking in 3D), mesh import from Fluent/Gmsh/STAR/…, checkMesh with bad cells shown in 3D, cell-count estimate before meshing, automatic **y+ report** after every meshing job. |
 | **Starter cases** | Ready, parameterised cases that mesh and run in one click: stirred tank with a sliding (AMI) rotor, oscillating and overset cylinders, a spring-mounted cylinder in vortex-induced vibration (6-DoF), particle-laden channel (MPPICFoam), methane–air counterflow flame (reactingFoam), cavitating venturi, condensation on a cold wall. |
@@ -25,6 +25,7 @@ User manual: [English](docs/manual/myFoam-Manual-EN.docx) / [Türkçe](docs/manu
 | **Numerics / control** | Annotated fvSchemes / fvSolution editors with presets, 28 function-object templates, parallel decomposition. |
 | **Run** | Serial or MPI-parallel runs with live residuals, Courant number and remaining time; pre-flight check; "write and stop"; convergence verdict. |
 | **Results** | WebGL viewer: fields on surfaces, slices, clips, vectors, streamlines and iso-surfaces (computed by OpenFOAM), particles, moving meshes, probes, line plots, statistics, engineering summary (flow balance, pressure drop, y+, Cd/Cl), Cp / Cf along a surface cut, signal spectrum (FFT, Strouhal number), GIF / WebM animation export, VTK/EnSight export. |
+| **Post-processing functions** | A catalogue of OpenFOAM function objects run with `postProcess` or `<solver> -postProcess` from a form: derived fields (vorticity, Q, λ2, gradients, Courant/Péclet numbers, total and static pressure, Cp), wall quantities (y+, wall shear stress, heat flux), forces and coefficients, surface and volume statistics, pressure drop, probes, line and surface sampling, streamlines, iso-surfaces and cutting planes; for a time range, in parallel and per CHT region. Tables are plotted and fields open in Results. |
 | **Studies** | Parametric studies (any boundary value, viscosity, heat power, mesh size or dictionary entry; full factorial or one at a time) run as variant copies, with a result table and plots. Mesh independence with the Grid Convergence Index (Celik et al. 2008). Side-by-side comparison of 2–4 cases. |
 | **Report** | One-click HTML and Word (DOCX) report: case setup, mesh, convergence, engineering summary, charts and 3D views with captions. |
 | **Validation** | Seven classic benchmark cases (lid-driven cavity vs. Ghia et al., Poiseuille, Blasius, cylinder Strouhal number, backward-facing step, composite wall) that build, run and compare themselves with the published data. |
@@ -47,7 +48,8 @@ Lossless editing: forms change only the entry you edit inside OpenFOAM dictionar
 | ![Conjugate heat transfer: heated block in an air channel](docs/screenshots/en/11-cht.png) | ![Compiler](docs/screenshots/en/10-compiler.png) |
 | ![Starter cases](docs/screenshots/en/12-starters.png) | ![Particle-laden channel (MPPICFoam)](docs/screenshots/en/13-particles.png) |
 | ![Mesh independence (GCI)](docs/screenshots/en/14-gci.png) | ![Validation: lid-driven cavity, Re = 100](docs/screenshots/en/15-validation.png) |
-| ![CHT energy balance and heat transfer coefficient](docs/screenshots/en/16-cht-balance.png) | |
+| ![CHT energy balance and heat transfer coefficient](docs/screenshots/en/16-cht-balance.png) | ![Sketch editor: side profile of the Ahmed body](docs/screenshots/en/17-cad-sketch.png) |
+| ![Solid from two extruded sketches](docs/screenshots/en/18-cad-solid.png) | ![Post-processing functions](docs/screenshots/en/19-post.png) |
 
 ## Download and run (Windows 10/11, 64-bit)
 

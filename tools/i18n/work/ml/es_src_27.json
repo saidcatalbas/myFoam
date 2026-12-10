@@ -1,0 +1,15 @@
+[
+ {
+  "k": "toplam",
+  "en": "total"
+ },
+ {
+  "k": "viskoz",
+  "en": "viscous"
+ },
+ {
+  "k": "OpenFOAM katsayı dosyası (t={0}): {1}",
+  "en": "OpenFOAM coefficient file (t={0}): {1}",
+  "pattern": true
+ }
+]

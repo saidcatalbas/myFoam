@@ -1,7 +1,7 @@
 // Çalıştır paneli: adım hattı, ön kontrol, canlı izleme
 import { api } from '../api.js';
 import { S, runSteps, setDict, refreshSummary, refreshMesh, scope, solverInfo, loadDict, invalidateDicts } from '../store.js';
-import { h, btn, icon, iconBtn, section, toast, row, input, select, toggle, clear, confirmDialog, fmt, duration, ago, empty, modal } from '../ui.js';
+import { h, btn, icon, iconBtn, section, toast, row, input, select, toggle, clear, confirmDialog, fmt, duration, ago, empty, modal, jobPercent } from '../ui.js';
 import { Plot } from '../plot.js';
 import { navigate, validateCase, diagnoseJob } from '../actions.js';
 import { renderIssues } from './diagnostics.js';
@@ -162,10 +162,10 @@ export default async function render(root) {
     clear(jobCard);
     if (!j) { jobCard.appendChild(h('div.muted', 'Henüz iş yok.')); return; }
     const conv = j.convergence && !j.convergence.error ? j.convergence : null;
-    let pct = j.lastTime != null && j.endTime ? Math.min(100, Math.max(0, ((j.lastTime - (j.startTime || 0)) / (j.endTime - (j.startTime || 0))) * 100)) : null;
+    let pct = jobPercent(j);
     if (conv && conv.converged) pct = 100;
     let eta = '';
-    if (pct && pct > 0.5 && j.exec && j.status === 'running') eta = ' · kalan ≈ ' + duration(j.exec[0] * (100 - pct) / pct);
+    if (pct && pct > 0.5 && j.exec && j.status === 'running') eta = ' · kalan ≈ ' + duration(j.exec[1] * (100 - pct) / pct);   // exec = [tIndex, ExecutionTime, ClockTime]
     jobCard.append(
       h('div.hstack', h('b.grow', j.title), h('span.badge', { class: { running: 'info', done: 'ok', failed: 'error', stopped: 'warn', interrupted: 'warn' }[j.status] || '' }, { interrupted: 'yarıda kaldı' }[j.status] || j.status),
         j.orphan ? h('span.badge.warn', { title: 'Önceki sunucu oturumundan kalan çözücü yeniden bağlandı' }, 'yeniden bağlandı') : null,
@@ -190,7 +190,7 @@ export default async function render(root) {
         `${f.field} ${f.last.toExponential(1)}${f.target ? ' / ' + f.target.toExponential(0) : ''}`));
     }
     const mchips = (c.monitored || []).map((m) => h('span.badge', { class: m.settled ? 'ok' : 'warn', title: `${m.fo}: son pencere ortalaması ${fmt(m.mean, 5)}, önceki pencereye göre değişim %${(m.drift * 100).toFixed(2)}` },
-      `${m.name} = ${fmt(m.last, 4)} ${m.settled ? '✓ oturdu' : '↕ değişiyor'}`));
+      m.settled ? `${m.name} = ${fmt(m.last, 4)} ✓ oturdu` : `${m.name} = ${fmt(m.last, 4)} ↕ değişiyor`));
     return h('div.stack', { style: { gap: '4px' } },
       h('div.hstack', h('span.badge', { class: tone }, { converged: 'yakınsadı', 'targets-met': 'hedefler sağlandı', 'not-converged': 'yakınsamadı', diverged: 'ıraksadı', running: 'izleniyor', transient: 'geçici' }[c.verdict] || c.verdict), h('span.grow', c.text)),
       chips.length ? h('div.hstack', { style: { flexWrap: 'wrap', gap: '4px' } }, h('span.faint', 'Residual / hedef:'), ...chips) : null,

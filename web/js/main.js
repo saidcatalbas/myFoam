@@ -1,7 +1,7 @@
 // myFoam — application shell
 import { api, connectEvents } from './api.js';
 import { S, on, emit, openCase, refreshSummary, refreshMesh, runningJob, regions, setRegion, isMultiRegion } from './store.js';
-import { h, icon, iconBtn, btn, toast, modal, menu, splitter, clear, select, input, badge, flash, duration, fmt, ago, toggle as toggleCtl } from './ui.js';
+import { h, icon, iconBtn, btn, toast, modal, menu, splitter, clear, select, input, badge, flash, duration, fmt, ago, jobPercent, toggle as toggleCtl } from './ui.js';
 import { initScene, loadBoundary, scene } from './scene.js';
 import { LogView } from './logview.js';
 import { navigate, validateCase, diagnoseJob } from './actions.js';
@@ -26,6 +26,7 @@ const PANELS = [
   { id: 'study', label: 'Parametrik Çalışma', icon: 'list', group: 'Çözüm' },
   { id: 'remote', label: 'Uzak Çalıştırma', icon: 'link', group: 'Çözüm' },
   { id: 'results', label: 'Sonuçlar', icon: 'eye', group: 'Son işlem' },
+  { id: 'post', label: 'Son İşlem Fonksiyonları', icon: 'wand', group: 'Son işlem' },
   { id: 'plots', label: 'Grafikler', icon: 'chart', group: 'Son işlem' },
   { id: 'compare', label: 'Karşılaştır', icon: 'copy', group: 'Son işlem' },
   { id: 'report', label: 'Rapor', icon: 'download', group: 'Son işlem' },
@@ -420,10 +421,8 @@ function updateConsoleStatus(j) {
   if (!el || !j) return;
   const step = j.steps && j.steps[j.current];
   let t = `${j.status === 'running' ? '●' : ''} ${step ? step.name : ''}`;
-  if (j.lastTime != null && j.endTime) {
-    const pct = Math.min(100, Math.max(0, ((j.lastTime - (j.startTime || 0)) / (j.endTime - (j.startTime || 0))) * 100));
-    t += ` · t=${fmt(j.lastTime)} / ${fmt(j.endTime)} (%${pct.toFixed(1)})`;
-  }
+  const pct = jobPercent(j);
+  if (pct != null) t += ` · t=${fmt(j.lastTime)} / ${fmt(j.endTime)} (%${pct.toFixed(1)})`;
   if (j.phase) t += ` · ${j.phase}`;
   if (j.exec) t += ` · ${duration(j.exec[1])}`;
   el.textContent = t;

@@ -1,0 +1,2372 @@
+[
+{
+"src": "\"{0}\" taslağında kapalı bölge yok",
+"kind": "pattern",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "\"{0}\" taslağındaki bölgeler kendini kesiyor",
+"kind": "pattern",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "\"{0}\": kendini kesen {1} bölge atlandı",
+"kind": "pattern",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "\"{0}\": loft kesitinde tek, deliksiz kapalı döngü olmalı",
+"kind": "pattern",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "\"{0}\": {1} açık uç, {2} dallanma — kapalı olmayan çizgiler yok sayıldı",
+"kind": "pattern",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Aynı taslak loft'ta iki kez kullanılamaz",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Başvurulan taslak bulunamadı (silinmiş olabilir)",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Döndürme ekseni bulunamadı (taslakta bir çizgi seçin)",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Eksen çizgisinin uzunluğu sıfır",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Eğim açısı bu profil için çok büyük (kenar kayboluyor)",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Eğim açısı bu profil için çok büyük (kesit kayboluyor)",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Eğim açısı bu profil için çok büyük (kesit kendini kesiyor)",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Eğim açısı ±89°'den küçük olmalı",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Eğim açısı: profilde çok sivri bir köşe var",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Loft için en az iki kesit taslağı seçin",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Loft kesitleri aynı yerde",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Profil döndürme ekseni üzerinde",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Profil döndürme ekseninin iki yanına taşıyor",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Profil düzlemi yolun başlangıcına dik değil: profil, yola dik düzleme izdüşürüldü",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Profil ve yol farklı taslaklar olmalı",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Seçili bölge taslakta yok",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Süpürme için profil ve yol taslağı seçin",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Taslak seçilmedi: Özellikler bölümünden bir taslak seçin",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Yol kendi üzerine geri dönüyor (180° köşe)",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Yol çok kısa",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "bilinmeyen özellik {0}",
+"kind": "pattern",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Çekme aralığı boş (iki mesafenin toplamı pozitif olmalı)",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Çekme mesafesi sıfır olamaz",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Özelliğin hacmi sıfır",
+"kind": "exact",
+"file": "web/js/cad/features.js"
+},
+{
+"src": "Delik dış sınıra bağlanamadı (profil kendini kesiyor olabilir)",
+"kind": "exact",
+"file": "web/js/cad/kernel.js"
+},
+{
+"src": "Kapak üçgenlenemedi (profil kendini kesiyor olabilir)",
+"kind": "exact",
+"file": "web/js/cad/kernel.js"
+},
+{
+"src": "Boolean",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Döndürme (nokta listesi)",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Döndürme (taslaktan)",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Loft (kesitler arası geçiş)",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Süpürme",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Taslak",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Yalnızca nokta listeli profil çekme / döndürme dönüştürülebilir",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Çekme (taslaktan)",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Ayna ekseni bir çizgi olmalı",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Ayna çizgisinin uzunluğu sıfır",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Bu köşeye bu yarıçapta yuvarlama sığmıyor",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Eğri (spline) kırpılamaz; silebilir ya da noktalarını düzenleyebilirsiniz",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Köşe bulunamadı",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Ofset bir yayın yarıçapını sıfırlıyor: mesafeyi küçültün",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Ofset dairenin yarıçapını sıfırlıyor",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Ofset mesafesi bu döngü için çok büyük",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Ofset mesafesi sıfır olamaz",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Pah mesafesi kenarlardan uzun",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Pah mesafesi pozitif olmalı",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Seçilen varlık kapalı bir döngüye ait değil (yardımcı olmayan, kapalı bir profil seçin)",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Tek yaydan oluşan döngü ofsetlenemez",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Yarıçap pozitif olmalı",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Yol taslağı boş",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Yol taslağında birbirine bağlı olmayan parçalar var",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Yol taslağında dallanma var: yol tek bir zincir olmalı",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Yol taslağında tek bir zincir olmalı",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "Yol taslağında tek bir zincir olmalı (kapalı daire/eğri başka varlıkla birlikte kullanılamaz)",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "yüz düzlemi",
+"kind": "exact",
+"file": "web/js/cad/sketch.js"
+},
+{
+"src": "\"(x y) (x y) …\" biçiminde nokta listesi (eski profil biçimi). Ardışık noktalar çizgiyle birleştirilir.",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "\"(x y) (x y) …\" nokta listesinden çoklu çizgi ekle",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "ASCII DXF dosyasından LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE, SPLINE",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Alt",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Araç",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Asılları koru",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Ayna (M)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Ayna: aynalanacak varlıkları seçin, sonra ayna ekseni olacak çizgiye tıklayın (Shift+tık: seçime ekle/çıkar)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Açık uç var: profil kapanmıyor (kırmızı halkalar). Uçları birleştirin ya da açık çizgileri yardımcı yapın.",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Açıkken asıllar yerinde kalır, kopyalar eklenir",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Başlangıç (x y)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Başlangıç açısı",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Başlangıç sabit kalır",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Bir sonraki noktayı yazın ve Enter'a basın",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Bitiş (x y)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Bitiş açısı",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Boyut (dosya biriminde)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Burada tam iki çizgi/yayın buluştuğu bir köşe yok",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "DXF dosyasında desteklenen varlık bulunamadı (LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE, SPLINE; ASCII)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "DXF içe aktar",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Daire",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Daire: merkez",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Daire: çevre üzerinde bir nokta (tek sayı = yarıçap)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Dallanma: bir noktada ikiden çok kenar buluşuyor (turuncu halkalar). Fazla kenarı kırpın ya da yardımcı yapın.",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Dikdörtgen: bir köşe",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Dikdörtgen: iki köşe (R)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Dikdörtgen: ilk köşe",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Dikdörtgen: karşı köşe (@dx dy ile boyut yazılabilir)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Dikdörtgen: merkez",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Dikdörtgen: merkez ve köşe",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Dikdörtgenin genişliği ya da yüksekliği sıfır",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Dosyanın birimi",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Döndür: hedef açı (referans noktasının gideceği yer)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Döndür: referans noktası",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Döndür: varlıkları seçin, sonra dönme merkezine tıklayın",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Döngü",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Düzgün çokgen (P)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Eklenecek varlık bulunamadı",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "En az 2 nokta gerekli",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Eğri (spline)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Eğri (spline): noktalardan geçer (S)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Eğri bu noktalardan geçer",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Eğri için en az 2 nokta gerekli",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Eğri çözünürlüğü",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Eğri: ilk nokta",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Eğri: sonraki noktalar. Çift tık, Enter ya da sağ tık bitirir; ilk noktaya tıklamak eğriyi kapatır",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Geometri tam saklanır; çokgenleştirme yalnızca katı oluşturulurken uygulanır.",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Izgara yakalama",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kapalı",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kapalı (son nokta ilkine bağlanır)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kapalı bölge",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kapalı bölge yok. Çekme / döndürme için kapalı bir profil çizin; süpürme yolu ve eksenler açık olabilir.",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kapalı döngü ofseti (O)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kapalıysa varlıklar aynalanıp yerinden taşınır",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kaydetmeden kapat",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kenar sayısı",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kenarlar kesişiyor: profil kendini kesiyor (kırmızı ×). Kırp aracıyla fazlalıkları silin.",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kimlik",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kimlikler, katının yan yüz adlarında kullanılır (ör. çekme1_e3).",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kiriş toleransı",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Konum (x y)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Koordinat anlaşılamadı. Örnekler: \"0.5 0.2\", \"@0.1 0\", \"@0.25<30\", ya da tek sayı (uzunluk / yarıçap)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Köşe yuvarlama (F)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Köşe yuvarlama: iki çizgi/yayın buluştuğu köşeye tıklayın (yarıçap sağda)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Köşeden her iki kenar boyunca",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kırp (T)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kırp: silinecek parçaya tıklayın (parça, varlığın diğer varlıklarla en yakın kesişimleri arasıdır)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Merkez (x y)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Mesafe",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Nesne yakalama",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Nokta: konuma tıklayın",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Noktalar (x y)…",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Noktalardan çoklu çizgi",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Ofset: kapalı bir döngünün herhangi bir kenarına tıklayın (mesafe sağda: + dışa, − içe)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Pah",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Pah: iki çizgi/yayın buluştuğu köşeye tıklayın (mesafe sağda)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Pozitif: döngünün dışına, negatif: içine",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Profil",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Profile girmez; eksen / yol / kılavuz olarak kullanılır",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Saat yönü tersine pozitif",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Segment",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Seç ve sürükle (Esc)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Seçili varlık",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Seçili varlık yok. Düzenlemek için bir varlığa tıklayın.",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Seçili varlıkları sil (Delete)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Seçili varlıkları yardımcı yap / normal yap (X)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Seçiliyi döndür",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Seçiliyi ötele",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Shift",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Süpürme açısı",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Sığdır (Home)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Tam çember başına segment",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Tam çember bu kadar kenarla çokgenleşir; yaylar açılarıyla orantılı",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Taslak kaydedildi, ancak profil kendini kesiyor: katı oluşturulamayabilir",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Taslak metre cinsindendir; değerler bu çarpanla ölçeklenir",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Taslaktaki değişiklikler kaydedilmeden kapatılsın mı?",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Taslağı kaydet ve kapat",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Taşı / kopyala",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Taşı: hedef noktaya tıklayın (@dx dy yazılabilir)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Taşı: taşınacak varlıkları seçin, sonra taban noktasına tıklayın (Shift+tık: seçime ekle/çıkar)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Tıkla: seç (Shift: ekle/çıkar) · sürükle: taşı (bağlı uçlar izler) · uç noktayı sürükle: köşeyi taşı · boşlukta sürükle: kutu seçimi (soldan sağa: tamamen içindekiler, sağdan sola: değenler) · çift tık: bağlı zinciri seç",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Uzunluk",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Uç / orta / merkez / kesişim noktalarına yakala",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Varlık",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Varlıklar",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yardımcı",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yardımcı olarak çiz",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yardımcı varlık",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yardımcı varlıklar profile girmez; döndürme ekseni ya da süpürme yolu olarak kullanılabilir (X)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yardımcı yap / kaldır",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay başlangıçtan bitişe saat yönü tersine gider",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay bütünüyle taşınır",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay ile kirişi arasındaki en büyük uzaklık",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay: başlangıç noktası",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay: başlangıç noktası (yarıçapı belirler; tek sayı = yarıçap)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay: başlangıç, bitiş, ara nokta (A)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay: bitiş noktası",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay: bitiş noktası. Fareyi yayın gitmesini istediğiniz yönde döndürün",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay: merkez",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay: merkez, başlangıç, bitiş",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yay: yayın geçtiği bir nokta",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yeni varlıklar normal çizilecek",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yeni varlıklar yardımcı olarak çizilecek",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "inç (in)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "kesişim",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "milimetre (mm)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "orta nokta",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "uç nokta",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "x ekseninden saat yönü tersine; başlangıç sabit",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "x y   ·   @dx dy   ·   @uzunluk<açı   ·   uzunluk",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Çizgi",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Çizgi (L)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Çizgi: başlangıç noktasına tıklayın (ya da aşağıya koordinat yazın)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Çizgi: sonraki nokta (zincir sürer). Başlangıca tıklamak döngüyü kapatır; sağ tık ya da Esc bitirir. Tek sayı = bu uzunlukta, fare yönünde",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Çokgen: bir köşe (kenar sayısı sağdaki seçeneklerde; tek sayı = çevrel yarıçap)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Çokgen: merkez",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Öteleme (dx dy)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Üç nokta aynı doğru üzerinde: yay çizilemez",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "çeyrek nokta",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "ızgara",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": ".ed-tip",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "<div class=\"ed-tip-item ed-tip-{0}\"><span class=\"ed-tip-sev\">{1}</span>{2}</div>",
+"kind": "pattern",
+"file": "web/js/editor.js"
+},
+{
+"src": "Enter",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Escape",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Field",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Info",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Istream",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "List",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Ostream",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Perr",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Pout",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Slash",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Switch",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Tab",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Time",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Type",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "Zero",
+"kind": "exact",
+"file": "web/js/editor.js"
+},
+{
+"src": "ed-root ed-lang-{0}",
+"kind": "pattern",
+"file": "web/js/editor.js"
+},
+{
+"src": "Urel",
+"kind": "exact",
+"file": "web/js/forms.js"
+},
+{
+"src": "End",
+"kind": "exact",
+"file": "web/js/logview.js"
+},
+{
+"src": "Home",
+"kind": "exact",
+"file": "web/js/logview.js"
+},
+{
+"src": "Insert",
+"kind": "exact",
+"file": "web/js/logview.js"
+},
+{
+"src": ".sec",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Mesh",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Salih Said ÇATALBAŞ",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "Son İşlem Fonksiyonları",
+"kind": "exact",
+"file": "web/js/main.js"
+},
+{
+"src": "bc-warn-sec",
+"kind": "exact",
+"file": "web/js/panels/boundary.js"
+},
+{
+"src": "\"{0}\" taslağı silinemez: {1} bu taslağı kullanıyor. Önce o özellikleri silin ya da başka bir taslağa bağlayın.",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "360 = tam devir; daha küçük açı başlangıç/bitiş kapaklı dilim verir",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "3B görünümde taslak düzlemi olacak düz bir gövde yüzüne tıklayın (Esc: iptal)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Açık uç var: profil kapanmıyor. Çekme ve döndürme yalnızca kapalı bölgeleri kullanır.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Başlangıç noktası",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bir düzlemde 2B taslak çizin: çizgi, yay, daire, dikdörtgen, eğri, köşe yuvarlama, kırpma, ofset…",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bir gövde yüzünün düzleminde…",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bir gövdenin yüzüne tıklayın",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Birleştir (ekle)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Boolean düğümünü seç",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bu taslak henüz bir katıda kullanılmıyor.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bu taslaktan döndür",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bu taslaktan çek",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bu özellik bir boolean işleminin parçası:",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bu üçgenin normali belirlenemedi",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Delete",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Döndürerek",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Düzlem",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Düzlem konumu",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Eski yöntem: profil noktalarını \"(x y) (x y) …\" metni olarak girin",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Eğim açısı (draft)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Gövde yüzü düzlemi",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Gövdeden çıkar (kes)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Hedef gövde",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Her kesit taslağı tek bir kapalı döngü içermeli (delik yok). Ardışık kesitler düz yüzlerle bağlanır.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kesit ekle…",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kesiti çıkar",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kesitler (sırayla)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kesiştir (ortak hacim)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kullanan özellikler",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kullanılan bir taslak silinemez",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Loft",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Loft için kesit taslaklarını Özellikler bölümünden sırayla ekleyin (ya da önce Ctrl+tık ile seçin).",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Mevcut gövdeyle işlem",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Nokta listesi düzenlenebilir bir taslağa dönüştürüldü; gövde artık bu taslaktan oluşturuluyor (Ctrl+Z ile geri alınabilir).",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Nokta listesinden…",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Nokta listesini düzenlenebilir bir taslağa ve taslaktan çekme/döndürme özelliğine dönüştürür; geometri ve yüz adları korunur",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Normal",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Normal boyunca kaydırma",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Normal yönünde",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Normale dik olmalı; değilse izdüşümü alınır",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Pozitif: kesit ilerledikçe daralır; negatif: genişler; 0: düz çekme",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Profil döndür",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Profil eksenin yalnızca bir yanında olmalı; eksen üzerindeki kenarlar kapalı uç verir",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Profil taslağı",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Profil taslağını başka bir taslaktaki yol boyunca süpürür (önce profil, sonra yol taslağını Ctrl+tık ile seçin)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Profil yolun başına taşınmaz: profil taslağını yolun başlangıç noktasında, yola dik bir düzleme çizin. Kesit yol boyunca en az dönen çerçeveyle taşınır.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Segment (tam devir)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Segment (tam çember)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Seçilen yüz tam düz değil: tıklanan üçgenin düzlemi kullanıldı",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Seçili taslağın kapalı bölgelerini düzleme dik çeker (delikler korunur)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Simetrik (iki yana yarı yarıya)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Sonuç bir boolean düğümü olur (hedef önce, bu özellik araç); sonradan çözülebilir",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Süpür",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Süpürülecek kesit (kapalı bölge); yolun başlangıcına dik ve orada olmalı",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslak bölgesini taslağın x / y ekseni ya da bir yardımcı çizgi etrafında döndürür",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslak düzenleyicide aç (taslağa dönüştür)…",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslak düzenleyicide aç…",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslak kenarları kesişiyor: profil kendini kesiyor.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslak normali: XY → +z, XZ → −y, YZ → +x, yüz düzleminde yüzün dış normali",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslak x yönü",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslaklar",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslaklar: \"Taslak…\" ile bir düzlem (XY, XZ, YZ ya da bir gövde yüzü) seçip düzenleyicide çizin; sonra taslağı seçip Çek / Döndürerek / Süpür / Loft ile katı oluşturun. Taslak değişince katı kendiliğinden güncellenir; yan yüzler taslak varlık kimliğiyle (e1, e2…) adlandırılır.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslaktaki kapalı bölgelerden hangileri kullanılsın (bölge kimliği: dış sınırındaki en küçük numaralı varlık)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslağı 3B görünümde gizle",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslağı 3B görünümde göster",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslağı düzenle",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslağı düzenle…",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslağın (0, 0) noktası",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslağın x ekseni",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslağın y ekseni",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Ters yönde",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Ters yöndeki mesafe",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Tüm taslakları 3B görünümde göster/gizle (kullanılmayan ve seçili taslaklar her zaman görünür)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "XY düzlemi (üstten, normal +z)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "XY: z, XZ: y, YZ: x koordinatı; yüz düzleminde normal yönünde kaydırma",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "XZ düzlemi (önden, normal −y)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "YZ düzlemi (yandan, normal +x)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yan yüz ({0})",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yardımcı varlıklar varsa yalnızca onlar, yoksa tüm varlıklar tek bir açık ya da kapalı zincir oluşturmalı",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yardımcı çizgi {0}",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yay, daire ve eğriler katı oluşturulurken bu ayarla çokgenleştirilir",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yol taslağı",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "var(--accent)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "var(--accent-soft)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "var(--danger-soft)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "var(--text-faint)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Çek",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Çekme \"normal yönünde\" bu yöne gider",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Çift tık da düzenleyiciyi açar",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Önce bir taslak oluşturun (\"Taslak…\" düğmesi), sonra taslağı seçip bu işlemi uygulayın.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "İki ya da daha çok kesit taslağı arasında geçiş katısı (kesitleri sırayla Ctrl+tık ile seçin)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "İki yöne ayrı mesafe",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "— taslak seçin —",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Tutorial",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Windows",
+"kind": "exact",
+"file": "web/js/panels/case.js"
+},
+{
+"src": "Residual",
+"kind": "exact",
+"file": "web/js/panels/compare.js"
+},
+{
+"src": "Make",
+"kind": "exact",
+"file": "web/js/panels/dev.js"
+},
+{
+"src": "Git",
+"kind": "exact",
+"file": "web/js/panels/diagnostics.js"
+},
+{
+"src": "Aref",
+"kind": "exact",
+"file": "web/js/panels/eng.js"
+},
+{
+"src": "Mesher",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Min",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "bl-sec",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "tetMesh (tetra)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "var(--ok)",
+"kind": "exact",
+"file": "web/js/panels/mesh.js"
+},
+{
+"src": "Boussinesq",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Coeffs",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Model",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Newtonian",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Prandtl",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "Prt",
+"kind": "exact",
+"file": "web/js/panels/physics.js"
+},
+{
+"src": "motion-sec",
+"kind": "exact",
+"file": "web/js/panels/physics_motion.js"
+},
+{
+"src": "0 zamanını da dahil et",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "3B görünümden seç",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "3B'de gizle",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "3B'den nokta ekle",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Ad harfle başlamalı; yalnızca harf, rakam ve _ (en çok 48 karakter).",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Alan yalnızca processor* klasörlerinde; reconstructPar ile birleştirin",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Ara: ad, açıklama…",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Argüman yok.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Argümanlar:",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Ayrıştırılmış",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Ayrıştırılmış vakada seçili zamanlar yalnızca processor* klasörlerinde ise fonksiyonlar mpiexec ile paralel çalışır.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Basınç katsayısı Cp",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Beklenen alanlar",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Bir son işlem zaten çalışıyor",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Bu ad başka bir fonksiyonda kullanılıyor.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Bu fonksiyon listeden silinsin mi? (Daha önce yazılmış çıktılar silinmez.)",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Bu fonksiyon system/controlDict içinde de var (çözüm sırasında çalışır)",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Bu çalıştırmada dosya çıktısı bulunamadı (log'a bakın).",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Diğer işlemler",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Diğer yeni dosyalar",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "En son zaman",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Etkin / devre dışı",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Etkin fonksiyon yok",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Etkin fonksiyon:",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Etkin fonksiyonları çalıştır",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Eş-değer yüzeyi",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Eşleşen fonksiyon yok.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Fonksiyon ekle",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Fonksiyon kataloğu",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Fonksiyonlar",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Giriş/çıkış debisi",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Hazır başlangıçlar",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Henüz fonksiyon yok. Hazır başlangıçlardan birini seçin veya \"Fonksiyon ekle\" ile katalogdan ekleyin.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Henüz çalıştırılmadı. Fonksiyonları ekleyip \"Etkin fonksiyonları çalıştır\" deyin.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Hız büyüklüğü |U|",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Kullanım:",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Kutu:",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Kuvvet katsayıları",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Listede olmayan bir ad yazıp Enter",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Listeye ekle",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Log dosyasını aç",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Logları teşhis motoruyla incele",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Noktayı kaldır",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Normal bu eksen boyunca",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Okunan alanlar",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Ortalama",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Ortalama sıcaklık",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Otomatik (veri yalnızca processor* içindeyse paralel)",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Paralel (processor* verisi)",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Prob değerleri",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Sayısal sütun yok.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Scalar",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Seri (birleştirilmiş veri)",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Seçili zaman:",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Son",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Son işlem tamamlanamadı; çıktılardaki hata ayrıntısına bakın",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Son işlem tamamlandı",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Son işlem: {0}",
+"kind": "pattern",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Sonra birleştir (reconstructPar)",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Sonuçlar panelinde seçili zaman",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Sonuçlarda göster",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Sözlük önizlemesi",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Sözlüğü göster",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Sıcaklık min/maks",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Tek zaman",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Termofiziksel (sıkıştırılabilir / ısı) model gerekir",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Toplam hücre:",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Tümünü 3B'de göster",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Türbülans / termofiziksel model gerekir: çözücü -postProcess kipinde çalışır",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Vakada zaman klasörü yok; önce çözümü çalıştırın.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Virgülle ayrılmış zaman değerleri.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Yalnızca bunu çalıştır",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Yama(lar)",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Yapılandırma dosyası",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Yeni / güncellenen alanlar",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Yeni alanları Sonuçlar panelinde görmek için gerekir.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Yüzeyi kaldır",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Zaman aralığı",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Zaman değeri",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Zaman listesi",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Zaman ortalaması (fieldAverage) için aralık veya tüm zamanlar seçin.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "atlandı",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "başka ad…",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "birleştirilmedi",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "controlDict girdisi",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "controlDict'e ekle (çözüm sırasında çalışsın)",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "controlDict'e eklendi; çözüm sırasında her zaman adımında çalışır",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "controlDict'ten kaldır",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "controlDict'ten kaldırıldı",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "kutu orta noktası",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "postProcess yardımcı programıyla çalışır",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "renk alanı",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "seçenek yok",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "sırada",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "tüm duvarlar",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "yama yok",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Çalıştırma",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Çalıştırma sözlüğü",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Çalıştırılan komutlar",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Çizgi ekle",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Çizgiyi kaldır",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Çoğalt",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Çözücü bu OpenFOAM kurulumunda bulunamadı; çözücü gerektiren fonksiyonlar (y+, duvar kayma gerilmesi, kuvvetler…) çalışmaz:",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Çıktı klasörü postProcessing/<ad> olur. Harfle başlar; harf, rakam ve _ içerir.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Çıktı:",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Çıktılar",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Çıktıları yeniden tara",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Önce bir vaka açın.",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "çözücü -postProcess",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Şablonu kullan",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "— tüm hacim —",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "— yama seçin —",
+"kind": "exact",
+"file": "web/js/panels/post.js"
+},
+{
+"src": "Port",
+"kind": "exact",
+"file": "web/js/panels/remote.js"
+},
+{
+"src": "Diğer fonksiyonlar",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "OpenFOAM son işlem (akım çizgisi, eş-yüzey)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Son işlem başarısız (log'a bakın)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "Son İşlem Fonksiyonları'nı aç",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "var(--info)",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": "y+, duvar kayma gerilmesi, Q-kriteri, Cp, debi, kuvvet katsayıları, problar, çizgi grafikleri, kesit düzlemleri ve diğer tüm OpenFOAM fonksiyonları \"Son İşlem Fonksiyonları\" panelinde yapılandırılıp çalıştırılır.",
+"kind": "exact",
+"file": "web/js/panels/results.js"
+},
+{
+"src": ".sec-head",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "Hann",
+"kind": "exact",
+"file": "web/js/panels/results_extra.js"
+},
+{
+"src": "var(--plt-c0, #4c9eff)",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "var(--plt-c1, #ff9f43)",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "var(--text-dim)",
+"kind": "exact",
+"file": "web/js/panels/validation.js"
+},
+{
+"src": "Porosity",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Ubar",
+"kind": "exact",
+"file": "web/js/panels/zones.js"
+},
+{
+"src": "Hide",
+"kind": "exact",
+"file": "web/js/plot.js"
+},
+{
+"src": "Show",
+"kind": "exact",
+"file": "web/js/plot.js"
+},
+{
+"src": "var(--danger)",
+"kind": "exact",
+"file": "web/js/plot.js"
+},
+{
+"src": "var(--plt-c{0}, {1})",
+"kind": "pattern",
+"file": "web/js/plot.js"
+},
+{
+"src": "var(--warn)",
+"kind": "exact",
+"file": "web/js/plot.js"
+},
+{
+"src": "Vector",
+"kind": "exact",
+"file": "web/js/scene.js"
+},
+{
+"src": "#panel-host .sec-title",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": ".sec-actions",
+"kind": "exact",
+"file": "web/js/ui.js"
+},
+{
+"src": "440154 482878 3e4a89 31688e 26828e 1f9e89 35b779 6dcd59 b4de2c fde725",
+"kind": "exact",
+"file": "web/js/viewer3d.js"
+}
+]

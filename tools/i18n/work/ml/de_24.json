@@ -1,0 +1,19 @@
+{
+ "kaydediliyor…": "speichern…",
+ "kaydedilmedi…": "nicht gespeichert…",
+ "kaydedildi": "gespeichert",
+ "Izgaraya yakala (G)": "Am Raster fangen (G)",
+ "Izgara": "Raster",
+ "Simit (torus)": "Torus",
+ "Ayna…": "Spiegeln…",
+ "Q-kriteri": "Q-Kriterium",
+ "ortalama": "Mittelwert",
+ "varyans": "Varianz",
+ "termo": "Thermo",
+ "Varyans (Prime2Mean)": "Varianz (Prime2Mean)",
+ "TASLAKLAR": "SKIZZEN",
+ "postProcessing/<ad>/<t>/<alan>": "postProcessing/<Name>/<t>/<Feld>",
+ "postProcessing/sets/<ad>/<t>/*.vtp": "postProcessing/sets/<Name>/<t>/*.vtp",
+ "postProcessing/<ad>/<t>/iso.vtp": "postProcessing/<Name>/<t>/iso.vtp",
+ "postProcessing/<ad>/<t>/plane.vtp": "postProcessing/<Name>/<t>/plane.vtp"
+}

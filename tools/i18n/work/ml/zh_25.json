@@ -1,0 +1,13 @@
+{
+ "Ofset": "偏移",
+ "Git": "转到",
+ "İç alanı uniform değere çevir (giriş değeri ya da sıfır)": "将内部场设为均匀值（入口值或零）",
+ "Hücre listesini tek bir değerle değiştirir: sabit değerli bir sınırın (ör. giriş) değeri, yoksa sıfır. Mesh yeniden oluşturulduktan sonra eski listeler yeni mesh ile uyuşmaz.": "用单一值替换单元列表：取某个固定值边界（如入口）的值，否则为零。重新生成网格后，旧列表与新网格不再匹配。",
+ "nonuniform (setFields, mapFields ya da potentialFoam ile yazılmış)": "非均匀（由 setFields、mapFields 或 potentialFoam 写入）",
+ "ascii (okunabilir)": "ascii（可读）",
+ "Uniform yap": "设为均匀",
+ "Daire (C)": "圆 (C)",
+ "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış (ör. önceki mesh'te potentialFoam, setFields ya da bir çözüm tarafından). İç alanı uniform bir değerle yeniden oluşturun (Başlangıç panelinde \"Uniform yap\") ya da mapFields ile yeni mesh'e aktarın.": "{0} 中的列表包含 {1} 个值，但网格需要 {2} 个元素。该场文件是为另一个（旧）网格写入的（例如由 potentialFoam、setFields 或旧网格上的求解写入）。请用均匀值重新创建内部场（初始条件面板中的“设为均匀”），或用 mapFields 将其映射到新网格。",
+ "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış. Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; silinmesi güvenlidir.": "{0} 中的列表包含 {1} 个值，但网格需要 {2} 个元素。该场文件是为另一个（旧）网格写入的：重新生成网格后遗留了旧的结果/信息场。此文件是 snappyHexMesh 写入的信息场，可以安全删除。",
+ "{0} bulunamadı": "未找到 {0}"
+}

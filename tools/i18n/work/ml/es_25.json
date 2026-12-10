@@ -1,0 +1,13 @@
+{
+ "Ofset": "Desplazamiento",
+ "Git": "Ir a",
+ "İç alanı uniform değere çevir (giriş değeri ya da sıfır)": "Hacer uniforme el campo interno (valor de entrada o cero)",
+ "Hücre listesini tek bir değerle değiştirir: sabit değerli bir sınırın (ör. giriş) değeri, yoksa sıfır. Mesh yeniden oluşturulduktan sonra eski listeler yeni mesh ile uyuşmaz.": "Sustituye la lista de celdas por un único valor: el de un contorno de valor fijo (p. ej., la entrada) o, si no hay, cero. Tras regenerar la malla, las listas antiguas ya no coinciden con la nueva malla.",
+ "nonuniform (setFields, mapFields ya da potentialFoam ile yazılmış)": "no uniforme (escrito por setFields, mapFields o potentialFoam)",
+ "ascii (okunabilir)": "ascii (legible)",
+ "Uniform yap": "Hacer uniforme",
+ "Daire (C)": "Círculo (C)",
+ "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış (ör. önceki mesh'te potentialFoam, setFields ya da bir çözüm tarafından). İç alanı uniform bir değerle yeniden oluşturun (Başlangıç panelinde \"Uniform yap\") ya da mapFields ile yeni mesh'e aktarın.": "La lista de {0} contiene {1} valores, pero la malla espera {2} elementos. El archivo del campo se escribió para otra malla (antigua) (p. ej., por potentialFoam, setFields o una solución en la malla anterior). Vuelva a crear el campo interno con un valor uniforme (\"Hacer uniforme\" en el panel Condiciones iniciales) o transfiéralo a la nueva malla con mapFields.",
+ "{0} içindeki liste {1} değer içeriyor ama mesh {2} eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış. Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; silinmesi güvenlidir.": "La lista de {0} contiene {1} valores, pero la malla espera {2} elementos. El archivo del campo se escribió para otra malla (antigua): quedaron campos de resultados/información antiguos tras regenerar la malla. Este archivo es un campo de información escrito por snappyHexMesh; se puede eliminar sin riesgo.",
+ "{0} bulunamadı": "{0} no encontrado"
+}

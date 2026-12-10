@@ -1,6 +1,6 @@
 # Text of the user manuals (tools/manual/build_manual.py).
 # Inline markup: *italic* for interface labels, file names and terms. Block kinds: h1, h2, p, steps, fig, table, refs.
-VERSION = "1.8.0"
+VERSION = "1.9.0"
 AUTHOR = "Salih Said ÇATALBAŞ"
 CONTACT = "saidcatalbas@gmail.com"
 
@@ -30,15 +30,19 @@ TR = {
               "konu alan bir örnek üzerinden anlatmaktadır. Okuyucunun sonlu hacimler yönteminin ve OpenFOAM vaka "
               "yapısının temel kavramlarına aşina olduğu varsayılmıştır. OpenFOAM'ın kendisine ilişkin ayrıntılar için "
               "kaynakçada verilen kullanıcı kılavuzuna başvurulmalıdır (OpenCFD, 2026)."),
-        ("p", "Sonraki bölümlerde eşlenik ısı transferi, hazır başlangıç vakaları ve gelişmiş fizik modelleri, parametrik "
-              "çalışmalar ve mesh bağımsızlığı, doğrulama vakaları, raporlama araçları, uzak çalıştırma ve vaka geçmişi "
-              "ele alınmıştır. Bu bölümlerde verilen sayısal sonuçlar, kılavuzun hazırlanması sırasında myFoam 1.8.0 ile "
-              "Windows üzerinde yürütülen çözümlerden alınmıştır."),
+        ("p", "Örnek uygulamadan önce, geometrinin program içinde oluşturulmasını sağlayan parametrik CAD modelleyicisi "
+              "(taslaklar ve taslaktan üretilen katılar) tanıtılmıştır. Örnek uygulamanın ardından son işlem "
+              "fonksiyonları, hataların incelenmesi, eşlenik ısı transferi, hazır başlangıç vakaları ve gelişmiş fizik "
+              "modelleri, parametrik çalışmalar ve mesh bağımsızlığı, doğrulama vakaları, raporlama araçları, uzak "
+              "çalıştırma ve vaka geçmişi ele alınmıştır. CAD modelleyicisine, Ahmed gövdesi örneğine ve son işlem "
+              "fonksiyonlarına ilişkin sonuçlar myFoam 1.9.0 ile, diğer bölümlerdeki sonuçlar myFoam 1.8.0 ile elde "
+              "edilmiştir. Bütün çözümler Windows üzerinde, dört fiziksel çekirdekli bir dizüstü bilgisayarda "
+              "yürütülmüştür; verilen çözüm süreleri bu donanıma aittir."),
         ("h2", "1.2 Sistem gereksinimleri"),
         ("p", "Windows paketi, OpenFOAM'ın resmî Windows derlemesini, gömülü bir Python yorumlayıcısını, paralel "
               "hesaplama için Microsoft MPI kütüphanesini ve kullanıcı kodunun derlenmesi için MSYS2/GCC araçlarını "
               "içerir. Bu nedenle ayrıca bir kurulum, yönetici izni ya da internet bağlantısı gerekmez. Önerilen donanım "
-              "Tablo 1'de verilmiştir. Kaynak koddan çalıştırıldığında program, OpenFOAM v2606 kurulu bir Linux "
+              "{T:sys'da} verilmiştir. Kaynak koddan çalıştırıldığında program, OpenFOAM v2606 kurulu bir Linux "
               "sisteminde ya da WSL ortamında da kullanılabilir."),
         ("table", "Önerilen sistem özellikleri", [
             ["Bileşen", "En az", "Önerilen"],
@@ -47,7 +51,7 @@ TR = {
             ["İşlemci", "4 çekirdek", "8 çekirdek ve üzeri"],
             ["Disk alanı", "2 GB", "SSD üzerinde ek vaka alanı"],
             ["Tarayıcı", "WebGL2 destekli Edge veya Chrome", "Güncel Edge veya Chrome"],
-        ], [4.0, 5.5, 6.5]),
+        ], [4.0, 5.5, 6.5], "sys"),
         ("p", "Bellek gereksinimi büyük ölçüde hücre sayısına bağlıdır. Bir milyon hücrelik bir hesaplama ağı için "
               "yaklaşık 1–2 GB bellek ayrılması gerektiği kabul edilebilir."),
         ("h2", "1.3 Yazım kuralları"),
@@ -56,8 +60,8 @@ TR = {
               "alınmıştır."),
 
         ("h1", "2. Kurulum ve ilk çalıştırma"),
-        ("p", "Program, *myFoam-1.8.0-windows.zip* adlı tek bir arşiv olarak dağıtılır. Kurulum aşağıdaki adımlardan "
-              "oluşur:"),
+        ("p", "Program, *myFoam-<sürüm>-windows.zip* biçiminde adlandırılan tek bir arşiv olarak dağıtılır. Kurulum "
+              "aşağıdaki adımlardan oluşur:"),
         ("steps", [
             "Arşiv, yolunda boşluk bulunmayan bir klasöre (örneğin *C:\\myFoam*) açılır. Boşluk içermeyen bir yol, "
             "kullanıcı kodunun derlenmesi sırasında oluşabilecek sorunları önler.",
@@ -84,132 +88,368 @@ TR = {
               "paneline geçer. *Rehber* düğmesi; ilk vaka, CAD, CHT ve sonuçlar gibi konularda panelleri adım adım "
               "tanıtan rehberli turları açar ve her adımda ilgili arayüz öğesini vurgular. Çubuğun sağındaki dil düğmesi "
               "etkin dilin kısaltmasını (örneğin *TR*) gösterir ve arayüz dilinin seçildiği bir menü açar: *Türkçe*, "
-              "*English*, *Deutsch*, *Español* ve *中文*. Dil değişikliği menüleri, panelleri, iletileri ve grafik "
+              "*English*, *Deutsch*, *Español* ve Çince. Dil değişikliği menüleri, panelleri, iletileri ve grafik "
               "etiketlerini kapsar; seçim sonraki açılışlar için saklanır."),
         ("p", "Formlardaki girdiler, OpenFOAM sözlüklerinde yalnızca ilgili satırı değiştirir. Dosyadaki açıklamalar, "
               "*#include* yönergeleri ve makro tanımları korunur ve her değişiklikten önce dosyanın bir yedeği alınır. "
               "Önceki sürümlere *Dosyalar* panelindeki *Geçmiş* bölümünden ulaşılabilir."),
 
-        ("h1", "4. Örnek uygulama: Ahmed gövdesi etrafında akış"),
-        ("h2", "4.1 Problemin tanımı"),
+        ("h1", "Parametrik CAD modelleme: taslaklar ve katı işlemleri", "cad"),
+        ("p", "*CAD* paneli, akış hacmini ya da akış içindeki cisimleri hesaplama ağı üretilmeden önce program içinde "
+              "oluşturmak için kullanılan basit bir katı modelleyicidir. Panel bir genel amaçlı CAD programının yerine "
+              "geçmez; amacı, *snappyHexMesh* için kapalı ve yüzeyleri adlandırılmış bir STL dosyasını ayrı bir "
+              "programa gerek duymadan hazırlamaktır. Bu bölümde modelin yapısı, taslaklar, taslaktan katı üretme "
+              "işlemleri ve modelleyicinin sınırlamaları anlatılmıştır."),
+        ("h2", "Model ağacı ve temel cisimler"),
+        ("p", "Model bir ağaç yapısında tutulur. Ağacın her düğümü bir temel cisim (kutu, silindir, koni, küre, simit, "
+              "boru, kama, dirsek), bir taslak, taslaktan üretilen bir katı, içe aktarılmış bir STL yüzeyi, bir dizi "
+              "(doğrusal ya da dairesel kopyalar) ya da bir boolean işlemidir (birleştirme, çıkarma, kesişim). Boolean "
+              "düğümünde ilk alt düğüm hedef, diğerleri araç olarak kullanılır. Her düğümün sonucuna ayrıca öteleme, "
+              "döndürme ve ölçekleme uygulanabilir. Bir parametre değiştirildiğinde ona bağlı bütün düğümler yeniden "
+              "hesaplanır; geri al ve yinele komutları bütün değişiklikleri kapsar. Model, vaka klasöründe "
+              "*cad/<ad>.json* dosyasında saklanır."),
+        ("p", "*Akış alanı…* komutu, seçilen gövdelerin sınır kutusuna göre bir tünel kutusu ekler ve gövdeleri bu "
+              "kutudan çıkarır. Dış akışta kutunun akış yukarı ve akış aşağı uzunlukları gövde boyunun, yan, üst ve alt "
+              "boşlukları gövde genişliğinin ve yüksekliğinin katları olarak girilir; zemin ve simetri düzlemi "
+              "seçenekleri bulunur. Akış +x yönünde kabul edilir; kutunun yüzleri *inlet*, *outlet* ve seçeneklere göre "
+              "*walls*, *symmetry* ya da *ground* olarak adlandırılır. İç akış için gövdenin çevresine her yönde eşit "
+              "pay bırakılır."),
+        ("h2", "Taslaklar"),
+        ("p", "Taslak, bir düzlem üzerinde çizilen iki boyutlu bir geometridir. Düzlem, ana düzlemlerden biri (XY, XZ, "
+              "YZ) ve bu düzlemin normali boyunca bir öteleme ya da üç boyutlu görünümde seçilen bir gövde yüzünün "
+              "düzlemi olarak tanımlanır. Taslak düzenleyicisi tam ekran bir çizim alanında açılır ({F:17-cad-sketch}). "
+              "Çizim araçları; zincir hâlinde çizgi, üç noktadan ya da merkezden yay, daire, iki köşeden ya da "
+              "merkezden dikdörtgen, düzgün çokgen, noktalardan geçen eğri (merkezcil Catmull–Rom eğrisi) ve noktadır. "
+              "Düzenleme araçları ise köşe yuvarlama, pah, kırpma, ayna, kapalı döngü ofseti, taşıma ya da kopyalama "
+              "ve döndürmedir. İmleç ızgaraya, varlıkların uç, orta, merkez, çeyrek ve kesişim noktalarına ve yatay ya "
+              "da dikey hizalara yakalanır. Her araç fareyle ya da durum çubuğundaki alana koordinat yazılarak "
+              "kullanılır: *x y* mutlak, *@dx dy* göreli, *@uzunluk<açı* kutupsal koordinatı belirtir; bir çizgi için "
+              "tek bir sayı ise fare yönünde o uzunluğu verir. Seçili "
+              "bir varlığın uç noktaları, merkezi, yarıçapı ve açıları sağdaki alanlarda sayısal olarak "
+              "düzenlenebilir. Geometri bir nokta listesinden ya da ASCII DXF dosyasından (LINE, ARC, CIRCLE, "
+              "LWPOLYLINE, POLYLINE ve SPLINE varlıkları, birim çarpanıyla) da alınabilir."),
+        ("fig", "17-cad-sketch.png", "Taslak düzenleyicisi: Ahmed gövdesinin XZ düzlemindeki yan profili. Seçili yayın "
+                                  "merkezi, yarıçapı ve açıları sağda sayısal olarak gösterilmektedir; altta profil "
+                                  "özeti ve eğri çözünürlüğü yer alır."),
+        ("p", "Taslaktaki kapalı döngüler kendiliğinden bulunur; iç içe döngüler tek–çift kuralına göre delikli "
+              "bölgeler oluşturur. Açık uçlar, dallanmalar ve kendini kesen varlıklar düzenleyicide belirtilir; "
+              "yardımcı olarak işaretlenen varlıklar profile katılmaz. Yay, daire ve eğriler tam geometri olarak "
+              "saklanır ve yalnızca katı üretilirken, tam çember başına belirli sayıda doğru parçasıyla (varsayılan "
+              "64) ya da bir kiriş toleransıyla çokgenleştirilir."),
+        ("h2", "Taslaktan katı üretme"),
+        ("p", "Taslaktan dört tür katı üretilebilir:"),
+        ("bullets", [
+            "*Çekme:* taslağın seçilen bölgeleri (ya da tamamı) taslak normali boyunca çekilir. Yön normal, ters, "
+            "simetrik (mesafenin yarısı her iki yana) ya da iki yönlü (iki ayrı mesafe) seçilebilir; ±89°'den küçük "
+            "bir eğim (koniklik) açısı verilebilir.",
+            "*Döndürme:* profil, taslağın x ya da y ekseni veya taslaktaki bir çizgi çevresinde tam ya da kısmi bir "
+            "açıyla döndürülür.",
+            "*Süpürme:* bir taslaktaki profil, başka bir taslaktaki yol boyunca süpürülür. Kesit, yol boyunca dönmesini "
+            "en aza indiren çerçevelerle taşınır; yolun köşelerinde gönye kesitleri kullanılır.",
+            "*Loft:* iki ya da daha fazla kesit taslağı arasında düz (doğrusal) yüzeylerle geçiş oluşturulur.",
+        ]),
+        ("p", "Üretilen katının yan yüzleri taslaktaki varlık kimlikleriyle (örneğin *cekme1_e3*), kapakları alt ve "
+              "üst ya da başlangıç ve bitiş olarak etiketlenir. Bir yayın ya da eğrinin bütün parçaları aynı etiketi "
+              "taşıdığından tek bir yüz olarak adlandırılır ve çokgenleştirme ayarı değiştirildiğinde yüz adı "
+              "korunur. Taslaktan üretilen bir katı, var olan bir gövdeyle birleştirilebilir, ondan çıkarılabilir ya da "
+              "onunla kesiştirilebilir; bu işlem, hedef gövdenin ilk, yeni katının ikinci alt düğüm olduğu bir boolean "
+              "düğümü oluşturur. Katı, taslak değiştirildiğinde yeniden üretilir. Önceki sürümlerde nokta listesiyle "
+              "tanımlanmış profil çekme ve döndürme düğümleri taslağa dönüştürülebilir. {F:18-cad-solid}, iki "
+              "taslaktan çekilen katıların kesişimiyle oluşturulan Ahmed gövdesini göstermektedir."),
+        ("fig", "18-cad-solid.png", "İki taslaktan üretilen gövde: yan profil (*taslak1*) simetrik olarak, üstten görünüş "
+                                 "(*taslak2*) düşey olarak çekilmiş ve iki katının kesişimi alınmıştır."),
+        ("h2", "Boolean işlemleri, yüz adları ve dışa aktarma"),
+        ("p", "Boolean işlemleri, katıların düzlemsel çokgenlerle temsil edildiği ikili uzay bölümleme (BSP) "
+              "ağaçlarıyla yapılır (Thibault ve Naylor, 1987). Sonuç; çakışık köşeleri birleştirilmiş, T-birleşimleri "
+              "giderilmiş, kapalı ve manifold bir üçgen ağıdır. *Sınırlar* bölümü yüz adlarını, her addaki yüz "
+              "sayısını ve toplam alanı listeler; *Yüz seçerek adlandır* komutu üç boyutlu görünümde tıklanan yüzlere "
+              "ad verir. *triSurface'e kaydet* komutu modeli *constant/triSurface* klasörüne çok bölgeli bir STL "
+              "dosyası olarak yazar: her yüz adı STL dosyasında ayrı bir bölge olur ve *snappyHexMesh* bu bölgeleri "
+              "ayrı yamalar olarak oluşturur."),
+        ("h2", "Sınırlamalar"),
+        ("p", "Taslak düzenleyicisinde bir kısıt çözücü bulunmaz: geometri doğrudan düzenlenir, uç noktaları çakışan "
+              "varlıklar birlikte taşınır, ancak ölçüler ve geometrik ilişkiler (paralellik, teğetlik, eşit uzunluk "
+              "gibi) parametre olarak saklanmaz. Yuvarlatma ve pah yalnızca taslak düzleminde yapılabilir; üç boyutlu "
+              "kenarlar yuvarlatılamaz. Eğri yüzeyler düzlemsel yüzlerle yaklaşık olarak temsil edilir ve boolean "
+              "işlemlerinin süresi çokgen sayısıyla artar. STEP ve IGES gibi CAD biçimleri içe aktarılamaz; bu tür "
+              "geometriler başka bir programda STL biçimine dönüştürüldükten sonra modele ya da *Geometri* paneline "
+              "eklenebilir."),
+
+        ("h1", "Örnek uygulama: Ahmed gövdesi etrafında akış", "ahmed"),
+        ("h2", "Problemin tanımı"),
         ("p", "Ahmed gövdesi, taşıt aerodinamiğinde iz bölgesi yapısını ve arka yüz eğiminin sürükleme kuvvetine "
               "etkisini incelemek için yaygın olarak kullanılan basitleştirilmiş bir araç modelidir (Ahmed vd., 1984). "
-              "Bu bölümde boyu 1,044 m, genişliği 0,389 m ve yüksekliği 0,288 m olan, ön köşeleri 0,1 m yarıçapla "
-              "yuvarlatılmış ve arka üst yüzü 25° eğimli bir gövde ele alınmıştır. Gövde zeminden 0,05 m yukarıdadır; "
-              "orijinal deney modelindeki taşıyıcı ayaklar sadelik için modele eklenmemiştir."),
+              "Bu bölümde boyu 1,044 m, genişliği 0,389 m ve yüksekliği 0,288 m olan, ön kenarları 0,1 m yarıçapla "
+              "yuvarlatılmış ve arka üst yüzü 0,222 m boyunca 25° eğimli bir gövde ele alınmıştır. Gövde zeminden "
+              "0,05 m yukarıdadır; orijinal deney modelindeki taşıyıcı ayaklar modele eklenmemiştir."),
         ("p", "Serbest akış hızı, Lienhart ve Becker (2003) deneylerinde olduğu gibi 40 m/s alınmıştır. Havanın "
               "kinematik viskozitesi 1,5 × 10⁻⁵ m²/s kabul edildiğinde, gövde boyuna dayalı Reynolds sayısı yaklaşık "
               "2,8 × 10⁶ olur. Akış sıkıştırılamaz ve zamandan bağımsız kabul edilmiş, türbülans k-ω SST modeliyle "
               "(Menter, 1994) ve duvar fonksiyonları kullanılarak modellenmiştir. Hesaplamada OpenFOAM'ın *simpleFoam* "
               "çözücüsü kullanılmıştır."),
-        ("h2", "4.2 Vakanın oluşturulması"),
+        ("h2", "Vakanın oluşturulması"),
         ("p", "Yeni bir vaka *Vaka* panelindeki *Yeni vaka* komutuyla oluşturulur. Vakaya *ahmed* adı verilir, çözücü "
               "olarak *simpleFoam*, türbülans modeli olarak *kOmegaSST* seçilir. Program bu seçimlere uygun *system*, "
               "*constant* ve *0* klasörlerini hazır şablonlardan oluşturur."),
-        ("h2", "4.3 Geometrinin hazırlanması"),
-        ("p", "Gövde, *CAD* panelinde parametrik olarak çizilmiştir. Yan profil, köşe noktaları x–y düzleminde verilerek "
-              "*Profil çek* komutuyla tanımlanmış ve gövde genişliği kadar çekilmiştir. Ardından gövdenin çevresine "
-              "uzunluğu 7,3 m, genişliği 2,4 m ve yüksekliği 1,15 m olan bir rüzgâr tüneli kutusu yerleştirilmiş ve "
-              "gövde bu kutudan çıkarılmıştır. Bu işlem, hesaplama ağının üretileceği akış hacmini doğrudan verir. "
-              "Gövde ön alanının tünel kesitine oranı yaklaşık %4'tür. Modelin CAD panelindeki "
-              "görünümü Şekil 1'de verilmiştir."),
-        ("fig", "01-cad.png", "CAD panelinde tünel içindeki gövde ve yüzlere verilen yama adları."),
-        ("p", "Yüzlerin adları, *Sınırlar* bölümündeki *Yüz seçerek adlandır* komutuyla üç boyutlu görünümde yüzlere "
-              "tıklanarak verilir. Aynı adı taşıyan yüzler, hesaplama ağında tek bir yama oluşturur. Bu örnekte giriş "
-              "yüzü *inlet*, çıkış yüzü *outlet*, zemin *ground*, tünelin yan ve üst yüzleri *sides*, gövde yüzeyleri "
-              "ise *ahmed* olarak adlandırılmıştır. *triSurface'e kaydet* komutu modeli kapalı ve çok bölgeli bir STL "
-              "dosyası olarak *constant/triSurface* klasörüne yazar."),
-        ("h2", "4.4 Hesaplama ağının oluşturulması"),
+        ("h2", "Geometrinin hazırlanması"),
+        ("p", "Gövde, Bölüm {S:cad'da} anlatılan araçlarla iki taslaktan oluşturulmuştur. Birinci taslak (*taslak1*), XZ "
+              "düzleminde gövdenin yan profilidir: alt kenar z = 0,05 m'de, üst kenar z = 0,338 m'dedir; ön alt ve ön "
+              "üst köşeler 0,1 m yarıçaplı yaylarla yuvarlatılmış, arka üst köşede x = 0,822 m'den x = 1,044 m'ye "
+              "uzanan 25° eğimli kenar çizilmiştir ({F:17-cad-sketch}). Bu profil simetrik olarak 0,389 m çekilmiştir "
+              "(*cekme1*). İkinci taslak (*taslak2*), z = 0,05 m yüksekliğindeki XY düzleminde gövdenin üstten "
+              "görünüşüdür; ön köşeleri yine 0,1 m yarıçapla yuvarlatılmış ve profil düşey yönde 0,288 m çekilmiştir "
+              "(*cekme2*). İki katının kesişimi, ön kenarları hem yan hem üst görünüşte yuvarlatılmış gövdeyi verir "
+              "({F:18-cad-solid}). Bu yöntemde iki yuvarlatmanın buluştuğu ön köşelerin biçimi deney modelindekinden "
+              "biraz farklıdır."),
+        ("p", "Gövdenin çevresine uzunluğu 7,3 m, genişliği 2,4 m ve yüksekliği 1,15 m olan bir tünel kutusu "
+              "yerleştirilmiş ve gövde bu kutudan çıkarılmıştır (*akis_alani*). Giriş yüzü gövde burnunun 2,1 m "
+              "önünde, çıkış yüzü gövdenin arka yüzünün yaklaşık 4,2 m gerisindedir; tünel tabanı zemin düzlemidir "
+              "(z = 0). Gövde ön alanının tünel kesitine oranı yaklaşık %4'tür. Yüzlere verilen adlar {T:ahmed-faces'da}, "
+              "modelin son hâli {F:01-cad'da} gösterilmiştir. *triSurface'e kaydet* komutu modeli 168 üçgenden oluşan, "
+              "beş bölgeli *constant/triSurface/akis_alani.stl* dosyası olarak yazmıştır."),
+        ("table", "Akış hacminin yüzey adları", [
+            ["Yüzey adı", "Yüz sayısı", "Alan [m²]", "Açıklama"],
+            ["inlet", "1", "2,76", "Giriş (x = −2,1 m)"],
+            ["outlet", "1", "2,76", "Çıkış (x = 5,2 m)"],
+            ["sides", "3", "34,3", "Tünelin yan ve üst yüzleri"],
+            ["ground", "1", "17,5", "Zemin (z = 0)"],
+            ["ahmed", "11", "1,52", "Gövde yüzeyleri"],
+        ], [3.0, 2.6, 2.6, 7.8], "ahmed-faces"),
+        ("fig", "01-cad.png", "CAD panelinde akış hacmi (*akis_alani*): tünel kutusu ile ondan çıkarılan gövde ve "
+                              "yüzey adlarının listesi."),
+        ("h2", "Hesaplama ağının oluşturulması"),
         ("p", "Hesaplama ağı *snappyHexMesh* ile üretilmiştir. *Mesh* panelindeki sihirbaz, giriş ve çıkış yüzleri "
-              "bulunan kapalı bir STL dosyasını iç akış hacmi olarak tanır, arka plan kutusunu (*blockMeshDict*) yazar ve "
-              "akışkan bölgesinin içinde bir *locationInMesh* noktası belirler. Gövde yüzeyleri için inceltme seviyeleri "
-              "4 ve 5, keskin kenarlar için 6 seçilmiştir. Duvar fonksiyonu kullanıldığından ilk hücre kalınlığı, hedef "
-              "y+ değeri 30 olacak biçimde korelasyondan hesaplanmış ve gövde ile zemin üzerine üç sınır tabakası "
-              "eklenmiştir. Sihirbaz, işlem başlamadan önce hücre sayısını tahmin eder; bu örnek için tahmin yaklaşık "
-              "600 bin hücredir (Şekil 2)."),
+              "bulunan kapalı bir STL dosyasını iç akış hacmi olarak tanır, arka plan kutusunu (*blockMeshDict*) yazar "
+              "ve akışkan bölgesinin içinde bir *locationInMesh* noktası belirler. Kullanılan ayarlar "
+              "{T:snappy'da} verilmiştir. Gövde ve zemin aynı inceltme seviyesindedir; iz bölgesi için ayrı bir hacim "
+              "inceltmesi tanımlanmamıştır. İlk sınır tabakası kalınlığı, zemin için hedef y+ ≈ 30 alınarak "
+              "korelasyondan hesaplanmıştır. Sihirbaz işlem öncesinde hücre sayısını yaklaşık 625 bin (390 bin–1 "
+              "milyon aralığında) olarak tahmin etmiştir ({F:02-snappy-wizard})."),
+        ("table", "snappyHexMesh ayarları", [
+            ["Ayar", "Değer"],
+            ["Arka plan ağı", "21 × 7 × 3 hücre (hücre boyutu yaklaşık 0,37 m)"],
+            ["Gövde ve zemin yüzey inceltmesi", "Seviye 4–5 (hücre boyutu 23,3–11,6 mm)"],
+            ["Keskin kenar inceltmesi", "Seviye 6 (5,8 mm)"],
+            ["Giriş, çıkış ve yan yüzler", "İnceltme yok"],
+            ["Seviyeler arası hücre sayısı", "3"],
+            ["Sınır tabakası (gövde ve zemin)", "12 katman; ilk kalınlık 0,72 mm; büyüme oranı 1,2"],
+        ], [7.0, 9.0], "snappy"),
         ("fig", "02-snappy-wizard.png", "snappyHexMesh sihirbazı: tahmini hücre sayısı, duvarlara ait y+ tahmini ve "
                                         "hesaplama ağı sonrası denetim."),
-        ("p", "Hesaplama ağı sekiz işlemcide paralel olarak yaklaşık dört dakikada üretilmiştir. Ortaya çıkan ağın "
-              "özellikleri Tablo 2'de, gövde üzerindeki yüzey ağı ise Şekil 3'te gösterilmiştir. *checkMesh* tüm "
-              "denetimlerden geçmiştir."),
+        ("p", "Hesaplama ağı tek işlemcide 896 saniyede üretilmiştir; bu sürenin 386 saniyesi yüzey inceltmesine, 174 "
+              "saniyesi yüzeye yapıştırmaya, 324 saniyesi sınır tabakası eklemeye aittir. Katmanlardan önce 263 294 olan "
+              "hücre sayısı katmanlarla 842 340'a çıkmıştır. Mesh sonrası denetim, gövdede katman kapsamasının düşük "
+              "kaldığını bildirmiştir: bütün duvar yüzlerinin %95'ine katman eklenmiş ve istenen katman hücrelerinin "
+              "%88'i oluşturulmuş, ancak gövdede ortalama katman sayısı 6/12, katman kalınlığı ise hedefin %48'i "
+              "olmuştur. *checkMesh* denetimlerinin tamamı geçilmiştir; ağın özellikleri {T:mesh'da}, gövde üzerindeki "
+              "yüzey ağı {F:03-mesh-yplus'da} gösterilmiştir."),
         ("table", "Hesaplama ağının özellikleri", [
             ["Özellik", "Değer"],
-            ["Hücre sayısı", "844 822"],
-            ["Altı yüzlü / prizma / çok yüzlü hücre", "780 262 / 1 474 / 63 070"],
-            ["En büyük ortogonal olmama açısı", "64,7°"],
-            ["Ortalama ortogonal olmama açısı", "7,4°"],
+            ["Hücre sayısı", "842 340"],
+            ["Altı yüzlü / prizma / çok yüzlü hücre", "778 649 / 1654 / 62 019"],
+            ["En büyük / ortalama ortogonal olmama açısı", "64,7° / 7,2°"],
             ["En büyük çarpıklık", "2,39"],
-            ["Gövde üzerindeki ortalama ilk hücre kalınlığı", "3,2 mm"],
-        ], [9.5, 6.5]),
-        ("fig", "03-mesh-yplus.png", "Hesaplama ağının kalite raporu ve gövde üzerindeki yüzey ağı."),
-        ("h2", "4.5 Fiziksel model ve sınır koşulları"),
+            ["En büyük en-boy oranı", "64,7"],
+            ["Ortalama ilk hücre kalınlığı, zemin / gövde", "0,71 mm / 3,44 mm"],
+            ["Tahmini ortalama y+, zemin / gövde", "28,9 / 181"],
+        ], [9.5, 6.5], "mesh"),
+        ("fig", "03-mesh-yplus.png", "Hesaplama ağının kalite raporu, yama listesi ve gövde üzerindeki yüzey ağı."),
+        ("p", "y+ tahmini, çözümden önce düz levha (gövde) ve kanal (zemin) korelasyonlarıyla yapılır. Zemindeki "
+              "ortalama değer (28,9) duvar fonksiyonu için alt sınırdadır. Gövdede ortalama ilk hücre kalınlığının "
+              "hedefin yaklaşık beş katı olması, katmanların gövdenin bir bölümünde oluşmadığını gösterir; buna bağlı "
+              "olarak tahmini y+ değerleri geniş bir aralığa (9–1491) yayılmıştır. Çözümden sonra ölçülen y+ değerleri "
+              "Bölüm {S:post-ahmed'da} verilmiştir."),
+        ("h2", "Fiziksel model ve sınır koşulları"),
         ("p", "Sınır koşulları, her yamaya bir rol atanarak tanımlanır. Rol, o yamadaki bütün alanların (U, p, k, ω, "
               "νt) sınır koşullarını birbiriyle tutarlı biçimde üretir. *Sınır Koşulları* panelindeki *Rolleri otomatik "
-              "ata* komutu yama adlarından ve tiplerinden yararlanarak Tablo 3'teki atamayı önermiştir. Panelin "
-              "görünümü Şekil 4'te verilmiştir."),
+              "ata* komutu yama adlarından ve tiplerinden yararlanarak {T:roles'da}ki atamayı önermiştir. Panelin "
+              "görünümü {F:04-boundary'da} verilmiştir."),
         ("table", "Yamalara atanan roller", [
             ["Yama", "Rol", "Hız koşulu"],
             ["inlet", "Hız girişi", "Sabit hız, 40 m/s"],
             ["outlet", "Basınç çıkışı", "inletOutlet"],
             ["sides", "Kaymalı duvar", "slip"],
             ["ground, ahmed", "Duvar", "noSlip"],
-        ], [4.0, 5.0, 7.0]),
+        ], [4.0, 5.0, 7.0], "roles"),
         ("fig", "04-boundary.png", "Sınır koşulları paneli: yama listesi, rol ataması ve alanlara ait koşullar."),
-        ("p", "Girişte türbülans yoğunluğu %1 alınmış, uzunluk ölçeği giriş kesitinin hidrolik çapının 0,07 katı olarak "
-              "hesaplanmıştır. İç alan başlangıç değerleri giriş koşullarıyla aynı seçilmiştir. Bu ayarların ardından "
-              "*Ön kontrol* komutu ile kurulum denetlenmiş ve bir sonraki bölümde ele alınan eksik şema uyarısı "
-              "dışında bir sorun bulunmamıştır."),
-        ("h2", "4.6 Çözümün yürütülmesi"),
-        ("p", "*Çalıştır* paneli, vakanın durumuna göre uygun adımları önerir. Bu örnekte başlangıç alanını oluşturmak "
-              "için *potentialFoam*, ardından *simpleFoam* seçilmiş ve çözüm sekiz işlemcide paralel olarak "
-              "yürütülmüştür. Program hesaplama ağını *decomposePar* ile ayrıştırır ve çözüm sonunda sonuçları "
-              "*reconstructPar* ile birleştirir. Çözüm boyunca artıklar, Courant sayısı ve sürükleme katsayısı gibi "
-              "izlenen büyüklükler eş zamanlı olarak çizilir (Şekil 5)."),
-        ("fig", "05-run.png", "Çözüm sırasında artıkların ve kuvvet katsayılarının eş zamanlı izlenmesi."),
-        ("p", "Çözüm 400 iterasyon sürdürülmüştür. Hız ve türbülans büyüklüklerinin artıkları başlangıç değerlerine "
-              "göre bir ila iki buçuk mertebe azalmıştır; basınç artığı ise *potentialFoam* ile oluşturulan başlangıç "
-              "alanı sayesinde zaten düşük bir değerden başlamıştır. Sürükleme katsayısı son 50 iterasyonda 0,55'ten "
-              "0,53'e inerek değişmeye devam etmiş, kaldırma katsayısı ise periyodik olarak salınmıştır; bu durum iz bölgesindeki "
-              "zamana bağlı yapıların kararlı çözümle tam olarak bastırılamadığını göstermektedir. Bu nedenle çözüm tam olarak yakınsamış sayılmamalı, nicel "
-              "karşılaştırmalar için daha uzun bir çözüm yürütülmelidir. *Yaz ve durdur* komutu, çözümü güvenli "
-              "biçimde sonlandırarak o anki alanları diske yazar."),
-        ("h2", "4.7 Sonuçların incelenmesi"),
-        ("p", "*Sonuçlar* paneli üç boyutlu görünüm boş olarak açılır. Görüntülenecek içerik paneldeki *Görünüm* "
-              "seçimiyle belirlenir: *Mesh* seçeneği yüzeyleri hücre kenarlarıyla, *Sonuç (alan)* seçeneği ise seçili "
-              "alanla renklendirilmiş yüzeyleri gösterir. Şekil 6'da simetri düzlemindeki hız büyüklüğü verilmiştir. "
-              "Eğik arka yüzde akışın ayrıldığı ve gövdenin arkasında düşük hızlı bir iz bölgesi oluştuğu "
-              "görülmektedir."),
-        ("fig", "06-results.png", "Simetri düzleminde hız büyüklüğü; eğik arka yüzde akış ayrılması ve iz bölgesi."),
-        ("p", "Akım çizgileri ve eş değer yüzeyleri OpenFOAM'ın kendi fonksiyon nesneleriyle hesaplanır. Şekil 7'deki akım "
-              "çizgileri, gövdenin önüne yerleştirilen bir tohum çizgisinden başlatılmıştır; arka köşelerden ayrılan "
-              "ve iz bölgesinde birbirine sarılan iki girdap açıkça izlenebilmektedir."),
-        ("fig", "07-streamlines.png", "Gövde etrafındaki akım çizgileri (hız büyüklüğüne göre renklendirilmiş)."),
-        ("p", "Mühendislik özeti, yazılmış alanlardan çözücüyü yeniden çalıştırmadan hesaplanır. Özet; yamalardan geçen "
-              "debiyi ve giriş–çıkış dengesini, basınç düşümünü, duvar başına y+ değerlerini ve kuvvet katsayılarını "
-              "içerir. Bu örnekte süreklilik hatası %0,006 olarak bulunmuştur. Sürükleme katsayısı yalnızca basınç "
-              "kuvvetinden 0,50, OpenFOAM'ın *forceCoeffs* fonksiyon nesnesiyle viskoz kuvvet de dahil edilerek 0,53 "
-              "olarak hesaplanmıştır (Şekil 8)."),
-        ("fig", "08-engineering.png", "Mühendislik özeti ve gövde üzerindeki basınç dağılımı."),
-        ("p", "Hesaplanan sürükleme katsayısı, 25° eğimli gövde için deneylerde bildirilen yaklaşık 0,29 değerinin "
-              "(Ahmed vd., 1984) belirgin biçimde üzerindedir. Bu fark beklenmedik değildir; örnek, yöntemin "
-              "gösterilmesi amacıyla görece kaba bir ağ ve kısa bir çözüm süresiyle hazırlanmıştır. Farkın başlıca "
-              "nedenleri; duvar fonksiyonlarının ayrılmış akıştaki sınırlı doğruluğu, zeminin hareketsiz ve kaymaz "
-              "kabul edilmesi, taşıyıcı ayakların modellenmemesi ve iz bölgesinde ağın yeterince inceltilmemesidir. "
-              "Doğrulama amaçlı bir çalışmada ağ bağımsızlığı incelenmeli, iz bölgesi ayrıca inceltilmeli ve deney "
-              "koşullarına uygun zemin koşulu kullanılmalıdır."),
+        ("p", "Girişte türbülans yoğunluğu %1 (k = 0,24 m²/s²) alınmış, uzunluk ölçeği giriş kesitinin hidrolik "
+              "çapının (1,55 m) 0,07 katı olarak 0,109 m hesaplanmıştır (ω = 8,22 1/s). İç alan başlangıç değerleri "
+              "giriş koşullarıyla aynıdır. Sayısal ayarlar program şablonundan alınmıştır: SIMPLEC algoritması "
+              "(*consistent yes*), hız için *bounded Gauss linearUpwind*, k ve ω için *bounded Gauss limitedLinear 1*, "
+              "gradyanlar için *cellLimited Gauss linear 1* şemaları ve denklemler için 0,9 gevşetme katsayısı. "
+              "Sürükleme ve kaldırma katsayıları *forceCoeffs* fonksiyon nesnesiyle, gövde ön alanı (0,112 m²) ve "
+              "gövde boyu referans alınarak her iterasyonda hesaplanır. *Ön kontrol* yalnızca bilgi düzeyinde notlar "
+              "vermiştir (Bölüm {S:diag})."),
+        ("h2", "Çözümün yürütülmesi", "ahmed-run"),
+        ("p", "Çözüm, *Çalıştır* panelinde yalnızca *simpleFoam* adımı seçilerek sekiz işlemde paralel olarak "
+              "başlatılmıştır; başlangıç alanı *potentialFoam* ile oluşturulmamıştır. Program hesaplama ağını "
+              "*decomposePar* ile ayrıştırır (scotch yöntemi), çözücüyü çalıştırır ve sonuçları *reconstructPar* ile "
+              "birleştirir. İlk denemede *decomposePar* adımı, *0/p* dosyasındaki iç alanın 844 822 değer içermesi, "
+              "hesaplama ağının ise 842 340 hücreden oluşması nedeniyle durmuştur. *0/U* ve *0/p* dosyaları, vakada "
+              "daha önce üretilmiş başka bir hesaplama ağı için yazılmış hücre değerleri içeriyordu ve ağ yeniden "
+              "üretildiğinde güncellenmemişti. Hatanın teşhisi ve giderilmesi Bölüm {S:diag'da} anlatılmıştır; iç alanlar "
+              "uniform değerlere çevrildikten sonra çözüm yeniden başlatılmıştır."),
+        ("p", "Çözüm boyunca artıklar, kuvvet katsayıları ve alanların en küçük ve en büyük değerleri eş zamanlı "
+              "olarak izlenir ({F:05-run}). *İzlenen büyüklükler* satırı, her katsayının son penceredeki ortalamasının "
+              "bir önceki pencereye göre değişimini değerlendirerek oturmuş ve değişmekte olan büyüklükleri ayrı "
+              "renklerle gösterir. Kalan süre, çözücünün bildirdiği yürütme süresinden tahmin edilir. *Yaz ve durdur* "
+              "komutu çözümü güvenli biçimde sonlandırarak o anki alanları diske yazar."),
+        ("fig", "05-run.png", "Çözüm sırasında artıkların, kuvvet katsayılarının ve alan sınırlarının eş zamanlı "
+                              "izlenmesi."),
+        ("p", "Çözüm 400 iterasyon sürmüş ve dört fiziksel çekirdekli dizüstü bilgisayarda sekiz işlemle 8424 s "
+              "(yaklaşık 2 saat 20 dakika; iterasyon başına ortalama 21 s) almıştır. Hız ve basınç artıkları başlangıç "
+              "değerlerine göre 3,9–4,5 mertebe (son değerler Ux için 3,3 × 10⁻⁵, p için 6,3 × 10⁻⁵), k ve ω artıkları "
+              "yaklaşık 3 mertebe azalmıştır; son iterasyonda yerel süreklilik hatası 7,0 × 10⁻⁵'tir. Sürükleme "
+              "katsayısı 150. iterasyondan sonra 0,3666 ile 0,3693 arasında kalmış, son 100 iterasyonda 0,3672–0,3678 "
+              "aralığına daralmıştır; kaldırma katsayısı son 100 iterasyonda 0,2711 ile 0,2743 arasında değişmiştir. "
+              "Çözüm boyunca ω alanı birkaç hücrede aralıklı olarak alt sınıra çekilmiştir (*bounding*); bu "
+              "hücrelerdeki en küçük değer −4 1/s, alanın ortalaması ise 4,7 × 10³ 1/s'dir. Çözücü bittikten sonra "
+              "program sonuçları *reconstructPar* ile 5 s'de birleştirmiştir."),
+        ("h2", "Sonuçların incelenmesi"),
+        ("p", "*Sonuçlar* paneli üç boyutlu görünüm boş olarak açılır; *Mesh* seçeneği yüzeyleri, *Sonuç (alan)* "
+              "seçeneği ise seçili alanla renklendirilmiş yüzeyleri ve kesitleri gösterir. {F:06-results} simetri "
+              "düzlemindeki (y = 0) hız büyüklüğünü göstermektedir; gövde görünümde gizlenmiş, böylece kesitteki boş "
+              "bölge gövdenin biçimini vermiştir. Hız, ön kenarların çevresinde serbest akış hızının yaklaşık 1,5 "
+              "katına (59 m/s) ulaşmakta, eğik yüzün ve dik arka yüzün arkasında düşük hızlı bir iz bölgesi "
+              "oluşmaktadır."),
+        ("fig", "06-results.png", "Simetri düzleminde hız büyüklüğü; gövde gizlenmiştir, kesitteki boş bölge gövdenin izdüşümüdür."),
+        ("p", "Eğik yüzdeki akış yapısı, son işlem fonksiyonlarıyla hesaplanan duvar kayma gerilmesinden incelenmiştir "
+              "(Bölüm {S:post-ahmed}). Kayma gerilmesinin eğik yüz boyunca akış yönündeki bileşeni, yüz alanının "
+              "%29'unda ters işaretlidir, yani bu bölgede akış ters yöndedir. Ters akış gövdenin orta bölümünde (|y| < "
+              "0,1 m) yoğunlaşmakta ve orada eğik yüz alanının %35–70'ini kaplamakta, yan kenarlara yakın bölgelerde "
+              "ise akış yüzeye bağlı kalmaktadır. Hesaplanan akışta ayrıca ön kenarların hemen arkasında, x = 0,09–0,43 "
+              "m aralığında, tavanın %16'sını ve yan yüzlerin %8'ini kaplayan küçük ayrılma kabarcıkları bulunmaktadır."),
+        ("p", "Akım çizgileri OpenFOAM'ın *streamLine* fonksiyon nesnesiyle hesaplanır. {F:07-streamlines'da}ki akım "
+              "çizgileri, gövdenin 0,25 m önünde (−0,25; −0,26; 0,06) ve (−0,25; 0,26; 0,40) noktaları arasında uzanan "
+              "bir tohum çizgisi üzerindeki 70 noktadan başlatılmıştır. Gövdenin üzerinden ve yanlarından geçen akım "
+              "çizgilerinin eğik yüzün yan kenarlarından ayrılarak iz bölgesinde birbirine sarıldığı görülmektedir."),
+        ("fig", "07-streamlines.png", "Gövdenin önündeki bir tohum çizgisinden başlatılan akım çizgileri (hız büyüklüğüne göre renklendirilmiş)."),
+        ("p", "*Mühendislik özeti* yazılmış alanlardan, çözücüyü yeniden çalıştırmadan hesaplanır ({F:08-engineering}). "
+              "Özet; yamalardan geçen debiyi ve giriş–çıkış dengesini, basınç düşümünü, duvar başına y+ değerlerini ve "
+              "kuvvet katsayılarını içerir. Bu örnekte giriş ve çıkış debileri 110,4 m³/s, aralarındaki fark 1,1 × 10⁻⁵ "
+              "m³/s'dir. Yalnızca basınç kuvvetinden hesaplanan sürükleme katsayısı 0,3408'dir. *Kuvvetleri OpenFOAM "
+              "ile hesapla* komutu *forces* ve *forceCoeffs* fonksiyon nesnelerini kayıtlı sonuç üzerinde çalıştırarak "
+              "viskoz katkıyı da verir: Cd = 0,3677 (basınç 0,3408, viskoz 0,0269) ve Cl = 0,2742. Sürükleme kuvvetinin "
+              "%93'ü basınçtan kaynaklanmaktadır. Bu değerler çözüm sırasında kaydedilen katsayılarla aynıdır."),
+        ("fig", "08-engineering.png", "Mühendislik özeti: debi dengesi, yama değerleri, basınç düşümü ve OpenFOAM ile hesaplanan kuvvet katsayıları; sağda gövde üzerindeki kinematik basınç."),
+        ("h2", "Deney sonuçlarıyla karşılaştırma"),
+        ("p", "Ahmed vd. (1984), 25° eğimli gövde için sürükleme katsayısını yaklaşık 0,29 olarak bildirmiştir. "
+              "Hesaplanan değer (0,368) bunun yaklaşık %27 üzerindedir; yalnızca basınçtan gelen sürükleme (0,341) bile "
+              "deneysel toplam değeri aşmaktadır. Örnek, yöntemin gösterilmesi amacıyla tek bir ağ üzerinde ve zamandan "
+              "bağımsız bir RANS çözümüyle hazırlanmıştır; fark bu çerçevede değerlendirilmelidir. Farka katkıda "
+              "bulunabilecek başlıca etkenler şunlardır: eğik yüzde kısmen ayrılan ve zamana bağlı yapılar içeren "
+              "akışın zamandan bağımsız k-ω SST modeliyle hesaplanması; gövdede katman kalınlığının hedefin ancak "
+              "%48'ine ulaşması ve yüzey alanının %11'inde y+ değerinin 300'ün üzerinde kalması; ön kenarların "
+              "arkasında hesaplanan ayrılma kabarcıkları; kesitsel tıkanma oranının (%4) düzeltilmemesi; deneydeki "
+              "zemin sınır tabakasının ve taşıyıcı ayakların modellenmemesi. Ağ bağımsızlığı bu örnekte "
+              "incelenmemiştir. Nicel doğrulama amaçlı bir çalışmada Bölüm {S:study'da} anlatılan yöntemle ağ "
+              "bağımsızlığı incelenmeli, gövde çevresinde katman kapsaması artırılmalı ve iz bölgesi ayrıca "
+              "inceltilmelidir."),
 
-        ("h1", "5. Hataların incelenmesi"),
+        ("h1", "Son işlem fonksiyonları", "post"),
+        ("p", "OpenFOAM'da çözüm sonrası hesaplamaların büyük bölümü fonksiyon nesneleriyle (*functionObject*) yapılır. "
+              "Bu nesneler çözüm sırasında *controlDict* dosyasından ya da çözüm bittikten sonra *postProcess* "
+              "aracıyla çalıştırılır ve her biri ayrı bir sözlük girdisi gerektirir. *Son İşlem Fonksiyonları* paneli bu "
+              "girdileri bir formdan üretir, çalıştırır ve çıktılarını program içinde gösterir."),
+        ("h2", "Fonksiyon kataloğu"),
+        ("p", "Panelde yedi grupta toplanmış 41 fonksiyon bulunur ({T:post-cat}). Her fonksiyon için birimleri ve "
+              "açıklamalarıyla birlikte bir parametre formu gösterilir; yama, alan ve hücre bölgesi seçimleri vakanın "
+              "kendi listelerinden yapılır. Formda fonksiyonun hangi alanlara ihtiyaç duyduğu ve ne ürettiği belirtilir; "
+              "üretilecek sözlük girdisi çalıştırmadan önce önizlenebilir. Bir vakada aynı fonksiyon farklı "
+              "parametrelerle birden çok kez tanımlanabilir. Fonksiyon listesi vaka klasöründe *.myfoam/post.json* "
+              "dosyasında saklanır."),
+        ("table", "Son işlem fonksiyonlarının grupları", [
+            ["Grup", "Fonksiyonlar", "Çalıştırma"],
+            ["Türetilmiş alanlar", "Büyüklük, bileşenler, gradyan, diverjans, girdaplılık, Q ve λ2 kriterleri, "
+             "enstrofi, akış tipi, akım fonksiyonu, Courant, Peclet ve Mach sayıları, statik ve toplam basınç ile Cp, "
+             "alan toplama ve çıkarma, ifadeyle alan, hücre merkezleri ve hacimleri, türbülans alanları, Reynolds "
+             "gerilme tensörü", "postProcess; Peclet, Mach, türbülans alanları ve Reynolds gerilmesi: çözücü"],
+            ["Duvar ve ısı büyüklükleri", "y+, duvar kayma gerilmesi, duvar ısı akısı, ısı taşınım katsayısı", "Çözücü"],
+            ["Kuvvetler", "Kuvvet ve moment; Cd, Cl, Cm katsayıları", "Çözücü"],
+            ["İntegraller ve istatistikler", "Yama ve hacim değerleri (debi, ortalama, integral, en küçük ve en "
+             "büyük), iki yama arası basınç düşümü, konumlu en küçük ve en büyük değerler, alan istatistikleri, "
+             "histogram, zaman ortalaması", "postProcess"],
+            ["Örnekleme", "Prob noktaları, çizgiler boyunca örnekleme, yüzeyler (kesit, eş-değer yüzeyi, yama)",
+             "postProcess"],
+            ["Görselleştirme", "Akım çizgileri, eş-değer yüzeyi, kesit düzlemi", "postProcess"],
+            ["Serbest fonksiyon", "Kurulu OpenFOAM'un yapılandırılmış fonksiyonlarından herhangi biri "
+             "(*postProcess -func*)", "postProcess"],
+        ], [3.6, 8.4, 4.0], "post-cat"),
+        ("h2", "Çalıştırma ve çıktılar"),
+        ("p", "Etkin fonksiyonlar tek bir iş olarak çalıştırılır. Türbülans ya da termofiziksel modele ihtiyaç duyan "
+              "fonksiyonlar (y+, duvar kayma gerilmesi, kuvvetler gibi) çözücünün *-postProcess* kipinde, diğerleri "
+              "*postProcess* aracıyla çalıştırılır. Program sözlükleri *system/myFoamPostSolver* ve "
+              "*system/myFoamPost* dosyalarına yazar ve önce çözücü adımını yürütür; böylece bu adımda üretilen "
+              "alanlar diğer fonksiyonlarda kullanılabilir. Zaman seçimi son zaman adımı, *Sonuçlar* panelinde seçili "
+              "zaman, tek bir zaman, bütün zamanlar, bir zaman aralığı ya da bir zaman listesi olarak yapılır; 0 "
+              "klasörünün dahil edilmesi ayrıca seçilir. Ayrıştırılmış vakalarda seçilen zamanlar yalnızca "
+              "*processor* klasörlerinde bulunuyorsa fonksiyonlar paralel çalıştırılır ve yeni alanlar isteğe bağlı "
+              "olarak *reconstructPar* ile birleştirilir. Fonksiyonlar *controlDict* dosyasına da eklenebilir; bu "
+              "durumda sonraki çözümler sırasında çalışırlar."),
+        ("p", "İş bittiğinde program ürettiği çıktıları toplar ve panelde listeler: zaman klasörlerine yazılan yeni "
+              "hacim alanları (*Sonuçlar* panelinde görüntülenebilir), *postProcessing* klasöründeki tablolar (son ve "
+              "ortalama değerleriyle; seçilen sütunlar panelde çizilir), prob ve çizgi örnekleri, VTK biçimindeki "
+              "yüzeyler ve akım çizgileri (üç boyutlu görünümde açılır) ve histogramlar. Başarısız adımlar log "
+              "satırlarıyla birlikte gösterilir ve *Teşhis* paneline aktarılabilir."),
+        ("h2", "Ahmed gövdesi örneği", "post-ahmed"),
+        ("p", "Ahmed gövdesi çözümü için panelde yedi fonksiyon tanımlanmıştır: y+; gövde ve zemin için duvar kayma "
+              "gerilmesi; basınç katsayısı Cp (ρ∞ = 1,2 kg/m³, U∞ = 40 m/s, p∞ = 0); giriş ve çıkış yamalarındaki debi; "
+              "gövdenin 0,2 m ve 0,5 m arkasından (x = 1,244 m ve x = 1,544 m) geçen iki düşey çizgi boyunca U ve p "
+              "örneklemesi; simetri düzleminde kesit ve akım çizgileri. Fonksiyonlar son zaman adımı (t = 400) için tek "
+              "bir işte çalıştırılmıştır. y+ ve duvar kayma gerilmesi *simpleFoam -postProcess* ile 8 s'de, diğer beş "
+              "fonksiyon *postProcess* ile 28 s'de hesaplanmıştır; sonuçlar birleştirilmiş olduğundan iş seri olarak "
+              "yürütülmüştür. {F:19-post}, panelin çıktı bölümünü ve *streamLine* fonksiyonunun ürettiği akım "
+              "çizgilerini göstermektedir."),
+        ("fig", "19-post.png", "Son İşlem Fonksiyonları panelinin çıktı bölümü: duvar kayma gerilmesi, debi ve gövdenin 0,2 m arkasındaki düşey çizgi boyunca U ve p; üç boyutlu görünümde akım çizgileri."),
+        ("p", "Ölçülen y+ değerleri, ağ oluşturulduktan sonra yapılan tahminle uyumludur. Zeminde y+ 11 ile 48 "
+              "arasında, alan ağırlıklı ortalaması 33'tür (tahmin 28,9) ve zemin alanının %84'ünde 30 ile 100 "
+              "arasındadır. Gövdede y+ 10 ile 1000 arasına yayılmıştır; panelin gösterdiği yüz ortalaması 114, alan "
+              "ağırlıklı ortalama 132'dir. Gövde yüzey alanının %23'ünde y+ 11–30, %29'unda 30–100, %37'sinde 100–300 "
+              "aralığında, %11'inde ise 300'ün üzerindedir. 300'ü aşan alanın yarıdan fazlası gövdenin son 0,22 m'lik "
+              "bölümünde (eğik yüz, yan yüzlerin arka ucu ve dik arka yüz) yer almaktadır."),
+        ("p", "Giriş ve çıkış yamalarından geçen debiler −110,40 ve 110,40 m³/s'dir; işaret, akışın yüz normaline göre "
+              "yönünü gösterir. Cp alanı *static(p)_coeff* adıyla zaman klasörüne yazılır ve *Sonuçlar* panelinde "
+              "görüntülenebilir. Gövde üzerinde Cp −2,92 ile 1,03 arasındadır; durma noktasındaki değerin 1'i biraz "
+              "aşması, referans basınç olarak çıkıştaki basıncın (p∞ = 0) alınmasından kaynaklanır, çünkü girişteki "
+              "statik basınç bundan 30 m²/s² yüksektir. Gövdenin 0,2 m arkasındaki çizgide zeminden 0,066 ile 0,106 m "
+              "yükseklikler arasında ters akış vardır (en küçük Ux = −4,2 m/s) ve hız 0,04 ile 0,20 m arasında 20 "
+              "m/s'nin altındadır. 0,5 m arkada ters akış görülmez; hız zemine yakın bölgede 22 m/s'ye kadar düşmekte, "
+              "0,12 m'nin üzerinde 30 m/s'yi aşmaktadır."),
+        ("h2", "Sınırlamalar"),
+        ("p", "Program, OpenFOAM'ın Windows derlemesinde güvenilir biçimde çalışmayan iki özelliği kullanmaz: "
+              "düzenli ifade (regex) anahtarlı sözlük girdileri yerine yama ve alan adları tek tek yazılır, derlenen "
+              "(coded) fonksiyon nesneleri ise üretilmez. Katalogda bulunmayan bir fonksiyon, *Serbest fonksiyon* "
+              "seçeneğiyle OpenFOAM'ın yapılandırılmış fonksiyonları arasından adı ve argümanlarıyla çalıştırılabilir; "
+              "bu durumda parametrelerin doğruluğu kullanıcıya aittir."),
+
+        ("h1", "Hataların incelenmesi", "diag"),
         ("p", "Bir iş başarısız olduğunda myFoam ilgili log dosyasını okur ve *Teşhis* panelinde sorunun nedenini "
-              "açıklar (Şekil 9). Açıklamada sorunun bulunduğu dosya, sözlük yolu, satır numarası ve varsa yama adı yer alır; "
-              "çözümü bilinen durumlarda düzeltme tek bir komutla uygulanabilir. *Ön kontrol*, aynı türden sorunları "
-              "çözücü çalıştırılmadan önce de yakalar."),
-        ("fig", "09-diagnostics.png", "Teşhis paneli: eksik ayrıklaştırma şeması, dosya ve satır bilgisi ile önerilen "
-                                      "düzeltme."),
-        ("p", "Örnek uygulamada *potentialFoam*, basınç alanını hesaplarken *system/fvSchemes* dosyasında "
-              "*div(div(phi,U))* terimi için bir şema bulamadığından durmuştur. Teşhis paneli eksik girdiyi ve "
-              "önerilen değeri (*Gauss linear*) göstermiş, düzeltme uygulandıktan sonra çözüm sorunsuz biçimde "
-              "yeniden başlatılmıştır. Iraksayan çözümlerde, artıkların hızla büyüdüğü ya da Courant sayısının "
-              "yükseldiği bölgenin konumu üç boyutlu görünümde işaretlenir."),
+              "açıklar. Açıklamada sorunun bulunduğu dosya, sözlük yolu, dosyadaki ve logdaki satır numarası ve varsa "
+              "yama ya da alan adı yer alır; nedeni bilinen durumlarda bir düzeltme önerilir ve tek bir komutla "
+              "uygulanabilir. *Ön kontrol*, aynı türden sorunların bir bölümünü çözücü çalıştırılmadan önce yakalar."),
+        ("fig", "09-diagnostics.png", "Teşhis paneli: Ahmed gövdesi örneğinde *decomposePar* hatasının açıklaması, "
+                                      "önerilen düzeltmeler ve ön kontrol notları."),
+        ("p", "{F:09-diagnostics}, Ahmed gövdesi örneğinde (Bölüm {S:ahmed-run}) *decomposePar* adımının başarısız "
+              "olmasından sonra alınmıştır. OpenFOAM log dosyasında yalnızca bir listenin boyutunun beklenenden farklı "
+              "olduğunu bildirmiştir. Teşhis paneli bu iletiyi; alanın adı (p), dosya (*0/p*), sözlük yolu "
+              "(*internalField*), dosyadaki satır (21) ve logdaki satır (151) bilgileriyle birlikte, alanın 844 822 "
+              "değer içerdiğini, hesaplama ağının ise 842 340 hücreden oluştuğunu belirten bir açıklamaya "
+              "dönüştürmüştür. Açıklamada olası neden (alanın başka bir hesaplama ağı için yazılmış olması) ve iki "
+              "çözüm yolu verilmiştir: iç alanı uniform bir değerle yeniden oluşturmak ya da *mapFields* ile eski "
+              "çözümü yeni ağa aktarmak."),
+        ("p", "*İç alanı uniform değere çevir* düzeltmesi, alanın sabit değerli sınırlarından birindeki uniform değeri, "
+              "böyle bir sınır yoksa sıfırı iç alana yazar ve dosyanın önceki hâlini yedekler. Aynı işlem *Başlangıç* "
+              "panelinde, hücre değerleri liste olarak yazılmış her alanın yanında bulunan *Uniform yap* düğmesiyle "
+              "de yapılabilir. Örnekte U için girişteki (40, 0, 0) m/s, p için çıkıştaki 0 değeri kullanılmış ve iş "
+              "yeniden başlatılmıştır. Aynı paneldeki ön kontrol bölümü, *snappyHexMesh*'in yazdığı yardımcı "
+              "alanlarda (*nSurfaceLayers*, *thickness*, *thicknessFraction*) hesaplama ağında bulunmayan bir yama "
+              "için tanımlanmış girdileri bilgi düzeyinde listelemiştir; bu girdiler çözümü etkilemez."),
+        ("p", "Log çözümlemesinin kapsadığı başlıca durumlar şunlardır: eksik sözlük girdileri ve ayrıklaştırma "
+              "şemaları, tanımlanmamış ya da geçersiz sınır koşulları, kısıt tipi uyumsuzlukları, tanınmayan model "
+              "adları (geçerli seçeneklerin listesiyle birlikte), basınç referansı, eksik dosyalar, başka bir hesaplama "
+              "ağına ait alan dosyaları, sözdizimi ve boyut hataları, paralel çalıştırma, hesaplama ağı üretimi, "
+              "fonksiyon nesneleri ve termofiziksel modeller. Iraksayan çözümlerde artıkların hızla büyüdüğü ya da "
+              "Courant sayısının yükseldiği bölgenin konumu üç boyutlu görünümde işaretlenir."),
 
         ("h1", "6. Katı–akışkan eşlenik ısı transferi"),
         ("p", "Eşlenik ısı transferi (CHT) problemlerinde akışkan bölgelerdeki taşınımla katı bölgelerdeki iletim aynı "
@@ -238,12 +478,12 @@ TR = {
               "*Sınır Koşulları*, *Başlangıç*, *Şemalar* ve *Çözüm Ayarları* panellerinin hangi bölgenin dosyalarını "
               "gösterdiğini belirler. Katı bölgelerde dış yüzeyler yalıtılmış, sabit sıcaklıklı, ısı akısı verilmiş ya da "
               "dış taşınımlı olarak tanımlanabilir; arayüzlere temas direnci eklenebilir."),
-        ("h2", "6.2 Örnek: kanal içinde ısıtılan alüminyum blok"),
+        ("h2", "Örnek: kanal içinde ısıtılan alüminyum blok", "cht-example"),
         ("p", "Örnek vakada 0,2 m uzunluğunda, 0,04 m yüksekliğinde ve 0,02 m genişliğinde bir hava kanalının tabanında "
               "0,03 × 0,01 × 0,02 m boyutlarında bir alüminyum blok bulunmaktadır. Blokta 1 W ısı üretilmekte, hava kanala "
               "1 m/s hız ve 300 K sıcaklıkla girmektedir. Hidrolik çapa dayalı Reynolds sayısı yaklaşık 1700 olduğundan "
               "akış laminer kabul edilmiştir. Kanalın duvarları ve bloğun dış yüzeyleri yalıtılmıştır; ısı yalnızca "
-              "blok–hava arayüzünden havaya geçebilir. Vaka, sihirbazın kanal ve katı blok seçeneğiyle oluşturulmuştur; parametreleri Tablo 4'te "
+              "blok–hava arayüzünden havaya geçebilir. Vaka, sihirbazın kanal ve katı blok seçeneğiyle oluşturulmuştur; parametreleri {T:cht'da} "
               "verilmiştir."),
         ("table", "Isıtılan blok örneğinin parametreleri", [
             ["Parametre", "Değer"],
@@ -254,13 +494,13 @@ TR = {
             ["Isı üretimi", "1 W"],
             ["Alüminyumun ısıl iletkenliği", "205 W/(m·K)"],
             ["İterasyon sayısı / çözüm süresi", "2000 / yaklaşık 5 dakika"],
-        ], [7.5, 8.5]),
+        ], [7.5, 8.5], "cht"),
         ("fig", "11-cht.png", "Isıtılan blok örneği: katı ve akışkan bölgelerinde ortak renk ölçeğiyle sıcaklık "
                               "dağılımı (z = 0,01 m kesiti) ve bölge sıcaklık özeti."),
         ("p", "Çözüm sonunda blok sıcaklığı 375,3–375,4 K aralığındadır; alüminyumun yüksek ısıl iletkenliği nedeniyle "
               "blok içindeki sıcaklık farkı 0,1 K'nin altında kalmıştır. Son 1000 iterasyonda blok sıcaklığındaki değişim "
               "0,2 K'dir. 1 W'lık ısı, kütle debisi yaklaşık 9,3 × 10⁻⁴ kg/s olan havanın ortalama sıcaklığını yaklaşık "
-              "1,1 K yükseltir; Şekil 10'da bloğun arkasındaki sıcak iz bölgesi açıkça görülmektedir. Blok ile hava "
+              "1,1 K yükseltir; {F:11-cht'da} bloğun arkasındaki sıcak iz bölgesi açıkça görülmektedir. Blok ile hava "
               "arasındaki 75 K'lik sıcaklık farkı, yaklaşık 10⁻³ m²'lik arayüz alanı üzerinden 13 W/(m²·K) mertebesinde "
               "bir ortalama ısı taşınım katsayısına karşılık gelir. Bu örnek, iş akışını göstermek amacıyla kaba bir ağla "
               "hazırlanmıştır; mühendislik amaçlı bir çalışmada ağ bağımsızlığı incelenmelidir."),
@@ -269,7 +509,7 @@ TR = {
         ("h2", "6.3 Sonuçların değerlendirilmesi: enerji dengesi, ısı taşınım katsayısı ve sıcak nokta"),
         ("p", "Çok bölgeli vakalarda *Sonuçlar* panelinde *Isı dengesi ve bölge sıcaklıkları* bölümü bulunur. *Hesapla* "
               "komutu, seçili zaman adımında yazılmış alanlardan ve çözücüyü yeniden çalıştırmadan üç tür bilgi üretir "
-              "(Şekil 11). Birincisi bütün vakanın enerji dengesidir: katılardaki ısı kaynakları, giriş ve çıkışlardan "
+              "({F:16-cht-balance}). Birincisi bütün vakanın enerji dengesidir: katılardaki ısı kaynakları, giriş ve çıkışlardan "
               "taşınan entalpi akısı, dış duvarlardan geçen ısı ve zamana bağlı çözümlerde bölgelerde depolanan ısı "
               "toplanır. Giren ve çıkan ısı arasındaki fark %2'yi aşarsa çözümün yakınsamamış olabileceği belirtilir. "
               "İkincisi her duvar ve arayüz için geçen ısı, ortalama ve en büyük ısı akısı, ortalama ve en büyük duvar "
@@ -286,11 +526,11 @@ TR = {
         ("fig", "16-cht-balance.png", "Isıtılan blok örneğinde enerji dengesi, arayüz ve duvar ısı akıları, ısı taşınım "
                                       "katsayısı ve bölge sıcaklıkları; üç boyutlu görünümde arayüzdeki ısı akısı ve en "
                                       "sıcak nokta."),
-        ("p", "Bölüm 6.2'deki örnek için 2000 iterasyon sonunda arayüzden geçen ısı, katı tarafında 1,000 W, akışkan "
+        ("p", "Bölüm {S:cht-example'da}ki örnek için 2000 iterasyon sonunda arayüzden geçen ısı, katı tarafında 1,000 W, akışkan "
               "tarafında 1,001 W olarak hesaplanmıştır; fark %0,08'dir. Ortalama arayüz ısı akısı 1001 W/m²'dir; en "
               "büyük değer (1883 W/m²) soğuk havanın çarptığı akış yukarı yüzdedir. Ortalama arayüz sıcaklığı 375,39 K "
               "ve T_ref = 300 K ile ısı taşınım katsayısı 13,28 W/(m²·K), L = 0,02667 m ve k = 0,02609 W/(m·K) ile "
-              "Nusselt sayısı 13,57 bulunmuştur; Bölüm 6.2'deki kaba tahminle uyumludur. En sıcak nokta 375,41 K "
+              "Nusselt sayısı 13,57 bulunmuştur; Bölüm {S:cht-example'da}ki kaba tahminle uyumludur. En sıcak nokta 375,41 K "
               "(102,3 °C) ile bloğun yalıtılmış tabanında, akış aşağı kenara yakın bir hücrededir."),
         ("p", "Buna karşın enerji dengesinde %−3,7'lik bir fark bulunmuş ve program çözümün yakınsamamış olabileceği "
               "uyarısını vermiştir. Çıkıştan taşınan entalpi akısı (kütle debisi 9,29 × 10⁻⁴ kg/s, çıkıştaki ortalama "
@@ -315,7 +555,7 @@ TR = {
               "edilir. *Uygula* komutu *radiationProperties* ve *boundaryRadiationProperties* sözlüklerini, *G*, "
               "*IDefault* ve *qr* alanlarını ve arayüz koşullarındaki ışınım girdilerini yazar."),
         ("p", "Örnek, blok yüzeyi eloksallı alüminyum (ε = 0,8) ve kanal duvarları ε = 0,9 alınarak fvDOM modeliyle "
-              "(nPhi = nTheta = 2, yani 16 yön; her iterasyonda çözüm) yeniden çözülmüştür. Sonuçlar Tablo 5'te "
+              "(nPhi = nTheta = 2, yani 16 yön; her iterasyonda çözüm) yeniden çözülmüştür. Sonuçlar {T:rad'da} "
               "ışınımsız çözümle karşılaştırılmıştır. Arayüzden geçen 1 W'ın 0,30 W'ı ışınımla, 0,70 W'ı taşınımla "
               "aktarılmış ve bloğun en yüksek sıcaklığı 375,4 K'den 353,3 K'e, yani 22 K düşmüştür. Kanal duvarları "
               "yalıtılmış (*zeroGradient*) olduğundan bu duvarlara düşen ışınım enerjisi modelden çıkar; program bu "
@@ -331,7 +571,7 @@ TR = {
             ["Isı taşınım katsayısı h [W/(m²·K)]", "13,28", "13,20"],
             ["Nusselt sayısı", "13,57", "13,49"],
             ["Enerji dengesindeki fark", "%−3,7", "%1,8"],
-        ], [8.4, 3.6, 4.0]),
+        ], [8.4, 3.6, 4.0], "rad"),
 
         ("h1", "7. Hazır başlangıç vakaları ve gelişmiş fizik modelleri"),
         ("p", "Hareketli mesh, Lagrange parçacıkları, yanma, kavitasyon ve faz değişimi gibi modeller, OpenFOAM'da "
@@ -339,8 +579,8 @@ TR = {
               "yol sunar: kurulumu tamamlanmış ve parametreleri değiştirilebilen başlangıç vakaları ile *Fizik & Model* "
               "panelinde her model için ayrı ayar bölümleri."),
         ("h2", "7.1 Hazır başlangıç vakaları"),
-        ("p", "*Yeni vaka* penceresinin *Hazır başlangıç vakaları* sekmesi, Tablo 6'daki sekiz vakayı kategorilere "
-              "ayrılmış kartlar hâlinde listeler (Şekil 12). Bir kart seçildiğinde vakanın parametreleri, birimleri ve "
+        ("p", "*Yeni vaka* penceresinin *Hazır başlangıç vakaları* sekmesi, {T:starters'da}ki sekiz vakayı kategorilere "
+              "ayrılmış kartlar hâlinde listeler ({F:12-starters}). Bir kart seçildiğinde vakanın parametreleri, birimleri ve "
               "açıklamalarıyla birlikte bir formda gösterilir; örneğin karıştırıcı için devir hızı, kanat sayısı, tank "
               "perdesi sayısı, kinematik viskozite ve benzetimin kaç tur süreceği girilir. Parametreler yalnızca "
               "başlangıç değerlerini değil, geometriyi ve fiziksel modeli de belirler. *Oluştur* komutu hesaplama "
@@ -357,7 +597,7 @@ TR = {
             ["Kavitasyonlu venturi", "interPhaseChangeFoam", "Boğazda buharlaşma (Schnerr–Sauer, Kunz, Merkle)"],
             ["Soğuk duvarda yoğuşma", "interCondensating​EvaporatingFoam", "Doyma sıcaklığının altındaki duvarda "
              "sıvı film oluşumu"],
-        ], [4.8, 4.9, 6.3]),
+        ], [4.8, 4.9, 6.3], "starters"),
         ("fig", "12-starters.png", "*Yeni vaka* penceresinde hazır başlangıç vakaları ve seçilen karıştırıcı vakasının "
                                    "parametreleri."),
         ("h2", "7.2 Hareketli mesh"),
@@ -384,13 +624,13 @@ TR = {
               "*MPPICFoam* ile 0,2 s süren çözüm yaklaşık 20 saniyede tamamlanmıştır. Son zaman adımında kanalda 578 "
               "parsel bulunmaktadır; parsel çapları 72–125 µm aralığında, ortalama 99,9 µm'dir. Parçacık hızlarının "
               "ortalaması 1,69 m/s, en büyüğü 2,06 m/s'dir. Yerçekimi nedeniyle parçacıklar akış yönünde ilerledikçe "
-              "kanal tabanına doğru çökmektedir (Şekil 13). *Sonuçlar* panelindeki *Parçacıklar* bölümünde bulut "
+              "kanal tabanına doğru çökmektedir ({F:13-particles}). *Sonuçlar* panelindeki *Parçacıklar* bölümünde bulut "
               "seçilir, parçacıklar çapa, hıza ya da herhangi bir bulut alanına göre renklendirilir ve nokta boyutu "
               "değiştirilir; parsel sayısı ile çap ve hız istatistikleri aynı bölümde verilir."),
         ("fig", "13-particles.png", "Parçacıklı kanal akışı: çapa göre renklendirilmiş parseller (t = 0,2 s) ve "
                                     "*Parçacıklar* bölümündeki istatistikler."),
 
-        ("h1", "8. Parametrik çalışma ve mesh bağımsızlığı"),
+        ("h1", "Parametrik çalışma ve mesh bağımsızlığı", "study"),
         ("h2", "8.1 Parametrik çalışma ve vaka karşılaştırma"),
         ("p", "*Parametrik Çalışma* paneli, bir vakanın parametreleri değiştirilmiş kopyalarını (varyantlarını) "
               "oluşturur, çalıştırır ve sonuçlarını bir tabloda toplar. Değiştirilebilecek parametreler; sınır koşulu "
@@ -437,7 +677,7 @@ TR = {
               "noktasındaki yatay hız U_x ve yatay merkez çizgisinde x = 0,2344 noktasındaki düşey hız U_y'dir. Noktasal "
               "değerler, en yakın hücre merkezlerine en küçük kareler yöntemiyle uydurulan ikinci mertebeden bir "
               "fonksiyondan okunur; böylece farklı ağlarda tam olarak aynı noktanın değerleri karşılaştırılır. Sonuçlar "
-              "Tablo 7'de ve Şekil 14'te verilmiştir."),
+              "{T:gci'da} ve {F:14-gci'da} verilmiştir."),
         ("table", "Kavite akışında mesh bağımsızlığı sonuçları (Re = 100)", [
             ["Büyüklük", "U_x (x = 0,5; y = 0,4531)", "U_y (x = 0,2344; y = 0,5)"],
             ["φ₁ / φ₂ / φ₃", "−0,21300 / −0,21172 / −0,20914", "0,17886 / 0,17789 / 0,17552"],
@@ -448,7 +688,7 @@ TR = {
             ["e_ext (ağ 1–2)", "%0,56", "%0,35"],
             ["GCI_ince", "%0,70 (±0,0015)", "%0,44 (±0,0008)"],
             ["Asimptotik oran", "1,006", "1,005"],
-        ], [4.6, 5.7, 5.7]),
+        ], [4.6, 5.7, 5.7], "gci"),
         ("fig", "14-gci.png", "*Parametrik Çalışma* panelinde mesh bağımsızlığı: üç ağın sonuçları, GCI hesabı, karar "
                               "metni ve φ(h) grafiği."),
         ("p", "Her iki büyüklükte yakınsama monotondur ve görünür mertebe, kullanılan ikinci mertebeden şemalarla "
@@ -456,20 +696,20 @@ TR = {
               "oranların 1'e yakın olması (1,006 ve 1,005), çözümlerin asimptotik bölgede olduğunu gösterir. Program bu "
               "sonuçlardan ince ağın yeterli olduğu kararını vermiştir."),
 
-        ("h1", "9. Doğrulama vakaları"),
+        ("h1", "Doğrulama vakaları", "validation"),
         ("p", "*Doğrulama Vakaları* paneli, çözüm zincirinin (hesaplama ağı, sınır koşulları, çözücü ve son işlem) "
               "doğru çalıştığını yayımlanmış verilerle denetlemek için yedi kıyaslama vakası içerir. Panel bir vaka "
               "açmadan kullanılır: *Yeni vaka oluştur ve çalıştır* komutu vakayı kurar, çözer ve sonuçları kaynakta "
               "verilen değerlerle karşılaştırır. Her ölçüt için myFoam değeri, referans değeri, hata ve tolerans "
               "listelenir, genel karar (geçti, uyarı ya da kaldı) verilir ve referans veriler kesikli çizgiyle myFoam "
-              "sonuçlarıyla aynı grafikte çizilir (Şekil 15). *Yeniden değerlendir* komutu çözümü tekrarlamadan "
+              "sonuçlarıyla aynı grafikte çizilir ({F:15-validation}). *Yeniden değerlendir* komutu çözümü tekrarlamadan "
               "karşılaştırmayı yeniler; değerlendirme vaka klasöründeki *.myfoam/validation.json* dosyasına yazılır."),
         ("p", "Vakalar ve kaynakları şunlardır: kapak sürüklemeli kavite, Re = 100 ve Re = 1000 (Ghia vd., 1982); iki "
               "paralel levha arasında tam gelişmiş laminer akış (düzlem Poiseuille akışı, analitik çözüm); düz levha "
               "sınır tabakası (Blasius benzerlik çözümü; Schlichting ve Gersten, 2017); Re = 100'de silindir "
               "etrafında periyodik girdap kopması (Strouhal sayısı için Williamson, 1996; sürükleme katsayısı için "
               "Park vd., 1998); türbülanslı geriye dönük basamak akışı (Driver ve Seegmiller, 1985) ve iki katmanlı "
-              "kompozit duvarda bir boyutlu ısı iletimi (CHT, seri ısıl dirençlerle analitik çözüm). Tablo 8'de bu "
+              "kompozit duvarda bir boyutlu ısı iletimi (CHT, seri ısıl dirençlerle analitik çözüm). {T:validation'da} bu "
               "kılavuz için yürütülen çözümlerin sonuçları verilmiştir. Vakalar aynı bilgisayarda eş zamanlı olarak ve "
               "her biri tek işlemcide çözülmüştür; çözüm süreleri 4 s (Poiseuille) ile 1244 s (silindir) arasındadır."),
         ("table", "Doğrulama vakalarının sonuçları", [
@@ -481,7 +721,7 @@ TR = {
             ["Silindir, Re = 100", "14 432", "St; ortalama C_D", "%0,25; %2,3", "%3; %5"],
             ["Geriye dönük basamak", "16 320", "x_r/h", "%2,6", "%5"],
             ["Kompozit duvar (CHT)", "70", "T_ara; q", "< 10⁻⁹", "%0,2; %0,5"],
-        ], [4.2, 1.9, 4.8, 2.8, 2.3]),
+        ], [4.2, 1.9, 4.8, 2.8, 2.3], "validation"),
         ("fig", "15-validation.png", "*Doğrulama Vakaları* paneli: Re = 100 kavite vakasının sonucu, ölçütler ve Ghia "
                                      "vd. (1982) verileriyle karşılaştırılan merkez çizgisi hız profilleri."),
         ("p", "Yedi vakanın tamamı geçmiştir. Kavite akışlarında merkez çizgileri boyunca hızların Ghia vd. (1982) "
@@ -517,7 +757,7 @@ TR = {
               "kayma gerilmesi, duvar ısı akısı, y+ ve sıcaklık değerlerini yay uzunluğuna ya da bir eksene karşı "
               "çizer. Referans basınç, hız ve yoğunluk düzenlenebilir; sıkıştırılamaz çözücülerde basınç kinematik "
               "olduğundan ρ = 1 alınır. Sonuçlar CSV olarak kaydedilebilir ya da rapora eklenebilir. Örnek olarak "
-              "Bölüm 9'daki silindir vakası (D = 1 m, U∞ = 1 m/s) t = 150 anında orta düzlemde kesilmiştir. Ön durma "
+              "Bölüm {S:validation'da}ki silindir vakası (D = 1 m, U∞ = 1 m/s) t = 150 anında orta düzlemde kesilmiştir. Ön durma "
               "noktasında Cp = 1,12, durma noktasından yaklaşık 84° uzaklıkta en küçük değer Cp = −1,25 ve arka "
               "noktada Cp = −0,68 bulunmuştur. p∞ olarak çıkıştaki basınç (0) kullanıldığından durma noktasındaki "
               "değer 1'in biraz üzerindedir; serbest akışın statik basıncı girildiğinde bu fark ortadan kalkar."),
@@ -580,7 +820,7 @@ TR = {
               "projesi başlatmayı veya var olan bir çözücüyü kopyalayarak değiştirmeyi sağlar. Kaynak kod panelin "
               "düzenleyicisinde değiştirilir ve *Derle* komutuyla *wmake* çalıştırılır. Derleyici hataları açıklamalı "
               "olarak listelenir ve kullanıcının kodundaki ilgili satıra eşlenir. Derlenen kütüphaneler sınır koşulu "
-              "listelerinde kendiliğinden görünür. Bu işlevler Windows üzerinde de çalışır. Şekil 16'da yeni bir "
+              "listelerinde kendiliğinden görünür. Bu işlevler Windows üzerinde de çalışır. {F:10-compiler'da} yeni bir "
               "sınır koşulu projesi görülmektedir."),
         ("fig", "10-compiler.png", "Derleyici paneli: yeni bir sınır koşulu projesi ve C++ düzenleyicisi."),
 
@@ -595,7 +835,7 @@ TR = {
               "üreticisi ve dağıtıcısı olan OpenCFD Limited'in ticari markalarıdır."),
         ("p", f"İletişim: {AUTHOR}, {CONTACT}"),
 
-        ("h1", "Kaynakça"),
+        ("h1u", "Kaynakça"),
         ("refs", [
             "Ahmed, S. R., Ramm, G. ve Faltin, G. (1984). Some salient features of the time-averaged ground vehicle "
             "wake. *SAE Technical Paper 840300*.",
@@ -616,6 +856,8 @@ TR = {
             "Roache, P. J. (1994). Perspective: a method for uniform reporting of grid refinement studies. *Journal "
             "of Fluids Engineering*, 116(3), 405–413.",
             "Schlichting, H. ve Gersten, K. (2017). *Boundary-Layer Theory* (9. baskı). Springer, Berlin.",
+            "Thibault, W. C. ve Naylor, B. F. (1987). Set operations on polyhedra using binary space partitioning "
+            "trees. *Computer Graphics (SIGGRAPH '87)*, 21(4), 153–162.",
             "Weller, H. G., Tabor, G., Jasak, H. ve Fureby, C. (1998). A tensorial approach to computational "
             "continuum mechanics using object-oriented techniques. *Computers in Physics*, 12(6), 620–631.",
             "Williamson, C. H. K. (1996). Vortex dynamics in the cylinder wake. *Annual Review of Fluid Mechanics*, "
@@ -649,15 +891,19 @@ EN = {
               "three-dimensional external flow around a vehicle body. The reader is assumed to be familiar with the "
               "basic concepts of the finite-volume method and with the structure of an OpenFOAM case. For details of "
               "OpenFOAM itself, the user guide listed in the references should be consulted (OpenCFD, 2026)."),
-        ("p", "The later chapters cover conjugate heat transfer, starter cases and advanced physical models, parametric "
-              "studies and mesh independence, validation cases, the reporting tools, remote runs and the case history. "
-              "The numerical results given in these chapters were obtained from runs made with myFoam 1.8.0 on Windows "
-              "while this manual was being prepared."),
+        ("p", "Before the example, the parametric CAD modeller that builds the geometry inside the program (sketches "
+              "and solids made from them) is introduced. After the example, the later chapters cover the "
+              "post-processing functions, the examination of errors, conjugate heat transfer, starter cases and "
+              "advanced physical models, parametric studies and mesh independence, validation cases, the reporting "
+              "tools, remote runs and the case history. The results concerning the CAD modeller, the Ahmed body "
+              "example and the post-processing functions were obtained with myFoam 1.9.0, those of the other chapters "
+              "with myFoam 1.8.0. All runs were made on Windows on a laptop computer with four physical cores; the "
+              "run times given refer to this hardware."),
         ("h2", "1.2 System requirements"),
         ("p", "The Windows package contains the official Windows build of OpenFOAM, an embedded Python interpreter, the "
               "Microsoft MPI library for parallel computation and the MSYS2/GCC tools for compiling user code. No "
               "separate installation, administrator rights or internet connection are therefore required. The "
-              "recommended hardware is given in Table 1. When run from the source code, the program can also be used "
+              "recommended hardware is given in {T:sys}. When run from the source code, the program can also be used "
               "on a Linux system or under WSL with OpenFOAM v2606 installed."),
         ("table", "Recommended system configuration", [
             ["Component", "Minimum", "Recommended"],
@@ -666,7 +912,7 @@ EN = {
             ["Processor", "4 cores", "8 cores or more"],
             ["Disk space", "2 GB", "Additional space for cases on an SSD"],
             ["Browser", "Edge or Chrome with WebGL2", "Current Edge or Chrome"],
-        ], [4.0, 5.5, 6.5]),
+        ], [4.0, 5.5, 6.5], "sys"),
         ("p", "The memory requirement depends mainly on the number of cells. Roughly 1–2 GB of memory should be allowed "
               "for a mesh of one million cells."),
         ("h2", "1.3 Conventions"),
@@ -675,8 +921,8 @@ EN = {
               "English version of the interface."),
 
         ("h1", "2. Installation and first start"),
-        ("p", "The program is distributed as a single archive named *myFoam-1.8.0-windows.zip*. Installation consists "
-              "of the following steps:"),
+        ("p", "The program is distributed as a single archive named in the form *myFoam-<version>-windows.zip*. "
+              "Installation consists of the following steps:"),
         ("steps", [
             "Extract the archive into a folder whose path contains no spaces (for example *C:\\myFoam*). A path without "
             "spaces avoids problems when user code is compiled.",
@@ -704,133 +950,383 @@ EN = {
               "by step on topics such as the first case, CAD, CHT and results, highlighting the relevant element of the "
               "interface at every step. The language button on the right of the bar shows the code of the active "
               "language (for example *EN*) and opens a menu in which the interface language is chosen: *Türkçe*, "
-              "*English*, *Deutsch*, *Español* and *中文*. A change of language covers the menus, panels, messages and "
+              "*English*, *Deutsch*, *Español* and Chinese. A change of language covers the menus, panels, messages and "
               "plot labels, and the choice is kept for later sessions."),
         ("p", "Entries made in the forms change only the corresponding line of an OpenFOAM dictionary. Comments, "
               "*#include* directives and macro definitions in the file are preserved, and a backup of the file is taken "
               "before every change. Earlier versions are available under *History* in the *Files* panel."),
 
-        ("h1", "4. Worked example: flow around the Ahmed body"),
-        ("h2", "4.1 Problem definition"),
+        ("h1", "Parametric CAD modelling: sketches and solid operations", "cad"),
+        ("p", "The *CAD* panel is a simple solid modeller used to build the flow volume, or the bodies placed in the "
+              "flow, inside the program before a mesh is generated. It does not replace a general-purpose CAD "
+              "program; its purpose is to prepare a closed STL file with named surfaces for *snappyHexMesh* without "
+              "another program. This chapter describes the structure of a model, sketches, the operations that turn "
+              "sketches into solids, and the limitations of the modeller."),
+        ("h2", "Model tree and primitive bodies"),
+        ("p", "A model is held as a tree. Each node of the tree is a primitive body (box, cylinder, cone, sphere, torus, "
+              "pipe, wedge, elbow), a sketch, a solid made from a sketch, an imported STL surface, an array (linear or "
+              "circular copies) or a Boolean operation (union, subtraction, intersection). In a Boolean node the first "
+              "child is the target and the others are tools. A translation, rotation and scaling can also be applied "
+              "to the result of every node. When a parameter is changed, all nodes that depend on it are recomputed; "
+              "undo and redo cover every change. The model is stored in the case folder as *cad/<name>.json*."),
+        ("p", "The *Flow domain…* command adds a tunnel box around the bounding box of the selected bodies and "
+              "subtracts the bodies from it. For external flow the upstream and downstream lengths of the box are "
+              "given as multiples of the body length, and the side, top and bottom clearances as multiples of the "
+              "body width and height; a ground plane and a symmetry plane are available as options. The flow is "
+              "assumed to be in the +x direction; the faces of the box are named *inlet*, *outlet* and, depending on "
+              "the options, *walls*, *symmetry* or *ground*. For internal flow an equal margin is left around the "
+              "body in every direction."),
+        ("p", "The default names given to new nodes are Turkish words in every interface language, for example "
+              "*taslak* (sketch), *cekme* (extrusion) and *kutu* (box); the *Flow domain…* command names its "
+              "nodes *tunel* (tunnel) and *akis_alani_<body>* (flow domain). The names used in the example of Chapter {S:ahmed} are of this kind; every node can be "
+              "renamed."),
+        ("h2", "Sketches"),
+        ("p", "A sketch is a two-dimensional geometry drawn on a plane. The plane is one of the principal planes (XY, "
+              "XZ, YZ) with an offset along its normal, or the plane of a body face picked in the three-dimensional "
+              "view. The sketch editor opens as a full-screen drawing area ({F:17-cad-sketch}). The "
+              "drawing tools are chained lines, arcs through three points or about a centre, circles, rectangles from "
+              "two corners or about a centre, regular polygons, curves through points (centripetal Catmull–Rom "
+              "splines) and points. The editing tools are fillet, chamfer, trim, mirror, offset of a closed loop, move "
+              "or copy, and rotate. The cursor snaps to the grid, to the end, mid, centre, quadrant and intersection "
+              "points of entities, and to horizontal and vertical alignments. Every tool can be used with the mouse or "
+              "by typing coordinates in the field of the status bar: *x y* gives absolute, *@dx dy* relative and "
+              "*@length<angle* polar coordinates, and for a line a single number gives that length in the direction "
+              "of the mouse. The "
+              "end points, centre, radius and angles of a selected entity can be edited numerically on the right. "
+              "Geometry can also be taken from a list of points or from an ASCII DXF file (LINE, ARC, CIRCLE, "
+              "LWPOLYLINE, POLYLINE and SPLINE entities, with a unit factor)."),
+        ("fig", "17-cad-sketch.png", "The sketch editor: side profile of the Ahmed body in the XZ plane. The centre, "
+                                  "radius and angles of the selected arc are shown numerically on the right, with the "
+                                  "profile summary and the curve resolution below."),
+        ("p", "Closed loops in a sketch are found automatically; nested loops form regions with holes according to the "
+              "even–odd rule. Open ends, branches and self-intersecting entities are reported in the editor, and "
+              "entities marked as construction geometry do not take part in the profile. Arcs, circles and curves are "
+              "stored as exact geometry and are converted into polygons only when a solid is made, either with a given "
+              "number of segments per full circle (64 by default) or with a chord tolerance."),
+        ("h2", "Solids from sketches"),
+        ("p", "Four kinds of solid can be made from sketches:"),
+        ("bullets", [
+            "*Extrude:* the selected regions of a sketch (or all of them) are extruded along the sketch normal. The "
+            "direction can be normal, reversed, symmetric (half the distance to each side) or two-sided (two "
+            "separate distances), and a draft (taper) angle smaller than ±89° can be given.",
+            "*Revolve:* the profile is revolved about the x or y axis of the sketch, or about a line of the sketch, "
+            "through a full or partial angle.",
+            "*Sweep:* the profile of one sketch is swept along a path in another sketch. The section is carried along "
+            "the path with frames that minimise its rotation, and mitred sections are used at the corners of the "
+            "path.",
+            "*Loft:* a transition is made between two or more section sketches with ruled (straight) surfaces.",
+        ]),
+        ("p", "The side faces of the resulting solid are labelled with the identifiers of the sketch entities (for "
+              "example *cekme1_e3*), and the caps as bottom and top or start and end. Because all segments of an arc or "
+              "a curve carry the same label, they are named as one face, and the face name is kept when the "
+              "resolution of the polygons is changed. A solid made from a sketch can be joined to an existing body, "
+              "subtracted from it or intersected with it; this creates a Boolean node whose first child is the target "
+              "body and whose second child is the new solid. The solid is regenerated when the sketch changes. "
+              "Extrusion and revolution nodes defined by point lists in earlier versions can be converted into "
+              "sketches. {F:18-cad-solid} shows the Ahmed body formed by the intersection of two solids extruded "
+              "from two sketches."),
+        ("fig", "18-cad-solid.png", "Body made from two sketches: the side profile (*taslak1*) extruded symmetrically and "
+                                 "the plan view (*taslak2*) extruded vertically, followed by the intersection of the two "
+                                 "solids."),
+        ("h2", "Boolean operations, face names and export"),
+        ("p", "Boolean operations are performed with binary space partitioning (BSP) trees in which solids are "
+              "represented by planar polygons (Thibault and Naylor, 1987). The result is a closed, manifold triangle "
+              "mesh whose coincident vertices are merged and whose T-junctions are removed. The *Boundaries* section "
+              "lists the face names together with the number of faces and the total area of each; the *Name by "
+              "selecting faces* command names faces clicked in the three-dimensional view. The *Save to triSurface* "
+              "command writes the model to the *constant/triSurface* folder as a multi-region STL file: every face name "
+              "becomes a separate region of the STL file, and *snappyHexMesh* creates these regions as separate "
+              "patches."),
+        ("h2", "Limitations"),
+        ("p", "The sketch editor has no constraint solver: geometry is edited directly and entities with coincident "
+              "end points move together, but dimensions and geometric relations (parallelism, tangency, equal length "
+              "and the like) are not stored as parameters. Fillets and chamfers can only be made in the sketch plane; "
+              "three-dimensional edges cannot be rounded. Curved surfaces are approximated by planar faces, and the "
+              "time taken by Boolean operations grows with the number of polygons. CAD formats such as STEP and IGES "
+              "cannot be imported; such geometry can be converted to STL in another program and then added to the "
+              "model or to the *Geometry* panel."),
+
+        ("h1", "Worked example: flow around the Ahmed body", "ahmed"),
+        ("h2", "Problem definition"),
         ("p", "The Ahmed body is a simplified vehicle model widely used in vehicle aerodynamics to study the structure "
               "of the wake and the effect of the rear slant on the drag force (Ahmed et al., 1984). This chapter "
-              "considers a body 1.044 m long, 0.389 m wide and 0.288 m high, with the front edges rounded with a radius "
-              "of 0.1 m and the upper rear surface inclined at 25°. The body stands 0.05 m above the ground; the "
-              "supporting stilts of the original experimental model were omitted for simplicity."),
-        ("p", "As in the experiments of Lienhart and Becker (2003), the free-stream velocity is 40 m/s. With a kinematic "
-              "viscosity of air of 1.5 × 10⁻⁵ m²/s, the Reynolds number based on the body length is about 2.8 × 10⁶. The "
-              "flow is treated as incompressible and steady, and turbulence is modelled with the k-ω SST model (Menter, "
-              "1994) using wall functions. The computation uses OpenFOAM's *simpleFoam* solver."),
-        ("h2", "4.2 Creating the case"),
-        ("p", "A new case is created with the *New case* command in the *Case* panel. The case is named *ahmed*, "
-              "*simpleFoam* is chosen as the solver and *kOmegaSST* as the turbulence model. The program then creates the "
-              "*system*, *constant* and *0* folders from templates that match these choices."),
-        ("h2", "4.3 Preparing the geometry"),
-        ("p", "The body was drawn parametrically in the *CAD* panel. The side profile was defined with the *Extrude "
-              "profile* command by entering its corner points in the x–y plane, and extruded by the width of the body. A "
-              "wind-tunnel box 7.3 m long, 2.4 m wide and 1.15 m high was then placed around the body, and the body was "
-              "subtracted from the box. This operation directly yields the fluid volume in which the mesh is generated. "
-              "The ratio of the frontal area of the body to the tunnel cross-section is about 4%. Figure 1 shows the model "
-              "in the CAD panel."),
-        ("fig", "01-cad.png", "The body inside the tunnel in the CAD panel, with the patch names given to the faces."),
-        ("p", "Faces are named with the *Name faces by picking* command in the *Boundaries* section, by clicking the "
-              "faces in the three-dimensional view. Faces with the same name form one patch of the mesh. In this example "
-              "the inlet face is named *inlet*, the outlet face *outlet*, the floor *ground*, the side and top walls of "
-              "the tunnel *sides*, and the surfaces of the body *ahmed*. The *Save to triSurface* command writes the "
-              "model as a closed, multi-region STL file to the *constant/triSurface* folder."),
-        ("h2", "4.4 Generating the mesh"),
-        ("p", "The mesh was generated with *snappyHexMesh*. The wizard in the *Mesh* panel recognises a closed STL file "
+              "considers a body 1.044 m long, 0.389 m wide and 0.288 m high, with its front edges rounded with a "
+              "radius of 0.1 m and its rear upper surface slanted at 25° over a length of 0.222 m. The body stands "
+              "0.05 m above the ground; the stilts of the original wind-tunnel model are not included."),
+        ("p", "The free-stream velocity is 40 m/s, as in the experiments of Lienhart and Becker (2003). With a kinematic "
+              "viscosity of air of 1.5 × 10⁻⁵ m²/s, the Reynolds number based on the body length is about 2.8 × 10⁶. "
+              "The flow is treated as incompressible and steady, and turbulence is modelled with the k-ω SST model "
+              "(Menter, 1994) and wall functions. The computation uses OpenFOAM's *simpleFoam* solver."),
+        ("h2", "Creating the case"),
+        ("p", "A new case is created with the *New case* command of the *Case* panel. The case is named *ahmed*, "
+              "*simpleFoam* is chosen as the solver and *kOmegaSST* as the turbulence model. The program creates the "
+              "*system*, *constant* and *0* folders that match these choices from its templates."),
+        ("h2", "Preparing the geometry"),
+        ("p", "The body was built from two sketches with the tools described in Chapter {S:cad}. The first sketch "
+              "(*taslak1*) is the side profile of the body in the XZ plane: the lower edge lies at z = 0.05 m and the "
+              "upper edge at z = 0.338 m; the lower and upper front corners are rounded with arcs of radius 0.1 m, and "
+              "the 25° slanted edge runs from x = 0.822 m to x = 1.044 m at the upper rear corner ({F:17-cad-sketch}). "
+              "This profile was extruded symmetrically over 0.389 m (*cekme1*). The second sketch (*taslak2*) is the "
+              "plan view of the body in the XY plane at a height of z = 0.05 m; its front corners are again rounded "
+              "with a radius of 0.1 m, and the profile was extruded vertically over 0.288 m (*cekme2*). The "
+              "intersection of the two solids gives a body whose front edges are rounded in both the side and the plan "
+              "view ({F:18-cad-solid}). With this method the shape of the front corners, where the two roundings meet, "
+              "differs slightly from that of the experimental model."),
+        ("p", "A tunnel box 7.3 m long, 2.4 m wide and 1.15 m high was placed around the body and the body was "
+              "subtracted from it (*akis_alani*). The inlet face lies 2.1 m ahead of the nose of the body and the outlet "
+              "face about 4.2 m behind its base; the floor of the tunnel is the ground plane (z = 0). The frontal area "
+              "of the body is about 4% of the cross-section of the tunnel. The names given to the faces are listed in "
+              "{T:ahmed-faces}, and the final model is shown in {F:01-cad}. The *Save to triSurface* command wrote the "
+              "model as the five-region file *constant/triSurface/akis_alani.stl*, consisting of 168 triangles."),
+        ("table", "Surface names of the flow volume", [
+            ["Surface name", "Faces", "Area [m²]", "Description"],
+            ["inlet", "1", "2.76", "Inlet (x = −2.1 m)"],
+            ["outlet", "1", "2.76", "Outlet (x = 5.2 m)"],
+            ["sides", "3", "34.3", "Side and top faces of the tunnel"],
+            ["ground", "1", "17.5", "Ground (z = 0)"],
+            ["ahmed", "11", "1.52", "Surfaces of the body"],
+        ], [3.0, 2.6, 2.6, 7.8], "ahmed-faces"),
+        ("fig", "01-cad.png", "The flow volume (*akis_alani*) in the CAD panel: the tunnel box with the body subtracted "
+                              "from it, and the list of surface names."),
+        ("h2", "Generating the mesh"),
+        ("p", "The mesh was generated with *snappyHexMesh*. The wizard of the *Mesh* panel recognises a closed STL file "
               "with inlet and outlet faces as an internal flow volume, writes the background box (*blockMeshDict*) and "
-              "places a *locationInMesh* point inside the fluid region. Refinement levels 4 and 5 were chosen for the "
-              "surfaces of the body and level 6 for sharp edges. Since wall functions are used, the first cell "
-              "thickness was calculated from a correlation for a target y+ of 30, and three boundary layers were added "
-              "on the body and the ground. Before it starts, the wizard estimates the number of cells, which for this "
-              "example is about 600 thousand (Figure 2)."),
-        ("fig", "02-snappy-wizard.png", "The snappyHexMesh wizard: estimated cell count, estimated y+ of the walls and "
-                                        "the post-mesh audit."),
-        ("p", "The mesh was generated in parallel on eight processes in about four minutes. Its properties are listed "
-              "in Table 2, and the surface mesh on the body is shown in Figure 3. *checkMesh* passed all checks."),
+              "places a *locationInMesh* point inside the fluid region. The settings used are given in {T:snappy}. "
+              "The body and the ground have the same refinement level; no volume refinement was defined for the wake. "
+              "The thickness of the first boundary layer was computed from a correlation with a target of y+ ≈ 30 on "
+              "the ground. Before meshing, the wizard estimated the number of cells at about 625 000 (in a range of "
+              "390 000 to 1 million) ({F:02-snappy-wizard})."),
+        ("table", "snappyHexMesh settings", [
+            ["Setting", "Value"],
+            ["Background mesh", "21 × 7 × 3 cells (cell size about 0.37 m)"],
+            ["Surface refinement of body and ground", "Level 4–5 (cell size 23.3–11.6 mm)"],
+            ["Refinement of sharp edges", "Level 6 (5.8 mm)"],
+            ["Inlet, outlet and side faces", "No refinement"],
+            ["Cells between levels", "3"],
+            ["Boundary layers (body and ground)", "12 layers; first thickness 0.72 mm; expansion ratio 1.2"],
+        ], [7.0, 9.0], "snappy"),
+        ("fig", "02-snappy-wizard.png", "The snappyHexMesh wizard: estimated number of cells, y+ estimate for the walls "
+                                        "and the post-mesh check."),
+        ("p", "The mesh was generated on one processor in 896 seconds, of which 386 seconds were spent on surface "
+              "refinement, 174 seconds on snapping and 324 seconds on adding boundary layers. The number of cells "
+              "rose from 263 294 before the layers to 842 340 with them. The post-mesh check reported low layer "
+              "coverage on the body: layers were added to 95% of all wall faces and 88% of the requested layer cells "
+              "were created, but the average number of layers on the body was 6 of 12 and the layer thickness 48% of "
+              "the target. All *checkMesh* tests were passed; the properties of the mesh are given in {T:mesh}, and "
+              "the surface mesh on the body is shown in {F:03-mesh-yplus}."),
         ("table", "Properties of the mesh", [
             ["Property", "Value"],
-            ["Number of cells", "844,822"],
-            ["Hexahedra / prisms / polyhedra", "780,262 / 1,474 / 63,070"],
-            ["Maximum non-orthogonality", "64.7°"],
-            ["Average non-orthogonality", "7.4°"],
+            ["Number of cells", "842 340"],
+            ["Hexahedra / prisms / polyhedra", "778 649 / 1654 / 62 019"],
+            ["Maximum / average non-orthogonality", "64.7° / 7.2°"],
             ["Maximum skewness", "2.39"],
-            ["Average first-cell thickness on the body", "3.2 mm"],
-        ], [9.5, 6.5]),
-        ("fig", "03-mesh-yplus.png", "Quality report of the mesh and the surface mesh on the body."),
-        ("h2", "4.5 Physical model and boundary conditions"),
-        ("p", "Boundary conditions are defined by assigning a role to each patch. A role generates mutually consistent "
-              "boundary conditions for all fields on that patch (U, p, k, ω, νt). The *Assign roles automatically* "
-              "command in the *Boundary Conditions* panel proposed the assignment in Table 3 from the names and types of "
-              "the patches. The panel is shown in Figure 4."),
+            ["Maximum aspect ratio", "64.7"],
+            ["Average first-cell thickness, ground / body", "0.71 mm / 3.44 mm"],
+            ["Estimated average y+, ground / body", "28.9 / 181"],
+        ], [9.5, 6.5], "mesh"),
+        ("fig", "03-mesh-yplus.png", "Quality report of the mesh, list of patches and the surface mesh on the body."),
+        ("p", "The y+ estimate is made before the solution with flat-plate (body) and channel (ground) correlations. "
+              "The average value on the ground (28.9) lies at the lower limit for wall functions. On the body the "
+              "average first-cell thickness is about five times the target, which shows that the layers did not form "
+              "on part of the body; accordingly, the estimated y+ values spread over a wide range (9–1491). The y+ "
+              "values measured after the solution are given in Section {S:post-ahmed}."),
+        ("h2", "Physical model and boundary conditions"),
+        ("p", "Boundary conditions are defined by assigning a role to each patch. A role generates consistent boundary "
+              "conditions for all fields on that patch (U, p, k, ω, νt). The *Auto-assign roles* command of the "
+              "*Boundary Conditions* panel proposed the assignment in {T:roles} from the names and types of the "
+              "patches. The panel is shown in {F:04-boundary}."),
         ("table", "Roles assigned to the patches", [
             ["Patch", "Role", "Velocity condition"],
             ["inlet", "Velocity inlet", "Fixed velocity, 40 m/s"],
             ["outlet", "Pressure outlet", "inletOutlet"],
             ["sides", "Slip wall", "slip"],
             ["ground, ahmed", "Wall", "noSlip"],
-        ], [4.0, 5.0, 7.0]),
+        ], [4.0, 5.0, 7.0], "roles"),
         ("fig", "04-boundary.png", "The boundary conditions panel: list of patches, role assignment and the conditions "
                                    "of the fields."),
-        ("p", "At the inlet a turbulence intensity of 1% was used, and the length scale was calculated as 0.07 times the "
-              "hydraulic diameter of the inlet cross-section. The initial values of the internal field were set equal "
-              "to the inlet conditions. The setup was then checked with the *Pre-flight check* command, which found no "
-              "problem apart from the missing scheme discussed in the following chapter."),
-        ("h2", "4.6 Running the solution"),
-        ("p", "The *Run* panel suggests the steps that suit the state of the case. In this example *potentialFoam* was "
-              "selected to create the initial field, followed by *simpleFoam*, and the solution was run in parallel on "
-              "eight processes. The program decomposes the mesh with *decomposePar* and reconstructs the results with "
-              "*reconstructPar* at the end. During the run, the residuals, the Courant number and monitored quantities "
-              "such as the drag coefficient are plotted as they are computed. After the run, the same histories can be examined "
-              "in the *Plots* panel; Figure 5 shows the history of the force coefficients."),
-        ("fig", "05-run.png", "History of the force coefficients of the run in the Plots panel."),
-        ("p", "The solution was continued for 400 iterations. The residuals of the velocity and turbulence quantities "
-              "fell by one to two and a half orders of magnitude relative to their initial values; the pressure "
-              "residual started from an already low value thanks to the initial field produced by *potentialFoam*. Over "
-              "the last 50 iterations the drag coefficient was still changing, decreasing from 0.55 to 0.53, and the lift "
-              "coefficient oscillated periodically, which shows that the unsteady structures of the wake cannot be fully "
-              "suppressed by a steady solution. The solution should therefore not be regarded as fully converged, and a longer run is needed for "
-              "quantitative comparisons. The *Write and stop* command ends the solution safely and writes the current "
+        ("p", "At the inlet the turbulence intensity is 1% (k = 0.24 m²/s²), and the length scale is 0.07 times the "
+              "hydraulic diameter of the inlet section (1.55 m), i.e. 0.109 m (ω = 8.22 1/s). The initial values of "
+              "the internal field are the same as the inlet conditions. The numerical settings are taken from the "
+              "program's template: the SIMPLEC algorithm (*consistent yes*), *bounded Gauss linearUpwind* for "
+              "velocity, *bounded Gauss limitedLinear 1* for k and ω, *cellLimited Gauss linear 1* for gradients, and "
+              "a relaxation factor of 0.9 for the equations. The drag and lift coefficients are computed at every "
+              "iteration by the *forceCoeffs* function object, with the frontal area of the body (0.112 m²) and its "
+              "length as references. The *Pre-flight check* gave only notes at the information level (Chapter "
+              "{S:diag})."),
+        ("h2", "Running the solution", "ahmed-run"),
+        ("p", "The solution was started in parallel on eight processes with only the *simpleFoam* step selected in "
+              "the *Run* panel; no initial field was computed with *potentialFoam*. The program decomposes the mesh "
+              "with *decomposePar* (scotch method), runs the solver and reconstructs the results with "
+              "*reconstructPar*. In the first attempt the *decomposePar* step stopped because the internal field in "
+              "*0/p* contained 844 822 values while the mesh has 842 340 cells. The files *0/U* and *0/p* contained "
+              "cell values written for another mesh generated earlier in the case and had not been updated when the "
+              "mesh was regenerated. The diagnosis and the correction of this error are described in Chapter "
+              "{S:diag}; the solution was restarted after the internal fields had been converted to uniform values."),
+        ("p", "During the solution the residuals, the force coefficients and the minimum and maximum values of the "
+              "fields are monitored as they are produced ({F:05-run}). The *Monitored quantities* line compares the "
+              "average of each coefficient over the last window with that of the previous window and shows settled "
+              "and changing quantities in different colours. The remaining time is estimated from the execution time "
+              "reported by the solver. The *Write and stop* command ends the solution safely and writes the current "
               "fields to disk."),
-        ("h2", "4.7 Examining the results"),
-        ("p", "The *Results* panel opens with an empty three-dimensional view. What is displayed is chosen with the "
-              "*View* switch in the panel: *Mesh* shows the surfaces with their cell edges, *Result (field)* shows the "
-              "surfaces coloured by the selected field. Figure 6 shows the velocity magnitude on the symmetry plane. The "
-              "flow separates on the slanted rear surface, and a low-velocity wake forms behind the body."),
-        ("fig", "06-results.png", "Velocity magnitude on the symmetry plane; flow separation on the slanted rear "
-                                  "surface and the wake."),
-        ("p", "Streamlines and iso-surfaces are computed with OpenFOAM's own function objects. The streamlines in "
-              "Figure 7 were started from a seed line placed in front of the body; the two vortices that separate from "
-              "the rear corners and wind around each other in the wake can be followed clearly."),
-        ("fig", "07-streamlines.png", "Streamlines around the body, coloured by velocity magnitude."),
-        ("p", "The engineering summary is computed from the stored fields without running the solver again. It "
-              "contains the flow rate through each patch and the inflow–outflow balance, the pressure drop, the y+ "
-              "values of each wall and the force coefficients. In this example the continuity error is 0.006%. The drag "
-              "coefficient is 0.50 from the pressure force alone and 0.53 when the viscous force is included through "
-              "OpenFOAM's *forceCoeffs* function object (Figure 8)."),
-        ("fig", "08-engineering.png", "The engineering summary and the pressure distribution on the body."),
-        ("p", "The computed drag coefficient is clearly above the value of about 0.29 reported in experiments for the "
-              "25° body (Ahmed et al., 1984). The difference is not unexpected: the example was prepared with a "
-              "relatively coarse mesh and a short run in order to demonstrate the method. The main reasons for the "
-              "difference are the limited accuracy of wall functions in separated flow, the stationary no-slip ground, "
-              "the omission of the stilts and the lack of additional refinement in the wake. A validation study should "
-              "examine mesh independence, refine the wake region separately and use a ground condition that matches the "
-              "experiment."),
+        ("fig", "05-run.png", "Monitoring of the residuals, the force coefficients and the field bounds during the "
+                              "solution."),
+        ("p", "The solution was run for 400 iterations and took 8424 s (about 2 hours 20 minutes; 21 s per iteration on "
+              "average) with eight processes on a laptop computer with four physical cores. The velocity and pressure "
+              "residuals fell by 3.9–4.5 orders of magnitude from their initial values (final values 3.3 × 10⁻⁵ for Ux "
+              "and 6.3 × 10⁻⁵ for p), those of k and ω by about 3 orders; the local continuity error of the last "
+              "iteration is 7.0 × 10⁻⁵. After iteration 150 the drag coefficient stayed between 0.3666 and 0.3693, and "
+              "in the last 100 iterations within 0.3672–0.3678; in the last 100 iterations the lift coefficient varied "
+              "between 0.2711 and 0.2743. During the run the ω field was intermittently bounded in a few cells; the "
+              "smallest value in these cells was −4 1/s, whereas the mean of the field is 4.7 × 10³ 1/s. After the "
+              "solver had finished, the program reconstructed the results with *reconstructPar* in 5 s."),
+        ("h2", "Examining the results"),
+        ("p", "The *Results* panel opens with an empty three-dimensional view; the *Mesh* option shows the surfaces and "
+              "the *Result (field)* option shows surfaces and slices coloured by the selected field. {F:06-results} "
+              "shows the velocity magnitude on the symmetry plane (y = 0); the body is hidden in the view, so that the "
+              "empty region in the slice gives its shape. Around the front edges the velocity reaches about 1.5 times "
+              "the free-stream velocity (59 m/s), and a low-velocity wake forms behind the slant and the vertical base."),
+        ("fig", "06-results.png", "Velocity magnitude on the symmetry plane; the body is hidden, and the empty region in the slice is its section."),
+        ("p", "The structure of the flow over the slant was examined with the wall shear stress computed by the "
+              "post-processing functions (Section {S:post-ahmed}). The component of the wall shear stress along the "
+              "slant in the direction of the flow has the opposite sign on 29% of the slant area, that is, the flow is "
+              "reversed there. The reversed flow is concentrated in the middle part of the body (|y| < 0.1 m), where it "
+              "covers 35–70% of the slant area, while near the side edges the flow remains attached. The computed flow "
+              "also contains small separation bubbles just behind the front edges, between x = 0.09 and 0.43 m, "
+              "covering 16% of the roof and 8% of the side faces."),
+        ("p", "Streamlines are computed with OpenFOAM's *streamLine* function object. The streamlines of "
+              "{F:07-streamlines} start from 70 points on a seed line 0.25 m in front of the body, between the points "
+              "(−0.25, −0.26, 0.06) and (−0.25, 0.26, 0.40). Streamlines passing over and along the sides of the body "
+              "leave the side edges of the slant and wind around each other in the wake."),
+        ("fig", "07-streamlines.png", "Streamlines started from a seed line in front of the body (coloured by velocity magnitude)."),
+        ("p", "The *Engineering summary* is computed from the written fields without running the solver again "
+              "({F:08-engineering}). It contains the flow rates through the patches and the balance between inlet and "
+              "outlet, the pressure drop, the y+ values of each wall and the force coefficients. In this example the "
+              "inlet and outlet flow rates are 110.4 m³/s, and their difference is 1.1 × 10⁻⁵ m³/s. The drag "
+              "coefficient computed from the pressure force alone is 0.3408. The *Calculate forces with OpenFOAM* "
+              "command runs the *forces* and *forceCoeffs* function objects on the stored result and also gives the "
+              "viscous contribution: Cd = 0.3677 (pressure 0.3408, viscous 0.0269) and Cl = 0.2742. Of the drag force, "
+              "93% is due to pressure. These values are the same as the coefficients recorded during the run."),
+        ("fig", "08-engineering.png", "Engineering summary: flow balance, patch values, pressure drop and the force coefficients computed with OpenFOAM; on the right, the kinematic pressure on the body."),
+        ("h2", "Comparison with experimental results"),
+        ("p", "Ahmed et al. (1984) reported a drag coefficient of about 0.29 for the body with a 25° slant. The "
+              "computed value (0.368) is about 27% higher; even the drag due to pressure alone (0.341) exceeds the "
+              "experimental total. The example was prepared to demonstrate the method, on a single mesh and with a "
+              "steady RANS solution, and the difference should be judged in that context. The main factors that may "
+              "contribute to it are: the computation of a partially separated flow over the slant, which contains "
+              "unsteady structures, with the steady k-ω SST model; a layer thickness on the body of only 48% of the "
+              "target, and y+ values above 300 on 11% of the body surface; the separation bubbles computed behind the "
+              "front edges; the uncorrected blockage of the cross-section (4%); and the boundary layer on the floor and "
+              "the supporting stilts of the experiment, which were not modelled. Mesh independence was not examined in "
+              "this example. In a study aimed at quantitative validation, mesh independence should be examined with the "
+              "method described in Chapter {S:study}, the layer coverage around the body increased and the wake region "
+              "refined separately."),
 
-        ("h1", "5. Examining errors"),
+        ("h1", "Post-processing functions", "post"),
+        ("p", "Most post-processing computations in OpenFOAM are performed with function objects (*functionObject*). "
+              "They are run either during the solution from the *controlDict* file or after it with the "
+              "*postProcess* utility, and each needs its own dictionary entry. The *Post-processing Functions* panel "
+              "generates these entries from a form, runs them and shows their output in the program."),
+        ("h2", "Catalogue of functions"),
+        ("p", "The panel offers 41 functions in seven groups ({T:post-cat}). For each function a parameter form is "
+              "shown with units and explanations; patches, fields and cell zones are chosen from the lists of the "
+              "case. The form states which fields the function needs and what it produces, and the dictionary entry to "
+              "be generated can be previewed before it is run. The same function can be defined several times in a "
+              "case with different parameters. The list of functions is stored in the case folder in "
+              "*.myfoam/post.json*."),
+        ("table", "Groups of post-processing functions", [
+            ["Group", "Functions", "Run by"],
+            ["Derived fields", "Magnitude, components, gradient, divergence, vorticity, Q and λ2 criteria, enstrophy, "
+             "flow type, stream function, Courant, Peclet and Mach numbers, static and total pressure with Cp, sum "
+             "and difference of fields, field from an expression, cell centres and volumes, turbulence fields, "
+             "Reynolds stress tensor", "postProcess; Peclet, Mach, turbulence fields and Reynolds stress: solver"],
+            ["Wall and heat quantities", "y+, wall shear stress, wall heat flux, heat transfer coefficient", "Solver"],
+            ["Forces", "Force and moment; Cd, Cl, Cm coefficients", "Solver"],
+            ["Integrals and statistics", "Patch and volume values (flow rate, average, integral, minimum and "
+             "maximum), pressure drop between two patches, minimum and maximum with location, field statistics, "
+             "histogram, time average", "postProcess"],
+            ["Sampling", "Probe points, sampling along lines, surfaces (cutting plane, iso-surface, patch)",
+             "postProcess"],
+            ["Visualisation", "Streamlines, iso-surface, cutting plane", "postProcess"],
+            ["Free function", "Any configured function of the installed OpenFOAM (*postProcess -func*)",
+             "postProcess"],
+        ], [3.6, 8.4, 4.0], "post-cat"),
+        ("h2", "Running and output"),
+        ("p", "The enabled functions are run as one job. Functions that need the turbulence or thermophysical model "
+              "(such as y+, wall shear stress and forces) are run in the *-postProcess* mode of the solver, the others "
+              "with the *postProcess* utility. The program writes the dictionaries to *system/myFoamPostSolver* and "
+              "*system/myFoamPost* and runs the solver step first, so that the fields produced in that step can be "
+              "used by the other functions. The times are selected as the latest time, the time selected in the "
+              "*Results* panel, a single time, all times, a range of times or a list of times; whether the 0 folder is "
+              "included is chosen separately. In a decomposed case the functions are run in parallel if the selected "
+              "times exist only in the *processor* folders, and the new fields can optionally be reconstructed with "
+              "*reconstructPar*. The functions can also be added to the *controlDict* file, in which case they run "
+              "during later solutions."),
+        ("p", "When the job has finished, the program collects and lists its output: new volume fields written to the "
+              "time folders (which can be displayed in the *Results* panel), tables in the *postProcessing* folder "
+              "(with their last and average values; selected columns are plotted in the panel), probe and line "
+              "samples, surfaces and streamlines in VTK format (opened in the three-dimensional view) and histograms. "
+              "Failed steps are shown with their log lines and can be passed to the *Diagnostics* panel."),
+        ("h2", "The Ahmed body example", "post-ahmed"),
+        ("p", "For the Ahmed body solution seven functions were defined in the panel: y+; the wall shear stress on the "
+              "body and the floor; the pressure coefficient Cp (ρ∞ = 1.2 kg/m³, U∞ = 40 m/s, p∞ = 0); the flow rates "
+              "through the inlet and outlet patches; sampling of U and p along two vertical lines 0.2 m and 0.5 m "
+              "behind the body (x = 1.244 m and x = 1.544 m); a cutting plane on the symmetry plane; and streamlines. "
+              "The functions were run in one job for the last time step (t = 400). y+ and the wall shear stress were "
+              "computed with *simpleFoam -postProcess* in 8 s, the other five functions with *postProcess* in 28 s; as "
+              "the results had been reconstructed, the job ran in serial. {F:19-post} shows the output section of the "
+              "panel and the streamlines produced by the *streamLine* function."),
+        ("fig", "19-post.png", "Output section of the Post-processing Functions panel: wall shear stress, flow rate, and U and p along the vertical line 0.2 m behind the body; streamlines in the three-dimensional view."),
+        ("p", "The measured y+ values agree with the estimate made after meshing. On the floor y+ lies between 11 and "
+              "48, its area-weighted mean is 33 (estimate 28.9), and it is between 30 and 100 on 84% of the floor area. "
+              "On the body y+ spreads from 10 to 1000; the face average shown by the panel is 114, the area-weighted "
+              "mean 132. y+ is in the range 11–30 on 23% of the body surface, 30–100 on 29%, 100–300 on 37% and above "
+              "300 on 11%. More than half of the area above 300 lies on the last 0.22 m of the body (the slant, the "
+              "rear ends of the side faces and the vertical base)."),
+        ("p", "The flow rates through the inlet and outlet patches are −110.40 and 110.40 m³/s; the sign gives the "
+              "direction of the flow relative to the face normal. The Cp field is written to the time directory as "
+              "*static(p)_coeff* and can be viewed in the *Results* panel. On the body Cp lies between −2.92 and 1.03; "
+              "the value at the stagnation point slightly exceeds 1 because the outlet pressure (p∞ = 0) was taken as "
+              "the reference, and the static pressure at the inlet is 30 m²/s² higher. On the line 0.2 m behind the "
+              "body the flow is reversed between 0.066 and 0.106 m above the floor (smallest Ux = −4.2 m/s), and the "
+              "velocity is below 20 m/s between 0.04 and 0.20 m. At 0.5 m behind the body there is no reversed flow; "
+              "near the floor the velocity drops to 22 m/s, and above 0.12 m it exceeds 30 m/s."),
+        ("h2", "Limitations"),
+        ("p", "The program does not use two features that do not work reliably in the Windows build of OpenFOAM: "
+              "patch and field names are written out one by one instead of dictionary keys with regular expressions, "
+              "and compiled (coded) function objects are not generated. A function that is not in the catalogue can "
+              "be run by name and arguments from the configured functions of OpenFOAM with the *Free function* "
+              "option; the correctness of its parameters is then the user's responsibility."),
+
+        ("h1", "Examining errors", "diag"),
         ("p", "When a job fails, myFoam reads the corresponding log file and explains the cause of the problem in the "
-              "*Diagnostics* panel (Figure 9). The explanation names the file, the dictionary path, the line number and, where "
-              "applicable, the patch concerned; when the remedy is known, it can be applied with a single command. The "
-              "*Pre-flight check* catches the same kinds of problems before the solver is run."),
-        ("fig", "09-diagnostics.png", "The diagnostics panel: missing discretisation scheme, file and line information "
-                                      "and the suggested fix."),
-        ("p", "In the worked example *potentialFoam* stopped while computing the pressure field because no scheme was "
-              "given for the term *div(div(phi,U))* in *system/fvSchemes*. The diagnostics panel showed the missing entry "
-              "and the suggested value (*Gauss linear*); after the fix was applied, the solution was restarted without "
-              "further problems. For diverging solutions, the location of the region where the residuals grow rapidly "
-              "or the Courant number rises is marked in the three-dimensional view."),
+              "*Diagnostics* panel. The explanation gives the file, the dictionary path, the line numbers in the file "
+              "and in the log, and the patch or field name where applicable; where the cause is known a correction is "
+              "proposed and can be applied with one command. The *Pre-flight check* catches part of the same kinds of "
+              "problem before the solver is run."),
+        ("fig", "09-diagnostics.png", "The diagnostics panel: explanation of the *decomposePar* error in the Ahmed body "
+                                      "example, the proposed corrections and the notes of the pre-flight check."),
+        ("p", "{F:09-diagnostics} was taken after the *decomposePar* step of the Ahmed body example (Section "
+              "{S:ahmed-run}) had failed. In the log file OpenFOAM only reported that the size of a list differed "
+              "from the expected size. The diagnostics panel turned this message into an explanation stating that the "
+              "field contains 844 822 values whereas the mesh consists of 842 340 cells, together with the name of the "
+              "field (p), the file (*0/p*), the dictionary path (*internalField*), the line in the file (21) and the "
+              "line in the log (151). The explanation gives the probable cause (the field was written for another "
+              "mesh) and two remedies: to recreate the internal field with a uniform value, or to map the old solution "
+              "onto the new mesh with *mapFields*."),
+        ("p", "The correction *Convert internal field to a uniform value* writes the uniform value of one of the "
+              "fixed-value boundaries of the field, or zero if there is none, into the internal field and keeps a "
+              "backup of the previous file. The same operation is available in the *Initial Conditions* panel through "
+              "the *Make uniform* button shown next to every field whose cell values are written as a list. In the "
+              "example the inlet value (40, 0, 0) m/s was used for U and the outlet value 0 for p, and the job was "
+              "restarted. The pre-flight section of the same panel listed, at the information level, entries in "
+              "auxiliary fields written by *snappyHexMesh* (*nSurfaceLayers*, *thickness*, *thicknessFraction*) for a "
+              "patch that does not exist in the mesh; these entries do not affect the solution."),
+        ("p", "The main situations covered by the log analysis are missing dictionary entries and discretisation "
+              "schemes, undefined or invalid boundary conditions, constraint-type mismatches, unknown model names "
+              "(together with the list of valid options), the pressure reference, missing files, field files that "
+              "belong to another mesh, syntax and dimension errors, parallel runs, mesh generation, function objects "
+              "and thermophysical models. For diverging solutions the location of the region where the residuals "
+              "grow quickly or the Courant number rises is marked in the three-dimensional view."),
 
         ("h1", "6. Conjugate heat transfer"),
         ("p", "In conjugate heat transfer (CHT) problems, convection in the fluid regions and conduction in the solid "
@@ -860,13 +1356,13 @@ EN = {
               "region's files the *Physics*, *Boundary Conditions*, *Initial Conditions*, *Schemes* and *Solution "
               "settings* panels show. The outer surfaces of solid regions can be insulated, held at a fixed temperature, "
               "given a heat flux or an external convection condition; a contact resistance can be added to interfaces."),
-        ("h2", "6.2 Example: a heated aluminium block in a channel"),
+        ("h2", "Example: a heated aluminium block in a channel", "cht-example"),
         ("p", "In the example case, an aluminium block of 0.03 × 0.01 × 0.02 m lies on the floor of an air channel that "
               "is 0.2 m long, 0.04 m high and 0.02 m wide. The block generates 1 W of heat, and the air enters the channel "
               "at 1 m/s and 300 K. As the Reynolds number based on the hydraulic diameter is about 1700, the flow is "
               "treated as laminar. The channel walls and the outer surfaces of the block are insulated, so heat can only "
               "pass into the air through the block–air interface. The case was created with the wizard's channel and "
-              "solid block option; its parameters are listed in Table 4."),
+              "solid block option; its parameters are listed in {T:cht}."),
         ("table", "Parameters of the heated block example", [
             ["Parameter", "Value"],
             ["Solver", "chtMultiRegionSimpleFoam (laminar)"],
@@ -876,14 +1372,14 @@ EN = {
             ["Heat generation", "1 W"],
             ["Thermal conductivity of aluminium", "205 W/(m·K)"],
             ["Iterations / run time", "2000 / about 5 minutes"],
-        ], [7.5, 8.5]),
+        ], [7.5, 8.5], "cht"),
         ("fig", "11-cht.png", "Heated block example: temperature in the solid and fluid regions on a common colour "
                               "scale (slice at z = 0.01 m) and the region temperature summary."),
         ("p", "At the end of the run the block temperature lies between 375.3 and 375.4 K; owing to the high thermal "
               "conductivity of aluminium, the temperature difference within the block stays below 0.1 K. Over the last "
               "1000 iterations the block temperature changes by 0.2 K. The 1 W of heat raises the mean temperature of the "
               "air, whose mass flow rate is about 9.3 × 10⁻⁴ kg/s, by about 1.1 K; the hot wake behind the block is "
-              "clearly visible in Figure 10. The temperature difference of 75 K between the block and the air, over an "
+              "clearly visible in {F:11-cht}. The temperature difference of 75 K between the block and the air, over an "
               "interface area of about 10⁻³ m², corresponds to a mean heat transfer coefficient of the order of "
               "13 W/(m²·K). The example uses a coarse mesh to demonstrate the workflow; an engineering study should "
               "examine mesh independence."),
@@ -892,7 +1388,7 @@ EN = {
         ("h2", "6.3 Evaluating the results: energy balance, heat transfer coefficient and hot spot"),
         ("p", "For multi-region cases the *Results* panel contains the section *Heat balance and region temperatures*. "
               "The *Calculate* command produces three kinds of information from the fields stored at the selected time, "
-              "without running the solver again (Figure 11). The first is the energy balance of the whole case: the "
+              "without running the solver again ({F:16-cht-balance}). The first is the energy balance of the whole case: the "
               "heat sources in the solids, the enthalpy flow through inlets and outlets, the heat through external "
               "walls and, in transient runs, the heat stored in the regions are added up. If the difference between "
               "incoming and outgoing heat exceeds 2%, the program states that the solution may not have converged. The "
@@ -912,12 +1408,12 @@ EN = {
         ("fig", "16-cht-balance.png", "Energy balance, interface and wall heat fluxes, heat transfer coefficient and "
                                       "region temperatures of the heated block example; heat flux on the interface and "
                                       "the hot spot in the three-dimensional view."),
-        ("p", "For the example of Section 6.2, after 2000 iterations the heat through the interface is 1.000 W on the "
+        ("p", "For the example of Section {S:cht-example}, after 2000 iterations the heat through the interface is 1.000 W on the "
               "solid side and 1.001 W on the fluid side, a difference of 0.08%. The mean heat flux on the interface is "
               "1001 W/m²; the maximum (1883 W/m²) occurs on the upstream face, where the cold air impinges. With a mean "
               "interface temperature of 375.39 K and T_ref = 300 K, the heat transfer coefficient is 13.28 W/(m²·K), "
               "and with L = 0.02667 m and k = 0.02609 W/(m·K) the Nusselt number is 13.57, in agreement with the rough "
-              "estimate of Section 6.2. The hot spot, at 375.41 K (102.3 °C), lies on the insulated bottom face of the "
+              "estimate of Section {S:cht-example}. The hot spot, at 375.41 K (102.3 °C), lies on the insulated bottom face of the "
               "block, in a cell near its downstream edge."),
         ("p", "The energy balance, however, shows a difference of −3.7%, and the program warned that the solution may "
               "not have converged. The enthalpy flow leaving through the outlet (mass flow rate 9.29 × 10⁻⁴ kg/s, mean "
@@ -946,7 +1442,7 @@ EN = {
               "of the interface conditions."),
         ("p", "The example was solved again with the fvDOM model (nPhi = nTheta = 2, i.e. 16 directions, solved every "
               "iteration), taking the block surface as anodised aluminium (ε = 0.8) and the channel walls as ε = 0.9. "
-              "Table 5 compares the results with the solution without radiation. Of the 1 W crossing the interface, "
+              "{T:rad} compares the results with the solution without radiation. Of the 1 W crossing the interface, "
               "0.30 W was transferred by radiation and 0.70 W by convection, and the maximum block temperature fell "
               "from 375.4 K to 353.3 K, i.e. by 22 K. Since the channel walls are insulated (*zeroGradient*), the "
               "radiant energy falling on them leaves the model; the program reports this as a warning in the radiation "
@@ -962,7 +1458,7 @@ EN = {
             ["Heat transfer coefficient h [W/(m²·K)]", "13.28", "13.20"],
             ["Nusselt number", "13.57", "13.49"],
             ["Difference in the energy balance", "−3.7%", "1.8%"],
-        ], [8.4, 3.6, 4.0]),
+        ], [8.4, 3.6, 4.0], "rad"),
 
         ("h1", "7. Starter cases and advanced physical models"),
         ("p", "Models such as moving meshes, Lagrangian particles, combustion, cavitation and phase change require "
@@ -970,8 +1466,8 @@ EN = {
               "these models: complete starter cases whose parameters can be changed, and a separate settings section "
               "for each model in the *Physics & Models* panel."),
         ("h2", "7.1 Starter cases"),
-        ("p", "The *Starter cases* tab of the *New case* window lists the eight cases of Table 6 as cards grouped by "
-              "category (Figure 12). When a card is selected, the parameters of the case are shown in a form with their "
+        ("p", "The *Starter cases* tab of the *New case* window lists the eight cases of {T:starters} as cards grouped by "
+              "category ({F:12-starters}). When a card is selected, the parameters of the case are shown in a form with their "
               "units and explanations; for the stirrer, for example, the rotational speed, the number of blades, the "
               "number of tank baffles, the kinematic viscosity and the number of revolutions to be simulated are "
               "entered. The parameters set not only initial values but also the geometry and the physical model. The "
@@ -988,7 +1484,7 @@ EN = {
             ["Cavitating venturi", "interPhaseChangeFoam", "Evaporation in the throat (Schnerr–Sauer, Kunz, Merkle)"],
             ["Condensation on a cold wall", "interCondensating​EvaporatingFoam", "Liquid film on a wall below the "
              "saturation temperature"],
-        ], [4.8, 4.9, 6.3]),
+        ], [4.8, 4.9, 6.3], "starters"),
         ("fig", "12-starters.png", "Starter cases in the *New case* window and the parameters of the selected stirrer "
                                    "case."),
         ("h2", "7.2 Moving meshes"),
@@ -1017,14 +1513,14 @@ EN = {
               "second. On a mesh of 500 cells, the run of 0.2 s with *MPPICFoam* took about 20 seconds. At the last "
               "time step the channel contains 578 parcels with diameters between 72 and 125 µm and a mean of 99.9 µm. "
               "The particle velocities have a mean of 1.69 m/s and a maximum of 2.06 m/s. Owing to gravity, the "
-              "particles settle towards the floor of the channel as they move downstream (Figure 13). In the "
+              "particles settle towards the floor of the channel as they move downstream ({F:13-particles}). In the "
               "*Particles* section of the *Results* panel the cloud is selected, the particles are coloured by "
               "diameter, velocity or any cloud field, and the point size is set; the number of parcels and the "
               "diameter and velocity statistics are given in the same section."),
         ("fig", "13-particles.png", "Channel flow with particles: parcels coloured by diameter (t = 0.2 s) and the "
                                     "statistics in the *Particles* section."),
 
-        ("h1", "8. Parametric studies and mesh independence"),
+        ("h1", "Parametric studies and mesh independence", "study"),
         ("h2", "8.1 Parametric studies and case comparison"),
         ("p", "The *Parametric Study* panel creates copies of a case with changed parameters (variants), runs them and "
               "collects their results in a table. The parameters that can be varied are boundary-condition values, "
@@ -1071,7 +1567,7 @@ EN = {
               "velocity U_x at y = 0.4531 on the vertical centreline and the vertical velocity U_y at x = 0.2344 on the "
               "horizontal centreline. Point values are read from a second-order function fitted by least squares to "
               "the nearest cell centres, so that the values at exactly the same point are compared on all meshes. The "
-              "results are given in Table 7 and Figure 14."),
+              "results are given in {T:gci} and {F:14-gci}."),
         ("table", "Mesh independence results for the cavity flow (Re = 100)", [
             ["Quantity", "U_x (x = 0.5; y = 0.4531)", "U_y (x = 0.2344; y = 0.5)"],
             ["φ₁ / φ₂ / φ₃", "−0.21300 / −0.21172 / −0.20914", "0.17886 / 0.17789 / 0.17552"],
@@ -1082,7 +1578,7 @@ EN = {
             ["e_ext (meshes 1–2)", "0.56%", "0.35%"],
             ["GCI_fine", "0.70% (±0.0015)", "0.44% (±0.0008)"],
             ["Asymptotic ratio", "1.006", "1.005"],
-        ], [4.6, 5.7, 5.7]),
+        ], [4.6, 5.7, 5.7], "gci"),
         ("fig", "14-gci.png", "Mesh independence in the *Parametric Study* panel: results on the three meshes, GCI "
                               "calculation, verdict and the φ(h) plot."),
         ("p", "For both quantities the convergence is monotonic, and the apparent order lies between 1.8 and 2.3, "
@@ -1090,14 +1586,14 @@ EN = {
               "The asymptotic ratios close to 1 (1.006 and 1.005) show that the solutions are in the asymptotic range. "
               "From these results the program concluded that the fine mesh is sufficient."),
 
-        ("h1", "9. Validation cases"),
+        ("h1", "Validation cases", "validation"),
         ("p", "The *Validation Cases* panel contains seven benchmark cases for checking against published data that "
               "the solution chain (mesh, boundary conditions, solver and post-processing) works correctly. The panel is "
               "used without opening a case: the *Create and run new case* command sets up the case, solves it and "
               "compares the results with the values given in the source. For every criterion the myFoam value, the "
               "reference value, the error and the tolerance are listed, an overall verdict (pass, warning or fail) is "
               "given, and the reference data are drawn as dashed lines in the same plot as the myFoam results "
-              "(Figure 15). The *Re-evaluate* command repeats the comparison without solving again; the evaluation is "
+              "({F:15-validation}). The *Re-evaluate* command repeats the comparison without solving again; the evaluation is "
               "written to *.myfoam/validation.json* in the case folder."),
         ("p", "The cases and their sources are: the lid-driven cavity at Re = 100 and Re = 1000 (Ghia et al., 1982); "
               "fully developed laminar flow between two parallel plates (plane Poiseuille flow, analytical solution); "
@@ -1105,7 +1601,7 @@ EN = {
               "vortex shedding from a cylinder at Re = 100 (Strouhal number from Williamson, 1996; drag coefficient from "
               "Park et al., 1998); the turbulent backward-facing step (Driver and Seegmiller, 1985); and "
               "one-dimensional heat conduction through a two-layer composite wall (CHT, analytical solution with "
-              "thermal resistances in series). Table 8 gives the results of the runs made for this manual. The cases "
+              "thermal resistances in series). {T:validation} gives the results of the runs made for this manual. The cases "
               "were solved at the same time on one computer, each on a single process; the run times range from 4 s "
               "(Poiseuille) to 1244 s (cylinder)."),
         ("table", "Results of the validation cases", [
@@ -1117,7 +1613,7 @@ EN = {
             ["Cylinder, Re = 100", "14,432", "St; mean C_D", "0.25%; 2.3%", "3%; 5%"],
             ["Backward-facing step", "16,320", "x_r/h", "2.6%", "5%"],
             ["Composite wall (CHT)", "70", "T_interface; q", "< 10⁻⁹", "0.2%; 0.5%"],
-        ], [4.2, 1.9, 4.8, 2.8, 2.3]),
+        ], [4.2, 1.9, 4.8, 2.8, 2.3], "validation"),
         ("fig", "15-validation.png", "The *Validation Cases* panel: result of the cavity case at Re = 100, the "
                                      "criteria and the centreline velocity profiles compared with the data of Ghia "
                                      "et al. (1982)."),
@@ -1156,7 +1652,7 @@ EN = {
               "Cf = |τ_w|/(½ρU∞²), the pressure, the wall shear stress, the wall heat flux, y+ and the temperature "
               "against the arc length or an axis. The reference pressure, velocity and density can be edited; for "
               "incompressible solvers the pressure is kinematic, so ρ = 1 is used. The results can be saved as CSV or "
-              "added to the report. As an example, the cylinder case of Chapter 9 (D = 1 m, U∞ = 1 m/s) was cut at its "
+              "added to the report. As an example, the cylinder case of Chapter {S:validation} (D = 1 m, U∞ = 1 m/s) was cut at its "
               "mid-plane at t = 150. At the front stagnation point Cp = 1.12, the minimum Cp = −1.25 occurs about 84° "
               "from the stagnation point, and at the rear point Cp = −0.68. Since the pressure at the outlet (0) was "
               "used as p∞, the stagnation value is slightly above 1; the difference disappears when the static "
@@ -1223,7 +1719,7 @@ EN = {
               "project from the OpenFOAM templates, or to copy and modify an existing solver. The source code is edited "
               "in the panel's editor, and the *Build* command runs *wmake*. Compiler errors are listed with explanations "
               "and mapped to the corresponding line of the user's code. Compiled libraries appear in the "
-              "boundary-condition lists automatically. These functions also work on Windows. Figure 16 shows a new "
+              "boundary-condition lists automatically. These functions also work on Windows. {F:10-compiler} shows a new "
               "boundary-condition project."),
         ("fig", "10-compiler.png", "The compiler panel: a new boundary-condition project and the C++ editor."),
 
@@ -1238,7 +1734,7 @@ EN = {
               "software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks."),
         ("p", f"Contact: {AUTHOR}, {CONTACT}"),
 
-        ("h1", "References"),
+        ("h1u", "References"),
         ("refs", [
             "Ahmed, S. R., Ramm, G. and Faltin, G. (1984). Some salient features of the time-averaged ground vehicle "
             "wake. *SAE Technical Paper 840300*.",
@@ -1259,6 +1755,8 @@ EN = {
             "Roache, P. J. (1994). Perspective: a method for uniform reporting of grid refinement studies. *Journal "
             "of Fluids Engineering*, 116(3), 405–413.",
             "Schlichting, H. and Gersten, K. (2017). *Boundary-Layer Theory* (9th ed.). Springer, Berlin.",
+            "Thibault, W. C. and Naylor, B. F. (1987). Set operations on polyhedra using binary space partitioning "
+            "trees. *Computer Graphics (SIGGRAPH '87)*, 21(4), 153–162.",
             "Weller, H. G., Tabor, G., Jasak, H. and Fureby, C. (1998). A tensorial approach to computational continuum "
             "mechanics using object-oriented techniques. *Computers in Physics*, 12(6), 620–631.",
             "Williamson, C. H. K. (1996). Vortex dynamics in the cylinder wake. *Annual Review of Fluid Mechanics*, "

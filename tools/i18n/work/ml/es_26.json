@@ -1,0 +1,11 @@
+{
+ "{0} dk {1} s": "{0} min {1} s",
+ "{0} sa {1} dk": "{0} h {1} min",
+ "kalan ≈ {0}": "restante ≈ {0}",
+ "izleniyor": "monitorizando",
+ "{0} = {1} ✓ oturdu": "{0} = {1} ✓ estabilizado",
+ "{0} = {1} ↕ değişiyor": "{0} = {1} ↕ cambiando",
+ "Çalışıyor — {0} adım, en yüksek residual {1} = {2} ({3} dekad düştü).": "En ejecución — {0} pasos, residuo más alto {1} = {2} (bajó {3} décadas).",
+ "Çalışıyor — {0} adım, en yüksek residual {1} = {2}.": "En ejecución — {0} pasos, residuo más alto {1} = {2}.",
+ "Çalışıyor — {0} adım.": "En ejecución — {0} pasos."
+}
