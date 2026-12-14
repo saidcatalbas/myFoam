@@ -3338,6 +3338,71 @@
   "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.": "Sollen Festkörper und Fluid gemeinsam gelöst werden (z. B. eine Rohrwand und das Fluid darin), verwenden Sie „In Regionen aufteilen…“ statt „− Differenz“: Die Körper werden nicht gelöscht, sondern in sich nicht überschneidende Regionen aufgeteilt; das Überschneidungsvolumen bleibt bei dem Körper, der in der Liste weiter unten steht.\nWenn Sie die Differenz bereits gebildet haben, wählen Sie den Operationsknoten aus: „In Regionen aufteilen…“ im Abschnitt Eigenschaften holt den subtrahierten Körper als eigene Region zurück. Anschließend schreibt „Als Mehrregionen-Modell exportieren“ die Oberfläche, die Regionsliste und die Regionspunkte in den Fall.",
   "Çok bölgeli model (katı + akışkan)": "Mehrregionen-Modell (Festkörper + Fluid)",
   "Model değişti ve sonuç henüz güncellenmedi: hesaplama bitince yeniden deneyin.": "Das Modell wurde geändert und das Ergebnis ist noch nicht aktuell: Versuchen Sie es erneut, sobald die Berechnung abgeschlossen ist.",
+  "Dik": "Senkrecht",
+  "Dikey uzaklık": "Vertikaler Abstand",
+  "Eğri üzerinde": "Auf Kurve",
+  "Eşit": "Gleich",
+  "Eşmerkezli": "Konzentrisch",
+  "Sabit": "Fixiert",
+  "Simetrik": "Symmetrisch",
+  "Teğet": "Tangential",
+  "Uzaklık": "Abstand",
+  "Yatay": "Horizontal",
+  "Yatay uzaklık": "Horizontaler Abstand",
+  "Çakışık": "Deckungsgleich",
+  "Aşırı kısıtlı": "Überbestimmt",
+  "Aşırı kısıtlı: kırmızı kısıtları silin ya da ölçüyü referans ölçüye çevirin": "Überbestimmt: Löschen Sie die roten Bedingungen oder machen Sie die Bemaßung zur Referenzbemaßung",
+  "Bu büyüklüğü bir ölçü sürüyor: değer ölçüye yazılır ve taslak yeniden çözülür": "Eine Bemaßung steuert diese Größe: Der Wert wird in die Bemaßung geschrieben und die Skizze neu gelöst",
+  "Bu ikisi arasında ölçü yok: nokta–nokta, nokta–çizgi, nokta–daire ya da çizgi–çizgi seçin": "Zwischen diesen beiden gibt es keine Bemaßung: Wählen Sie Punkt–Punkt, Punkt–Linie, Punkt–Kreis oder Linie–Linie",
+  "Bu kısıt taslaktaki başka kısıtlarla çelişiyor; eklenmedi": "Diese Bedingung widerspricht anderen Bedingungen der Skizze; nicht hinzugefügt",
+  "Bu kısıt yeni bir şey söylemiyor (taslak zaten böyle); eklenmedi": "Diese Bedingung sagt nichts Neues (die Skizze ist bereits so); nicht hinzugefügt",
+  "Bu seçimden ölçü oluşturulamaz (ör. çakışık iki nokta arasında uzaklık)": "Aus dieser Auswahl lässt sich keine Bemaßung erstellen (z. B. Abstand zwischen zwei deckungsgleichen Punkten)",
+  "Bu seçime bu kısıt uygulanamaz": "Diese Bedingung lässt sich auf diese Auswahl nicht anwenden",
+  "Bu ölçü taslağı aşırı kısıtlar: değeri zaten belli ya da başka kısıtlarla çelişiyor. Referans ölçü (yalnız gösterilen, taslağı sürmeyen) olarak eklensin mi?": "Diese Bemaßung würde die Skizze überbestimmen: Ihr Wert steht bereits fest oder sie widerspricht anderen Bedingungen. Als Referenzbemaßung (nur angezeigt, steuert die Skizze nicht) hinzufügen?",
+  "Dik: iki çizgi seçin (x/y eksenleri de seçilebilir)": "Senkrecht: Wählen Sie zwei Linien (auch die x/y-Achsen sind wählbar)",
+  "Dikey kısıt (V)": "Vertikal-Bedingung (V)",
+  "Dikey: bir çizgi ya da iki nokta seçin": "Vertikal: Wählen Sie eine Linie oder zwei Punkte",
+  "Enter: uygula · Esc: ölçülen değer kalsın": "Enter: übernehmen · Esc: gemessenen Wert behalten",
+  "Eğri üzerinde: bir nokta ve bir çizgi, yay, daire ya da eksen seçin": "Auf Kurve: Wählen Sie einen Punkt und eine Linie, einen Bogen, einen Kreis oder eine Achse",
+  "Eşit uzunluk / yarıçap (E)": "Gleiche Länge / gleicher Radius (E)",
+  "Eşit: iki çizgi (uzunluk) ya da iki yay/daire (yarıçap) seçin": "Gleich: Wählen Sie zwei Linien (Länge) oder zwei Bögen/Kreise (Radius)",
+  "Eşmerkezli: iki yay/daire seçin": "Konzentrisch: Wählen Sie zwei Bögen/Kreise",
+  "Geometrik kısıt simgelerini göster (ölçüler her zaman görünür)": "Symbole der geometrischen Bedingungen anzeigen (Bemaßungen sind immer sichtbar)",
+  "Geçersiz değer: uzunluk, yarıçap ve çap sıfırdan büyük, açı 0° ile 180° arasında olmalı": "Ungültiger Wert: Länge, Radius und Durchmesser müssen größer als null sein, ein Winkel zwischen 0° und 180° liegen",
+  "Kısıt yok. Araç çubuğundaki kısıt ve ölçü araçlarıyla ekleyin.": "Keine Bedingungen. Fügen Sie sie mit den Bedingungs- und Bemaßungswerkzeugen der Werkzeugleiste hinzu.",
+  "Kısıt yok: geometri doğrudan düzenlenir": "Keine Bedingungen: Die Geometrie wird direkt bearbeitet",
+  "Kısıtlar": "Bedingungen",
+  "Kısıtları göster": "Bedingungen anzeigen",
+  "Kısıtı sil": "Bedingung löschen",
+  "Orta nokta: bir nokta ve bir çizgi seçin": "Mittelpunkt: Wählen Sie einen Punkt und eine Linie",
+  "Otomatik kısıt": "Automatische Bedingungen",
+  "Paralel: iki çizgi seçin (x/y eksenleri de seçilebilir)": "Parallel: Wählen Sie zwei Linien (auch die x/y-Achsen sind wählbar)",
+  "Referans ölçü ekle": "Referenzbemaßung hinzufügen",
+  "Referans ölçü taslağı sürmez; değeri taslaktan ölçülür": "Eine Referenzbemaßung steuert die Skizze nicht; ihr Wert wird aus der Skizze gemessen",
+  "Sabitle": "Fixieren",
+  "Sabitle: yerinde sabitlenecek noktayı seçin (uç, merkez ya da nokta)": "Fixieren: Wählen Sie den Punkt, der an seiner Stelle fixiert werden soll (Ende, Mittelpunkt oder Punkt)",
+  "Sabitlenmiş nokta taşınamaz; önce \"Sabit\" kısıtını silin": "Ein fixierter Punkt kann nicht verschoben werden; löschen Sie zuerst seine Bedingung „Fixiert“",
+  "Seçili kısıtları sil": "Ausgewählte Bedingungen löschen",
+  "Seçili varlığa bağlı kısıt yok.": "Keine Bedingungen am ausgewählten Element.",
+  "Simetrik: iki nokta ve simetri ekseni olacak çizgiyi seçin": "Symmetrisch: Wählen Sie zwei Punkte und die Linie, die Symmetrieachse sein soll",
+  "Tam tanımlı": "Vollständig bestimmt",
+  "Taslak büyük: tanımlılık analizi yapılmadı": "Große Skizze: Bestimmtheitsanalyse übersprungen",
+  "Teğet: bir yay/daire ile bir çizgi ya da iki yay/daire seçin": "Tangential: Wählen Sie einen Bogen/Kreis und eine Linie oder zwei Bögen/Kreise",
+  "Tıkla: seç · sürükle: taşı (kısıtlar korunur) · kısıt simgesi / ölçü yazısı: tıkla seç, Delete sil · ölçü yazısını sürükle: yerini değiştir · çift tık: ölçü değerini değiştir": "Klicken: auswählen · Ziehen: verschieben (Bedingungen bleiben erhalten) · Bedingungssymbol / Maßtext: klicken zum Auswählen, Entf zum Löschen · Maßtext ziehen: verschieben · Doppelklick: Maßwert ändern",
+  "Yatay kısıt (H)": "Horizontal-Bedingung (H)",
+  "Yatay: bir çizgi ya da iki nokta seçin": "Horizontal: Wählen Sie eine Linie oder zwei Punkte",
+  "Çakışık: iki nokta seçin (uç, merkez, nokta ya da orijin)": "Deckungsgleich: Wählen Sie zwei Punkte (Ende, Mittelpunkt, Punkt oder Ursprung)",
+  "Çizerken yatay/dikey çizgi, dikdörtgen, merkeze bağlanan uç ve köşe yuvarlama kısıtlarını kendiliğinden ekle": "Beim Zeichnen automatisch Bedingungen hinzufügen: horizontale/vertikale Linien, Rechtecke, an einen Mittelpunkt gefangene Enden und Verrundungen",
+  "Ölçü (D)": "Bemaßung (D)",
+  "Ölçü değeri (ifade yazılabilir: 0.5/2, 2*pi*0.1)": "Maßwert (Ausdrücke erlaubt: 0.5/2, 2*pi*0.1)",
+  "Ölçü: ikinci nokta / çizgiyi seçin ya da yazıyı yerleştirmek için boş bir yere tıklayın": "Bemaßung: Wählen Sie den zweiten Punkt / die zweite Linie oder klicken Sie auf eine freie Stelle, um den Maßtext zu platzieren",
+  "Ölçü: yazıyı boş bir yere yerleştirin (fare iki noktanın yanındaysa dikey, üstündeyse yatay, çaprazdaysa hizalı ölçü)": "Bemaßung: Platzieren Sie den Maßtext an einer freien Stelle (neben den zwei Punkten: vertikal, darüber: horizontal, diagonal: ausgerichtete Bemaßung)",
+  "Ölçü: çizgi (uzunluk), daire (çap), yay (yarıçap), iki nokta (uzaklık), nokta ile çizgi (uzaklık) ya da iki çizgi (açı) seçin": "Bemaßung: Wählen Sie eine Linie (Länge), einen Kreis (Durchmesser), einen Bogen (Radius), zwei Punkte (Abstand), einen Punkt und eine Linie (Abstand) oder zwei Linien (Winkel)",
+  "Ölçüyü yerleştirmek için boş bir yere tıklayın": "Klicken Sie auf eine freie Stelle, um die Bemaßung zu platzieren",
+  "Kısıt": "Bedingungen",
+  "Tanımlılık": "Bestimmtheit",
+  "Taslağı süren ölçüler; değiştirince taslak yeniden çözülür ve onu kullanan katılar güncellenir. Kısıt eklemek için taslağı düzenleyin.": "Bemaßungen, die die Skizze steuern; eine Änderung löst die Skizze neu und aktualisiert die Festkörper, die sie verwenden. Bedingungen fügen Sie in der Skizze hinzu.",
+  "Ölçüler": "Bemaßungen",
   "'i katmanlandı": "%",
   "'ini dolduruyor: locationInMesh gövdenin İÇİNDE kalmış, arka plan yamaları (giriş/çıkış/yanlar) silinmiş. locationInMesh gövdenin DIŞINDA, kutunun içinde olmalı.": "% der Hintergrundbox: locationInMesh blieb INNERHALB des Körpers, die Hintergrund-Patches (Einlass/Auslass/Seiten) wurden entfernt. locationInMesh muss AUSSERHALB des Körpers, aber innerhalb der Box liegen.",
   "). Çözücü bu hücrelerde sorun çıkarabilir.": "). Der Löser kann in diesen Zellen Probleme haben.",
@@ -5556,7 +5621,8 @@
   "toplam": "gesamt",
   "viskoz": "viskos",
   "Ad": "Name",
-  "Yüz alanı": "Fläche"
+  "Yüz alanı": "Fläche",
+  "referans": "Referenz"
  },
  "patterns": [
   [
@@ -6540,6 +6606,10 @@
    "→ mit einer Oberflächenzelle von {0} m etwa {1} Zellen über die Dicke."
   ],
   [
+   "Kısıtlar bu değişikliğe izin vermiyor. İlgili kısıtlar: {0}",
+   "Die Bedingungen erlauben diese Änderung nicht. Beteiligte Bedingungen: {0}"
+  ],
+  [
    "Her işlemciye en az ~20-50 bin hücre düşmesi verimlidir{0}.",
    "Mindestens ~20–50k Zellen pro Prozessor sind effizient{0}."
   ],
@@ -7428,6 +7498,10 @@
    "Unbekannter Mehrregionen-Löser: {0}"
   ],
   [
+   "Bu değerle taslak çözülemiyor: {0}",
+   "Die Skizze lässt sich mit diesem Wert nicht lösen: {0}"
+  ],
+  [
    "r={0} > {1}: {2} yönünde {3} hücre önerilir",
    "r={0} > {1}: In {2}-Richtung werden {3} Zellen empfohlen"
   ],
@@ -7858,6 +7932,10 @@
   [
    "{0} -postProcess ({1} fonksiyon)",
    "{0} -postProcess ({1} Funktionen)"
+  ],
+  [
+   "{0} serbestlik derecesi kaldı",
+   "{0} Freiheitsgrade übrig"
   ],
   [
    "{0}: '{1}' için sınır koşulu yok",

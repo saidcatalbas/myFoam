@@ -1,0 +1,116 @@
+# myFoam — Claude için proje notları
+
+## Proje ve durum
+- OpenFOAM® v2606 için tarayıcıdan kullanılan, hafif ve eksiksiz bir arayüz: CAD → geometri → mesh → fizik/BC → çözüm →
+  sonuçlar, artı teşhis, derleyici, CHT, parametrik çalışma, rapor ve doğrulama. Windows paketi kurulumsuz çalışır
+  (`myFoam.exe` + `runtime\` = OpenFOAM mingw derlemesi, gömülü Python + numpy, MS-MPI, MSYS2/GCC).
+- Tek geliştirici: Salih Said ÇATALBAŞ. Repo: github.com/saidcatalbas/myFoam (`origin`). Lisans: Unlicense (kamu malı).
+- Sürüm **1.10.0** (tek kaynak: `server/app.py` `VERSION`). Son iş (2026-12-10): CAD'den çok bölgeli model
+  (*Bölgelere ayır*, CHT dışa aktarma, bölge mesh sihirbazı) + review düzeltmeleri (`0edc634`). `main` = `origin/main`.
+- **Süren iş (kullanıcı, 2026-12-13/14): yeni özellikler, sırayla** — (1) taslak ölçü / geometrik kısıt çözücüsü
+  (`web/js/cad/constraints.js`, `consdraw.js`; dal `sketch-constraints`; tasarım/plan
+  `docs/superpowers/specs|plans/2026-12-14-sketch-constraints*`) bitti, (2) katılarda 3B radyus/pah, (3) cfMesh'i
+  Windows paketine ekleme. Commit/push yalnız kullanıcı isteyince.
+- Ayrıntılı Türkçe teknik başvuru: `docs/REFERANS.md` (paneller, mimari, **tam test listesi**). Kullanıcıya dönük
+  özellik listesi: `README.md` / `README.tr.md`. Ayrıntı için önce oraya bak; burada tekrarlanmıyor.
+
+## Yapı
+- `server/` — Python 3 stdlib + numpy, başka bağımlılık yok. `app.py`: ThreadingHTTPServer, `@route(method, path)`
+  ile REST + SSE. `ext_*.py` eklentileri `app.py` sonunda yüklenir, `register(A)` ile kendi rotalarını ekler (yeni
+  büyük özellik = mantık `<ad>.py` + rotalar `ext_<ad>.py`). `foamdict.py`: kayıpsız sözlük ayrıştırıcı/yazıcı.
+  `foamenv.py`: OpenFOAM ortamı (yerli Windows / WSL / Linux). `jobs.py`: iş hattı. `peercheck.py`, `privacy.py`: güvenlik.
+- `web/` — saf JavaScript ES modülleri; build yok, npm/CDN yok. `js/main.js` kabuk, `js/panels/*.js` paneller,
+  `js/cad/` (BSP-CSG çekirdeği `kernel.js`, `model.js`, `sketch*.js`, `features.js`, `worker.js`), `js/viewer3d.js`
+  (WebGL2), `js/i18n.js` + `js/i18n/<dil>.json`. `web/dev/*.html` geliştirici demo sayfaları.
+- `tools/` — `launcher/Launcher.cs` (myFoam.exe, C# 5/.NET 4), `build_exe.ps1`, `build_release.ps1`, `native/`
+  (runtime üretimi; `cmd/`, `rules/win64Mingw/`, `myfoam-run.sh` exe içindeki *runtime overlay*'e girer), `i18n/`,
+  `manual/` (Word kılavuz üreteci), `distro/` (eski WSL dağıtımı).
+- `tests/` — çoğu düz betik (`check(cond, msg)` → "ok: …", hata = sıfırdan farklı çıkış kodu); `unittest` az.
+  Sunucu gereken testler kendi sunucusunu `MYFOAM_TEST_PORT`'ta açar. `tests/cad/*.mjs` node ile çalışır.
+- `docs/manual/` (TR/EN Word + PDF, her biri 30–45 MB) ve `docs/screenshots/` (Türkçe kökte, İngilizce `en/`,
+  1920×1080) büyük ikili dosyalar: okuma.
+- Kökte git'e girmeyen dosyalar: `myFoam-1.9.0-windows.zip` (584 MB, runtime dahil tam paket), `myFoam.exe` (1.9.0),
+  `tools/launcher/obj/` (exe derleme artığı), `.claude/`.
+
+## Bu bilgisayar (2026-12-13 kontrolü; repo `C:\saidcatalbasrepo\myFoam`, kullanıcı `pc`)
+- Var: Git 2.56, Python 3.14 (`py -3`, varsayılan) ve 3.12 (`py -3.12`), ikisinde de numpy 2.5.5; Windows
+  PowerShell 5.1, .NET Framework `csc.exe` (exe derlenir), OpenSSH, Word. **Python'u `py -3` ile çağır**:
+  `python`/`python3` Microsoft Store takma adı, çalışmaz. Türkçe çıktı için `PYTHONIOENCODING=utf-8`.
+- **Runtime** (2026-12-14 açıldı): `%USERPROFILE%\myFoam-dagitim\myFoam-1.9.0\runtime` (kökteki 1.9.0 zip'inden;
+  `tar` Windows'ta özel karakterli adlarda takıldı, Python `zipfile` ile açıldı). Dev/test betikleri bunu bulur.
+- Yok:
+  - **Node.js** (CAD testleri, JS lint; CI Node 22): `winget install OpenJS.NodeJS.LTS` yönetici olmadan MSI 1603
+    hatası verdi; kullanıcı yönetici PowerShell'de çalıştırmalı. Geçici çözüm: VS Code'un Electron'u (Node 24) Node
+    gibi çalışır; doğrudan çağrıda çıktı görünmez, dosyaya yönlendir: `$env:ELECTRON_RUN_AS_NODE='1'; $p = Start-Process
+    "$env:LOCALAPPDATA\AMD\AI_Bundle\VSCode\Code.exe" -ArgumentList 'tests\cad\test_kernel.mjs' -NoNewWindow -Wait
+    -PassThru -RedirectStandardOutput $env:TEMP\nd.txt -RedirectStandardError $env:TEMP\nd.err; gc $env:TEMP\nd.txt,
+    $env:TEMP\nd.err; $p.ExitCode` (`--check <dosya>` ile sözdizimi denetimi de böyle).
+  - **`kure` demo vakası** (`%USERPROFILE%\myFoam\cases\kure`, çözülmüş küre vakası; test_meshops, test_bccheck,
+    test_postproc ister; `MYFOAM_KURE=<vaka>` ile de verilir). Repoda yok, eski bilgisayardan taşınmalı.
+  - İsteğe bağlı: GitHub CLI `winget install GitHub.cli`; WSL (eski WSL modu, test_remote entegrasyonu, runtime
+    yeniden üretimi) `wsl --install -d Ubuntu-24.04`; python-docx (kılavuz) `py -3 -m pip install python-docx`; Docker.
+- `.claude/launch.json` (git dışı) bu bilgisayara göre güncellendi: `myFoam-sandbox` yapılandırması
+  `tools/test-native.ps1 -Serve` ile yalıtılmış sunucuyu 8650'de açar (tarayıcı önizlemesi için).
+- Runtime'sız doğrulananlar: `compileall` temiz; `test_foamdict_unit`, `test_results_diag_unit`, `test_study --unit`,
+  `test_remote --unit` geçti; `build_exe.ps1 -Out <geçici>` 1.10.0 exe üretti.
+
+## Komutlar (PowerShell, repo kökünden)
+```powershell
+tools\dev-native.cmd 8643                     # kaynak ağacından sunucu (runtime'ı myFoam-dagitim'de bulur) → http://localhost:8643
+tools\dev-native.cmd 8643 C:\yol\runtime      # runtime'ı açıkça ver
+powershell -ExecutionPolicy Bypass -File tools\test-native.ps1 -Sandbox $env:USERPROFILE\mf-sb\a1 -Port 8811 tests\test_api_smoke.py
+powershell -ExecutionPolicy Bypass -File tools\test-native.ps1 -Sandbox $env:USERPROFILE\mf-sb\ui -Port 8650 -Serve   # yalıtılmış sunucu
+py -3 tests\test_foamdict_unit.py             # runtime gerektirmeyen hızlı testler: + test_results_diag_unit.py,
+py -3 tests\test_study.py --unit              #   test_remote.py --unit
+py -3 -m compileall -q server tests tools     # CI lint (Python)
+node tests\cad\test_kernel.mjs                # + test_partition.mjs, test_sketch.mjs, test_features.mjs, test_constraints.mjs, fuzz_kernel.mjs 300 7
+powershell -ExecutionPolicy Bypass -File tools\build_exe.ps1                  # → kökte myFoam.exe (web\favicon.ico'yu da yazar)
+powershell -ExecutionPolicy Bypass -File tools\build_exe.ps1 -Out C:\tmp\mf\myFoam.exe -Obj C:\tmp\mf\obj   # repoya dokunmadan
+powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-dist -Runtime <runtime>      # zip + exe + SHA256SUMS
+```
+- Her sandbox kendi `USERPROFILE`'ını (vakalar, `~/.myfoam`, testcases) alır; paralel test takımlarına ayrı
+  sandbox + port ver. İlk kullanımda `tests/make_testcases.py` çalışır (OpenFOAM tutorial'larını kopyalar).
+- JS sözdizimi (CI ile aynı): `web\package.json`'a geçici `{"type":"module"}` yaz, `web\js\**\*.js` ve `tests\**\*.mjs`
+  için `node --check`, sonra dosyayı sil.
+- Uzun testler (validation, templates_run, cht, setup_switch, cad_regions…) gerçek OpenFOAM çalıştırır, dakikalar sürer.
+- CI (`.github/workflows/tests.yml`): Ubuntu 24.04 + OpenFOAM v2606 apt; lint + hızlı testler. Windows paketi yalnız
+  yerelde test edilir (`test_launcher.py` yalnız Windows).
+- Kılavuz: `py -3 tools\manual\build_manual.py tr en` → `tools\manual\finish_docx.ps1 -Pdf docs\manual\*.docx` (Word ile
+  içindekiler + PDF). İçerik `tools/manual/manual_content.py`'de.
+
+## Ortam değişkenleri ve gizli dosyalar
+- Geliştirme için zorunlu değişken yok; `dev-native.cmd` / `test-native.ps1` şunları kendisi ayarlar:
+  `MYFOAM_OPENFOAM`, `MYFOAM_MSMPI`, `MYFOAM_TOOLS`, `PYTHONUTF8`. Testler: `MYFOAM_TEST_PORT`, `MYFOAM_APP_ROOT`,
+  `MYFOAM_KURE`. Diğerleri: `MYFOAM_UPDATE_URL` (başka güncelleme kaynağı, yalnız https), `MYFOAM_CONTAINER` +
+  `MYFOAM_PORT` (Docker), `MYFOAM_PEERCHECK=0` (aynı kullanıcı denetimini kapatır, yalnız hata ayıklama),
+  `MYFOAM_DEV_ROOT`, `MYFOAM_SNAPSHOT_DEBOUNCE`; `MYFOAM_EXE`, `MYFOAM_LAUNCHER_*`, `MYFOAM_RUNTIME` launcher'dan gelir.
+- `.env` veya sır dosyası yok. Uzak çalıştırma profilleri `~/.myfoam/remote.json` (yalnız SSH anahtar yolu; parola
+  saklanmaz). Push için Git Credential Manager kullanılır.
+
+## Kurallar ve alışkanlıklar
+- **Bağımlılık ekleme**: sunucu yalnız stdlib + numpy; arayüz saf ES modülü (npm, CDN, build adımı yok).
+- OpenFOAM sözlüklerine yazım hep `server/foamdict.py` üzerinden: yalnız değişen girdi, yorumlar/`#include`/`$makro`
+  korunur. Kullanıcı dosyası değişmeden önce yedek; riskli işlemlerden önce `snapshots.py` anlık görüntüsü.
+- Güvenlik denetimlerini gevşetme: sunucu `127.0.0.1`'e bağlanır, Host/Origin/CSRF, symlink ve aynı kullanıcı
+  (`peercheck`) denetimleri var; `tests/test_security*.py` bunları sınar.
+- Arayüz metinleri kodda **Türkçe** yazılır (kaynak dil); çeviriler `web/js/i18n/{en,de,es,zh}.json`. Yeni/değişen
+  metin akışı (`tools/i18n/README.md`): `extract.py` → `batches.py` ile `work/en_<n>.json` → `check` → `merge`;
+  sonra `ml.py split|check|merge <dil>` ile de/es/zh. Terimler `tools/i18n/glossary.md`. Çeviri iş dosyaları da commit edilir.
+- Python: LF + UTF-8 (`.gitattributes`; yalnız `.cmd`/`.bat` CRLF), `from __future__ import annotations`, kısa modül
+  takma adları (`fd`, `CS`, `CH`, `JB`…). Kod yorumları ve commit mesajları İngilizce; kullanıcıya giden mesajlar Türkçe.
+  İstisna: `web/js/cad/*.js` ve CAD testlerinin (`tests/cad/*.mjs`) yorumları Türkçe — o dosyalarda Türkçe sürdür.
+- Her özellik/düzeltmeyle birlikte: `CHANGELOG.md` (İngilizce, kullanıcı diliyle), gerekirse `README.md` +
+  `README.tr.md` + `docs/REFERANS.md` (test listesi dahil), yeni test dosyası `tests/test_<alan>.py`, hızlı olanlar CI'a.
+- Sürüm commit'i: `myFoam X.Y.Z: <özet>` + ayrıntılı gövde; düzeltmeler kısa başlık + madde listesi. Sürüm etiketleri
+  `vX.Y.Z` (yerelde v1.8.0'a kadar var; v1.9.0 / v1.10.0 etiketi yok).
+- Build çıktılarını asla commit etme (`myFoam.exe`, zip'ler, `runtime\`, `dist\`, `tools/launcher/obj/`); GitHub
+  Release'e eklenir. Runtime/çalışma klasörleri kısa yollu, boşluksuz ve bulut eşitlemesinin dışında olmalı (260 karakter sınırı).
+- `backup/pre-rewrite-main` yerel dalı 1.6.0 öncesi geçmiş yeniden yazımının yedeği; dokunma.
+
+## Bilinen sınırlamalar
+- Windows'ta kodlu girdiler (codedFixedValue vb.) OpenFOAM'un `isAdministrator()` hatası yüzünden engelli → Derleyici
+  projesi önerilir. cfMesh Windows paketinde yok.
+- CAD: taslak kısıtları spline'ı eğri olarak kısıtlamaz (yalnız kontrol noktaları); 600 değişkenden büyük taslakta
+  tanımlılık analizi atlanır; süpürmede profil yol başında çizilmeli; loft kesitleri deliksiz tek döngü.
+- CHT'de `wallHeatFlux` `-postProcess` kipinde sıfır verebilir; vaka başına tek son işlem listesi.
+- Kodda TODO/FIXME notu yok.

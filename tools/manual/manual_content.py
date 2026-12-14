@@ -220,10 +220,9 @@ TR = {
         ("fig", "21-region-mesh.png", "Bölgelere ayrılmış hesaplama ağı ve *Çok Bölge (CHT)* paneli: iki bölge, hücre "
                                    "bölgeleri ve *akiskan_to_boru* / *boru_to_akiskan* arayüz yamaları."),
         ("h2", "Sınırlamalar"),
-        ("p", "Taslak düzenleyicisinde bir kısıt çözücü bulunmaz: geometri doğrudan düzenlenir, uç noktaları çakışan "
-              "varlıklar birlikte taşınır, ancak ölçüler ve geometrik ilişkiler (paralellik, teğetlik, eşit uzunluk "
-              "gibi) parametre olarak saklanmaz. Yuvarlatma ve pah yalnızca taslak düzleminde yapılabilir; üç boyutlu "
-              "kenarlar yuvarlatılamaz. Eğri yüzeyler düzlemsel yüzlerle yaklaşık olarak temsil edilir ve boolean "
+        ("p", "Taslak kısıtları eğriyi (spline) eğri olarak kısıtlamaz, yalnızca kontrol noktalarını; çok büyük "
+              "taslaklarda (600 değişkenden fazla) tanımlılık analizi atlanır. Yuvarlatma ve pah yalnızca taslak düzleminde "
+              "yapılabilir; üç boyutlu kenarlar yuvarlatılamaz. Eğri yüzeyler düzlemsel yüzlerle yaklaşık olarak temsil edilir ve boolean "
               "işlemlerinin süresi çokgen sayısıyla artar. STEP ve IGES gibi CAD biçimleri içe aktarılamaz; bu tür "
               "geometriler başka bir programda STL biçimine dönüştürüldükten sonra modele ya da *Geometri* paneline "
               "eklenebilir."),
@@ -1151,10 +1150,9 @@ EN = {
         ("fig", "21-region-mesh.png", "The mesh split into regions and the *Multi-Region (CHT)* panel: two regions, the "
                                    "cell zones and the *akiskan_to_boru* / *boru_to_akiskan* interface patches."),
         ("h2", "Limitations"),
-        ("p", "The sketch editor has no constraint solver: geometry is edited directly and entities with coincident "
-              "end points move together, but dimensions and geometric relations (parallelism, tangency, equal length "
-              "and the like) are not stored as parameters. Fillets and chamfers can only be made in the sketch plane; "
-              "three-dimensional edges cannot be rounded. Curved surfaces are approximated by planar faces, and the "
+        ("p", "Sketch constraints do not constrain a spline as a curve, only its control points; in very large "
+              "sketches (more than 600 variables) the analysis of what is fully defined is skipped. Fillets and "
+              "chamfers can only be made in the sketch plane; three-dimensional edges cannot be rounded. Curved surfaces are approximated by planar faces, and the "
               "time taken by Boolean operations grows with the number of polygons. CAD formats such as STEP and IGES "
               "cannot be imported; such geometry can be converted to STL in another program and then added to the "
               "model or to the *Geometry* panel."),

@@ -1,0 +1,281 @@
+[
+ {
+  "k": "Dik",
+  "en": "Perpendicular"
+ },
+ {
+  "k": "Dikey uzaklık",
+  "en": "Vertical distance"
+ },
+ {
+  "k": "Eğri üzerinde",
+  "en": "On curve"
+ },
+ {
+  "k": "Eşit",
+  "en": "Equal"
+ },
+ {
+  "k": "Eşmerkezli",
+  "en": "Concentric"
+ },
+ {
+  "k": "Sabit",
+  "en": "Fixed"
+ },
+ {
+  "k": "Simetrik",
+  "en": "Symmetric"
+ },
+ {
+  "k": "Teğet",
+  "en": "Tangent"
+ },
+ {
+  "k": "Uzaklık",
+  "en": "Distance"
+ },
+ {
+  "k": "Yatay",
+  "en": "Horizontal"
+ },
+ {
+  "k": "Yatay uzaklık",
+  "en": "Horizontal distance"
+ },
+ {
+  "k": "Çakışık",
+  "en": "Coincident"
+ },
+ {
+  "k": "Aşırı kısıtlı",
+  "en": "Over-constrained"
+ },
+ {
+  "k": "Aşırı kısıtlı: kırmızı kısıtları silin ya da ölçüyü referans ölçüye çevirin",
+  "en": "Over-constrained: delete the red constraints or turn the dimension into a reference dimension"
+ },
+ {
+  "k": "Bu büyüklüğü bir ölçü sürüyor: değer ölçüye yazılır ve taslak yeniden çözülür",
+  "en": "A dimension drives this quantity: the value is written to the dimension and the sketch is solved again"
+ },
+ {
+  "k": "Bu ikisi arasında ölçü yok: nokta–nokta, nokta–çizgi, nokta–daire ya da çizgi–çizgi seçin",
+  "en": "There is no dimension between these two: pick point–point, point–line, point–circle or line–line"
+ },
+ {
+  "k": "Bu kısıt taslaktaki başka kısıtlarla çelişiyor; eklenmedi",
+  "en": "This constraint conflicts with other constraints in the sketch; not added"
+ },
+ {
+  "k": "Bu kısıt yeni bir şey söylemiyor (taslak zaten böyle); eklenmedi",
+  "en": "This constraint adds nothing new (the sketch is already like this); not added"
+ },
+ {
+  "k": "Bu seçimden ölçü oluşturulamaz (ör. çakışık iki nokta arasında uzaklık)",
+  "en": "No dimension can be made from this selection (e.g. a distance between two coincident points)"
+ },
+ {
+  "k": "Bu seçime bu kısıt uygulanamaz",
+  "en": "This constraint cannot be applied to this selection"
+ },
+ {
+  "k": "Bu ölçü taslağı aşırı kısıtlar: değeri zaten belli ya da başka kısıtlarla çelişiyor. Referans ölçü (yalnız gösterilen, taslağı sürmeyen) olarak eklensin mi?",
+  "en": "This dimension would over-constrain the sketch: its value is already fixed or it conflicts with other constraints. Add it as a reference dimension (shown only, does not drive the sketch)?"
+ },
+ {
+  "k": "Dik: iki çizgi seçin (x/y eksenleri de seçilebilir)",
+  "en": "Perpendicular: pick two lines (the x/y axes can be picked too)"
+ },
+ {
+  "k": "Dikey kısıt (V)",
+  "en": "Vertical constraint (V)"
+ },
+ {
+  "k": "Dikey: bir çizgi ya da iki nokta seçin",
+  "en": "Vertical: pick a line or two points"
+ },
+ {
+  "k": "Enter: uygula · Esc: ölçülen değer kalsın",
+  "en": "Enter: apply · Esc: keep the measured value"
+ },
+ {
+  "k": "Eğri üzerinde: bir nokta ve bir çizgi, yay, daire ya da eksen seçin",
+  "en": "On curve: pick a point and a line, arc, circle or axis"
+ },
+ {
+  "k": "Eşit uzunluk / yarıçap (E)",
+  "en": "Equal length / radius (E)"
+ },
+ {
+  "k": "Eşit: iki çizgi (uzunluk) ya da iki yay/daire (yarıçap) seçin",
+  "en": "Equal: pick two lines (length) or two arcs/circles (radius)"
+ },
+ {
+  "k": "Eşmerkezli: iki yay/daire seçin",
+  "en": "Concentric: pick two arcs/circles"
+ },
+ {
+  "k": "Geometrik kısıt simgelerini göster (ölçüler her zaman görünür)",
+  "en": "Show geometric constraint symbols (dimensions are always shown)"
+ },
+ {
+  "k": "Geçersiz değer: uzunluk, yarıçap ve çap sıfırdan büyük, açı 0° ile 180° arasında olmalı",
+  "en": "Invalid value: length, radius and diameter must be greater than zero, an angle between 0° and 180°"
+ },
+ {
+  "k": "Kısıt yok. Araç çubuğundaki kısıt ve ölçü araçlarıyla ekleyin.",
+  "en": "No constraints. Add them with the constraint and dimension tools in the toolbar."
+ },
+ {
+  "k": "Kısıt yok: geometri doğrudan düzenlenir",
+  "en": "No constraints: the geometry is edited directly"
+ },
+ {
+  "k": "Kısıtlar",
+  "en": "Constraints"
+ },
+ {
+  "k": "Kısıtları göster",
+  "en": "Show constraints"
+ },
+ {
+  "k": "Kısıtı sil",
+  "en": "Delete constraint"
+ },
+ {
+  "k": "Orta nokta: bir nokta ve bir çizgi seçin",
+  "en": "Midpoint: pick a point and a line"
+ },
+ {
+  "k": "Otomatik kısıt",
+  "en": "Auto constraints"
+ },
+ {
+  "k": "Paralel: iki çizgi seçin (x/y eksenleri de seçilebilir)",
+  "en": "Parallel: pick two lines (the x/y axes can be picked too)"
+ },
+ {
+  "k": "Referans ölçü ekle",
+  "en": "Add reference dimension"
+ },
+ {
+  "k": "Referans ölçü taslağı sürmez; değeri taslaktan ölçülür",
+  "en": "A reference dimension does not drive the sketch; its value is measured from the sketch"
+ },
+ {
+  "k": "Sabitle",
+  "en": "Fix"
+ },
+ {
+  "k": "Sabitle: yerinde sabitlenecek noktayı seçin (uç, merkez ya da nokta)",
+  "en": "Fix: pick the point to fix in place (end, centre or point)"
+ },
+ {
+  "k": "Sabitlenmiş nokta taşınamaz; önce \"Sabit\" kısıtını silin",
+  "en": "A fixed point cannot be moved; delete its \"Fixed\" constraint first"
+ },
+ {
+  "k": "Seçili kısıtları sil",
+  "en": "Delete selected constraints"
+ },
+ {
+  "k": "Seçili varlığa bağlı kısıt yok.",
+  "en": "No constraints on the selected entity."
+ },
+ {
+  "k": "Simetrik: iki nokta ve simetri ekseni olacak çizgiyi seçin",
+  "en": "Symmetric: pick two points and the line to be the axis of symmetry"
+ },
+ {
+  "k": "Tam tanımlı",
+  "en": "Fully defined"
+ },
+ {
+  "k": "Taslak büyük: tanımlılık analizi yapılmadı",
+  "en": "Large sketch: definition analysis skipped"
+ },
+ {
+  "k": "Teğet: bir yay/daire ile bir çizgi ya da iki yay/daire seçin",
+  "en": "Tangent: pick an arc/circle and a line, or two arcs/circles"
+ },
+ {
+  "k": "Tıkla: seç · sürükle: taşı (kısıtlar korunur) · kısıt simgesi / ölçü yazısı: tıkla seç, Delete sil · ölçü yazısını sürükle: yerini değiştir · çift tık: ölçü değerini değiştir",
+  "en": "Click: select · drag: move (constraints are kept) · constraint symbol / dimension label: click to select, Delete to delete · drag a dimension label: move it · double-click: change the dimension value"
+ },
+ {
+  "k": "Yatay kısıt (H)",
+  "en": "Horizontal constraint (H)"
+ },
+ {
+  "k": "Yatay: bir çizgi ya da iki nokta seçin",
+  "en": "Horizontal: pick a line or two points"
+ },
+ {
+  "k": "Çakışık: iki nokta seçin (uç, merkez, nokta ya da orijin)",
+  "en": "Coincident: pick two points (end, centre, point or origin)"
+ },
+ {
+  "k": "Çizerken yatay/dikey çizgi, dikdörtgen, merkeze bağlanan uç ve köşe yuvarlama kısıtlarını kendiliğinden ekle",
+  "en": "Add constraints automatically while drawing: horizontal/vertical lines, rectangles, ends snapped to a centre, and fillets"
+ },
+ {
+  "k": "Ölçü (D)",
+  "en": "Dimension (D)"
+ },
+ {
+  "k": "Ölçü değeri (ifade yazılabilir: 0.5/2, 2*pi*0.1)",
+  "en": "Dimension value (expressions allowed: 0.5/2, 2*pi*0.1)"
+ },
+ {
+  "k": "Ölçü: ikinci nokta / çizgiyi seçin ya da yazıyı yerleştirmek için boş bir yere tıklayın",
+  "en": "Dimension: pick the second point / line, or click an empty spot to place the label"
+ },
+ {
+  "k": "Ölçü: yazıyı boş bir yere yerleştirin (fare iki noktanın yanındaysa dikey, üstündeyse yatay, çaprazdaysa hizalı ölçü)",
+  "en": "Dimension: place the label on an empty spot (beside the two points: vertical, above them: horizontal, diagonal: aligned dimension)"
+ },
+ {
+  "k": "Ölçü: çizgi (uzunluk), daire (çap), yay (yarıçap), iki nokta (uzaklık), nokta ile çizgi (uzaklık) ya da iki çizgi (açı) seçin",
+  "en": "Dimension: pick a line (length), circle (diameter), arc (radius), two points (distance), a point and a line (distance) or two lines (angle)"
+ },
+ {
+  "k": "Ölçüyü yerleştirmek için boş bir yere tıklayın",
+  "en": "Click an empty spot to place the dimension"
+ },
+ {
+  "k": "Kısıt",
+  "en": "Constraints"
+ },
+ {
+  "k": "Tanımlılık",
+  "en": "Definition"
+ },
+ {
+  "k": "Taslağı süren ölçüler; değiştirince taslak yeniden çözülür ve onu kullanan katılar güncellenir. Kısıt eklemek için taslağı düzenleyin.",
+  "en": "Dimensions that drive the sketch; changing one solves the sketch again and updates the solids that use it. Edit the sketch to add constraints."
+ },
+ {
+  "k": "Ölçüler",
+  "en": "Dimensions"
+ },
+ {
+  "k": "referans",
+  "en": "reference"
+ },
+ {
+  "k": "Kısıtlar bu değişikliğe izin vermiyor. İlgili kısıtlar: {0}",
+  "en": "The constraints do not allow this change. Constraints involved: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bu değerle taslak çözülemiyor: {0}",
+  "en": "The sketch cannot be solved with this value: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} serbestlik derecesi kaldı",
+  "en": "{0} degrees of freedom left",
+  "pattern": true
+ }
+]

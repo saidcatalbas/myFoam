@@ -65,6 +65,8 @@ jobs:
         run: /usr/bin/python3 tests/test_api_smoke.py
       - name: CAD kernel
         run: node tests/cad/test_kernel.mjs
+      - name: CAD sketch constraints (solver, degrees of freedom, dimension layout)
+        run: node tests/cad/test_constraints.mjs
       - name: CAD partition (regions, seed points, single-copy interfaces)
         run: node tests/cad/test_partition.mjs
       - name: CAD multi-region export (convert, mesh, split, check)

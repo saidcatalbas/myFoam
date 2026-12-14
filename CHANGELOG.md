@@ -2,6 +2,26 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
+## Unreleased
+
+- **Sketch dimensions and constraints**: the sketch editor has a *Dimension* tool and geometric constraints —
+  horizontal, vertical, coincident, point on curve, parallel, perpendicular, tangent, equal, concentric, midpoint,
+  symmetric and fixed. A dimension takes its kind from what you pick: a line gives its length, a circle its diameter,
+  an arc its radius, two points a distance (vertical, horizontal or aligned depending on where you place the label),
+  a point and a line or circle a distance, two lines an angle. Type the value right after placing the label, drag the
+  label to move it, double-click it to change it. Constraints apply to the selection or to the entities you click
+  next; the x/y axes and the origin can be picked too. Drawing adds the obvious constraints by itself (horizontal and
+  vertical lines, rectangle sides, ends snapped to a centre, the tangents of a fillet; *Auto constraints* turns this
+  off), and fillets and chamfers keep the corner as a construction point so the dimensions on it survive.
+- Dragging and numeric edits in a constrained sketch go through the solver: the sketch moves as little as possible,
+  a fixed point stays put, typing a length or radius that a dimension drives changes the dimension, and a change the
+  constraints do not allow is refused with the constraints involved. The status line shows the degrees of freedom
+  left; fully defined entities turn green, conflicting or redundant constraints red. A dimension that would
+  over-constrain the sketch can be added as a reference dimension (shown, not driving); a geometric constraint that
+  conflicts or adds nothing is not added. The side panel lists the constraints of the selected entity.
+- The sketch properties in the CAD panel show whether the sketch is fully defined and list its dimensions: changing
+  one solves the sketch again and updates every solid built from it. Sketches without constraints work as before.
+
 ## 1.10.0 — 2026-12-10
 
 - **Multi-region models in CAD** (*Split into regions…*): bodies that overlap or touch are kept as separate regions

@@ -2942,13 +2942,6 @@
 ]
 },
 {
-"src": "Dikey",
-"kind": "exact",
-"files": [
-"server/catalog.py"
-]
-},
-{
 "src": "Dinamik k denklemli model.",
 "kind": "exact",
 "files": [
@@ -3973,13 +3966,6 @@
 },
 {
 "src": "Ofset",
-"kind": "exact",
-"files": [
-"server/catalog.py"
-]
-},
-{
-"src": "Orta nokta",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -24052,6 +24038,150 @@
 ]
 },
 {
+"src": "Açı",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Dik",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Dikey",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"server/catalog.py"
+]
+},
+{
+"src": "Dikey uzaklık",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js"
+]
+},
+{
+"src": "Eğri üzerinde",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Eşit",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js"
+]
+},
+{
+"src": "Eşmerkezli",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Orta nokta",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js",
+"server/catalog.py"
+]
+},
+{
+"src": "Sabit",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js"
+]
+},
+{
+"src": "Simetrik",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Teğet",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Uzaklık",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js"
+]
+},
+{
+"src": "Uzunluk",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Yarıçap",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js",
+"web/js/panels/cad.js",
+"web/js/panels/mesh.js",
+"web/js/panels/zones.js"
+]
+},
+{
+"src": "Yatay",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js"
+]
+},
+{
+"src": "Yatay uzaklık",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js"
+]
+},
+{
+"src": "Çakışık",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Çap",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js",
+"server/mphys.py"
+]
+},
+{
 "src": "\"{0}\" taslağında kapalı bölge yok",
 "kind": "pattern",
 "files": [
@@ -24887,14 +25017,6 @@
 ]
 },
 {
-"src": "Açı",
-"kind": "exact",
-"files": [
-"web/js/cad/sketcher.js",
-"web/js/panels/cad.js"
-]
-},
-{
 "src": "Açık uç var: profil kapanmıyor (kırmızı halkalar). Uçları birleştirin ya da açık çizgileri yardımcı yapın.",
 "kind": "exact",
 "files": [
@@ -24903,6 +25025,21 @@
 },
 {
 "src": "Açıkken asıllar yerinde kalır, kopyalar eklenir",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Aşırı kısıtlı",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Aşırı kısıtlı: kırmızı kısıtları silin ya da ölçüyü referans ölçüye çevirin",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -24952,6 +25089,63 @@
 },
 {
 "src": "Boyut (dosya biriminde)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Bu büyüklüğü bir ölçü sürüyor: değer ölçüye yazılır ve taslak yeniden çözülür",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Bu değerle taslak çözülemiyor: {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/sketcher.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bu ikisi arasında ölçü yok: nokta–nokta, nokta–çizgi, nokta–daire ya da çizgi–çizgi seçin",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Bu kısıt taslaktaki başka kısıtlarla çelişiyor; eklenmedi",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Bu kısıt yeni bir şey söylemiyor (taslak zaten böyle); eklenmedi",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Bu seçimden ölçü oluşturulamaz (ör. çakışık iki nokta arasında uzaklık)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Bu seçime bu kısıt uygulanamaz",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Bu ölçü taslağı aşırı kısıtlar: değeri zaten belli ya da başka kısıtlarla çelişiyor. Referans ölçü (yalnız gösterilen, taslağı sürmeyen) olarak eklensin mi?",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -25014,6 +25208,13 @@
 ]
 },
 {
+"src": "Dik: iki çizgi seçin (x/y eksenleri de seçilebilir)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Dikdörtgen: bir köşe",
 "kind": "exact",
 "files": [
@@ -25057,6 +25258,20 @@
 },
 {
 "src": "Dikdörtgenin genişliği ya da yüksekliği sıfır",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Dikey kısıt (V)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Dikey: bir çizgi ya da iki nokta seçin",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -25150,6 +25365,13 @@
 ]
 },
 {
+"src": "Enter: uygula · Esc: ölçülen değer kalsın",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Eğri (spline)",
 "kind": "exact",
 "files": [
@@ -25186,6 +25408,13 @@
 ]
 },
 {
+"src": "Eğri üzerinde: bir nokta ve bir çizgi, yay, daire ya da eksen seçin",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Eğri: ilk nokta",
 "kind": "exact",
 "files": [
@@ -25200,6 +25429,27 @@
 ]
 },
 {
+"src": "Eşit uzunluk / yarıçap (E)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Eşit: iki çizgi (uzunluk) ya da iki yay/daire (yarıçap) seçin",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Eşmerkezli: iki yay/daire seçin",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Geometri tam saklanır; çokgenleştirme yalnızca katı oluşturulurken uygulanır.",
 "kind": "exact",
 "files": [
@@ -25207,7 +25457,22 @@
 ]
 },
 {
+"src": "Geometrik kısıt simgelerini göster (ölçüler her zaman görünür)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Geri al (Ctrl+Z)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Geçersiz değer: uzunluk, yarıçap ve çap sıfırdan büyük, açı 0° ile 180° arasında olmalı",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js",
@@ -25372,6 +25637,48 @@
 ]
 },
 {
+"src": "Kısıt yok. Araç çubuğundaki kısıt ve ölçü araçlarıyla ekleyin.",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Kısıt yok: geometri doğrudan düzenlenir",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Kısıtlar",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Kısıtlar bu değişikliğe izin vermiyor. İlgili kısıtlar: {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Kısıtları göster",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Kısıtı sil",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Merkez (x y)",
 "kind": "exact",
 "files": [
@@ -25435,6 +25742,20 @@
 ]
 },
 {
+"src": "Orta nokta: bir nokta ve bir çizgi seçin",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Otomatik kısıt",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Pah",
 "kind": "exact",
 "files": [
@@ -25443,6 +25764,13 @@
 },
 {
 "src": "Pah: iki çizgi/yayın buluştuğu köşeye tıklayın (mesafe sağda)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Paralel: iki çizgi seçin (x/y eksenleri de seçilebilir)",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -25470,7 +25798,42 @@
 ]
 },
 {
+"src": "Referans ölçü ekle",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Referans ölçü taslağı sürmez; değeri taslaktan ölçülür",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Saat yönü tersine pozitif",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Sabitle",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Sabitle: yerinde sabitlenecek noktayı seçin (uç, merkez ya da nokta)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Sabitlenmiş nokta taşınamaz; önce \"Sabit\" kısıtını silin",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -25486,6 +25849,13 @@
 },
 {
 "src": "Seç ve sürükle (Esc)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Seçili kısıtları sil",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -25514,6 +25884,13 @@
 },
 {
 "src": "Seçili varlıkları yardımcı yap / normal yap (X)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Seçili varlığa bağlı kısıt yok.",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -25565,6 +25942,13 @@
 ]
 },
 {
+"src": "Simetrik: iki nokta ve simetri ekseni olacak çizgiyi seçin",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Süpürme açısı",
 "kind": "exact",
 "files": [
@@ -25576,6 +25960,14 @@
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Tam tanımlı",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js",
+"web/js/panels/cad.js"
 ]
 },
 {
@@ -25591,6 +25983,14 @@
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Taslak büyük: tanımlılık analizi yapılmadı",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js",
+"web/js/panels/cad.js"
 ]
 },
 {
@@ -25643,6 +26043,13 @@
 ]
 },
 {
+"src": "Teğet: bir yay/daire ile bir çizgi ya da iki yay/daire seçin",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Tolerans",
 "kind": "exact",
 "files": [
@@ -25674,7 +26081,7 @@
 ]
 },
 {
-"src": "Uzunluk",
+"src": "Tıkla: seç · sürükle: taşı (kısıtlar korunur) · kısıt simgesi / ölçü yazısı: tıkla seç, Delete sil · ölçü yazısını sürükle: yerini değiştir · çift tık: ölçü değerini değiştir",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -25739,13 +26146,17 @@
 ]
 },
 {
-"src": "Yarıçap",
+"src": "Yatay kısıt (H)",
 "kind": "exact",
 "files": [
-"web/js/cad/sketcher.js",
-"web/js/panels/cad.js",
-"web/js/panels/mesh.js",
-"web/js/panels/zones.js"
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Yatay: bir çizgi ya da iki nokta seçin",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
 ]
 },
 {
@@ -25913,11 +26324,25 @@
 ]
 },
 {
-"src": "Çap",
-"kind": "exact",
+"src": "{0} serbestlik derecesi kaldı",
+"kind": "pattern",
 "files": [
 "web/js/cad/sketcher.js",
-"server/mphys.py"
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Çakışık: iki nokta seçin (uç, merkez, nokta ya da orijin)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Çizerken yatay/dikey çizgi, dikdörtgen, merkeze bağlanan uç ve köşe yuvarlama kısıtlarını kendiliğinden ekle",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
 ]
 },
 {
@@ -25957,6 +26382,48 @@
 },
 {
 "src": "Çokgen: merkez",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Ölçü (D)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Ölçü değeri (ifade yazılabilir: 0.5/2, 2*pi*0.1)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Ölçü: ikinci nokta / çizgiyi seçin ya da yazıyı yerleştirmek için boş bir yere tıklayın",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Ölçü: yazıyı boş bir yere yerleştirin (fare iki noktanın yanındaysa dikey, üstündeyse yatay, çaprazdaysa hizalı ölçü)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Ölçü: çizgi (uzunluk), daire (çap), yay (yarıçap), iki nokta (uzaklık), nokta ile çizgi (uzaklık) ya da iki çizgi (açı) seçin",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Ölçüyü yerleştirmek için boş bir yere tıklayın",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -26843,6 +27310,8 @@
 "kind": "exact",
 "files": [
 "web/js/main.js",
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js",
 "web/js/panels/case.js",
 "web/js/panels/diagnostics.js",
 "web/js/panels/mesh.js",
@@ -29010,6 +29479,13 @@
 ]
 },
 {
+"src": "Kısıt",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Loft",
 "kind": "exact",
 "files": [
@@ -29557,6 +30033,13 @@
 ]
 },
 {
+"src": "Tanımlılık",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Taslak bölgesini taslağın x / y ekseni ya da bir yardımcı çizgi etrafında döndürür",
 "kind": "exact",
 "files": [
@@ -29642,6 +30125,13 @@
 },
 {
 "src": "Taslağı düzenle…",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Taslağı süren ölçüler; değiştirince taslak yeniden çözülür ve onu kullanan katılar güncellenir. Kısıt eklemek için taslağı düzenleyin.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30563,6 +31053,13 @@
 },
 {
 "src": "Ölçek (x y z)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Ölçüler",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"

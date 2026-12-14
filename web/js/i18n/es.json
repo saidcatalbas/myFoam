@@ -3338,6 +3338,71 @@
   "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.": "Si el sólido y el fluido van a resolverse juntos (p. ej., una pared de tubería y el fluido de su interior), use \"Dividir en regiones…\" en lugar de \"− Resta\": los cuerpos no se eliminan, se dividen en regiones que no se intersecan; el volumen de intersección se queda en el cuerpo que está más abajo en la lista.\nSi ya ha hecho la resta, seleccione el nodo de la operación: \"Dividir en regiones…\" en la sección Propiedades recupera el cuerpo restado como región separada. Después, \"Exportar como multirregión\" escribe en el caso la superficie, la lista de regiones y los puntos de región.",
   "Çok bölgeli model (katı + akışkan)": "Modelo multirregión (sólido + fluido)",
   "Model değişti ve sonuç henüz güncellenmedi: hesaplama bitince yeniden deneyin.": "El modelo ha cambiado y el resultado aún no está actualizado: inténtelo de nuevo cuando termine el cálculo.",
+  "Dik": "Perpendicular",
+  "Dikey uzaklık": "Distancia vertical",
+  "Eğri üzerinde": "Sobre curva",
+  "Eşit": "Igual",
+  "Eşmerkezli": "Concéntrico",
+  "Sabit": "Fijo",
+  "Simetrik": "Simétrico",
+  "Teğet": "Tangente",
+  "Uzaklık": "Distancia",
+  "Yatay": "Horizontal",
+  "Yatay uzaklık": "Distancia horizontal",
+  "Çakışık": "Coincidente",
+  "Aşırı kısıtlı": "Sobrerrestringido",
+  "Aşırı kısıtlı: kırmızı kısıtları silin ya da ölçüyü referans ölçüye çevirin": "Sobrerrestringido: elimine las restricciones en rojo o convierta la cota en cota de referencia",
+  "Bu büyüklüğü bir ölçü sürüyor: değer ölçüye yazılır ve taslak yeniden çözülür": "Una cota controla esta magnitud: el valor se escribe en la cota y el croquis se resuelve de nuevo",
+  "Bu ikisi arasında ölçü yok: nokta–nokta, nokta–çizgi, nokta–daire ya da çizgi–çizgi seçin": "No hay cota entre estos dos: elija punto–punto, punto–línea, punto–círculo o línea–línea",
+  "Bu kısıt taslaktaki başka kısıtlarla çelişiyor; eklenmedi": "Esta restricción contradice otras restricciones del croquis; no se ha añadido",
+  "Bu kısıt yeni bir şey söylemiyor (taslak zaten böyle); eklenmedi": "Esta restricción no aporta nada nuevo (el croquis ya está así); no se ha añadido",
+  "Bu seçimden ölçü oluşturulamaz (ör. çakışık iki nokta arasında uzaklık)": "No se puede crear una cota con esta selección (p. ej., distancia entre dos puntos coincidentes)",
+  "Bu seçime bu kısıt uygulanamaz": "Esta restricción no se puede aplicar a esta selección",
+  "Bu ölçü taslağı aşırı kısıtlar: değeri zaten belli ya da başka kısıtlarla çelişiyor. Referans ölçü (yalnız gösterilen, taslağı sürmeyen) olarak eklensin mi?": "Esta cota sobrerrestringiría el croquis: su valor ya está determinado o contradice otras restricciones. ¿Añadirla como cota de referencia (solo se muestra, no controla el croquis)?",
+  "Dik: iki çizgi seçin (x/y eksenleri de seçilebilir)": "Perpendicular: elija dos líneas (también se pueden elegir los ejes x/y)",
+  "Dikey kısıt (V)": "Restricción vertical (V)",
+  "Dikey: bir çizgi ya da iki nokta seçin": "Vertical: elija una línea o dos puntos",
+  "Enter: uygula · Esc: ölçülen değer kalsın": "Enter: aplicar · Esc: conservar el valor medido",
+  "Eğri üzerinde: bir nokta ve bir çizgi, yay, daire ya da eksen seçin": "Sobre curva: elija un punto y una línea, un arco, un círculo o un eje",
+  "Eşit uzunluk / yarıçap (E)": "Igual longitud / radio (E)",
+  "Eşit: iki çizgi (uzunluk) ya da iki yay/daire (yarıçap) seçin": "Igual: elija dos líneas (longitud) o dos arcos/círculos (radio)",
+  "Eşmerkezli: iki yay/daire seçin": "Concéntrico: elija dos arcos/círculos",
+  "Geometrik kısıt simgelerini göster (ölçüler her zaman görünür)": "Mostrar los símbolos de las restricciones geométricas (las cotas siempre se ven)",
+  "Geçersiz değer: uzunluk, yarıçap ve çap sıfırdan büyük, açı 0° ile 180° arasında olmalı": "Valor no válido: longitud, radio y diámetro deben ser mayores que cero, y un ángulo debe estar entre 0° y 180°",
+  "Kısıt yok. Araç çubuğundaki kısıt ve ölçü araçlarıyla ekleyin.": "Sin restricciones. Añádalas con las herramientas de restricción y de cota de la barra de herramientas.",
+  "Kısıt yok: geometri doğrudan düzenlenir": "Sin restricciones: la geometría se edita directamente",
+  "Kısıtlar": "Restricciones",
+  "Kısıtları göster": "Mostrar restricciones",
+  "Kısıtı sil": "Eliminar restricción",
+  "Orta nokta: bir nokta ve bir çizgi seçin": "Punto medio: elija un punto y una línea",
+  "Otomatik kısıt": "Restricciones automáticas",
+  "Paralel: iki çizgi seçin (x/y eksenleri de seçilebilir)": "Paralelo: elija dos líneas (también se pueden elegir los ejes x/y)",
+  "Referans ölçü ekle": "Añadir cota de referencia",
+  "Referans ölçü taslağı sürmez; değeri taslaktan ölçülür": "Una cota de referencia no controla el croquis; su valor se mide del croquis",
+  "Sabitle": "Fijar",
+  "Sabitle: yerinde sabitlenecek noktayı seçin (uç, merkez ya da nokta)": "Fijar: elija el punto que se fijará en su sitio (extremo, centro o punto)",
+  "Sabitlenmiş nokta taşınamaz; önce \"Sabit\" kısıtını silin": "Un punto fijo no se puede mover; elimine primero su restricción «Fijo»",
+  "Seçili kısıtları sil": "Eliminar restricciones seleccionadas",
+  "Seçili varlığa bağlı kısıt yok.": "La entidad seleccionada no tiene restricciones.",
+  "Simetrik: iki nokta ve simetri ekseni olacak çizgiyi seçin": "Simétrico: elija dos puntos y la línea que será el eje de simetría",
+  "Tam tanımlı": "Totalmente definido",
+  "Taslak büyük: tanımlılık analizi yapılmadı": "Croquis grande: no se ha hecho el análisis de definición",
+  "Teğet: bir yay/daire ile bir çizgi ya da iki yay/daire seçin": "Tangente: elija un arco/círculo y una línea, o dos arcos/círculos",
+  "Tıkla: seç · sürükle: taşı (kısıtlar korunur) · kısıt simgesi / ölçü yazısı: tıkla seç, Delete sil · ölçü yazısını sürükle: yerini değiştir · çift tık: ölçü değerini değiştir": "Clic: seleccionar · arrastrar: mover (se conservan las restricciones) · símbolo de restricción / texto de cota: clic para seleccionar, Supr para eliminar · arrastrar el texto de cota: moverlo · doble clic: cambiar el valor de la cota",
+  "Yatay kısıt (H)": "Restricción horizontal (H)",
+  "Yatay: bir çizgi ya da iki nokta seçin": "Horizontal: elija una línea o dos puntos",
+  "Çakışık: iki nokta seçin (uç, merkez, nokta ya da orijin)": "Coincidente: elija dos puntos (extremo, centro, punto u origen)",
+  "Çizerken yatay/dikey çizgi, dikdörtgen, merkeze bağlanan uç ve köşe yuvarlama kısıtlarını kendiliğinden ekle": "Añadir restricciones automáticamente al dibujar: líneas horizontales/verticales, rectángulos, extremos enganchados a un centro y redondeos",
+  "Ölçü (D)": "Cota (D)",
+  "Ölçü değeri (ifade yazılabilir: 0.5/2, 2*pi*0.1)": "Valor de la cota (se admiten expresiones: 0.5/2, 2*pi*0.1)",
+  "Ölçü: ikinci nokta / çizgiyi seçin ya da yazıyı yerleştirmek için boş bir yere tıklayın": "Cota: elija el segundo punto / la segunda línea o haga clic en un lugar vacío para colocar el texto",
+  "Ölçü: yazıyı boş bir yere yerleştirin (fare iki noktanın yanındaysa dikey, üstündeyse yatay, çaprazdaysa hizalı ölçü)": "Cota: coloque el texto en un lugar vacío (al lado de los dos puntos: vertical, encima: horizontal, en diagonal: cota alineada)",
+  "Ölçü: çizgi (uzunluk), daire (çap), yay (yarıçap), iki nokta (uzaklık), nokta ile çizgi (uzaklık) ya da iki çizgi (açı) seçin": "Cota: elija una línea (longitud), un círculo (diámetro), un arco (radio), dos puntos (distancia), un punto y una línea (distancia) o dos líneas (ángulo)",
+  "Ölçüyü yerleştirmek için boş bir yere tıklayın": "Haga clic en un lugar vacío para colocar la cota",
+  "Kısıt": "Restricciones",
+  "Tanımlılık": "Definición",
+  "Taslağı süren ölçüler; değiştirince taslak yeniden çözülür ve onu kullanan katılar güncellenir. Kısıt eklemek için taslağı düzenleyin.": "Cotas que controlan el croquis; al cambiar una, el croquis se resuelve de nuevo y se actualizan los sólidos que lo usan. Para añadir restricciones, edite el croquis.",
+  "Ölçüler": "Cotas",
   "'i katmanlandı": "%",
   "'ini dolduruyor: locationInMesh gövdenin İÇİNDE kalmış, arka plan yamaları (giriş/çıkış/yanlar) silinmiş. locationInMesh gövdenin DIŞINDA, kutunun içinde olmalı.": "% de la caja de fondo: locationInMesh quedó DENTRO del cuerpo, se eliminaron los patches de fondo (entrada/salida/laterales). locationInMesh debe estar FUERA del cuerpo, dentro de la caja.",
   "). Çözücü bu hücrelerde sorun çıkarabilir.": "). El solver puede tener problemas en estas celdas.",
@@ -5556,7 +5621,8 @@
   "toplam": "total",
   "viskoz": "viscosa",
   "Ad": "Nombre",
-  "Yüz alanı": "Área"
+  "Yüz alanı": "Área",
+  "referans": "referencia"
  },
  "patterns": [
   [
@@ -6540,6 +6606,10 @@
    "→ con una celda de superficie de {0} m, unas {1} celdas a lo largo del espesor."
   ],
   [
+   "Kısıtlar bu değişikliğe izin vermiyor. İlgili kısıtlar: {0}",
+   "Las restricciones no permiten este cambio. Restricciones implicadas: {0}"
+  ],
+  [
    "Her işlemciye en az ~20-50 bin hücre düşmesi verimlidir{0}.",
    "Al menos ~20-50 mil celdas por procesador es eficiente{0}."
   ],
@@ -7428,6 +7498,10 @@
    "Solver multirregión desconocido: {0}"
   ],
   [
+   "Bu değerle taslak çözülemiyor: {0}",
+   "El croquis no se puede resolver con este valor: {0}"
+  ],
+  [
    "r={0} > {1}: {2} yönünde {3} hücre önerilir",
    "r={0} > {1}: se recomiendan {3} celdas en la dirección {2}"
   ],
@@ -7858,6 +7932,10 @@
   [
    "{0} -postProcess ({1} fonksiyon)",
    "{0} -postProcess ({1} funciones)"
+  ],
+  [
+   "{0} serbestlik derecesi kaldı",
+   "Quedan {0} grados de libertad"
   ],
   [
    "{0}: '{1}' için sınır koşulu yok",

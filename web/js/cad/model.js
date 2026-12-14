@@ -486,8 +486,15 @@ export class Evaluator {
     void hidden; void color; void name; void regions; void split; void parts;
     const ch = (n.children || []).map((c) => this.key(model, c, new Set(seen)));
     const imp = n.kind === 'import' ? (this.imports.get(n.params.path) || {}).version : '';
-    // taslak tabanlı özellik: başvurulan taslakların içeriği anahtara girer (taslak düzenlenince yeniden hesaplanır)
-    const sk = sketchRefs(n).map((sid) => { const s = byId(model, sid); return s && s.kind === 'sketch' ? JSON.stringify(s.params) : 'missing'; });
+    // taslak tabanlı özellik: başvurulan taslakların geometrisi anahtara girer (taslak düzenlenince yeniden hesaplanır);
+    // kısıtlar/ölçüler girmez — ölçü değişince çözücü varlıkları zaten günceller, ölçü yazısını taşımak katıyı bozmaz
+    const sk = sketchRefs(n).map((sid) => {
+      const s = byId(model, sid);
+      if (!s || s.kind !== 'sketch') return 'missing';
+      const { constraints, kseq, ...geo } = s.params || {};
+      void constraints; void kseq;
+      return JSON.stringify(geo);
+    });
     return hash(JSON.stringify(rest) + '|' + ch.join(',') + '|' + imp + (sk.length ? '|' + sk.join('|') : ''));
   }
 

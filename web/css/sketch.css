@@ -8,12 +8,12 @@
 .sk-head .ico { color: var(--accent); }
 .sk-head-sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
 .sk-tog { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--text-dim); cursor: pointer; user-select: none; }
-.sk-body { display: grid; grid-template-columns: 46px minmax(0, 1fr) 340px; min-height: 0; }
-.sk-tools { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-right: 1px solid var(--border); background: var(--bg-elev); overflow-y: auto; }
+.sk-body { display: grid; grid-template-columns: 84px minmax(0, 1fr) 340px; min-height: 0; }
+.sk-tools { display: grid; grid-template-columns: repeat(2, 36px); justify-content: center; align-content: start; gap: 2px; padding: 6px 4px; border-right: 1px solid var(--border); background: var(--bg-elev); overflow-y: auto; }
 .sk-tool { width: 36px; height: 34px; flex: none; display: grid; place-items: center; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text-dim); cursor: pointer; padding: 0; }
 .sk-tool:hover { background: var(--panel-3); color: var(--text); }
 .sk-tool.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.sk-tool-sep { width: 26px; height: 1px; flex: none; background: var(--border); margin: 4px 0; }
+.sk-tool-sep { grid-column: 1 / -1; height: 1px; background: var(--border); margin: 4px 2px; }
 .sk-canvas-wrap { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .sk-canvas { display: block; touch-action: none; cursor: crosshair; }
 .sk-side { overflow-y: auto; border-left: 1px solid var(--border); padding: 8px 10px 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -38,6 +38,18 @@
 .sk-xy { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .sk-xy .mono { display: inline-block; min-width: 72px; }
 .sk-coord-in { width: 300px; height: 26px; font-family: var(--mono); font-size: var(--fs-sm); }
+/* kısıtlar ve ölçüler */
+.sk-dof { white-space: nowrap; color: var(--text-dim); }
+.sk-dof.full, .sk-dofline.full { color: var(--ok); }
+.sk-dof.over, .sk-dofline.over { color: var(--danger); }
+.sk-dofline { font-size: var(--fs-sm); }
+.sk-vbox { position: absolute; z-index: 2; width: 104px; height: 26px; font-family: var(--mono); font-size: var(--fs-sm); box-shadow: var(--shadow); }
+.sk-clist { max-height: 280px; }
+.sk-clist .sk-li { gap: 6px; padding: 2px 4px 2px 8px; }
+.sk-li.bad { color: var(--danger); }
+.sk-csym { display: inline-block; min-width: 16px; text-align: center; font-family: var(--mono); color: var(--text-dim); }
+.sk-cval { display: inline-flex; align-items: center; gap: 3px; }
+.sk-cval .sk-num { width: 86px; height: 22px; }
 
 /* --- CAD paneli: taslaklar ve taslak tabanlı özellikler --- */
 .cad-group { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .6px; color: var(--text-faint); padding: 6px 6px 2px; }
@@ -48,4 +60,11 @@
 .cad-sklist { display: flex; flex-direction: column; gap: 3px; }
 .cad-sklist .hstack { padding: 2px 4px; border-radius: var(--radius-sm); }
 .cad-sklist .hstack:hover { background: var(--panel-2); }
+.cad-dof.full { color: var(--ok); }
+.cad-dof.over { color: var(--danger); }
+.cad-dims { display: flex; flex-direction: column; gap: 3px; }
+.cad-dimrow { display: flex; align-items: center; gap: 6px; }
+.cad-dimrow .inp.num { width: 86px; }
+.cad-dimsym { width: 14px; text-align: center; color: var(--text-dim); font-family: var(--mono); }
+.cad-dimunit { min-width: 14px; }
 .cad-skthumb { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); display: block; }

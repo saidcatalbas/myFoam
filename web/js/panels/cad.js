@@ -14,6 +14,8 @@ import {
 } from '../cad/model.js';
 import { analyze, planeLabel, sketchCurves, newSketchParams, sketchBBox, tessEnt, isClosedEnt } from '../cad/sketch.js';
 import { openSketcher } from '../cad/sketcher.js';
+import * as KC from '../cad/constraints.js';
+import { t as tx } from '../i18n.js';
 
 const PALETTE = [[0.86, 0.60, 0.28], [0.42, 0.72, 0.62], [0.78, 0.48, 0.70], [0.55, 0.65, 0.92], [0.92, 0.78, 0.38], [0.62, 0.80, 0.40], [0.90, 0.50, 0.45]];
 const SEL = [0.25, 0.62, 1.0];
@@ -1281,6 +1283,7 @@ export default async function render(root, ctx) {
       h('span', 'Varlık'), h('span', String(ents.length - nCons)),
       h('span', 'Yardımcı varlık'), h('span', String(nCons)),
       h('span', 'Kapalı bölge'), h('span', String(an ? an.regions.length : 0))));
+    if (KC.hasConstraints(P)) sketchDims(P, f, set);
     if (an && an.openEnds.length) f.appendChild(h('div.warn-box', 'Açık uç var: profil kapanmıyor. Çekme ve döndürme yalnızca kapalı bölgeleri kullanır.'));
     if (an && an.crossings.length) f.appendChild(h('div.error-box', 'Taslak kenarları kesişiyor: profil kendini kesiyor.'));
     if (ents.length) f.appendChild(h('div.cad-profile', sketchSvg(P)));
@@ -1297,6 +1300,36 @@ export default async function render(root, ctx) {
     f.appendChild(h('div.btn-row',
       btn('Çek', () => addFeature('sk_extrude'), { small: true, icon: 'extrude' }),
       btn('Döndürerek', () => addFeature('sk_revolve'), { small: true, icon: 'revolve' })));
+  }
+
+  /** Taslak kısıtlarının özeti: tanımlılık ve süren ölçüler (değişince taslak yeniden çözülür, katılar güncellenir) */
+  function sketchDims(P, f, set) {
+    let d = null;
+    try { d = KC.analyzeDof(P); } catch { d = null; }
+    const st = !d || d.status === 'skipped' ? 'Taslak büyük: tanımlılık analizi yapılmadı'
+      : d.status === 'full' ? 'Tam tanımlı' : d.status === 'over' ? 'Aşırı kısıtlı' : `${d.dof} serbestlik derecesi kaldı`;
+    const cls = d && d.status === 'full' ? 'span.cad-dof.full' : d && d.status === 'over' ? 'span.cad-dof.over' : 'span.cad-dof';
+    f.appendChild(h('div.kv', h('span', 'Kısıt'), h('span', String(P.constraints.length)), h('span', 'Tanımlılık'), h(cls, st)));
+    const dims = P.constraints.filter((c) => KC.CTYPES[c.type]?.dim && c.driving !== false);
+    if (!dims.length) return;
+    const setDim = (c, v) => {
+      if (!KC.validValue(c, v)) { toast('Geçersiz değer: uzunluk, yarıçap ve çap sıfırdan büyük, açı 0° ile 180° arasında olmalı', 'warn', 4500); drawProps(); return; }
+      const r = KC.setValue(P, c.id, v);
+      if (!r.ok) {
+        const names = P.constraints.filter((q) => (r.conflicts || []).includes(q.id)).map((q) => KC.constraintLabel(q, tx)).join(', ');
+        toast(`Bu değerle taslak çözülemiyor: ${names || KC.constraintLabel(c, tx)}`, 'warn', 5000);
+        drawProps();
+        return;
+      }
+      set((x) => { x.params = r.params; });
+    };
+    const box = h('div.cad-dims');
+    for (const c of dims) {
+      box.appendChild(h('div.cad-dimrow', h('span.cad-dimsym', KC.CTYPES[c.type].sym), h('span.grow', KC.CTYPES[c.type].label),
+        h('span.mono.faint', KC.constraintRefsEnts(c).join(', ')), num(c.value, (v) => setDim(c, v)),
+        h('span.faint.cad-dimunit', c.type === 'angle' ? '°' : unitOf())));
+    }
+    f.appendChild(row('Ölçüler', box, 'Taslağı süren ölçüler; değiştirince taslak yeniden çözülür ve onu kullanan katılar güncellenir. Kısıt eklemek için taslağı düzenleyin.'));
   }
 
   function featureProps(n, f, set, numRow) {

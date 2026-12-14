@@ -3338,6 +3338,71 @@
   "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.": "如果固体和流体要一起求解（例如管壁及其内部的流体），请使用“拆分为区域…”而不是“− 差集”：实体不会被删除，而是被拆分为互不相交的区域；相交体积留在列表中位于下方的实体中。\n如果已经做了差集操作，请选择该操作节点：“属性”部分中的“拆分为区域…”会将被减去的实体作为单独的区域恢复。随后“导出为多区域”将表面、区域列表和区域点写入算例。",
   "Çok bölgeli model (katı + akışkan)": "多区域模型（固体 + 流体）",
   "Model değişti ve sonuç henüz güncellenmedi: hesaplama bitince yeniden deneyin.": "模型已更改，结果尚未更新：计算完成后请重试。",
+  "Dik": "垂直",
+  "Dikey uzaklık": "竖直距离",
+  "Eğri üzerinde": "在曲线上",
+  "Eşit": "相等",
+  "Eşmerkezli": "同心",
+  "Sabit": "固定",
+  "Simetrik": "对称",
+  "Teğet": "相切",
+  "Uzaklık": "距离",
+  "Yatay": "水平",
+  "Yatay uzaklık": "水平距离",
+  "Çakışık": "重合",
+  "Aşırı kısıtlı": "过约束",
+  "Aşırı kısıtlı: kırmızı kısıtları silin ya da ölçüyü referans ölçüye çevirin": "过约束：删除红色约束，或将尺寸改为参考尺寸",
+  "Bu büyüklüğü bir ölçü sürüyor: değer ölçüye yazılır ve taslak yeniden çözülür": "此量由尺寸驱动：数值写入尺寸，草图重新求解",
+  "Bu ikisi arasında ölçü yok: nokta–nokta, nokta–çizgi, nokta–daire ya da çizgi–çizgi seçin": "这两者之间无法标注：请选择点–点、点–直线、点–圆或直线–直线",
+  "Bu kısıt taslaktaki başka kısıtlarla çelişiyor; eklenmedi": "该约束与草图中的其他约束冲突；未添加",
+  "Bu kısıt yeni bir şey söylemiyor (taslak zaten böyle); eklenmedi": "该约束没有新信息（草图已满足）；未添加",
+  "Bu seçimden ölçü oluşturulamaz (ör. çakışık iki nokta arasında uzaklık)": "无法从此选择创建尺寸（例如两个重合点之间的距离）",
+  "Bu seçime bu kısıt uygulanamaz": "此约束不能应用于该选择",
+  "Bu ölçü taslağı aşırı kısıtlar: değeri zaten belli ya da başka kısıtlarla çelişiyor. Referans ölçü (yalnız gösterilen, taslağı sürmeyen) olarak eklensin mi?": "该尺寸会使草图过约束：其值已确定或与其他约束冲突。是否作为参考尺寸（仅显示，不驱动草图）添加？",
+  "Dik: iki çizgi seçin (x/y eksenleri de seçilebilir)": "垂直：选择两条直线（也可选择 x/y 轴）",
+  "Dikey kısıt (V)": "竖直约束 (V)",
+  "Dikey: bir çizgi ya da iki nokta seçin": "竖直：选择一条直线或两个点",
+  "Enter: uygula · Esc: ölçülen değer kalsın": "Enter：应用 · Esc：保留测量值",
+  "Eğri üzerinde: bir nokta ve bir çizgi, yay, daire ya da eksen seçin": "在曲线上：选择一个点以及一条直线、圆弧、圆或轴",
+  "Eşit uzunluk / yarıçap (E)": "等长 / 等半径 (E)",
+  "Eşit: iki çizgi (uzunluk) ya da iki yay/daire (yarıçap) seçin": "相等：选择两条直线（长度）或两个圆弧/圆（半径）",
+  "Eşmerkezli: iki yay/daire seçin": "同心：选择两个圆弧/圆",
+  "Geometrik kısıt simgelerini göster (ölçüler her zaman görünür)": "显示几何约束符号（尺寸始终显示）",
+  "Geçersiz değer: uzunluk, yarıçap ve çap sıfırdan büyük, açı 0° ile 180° arasında olmalı": "无效值：长度、半径和直径必须大于零，角度须在 0° 到 180° 之间",
+  "Kısıt yok. Araç çubuğundaki kısıt ve ölçü araçlarıyla ekleyin.": "没有约束。请使用工具栏中的约束和尺寸工具添加。",
+  "Kısıt yok: geometri doğrudan düzenlenir": "没有约束：直接编辑几何",
+  "Kısıtlar": "约束",
+  "Kısıtları göster": "显示约束",
+  "Kısıtı sil": "删除约束",
+  "Orta nokta: bir nokta ve bir çizgi seçin": "中点：选择一个点和一条直线",
+  "Otomatik kısıt": "自动约束",
+  "Paralel: iki çizgi seçin (x/y eksenleri de seçilebilir)": "平行：选择两条直线（也可选择 x/y 轴）",
+  "Referans ölçü ekle": "添加参考尺寸",
+  "Referans ölçü taslağı sürmez; değeri taslaktan ölçülür": "参考尺寸不驱动草图；其值从草图测量",
+  "Sabitle": "固定",
+  "Sabitle: yerinde sabitlenecek noktayı seçin (uç, merkez ya da nokta)": "固定：选择要固定在原位的点（端点、圆心或点）",
+  "Sabitlenmiş nokta taşınamaz; önce \"Sabit\" kısıtını silin": "固定点不能移动；请先删除其“固定”约束",
+  "Seçili kısıtları sil": "删除所选约束",
+  "Seçili varlığa bağlı kısıt yok.": "所选图元没有约束。",
+  "Simetrik: iki nokta ve simetri ekseni olacak çizgiyi seçin": "对称：选择两个点和作为对称轴的直线",
+  "Tam tanımlı": "完全定义",
+  "Taslak büyük: tanımlılık analizi yapılmadı": "草图较大：未进行定义分析",
+  "Teğet: bir yay/daire ile bir çizgi ya da iki yay/daire seçin": "相切：选择一个圆弧/圆和一条直线，或两个圆弧/圆",
+  "Tıkla: seç · sürükle: taşı (kısıtlar korunur) · kısıt simgesi / ölçü yazısı: tıkla seç, Delete sil · ölçü yazısını sürükle: yerini değiştir · çift tık: ölçü değerini değiştir": "单击：选择 · 拖动：移动（保持约束）· 约束符号 / 尺寸文字：单击选择，Delete 删除 · 拖动尺寸文字：移动位置 · 双击：修改尺寸值",
+  "Yatay kısıt (H)": "水平约束 (H)",
+  "Yatay: bir çizgi ya da iki nokta seçin": "水平：选择一条直线或两个点",
+  "Çakışık: iki nokta seçin (uç, merkez, nokta ya da orijin)": "重合：选择两个点（端点、圆心、点或原点）",
+  "Çizerken yatay/dikey çizgi, dikdörtgen, merkeze bağlanan uç ve köşe yuvarlama kısıtlarını kendiliğinden ekle": "绘制时自动添加约束：水平/竖直直线、矩形、捕捉到圆心的端点以及圆角",
+  "Ölçü (D)": "尺寸 (D)",
+  "Ölçü değeri (ifade yazılabilir: 0.5/2, 2*pi*0.1)": "尺寸值（可输入表达式：0.5/2、2*pi*0.1）",
+  "Ölçü: ikinci nokta / çizgiyi seçin ya da yazıyı yerleştirmek için boş bir yere tıklayın": "尺寸：选择第二个点 / 直线，或单击空白处放置尺寸文字",
+  "Ölçü: yazıyı boş bir yere yerleştirin (fare iki noktanın yanındaysa dikey, üstündeyse yatay, çaprazdaysa hizalı ölçü)": "尺寸：将尺寸文字放在空白处（在两点旁：竖直，在上方：水平，斜向：对齐尺寸）",
+  "Ölçü: çizgi (uzunluk), daire (çap), yay (yarıçap), iki nokta (uzaklık), nokta ile çizgi (uzaklık) ya da iki çizgi (açı) seçin": "尺寸：选择直线（长度）、圆（直径）、圆弧（半径）、两个点（距离）、点和直线（距离）或两条直线（角度）",
+  "Ölçüyü yerleştirmek için boş bir yere tıklayın": "单击空白处放置尺寸",
+  "Kısıt": "约束",
+  "Tanımlılık": "定义状态",
+  "Taslağı süren ölçüler; değiştirince taslak yeniden çözülür ve onu kullanan katılar güncellenir. Kısıt eklemek için taslağı düzenleyin.": "驱动草图的尺寸；修改后草图重新求解，使用它的固体随之更新。要添加约束，请编辑草图。",
+  "Ölçüler": "尺寸",
   "'i katmanlandı": "%",
   "'ini dolduruyor: locationInMesh gövdenin İÇİNDE kalmış, arka plan yamaları (giriş/çıkış/yanlar) silinmiş. locationInMesh gövdenin DIŞINDA, kutunun içinde olmalı.": "% 的背景盒：locationInMesh 留在了物体内部，背景边界面（入口/出口/侧面）已被移除。locationInMesh 必须位于物体外部、盒子内部。",
   "). Çözücü bu hücrelerde sorun çıkarabilir.": "）。求解器在这些单元中可能出现问题。",
@@ -5556,7 +5621,8 @@
   "toplam": "合计",
   "viskoz": "黏性",
   "Ad": "名称",
-  "Yüz alanı": "面积"
+  "Yüz alanı": "面积",
+  "referans": "参考"
  },
  "patterns": [
   [
@@ -6540,6 +6606,10 @@
    "→ 表面单元为 {0} m 时，厚度方向上约 {1} 个单元。"
   ],
   [
+   "Kısıtlar bu değişikliğe izin vermiyor. İlgili kısıtlar: {0}",
+   "约束不允许此更改。相关约束：{0}"
+  ],
+  [
    "Her işlemciye en az ~20-50 bin hücre düşmesi verimlidir{0}.",
    "每个处理器至少约 2-5 万个单元才有效率{0}。"
   ],
@@ -7428,6 +7498,10 @@
    "未知的多区域求解器：{0}"
   ],
   [
+   "Bu değerle taslak çözülemiyor: {0}",
+   "使用该值无法求解草图：{0}"
+  ],
+  [
    "r={0} > {1}: {2} yönünde {3} hücre önerilir",
    "r={0} > {1}：建议 {2} 方向上使用 {3} 个单元"
   ],
@@ -7858,6 +7932,10 @@
   [
    "{0} -postProcess ({1} fonksiyon)",
    "{0} -postProcess（{1} 个函数）"
+  ],
+  [
+   "{0} serbestlik derecesi kaldı",
+   "剩余 {0} 个自由度"
   ],
   [
    "{0}: '{1}' için sınır koşulu yok",

@@ -147,6 +147,19 @@ const P = {
   skOffset: 'M3 3h18v18H3zM8 8h8v8H8z',
   skRotate: 'M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5',
   skCons: 'M4 20l3-3M9 15l3-3M14 10l3-3M19 5l1-1',
+  skDim: 'M4 6v12M20 6v12M4 12h16M8 9l-4 3 4 3M16 9l4 3-4 3',
+  skCH: 'M7 6v12M17 6v12M7 12h10',
+  skCV: 'M6 6l6 12 6-12',
+  skCCoin: 'M4 20l6-6M20 20l-6-6M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  skCOn: 'M3 19a11 11 0 0 1 18 0M12 16.8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  skCPar: 'M5 19 13 5M11 19l8-14',
+  skCPerp: 'M5 19h14M12 19V5M12 15h4v4',
+  skCTan: 'M3 5h18M12 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z',
+  skCEq: 'M5 9h14M5 15h14',
+  skCConc: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  skCMid: 'M3 18h18M12 8l4 6H8z',
+  skCSym: 'M12 3v18M3 8l5 4-5 4M21 8l-5 4 5 4',
+  skCFix: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5zM12 14v3',
 };
 
 export function icon(name, size = 16, cls = '') {
