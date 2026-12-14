@@ -3827,6 +3827,40 @@
   "Varsayılan çekirdek sayısı": "Número de núcleos predeterminado",
   "Yaz ve durdur": "Escribir y detener",
   "Yazarın koyduğu bir lisans koşulu yoktur: herkes dilediği gibi indirebilir, kullanabilir, değiştirebilir ve dağıtabilir. Yazılım olduğu gibi, hiçbir garanti olmadan sunulur. Paketteki üçüncü taraf bileşenler (OpenFOAM, Python, MS-MPI, MSYS2/GCC) kendi lisanslarına tabidir.": "El autor no ha establecido términos de licencia: cualquiera puede descargarlo, usarlo, modificarlo y distribuirlo libremente. El software se proporciona tal cual, sin garantía alguna. Los componentes de terceros del paquete (OpenFOAM, Python, MS-MPI, MSYS2/GCC) están sujetos a sus propias licencias.",
+  "pah mesafesi": "distancia del chaflán",
+  "yarıçap": "radio",
+  "Kenar seçilmedi: gövde olduğu gibi kalıyor": "No hay aristas seleccionadas: el cuerpo queda como está",
+  "Yarıçap / pah mesafesi sıfırdan büyük olmalı": "El radio / la distancia del chaflán debe ser mayor que cero",
+  "3B görünümde kenarlara tıklayın (Esc: bitir)": "Haga clic en las aristas en la vista 3D (Esc: terminar)",
+  "3B görünümde kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: bitir": "Haga clic en las aristas en la vista 3D (otro clic la deselecciona). Esc: terminar",
+  "3B görünümde yuvarlatılacak kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: kenar seçimini bitir": "Haga clic en las aristas que se redondearán en la vista 3D (otro clic la deselecciona). Esc: terminar la selección de aristas",
+  "90°lik kenarın yayındaki yüz sayısı (pürüzsüzlük)": "Número de caras en el arco de una arista de 90° (suavidad)",
+  "Ad verilmezse radyus / pah yüzeyi komşu yüzün adını alır (giriş / çıkış adlı yüzü atlar).": "Sin nombre, una superficie de redondeo / chaflán toma el nombre de una cara vecina (omitiendo una llamada inlet / outlet).",
+  "Aynı iki yüzün buluştuğu bütün kenar parçaları (ör. dizi kopyaları) birlikte işlenir": "Todos los tramos de arista donde se encuentran las mismas dos caras (p. ej. copias de un patrón) se procesan juntos",
+  "Bu gövdede keskin kenar bulunamadı (ör. küre).": "Este cuerpo no tiene aristas vivas (p. ej. una esfera).",
+  "Bu iki yüz artık buluşmuyor (gövde değişmiş olabilir)": "Estas dos caras ya no se encuentran (puede que el cuerpo haya cambiado)",
+  "Dış köşe: malzemeden kesilir": "Esquina exterior: se recorta material",
+  "Gösterilen gövde radyusun sonucudur; kenar çizgileri işlenmemiş gövdeninkilerdir. Esc ya da \"Kenar seçimini bitir\" ile çıkın.": "El cuerpo mostrado es el resultado del redondeo; las líneas de arista son las del cuerpo sin procesar. Salga con Esc o con \"Terminar la selección de aristas\".",
+  "Gövdenin bütün keskin kenarlarını seç": "Seleccionar todas las aristas vivas del cuerpo",
+  "Kenar seç": "Seleccionar aristas",
+  "Kenar seç (3B görünümde)": "Seleccionar aristas (en la vista 3D)",
+  "Kenar seçimi açık: 3B görünümde gri kenarlara tıklayın (seçililer turuncu; yeniden tıklamak çıkarır).": "Selección de aristas activa: haga clic en las aristas grises de la vista 3D (las seleccionadas son naranjas; otro clic las quita).",
+  "Kenar seçimini bitir": "Terminar la selección de aristas",
+  "Kenardan iki yüz boyunca eşit geri çekilme": "Retranqueo igual desde la arista a lo largo de ambas caras",
+  "Kenarı çıkar": "Quitar arista",
+  "Pah (düz kesim)": "Chaflán (corte plano)",
+  "Pah mesafesi": "Distancia del chaflán",
+  "Radyus": "Redondeo",
+  "Radyus / pah için tek gövde seçin": "Seleccione un solo cuerpo para el redondeo / chaflán",
+  "Radyusu kaldır (gövdeyi geri al)": "Quitar el redondeo (recuperar el cuerpo)",
+  "Seçili gövdenin kenarlarını 3B görünümde seçip yuvarlatın (radyus) ya da pahlayın": "Seleccione aristas del cuerpo elegido en la vista 3D y redondéelas o achaflánelas",
+  "Tüm kenarlar": "Todas las aristas",
+  "Yuvarlatma yarıçapı (komşu yüzden büyük olamaz)": "Radio de redondeo (no puede ser mayor que una cara vecina)",
+  "dış kenar": "arista exterior",
+  "iç kenar (dolgu)": "arista interior (relleno)",
+  "karışık": "mixta",
+  "kenar (imleç)": "arista (cursor)",
+  "İç köşe: malzeme eklenir": "Esquina interior: se añade material",
   "Zaman klasörleri": "Directorios de tiempo",
   "iş yok": "sin ejecuciones",
   "k hücre": "k celdas",
@@ -5622,7 +5656,12 @@
   "viskoz": "viscosa",
   "Ad": "Nombre",
   "Yüz alanı": "Área",
-  "referans": "referencia"
+  "referans": "referencia",
+  "Radyus / Pah": "Redondeo / Chaflán",
+  "Radyus (yuvarlatma)": "Redondeo (redondo)",
+  "radyus": "redondeo",
+  "pah": "chaflán",
+  "kaynak": "origen"
  },
  "patterns": [
   [
@@ -6038,6 +6077,10 @@
    "¿Eliminar permanentemente la instantánea \"{0}\"? No se puede deshacer; los archivos propios del caso no se modifican."
   ],
   [
+   "{0} kenar atlandı (bu kenarda yüzey kapalı kalmadı; ölçüyü ya da segment sayısını değiştirmeyi deneyin): {1}",
+   "{0} arista(s) omitida(s) (la superficie no quedó cerrada en esta arista; pruebe otra medida u otro número de segmentos): {1}"
+  ],
+  [
    "{0} ile {1} arasında arayüz oluşmadı: modelde bu iki bölge birbirine değiyor ama mesh'te ortak yüzleri yok.",
    "No se formó ninguna interfaz entre {0} y {1}: estas dos regiones se tocan en el modelo, pero no comparten caras en la malla."
   ],
@@ -6442,6 +6485,10 @@
    "El modelo de radiación {0} requiere el archivo {1}/{2}/{3} con una condición de radiación en cada contorno."
   ],
   [
+   "{0} kenar atlandı ({1} komşu yüzden ya da kenar eğriliğinden büyük): {2}",
+   "{0} arista(s) omitida(s) ({1} mayor que una cara vecina o que la curvatura de la arista): {2}"
+  ],
+  [
    "'{0}' OpenFOAM'da {1} modülünde (lib{2}.so). Make/options'a {3} eklenmeli.",
    "'{0}' está en el módulo {1} de OpenFOAM (lib{2}.so). Hay que añadir {3} a Make/options."
   ],
@@ -6812,6 +6859,10 @@
   [
    "son hücre {0} m, hücre oranı r={1} → simpleGrading {2}",
    "última celda {0} m, razón de celdas r={1} → simpleGrading {2}"
+  ],
+  [
+   "{0} kenar bulunamadı (gövde değişmiş olabilir): {1}",
+   "{0} arista(s) no encontrada(s) (puede que el cuerpo haya cambiado): {1}"
   ],
   [
    "Bu vakanın kütüphaneleri (controlDict libs: {0})",
@@ -8978,6 +9029,10 @@
    "{0}: las dimensiones son incorrectas"
   ],
   [
+   "{0}: seçili kenarlar",
+   "{0}: aristas seleccionadas"
+  ],
+  [
    "{0} yama · {1} alan ({2}/)",
    "{0} patches · {1} campos ({2}/)"
   ],
@@ -9562,6 +9617,10 @@
    "pared: mín. {0}"
   ],
   [
+   "Kenarlar ({0})",
+   "Aristas ({0})"
+  ],
+  [
    "{0} açık kenar",
    "{0} aristas abiertas"
   ],
@@ -9644,6 +9703,14 @@
   [
    "{0}Final ekle",
    "Añadir {0}Final"
+  ],
+  [
+   "{0} yüzeyi ({1})",
+   "Superficie de {0} ({1})"
+  ],
+  [
+   "{0}: kenarlar",
+   "{0}: aristas"
   ],
   [
    "{0} (işlenen)",
@@ -9824,6 +9891,10 @@
   [
    ", {0} hücre",
    ", {0} celdas"
+  ],
+  [
+   "{0} (sonuç)",
+   "{0} (resultado)"
   ],
   [
    "konum ({0})",

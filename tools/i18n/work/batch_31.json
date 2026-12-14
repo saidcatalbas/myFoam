@@ -1,0 +1,7 @@
+[
+{
+"src": "{0} kenar atlandı (bu kenarda yüzey kapalı kalmadı; ölçüyü ya da segment sayısını değiştirmeyi deneyin): {1}",
+"kind": "pattern",
+"file": "web/js/cad/fillet.js"
+}
+]

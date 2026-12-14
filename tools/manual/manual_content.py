@@ -221,8 +221,9 @@ TR = {
                                    "bölgeleri ve *akiskan_to_boru* / *boru_to_akiskan* arayüz yamaları."),
         ("h2", "Sınırlamalar"),
         ("p", "Taslak kısıtları eğriyi (spline) eğri olarak kısıtlamaz, yalnızca kontrol noktalarını; çok büyük "
-              "taslaklarda (600 değişkenden fazla) tanımlılık analizi atlanır. Yuvarlatma ve pah yalnızca taslak düzleminde "
-              "yapılabilir; üç boyutlu kenarlar yuvarlatılamaz. Eğri yüzeyler düzlemsel yüzlerle yaklaşık olarak temsil edilir ve boolean "
+              "taslaklarda (600 değişkenden fazla) tanımlılık analizi atlanır. Katılardaki 3B radyus ve pah düzlemsel "
+              "segmentlerle yaklaşıklanır; dış ve iç kenarın aynı köşede buluştuğu köşeler ve üçten fazla kenarın "
+              "buluştuğu köşeler yaklaşık kapanır. Eğri yüzeyler düzlemsel yüzlerle yaklaşık olarak temsil edilir ve boolean "
               "işlemlerinin süresi çokgen sayısıyla artar. STEP ve IGES gibi CAD biçimleri içe aktarılamaz; bu tür "
               "geometriler başka bir programda STL biçimine dönüştürüldükten sonra modele ya da *Geometri* paneline "
               "eklenebilir."),
@@ -1151,8 +1152,9 @@ EN = {
                                    "cell zones and the *akiskan_to_boru* / *boru_to_akiskan* interface patches."),
         ("h2", "Limitations"),
         ("p", "Sketch constraints do not constrain a spline as a curve, only its control points; in very large "
-              "sketches (more than 600 variables) the analysis of what is fully defined is skipped. Fillets and "
-              "chamfers can only be made in the sketch plane; three-dimensional edges cannot be rounded. Curved surfaces are approximated by planar faces, and the "
+              "sketches (more than 600 variables) the analysis of what is fully defined is skipped. 3D fillets and "
+              "chamfers on solids are approximated by planar segments; corners where an outer and an inner edge meet, "
+              "and corners where more than three edges meet, are closed approximately. Curved surfaces are approximated by planar faces, and the "
               "time taken by Boolean operations grows with the number of polygons. CAD formats such as STEP and IGES "
               "cannot be imported; such geometry can be converted to STL in another program and then added to the "
               "model or to the *Geometry* panel."),

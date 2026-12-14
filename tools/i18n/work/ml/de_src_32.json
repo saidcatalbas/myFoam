@@ -1,0 +1,193 @@
+[
+ {
+  "k": "pah mesafesi",
+  "en": "chamfer distance"
+ },
+ {
+  "k": "yarıçap",
+  "en": "radius"
+ },
+ {
+  "k": "Kenar seçilmedi: gövde olduğu gibi kalıyor",
+  "en": "No edges selected: the body stays as it is"
+ },
+ {
+  "k": "Yarıçap / pah mesafesi sıfırdan büyük olmalı",
+  "en": "The radius / chamfer distance must be greater than zero"
+ },
+ {
+  "k": "3B görünümde kenarlara tıklayın (Esc: bitir)",
+  "en": "Click edges in the 3D view (Esc: finish)"
+ },
+ {
+  "k": "3B görünümde kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: bitir",
+  "en": "Click edges in the 3D view (click again to deselect). Esc: finish"
+ },
+ {
+  "k": "3B görünümde yuvarlatılacak kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: kenar seçimini bitir",
+  "en": "Click the edges to round in the 3D view (click again to deselect). Esc: finish picking edges"
+ },
+ {
+  "k": "90°lik kenarın yayındaki yüz sayısı (pürüzsüzlük)",
+  "en": "Number of faces on the arc of a 90° edge (smoothness)"
+ },
+ {
+  "k": "Ad verilmezse radyus / pah yüzeyi komşu yüzün adını alır (giriş / çıkış adlı yüzü atlar).",
+  "en": "Without a name, a fillet / chamfer surface takes the name of a neighbouring face (skipping one named inlet / outlet)."
+ },
+ {
+  "k": "Aynı iki yüzün buluştuğu bütün kenar parçaları (ör. dizi kopyaları) birlikte işlenir",
+  "en": "All edge pieces where the same two faces meet (e.g. pattern copies) are processed together"
+ },
+ {
+  "k": "Bu gövdede keskin kenar bulunamadı (ör. küre).",
+  "en": "This body has no sharp edges (e.g. a sphere)."
+ },
+ {
+  "k": "Bu iki yüz artık buluşmuyor (gövde değişmiş olabilir)",
+  "en": "These two faces no longer meet (the body may have changed)"
+ },
+ {
+  "k": "Dış köşe: malzemeden kesilir",
+  "en": "Outer corner: material is cut away"
+ },
+ {
+  "k": "Gösterilen gövde radyusun sonucudur; kenar çizgileri işlenmemiş gövdeninkilerdir. Esc ya da \"Kenar seçimini bitir\" ile çıkın.",
+  "en": "The body shown is the result of the fillet; the edge lines belong to the unprocessed body. Leave with Esc or \"Finish picking edges\"."
+ },
+ {
+  "k": "Gövdenin bütün keskin kenarlarını seç",
+  "en": "Select every sharp edge of the body"
+ },
+ {
+  "k": "Kenar seç",
+  "en": "Pick edges"
+ },
+ {
+  "k": "Kenar seç (3B görünümde)",
+  "en": "Pick edges (in the 3D view)"
+ },
+ {
+  "k": "Kenar seçimi açık: 3B görünümde gri kenarlara tıklayın (seçililer turuncu; yeniden tıklamak çıkarır).",
+  "en": "Edge picking is on: click the grey edges in the 3D view (selected ones are orange; click again to remove)."
+ },
+ {
+  "k": "Kenar seçimini bitir",
+  "en": "Finish picking edges"
+ },
+ {
+  "k": "Kenardan iki yüz boyunca eşit geri çekilme",
+  "en": "Equal setback from the edge along both faces"
+ },
+ {
+  "k": "Kenarı çıkar",
+  "en": "Remove edge"
+ },
+ {
+  "k": "Pah (düz kesim)",
+  "en": "Chamfer (flat cut)"
+ },
+ {
+  "k": "Pah mesafesi",
+  "en": "Chamfer distance"
+ },
+ {
+  "k": "Radyus",
+  "en": "Fillet"
+ },
+ {
+  "k": "Radyus / pah için tek gövde seçin",
+  "en": "Select a single body for the fillet / chamfer"
+ },
+ {
+  "k": "Radyusu kaldır (gövdeyi geri al)",
+  "en": "Remove the fillet (restore the body)"
+ },
+ {
+  "k": "Seçili gövdenin kenarlarını 3B görünümde seçip yuvarlatın (radyus) ya da pahlayın",
+  "en": "Pick edges of the selected body in the 3D view and round (fillet) or chamfer them"
+ },
+ {
+  "k": "Tüm kenarlar",
+  "en": "All edges"
+ },
+ {
+  "k": "Yuvarlatma yarıçapı (komşu yüzden büyük olamaz)",
+  "en": "Fillet radius (cannot be larger than a neighbouring face)"
+ },
+ {
+  "k": "dış kenar",
+  "en": "outer edge"
+ },
+ {
+  "k": "iç kenar (dolgu)",
+  "en": "inner edge (fill)"
+ },
+ {
+  "k": "karışık",
+  "en": "mixed"
+ },
+ {
+  "k": "kenar (imleç)",
+  "en": "edge (cursor)"
+ },
+ {
+  "k": "İç köşe: malzeme eklenir",
+  "en": "Inner corner: material is added"
+ },
+ {
+  "k": "Radyus / Pah",
+  "en": "Fillet / Chamfer"
+ },
+ {
+  "k": "Radyus (yuvarlatma)",
+  "en": "Fillet (round)"
+ },
+ {
+  "k": "radyus",
+  "en": "fillet"
+ },
+ {
+  "k": "pah",
+  "en": "chamfer"
+ },
+ {
+  "k": "kaynak",
+  "en": "source"
+ },
+ {
+  "k": "{0} kenar atlandı ({1} komşu yüzden ya da kenar eğriliğinden büyük): {2}",
+  "en": "{0} edge(s) skipped ({1} larger than a neighbouring face or the edge curvature): {2}",
+  "pattern": true
+ },
+ {
+  "k": "{0} kenar bulunamadı (gövde değişmiş olabilir): {1}",
+  "en": "{0} edge(s) not found (the body may have changed): {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: seçili kenarlar",
+  "en": "{0}: selected edges",
+  "pattern": true
+ },
+ {
+  "k": "Kenarlar ({0})",
+  "en": "Edges ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} yüzeyi ({1})",
+  "en": "{0} surface ({1})",
+  "pattern": true
+ },
+ {
+  "k": "{0}: kenarlar",
+  "en": "{0}: edges",
+  "pattern": true
+ },
+ {
+  "k": "{0} (sonuç)",
+  "en": "{0} (result)",
+  "pattern": true
+ }
+]

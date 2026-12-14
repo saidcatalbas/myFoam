@@ -8,9 +8,11 @@
 - Sürüm **1.10.0** (tek kaynak: `server/app.py` `VERSION`). Son iş (2026-12-10): CAD'den çok bölgeli model
   (*Bölgelere ayır*, CHT dışa aktarma, bölge mesh sihirbazı) + review düzeltmeleri (`0edc634`). `main` = `origin/main`.
 - **Süren iş (kullanıcı, 2026-12-13/14): yeni özellikler, sırayla** — (1) taslak ölçü / geometrik kısıt çözücüsü
-  (`web/js/cad/constraints.js`, `consdraw.js`; dal `sketch-constraints`; tasarım/plan
-  `docs/superpowers/specs|plans/2026-12-14-sketch-constraints*`) bitti, (2) katılarda 3B radyus/pah, (3) cfMesh'i
-  Windows paketine ekleme. Commit/push yalnız kullanıcı isteyince.
+  (`web/js/cad/constraints.js`, `consdraw.js`) ve (2) katılarda 3B radyus/pah (`web/js/cad/fillet.js`, ağaçta
+  `fillet` düğümü) bitti; ikisi `sketch-constraints` dalında ayrı commit'ler, GitHub'a gönderildi, `main`'e henüz
+  birleşmedi (kullanıcı GitHub'dan indirip deniyor). Tasarım/plan: `docs/superpowers/specs|plans/2026-12-14-*`.
+  Sıradaki: (3) cfMesh'i Windows paketine ekleme (indirme gerektirir, önce tasarım + onay). Commit/push yalnız
+  kullanıcı isteyince.
 - Ayrıntılı Türkçe teknik başvuru: `docs/REFERANS.md` (paneller, mimari, **tam test listesi**). Kullanıcıya dönük
   özellik listesi: `README.md` / `README.tr.md`. Ayrıntı için önce oraya bak; burada tekrarlanmıyor.
 
@@ -63,7 +65,7 @@ powershell -ExecutionPolicy Bypass -File tools\test-native.ps1 -Sandbox $env:USE
 py -3 tests\test_foamdict_unit.py             # runtime gerektirmeyen hızlı testler: + test_results_diag_unit.py,
 py -3 tests\test_study.py --unit              #   test_remote.py --unit
 py -3 -m compileall -q server tests tools     # CI lint (Python)
-node tests\cad\test_kernel.mjs                # + test_partition.mjs, test_sketch.mjs, test_features.mjs, test_constraints.mjs, fuzz_kernel.mjs 300 7
+node tests\cad\test_kernel.mjs                # + test_partition.mjs, test_sketch.mjs, test_features.mjs, test_constraints.mjs, test_fillet.mjs, fuzz_kernel.mjs 300 7
 powershell -ExecutionPolicy Bypass -File tools\build_exe.ps1                  # → kökte myFoam.exe (web\favicon.ico'yu da yazar)
 powershell -ExecutionPolicy Bypass -File tools\build_exe.ps1 -Out C:\tmp\mf\myFoam.exe -Obj C:\tmp\mf\obj   # repoya dokunmadan
 powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-dist -Runtime <runtime>      # zip + exe + SHA256SUMS
@@ -111,6 +113,8 @@ powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-d
 - Windows'ta kodlu girdiler (codedFixedValue vb.) OpenFOAM'un `isAdministrator()` hatası yüzünden engelli → Derleyici
   projesi önerilir. cfMesh Windows paketinde yok.
 - CAD: taslak kısıtları spline'ı eğri olarak kısıtlamaz (yalnız kontrol noktaları); 600 değişkenden büyük taslakta
-  tanımlılık analizi atlanır; süpürmede profil yol başında çizilmeli; loft kesitleri deliksiz tek döngü.
+  tanımlılık analizi atlanır; süpürmede profil yol başında çizilmeli; loft kesitleri deliksiz tek döngü; 3B radyus
+  segmentli (gerçek eğri değil), dış+iç kenarın ya da 3'ten çok kenarın buluştuğu köşeler yaklaşık kapanır; iki eğri yüzün buluştuğu
+  kenarların bir kısmı kapalı yapılamayıp notla atlanır.
 - CHT'de `wallHeatFlux` `-postProcess` kipinde sıfır verebilir; vaka başına tek son işlem listesi.
 - Kodda TODO/FIXME notu yok.

@@ -1,0 +1,3 @@
+{
+ "{0} kenar atlandı (bu kenarda yüzey kapalı kalmadı; ölçüyü ya da segment sayısını değiştirmeyi deneyin): {1}": "{0} edge(s) skipped (the surface did not stay closed at this edge; try another size or number of segments): {1}"
+}

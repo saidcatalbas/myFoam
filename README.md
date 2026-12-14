@@ -15,7 +15,7 @@ User manual: English ([PDF](docs/manual/myFoam-Manual-EN.pdf), [Word](docs/manua
 
 | Step | In myFoam |
 |---|---|
-| **CAD** | 2D sketches on the XY / XZ / YZ planes or on a body face (lines, arcs, circles, rectangles, polygons, splines; fillet, chamfer, trim, mirror, offset; snapping, typed coordinates, DXF and point-list import) with **dimensions and geometric constraints** (horizontal, vertical, coincident, parallel, perpendicular, tangent, equal, concentric, symmetric, fixed…; degrees of freedom shown, change a dimension and the solids follow) turned into solids by extrude (with draft), revolve, sweep and loft. Parametric solids (box, cylinder, sphere, cone, torus, pipe, wedge, bend, STL import), boolean union / subtract / intersect, patterns, transforms. Name faces by clicking them in 3D; names become mesh patches. Flow-domain (wind tunnel / channel) wizard. Exports closed, multi-region STL. **Split into regions**: nested or touching bodies (a pipe wall and the fluid inside it) are kept as separate fluid and solid regions and exported as a multi-region (CHT) case in one step. |
+| **CAD** | 2D sketches on the XY / XZ / YZ planes or on a body face (lines, arcs, circles, rectangles, polygons, splines; fillet, chamfer, trim, mirror, offset; snapping, typed coordinates, DXF and point-list import) with **dimensions and geometric constraints** (horizontal, vertical, coincident, parallel, perpendicular, tangent, equal, concentric, symmetric, fixed…; degrees of freedom shown, change a dimension and the solids follow) turned into solids by extrude (with draft), revolve, sweep and loft. Parametric solids (box, cylinder, sphere, cone, torus, pipe, wedge, bend, STL import), boolean union / subtract / intersect, patterns, transforms, **3D fillets and chamfers** on edges picked in the 3D view. Name faces by clicking them in 3D; names become mesh patches. Flow-domain (wind tunnel / channel) wizard. Exports closed, multi-region STL. **Split into regions**: nested or touching bodies (a pipe wall and the fluid inside it) are kept as separate fluid and solid regions and exported as a multi-region (CHT) case in one step. |
 | **Geometry** | STL/OBJ/VTK import, closedness and normal checks, unit conversion, surfaceCheck / surfaceFeatureExtract. |
 | **Mesh** | blockMesh and snappyHexMesh wizards (refinement levels, layers from a target y+, `locationInMesh` by clicking in 3D), mesh import from Fluent/Gmsh/STAR/…, checkMesh with bad cells shown in 3D, cell-count estimate before meshing, automatic **y+ report** after every meshing job. A region wizard meshes multi-region CAD models, splits the mesh and checks that every region and interface came out. |
 | **Starter cases** | Ready, parameterised cases that mesh and run in one click: stirred tank with a sliding (AMI) rotor, oscillating and overset cylinders, a spring-mounted cylinder in vortex-induced vibration (6-DoF), particle-laden channel (MPPICFoam), methane–air counterflow flame (reactingFoam), cavitating venturi, condensation on a cold wall. |
@@ -148,6 +148,7 @@ python3 tests/test_cht.py            # conjugate heat transfer end to end (start
 python3 tests/test_validation.py     # benchmark cases against published data (a few minutes)
 node tests/cad/test_kernel.mjs
 node tests/cad/test_constraints.mjs  # sketch constraint solver
+node tests/cad/test_fillet.mjs       # 3D fillets and chamfers
 ```
 
 On Windows, `tools\test-native.ps1 -Sandbox <dir> -Port <port> tests\test_x.py …` runs tests with the bundled
@@ -155,7 +156,7 @@ runtime in an isolated home folder. The full list is in [docs/REFERANS.md](docs/
 
 GitHub Actions ([.github/workflows/tests.yml](.github/workflows/tests.yml)) runs the fast tests on every push and
 pull request — Ubuntu 24.04 with OpenFOAM v2606 from OpenCFD's apt repository: test cases, dictionary parser,
-mesh readers, setup rules, update check, security, API smoke test, the CAD kernel and the sketch constraint solver — plus a lint job
+mesh readers, setup rules, update check, security, API smoke test, the CAD kernel, the sketch constraint solver and 3D fillets — plus a lint job
 (`python -m compileall`, `node --check` on every `web/js` file). `tests/test_launcher.py` (Windows only) builds
 `myFoam.exe` and checks the runtime overlay and the update-and-restart cycle.
 

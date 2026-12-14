@@ -1,0 +1,207 @@
+[
+{
+"src": "pah mesafesi",
+"kind": "exact",
+"file": "web/js/cad/fillet.js"
+},
+{
+"src": "yarıçap",
+"kind": "exact",
+"file": "web/js/cad/fillet.js"
+},
+{
+"src": "{0} kenar atlandı ({1} komşu yüzden ya da kenar eğriliğinden büyük): {2}",
+"kind": "pattern",
+"file": "web/js/cad/fillet.js"
+},
+{
+"src": "{0} kenar bulunamadı (gövde değişmiş olabilir): {1}",
+"kind": "pattern",
+"file": "web/js/cad/fillet.js"
+},
+{
+"src": "Kenar seçilmedi: gövde olduğu gibi kalıyor",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Yarıçap / pah mesafesi sıfırdan büyük olmalı",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "3B görünümde kenarlara tıklayın (Esc: bitir)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "3B görünümde kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: bitir",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "3B görünümde yuvarlatılacak kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: kenar seçimini bitir",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "90°lik kenarın yayındaki yüz sayısı (pürüzsüzlük)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Ad verilmezse radyus / pah yüzeyi komşu yüzün adını alır (giriş / çıkış adlı yüzü atlar).",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Aynı iki yüzün buluştuğu bütün kenar parçaları (ör. dizi kopyaları) birlikte işlenir",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bu gövdede keskin kenar bulunamadı (ör. küre).",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bu iki yüz artık buluşmuyor (gövde değişmiş olabilir)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Dış köşe: malzemeden kesilir",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Gösterilen gövde radyusun sonucudur; kenar çizgileri işlenmemiş gövdeninkilerdir. Esc ya da \"Kenar seçimini bitir\" ile çıkın.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Gövdenin bütün keskin kenarlarını seç",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kenar seç",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kenar seç (3B görünümde)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kenar seçimi açık: 3B görünümde gri kenarlara tıklayın (seçililer turuncu; yeniden tıklamak çıkarır).",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kenar seçimini bitir",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kenardan iki yüz boyunca eşit geri çekilme",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kenarlar ({0})",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Kenarı çıkar",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Pah (düz kesim)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Pah mesafesi",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Radyus",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Radyus / pah için tek gövde seçin",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Radyusu kaldır (gövdeyi geri al)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Seçili gövdenin kenarlarını 3B görünümde seçip yuvarlatın (radyus) ya da pahlayın",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Tüm kenarlar",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yuvarlatma yarıçapı (komşu yüzden büyük olamaz)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "dış kenar",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "iç kenar (dolgu)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "karışık",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "kenar (imleç)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "{0} (sonuç)",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "{0} yüzeyi ({1})",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "{0}: kenarlar",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "{0}: seçili kenarlar",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "İç köşe: malzeme eklenir",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+}
+]

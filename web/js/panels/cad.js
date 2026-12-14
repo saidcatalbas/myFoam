@@ -11,7 +11,10 @@ import {
   bounds, addTunnel, scaleMesh, groupOf, GROUP_LABELS, parseTag,
   sketches, sketchUsers, deleteBlockers, legacyToSketch, isSketch, isSketchFeature, sketchRefs,
   isPartition, regionsOf, regionSurface, regionExport, toPartition, toSubtract, cloneSubtree, partInfo, setPart, pieceId, descendants, isInterfaceTag,
+  isFillet, placement, filletDefaultName,
 } from '../cad/model.js';
+import { transform } from '../cad/kernel.js';
+import { edgesOf } from '../cad/fillet.js';
 import { analyze, planeLabel, sketchCurves, newSketchParams, sketchBBox, tessEnt, isClosedEnt } from '../cad/sketch.js';
 import { openSketcher } from '../cad/sketcher.js';
 import * as KC from '../cad/constraints.js';
@@ -36,6 +39,12 @@ function nameColor(name) {
   return NAME_PAL[hsh % NAME_PAL.length];
 }
 const css = (c) => `rgb(${c.map((x) => Math.round(x * 255)).join(',')})`;
+const ECAND = [0.30, 0.36, 0.46];    // radyus kenar seçimi: seçilebilir kenar
+const ESEL = [1.0, 0.50, 0.12];      // seçili kenar
+/** Yuvarlak sayı (ilk ölçü önerileri için): 0.0437 → 0.04 */
+const niceNum = (v) => { if (!(v > 0) || !isFinite(v)) return 1; const e = 10 ** Math.floor(Math.log10(v)); return Math.round(v / e) * e; };
+/** Kenarın (iki yüz etiketi) sırasız anahtarı: fillet.js edgesOf ile aynı ("a#b", a < b) */
+const pairKey = (e) => (e.a < e.b ? `${e.a}#${e.b}` : `${e.b}#${e.a}`);
 const ROLE = { target: [0.95, 0.78, 0.30], union: [0.35, 0.80, 0.45], subtract: [0.95, 0.35, 0.30], intersect: [0.45, 0.62, 1.0], pattern: [0.75, 0.55, 0.95] };
 // bölge renkleri: akışkanlar mavi tonları, katılar sıcak tonlar (aynı türden birden çok bölge ayırt edilsin)
 const FLUID_PAL = [[0.36, 0.62, 0.94], [0.30, 0.78, 0.86], [0.52, 0.56, 0.95], [0.35, 0.72, 0.70]];
@@ -130,13 +139,18 @@ const ST = {
   partNote: null,             // "Bölgelere ayır" sonrası, parçalar hesaplanınca verilecek bildirim
   ioAck: new Set(),           // giriş / çıkış adı olmadan dışa aktarımı onaylanan akışkan bölgeler
   exported: null,             // son çok bölgeli dışa aktarımın sonucu { name, json, r }
+  edgeMode: null,             // kenar seçim kipindeki radyus / pah düğümü
+  edgeHover: null,            // imlecin altındaki kenar (anahtar)
+  edgeCache: null,            // kenar seçim kipinin çizim verisi (çocuk katısına göre önbellekli)
 };
 
 export default async function render(root, ctx) {
   const sc = scope();
+  // kenar seçim kipinin imleç dinleyicisi (syncHover); openInitial → resetView bunu aşağıdaki kurulumdan önce okur
+  let offHover = null;
   if (ST.case !== S.case) {
     Object.assign(ST, { case: S.case, name: null, model: null, sel: [], hist: [], fut: [], ev: new Evaluator(), fitted: false, faceMode: false, faceSel: [],
-      piece: null, pieceHidden: new Set(), partNote: null, ioAck: new Set(), exported: null });
+      piece: null, pieceHidden: new Set(), partNote: null, ioAck: new Set(), exported: null, edgeMode: null, edgeHover: null, edgeCache: null });
   }
   await refreshSummary().catch(() => {});
   if (!ST.model) await openInitial();
@@ -183,6 +197,7 @@ export default async function render(root, ctx) {
       title: 'Seçili gövdeleri birbirini kesmeyen ayrı bölgelere ayırır (çok bölgeli / eşlenik ısı transferi modeli): her gövde akışkan ya da katı bir mesh bölgesi olur, ortak yüzeyler arayüze dönüşür. Bir "Çıkar" düğümü seçiliyse çıkarılan gövde de korunur.' }),
     btn('Akış alanı…', () => tunnelDialog(), { small: true, icon: 'box', title: 'Seçili gövdeyi tünel/kanal kutusuyla çevreleyip çıkarır (inlet/outlet/sides yamaları hazır)' }),
     btn('Dizi', () => patternOp(), { small: true, icon: 'pattern', title: 'Doğrusal ya da dairesel kopya dizisi' }),
+    btn('Radyus / Pah', () => filletOp(), { small: true, icon: 'skFillet', title: 'Seçili gövdenin kenarlarını 3B görünümde seçip yuvarlatın (radyus) ya da pahlayın' }),
     btn('Kopyala', () => duplicate(), { small: true, icon: 'copy', title: 'Ctrl+D' }),
     btn('Sil', () => delSelected(), { small: true, icon: 'trash', title: 'Delete' }));
   const selInfo = h('div.faint');
@@ -221,6 +236,11 @@ export default async function render(root, ctx) {
   const offPick = scene.v.on('pick', (hit, ev) => {
     if (scene.pickMode) return;
     const multi = !!(ev && (ev.ctrlKey || ev.metaKey || ev.shiftKey));
+    if (ST.edgeMode) {
+      const key = edgeAt(hit);
+      if (key) toggleEdge(key);
+      return;
+    }
     if (ST.faceMode) {
       const tag = hit && hit.id ? faceObjs.get(hit.id) : null;
       if (!tag) { if (!multi) setFaceSel([]); return; }
@@ -233,6 +253,14 @@ export default async function render(root, ctx) {
     if (multi) setSel(ST.sel.includes(id) ? ST.sel.filter((x) => x !== id) : [...ST.sel, id]);
     else setSel([id], pc || null);
   });
+  // imleç izleme yalnız kenar seçim kipinde (dinleyici varken görüntüleyici her fare hareketinde seçim hesaplar)
+  const onHover = (hit) => {
+    if (!ST.edgeMode || scene.pickMode) return;
+    const key = edgeAt(hit);
+    if (key === ST.edgeHover) return;
+    ST.edgeHover = key;
+    drawEdgeHover();
+  };
   const onKey = (e) => {
     const t = e.target;
     if (S.panel !== 'cad' || (t && t.closest && t.closest('input,textarea,select,.ed-root,.modal'))) return;
@@ -241,9 +269,10 @@ export default async function render(root, ctx) {
     if ((e.ctrlKey || e.metaKey) && k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
     else if ((e.ctrlKey || e.metaKey) && (k === 'y' || (k === 'z' && e.shiftKey))) { e.preventDefault(); redo(); }
     else if ((e.ctrlKey || e.metaKey) && k === 'd') { e.preventDefault(); duplicate(); }
-    else if (k === 'delete' && !ST.faceMode) { e.preventDefault(); delSelected(); }
+    else if (k === 'delete' && !ST.faceMode && !ST.edgeMode) { e.preventDefault(); delSelected(); }
     else if (k === 'escape') {
-      if (ST.faceMode) { if (ST.faceSel.length) setFaceSel([]); else setFaceMode(false); } else setSel([]);
+      if (ST.edgeMode) setEdgeMode(null);
+      else if (ST.faceMode) { if (ST.faceSel.length) setFaceSel([]); else setFaceMode(false); } else setSel([]);
     }
   };
   document.addEventListener('keydown', onKey);
@@ -258,6 +287,7 @@ export default async function render(root, ctx) {
     HOOK = null;
     sc.dispose();
     offPick();
+    if (offHover) { offHover(); offHover = null; }
     document.removeEventListener('keydown', onKey);
     flushSave();
     scene.v.clear('cad');
@@ -279,6 +309,10 @@ export default async function render(root, ctx) {
 
   /** Modele özgü görünüm durumu: düğüm kimlikleri her modelde n1'den başlar, başka modele taşınmamalı */
   function resetView() {
+    ST.edgeMode = null;
+    ST.edgeHover = null;
+    ST.edgeCache = null;
+    syncHover();
     ST.piece = null;
     ST.pieceHidden = new Set();
     ST.partNote = null;
@@ -875,6 +909,176 @@ export default async function render(root, ctx) {
     setSel([node.id]);
   }
 
+  // ---------------------------------------------------------------------------------------------
+  // radyus / pah: seçili gövde yeni düğüme sarılır, kenarları 3B görünümde tıklanarak seçilir
+  // ---------------------------------------------------------------------------------------------
+  function filletOp() {
+    const ids = ST.sel.filter(isBody);
+    if (!noPartition(ids)) return;
+    if (ids.length !== 1) { toast('Radyus / pah için tek gövde seçin', 'warn'); return; }
+    const r = niceNum(bodySize(ids[0]) * 0.05);
+    let node;
+    commit((m) => {
+      const par = parentOf(m, ids[0]);
+      node = newNode(m, 'fillet', { children: [ids[0]] });
+      node.params = { mode: 'round', r, seg: 8, edges: [], eseq: 0 };
+      if (par) { par.children.splice(par.children.indexOf(ids[0]), 1, node.id); keepRegion(m, par, ids[0], node.id); }
+    });
+    ST.edgeMode = node.id;
+    setSel([node.id]);
+    toast('3B görünümde yuvarlatılacak kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: kenar seçimini bitir', 'info', 6000);
+  }
+
+  function syncHover() {
+    if (ST.edgeMode && !offHover) offHover = scene.v.on('hover', onHover);
+    else if (!ST.edgeMode && offHover) { offHover(); offHover = null; }
+  }
+
+  function setEdgeMode(id) {
+    if (id && ST.faceMode) { ST.faceMode = false; ST.faceSel = []; drawBoundaries(); }
+    ST.edgeMode = id || null;
+    ST.edgeHover = null;
+    syncHover();
+    drawProps();
+    redraw();
+    if (id) toast('3B görünümde kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: bitir', 'info', 4000);
+  }
+
+  /** Noktayı 3×4 matrisle taşı (render içindeki yardımcılar return'den sonra: fonksiyon bildirimi olmalı) */
+  function xfPt(M, p) {
+    return M ? [M[0] * p[0] + M[1] * p[1] + M[2] * p[2] + M[3], M[4] * p[0] + M[5] * p[1] + M[6] * p[2] + M[7], M[8] * p[0] + M[9] * p[1] + M[10] * p[2] + M[11]] : p;
+  }
+
+  /**
+   * Radyus düğümünün çocuğunun kenarları (dünya koordinatlarında) ve düğümün sonucu. Önbellek çocuk katısına
+   * (Evaluator önbelleğindeki dizi) ve yerleşim matrisine bağlıdır.
+   * @returns {{E: object[], byKey: Map, segs: {key, p, q}[], size: number}|null}
+   */
+  function edgeData(n) {
+    if (!n || !isFillet(n)) return null;
+    const c = (n.children || [])[0];
+    if (!c || !byId(ST.model, c)) return null;
+    let src;
+    try { src = ST.ev.solid(ST.model, c); } catch { return null; }
+    const W = placement(ST.model, c);
+    const wkey = JSON.stringify(W);
+    const C = ST.edgeCache;
+    if (C && C.src === src && C.wkey === wkey) return C;
+    const E = edgesOf(src);
+    const byKey = new Map(), segs = [];
+    for (const e of E) {
+      const l = e.segs.map((s) => ({ key: e.key, p: xfPt(W, s.p), q: xfPt(W, s.q) }));
+      byKey.set(e.key, l);
+      segs.push(...l);
+    }
+    let size = 1;
+    if (src.length) { const b = bounds(W ? transform(src, W) : src); size = Math.max(b[1][0] - b[0][0], b[1][1] - b[0][1], b[1][2] - b[0][2]) || 1; }
+    ST.edgeCache = { src, wkey, E, byKey, segs, size };
+    return ST.edgeCache;
+  }
+
+  /** Tıklanan / imlecin altındaki kenarın anahtarı: kenar çizgisi ya da (yüzeye tıklandıysa) en yakın kenar */
+  function edgeAt(hit) {
+    if (!hit || !hit.id || !ST.edgeMode) return null;
+    const D = edgeData(byId(ST.model, ST.edgeMode));
+    if (!D) return null;
+    if (hit.id === 'cadX:cand' || hit.id === 'cadX:sel') {
+      const arr = hit.id === 'cadX:cand' ? D.cand : D.chosen;
+      return (arr && arr[hit.index]) || null;
+    }
+    if (hit.id !== 'cadX:body' || !hit.point) return null;
+    const n = byId(ST.model, ST.edgeMode);
+    const tol = Math.max(2.5 * Math.abs(Number(n.params.r) || 0), 0.02 * D.size);
+    let best = null, bd = tol;
+    const X = hit.point;
+    for (const s of D.segs) {
+      const d = [s.q[0] - s.p[0], s.q[1] - s.p[1], s.q[2] - s.p[2]];
+      const L2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2] || 1e-300;
+      const t = Math.max(0, Math.min(1, ((X[0] - s.p[0]) * d[0] + (X[1] - s.p[1]) * d[1] + (X[2] - s.p[2]) * d[2]) / L2));
+      const dist = Math.hypot(s.p[0] + d[0] * t - X[0], s.p[1] + d[1] * t - X[1], s.p[2] + d[2] * t - X[2]);
+      if (dist < bd) { bd = dist; best = s.key; }
+    }
+    return best;
+  }
+
+  /** Kenarı seçime ekle / seçimden çıkar. Yeni kenarın a yüzü alanı büyük olandır (yüzey adı ondan gelir). */
+  function toggleEdge(key) {
+    const fid = ST.edgeMode;
+    const D = edgeData(byId(ST.model, fid));
+    const E = D && D.E.find((x) => x.key === key);
+    if (!E) return;
+    commit((m) => {
+      const x = byId(m, fid);
+      const p = x.params;
+      p.edges = p.edges || [];
+      const i = p.edges.findIndex((e) => pairKey(e) === key);
+      if (i >= 0) { const [old] = p.edges.splice(i, 1); if (x.regions) delete x.regions[old.id]; return; }
+      addEdges(p, [E]);
+    });
+  }
+
+  /** Kenarları ekle (kimlik r<k>, k = sıradaki numara; silinmiş kimlik yeniden kullanılmaz) */
+  function addEdges(p, list) {
+    p.edges = p.edges || [];
+    let k = Math.max(p.eseq || 0, ...p.edges.map((e) => +(/^r(\d+)$/.exec(e.id) || [0, 0])[1]));
+    const have = new Set(p.edges.map(pairKey));
+    for (const E of list) {
+      if (have.has(E.key)) continue;
+      const big = (E.area[E.a] || 0) >= (E.area[E.b] || 0);
+      p.edges.push({ id: `r${++k}`, a: big ? E.a : E.b, b: big ? E.b : E.a });
+      have.add(E.key);
+    }
+    p.eseq = k;
+  }
+
+  function edgeLabel(e) { return `${faceLabel(ST.model, e.a)} ↔ ${faceLabel(ST.model, e.b)}`; }
+
+  function drawEdgeHover() {
+    const D = ST.edgeMode && edgeData(byId(ST.model, ST.edgeMode));
+    const l = D && ST.edgeHover ? D.byKey.get(ST.edgeHover) : null;
+    if (!l || !l.length) { if (scene.v.has('cadX:hov')) scene.v.remove('cadX:hov'); return; }
+    const pos = [];
+    for (const s of l) pos.push(...s.p, ...s.q);
+    scene.v.addLines('cadX:hov', { positions: new Float32Array(pos), indices: Uint32Array.from({ length: pos.length / 3 }, (_, i) => i),
+      color: FSEL, width: 5, group: 'cad', pickable: false, name: 'kenar (imleç)' });
+  }
+
+  /** Kenar seçim kipi: radyus düğümünün sonucu (tıklamada örtücü) + çocuğun bütün keskin kenarları (seçililer turuncu) */
+  function drawEdgeMode(n) {
+    const m = ST.model;
+    const D = edgeData(n);
+    if (!D) return;
+    try {
+      const res = ST.ev.solid(m, n.id);
+      const W = placement(m, n.id);
+      if (res.length) addBody('cadX:body', meshOf(W ? transformMemo(res, W) : res), PALETTE[0], { name: `${n.name} (sonuç)` });
+    } catch { /* hesap hatası özelliklerde gösterilir */ }
+    const chosen = new Set(((n.params || {}).edges || []).map(pairKey));
+    for (const sel of [false, true]) {
+      const pos = [], keys = [];
+      for (const s of D.segs) {
+        if (chosen.has(s.key) !== sel) continue;
+        pos.push(...s.p, ...s.q);
+        keys.push(s.key);
+      }
+      if (sel) D.chosen = keys; else D.cand = keys;
+      if (!keys.length) continue;
+      scene.v.addLines(sel ? 'cadX:sel' : 'cadX:cand', { positions: new Float32Array(pos), indices: Uint32Array.from({ length: pos.length / 3 }, (_, i) => i),
+        color: sel ? ESEL : ECAND, width: sel ? 4 : 2.2, group: 'cad', pickable: true, name: sel ? `${n.name}: seçili kenarlar` : `${n.name}: kenarlar` });
+    }
+    drawEdgeHover();
+  }
+
+  /** transform sonucunu önbellekle (aynı katı + aynı matris → aynı dizi; meshOf önbelleği tutsun) */
+  function transformMemo(polys, W) {
+    const k = JSON.stringify(W);
+    const C = ST.edgeResMemo;
+    if (C && C.polys === polys && C.k === k) return C.out;
+    const out = transform(polys, W);
+    ST.edgeResMemo = { polys, k, out };
+    return out;
+  }
+
   function duplicate() {
     let ids = ST.sel.filter((id) => byId(ST.model, id));
     if (ids.some((id) => isPartition(byId(ST.model, id)))) {
@@ -922,6 +1126,7 @@ export default async function render(root, ctx) {
 
   function setSel(ids, piece = null) {
     ST.sel = ids.filter((id) => byId(ST.model, id));
+    if (ST.edgeMode && !(ST.sel.length === 1 && ST.sel[0] === ST.edgeMode)) { ST.edgeMode = null; ST.edgeHover = null; syncHover(); }
     ST.piece = ST.sel.length === 1 && isPartition(byId(ST.model, ST.sel[0])) ? piece : null;
     drawTree();
     drawProps();
@@ -982,7 +1187,7 @@ export default async function render(root, ctx) {
         if (!ch) return;
         let rl = null;
         if (n.kind === 'boolean') rl = i === 0 ? 'hedef' : ({ union: '+ ekle', subtract: '− araç', intersect: '∩ araç' }[n.op]);
-        if (n.kind === 'pattern') rl = 'kaynak';
+        if (n.kind === 'pattern' || isFillet(n)) rl = 'kaynak';
         if (isPartition(n)) { const rg = regNow.find((x) => x.node.id === n.id && x.src === c); rl = rg ? { region: rg.name, kind: rg.kind } : 'boş'; }
         rowOf(ch, depth + 1, rl);
       });
@@ -1008,7 +1213,8 @@ export default async function render(root, ctx) {
       { label: 'Odaklan', icon: 'fit', onClick: () => fit([n.id]) },
       n.kind === 'boolean' && n.op === 'subtract' && isTop ? { label: 'Bölgelere ayır (çıkarılan gövdeyi koru)…', icon: 'layers', onClick: () => partitionDialog(n.id) } : null,
       isPartition(n) ? { label: 'Çıkarma işlemine çevir (tek katı)', onClick: () => { commit((m) => toSubtract(m, n.id)); setSel([n.id]); } } : null,
-      n.children ? { label: n.kind === 'boolean' ? 'Boolean\'ı çöz (işlenenleri ayır)' : isPartition(n) ? 'Bölmeyi çöz (gövdeleri ayır)' : 'Diziyi çöz', onClick: () => { commit((m) => dissolve(m, n.id)); setSel(n.children.slice()); } } : null,
+      isFillet(n) ? { label: 'Kenar seç (3B görünümde)', icon: 'target', onClick: () => { setSel([n.id]); setEdgeMode(n.id); } } : null,
+      n.children ? { label: n.kind === 'boolean' ? 'Boolean\'ı çöz (işlenenleri ayır)' : isPartition(n) ? 'Bölmeyi çöz (gövdeleri ayır)' : isFillet(n) ? 'Radyusu kaldır (gövdeyi geri al)' : 'Diziyi çöz', onClick: () => { commit((m) => dissolve(m, n.id)); setSel(n.children.slice()); } } : null,
       !isTop ? { label: 'Üst düzeye çıkar (işlemden ayır)', onClick: () => {
         commit((m) => {
           const p = byId(m, par.id);
@@ -1120,6 +1326,8 @@ export default async function render(root, ctx) {
       }
     } else if (isPartition(n)) {
       partitionProps(n, f, set);
+    } else if (isFillet(n)) {
+      filletProps(n, f, set, numRow);
     } else if (n.kind === 'pattern') {
       f.appendChild(row('Dizi tipi', select([['linear', 'Doğrusal'], ['polar', 'Dairesel']], P.mode, (v) => set((x) => { x.params.mode = v; }))));
       numRow('Adet (kaynak dahil)', 'count', null, '', { int: true, min: 1 });
@@ -1136,7 +1344,7 @@ export default async function render(root, ctx) {
     // transform
     const tf = n.tf || { t: [0, 0, 0], r: [0, 0, 0], s: [1, 1, 1] };
     const tfForm = h('div.form',
-      h('div.form-heading', n.kind === 'boolean' || n.kind === 'pattern' || isPartition(n) ? 'Dönüşüm (sonuca uygulanır, orijine göre)' : 'Konum ve yön'),
+      h('div.form-heading', n.kind === 'boolean' || n.kind === 'pattern' || isPartition(n) || isFillet(n) ? 'Dönüşüm (sonuca uygulanır, orijine göre)' : 'Konum ve yön'),
       row(n.kind === 'extrude' || n.kind === 'revolve' || n.kind === 'import' || isSketchFeature(n) ? 'Öteleme' : 'Merkez', vec3(tf.t, (v) => set((x) => { x.tf.t = v; })), null, { unit: unitOf() }),
       row('Döndürme (x y z)', vec3(tf.r, (v) => set((x) => { x.tf.r = v; }), { step: 15 }), 'Derece; önce x, sonra y, sonra z ekseni etrafında', { unit: '°' }),
       row('Ölçek (x y z)', vec3(tf.s, (v) => set((x) => { x.tf.s = v.map((a) => (a === 0 ? 1 : a)); }), { step: 0.1 }), 'Negatif değer aynalar (ör. y = −1 → xz düzlemine göre ayna)'),
@@ -1161,8 +1369,9 @@ export default async function render(root, ctx) {
     if (!['boolean', 'pattern', 'partition'].includes(n.kind)) {
       const faces = facesOf(n, ST.ev.imports.get(P.path), ST.model);
       const rg = h('div.form', h('div.form-heading', 'Yüzey bölgeleri (snappy yama adları)'),
-        h('div.faint', 'Daha kolayı: Sınırlar bölümünde "Yüz seçerek adlandır"a basıp yüzlere 3B görünümde tıklayın.'),
-        row(n.kind === 'import' ? 'Dosyadaki bölgeleri koru' : 'Her yüzey ayrı bölge', toggle(n.split, (v) => set((x) => { x.split = v; })),
+        h('div.faint', isFillet(n) ? 'Ad verilmezse radyus / pah yüzeyi komşu yüzün adını alır (giriş / çıkış adlı yüzü atlar).'
+          : 'Daha kolayı: Sınırlar bölümünde "Yüz seçerek adlandır"a basıp yüzlere 3B görünümde tıklayın.'),
+        isFillet(n) ? null : row(n.kind === 'import' ? 'Dosyadaki bölgeleri koru' : 'Her yüzey ayrı bölge', toggle(n.split, (v) => set((x) => { x.split = v; })),
           n.kind === 'import' ? 'Kapalıysa tüm yüzey gövde adını alır' : 'Açıkken her yüzey ad_yüz biçiminde ayrı bölge olur; aşağıdan tek tek yeniden adlandırılabilir (ör. inlet, outlet)'));
       // grup adlandırma (profil / döndürme): tüm yan yüzler ve kapaklar tek adla
       if (n.kind === 'extrude' || n.kind === 'revolve' || isSketchFeature(n)) {
@@ -1179,8 +1388,9 @@ export default async function render(root, ctx) {
       }), { placeholder: 'ör. walls' }), 'Tüm yüzleri tek yamaya toplar (tek tek / grup adı verilenler hariç)', { cls: 'cad-face' }));
       if (faces.length <= 40) {
         for (const key of faces) {
-          const def = (() => { const t = { ...n, regions: {} }; return regionName(t, key); })();
-          rg.appendChild(row(isSketchFeature(n) && /^e\d+$/.test(key) ? `Yan yüz (${key})` : FACE_LABELS[key] || key, input((n.regions || {})[key] || '', (v) => set((x) => {
+          const def = isFillet(n) ? filletDefaultName(ST.model, n, key) : (() => { const t = { ...n, regions: {} }; return regionName(t, key); })();
+          const lbl = isFillet(n) ? `${P.mode === 'chamfer' ? 'Pah' : 'Radyus'} yüzeyi (${key})` : isSketchFeature(n) && /^e\d+$/.test(key) ? `Yan yüz (${key})` : FACE_LABELS[key] || key;
+          rg.appendChild(row(lbl, input((n.regions || {})[key] || '', (v) => set((x) => {
             x.regions = x.regions || {};
             if (v.trim()) x.regions[key] = word(v); else delete x.regions[key];
           }), { placeholder: def }), null, { cls: 'cad-face' }));
@@ -1193,6 +1403,39 @@ export default async function render(root, ctx) {
     const err = ST.ev.errors.get(n.id);
     if (err) props.appendChild(h('div.error-box', err));
     else if (ST.ev.notes.get(n.id)) props.appendChild(h('div.warn-box', '⚠ ' + ST.ev.notes.get(n.id)));
+  }
+
+  /** Radyus / pah düğümü: tür, ölçü, segment, seçili kenarlar ve kenar seçim kipi. */
+  function filletProps(n, f, set, numRow) {
+    const P = n.params || {};
+    const ch = P.mode === 'chamfer';
+    f.appendChild(row('Tür', select([['round', 'Radyus (yuvarlatma)'], ['chamfer', 'Pah (düz kesim)']], ch ? 'chamfer' : 'round', (v) => set((x) => { x.params.mode = v; }))));
+    numRow(ch ? 'Pah mesafesi' : 'Yarıçap', 'r', ch ? 'Kenardan iki yüz boyunca eşit geri çekilme' : 'Yuvarlatma yarıçapı (komşu yüzden büyük olamaz)');
+    if (!ch) numRow('Segment', 'seg', '90°lik kenarın yayındaki yüz sayısı (pürüzsüzlük)', '', { int: true, min: 1 });
+    const D = edgeData(n);
+    const have = new Map(D ? D.E.map((e) => [e.key, e]) : []);
+    const lst = h('div.stack.cad-operands');
+    for (const e of P.edges || []) {
+      const E = have.get(pairKey(e));
+      const kind = !D ? '' : !E ? 'bulunamadı' : E.convex === true ? 'dış kenar' : E.convex === false ? 'iç kenar (dolgu)' : 'karışık';
+      lst.appendChild(h('div.hstack',
+        h('span.cad-role', { class: E || !D ? '' : 'warn', title: E ? (E.convex === false ? 'İç köşe: malzeme eklenir' : 'Dış köşe: malzemeden kesilir') : 'Bu iki yüz artık buluşmuyor (gövde değişmiş olabilir)' }, e.id),
+        h('span.grow.mono', { title: edgeLabel(e) }, edgeLabel(e)),
+        kind ? h('span.faint', kind) : null,
+        iconBtn('x', 'Kenarı çıkar', () => set((x) => {
+          x.params.edges = (x.params.edges || []).filter((y) => y.id !== e.id);
+          if (x.regions) delete x.regions[e.id];
+        }), { size: 13 })));
+    }
+    f.appendChild(row(`Kenarlar (${(P.edges || []).length})`, lst, 'Aynı iki yüzün buluştuğu bütün kenar parçaları (ör. dizi kopyaları) birlikte işlenir'));
+    const on = ST.edgeMode === n.id;
+    f.appendChild(h('div.btn-row',
+      btn(on ? 'Kenar seçimini bitir' : 'Kenar seç', () => setEdgeMode(on ? null : n.id), { small: true, primary: !on, icon: on ? 'check' : 'target', title: '3B görünümde kenarlara tıklayın (Esc: bitir)' }),
+      btn('Tüm kenarlar', () => { if (D) set((x) => addEdges(x.params, D.E)); }, { small: true, title: 'Gövdenin bütün keskin kenarlarını seç' }),
+      btn('Temizle', () => set((x) => { for (const e of x.params.edges || []) if (x.regions) delete x.regions[e.id]; x.params.edges = []; }), { small: true, ghost: true })));
+    if (on) f.appendChild(h('div.info-box', 'Kenar seçimi açık: 3B görünümde gri kenarlara tıklayın (seçililer turuncu; yeniden tıklamak çıkarır). ',
+      'Gösterilen gövde radyusun sonucudur; kenar çizgileri işlenmemiş gövdeninkilerdir. Esc ya da "Kenar seçimini bitir" ile çıkın.'));
+    if (D && !D.E.length) f.appendChild(h('div.faint', 'Bu gövdede keskin kenar bulunamadı (ör. küre).'));
   }
 
   /** Bölme düğümü: bölge tablosu (ad, tür, sıra, görünürlük), gövde ekleme, çözme. */
@@ -1475,6 +1718,26 @@ export default async function render(root, ctx) {
     const R = regionData();
     const rmap = new Map(R ? R.regions.map((r) => [r.id, r]) : []);
     const rcol = regionColors(R);
+    // kenar seçim kipi (radyus / pah düğümü seçili): diğer gövdeler soluk ve tıklanamaz
+    const fn = ST.edgeMode ? byId(m, ST.edgeMode) : null;
+    const edgeOn = !!fn && isFillet(fn) && ST.sel.length === 1 && ST.sel[0] === fn.id && !ST.faceMode;
+    if (ST.edgeMode && !edgeOn) { ST.edgeMode = null; ST.edgeHover = null; }
+    syncHover();
+    if (edgeOn) {
+      bodies.forEach((b, i) => {
+        if (b.node.id === fn.id || (b.piece && ST.pieceHidden.has(b.id))) return;
+        addBody(`cad:${b.id}`, meshOf(b.polys), PALETTE[i % PALETTE.length], { name: b.node.name, opacity: 0.14, pickable: false, ghost: true });
+      });
+      drawEdgeMode(fn);
+      drawSketches(m);
+      refreshTree();
+      drawResult(performance.now() - t0);
+      drawTree();
+      const sig = JSON.stringify([...ST.ev.errors, ...ST.ev.notes]);
+      if (sig !== ST.noteSig || ST.propsPending) { ST.noteSig = sig; ST.propsPending = false; drawProps(); }
+      partNote(R);
+      return;
+    }
     if (ST.faceMode) {
       // yüz seçim kipi: her kaynak yüz ayrı nesne, yama adının rengiyle; seçili yüzler sarı.
       // Bölme parçalarında yalnızca gerçek dış sınır yüzleri seçilebilir; arayüzler ayrı (mor) çizilir.
@@ -1613,6 +1876,7 @@ export default async function render(root, ctx) {
 
   function setFaceMode(on) {
     ST.faceMode = !!on;
+    if (on && ST.edgeMode) { ST.edgeMode = null; ST.edgeHover = null; syncHover(); drawProps(); }
     if (!on) ST.faceSel = [];
     bndSec.classList.add('open');
     drawBoundaries();

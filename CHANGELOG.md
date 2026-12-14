@@ -21,6 +21,15 @@ All notable changes to myFoam. Dates are in YYYY-MM-DD.
   conflicts or adds nothing is not added. The side panel lists the constraints of the selected entity.
 - The sketch properties in the CAD panel show whether the sketch is fully defined and list its dimensions: changing
   one solves the sketch again and updates every solid built from it. Sketches without constraints work as before.
+- **Fillets and chamfers on solids** (*Fillet / Chamfer* in the CAD panel): select a body, click its edges in the 3D
+  view (or *All edges*) and give a radius or a chamfer distance. Outer edges are cut, inner edges are filled; edges
+  that meet at a corner are mitred, and a corner where three rounded edges meet gets a spherical patch. The step sits
+  in the model tree above the body, so changing the body's size or sketch updates the rounded result, and removing
+  the step restores the body. An edge is remembered by the two faces that meet there, so it survives parametric
+  changes; an edge that no longer exists, a radius too large for its faces, or an edge whose rounding would leave
+  the surface open (it can happen where two curved faces meet) is skipped with a note instead of breaking the model,
+  and a radius of zero leaves the body as it is. The new surfaces join the patch of a neighbouring face (skipping one named inlet or outlet)
+  unless you name them yourself.
 
 ## 1.10.0 — 2026-12-10
 

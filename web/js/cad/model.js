@@ -6,6 +6,7 @@ import {
 } from './kernel.js';
 import { buildFeature, sketchRefs, featureFaceKeys, isSketchFeature, SKETCH_FEATURES } from './features.js';
 import { newSketchParams, polylineEnts, addEnt, mkLine } from './sketch.js';
+import { applyFillet } from './fillet.js';
 
 export const KINDS = {
   box: { label: 'Kutu', icon: 'box', faces: ['xmin', 'xmax', 'ymin', 'ymax', 'zmin', 'zmax'] },
@@ -21,6 +22,7 @@ export const KINDS = {
   import: { label: 'STL içe aktarma', icon: 'upload', faces: null },
   boolean: { label: 'Boolean', icon: 'union', faces: [] },
   pattern: { label: 'Dizi', icon: 'pattern', faces: [] },
+  fillet: { label: 'Radyus / Pah', icon: 'skFillet', faces: null },
   partition: { label: 'Bölme (bölgeler)', icon: 'layers', faces: [] },
   sketch: { label: 'Taslak', icon: 'sketch', faces: [] },
   sk_extrude: { label: 'Çekme (taslaktan)', icon: 'extrude', faces: null },
@@ -54,12 +56,16 @@ export const DEFAULTS = {
   sk_revolve: { sketch: null, regionSel: null, axis: 'y', angle: 360, n: 48 },
   sweep: { profile: null, path: null, regionSel: null },
   loft: { sections: [] },
+  // kenar: { id: 'r<k>', a, b } = buluşan iki yüzün kaynak etiketi (a: seçimde alanı büyük olan; yüzey adı ondan gelir)
+  fillet: { mode: 'round', r: 0.05, seg: 8, edges: [], eseq: 0 },
 };
 
 export { SKETCH_FEATURES, isSketchFeature, sketchRefs };
 export const isSketch = (n) => !!n && n.kind === 'sketch';
 /** Bölme düğümü: çocukları örtüşmeyen ayrı gövdelere (bölgelere) ayırır; tek katı üretmez. */
 export const isPartition = (n) => !!n && n.kind === 'partition';
+/** Radyus / pah düğümü: tek çocuk gövdenin seçili kenarlarını yuvarlatır ya da pahlar. */
+export const isFillet = (n) => !!n && n.kind === 'fillet';
 export const REGION_KINDS = { fluid: 'akışkan', solid: 'katı' };
 
 /** OpenFOAM kelimesi (yama/bölge adı) */
@@ -252,6 +258,7 @@ export function facesOf(node, importInfo, model) {
   }
   if (node.kind === 'import') return (importInfo && importInfo.regions) || [];
   if (isSketchFeature(node)) return model ? featureFaceKeys(model, node) : [];
+  if (node.kind === 'fillet') return ((node.params || {}).edges || []).map((e) => e.id);
   return [];
 }
 
@@ -268,7 +275,7 @@ export function newNode(model, kind, extra = {}) {
   const base = KINDS[kind] ? KINDS[kind].label : kind;
   const used = new Set(model.nodes.map((n) => n.name));
   const stem = word({ box: 'kutu', cylinder: 'silindir', cone: 'koni', sphere: 'kure', torus: 'simit', tube: 'boru', wedge: 'kama',
-    extrude: 'profil', revolve: 'donel', bend: 'dirsek', import: 'stl', boolean: 'govde', pattern: 'dizi', partition: 'bolme',
+    extrude: 'profil', revolve: 'donel', bend: 'dirsek', import: 'stl', boolean: 'govde', pattern: 'dizi', partition: 'bolme', fillet: 'radyus',
     sketch: 'taslak', sk_extrude: 'cekme', sk_revolve: 'donme', sweep: 'supurme', loft: 'loft' }[kind] || base);
   let i = 1;
   while (used.has(`${stem}${i}`)) i++;
@@ -334,7 +341,7 @@ export function removeNode(model, id) {
   model.nodes = model.nodes.filter((n) => !del.has(n.id));
   // içi boşalan boolean/diziler de silinir
   for (const n of [...model.nodes]) {
-    if (['boolean', 'pattern', 'partition'].includes(n.kind) && (!n.children || !n.children.length)) removeNode(model, n.id);
+    if (['boolean', 'pattern', 'partition', 'fillet'].includes(n.kind) && (!n.children || !n.children.length)) removeNode(model, n.id);
   }
 }
 
@@ -352,24 +359,32 @@ export function dissolve(model, id) {
  * hemen ardına eklenir; bölme düğümünde bölge ayarları (parts) yeni çocuk kimliklerine taşınır. → yeni düğüm kimliği
  */
 export function cloneSubtree(model, id) {
+  const idMap = {};                       // eski düğüm kimliği → kopyası (bütün alt ağaç)
+  const fillets = [];
   const rec = (sid) => {
     const src = byId(model, sid);
     const cp = newNode(model, src.kind);
     const newId = cp.id;
+    idMap[sid] = newId;
     Object.assign(cp, JSON.parse(JSON.stringify(src)), { id: newId, name: word(src.name + '_k') });
     if (src.children) {
-      const map = {};
-      cp.children = src.children.map((c) => { const nc = rec(c); map[c] = nc; return nc; });
+      cp.children = src.children.map((c) => rec(c));
       if (src.parts) {
         cp.parts = {};
-        for (const [k, v] of Object.entries(src.parts)) if (map[k]) cp.parts[map[k]] = JSON.parse(JSON.stringify(v));
+        for (const [k, v] of Object.entries(src.parts)) if (idMap[k]) cp.parts[idMap[k]] = JSON.parse(JSON.stringify(v));
       }
     }
+    if (cp.kind === 'fillet') fillets.push(cp);
     return newId;
   };
   const nid = rec(id);
-  const par = parentOf(model, id);
-  if (par && par.id !== nid) par.children.splice(par.children.indexOf(id) + 1, 0, nid);
+  // radyus kenarları alt ağaçtaki yüzlere başvurur: kopyanın yüzlerine taşı
+  const remap = (tag) => { const { id: tid, key } = parseTag(tag); return tid && idMap[tid] ? srcTag(idMap[tid], key) : tag; };
+  for (const f of fillets) for (const e of (f.params && f.params.edges) || []) { e.a = remap(e.a); e.b = remap(e.b); }
+  // tek çocuklu düğümler (dizi, radyus) yalnız ilk çocuğu işler: kopya onların içine değil yanına gider
+  let at = id, par = parentOf(model, id);
+  while (par && (par.kind === 'pattern' || par.kind === 'fillet')) { at = par.id; par = parentOf(model, par.id); }
+  if (par && par.id !== nid) par.children.splice(par.children.indexOf(at) + 1, 0, nid);
   return nid;
 }
 
@@ -409,10 +424,38 @@ export function parseTag(tag) {
 }
 
 /** Kaynak yüzün yama adı */
-export function tagName(model, tag) {
+export function tagName(model, tag) { return nameOfTag(model, tag, new Set()); }
+
+function nameOfTag(model, tag, seen) {
   const { id, key } = parseTag(tag);
   const n = id && byId(model, id);
+  if (n && n.kind === 'fillet') return filletName(model, n, key, seen);
   return n ? regionName(n, key) : word(key);
+}
+
+const IO_NAME = /inlet|outlet|giris|cikis/i;
+
+/**
+ * Radyus / pah yüzeyinin yama adı: verilmişse kendi adı; verilmemişse kenarın a yüzünün adı (genelde duvar), o
+ * giriş/çıkış adlıysa ve b değilse b'nin adı. Böylece kenar yuvarlayınca yeni bir yama doğmaz.
+ */
+function filletName(model, n, key, seen = new Set()) {
+  const rg = n.regions || {};
+  const over = rg[key] || rg['@all'];
+  if (over && String(over).trim()) return word(over);
+  const e = ((n.params || {}).edges || []).find((x) => x.id === key);
+  if (!e || seen.has(n.id)) return word(n.name);
+  seen.add(n.id);
+  const na = nameOfTag(model, e.a, seen), nb = nameOfTag(model, e.b, seen);
+  seen.delete(n.id);
+  return IO_NAME.test(na) && !IO_NAME.test(nb) ? nb : na;
+}
+
+/** Radyus / pah yüzeyinin adı verilmezse alacağı (devralınan) ad */
+export function filletDefaultName(model, n, key) {
+  const { [key]: _own, '@all': _all, ...rest } = n.regions || {};
+  void _own; void _all;
+  return filletName(model, { ...n, regions: rest }, key);
 }
 
 /** "kutu1 · x min" gibi okunur yüz etiketi */
@@ -420,6 +463,7 @@ export function faceLabel(model, tag) {
   const { id, key } = parseTag(tag);
   if (id === IFACE) return `arayüz · ${key}`;
   const n = id && byId(model, id);
+  if (n && n.kind === 'fillet') return `${n.name} · ${(n.params || {}).mode === 'chamfer' ? 'pah' : 'radyus'} ${key}`;
   return `${n ? n.name : '?'} · ${FACE_LABELS[key] || key}`;
 }
 
@@ -451,6 +495,16 @@ export function namedMesh(model, me) {
 function nodeMatrix(n) {
   const tf = n.tf || {};
   return trs(tf.t || [0, 0, 0], tf.r || [0, 0, 0], tf.s || [1, 1, 1]);
+}
+
+/**
+ * Düğümün katısını (Evaluator.solid) dünya koordinatlarına taşıyan matris: bütün üst düğümlerin dönüşümleri
+ * (en dıştaki önce). Üst düzey düğümde null (birim).
+ */
+export function placement(model, id) {
+  let M = null;
+  for (let p = parentOf(model, id), guard = 0; p && guard < 1000; p = parentOf(model, p.id), guard++) M = M ? mul(nodeMatrix(p), M) : nodeMatrix(p);
+  return M;
 }
 
 // ---------------------------------------------------------------------------
@@ -643,6 +697,22 @@ export class Evaluator {
         acc = union(acc, transform(src, T));
       }
       return transform(acc, M);
+    }
+    if (n.kind === 'fillet') {
+      const src = this.solid(model, (n.children || [])[0]);
+      if (!src.length) return [];
+      const p = n.params || {};
+      const r = Number(p.r);
+      // geçersiz ölçü: gövde kaybolmasın (dışa aktarmadan düşmesin), olduğu gibi geçer
+      if (!(r > 0) || !isFinite(r)) { this._note = 'Yarıçap / pah mesafesi sıfırdan büyük olmalı'; return transform(src, M); }
+      const edges = (p.edges || []).filter((e) => e && e.id && e.a && e.b);
+      if (!edges.length) { this._note = 'Kenar seçilmedi: gövde olduğu gibi kalıyor'; return transform(src, M); }
+      const R = applyFillet(src, {
+        mode: p.mode === 'chamfer' ? 'chamfer' : 'round', r, seg: Math.max(1, Math.min(64, Math.round(Number(p.seg) || 8))),
+        edges, tagOf: (e) => srcTag(n.id, e.id),
+      });
+      if (R.notes.length) this._note = R.notes.join('; ');
+      return transform(R.polys, M);
     }
     let local;
     if (n.kind === 'sketch') return [];

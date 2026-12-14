@@ -117,5 +117,10 @@
  "OpenFOAM katsayı dosyası (t={0}): {1}": "OpenFOAM coefficient file (t={0}): {1}",
  "Ad": "Name",
  "Yüz alanı": "Area",
- "referans": "reference"
+ "referans": "reference",
+ "Radyus / Pah": "Fillet / Chamfer",
+ "Radyus (yuvarlatma)": "Fillet (round)",
+ "radyus": "fillet",
+ "pah": "chamfer",
+ "kaynak": "source"
 }

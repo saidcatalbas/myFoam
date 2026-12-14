@@ -3827,6 +3827,40 @@
   "Varsayılan çekirdek sayısı": "默认核心数",
   "Yaz ve durdur": "写出并停止",
   "Yazarın koyduğu bir lisans koşulu yoktur: herkes dilediği gibi indirebilir, kullanabilir, değiştirebilir ve dağıtabilir. Yazılım olduğu gibi, hiçbir garanti olmadan sunulur. Paketteki üçüncü taraf bileşenler (OpenFOAM, Python, MS-MPI, MSYS2/GCC) kendi lisanslarına tabidir.": "作者未设置任何许可条款：任何人均可自由下载、使用、修改和分发。软件按“原样”提供，不提供任何担保。软件包中的第三方组件（OpenFOAM、Python、MS-MPI、MSYS2/GCC）受各自许可证约束。",
+  "pah mesafesi": "倒角距离",
+  "yarıçap": "半径",
+  "Kenar seçilmedi: gövde olduğu gibi kalıyor": "未选择边：实体保持不变",
+  "Yarıçap / pah mesafesi sıfırdan büyük olmalı": "半径 / 倒角距离必须大于零",
+  "3B görünümde kenarlara tıklayın (Esc: bitir)": "在三维视图中点击边（Esc：完成）",
+  "3B görünümde kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: bitir": "在三维视图中点击边（再次点击取消选择）。Esc：完成",
+  "3B görünümde yuvarlatılacak kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: kenar seçimini bitir": "在三维视图中点击要倒圆的边（再次点击取消选择）。Esc：结束选边",
+  "90°lik kenarın yayındaki yüz sayısı (pürüzsüzlük)": "90° 边圆弧上的面数（光滑度）",
+  "Ad verilmezse radyus / pah yüzeyi komşu yüzün adını alır (giriş / çıkış adlı yüzü atlar).": "未命名时，圆角 / 倒角面沿用相邻面的名称（跳过名为 inlet / outlet 的面）。",
+  "Aynı iki yüzün buluştuğu bütün kenar parçaları (ör. dizi kopyaları) birlikte işlenir": "同两个面相交处的所有边段（例如阵列副本）一起处理",
+  "Bu gövdede keskin kenar bulunamadı (ör. küre).": "该实体没有尖锐边（例如球体）。",
+  "Bu iki yüz artık buluşmuyor (gövde değişmiş olabilir)": "这两个面已不再相交（实体可能已更改）",
+  "Dış köşe: malzemeden kesilir": "外角：切除材料",
+  "Gösterilen gövde radyusun sonucudur; kenar çizgileri işlenmemiş gövdeninkilerdir. Esc ya da \"Kenar seçimini bitir\" ile çıkın.": "显示的实体是圆角结果；边线属于未处理的实体。按 Esc 或“结束选边”退出。",
+  "Gövdenin bütün keskin kenarlarını seç": "选择实体的所有尖锐边",
+  "Kenar seç": "选边",
+  "Kenar seç (3B görünümde)": "选边（在三维视图中）",
+  "Kenar seçimi açık: 3B görünümde gri kenarlara tıklayın (seçililer turuncu; yeniden tıklamak çıkarır).": "选边已开启：在三维视图中点击灰色边（已选为橙色；再次点击移除）。",
+  "Kenar seçimini bitir": "结束选边",
+  "Kenardan iki yüz boyunca eşit geri çekilme": "沿两个面自边等距后退",
+  "Kenarı çıkar": "移除边",
+  "Pah (düz kesim)": "倒角（平切）",
+  "Pah mesafesi": "倒角距离",
+  "Radyus": "圆角",
+  "Radyus / pah için tek gövde seçin": "请选择单个实体进行圆角 / 倒角",
+  "Radyusu kaldır (gövdeyi geri al)": "移除圆角（恢复实体）",
+  "Seçili gövdenin kenarlarını 3B görünümde seçip yuvarlatın (radyus) ya da pahlayın": "在三维视图中选择所选实体的边并倒圆角或倒角",
+  "Tüm kenarlar": "所有边",
+  "Yuvarlatma yarıçapı (komşu yüzden büyük olamaz)": "圆角半径（不能大于相邻面）",
+  "dış kenar": "外边",
+  "iç kenar (dolgu)": "内边（填充）",
+  "karışık": "混合",
+  "kenar (imleç)": "边（光标）",
+  "İç köşe: malzeme eklenir": "内角：添加材料",
   "Zaman klasörleri": "时间目录",
   "iş yok": "没有作业",
   "k hücre": "千单元",
@@ -5622,7 +5656,12 @@
   "viskoz": "黏性",
   "Ad": "名称",
   "Yüz alanı": "面积",
-  "referans": "参考"
+  "referans": "参考",
+  "Radyus / Pah": "圆角 / 倒角",
+  "Radyus (yuvarlatma)": "圆角（倒圆）",
+  "radyus": "圆角",
+  "pah": "倒角",
+  "kaynak": "源"
  },
  "patterns": [
   [
@@ -6038,6 +6077,10 @@
    "永久删除快照“{0}”？此操作无法撤销；算例自己的文件不会改变。"
   ],
   [
+   "{0} kenar atlandı (bu kenarda yüzey kapalı kalmadı; ölçüyü ya da segment sayısını değiştirmeyi deneyin): {1}",
+   "已跳过 {0} 条边（该边处表面未能保持闭合；请尝试其他尺寸或段数）：{1}"
+  ],
+  [
    "{0} ile {1} arasında arayüz oluşmadı: modelde bu iki bölge birbirine değiyor ama mesh'te ortak yüzleri yok.",
    "{0} 与 {1} 之间未形成界面：这两个区域在模型中相互接触，但在网格中没有公共面。"
   ],
@@ -6442,6 +6485,10 @@
    "{0} 辐射模型要求 {1}/{2}/{3} 文件，且每个边界上都有辐射条件。"
   ],
   [
+   "{0} kenar atlandı ({1} komşu yüzden ya da kenar eğriliğinden büyük): {2}",
+   "已跳过 {0} 条边（{1} 大于相邻面或边的曲率）：{2}"
+  ],
+  [
    "'{0}' OpenFOAM'da {1} modülünde (lib{2}.so). Make/options'a {3} eklenmeli.",
    "'{0}' 位于 OpenFOAM 的 {1} 模块（lib{2}.so）中。必须将 {3} 添加到 Make/options。"
   ],
@@ -6812,6 +6859,10 @@
   [
    "son hücre {0} m, hücre oranı r={1} → simpleGrading {2}",
    "最后一个单元 {0} m，单元比 r={1} → simpleGrading {2}"
+  ],
+  [
+   "{0} kenar bulunamadı (gövde değişmiş olabilir): {1}",
+   "未找到 {0} 条边（实体可能已更改）：{1}"
   ],
   [
    "Bu vakanın kütüphaneleri (controlDict libs: {0})",
@@ -8978,6 +9029,10 @@
    "{0}：量纲错误"
   ],
   [
+   "{0}: seçili kenarlar",
+   "{0}：已选边"
+  ],
+  [
    "{0} yama · {1} alan ({2}/)",
    "{0} 个边界面 · {1} 个场（{2}/）"
   ],
@@ -9562,6 +9617,10 @@
    "壁面：最小 {0}"
   ],
   [
+   "Kenarlar ({0})",
+   "边（{0}）"
+  ],
+  [
    "{0} açık kenar",
    "{0} 条开放边"
   ],
@@ -9644,6 +9703,14 @@
   [
    "{0}Final ekle",
    "添加 {0}Final"
+  ],
+  [
+   "{0} yüzeyi ({1})",
+   "{0}面（{1}）"
+  ],
+  [
+   "{0}: kenarlar",
+   "{0}：边"
   ],
   [
    "{0} (işlenen)",
@@ -9824,6 +9891,10 @@
   [
    ", {0} hücre",
    "，{0} 个单元"
+  ],
+  [
+   "{0} (sonuç)",
+   "{0}（结果）"
   ],
   [
    "konum ({0})",

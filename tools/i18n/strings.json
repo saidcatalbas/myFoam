@@ -974,15 +974,6 @@
 ]
 },
 {
-"src": "bulunamadı",
-"kind": "exact",
-"files": [
-"server/app.py",
-"server/coded.py",
-"server/study.py"
-]
-},
-{
 "src": "bölge mesh'i yok",
 "kind": "exact",
 "files": [
@@ -24385,6 +24376,41 @@
 ]
 },
 {
+"src": "pah mesafesi",
+"kind": "exact",
+"files": [
+"web/js/cad/fillet.js"
+]
+},
+{
+"src": "yarıçap",
+"kind": "exact",
+"files": [
+"web/js/cad/fillet.js"
+]
+},
+{
+"src": "{0} kenar atlandı (bu kenarda yüzey kapalı kalmadı; ölçüyü ya da segment sayısını değiştirmeyi deneyin): {1}",
+"kind": "pattern",
+"files": [
+"web/js/cad/fillet.js"
+]
+},
+{
+"src": "{0} kenar atlandı ({1} komşu yüzden ya da kenar eğriliğinden büyük): {2}",
+"kind": "pattern",
+"files": [
+"web/js/cad/fillet.js"
+]
+},
+{
+"src": "{0} kenar bulunamadı (gövde değişmiş olabilir): {1}",
+"kind": "pattern",
+"files": [
+"web/js/cad/fillet.js"
+]
+},
+{
 "src": "Delik dış sınıra bağlanamadı (profil kendini kesiyor olabilir)",
 "kind": "exact",
 "files": [
@@ -24540,6 +24566,13 @@
 ]
 },
 {
+"src": "Kenar seçilmedi: gövde olduğu gibi kalıyor",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
 "src": "Kesiştir (∩)",
 "kind": "exact",
 "files": [
@@ -24595,6 +24628,14 @@
 "kind": "exact",
 "files": [
 "web/js/cad/model.js"
+]
+},
+{
+"src": "Radyus / Pah",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js",
+"web/js/panels/cad.js"
 ]
 },
 {
@@ -24663,6 +24704,13 @@
 },
 {
 "src": "Yalnızca nokta listeli profil çekme / döndürme dönüştürülebilir",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
+"src": "Yarıçap / pah mesafesi sıfırdan büyük olmalı",
 "kind": "exact",
 "files": [
 "web/js/cad/model.js"
@@ -25759,7 +25807,8 @@
 "src": "Pah",
 "kind": "exact",
 "files": [
-"web/js/cad/sketcher.js"
+"web/js/cad/sketcher.js",
+"web/js/panels/cad.js"
 ]
 },
 {
@@ -28211,7 +28260,28 @@
 ]
 },
 {
+"src": "3B görünümde kenarlara tıklayın (Esc: bitir)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "3B görünümde kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: bitir",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "3B görünümde taslak düzlemi olacak düz bir gövde yüzüne tıklayın (Esc: iptal)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "3B görünümde yuvarlatılacak kenarlara tıklayın (yeniden tıklamak seçimden çıkarır). Esc: kenar seçimini bitir",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28232,6 +28302,13 @@
 ]
 },
 {
+"src": "90°lik kenarın yayındaki yüz sayısı (pürüzsüzlük)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Ad (yama adlarında; bölge adı ayrıca verilmediyse onda da kullanılır):",
 "kind": "exact",
 "files": [
@@ -28240,6 +28317,13 @@
 },
 {
 "src": "Ad ver",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Ad verilmezse radyus / pah yüzeyi komşu yüzün adını alır (giriş / çıkış adlı yüzü atlar).",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28324,6 +28408,13 @@
 },
 {
 "src": "Aynı gruptaki tüm yüzleri seç",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Aynı iki yüzün buluştuğu bütün kenar parçaları (ör. dizi kopyaları) birlikte işlenir",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28536,6 +28627,20 @@
 },
 {
 "src": "Bu düğüm zaten bölgelere ayrılmış: türleri Özellikler bölümünden değiştirin, yeni gövde eklemek için bölmeyle birlikte o gövdeyi de seçin.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bu gövdede keskin kenar bulunamadı (ör. küre).",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bu iki yüz artık buluşmuyor (gövde değişmiş olabilir)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28951,6 +29056,13 @@
 ]
 },
 {
+"src": "Dış köşe: malzemeden kesilir",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Dış yarıçap",
 "kind": "exact",
 "files": [
@@ -29101,6 +29213,13 @@
 ]
 },
 {
+"src": "Gösterilen gövde radyusun sonucudur; kenar çizgileri işlenmemiş gövdeninkilerdir. Esc ya da \"Kenar seçimini bitir\" ile çıkın.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Gövde",
 "kind": "exact",
 "files": [
@@ -29186,6 +29305,13 @@
 },
 {
 "src": "Gövdenin arkasında, gövde boyu katı (art iz için ≥ 5)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Gövdenin bütün keskin kenarlarını seç",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29354,6 +29480,55 @@
 },
 {
 "src": "Kaynak gövdeyi seç (boyutlarını düzenlemek için)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kenar seç",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kenar seç (3B görünümde)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kenar seçimi açık: 3B görünümde gri kenarlara tıklayın (seçililer turuncu; yeniden tıklamak çıkarır).",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kenar seçimini bitir",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kenardan iki yüz boyunca eşit geri çekilme",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kenarlar ({0})",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kenarı çıkar",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29712,6 +29887,20 @@
 ]
 },
 {
+"src": "Pah (düz kesim)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Pah mesafesi",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Pay",
 "kind": "exact",
 "files": [
@@ -29783,6 +29972,34 @@
 },
 {
 "src": "Profil/döndürme gövdelerinde tüm yan yüzler ya da kapaklar",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Radyus",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Radyus (yuvarlatma)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Radyus / pah için tek gövde seçin",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Radyusu kaldır (gövdeyi geri al)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29896,6 +30113,13 @@
 },
 {
 "src": "Seçili gövdelerin ortak hacmi",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Seçili gövdenin kenarlarını 3B görünümde seçip yuvarlatın (radyus) ya da pahlayın",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30180,6 +30404,15 @@
 ]
 },
 {
+"src": "Temizle",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"web/js/panels/case.js",
+"server/app.py"
+]
+},
+{
 "src": "Ters yönde",
 "kind": "exact",
 "files": [
@@ -30195,6 +30428,13 @@
 },
 {
 "src": "Toplam açı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Tüm kenarlar",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30420,6 +30660,13 @@
 ]
 },
 {
+"src": "Yuvarlatma yarıçapı (komşu yüzden büyük olamaz)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Yön",
 "kind": "exact",
 "files": [
@@ -30535,6 +30782,16 @@
 ]
 },
 {
+"src": "bulunamadı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"server/app.py",
+"server/coded.py",
+"server/study.py"
+]
+},
+{
 "src": "bölge arayüzü",
 "kind": "exact",
 "files": [
@@ -30591,6 +30848,13 @@
 ]
 },
 {
+"src": "dış kenar",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "en dar yer ≈ {0} {1}",
 "kind": "pattern",
 "files": [
@@ -30619,6 +30883,13 @@
 ]
 },
 {
+"src": "iç kenar (dolgu)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "kapalı olmayan bölge: {0}",
 "kind": "pattern",
 "files": [
@@ -30634,6 +30905,20 @@
 },
 {
 "src": "kapalı, manifold ✓",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "karışık",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "kenar (imleç)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30755,6 +31040,13 @@
 "files": [
 "web/js/panels/cad.js",
 "web/js/panels/mesh.js"
+]
+},
+{
+"src": "{0} (sonuç)",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
 ]
 },
 {
@@ -30905,6 +31197,13 @@
 ]
 },
 {
+"src": "{0} yüzeyi ({1})",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "{0} · hacim {1} {2}³",
 "kind": "pattern",
 "files": [
@@ -30927,6 +31226,20 @@
 },
 {
 "src": "{0}: başka hiçbir bölgeye değmiyor; bu bölge(ler) ile diğerleri arasında ısı geçişi olmaz.",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "{0}: kenarlar",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "{0}: seçili kenarlar",
 "kind": "pattern",
 "files": [
 "web/js/panels/cad.js"
@@ -31199,6 +31512,13 @@
 },
 {
 "src": "İç akış (gövdeyi ince bir kutuyla sar)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "İç köşe: malzeme eklenir",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -31598,14 +31918,6 @@
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
-]
-},
-{
-"src": "Temizle",
-"kind": "exact",
-"files": [
-"web/js/panels/case.js",
-"server/app.py"
 ]
 },
 {

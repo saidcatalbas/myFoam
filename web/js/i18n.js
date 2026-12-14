@@ -123,7 +123,7 @@ function matchPattern(core, depth) {
 }
 
 // text assembled from pieces ("simpleFoam · 845000 hücre · son t=400"): translate piece by piece
-const SEPS = [' · ', ' — ', ' – ', '; ', ' | ', '\n', ' → ', ' ≈ ', ': ', ', '];
+const SEPS = [' ↔ ', ' · ', ' — ', ' – ', '; ', ' | ', '\n', ' → ', ' ≈ ', ': ', ', '];
 function bySegments(s, depth) {
   const out = [];
   // whole sentences (each keeps its full stop), then the separators
