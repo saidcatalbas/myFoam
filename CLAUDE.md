@@ -6,11 +6,11 @@
   (`myFoam.exe` + `runtime\` = OpenFOAM mingw derlemesi, gömülü Python + numpy, MS-MPI, MSYS2/GCC).
 - Tek geliştirici: Salih Said ÇATALBAŞ. Repo: github.com/saidcatalbas/myFoam (`origin`). Lisans: Unlicense (kamu malı).
 - Sürüm **1.10.0** (tek kaynak: `server/app.py` `VERSION`). Son iş (2026-12-10): CAD'den çok bölgeli model
-  (*Bölgelere ayır*, CHT dışa aktarma, bölge mesh sihirbazı) + review düzeltmeleri (`0edc634`). `main` = `origin/main`.
+  (*Bölgelere ayır*, CHT dışa aktarma, bölge mesh sihirbazı) + review düzeltmeleri (`0edc634`).
 - **Süren iş (kullanıcı, 2026-12-13/14): yeni özellikler, sırayla** — (1) taslak ölçü / geometrik kısıt çözücüsü
   (`web/js/cad/constraints.js`, `consdraw.js`) ve (2) katılarda 3B radyus/pah (`web/js/cad/fillet.js`, ağaçta
-  `fillet` düğümü) bitti; ikisi `sketch-constraints` dalında ayrı commit'ler, GitHub'a gönderildi, `main`'e henüz
-  birleşmedi (kullanıcı GitHub'dan indirip deniyor). Tasarım/plan: `docs/superpowers/specs|plans/2026-12-14-*`.
+  `fillet` düğümü) bitti; iki ayrı commit (`09edf3f`, `fabe3f7`), `sketch-constraints` dalından `main`'e ileri
+  sarılarak birleştirildi (2026-12-14). Tasarım/plan: `docs/superpowers/specs|plans/2026-12-14-*`.
   Sıradaki: (3) cfMesh'i Windows paketine ekleme (indirme gerektirir, önce tasarım + onay). Commit/push yalnız
   kullanıcı isteyince.
 - Ayrıntılı Türkçe teknik başvuru: `docs/REFERANS.md` (paneller, mimari, **tam test listesi**). Kullanıcıya dönük
