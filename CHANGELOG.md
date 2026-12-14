@@ -2,7 +2,7 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
-## Unreleased
+## 1.11.0 — 2026-12-14
 
 - **Sketch dimensions and constraints**: the sketch editor has a *Dimension* tool and geometric constraints —
   horizontal, vertical, coincident, point on curve, parallel, perpendicular, tangent, equal, concentric, midpoint,
@@ -28,8 +28,11 @@ All notable changes to myFoam. Dates are in YYYY-MM-DD.
   the step restores the body. An edge is remembered by the two faces that meet there, so it survives parametric
   changes; an edge that no longer exists, a radius too large for its faces, or an edge whose rounding would leave
   the surface open (it can happen where two curved faces meet) is skipped with a note instead of breaking the model,
-  and a radius of zero leaves the body as it is. The new surfaces join the patch of a neighbouring face (skipping one named inlet or outlet)
-  unless you name them yourself.
+  and a radius of zero leaves the body as it is. The new surfaces join the patch of a neighbouring face (skipping one
+  named inlet or outlet) unless you name them yourself.
+- Copying a body that sits inside an array or a fillet step puts the copy next to that step; it used to become a
+  second child that the step ignored, so the copy did not appear.
+- The user manuals in this release are those of 1.10.0 and do not describe sketch constraints and fillets yet.
 
 ## 1.10.0 — 2026-12-10
 

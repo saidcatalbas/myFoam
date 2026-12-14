@@ -5,12 +5,14 @@
   sonuçlar, artı teşhis, derleyici, CHT, parametrik çalışma, rapor ve doğrulama. Windows paketi kurulumsuz çalışır
   (`myFoam.exe` + `runtime\` = OpenFOAM mingw derlemesi, gömülü Python + numpy, MS-MPI, MSYS2/GCC).
 - Tek geliştirici: Salih Said ÇATALBAŞ. Repo: github.com/saidcatalbas/myFoam (`origin`). Lisans: Unlicense (kamu malı).
-- Sürüm **1.10.0** (tek kaynak: `server/app.py` `VERSION`). Son iş (2026-12-10): CAD'den çok bölgeli model
-  (*Bölgelere ayır*, CHT dışa aktarma, bölge mesh sihirbazı) + review düzeltmeleri (`0edc634`).
+- Sürüm **1.11.0** (tek kaynak: `server/app.py` `VERSION`), 2026-12-14'te GitHub Release olarak yayınlandı (1.9.0 ve
+  1.10.0 Release olarak hiç yayınlanmadı; 1.11.0 onları da içerir). 1.10.0: CAD'den çok bölgeli model (*Bölgelere
+  ayır*, CHT dışa aktarma, bölge mesh sihirbazı).
 - **Süren iş (kullanıcı, 2026-12-13/14): yeni özellikler, sırayla** — (1) taslak ölçü / geometrik kısıt çözücüsü
   (`web/js/cad/constraints.js`, `consdraw.js`) ve (2) katılarda 3B radyus/pah (`web/js/cad/fillet.js`, ağaçta
-  `fillet` düğümü) bitti; iki ayrı commit (`09edf3f`, `fabe3f7`), `sketch-constraints` dalından `main`'e ileri
-  sarılarak birleştirildi (2026-12-14). Tasarım/plan: `docs/superpowers/specs|plans/2026-12-14-*`.
+  `fillet` düğümü) bitti, `main`'de ve 1.11.0'da (`09edf3f`, `fabe3f7`). Pakete giren Word/PDF kılavuzlar hâlâ
+  1.10.0'ınki: bu iki özelliği anlatmıyor (yeniden üretmek python-docx ister). Tasarım/plan:
+  `docs/superpowers/specs|plans/2026-12-14-*`.
   Sıradaki: (3) cfMesh'i Windows paketine ekleme (indirme gerektirir, önce tasarım + onay). Commit/push yalnız
   kullanıcı isteyince.
 - Ayrıntılı Türkçe teknik başvuru: `docs/REFERANS.md` (paneller, mimari, **tam test listesi**). Kullanıcıya dönük
@@ -104,7 +106,10 @@ powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-d
 - Her özellik/düzeltmeyle birlikte: `CHANGELOG.md` (İngilizce, kullanıcı diliyle), gerekirse `README.md` +
   `README.tr.md` + `docs/REFERANS.md` (test listesi dahil), yeni test dosyası `tests/test_<alan>.py`, hızlı olanlar CI'a.
 - Sürüm commit'i: `myFoam X.Y.Z: <özet>` + ayrıntılı gövde; düzeltmeler kısa başlık + madde listesi. Sürüm etiketleri
-  `vX.Y.Z` (yerelde v1.8.0'a kadar var; v1.9.0 / v1.10.0 etiketi yok).
+  `vX.Y.Z` (v1.9.0 / v1.10.0 etiketi yok). Release: `build_release.ps1` çıktısı (zip + exe + SHA256SUMS) GitHub
+  CLI ile yüklenir (`C:\Program Files\GitHub CLI\gh.exe`, PATH'te olmayabilir; giriş yapılmış). Notlar TR + EN,
+  önceki Release'lerin biçiminde; runtime exe katmanının onaramayacağı kadar değiştiyse notlara
+  `<!-- myfoam:full-package -->` eklenir (uygulama içi güncelleme o zaman yalnız tam paketi önerir).
 - Build çıktılarını asla commit etme (`myFoam.exe`, zip'ler, `runtime\`, `dist\`, `tools/launcher/obj/`); GitHub
   Release'e eklenir. Runtime/çalışma klasörleri kısa yollu, boşluksuz ve bulut eşitlemesinin dışında olmalı (260 karakter sınırı).
 - `backup/pre-rewrite-main` yerel dalı 1.6.0 öncesi geçmiş yeniden yazımının yedeği; dokunma.
