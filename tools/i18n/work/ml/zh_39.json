@@ -1,0 +1,18 @@
+{
+"): sözlük değil": ")：不是字典",
+"Bu çalışmada CAD parametresi yok": "此研究没有 CAD 参数",
+"CAD modeli kopyalanamadı:": "无法复制 CAD 模型：",
+"CAD modeli kopyalanamadı: {0}": "无法复制 CAD 模型：{0}",
+"CAD modeli okunamadı ({0}): sözlük değil": "无法读取 CAD 模型（{0}）：不是字典",
+"Geçersiz CAD modeli adı:": "无效的 CAD 模型名称：",
+"Geçersiz CAD modeli adı: {0}": "无效的 CAD 模型名称：{0}",
+"Geçersiz geometri kimliği:": "无效的几何 ID：",
+"Geçersiz geometri kimliği: {0}": "无效的几何 ID：{0}",
+"modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin": "没有已发送的副本：请从 CAD 面板重新发送模型",
+"{0} modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin": "模型 {0} 没有已发送的副本：请从 CAD 面板重新发送模型",
+"CAD bölge gövdesinde hücre yok: {0}. Bu bölge çözümde etkisiz kalır: gövde mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)": "CAD 区域实体中没有单元：{0}。此区域对求解没有作用：实体是否位于网格的流体部分内？（请查看 topoSet 日志）",
+"Gizli bölge gövdeleri gönderilmeyecek: {0}. Vakadaki girdileri bu gönderimle kaldırılır ve çözümde etkileri olmaz. Korumak için gövdeleri görünür yapın.": "隐藏的区域实体不会被发送：{0}。它们在算例中的条目会随此次发送被删除，对求解没有作用。如需保留，请将这些实体设为可见。",
+"Gizli bölge gövdesi": "隐藏的区域实体",
+"Model değişti: yeniden gönderin.": "模型已更改：请重新发送。",
+"Model gönderildikten sonra değişti: geometriler temel vakaya gönderilen sürümden üretilir. Değişikliklerin girmesi için modeli yeniden gönderin ve temel vakayı yeniden meshleyin.": "模型在发送后已更改：几何体由发送到基础算例的版本生成。要包含这些更改，请重新发送模型并为基础算例重新划分网格。"
+}

@@ -9,6 +9,7 @@ import { scene, addBoxOutline, addLine, marker, removeMarker, pickPoint, refresh
 import { navigate } from '../actions.js';
 
 let tab = 'zones';
+const CAD_NOTE = 'Bu girdi CAD modelinden gelir; burada yapılan değişiklik bir sonraki Mesh\'e gönder\'de CAD\'deki değerle değişir.';
 let builder = null;          // persisted builder state across re-renders
 
 const CELL_SRC = [
@@ -626,6 +627,9 @@ async function physicsTab(root) {
   const zl = await api.get('zones', { case: S.case });
   const zones = zl.cellZones.map((z) => z.name);
   const mrfF = 'constant/MRFProperties';
+  // CAD bölge gövdelerinden üretilen girdiler (sunucudaki cadzones kaydı): bir sonraki gönderimde CAD'deki değerle yazılır
+  const cg = ((S.summary.cadzones || {}).generated) || {};
+  const cadGen = { mrf: cg.mrf || [], fvoptions: cg.fvoptions || [], fvfile: cg.fvfile || null };
   const fvF = S.summary.dicts && S.summary.dicts['system/fvOptions'] ? 'system/fvOptions' : 'constant/fvOptions';
   const mrf = await loadDict(mrfF, true).catch(() => ({ exists: false }));
   const fvo = await loadDict(fvF, true).catch(() => ({ exists: false }));
@@ -640,7 +644,9 @@ async function physicsTab(root) {
     for (const [k, v] of Object.entries(mrf.data || {})) {
       if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
       msec.body.appendChild(h('div.card', h('div.card-head', icon('refresh', 14), h('span.card-title.mono', k),
+        cadGen.mrf.includes(k) ? h('span.badge.cad-src', { title: CAD_NOTE }, 'CAD\'den') : null,
         iconBtn('trash', 'Kaldır', async () => { await setDict(mrfF, [k], null); navigate('zones', 'physics'); })),
+      cadGen.mrf.includes(k) ? h('div.faint', CAD_NOTE) : null,
       bindFields(mrfF, mrf.data, [
         { k: 'cellZone', label: 'cellZone', type: 'sel', opts: zones },
         { k: 'active', label: 'Etkin', type: 'bool', def: 'yes' },
@@ -681,9 +687,12 @@ async function physicsTab(root) {
     for (const [k, v] of Object.entries(fvo.data || {})) {
       if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
       const type = unq(v.type || '');
+      const fromCad = cadGen.fvfile === fvF && cadGen.fvoptions.includes(k);
       const card = h('div.card', h('div.card-head', icon(type.includes('Porosity') ? 'filter' : type.includes('mean') ? 'wind' : 'sun', 14),
         h('span.card-title.mono', k), h('span.badge', type),
+        fromCad ? h('span.badge.cad-src', { title: CAD_NOTE }, 'CAD\'den') : null,
         iconBtn('trash', 'Kaldır', async () => { await setDict(fvF, [k], null); navigate('zones', 'physics'); })));
+      if (fromCad) card.appendChild(h('div.faint', CAD_NOTE));
       if (type === 'explicitPorositySource') {
         card.appendChild(bindFields(fvF, fvo.data, [
           { k: 'cellZone', label: 'cellZone', type: 'sel', opts: zones },

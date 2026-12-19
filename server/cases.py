@@ -85,7 +85,7 @@ def summary(case, jobs=None):
     s["surfaces"] = sorted(f for f in os.listdir(tri) if not f.startswith(".")) if os.path.isdir(tri) else []
     s["dicts"] = {rel: os.path.exists(os.path.join(case, rel)) for rel in (
         "system/blockMeshDict", "system/snappyHexMeshDict", "system/surfaceFeatureExtractDict", "system/setFieldsDict",
-        "system/decomposeParDict", "system/topoSetDict", "system/topoSetDict.cht", "system/meshDict", "system/extrudeMeshDict", "system/createPatchDict",
+        "system/decomposeParDict", "system/topoSetDict", "system/topoSetDict.cht", "system/topoSetDict.cadZones", "system/meshDict", "system/extrudeMeshDict", "system/createPatchDict",
         "constant/transportProperties", "constant/thermophysicalProperties", "constant/turbulenceProperties",
         "constant/g", "constant/dynamicMeshDict", "constant/MRFProperties", "constant/fvOptions", "system/fvOptions",
         "constant/porosityProperties", "constant/radiationProperties", "constant/SRFProperties")}
@@ -245,6 +245,17 @@ def clean(case, what):
                 shutil.rmtree(p)
                 removed.append("constant/" + d)
     return removed
+
+
+def drop_time0_mesh(case):
+    """Remove 0/polyMesh: snappyHexMesh with layers writes its final points there even with -overwrite. Before a
+    re-mesh (and after a topology change such as extrudeMesh) they no longer fit constant/polyMesh, yet every
+    application reading time 0 would take them. Returns whether something was removed."""
+    p = os.path.join(case, "0", "polyMesh")
+    if not os.path.isdir(p):
+        return False
+    shutil.rmtree(p)
+    return True
 
 
 def restore0(case):

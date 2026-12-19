@@ -58,6 +58,9 @@ import userlibs as UL  # noqa: E402
 import devtools as DV  # noqa: E402
 import coded as CD  # noqa: E402
 import meshdiag as MD  # noqa: E402
+import mesh2d as M2  # noqa: E402
+import cadzones as CZ  # noqa: E402  (zone bodies from CAD: refinement / MRF / porous cellZones)
+import locate as LOC  # noqa: E402  (locationInMesh suggestion)
 import setupswitch as SW  # noqa: E402
 import snapshots as SNAP  # noqa: E402  (Geçmiş: automatic set-up snapshot before risky operations)
 import peercheck  # noqa: E402
@@ -261,6 +264,8 @@ def api_case(q, body):
     s = CS.summary(c)
     j = JM.running_for(c)
     s["runningJob"] = j.info() if j else None
+    s["mesh2d"] = M2.status(c)      # 2D case from a CAD slice: the mesh pipelines add extrudeMesh + empty
+    s["cadzones"] = CZ.summary(c)   # zone bodies sent from CAD (mesh panel adds topoSet for their cellZones)
     return s
 
 
@@ -946,7 +951,8 @@ def api_template_dict(q, body):
     elif kind == "snappy":
         content = T.snappy_dict(P.get("geometry", []), P.get("refinementSurfaces", {}), P.get("location", [0, 0, 0]),
                                 P.get("features"), P.get("regions"), P.get("layers"), add_layers=P.get("addLayers", False),
-                                layer_params=P.get("layerParams"))
+                                layer_params=P.get("layerParams"),
+                                snap_controls=P.get("snapControls") if isinstance(P.get("snapControls"), dict) else None)
         rel, obj = "system/snappyHexMeshDict", "snappyHexMeshDict"
         if CH.is_multi_region(c):      # CHT: one seed point per region instead of a single locationInMesh
             CH.apply_locations(content, CH.load_meta(c))
@@ -996,7 +1002,10 @@ def api_template_dict(q, body):
         CS.backup(c, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     fd.write_text(p, fd.new_file_text(obj, content, location=os.path.dirname(rel)))
-    return {"ok": True, "path": rel}
+    notes = []
+    if kind == "snappy" and CZ.load(c):     # a rewritten snappyHexMeshDict gets the CAD zone bodies back
+        notes = CZ.write_dicts(c)
+    return {"ok": True, "path": rel, "notes": notes}
 
 
 def _cht_dict(c, region, kind, P):
@@ -1696,27 +1705,43 @@ def api_cad_delete(q, body):
     return {"ok": True}
 
 
+def _cad_sent(c, name, model=None):
+    """cad/.exported/<name>.json: copy of the model a single-surface export (cad/export) sent, i.e. the model the case's
+    surface was built from. A Parametric Study regenerates its geometries from it (study.py); any other export of the
+    model (separate parts, regions, or one without the model) removes it."""
+    if not name:
+        return
+    p = os.path.join(c, "cad", ".exported", _cad_name(name) + ".json")
+    if not isinstance(model, dict):
+        if os.path.isfile(p):
+            os.remove(p)
+        return
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(model, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, p)
+
+
 @route("POST", "/api/cad/export")
 def api_cad_export(q, body):
-    """Write the CAD result (multi-solid ASCII STL built in the browser) to constant/triSurface/<file>.stl."""
+    """Write the CAD result (multi-solid ASCII STL built in the browser) to constant/triSurface/<file>.stl, with the
+    2D slice record (twoD) and the zone bodies (zones: refinement / MRF / porous STLs + their dictionaries, cadzones)."""
     c = need_case(body)
     fname = _cad_name(body.get("file") or body.get("name"))
     if not fname.lower().endswith(".stl"):
         fname += ".stl"
-    stl = body.get("stl") or ""
-    if not stl.lstrip().startswith("solid"):
-        raise ApiError(400, "STL verisi yok")
-    rel = "constant/triSurface/" + fname
-    p = CS.safe_join(c, rel)
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    if os.path.exists(p):
-        CS.backup(c, rel)
-    with open(p, "w", encoding="ascii", errors="replace", newline="\n") as f:
-        f.write(stl)
+    pkg = {"file": fname, "stl": body.get("stl") or "", "twoD": body.get("twoD"), "zones": body.get("zones") or [],
+           "model": body.get("name")}
+    try:
+        pkg = CZ.check_package(pkg)         # everything is checked before anything is written
+        r = CZ.apply_package(c, pkg)
+    except ValueError as e:
+        raise ApiError(400, str(e))
     if isinstance(body.get("model"), dict) and body.get("name"):
         api_cad_save(q, {"case": body["case"], "name": body["name"], "model": body["model"]})
-    info = SF.read_any(p).info()
-    return {"ok": True, "path": rel, "file": fname, "info": info}
+    _cad_sent(c, body.get("name"), body.get("model"))
+    return {"ok": True, **r}
 
 
 @route("POST", "/api/cad/export_parts")
@@ -1740,8 +1765,12 @@ def api_cad_export_parts(q, body):
             f.write(stl)
         inf = SF.read_any(p).info()
         out.append({"path": rel, "file": fname, "info": inf})
+    if out:
+        M2.clear_record(c)          # separate files are a 3D export: it ends a 2D set-up
+        CZ.clear(c)                 # … and the zone bodies of an earlier single-surface export
     if isinstance(body.get("model"), dict) and body.get("name"):
         api_cad_save(q, {"case": body["case"], "name": body["name"], "model": body["model"]})
+    _cad_sent(c, body.get("name"))
     return {"ok": True, "files": out}
 
 
@@ -1810,6 +1839,8 @@ def api_cad_export_regions(q, body):
         CS.backup(c, rel)
     with open(p, "w", encoding="ascii", errors="replace", newline="\n") as f:
         f.write(stl)
+    M2.clear_record(c)          # a multi-region export ends a 2D set-up
+    CZ.clear(c)                 # … and zone bodies (no cellZone roles in a multi-region model)
     info = SF.read_any(p).info()
     out = {"ok": True, "path": rel, "file": fname, "info": info, "converted": False, "removedRegions": []}
     try:
@@ -1852,6 +1883,7 @@ def api_cad_export_regions(q, body):
                    "interfaces": cad_ifaces, "time": time.time(), "sig": CH.file_sig(p)})
     if isinstance(body.get("model"), dict) and body.get("name"):
         api_cad_save(q, {"case": body["case"], "name": body["name"], "model": body["model"]})
+    _cad_sent(c, body.get("name"))
     CACHE.invalidate(c)
     out["snappyStale"] = CH.snappy_stale(c, CH.load_meta(c).get("cad"))
     out["hasMesh"] = pm.exists(os.path.join(c, "constant", "polyMesh", "owner"))
@@ -1874,56 +1906,13 @@ def api_cad_surface(q, body):
 
 
 def _snappy_surfaces(c, files=None):
-    """Closed-surface candidates for locationInMesh: the triSurface files snappyHexMeshDict uses (else all)."""
-    tri = os.path.join(c, "constant", "triSurface")
-    if files is None:
-        files = []
-        try:
-            geo = (fd.load(os.path.join(c, "system", "snappyHexMeshDict")).to_json().get("geometry") or {})
-            for k, v in geo.items():
-                if isinstance(v, dict) and (v.get("type", "triSurfaceMesh") in ("triSurfaceMesh", "distributedTriSurfaceMesh")):
-                    files.append(fd.unquote(v.get("file", k)))
-        except Exception:  # noqa
-            files = []
-        files = [f for f in files if os.path.exists(os.path.join(tri, f))]
-        if not files and os.path.isdir(tri):
-            files = [f for f in sorted(os.listdir(tri)) if f.lower().endswith(SF.SURFACE_EXT) and not f.endswith(".eMesh")]
-    surfs = []
-    for f in files or []:
-        try:
-            s = SF.read_any(os.path.join(tri, f))
-            s.name = f
-            surfs.append(s)
-        except Exception:  # noqa
-            pass
-    return surfs
+    """Closed-surface candidates for locationInMesh (locate.py: zone bodies excluded)."""
+    return LOC.snappy_surfaces(c, files)
 
 
 def _background_box(c):
     """(min, max, source, uniform-cells) of the background mesh: blockMeshDict, else the current mesh."""
-    bm = os.path.join(c, "system", "blockMeshDict")
-    if os.path.exists(bm):
-        try:
-            j = fd.load(bm).to_json()
-            verts = [T.parse_vec(x) for x in re.findall(r"\(([^()]*)\)", j.get("vertices", ""))]
-            sc = T.fnum(j.get("scale", j.get("convertToMeters", "1")), 1)
-            if verts:
-                v = np.array(verts, float) * sc
-                mn, mx = v.min(0).tolist(), v.max(0).tolist()
-                cells = None
-                blocks = j.get("blocks", "")
-                blocks = blocks if isinstance(blocks, str) else json.dumps(blocks)
-                bl = re.findall(r"hex\s*\(([^)]*)\)\s*(?:\w+\s*)?\(\s*(\d+)\s+(\d+)\s+(\d+)\s*\)\s*simpleGrading\s*\(\s*([^)]*)\)", blocks)
-                if len(bl) == 1 and len(verts) == 8 and all(abs(T.fnum(g, 0) - 1) < 1e-12 for g in bl[0][4].split()):
-                    cells = (mn, mx, [int(bl[0][1]), int(bl[0][2]), int(bl[0][3])])
-                return mn, mx, "blockMeshDict", cells
-        except Exception:  # noqa
-            pass
-    try:
-        mn, mx = CACHE.mesh(c).bounds()
-        return list(mn), list(mx), "mesh", None
-    except Exception:  # noqa
-        return None
+    return LOC.background_box(c, lambda: CACHE.mesh(c).bounds())
 
 
 @route("POST", "/api/locate")
@@ -1931,31 +1920,15 @@ def api_locate(q, body):
     """Suggest locationInMesh. With pick={point, dir} the point is placed from a click on a surface
     (into the wall for internal flow, away from it for external flow)."""
     c = need_case(body)
-    mode = body.get("mode", "external")
-    surfs = _snappy_surfaces(c, body.get("files"))
-    bg = _background_box(c)
-    if bg:
-        mn, mx = bg[0], bg[1]
-    else:
-        if not surfs:
-            raise ApiError(400, "Arka plan mesh'i veya geometri yok")
-        b = np.array([s.bounds() for s in surfs])
-        mn, mx = b[:, 0].min(0), b[:, 1].max(0)
-        span = mx - mn
-        mn, mx = (mn - span).tolist(), (mx + span).tolist()
-    pick = body.get("pick")
-    if pick:
-        p, gap = SF.location_from_pick(surfs, pick["point"], pick["dir"], mode, (mn, mx) if bg else None)
-        if p is None:
-            raise ApiError(404, "Tıklanan yüzeyin " + ("içinde" if mode == "internal" else "dışında")
-                           + " uygun nokta bulunamadı (yüzey kapalı mı? arka plan kutusu geometriyi içeriyor mu?)")
-    else:
-        p = SF.suggest_location(mn, mx, surfs, mode)
-        if p is None:
-            raise ApiError(404, "Uygun nokta bulunamadı")
-    loc = [float(x) for x in p]
-    return {"location": loc, "bounds": [list(mn), list(mx)],
-            "check": SF.location_check(surfs, loc, (mn, mx) if bg else None, bg[3] if bg else None)}
+    try:
+        return LOC.suggest(c, body.get("mode", "external"), body.get("files"), body.get("pick"), lambda: CACHE.mesh(c).bounds())
+    except LOC.LocateError as e:
+        raise ApiError(e.code, str(e))
+
+
+def _slice2d(c):
+    """(z0, z1) of a 2D slice whose background box is set up (mesh2d), else None."""
+    return LOC.slice2d(c)
 
 
 @route("POST", "/api/locate/check")
@@ -1969,7 +1942,7 @@ def api_locate_check(q, body):
         raise ApiError(400, "point (x y z) gerekli")
     surfs = _snappy_surfaces(c, body.get("files"))
     bg = _background_box(c)
-    res = SF.location_check(surfs, p, (bg[0], bg[1]) if bg else None, bg[3] if bg else None)
+    res = SF.location_check(surfs, p, (bg[0], bg[1]) if bg else None, bg[3] if bg else None, skip_z=_slice2d(c))
     res["box"] = [bg[0], bg[1]] if bg else None
     res["boxSource"] = bg[2] if bg else None
     res["surfaces"] = [s.name for s in surfs]
@@ -1991,6 +1964,12 @@ def api_mesh_intent(q, body):
         raise ApiError(400, str(e))
 
 
+def _zspan(surfs):
+    """z extent of 2D slice surfaces: the slice itself or snappy's stretched cap-free copy (area / extent = perimeter)."""
+    b = [s.bounds() for s in surfs]
+    return max(x[1][2] for x in b) - min(x[0][2] for x in b)
+
+
 @route("POST", "/api/mesh/estimate")
 def api_mesh_estimate(q, body):
     """Cell-count estimate: explicit wizard parameters, or (fromDict) from the case's snappyHexMeshDict + blockMesh box."""
@@ -2005,11 +1984,17 @@ def api_mesh_estimate(q, body):
             raise ApiError(400, "Arka plan kutusu (tek bloklu, tekdüze blockMeshDict) yok")
         bg = {"mn": b[3][0], "mx": b[3][1], "cells": b[3][2]}
     if body.get("fromDict"):
-        est, info = MD.estimate_from_case(c, surfs, bg, body.get("mode"))
+        est, info = MD.estimate_from_case(c, surfs, bg, body.get("mode"), two_d=_zspan(surfs) if M2.status(c)["dicts"] else None)
         est["settings"] = info
         return est
-    sd = MD.surface_data(surfs)   # flow-domain far-field faces (sides/inlet/outlet…) are left at level (0 0) by the wizard
     lv = body.get("level") or [2, 3]
+    rec = M2.get_record(c) if body.get("twoD") else None
+    if rec:   # 2D slice: its back / front caps lie outside the background box; far field as below
+        sd = MD.surface_data(surfs, lambda s: MD.coarse_regions(s) | {"front", "back"})
+        return MD.estimate_2d(sd, int(lv[0]), int(lv[1]), body.get("nBetween") or 3, int(body.get("layers") or 0), bg,
+                              _zspan(surfs), regions=body.get("regions"))
+    # flow-domain far-field faces (sides/inlet/outlet…) are left at level (0 0) by the wizard
+    sd = MD.surface_data(surfs)
     return MD.estimate(sd, int(lv[0]), int(lv[1]), int(body.get("feature") or 0), body.get("nBetween") or 3, int(body.get("layers") or 0),
                        bg, body.get("mode") or MD.get_intent(c) or "external", regions=body.get("regions"))
 
@@ -3536,7 +3521,7 @@ MESH_GENERATORS = {"blockMesh", "snappyHexMesh", "cartesianMesh", "cartesian2DMe
 
 
 def _fn_clean_info_fields(case, spec, out):
-    removed = []
+    removed = ["0/polyMesh"] if CS.drop_time0_mesh(case) else []   # an earlier snappy run's points (layers)
     for zdir in ("0", "0.orig"):
         d = os.path.join(case, zdir)
         if not os.path.isdir(d):

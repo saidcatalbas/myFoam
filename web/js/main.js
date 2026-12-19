@@ -464,8 +464,25 @@ function onEvent(ev) {
     if (j.id === consoleJob) updateConsoleStatus(j);
     emit('job', j);
     renderTopbar();
+    if (j.case === S.case) checkZoneCells(j);
     if (ev.final && j.case === S.case) onJobFinished(j);
   }
+}
+
+/**
+ * CAD bölge gövdeleri: topoSet'ten sonraki denetim adımı biter bitmez (çözücü başlamadan) hücresi olmayan MRF /
+ * gözenekli bölgeleri bildirir — böyle bir bölge çözümde etkisiz kalır. İş başına bir kez.
+ */
+const zoneChecked = new Set();
+function checkZoneCells(j) {
+  if (zoneChecked.has(j.id) || !(j.steps || []).some((s) => s.fn === 'cadZonesCheck' && s.status === 'done')) return;
+  zoneChecked.add(j.id);
+  refreshSummary().then(() => {
+    const empty = ((S.summary && S.summary.cadzones) || {}).emptyZones || [];
+    if (empty.length) {
+      toast(`CAD bölge gövdesinde hücre yok: ${empty.join(', ')}. Bu bölge çözümde etkisiz kalır: gövde mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)`, 'warn', 15000);
+    }
+  }).catch(() => {});
 }
 
 async function onJobFinished(j) {

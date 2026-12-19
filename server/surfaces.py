@@ -679,14 +679,23 @@ def location_from_pick(surfaces, point, direction, mode="external", box=None):
     return None, 0.0
 
 
-def location_check(surfaces, p, box=None, cells=None):
+def location_check(surfaces, p, box=None, cells=None, skip_z=None):
     """Where is locationInMesh? inside which closed surfaces, inside the background box, how far from the
-    nearest wall and whether it sits on a background-mesh cell face (cells: (mn, mx, n) uniform block)."""
+    nearest wall and whether it sits on a background-mesh cell face (cells: (mn, mx, n) uniform block).
+    skip_z = (z0, z1): a 2D slice (mesh2d) whose background box lies on top of it: the surfaces are checked at the
+    point's projection onto the slice's middle plane, without the triangles in the planes z0 / z1 (its back / front)."""
     p = np.asarray(p, float)
-    res = {"inside": inside_any(surfaces, p), "inBox": _in_box(p, box), "dist": None, "onFace": False}
+    ps = p if skip_z is None else np.array([p[0], p[1], 0.5 * (skip_z[0] + skip_z[1])])
+    res = {"inside": inside_any(surfaces, ps), "inBox": _in_box(p, box), "dist": None, "onFace": False}
     A, B, C = _tri_arrays(surfaces, cap=400000)
+    if len(A) and skip_z is not None:
+        z0, z1 = skip_z
+        tol = 1e-6 * max(abs(z1 - z0), 1e-300)
+        Z = np.stack([A[:, 2], B[:, 2], C[:, 2]], 1)
+        cap = np.all(np.abs(Z - z0) <= tol, 1) | np.all(np.abs(Z - z1) <= tol, 1)
+        A, B, C = A[~cap], B[~cap], C[~cap]
     if len(A):
-        res["dist"] = point_triangles_distance(p, A, B, C)
+        res["dist"] = point_triangles_distance(ps, A, B, C)
     if cells is not None:
         mn, mx, n = (np.asarray(x, float) for x in cells)
         h = (mx - mn) / np.maximum(n, 1)

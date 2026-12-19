@@ -240,6 +240,13 @@ select.inp { padding-right: 4px; }
 .menu-item.danger { color: var(--danger); }
 .menu-hint { margin-left: auto; color: var(--text-faint); font-size: var(--fs-xs); padding-left: 14px; }
 .menu-sep { height: 1px; background: var(--border); margin: 4px 2px; }
+.menu-head { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .6px; color: var(--text-faint); padding: 6px 10px 2px; }
+.menu-grp { break-inside: avoid; }
+.menu-item:disabled { opacity: .45; cursor: default; }
+.menu-item:disabled:hover { background: none; }
+.menu.cols { display: flex; align-items: flex-start; gap: 4px; width: 620px; max-width: calc(100vw - 16px); overflow-x: hidden; }
+.menu-col { flex: 1 1 0; min-width: 0; }
+.menu.cols .menu-item span:not(.menu-hint) { overflow: hidden; text-overflow: ellipsis; }
 .ico-sp { width: 14px; }
 
 /* flash highlight for navigation */
@@ -428,6 +435,22 @@ code.inline { background: var(--panel-3); padding: 1px 5px; border-radius: 3px; 
 .cad-save { white-space: nowrap; }
 .cad-tools { display: flex; flex-wrap: wrap; gap: 4px; }
 .cad-tools .btn.sm { padding: 0 7px; }
+.cad-toolrow { display: flex; align-items: flex-start; gap: 8px; }
+.cad-toolrow > .btn { flex: none; }
+.cad-ctx { flex: 1; min-width: 0; align-items: center; min-height: 26px; }
+.cad-ctx > .faint { font-size: var(--fs-sm); }
+.cad-steps { display: flex; flex-direction: column; gap: 3px; }
+.cad-step { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel); }
+.cad-step-n { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-xs); font-weight: 700; border: 1px solid var(--border-strong); color: var(--text-dim); }
+.cad-step-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.cad-step-txt > span { font-size: var(--fs-xs); color: var(--text-dim); overflow-wrap: anywhere; }
+.cad-step > .btn { flex: none; }
+.cad-step.st-ok .cad-step-n { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.cad-step.st-warn { border-color: var(--warn); background: var(--warn-soft); }
+.cad-step.st-warn .cad-step-n { border-color: var(--warn); color: var(--warn); }
+.cad-step.st-todo .cad-step-n { border-color: var(--accent); color: var(--accent); }
+.cad-step.st-opt .cad-step-n { border-style: dashed; }
+.cad-step-note { padding: 0 6px 2px 34px; font-size: var(--fs-xs); }
 .cad-tree { border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); max-height: 320px; overflow: auto; padding: 3px; }
 .cad-row { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: var(--radius-sm); cursor: pointer; user-select: none; min-height: 26px; }
 .cad-row:hover { background: var(--panel-2); }
@@ -439,6 +462,15 @@ code.inline { background: var(--panel-3); padding: 1px 5px; border-radius: 3px; 
 .cad-role { font-size: 10px; color: var(--text-faint); white-space: nowrap; }
 .cad-vec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: 100%; }
 .inp.num.bad, .inp.bad { border-color: var(--danger); box-shadow: 0 0 0 2px var(--danger-soft); }
+/* model parametresine bağlı ölçü kutusu (CAD): ifade görünür, solda vurgu çizgisi */
+.inp.num.linked { border-left: 3px solid var(--accent); color: var(--accent); font-style: italic; }
+.cad-params { display: grid; gap: 3px; }
+.cad-param { display: grid; grid-template-columns: minmax(56px, 1fr) auto minmax(70px, 1.4fr) minmax(52px, auto) minmax(60px, 1.4fr) auto; gap: 4px; align-items: center; }
+.cad-param.head { font-size: var(--fs-xs); color: var(--text-faint); }
+.cad-param .inp { min-width: 0; height: 26px; }
+.cad-pval { font-size: var(--fs-sm); text-align: right; white-space: nowrap; }
+.cad-pval.bad, .cad-param-err { color: var(--danger); }
+.cad-param-err { font-size: var(--fs-xs); }
 .cad-pts { height: auto; min-height: 54px; resize: vertical; font-family: var(--mono); font-size: var(--fs-sm); }
 .cad-profile { display: flex; justify-content: center; color: var(--text-faint); }
 .cad-profile svg { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
@@ -719,3 +751,10 @@ a.hist-undo { font-weight: 600; margin-left: 4px; }
 .cad-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-sm); line-height: 1.45; }
 .btn.box-btn { display: flex; width: fit-content; margin-top: 6px; }
 /* ==== end:cadregions ==== */
+
+/* CAD bölge gövdeleri: ağaçtaki rol çipi (3B rengiyle aynı tonlar) */
+.cad-role.cad-zone { padding: 0 6px; border-radius: 8px; border: 1px solid var(--border); font-weight: 600; }
+.cad-role.cad-zone-refine { color: #1ad1eb; border-color: #1ad1eb66; }
+.cad-role.cad-zone-mrf { color: #eb40c7; border-color: #eb40c766; }
+.cad-role.cad-zone-porous { color: #80e633; border-color: #80e63366; }
+.badge.cad-src { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }

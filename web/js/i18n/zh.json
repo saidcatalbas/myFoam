@@ -3861,6 +3861,366 @@
   "karışık": "混合",
   "kenar (imleç)": "边（光标）",
   "İç köşe: malzeme eklenir": "内角：添加材料",
+  "Çizim": "绘制",
+  "Seçili": "已选",
+  "Kısıt ekle:": "添加约束：",
+  "Sil (Delete)": "删除 (Delete)",
+  "Seçili varlıkları ve onlara bağlı kısıtları siler": "删除所选实体及与其相关的约束",
+  "Yardımcı yap / normal yap (X)": "设为构造线 / 恢复普通 (X)",
+  "Yardımcı varlıklar profile girmez; döndürme ekseni, süpürme yolu ya da kılavuz çizgi olarak kullanılır": "构造实体不属于轮廓；可用作旋转轴、扫掠路径或辅助线",
+  "Akış alanı": "流动域",
+  "Önce geometri": "先建几何",
+  "Gövde ekleyin ya da bir taslak çizip katıya çevirin": "添加一个主体，或绘制草图并将其转为实体",
+  "Kapalı olmayan bölge var: Sonuç bölümüne bakın": "有未封闭的区域：请查看“结果”部分",
+  "Akışkan hacmi modelde (inlet ve outlet yüzeyleri var)": "流体体积已在模型中（有 inlet 和 outlet 面）",
+  "İsteğe bağlı: gövdenin etrafındaki akış kutusunu mesh adımı kurar": "可选：网格步骤会在主体周围生成流动箱体",
+  "Bölge sorunları var: Sonuç bölümüne bakın": "部分区域有问题：请查看“结果”部分",
+  "Henüz gönderilmedi": "尚未发送",
+  "Model gönderimden sonra değişti: yeniden gönderin": "发送后模型已更改：请重新发送",
+  "Adımlar: çizimden mesh'e": "步骤：从草图到网格",
+  "Mesh'e gönder": "发送到网格",
+  "Yüzeyi constant/triSurface içine yazar (çok bölgeli modelde bölgeleri de vakaya kaydeder) ve snappyHexMesh adımını açar": "将表面写入 constant/triSurface（多区域模型还会把区域保存到算例中）并打开 snappyHexMesh 步骤",
+  "Yine de gönder": "仍然发送",
+  "Sonuç henüz hesaplanmadı: hesaplama bitince yeniden deneyin.": "结果尚未计算：请在计算完成后重试。",
+  "Dışa aktarılacak gövde yok": "没有可导出的主体",
+  "Gövde, taslak, taslaktan katı ya da içe aktarılmış yüzey ekle": "添加主体、草图、由草图生成的实体或导入的表面",
+  "Bir gövde ya da taslak seçin: uygun işlemler burada görünür.": "选择一个主体或草图：适用的操作会显示在这里。",
+  "Gövdeyi tünel / kanal kutusuyla çevreleyip çıkarır: kutunun boyutunu, zemin ve simetri düzlemini kendiniz seçersiniz (seçim yoksa bütün görünür gövdeler)": "用隧道 / 通道箱体包围主体并将其减去：箱体尺寸、地面和对称面由您选择（无选择时为所有可见主体）",
+  "Temel şekil": "基本形状",
+  "Taslak (2B çizim)": "草图（二维绘图）",
+  "Taslaktan katı": "由草图生成实体",
+  "önce taslak": "请先绘制草图",
+  "Yüzey (STL / OBJ / VTK)…": "表面 (STL / OBJ / VTK)…",
+  "Nokta listesinden profil çek": "由点列表拉伸轮廓",
+  "Nokta listesinden profil döndür": "由点列表旋转轮廓",
+  "Model boş. \"Ekle\" ile bir gövde ya da taslak ekleyin.": "模型为空。请用“添加”添加主体或草图。",
+  "\"Ekle\" ile temel şekil, taslak (2B çizim), taslaktan katı ya da içe aktarılmış yüzey ekleyin; seçtiğiniz şeye uyan işlemler Ekle'nin yanında görünür.": "用“添加”可加入基本形状、草图（二维绘图）、由草图生成的实体或导入的表面；与所选对象相适用的操作显示在“添加”旁边。",
+  "Adımlar bölümü sıradaki işi gösterir: geometri → (isteğe bağlı) akış alanı → yüzleri adlandır → Mesh'e gönder.": "“步骤”部分显示下一步要做的事：几何 → （可选）流动域 → 命名面 → 发送到网格。",
+  "Boolean için gövdeleri ağaçta ya da 3B görünümde Ctrl+tık ile seçin: Çıkar işleminde ilk seçilen hedef, diğerleri araçtır; işlenenler düğümün altında düzenlenebilir kalır.": "进行布尔运算时，在树中或三维视图中用 Ctrl+单击选择主体：求差时第一个选中的是目标，其余为工具；操作对象在节点下仍可编辑。",
+  "Boyut / konum / dönüş Özellikler bölümünde girilir (↑↓ ile artırma, Shift ×10; \"0.5/2\", \"2*pi*0.1\" gibi ifadeler geçerli).": "尺寸 / 位置 / 旋转在“属性”部分输入（↑↓ 增减，Shift ×10；可使用 \"0.5/2\"、\"2*pi*0.1\" 等表达式）。",
+  "Sınırlar: \"Yüz seçerek adlandır\" ile 3B görünümde yüzlere tıklayıp ad verin (inlet, outlet, walls…); aynı adı taşıyan yüzler tek yama olur.": "边界：使用“通过选择面命名”，在三维视图中点击面并命名（inlet、outlet、walls…）；同名的面构成一个边界面。",
+  "Çok bölgeli model (ör. boru cidarı + içindeki akışkan): gövdeleri seçip \"Bölgelere ayır…\"; her bölgenin türünü (akışkan / katı) seçin, sonra Mesh'e gönder.": "多区域模型（如管壁 + 管内流体）：选择主体并使用“拆分为区域…”；为每个区域选择类型（流体 / 固体），然后发送到网格。",
+  "eski yöntem": "旧方法",
+  "Adsız yüzler duvar (wall) olur": "未命名的面将成为壁面 (wall)",
+  "Bütün gövdeler gizli: birini görünür yapın": "所有几何体都已隐藏：请显示其中一个",
+  "Sonuç boş: Sonuç bölümüne bakın": "结果为空：请查看“结果”部分",
+  "Önce bir taslak oluşturun (Ekle → Taslak), sonra taslağı seçip bu işlemi uygulayın.": "请先创建草图（添加 → 草图），然后选择草图并应用此操作。",
+  "Adımlar: çizimden mesh": "步骤：从绘图到网格",
+  "\"Ekle\" menüsünde kutu, silindir, küre, koni, boru, dirsek, taslak ve taslaktan katı (çek, döndür, süpür, loft) vardır. Gövdeleri Ctrl+tık ile seçince yanında yalnız uygun işlemler çıkar: ∪ birleştir, − çıkar, ∩ kesiştir, radyus, dizi… Sayı kutuları 0.5/2 gibi ifadeleri kabul eder.": "“添加”菜单包含盒体、圆柱、球、圆锥、管、弯头、草图以及由草图生成的实体（拉伸、旋转、扫掠、放样）。用 Ctrl+点击选择几何体后，旁边只显示适用的操作：∪ 并集、− 差集、∩ 交集、圆角、阵列…… 数值框接受 0.5/2 这样的表达式。",
+  "Görünür gövdeler kapalı, çok yamalı (her yama adı ayrı solid) bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve yamaları gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin. Model bölgelere ayrılmışsa düğmenin adı \"Çok bölgeli olarak dışa aktar\" olur. Adımlar bölümündeki \"Mesh'e gönder\" ikisini tek tıkta yapar.": "可见实体以封闭的多边界面 STL（每个边界面名称为一个单独的 solid）写入 constant/triSurface；面板显示封闭性、体积和边界面。然后用“snappyHexMesh 向导”按钮进入网格步骤。如果模型已拆分为区域，该按钮的名称变为“导出为多区域”。“步骤”部分中的“发送到网格”一键完成这两步。",
+  "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) iki gövdeyi seçip \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.": "如果固体和流体要一起求解（例如管壁及其内部的流体），请选中两个几何体并使用“拆分为区域…”而不是“− 差集”：实体不会被删除，而是被拆分为互不相交的区域；相交体积留在列表中位于下方的实体中。\n如果已经做了差集操作，请选择该操作节点：“属性”部分中的“拆分为区域…”会将被减去的实体作为单独的区域恢复。随后“导出为多区域”将表面、区域列表和区域点写入算例。",
+  "Panelin başındaki dört adım sıradaki işi gösterir: geometri → (isteğe bağlı) akış alanı → yüz adları → Mesh'e gönder. Her satırın düğmesi o işi yapar; mesh adımı model gönderildikten sonra değişirse bunu söyler.": "面板顶部的四个步骤显示接下来要做的事：几何 → （可选）流动域 → 面名称 → 发送到网格。每一行的按钮完成相应的工作；如果模型在发送后发生了变化，网格步骤会提示。",
+  "Seçili gövdeyi (seçim yoksa bütün görünür gövdeleri) bir rüzgar tüneli ya da kanal kutusuyla çevreleyip çıkarır. Yamalar hazırdır: x min = inlet, x maks = outlet, diğer yüzler sides; gövde yüzeyleri kendi adlarıyla.": "用风洞或通道盒包围所选几何体（未选择时为所有可见几何体）并从中减去。边界面已就绪：x min = inlet，x max = outlet，其他面为 sides；几何体表面保留各自的名称。",
+  "twoD {z0, z1} olmalı": "twoD 必须为 {z0, z1}",
+  "twoD: z0 / z1 sayı olmalı": "twoD：z0 / z1 必须为数字",
+  "twoD: z0 < z1 olmalı": "twoD：z0 必须小于 z1",
+  "adım, en yüksek residual": "次迭代，最大残差",
+  "adım.": "次迭代。",
+  "dekad düştü).": "个数量级）。",
+  "eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış (ör. önceki mesh'te potentialFoam, setFields ya da bir çözüm tarafından). İç alanı uniform bir değerle yeniden oluşturun (Başlangıç panelinde \"Uniform yap\") ya da mapFields ile yeni mesh'e aktarın.": "个元素。该场文件是为另一个（旧）网格写入的（例如由 potentialFoam、setFields 或旧网格上的求解写入）。请用均匀值重建内部场（初始条件面板中的“设为均匀”），或用 mapFields 映射到新网格。",
+  "eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış. Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; silinmesi güvenlidir.": "个元素。该场文件是为另一个（旧）网格写入的：重建网格后残留了旧的结果/信息场。此文件是 snappyHexMesh 写入的信息场，可以安全删除。",
+  ") 2B kaydını (": "）与 2D 记录（",
+  ") tutmuyor: modeli CAD panelinden yeniden gönderin.": "）不符：请从 CAD 面板重新发送模型。",
+  ". Modeli CAD panelinden yeniden gönderin.": "。请从 CAD 面板重新发送模型。",
+  "2B kaydı: geçersiz yüzey dosyası adı": "2D 记录：表面文件名无效",
+  "2B kaydı: z0 / z1 sayı olmalı": "2D 记录：z0 / z1 必须为数字",
+  "2B kaydı: z0 < z1 olmalı": "2D 记录：z0 必须小于 z1",
+  "2B yüzeyi yok: constant/triSurface/": "缺少 2D 表面：constant/triSurface/",
+  "2B yüzeyinde dilimin içinden geçen yüz yok": "2D 表面中没有穿过切片的面",
+  "2B: constant/polyMesh/boundary yok (extrudeMesh çalıştı mı?)": "2D：缺少 constant/polyMesh/boundary（extrudeMesh 是否已运行？）",
+  "Arka plan kutusu": "背景盒",
+  "Hücre boyu pozitif olmalı": "单元尺寸必须为正",
+  "Hücre boyu sayı olmalı": "单元尺寸必须为数字",
+  "Vakada 2B kaydı yok: 2B modeli CAD panelinden Mesh'e gönderin.": "算例没有 2D 记录：请从 CAD 面板将 2D 模型发送到网格。",
+  "[myFoam] 2B: 0/polyMesh kaldırıldı (snappyHexMesh'in extrude öncesi noktaları)": "[myFoam] 2D：已删除 0/polyMesh（snappyHexMesh 拉伸前的点）",
+  "[myFoam] 2B: extrude öncesi mesh'in bilgi alanları kaldırıldı:": "[myFoam] 2D：已删除拉伸前网格的信息场：",
+  "[myFoam] 2B: front ve back yamaları empty yapıldı": "[myFoam] 2D：front 和 back 面片已设为 empty",
+  "alanlarında front / back empty:": "场中：front / back 为 empty：",
+  "güncellenemedi (front / back sınır koşulunu elle empty yapın)": "无法更新（请手动将 front / back 边界条件设为 empty）",
+  "hücre olurdu: hücre boyunu büyütün.": "个单元：请使用更大的单元尺寸。",
+  "yaması yok; extrudeMesh back yamasından çekmedi.": "面片缺失；extrudeMesh 未从 back 面片拉伸。",
+  "yüzeyinin z aralığı (": "表面的 z 范围（",
+  "2B akış alanında zemin ve simetri birlikte seçilemez (ikisi de alt kenardır)": "2D 流动域不能同时选择地面和对称面（两者都是下边界）",
+  "2B için taslak XY düzleminde (normali ±z) olmalı": "2D 时草图必须位于 XY 平面（法向 ±z）",
+  "2B seçeneği yalnız taslaktan çekmede var": "2D 选项仅适用于草图拉伸",
+  "Dilim kalınlığı pozitif olmalı": "切片厚度必须为正",
+  "Düz boru (akış hacmi)": "直管（流动体积）",
+  "Gövde dilimi boydan boya kesmiyor: gövdeyi z'de uzatın ya da dilim kalınlığını küçültün": "主体未贯穿整个切片：请在 z 方向加长主体或减小切片厚度",
+  "Kanatçıklı soğutucu": "翅片散热器",
+  "NACA kanat profili": "NACA 翼型",
+  "T-bağlantı (akış hacmi)": "T 型三通（流动体积）",
+  "Venturi / lüle": "文丘里管 / 喷管",
+  "kanatçıklar": "翅片",
+  "uçlar": "端部",
+  "Önce bir taslak seçin": "请先选择一个草图",
+  "Ana boru boyu": "主管长度",
+  "Ana boru boyu dal çapından uzun olmalı": "主管长度必须大于支管直径",
+  "Ana boru çapı": "主管直径",
+  "Boy": "长度",
+  "Boğaz boyu": "喉部长度",
+  "Boğaz çapı": "喉部直径",
+  "Boğaz çapı giriş ve çıkış çaplarından büyük olamaz": "喉部直径不能大于入口和出口直径",
+  "Dal boyu": "支管长度",
+  "Dal boyu (ana boru ekseninden) ana borunun yarıçapından uzun olmalı": "支管长度（从主管轴线算起）必须大于主管半径",
+  "Dal çapı": "支管直径",
+  "Dal çapı ana boru çapından büyük olamaz": "支管直径不能大于主管直径",
+  "Daralma boyu": "收缩段长度",
+  "Genişleme boyu": "扩张段长度",
+  "Giriş boyu": "入口段长度",
+  "Giriş çapı": "入口直径",
+  "Kamberli NACA profilinde kamber konumu (ikinci rakam) sıfır olamaz": "有弯度的 NACA 翼型中，弯度位置（第二位数字）不能为零",
+  "Kanatçık kalınlığı": "翅片厚度",
+  "Kanatçık sayısı en az 1 olmalı": "翅片数量至少为 1",
+  "Kanatçık yüksekliği": "翅片高度",
+  "Kanatçıklar tabana sığmıyor (sayı × kalınlık < taban genişliği olmalı)": "翅片放不下（数量 × 厚度必须小于底板宽度）",
+  "NACA kalınlığı (son iki rakam) sıfır olamaz": "NACA 厚度（后两位数字）不能为零",
+  "NACA kodu 4 rakam olmalı (ör. 0012, 2412)": "NACA 代码必须为 4 位数字（例如 0012、2412）",
+  "NACA profili boş": "NACA 翼型为空",
+  "NACA profili kendini kesiyor (kodu ya da nokta sayısını değiştirin)": "NACA 翼型自相交（请更改代码或点数）",
+  "Taban genişliği": "底板宽度",
+  "Taban kalınlığı": "底板厚度",
+  "Toplam boy sıfır olamaz": "总长度不能为零",
+  "Veter": "弦长",
+  "Çıkış boyu": "出口段长度",
+  "Çıkış çapı": "出口直径",
+  "2B (XY düzlemi, tek hücre kalınlık)": "2D（XY 平面，单层网格厚）",
+  "2B akış alanı": "2D 流动域",
+  "2B akış alanında dilim kalınlığının en az iki katı olmalı": "在 2D 流动域中必须至少为切片厚度的两倍",
+  "2B: akış x–y düzleminde, y yukarı. z yüzleri back / front olur; mesh adımında \"empty\" yapılır.": "2D：流动位于 x–y 平面，y 向上。z 方向的面成为 back / front，并在网格步骤中设为“empty”。",
+  "2B: gövdenin z ortasından ince bir dilim alınır (kanat profili, silindir, taslaktan çekilmiş kesit…)": "2D：从主体 z 向中面截取一个薄切片（翼型、圆柱、由草图拉伸的截面……）",
+  "4 haneli NACA: 1. rakam kamber (% veter), 2. rakam kamber konumu (veterin onda biri), son ikisi kalınlık (% veter). 0012: simetrik, %12 kalın.": "4 位 NACA：第 1 位为弯度（弦长的 %），第 2 位为弯度位置（弦长的十分之几），后两位为厚度（弦长的 %）。0012：对称，厚 12%。",
+  "Ana boru boyu (x)": "主管长度（x）",
+  "Ana boru ekseninden dal ucuna (+y yönünde)": "从主管轴线到支管末端（+y 方向）",
+  "Ana boru ve dal: yüzler inlet / outlet / inlet2 (ya da outlet2) / wall. Mesh'e doğrudan gönderilebilir.": "主管和支管：面为 inlet / outlet / inlet2（或 outlet2）/ wall。可直接发送到网格。",
+  "Ana boru çapından büyük olamaz": "不能大于主管直径",
+  "Açıkken alanın alt kenarı (y min) gövdenin en altındadır ve \"ground\" yamasıdır": "启用时，流动域的下边界（y min）位于主体底部，并成为“ground”面片",
+  "Açıklık (z)": "展长（z）",
+  "Burun x = 0'da, akış +x yönünde; kanat z boyunca ortalanır.": "前缘位于 x = 0，流动沿 +x；机翼沿 z 居中。",
+  "Dal ucundan akış girer mi (karışım) yoksa çıkar mı (ayrılma)? Yüz adı buna göre inlet2 ya da outlet2 olur.": "支管末端是流入（混合）还是流出（分流）？面相应命名为 inlet2 或 outlet2。",
+  "Daralma, boğaz ve genişleme x ekseninde: yüzler inlet / outlet / wall. Mesh'e doğrudan gönderilebilir.": "收缩段、喉部和扩张段沿 x 轴：面为 inlet / outlet / wall。可直接发送到网格。",
+  "Dilim kalınlığı": "切片厚度",
+  "Dirsek (akış hacmi)": "弯管（流动体积）",
+  "Düz giriş ve çıkış bölümlü boru dirseği: yüzler inlet / outlet / wall. Mesh'e doğrudan gönderilebilir.": "带直入口段和直出口段的弯管：面为 inlet / outlet / wall。可直接发送到网格。",
+  "Dış akış gövdesi: 4 haneli NACA kesiti z boyunca çekilir, yüzü airfoil. Ardından Akış alanı ekleyin (2B için \"2B (XY)\").": "外流主体：沿 z 拉伸的 4 位 NACA 截面，面为 airfoil。然后添加流动域（2D 时选“2D (XY)”）。",
+  "Giriş (inlet2)": "入口（inlet2）",
+  "Giriş düz bölümü": "入口直段",
+  "Giriş ucundan geriye (−y yönünde) düz boru; 0 → yok": "从入口端向后（−y 方向）的直管；0 → 无",
+  "Giriş x = 0'da, akış +x yönünde.": "入口位于 x = 0，流动沿 +x。",
+  "Giriş x = 0'da, akış +x yönünde. Çıkış çapı = boğaz çapı ve genişleme boyu 0 → lüle.": "入口位于 x = 0，流动沿 +x。出口直径 = 喉部直径且扩张段长度为 0 → 喷管。",
+  "Giriş x = 0'da, akış +x yönünde; dal x = L/2'de.": "入口位于 x = 0，流动沿 +x；支管位于 x = L/2。",
+  "Gövdenin arkasında, gövde boyu katı (art iz için ≥ 10)": "主体后方，以主体长度的倍数计（尾流需 ≥ 10）",
+  "Gövdenin önünde, gövde boyu (x; kanatta veter) katı": "主体前方，以主体长度的倍数计（x；机翼为弦长）",
+  "Hazır CFD şekilleri": "CFD 形状",
+  "Hücum açısı": "迎角",
+  "Kanatçık sayısı": "翅片数量",
+  "Katı gövde: taban (base) z = 0 düzleminde, kanatçıklar (heatsink) +z yönünde. Akış alanıyla ya da Bölgelere ayır ile kullanılır.": "实体：底板（base）位于 z = 0 平面，翅片（heatsink）沿 +z。与流动域或“拆分为区域”配合使用。",
+  "Kenarları adlandırın (inlet, outlet, walls…): Sınırlar bölümünden ya da yüz seçerek. Engelleri (silindir, profil…) bu gövdeden çıkarın.": "在“边界”部分或通过选择面为边命名（inlet、outlet、walls……）。从此主体中减去障碍物（圆柱、翼型……）。",
+  "NACA kodu": "NACA 代码",
+  "Taban (base) z = 0 düzleminde, kanatçıklar +z yönünde; kanatçık sayısı × kalınlık taban genişliğinden küçük olmalı.": "底板（base）位于 z = 0 平面，翅片沿 +z；翅片数量 × 厚度必须小于底板宽度。",
+  "Taban genişliği (y)": "底板宽度（y）",
+  "Taslaktaki bölge tek hücre kalınlığında 2B akış alanı olur: simetrik çekme, kapaklar back / front (mesh adımında empty)": "草图中的区域成为单层网格厚的 2D 流动域：对称拉伸，端盖为 back / front（在网格步骤中设为 empty）",
+  "Venturi / lüle (akış hacmi)": "文丘里管 / 喷管（流动体积）",
+  "Yarım model: alan gövdenin y ortasından başlar, o kenar \"symmetry\" olur (zeminle birlikte seçilemez)": "半模型：流动域从主体的 y 向中面开始，该边成为“symmetry”（不能与地面同时选择）",
+  "Yay girişi (R 0 0) merkezli, y=0 düzleminde; akış +y yönünde girer ve döner. Düz bölümler uçlara eklenir; boşsa silindiri ucuna \"Y\" ekseniyle yerleştirin.": "弧形入口以 (R 0 0) 为中心，位于 y=0 平面；流动沿 +y 进入并转弯。直段加在两端；若无直段，可在端部放置一个“Y”轴圆柱。",
+  "Yüzey başına nokta (kosinüs aralıklı)": "每个表面的点数（余弦分布）",
+  "x ve y yönlerinde, en büyük gövde boyutunun katı": "x 和 y 方向，以主体最大尺寸的倍数计",
+  "z yönünde; 2B mesh tek hücre kalınlığında olur": "z 方向；2D 网格为单层网格厚",
+  "z yönünde; mesh tek hücre kalınlığında olur. Gövdeler z boyunca dilimin en az iki katı uzun olmalı (NACA açıklığı gibi).": "z 方向；网格为单层网格厚。主体在 z 方向的长度必须至少为切片厚度的两倍（如 NACA 展长）。",
+  "Çeyrek veter noktası etrafında; pozitif açı burnu kaldırır": "绕四分之一弦长点；正角使前缘抬起",
+  "Çıkış (outlet2)": "出口（outlet2）",
+  "Çıkış düz bölümü": "出口直段",
+  "Çıkış ucundan akış yönünde düz boru; 0 → yok": "从出口端沿流动方向的直管；0 → 无",
+  "Üst / alt (y) kenarlar \"walls\" olur.": "上 / 下（y）边成为“walls”。",
+  "Üstte ve altta, gövde boyu (x) katı": "上方和下方，以主体长度（x）的倍数计",
+  "İç akış hacmi, x ekseninde: yüzler inlet / outlet / wall. Mesh'e doğrudan gönderilebilir.": "沿 x 轴的内部流动体积：面为 inlet / outlet / wall。可直接发送到网格。",
+  "(2B: arka plan kutusu, kapaksız kopya ve extrudeMeshDict; Mesh oluştur extrudeMesh'i ekler)": "（2D：背景盒、无端盖副本和 extrudeMeshDict；“生成网格”会添加 extrudeMesh）",
+  "2B (XY, tek hücre kalınlık)": "2D（XY，单层网格厚）",
+  "Arka plan kutusu eski bir 2B kurulumdan kalmış: snappyHexMeshDict sihirbazını yeniden çalıştırın (2B ya da 3B).": "背景盒来自旧的 2D 设置：请重新运行 snappyHexMeshDict 向导（2D 或 3D）。",
+  "Arka plan kutusu ve bu snappyHexMeshDict eski bir 2B kurulumdan kalmış (model 3B olarak gönderildi): mesh için sihirbazı yeniden çalıştırın.": "背景盒和此 snappyHexMeshDict 来自旧的 2D 设置（模型已按 3D 发送）：请重新运行向导以生成网格。",
+  "CAD panelinden 2B model gönderildi. snappyHexMesh dilimin z'de uzatılmış kapaksız bir kopyasında, dilimin üstündeki küp hücreli bir kutuda çalışır; ardından extrudeMesh mesh'i tek hücre kalınlıkta dilimin kendi yerinde (z0 … z1) yeniden kurar, front / back \"empty\" olur.": "已从 CAD 面板发送 2D 模型。snappyHexMesh 在沿 z 拉长的无端盖切片副本上、切片上方由立方体单元组成的盒中运行；随后 extrudeMesh 在切片原位置（z0 … z1）将网格重建为单层网格厚，front / back 变为“empty”。",
+  "Vakada 2B kaydı var ama mesh sözlükleri 3B: mesh 3B kurulacak. 2B için snappy sihirbazını 2B kipte çalıştırın.": "算例有 2D 记录，但网格字典为 3D：将生成 3D 网格。如需 2D，请以 2D 模式运行 snappy 向导。",
+  "blockMeshDict eski bir 2B kurulumun kutusu (yedeklenip yeniden yazılır).": "blockMeshDict 是旧 2D 设置的盒子（将备份并重写）。",
+  "extrudeMesh (2B: tek hücre kalınlık)": "extrudeMesh（2D：单层网格厚）",
+  "Gövdenin alt yüzü düz değil: zemine yalnız bir çizgide değer ve yüzey kapanmaz. \"Zemin aralığı\"nı sıfırdan büyük yapın (ör. 0,1: gövde boyunun %10'u kadar boşluk).": "物体底面不是平面：它只沿一条线接触地面，表面无法闭合。请将“离地间隙”设为大于零（例如 0.1：间隙为物体长度的 10%）。",
+  "Zemin aralığı negatif olamaz": "离地间隙不能为负",
+  "Açıkken alanın alt kenarı (y min) \"ground\" yamasıdır: gövdenin en altında ya da zemin aralığı kadar aşağıda": "开启时，计算域下边界（y 最小）为 “ground” 面片：位于物体底部，或在其下方离地间隙处",
+  "Zemin aralığı": "离地间隙",
+  "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (zemin etkisindeki kanat: ör. 0,1). Alt yüzü düz olmayan gövde (kanat, silindir) zemine değemez: aralık gerekir.": "开启地面时，物体底面与地面之间的间隙，以物体长度（x）的倍数表示（地面效应中的机翼：例如 0.1）。底面不是平面的物体（翼型、圆柱）不能接触地面：需要留出间隙。",
+  "(harfle başlayan harf / rakam / _)": "(以字母开头的字母 / 数字 / _)",
+  ": MRF verisi yok": "：无 MRF 数据",
+  ": STL verisi yok": "：无 STL 数据",
+  ": bilinmeyen bölge türü": "：未知的区域类型",
+  ": dik yön katı": "：横向系数",
+  ": duran yamalar": "：静止边界面",
+  ": dönen yamalar": "：旋转边界面",
+  ": eksen": "：轴",
+  ": geçersiz dosya adı": "：无效的文件名",
+  ": geçersiz yama adı": "：无效的边界面名称",
+  ": gözenekli bölge verisi yok": "：无多孔区域数据",
+  ": merkez": "：中心",
+  ": model inertial ya da viscous olmalı": "：模型必须是 inertial 或 viscous",
+  ": seviye": "：等级",
+  ": seviye tam sayı olmalı": "：等级必须是整数",
+  "Bölge dosya adı çakışıyor:": "区域文件名冲突：",
+  "Bölge listesi en fazla": "区域列表最多可有",
+  "Bölge {ad, tür, …} olmalı": "区域必须是 {name, kind, …}",
+  "Geçersiz yüzey dosyası adı": "无效的表面文件名",
+  "Paket bir sözlük olmalı": "包必须是字典",
+  "Vakada ν bulunamadı: gözenekli bölgelerin viskoz katsayısı ν =": "在算例中未找到 ν：多孔区域的粘性系数按 ν =",
+  "[myFoam] Bölge kaydında cellZone yok": "[myFoam] 区域记录中没有 cellZone",
+  "[myFoam] UYARI: cellZone": "[myFoam] 警告：cellZone",
+  "ad listesi olmalı": "必须是名称列表",
+  "aralığında olmalı": "必须在以下范围内",
+  "boş ya da yok: bölge gövdesi mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)": "为空或不存在：区域实体是否位于网格的流体部分内？（请查看 topoSet 日志）",
+  "m²/s ile hesaplandı": "m²/s 计算",
+  "pozitif olmalı": "必须为正数",
+  "snappyHexMeshDict yok: bölge STL'leri sihirbaz sözlüğü yazınca geometriye eklenir": "没有 snappyHexMeshDict：向导写入字典时，区域 STL 会加入几何",
+  "sonlu bir sayı olmalı": "必须是有限数",
+  "öğe olmalı": "项",
+  "üç bileşenli olmalı": "必须有三个分量",
+  "Çalışma çalışırken geometri yüklenemez": "几何正在上传时无法运行研究",
+  "' bulunamadı": "' 未找到",
+  "' okunamadı (yalnızca tam sayı ya da $değişken)": "' 无法读取（仅支持整数或 $变量）",
+  "2B arka plan kutusu:": "2D 背景框：",
+  "Arka plan blockMeshDict'i tek hex blok olmalı": "背景 blockMeshDict 必须是单个六面体块",
+  "Arka plan hücre sayısı '": "背景单元数 '",
+  "Arka plan kutusu eksenlere hizalı değil: uydurulamıyor": "背景框未与坐标轴对齐：无法拟合",
+  "Arka plan kutusu yeni yüzeye uyduruldu:": "背景框已拟合到新表面：",
+  "Geometri paketi yok:": "没有几何包：",
+  "Geometri paketinde": "在几何包中",
+  "Geometri paketinde geçersiz dosya adı:": "几何包中的文件名无效：",
+  "Taban vakada constant/triSurface/": "基础算例中没有 constant/triSurface/",
+  "blockMeshDict bloğu okunamadı": "无法读取 blockMeshDict 块",
+  "blockMeshDict içinde '": "在 blockMeshDict 中，'",
+  "blockMeshDict köşeleri sayı değil (değişken / #calc): arka plan kutusu uydurulamıyor": "blockMeshDict 的顶点不是数字（变量 / #calc）：无法拟合背景框",
+  "blockMeshDict yok: arka plan kutusu uydurulamıyor": "没有 blockMeshDict：无法拟合背景框",
+  "hücre (": "个单元（",
+  "hücre (h =": "个单元（h =",
+  "mesh kurulamadı:": "无法建立网格：",
+  "snappy kutuları geometriyle taşındı:": "snappy 框已随几何移动：",
+  "' adlı parametre yok": "没有名为 ' 的参数",
+  "(Parametrik Çalışma panelinde Geometriyi yeniden üret)": "（在参数化研究面板中重新生成几何）",
+  "(modeli CAD panelinden yeniden gönderin)": "（请从 CAD 面板重新发送模型）",
+  ": taban vakanın gönderilen yüzeyi": "：基础算例已发送的表面",
+  "Bu çalışmada": "此研究中没有",
+  "CAD modeli bulunamadı: cad/": "未找到 CAD 模型：cad/",
+  "CAD modeli okunamadı (": "无法读取 CAD 模型（",
+  "CAD parametreleri aynı modelden olmalı": "CAD 参数必须来自同一个模型",
+  "CAD parametresi değerleri sayı olmalı:": "CAD 参数值必须是数字：",
+  "CAD parametresi için arka plan blockMeshDict'i tek hex blok kutu olmalı (her varyantta yeni geometriye uydurulur)": "CAD 参数要求背景 blockMeshDict 是单个六面体块框（每个变体都会拟合到新几何）",
+  "CAD parametresi için bir CAD modeli seçin": "请为 CAD 参数选择一个 CAD 模型",
+  "CAD parametresi snappyHexMesh ile meshlenen vakada kullanılabilir (blockMeshDict + snappyHexMeshDict)": "CAD 参数可用于用 snappyHexMesh 划分网格的算例（blockMeshDict + snappyHexMeshDict）",
+  "Geometri bekleniyor:": "正在等待几何：",
+  "Geometri dosyası": "几何文件",
+  "Geometri okunamadı:": "无法读取几何：",
+  "Geometri paketi bir sözlük olmalı": "几何包必须是字典",
+  "Geometri yüz adları taban vakadan farklı:": "几何的面名称与基础算例不同：",
+  "Gönderilen yüzey yok: constant/triSurface/": "没有已发送的表面：constant/triSurface/",
+  "farklı geometri çok fazla (CAD parametrelerinin değer birleşimleri en çok": "个不同的几何过多（CAD 参数取值组合最多",
+  "geometrisi yok": "没有几何",
+  "modeli bu vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın": "模型尚未发送到此算例：请先在 CAD 面板中点击“发送到网格”",
+  "modelinde '": "模型中没有参数 '",
+  "olmalı": "必须是",
+  "Çok bölgeli (CHT) vakada CAD parametresi henüz desteklenmiyor": "多区域（CHT）算例暂不支持 CAD 参数",
+  "Bölge rolü yalnız bölmesiz modelde üst düzey gövdeye verilebilir": "区域角色只能赋给无分区模型中的顶层实体",
+  "Düğüm yok": "没有此节点",
+  "Geçersiz bölge rolü": "无效的区域角色",
+  "Bölme olan modelde bölge gövdesi kullanılamaz: rolleri kaldırın ya da bölmeyi çözün": "有分区的模型中不能使用区域实体：请移除角色或解除分区",
+  "Dışa aktarılacak gövde yok (bölge gövdeleri ana yüzeye girmez)": "没有可导出的实体（区域实体不属于主表面）",
+  "Ad harfle ya da _ ile başlamalı; yalnız harf, rakam ve _ içerebilir": "名称必须以字母或 _ 开头，只能包含字母、数字和 _",
+  "Geçersiz ifade": "无效的表达式",
+  "İfade boş": "表达式为空",
+  "İfade yarım kalmış": "表达式不完整",
+  "İfadenin sonucu sayı değil": "表达式的结果不是数字",
+  "Bu taslakta parametre kullanılamaz": "此草图中不能使用参数",
+  "Ölçü değeri: ifade ya da model parametresi yazılabilir (0.5/2, 2*pi*0.1, D/2)": "尺寸值：可输入表达式或模型参数（0.5/2、2*pi*0.1、D/2）",
+  "Adlı değerler tanımlayın (ör. D = 0,1) ve ölçü kutularına adlarını içeren ifadeler yazın (ör. D/2): parametre değişince bağlı bütün ölçüler güncellenir. Parametrik Çalışma bu parametreleri değiştirerek her varyant için geometriyi yeniden üretebilir.": "定义命名值（例如 D = 0.1），并在尺寸框中输入包含这些名称的表达式（例如 D/2）：参数改变时，所有关联的尺寸都会更新。参数化研究可以通过改变这些参数，为每个变体重新生成几何。",
+  "Akışa dik yönlerde direnç bu katsayıyla çarpılır": "垂直于流动方向的阻力会乘以此系数",
+  "Atalet (Δp ∝ U², filtre / ızgara)": "惯性（Δp ∝ U²，过滤器 / 格栅）",
+  "Açı için düz bir yüz seçin": "请选择一个平面来测量角度",
+  "Açıklama": "备注",
+  "Basınç düşüşü Δp": "压降 Δp",
+  "Bir gövdeye tıklayın": "请单击一个实体",
+  "Bir kenara tıklayın": "请单击一条边",
+  "Bir yüze tıklayın": "请单击一个面",
+  "Boyut (gövdeyi izliyor)": "尺寸（跟随实体）",
+  "Boş → gövdenin akış yönündeki boyu": "留空 → 实体沿流动方向的长度",
+  "Boşluk": "间隙",
+  "Bölge gövdeleri (inceltme / MRF / gözenekli) akış alanından çıkarılmaz: seçimden düşüldü.": "区域实体（加密 / MRF / 多孔）不会从流动域中减去：已从选择中移除。",
+  "Bölge gövdesi: akış alanından çıkarılmaz, mesh'te ayrı bölge olur": "区域实体：不会从流动域中减去，在网格中成为独立区域",
+  "Bölge rolü (mesh)": "区域角色（网格）",
+  "Bölgenin içinde ek inceltme; 0 → yok": "区域内部额外加密；0 → 无",
+  "Bölgenin içindeki hücreler bu seviyeye inceltilir (snappy refinementRegions, mode inside)": "区域内的单元会被加密到此等级（snappy refinementRegions，mode inside）",
+  "Bölme olan modelde bölge gövdesi kullanılamaz: rolü kaldırın ya da bölmeyi çözün.": "有分区的模型中不能使用区域实体：请移除角色或解除分区。",
+  "Değer / ifade": "值 / 表达式",
+  "Direnç bu yönde Δp'yi verir; dik yönlerde aşağıdaki kat kadar büyüktür": "阻力在此方向上给出 Δp；在垂直方向上按下方系数放大",
+  "Dönen bölge (MRF)": "旋转区域（MRF）",
+  "Dönen duvarlar": "旋转壁面",
+  "Eksen etrafında sağ el kuralına göre; ω = devir · 2π / 60": "绕轴按右手定则；ω = 转速 · 2π / 60",
+  "Eksen ve merkez otomatik": "自动确定轴和中心",
+  "Elle girildi": "手动输入",
+  "Gövdeyi izle": "跟随实体",
+  "Gözenekli bölge": "多孔区域",
+  "Kalınlık L": "厚度 L",
+  "Kalınlık pozitif bir sayı olmalı (boş → gövdenin akış yönündeki boyu)": "厚度必须是正数（留空 → 实体沿流动方向的长度）",
+  "Kapat (Esc)": "关闭（Esc）",
+  "Kapatınca kutu şimdiki boyutunda ve konumunda sabitlenir; sonra boyutu elle değiştirilebilir.": "关闭后，框会固定在当前的大小和位置；之后可手动修改大小。",
+  "Kenar": "边",
+  "Kutunun boyutu ve konumu çıkarılan gövdelerin sınır kutusundan paylarla hesaplanır: gövde büyüyünce alan da büyür.": "框的大小和位置由被减去实体的包围盒加上边距计算得出：实体变大时，区域也随之变大。",
+  "Kısayollar: Ctrl+Z / Ctrl+Y, Delete, Ctrl+D, M (ölç), Esc (seçimi bırak / yüz seçiminden ya da ölçümden çık).": "快捷键：Ctrl+Z / Ctrl+Y、Delete、Ctrl+D、M（测量）、Esc（取消选择 / 退出选面或测量）。",
+  "Mesh'e gönderilince hesaplanır": "发送到网格时计算",
+  "Otomatik; değiştirilirse elle girilen değer kullanılır": "自动；一旦修改，则使用手动输入的值",
+  "Parametreler": "参数",
+  "Parametreler bölümünde adlı değerler tanımlayın (ör. D = 0,1); ölçü kutusuna adını içeren bir ifade yazın (ör. D/2): parametre değişince bağlı ölçüler güncellenir. Parametrik Çalışma bu parametreleri değiştirerek geometriyi yeniden üretebilir.": "在“参数”部分定义命名值（例如 D = 0.1）；在尺寸框中输入包含该名称的表达式（例如 D/2）：参数改变时，关联的尺寸会更新。参数化研究可以通过改变这些参数来重新生成几何。",
+  "Parametreyi sil": "删除参数",
+  "Rolü olan gövde akış alanından çıkarılmaz ve ana yüzeye girmez: ayrı bir STL olarak gönderilir, mesh'te inceltme ya da cellZone (MRF / gözenekli) olur": "带角色的实体不会从流动域中减去，也不属于主表面：它会作为单独的 STL 发送，并在网格中成为加密区域或 cellZone（MRF / 多孔）",
+  "Seviye (içinde)": "等级（内部）",
+  "Silindir / koni: kendi ekseni ve konumu; döndürme: döndürme ekseni; başka gövde: z ekseni ve sınır kutusu merkezi": "圆柱 / 圆锥：自身的轴和位置；旋转成形：旋转轴；其他实体：z 轴和包围盒中心",
+  "Tamamen bölgenin içinde kalan adlı yüzler döner (pervane); kısmen içeride olanlar (kanal duvarı, mil) duran duvar (nonRotatingPatches) olarak yazılır": "完全位于区域内的命名面会旋转（叶轮）；仅部分位于区域内的面（管道壁、轴）写为静止壁面（nonRotatingPatches）",
+  "Viskoz (Δp ∝ U, köpük / lifli)": "粘性（Δp ∝ U，泡沫 / 纤维）",
+  "Yakında keskin bir kenar yok: kenarın üstüne tıklayın": "附近没有尖锐的边：请单击边上",
+  "Yok (katı gövde)": "无（实心实体）",
+  "d / f katsayıları gönderimde vakanın ν değeriyle hesaplanır (Bölgeler panelindeki formül) ve fvOptions'a porosity_<ad> olarak yazılır.": "d / f 系数在发送时按算例的 ν 计算（区域面板中的公式），并以 porosity_<名称> 写入 fvOptions。",
+  "değiyor": "接触",
+  "gözenekli": "多孔",
+  "kesişiyor": "相交",
+  "yok (bölgenin tamamen içinde kalan yüz yok)": "无（没有完全位于区域内的面）",
+  "Ölç": "测量",
+  "Ölç (M): mesafe, kenar, yüz alanı, açı, gövde boyutu, gövdeler arası boşluk": "测量（M）：距离、边、面积、角度、实体尺寸、实体间间隙",
+  "Ölçülen ya da istenen basınç kaybı": "实测或要求的压力损失",
+  "ölçü": "尺寸",
+  "İki düz yüze tıklayın": "请单击两个平面",
+  "İki gövdeye tıklayın: aralarındaki en kısa mesafe": "请单击两个实体：它们之间的最短距离",
+  "İki noktaya tıklayın (köşeye yakın nokta köşeye yapışır)": "请单击两个点（靠近角点的点会吸附到角点）",
+  "İkinci olarak başka bir gövdeye tıklayın": "接着请单击另一个实体",
+  "İnceltme bölgesi": "加密区域",
+  "Δp'yi kinematik basınca çevirmek için (hava ≈ 1.2, su ≈ 1000)": "用于将 Δp 转换为运动学压力（空气 ≈ 1.2，水 ≈ 1000）",
+  "…bu hızda U": "……在此速度 U 下",
+  "CAD bölgeleri denetimi": "CAD 区域检查",
+  "topoSet (CAD bölgeleri)": "topoSet（CAD 区域）",
+  "Bu model vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın ve temel vakayı meshleyin.": "此模型尚未发送到算例：请先在 CAD 面板中点击“发送到网格”，并为基础算例划分网格。",
+  "Bu vakada adlı parametresi olan CAD modeli yok: CAD panelinde modele parametre ekleyin, ölçüleri parametreye bağlayın ve Mesh'e gönderin.": "此算例中没有带命名参数的 CAD 模型：请在 CAD 面板中为模型添加参数，将尺寸关联到参数，然后发送到网格。",
+  "CAD parametresi (geometri)": "CAD 参数（几何）",
+  "Eksik geometrileri CAD modelinden (her değer birleşimi için) yeniden üretip yükler": "从 CAD 模型重新生成缺少的几何（每种取值组合一个）并上传",
+  "Geometri üretimi durduruldu": "几何生成已取消",
+  "Geometri üretimi zaten sürüyor": "几何生成已在运行",
+  "Geometri üretimini durdur": "停止几何生成",
+  "Geometriyi yeniden üret": "重新生成几何",
+  "Parametre": "参数",
+  "geometri bekleniyor": "正在等待几何",
+  "geometri işçisi açılamadı": "无法启动几何工作进程",
+  "Çalışma oluşturuldu; geometriler üretilince başlatılacak": "研究已创建；几何生成后将启动",
+  "Çalışma oluşturuldu; geometriler üretiliyor": "研究已创建；正在生成几何",
+  "Bu girdi CAD modelinden gelir; burada yapılan değişiklik bir sonraki Mesh'e gönder'de CAD'deki değerle değişir.": "此项来自 CAD 模型；在此处所做的修改会在下一次“发送到网格”时被 CAD 中的值替换。",
+  "): sözlük değil": ")：不是字典",
+  "Bu çalışmada CAD parametresi yok": "此研究没有 CAD 参数",
+  "CAD modeli kopyalanamadı:": "无法复制 CAD 模型：",
+  "Geçersiz CAD modeli adı:": "无效的 CAD 模型名称：",
+  "Geçersiz geometri kimliği:": "无效的几何 ID：",
+  "modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin": "没有已发送的副本：请从 CAD 面板重新发送模型",
+  "Gizli bölge gövdesi": "隐藏的区域实体",
+  "Model değişti: yeniden gönderin.": "模型已更改：请重新发送。",
+  "Model gönderildikten sonra değişti: geometriler temel vakaya gönderilen sürümden üretilir. Değişikliklerin girmesi için modeli yeniden gönderin ve temel vakayı yeniden meshleyin.": "模型在发送后已更改：几何体由发送到基础算例的版本生成。要包含这些更改，请重新发送模型并为基础算例重新划分网格。",
   "Zaman klasörleri": "时间目录",
   "iş yok": "没有作业",
   "k hücre": "千单元",
@@ -5661,7 +6021,8 @@
   "Radyus (yuvarlatma)": "圆角（倒圆）",
   "radyus": "圆角",
   "pah": "倒角",
-  "kaynak": "源"
+  "kaynak": "源",
+  "Yinele (Ctrl+Y)": "重做（Ctrl+Y）"
  },
  "patterns": [
   [
@@ -5801,6 +6162,10 @@
    "流体区域 \"{0}\" 的入口/出口面尚未命名。如果要有流动，请在“边界”部分用“通过选择面命名”将端面命名为 inlet 和 outlet（封闭体积则无需如此）。"
   ],
   [
+   "Dilim: {0}, z = {1} … {2} m. 2B kipte arka plan kutusu (blockMeshDict) her zaman yeniden yazılır, eskisi yedeklenir; snappyHexMesh dilimin kapaksız kopyasını ({3}) meshler, kenar inceltmesi kullanılmaz.",
+   "切片：{0}，z = {1} … {2} m。2D 模式下始终重写背景盒（blockMeshDict），旧的会被备份；snappyHexMesh 对切片的无端盖副本（{3}）划分网格，不使用边细化。"
+  ],
+  [
    "Genel mesh yok. Bölgeler CAD modelinden ({0}) geliyor: mesh'i Mesh panelinin snappyHexMesh sekmesindeki çok bölgeli sihirbazla oluşturun; mesh'ten sonra bölgelere ayırma kendiliğinden yapılır.",
    "没有全局网格。区域来自 CAD 模型（{0}）：请用“网格”面板 snappyHexMesh 标签页中的多区域向导生成网格；网格生成后会自动拆分为区域。"
   ],
@@ -5869,6 +6234,10 @@
    "求解器意外崩溃（退出代码 {0}）— 时间 {1}，日志中没有错误信息。在 Windows 上这通常是浮点异常，即解已发散。"
   ],
   [
+   "CAD panelinden 2B model gönderildi ({0}) ama bu snappyHexMeshDict 2B kurulum için yazılmamış ya da eski gönderime ait. 2B mesh için sihirbazı yeniden çalıştırın.",
+   "已从 CAD 面板发送 2D 模型（{0}），但此 snappyHexMeshDict 不是为 2D 设置写入的，或属于较早的导出。如需 2D 网格，请重新运行向导。"
+  ],
+  [
    "Iraksama: mesh inceldikçe {0} değişimi büyüyor (R = {1} ≥ 1). Mesh bağımsızlığı yok — mesh'ler asimptotik bölgenin dışında ya da çözümler yakınsamamış olabilir.",
    "发散：随着网格加密，{0} 的变化在增大（R = {1} ≥ 1）。不具备网格无关性 — 网格可能处于渐近区之外，或解尚未收敛。"
   ],
@@ -5887,6 +6256,14 @@
   [
    "CAD modeli yeniden dışa aktarıldı ve yüzey adları değişti ({0}). Bu snappyHexMeshDict eski adlarla yazılmış: yama adları ve bölge denetimi yanlış çıkar.",
    "CAD 模型已重新导出，表面名称发生了变化（{0}）。此 snappyHexMeshDict 是用旧名称写的：边界面名称和区域检查的结果将不正确。"
+  ],
+  [
+   "Her değer için model tarayıcıda yeniden üretilip {0}.stl yerine konur ve mesh yeniden kurulur: arka plan kutusu ile locationInMesh yeni geometriye uyar.",
+   "对每个值，模型会在浏览器中重新生成并替换 {0}.stl，然后重新建立网格：背景框和 locationInMesh 会跟随新几何。"
+  ],
+  [
+   "Gizli bölge gövdeleri gönderilmeyecek: {0}. Vakadaki girdileri bu gönderimle kaldırılır ve çözümde etkileri olmaz. Korumak için gövdeleri görünür yapın.",
+   "隐藏的区域实体不会被发送：{0}。它们在算例中的条目会随此次发送被删除，对求解没有作用。如需保留，请将这些实体设为可见。"
   ],
   [
    "Fark alanı yalnızca aynı mesh'i (aynı nokta ve hücreler) paylaşan vakalarda hesaplanır: {0}. Farklı mesh'ler için \"Çizgi boyunca\" sekmesini kullanın.",
@@ -5925,8 +6302,16 @@
    "将求解 {0} 步，但每 {1} 步写出一次结果；最后 {2} 步的结果不会保存（求解会完成，但最终状态不会写入磁盘）。"
   ],
   [
+   "snappyHexMesh'in ara (3B) mesh'i ~{0} hücre: dilim z'de {1} hücre, inceltme z'yi de böler. extrudeMesh bunu tek hücre kalınlığa indirir.",
+   "snappyHexMesh 的中间（3D）网格约 {0} 个单元：切片在 z 方向有 {1} 个单元，细化也会划分 z 方向。extrudeMesh 会将其降为单层网格厚。"
+  ],
+  [
    "Kapalı olmayan bölge var ({0}): çok ince / teğet kesişimler olabilir. Gövdeleri biraz kaydırın ya da segment sayılarını eşitleyin.",
    "存在未封闭的区域（{0}）：可能有非常薄/相切的相交。请稍微移动实体，或使分段数一致。"
+  ],
+  [
+   "CAD bölge gövdesinde hücre yok: {0}. Bu bölge çözümde etkisiz kalır: gövde mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)",
+   "CAD 区域实体中没有单元：{0}。此区域对求解没有作用：实体是否位于网格的流体部分内？（请查看 topoSet 日志）"
   ],
   [
    "[myFoam] y+ tahmini — U = {0} m/s{1}, ν = {2} m²/s, duvar başına düz levha (gövde) / kanal (alanı boydan boya geçen duvar) korelasyonu",
@@ -5955,6 +6340,10 @@
   [
    "Bu vaka şu an tek bölgeli ({0}). Bölgeli geometri ancak çok bölgeli (eşlenik ısı transferi, CHT) bir vakada kullanılabilir.",
    "此算例目前为单区域（{0}）。带区域的几何只能用于多区域（共轭传热，CHT）算例。"
+  ],
+  [
+   "Yüzey tam kapalı değil ({0} açık, {1} manifold-dışı kenar): snappyHexMesh içi / dışı ayıramayabilir. Yine de gönderilsin mi?",
+   "表面未完全封闭（{0} 条开放边，{1} 条非流形边）：snappyHexMesh 可能无法区分内外。仍要发送吗？"
   ],
   [
    "$FOAM_SRC içinde {0} türetilmiş koşul. Sınıf adları ve TypeName yeni ada çevrilir, Make/options modülüne göre hazırlanır.",
@@ -5997,6 +6386,10 @@
    "processor* 有 t={0}（最新已重构时间：{1}）：已跳过重新分解，将从中断处继续"
   ],
   [
+   "Seçili çözücü ({0}) fvOptions okumuyor: gözenekli bölge çözümde etkisiz kalır (ör. simpleFoam ya da pimpleFoam seçin).",
+   "所选求解器（{0}）不读取 fvOptions：多孔区域对求解不起作用（例如请选择 simpleFoam 或 pimpleFoam）。"
+  ],
+  [
    "Vakanın bölge listesinde olmayan noktalar: {0} (mesh'te hücre bölgesi olur, ama çözücü bölgesi olarak tanımlı değil).",
    "不在算例区域列表中的点：{0}（在网格中会成为单元区域，但未定义为求解器区域）。"
   ],
@@ -6037,12 +6430,20 @@
    "该库仅存在于 {0} 用户目录中；它无法与 {1} 配合使用（ABI 不同）。请用此版本重新构建源代码。"
   ],
   [
+   "[myFoam] UYARI: cellZone {0} boş ya da yok: bölge gövdesi mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)",
+   "[myFoam] 警告：cellZone {0} 为空或不存在：区域实体是否位于网格的流体部分内？（请查看 topoSet 日志）"
+  ],
+  [
    "{0} çözücünün kaynağı bulundu. Klon, atasının şablonlarını, alan listesini ve ön kontrol kurallarını miras alır.",
    "已找到求解器 {0} 的源代码。克隆体继承其父级的模板、场列表和运行前检查规则。"
   ],
   [
    "{0} kapalı bir akış alanı (inlet/outlet yüzeyleri var): akışkan geometrinin İÇİNDE, bu yüzden \"İç akış\" seçildi.",
    "{0} 是封闭的流域（具有入口/出口表面）：流体位于几何内部，因此选择了“内流”。"
+  ],
+  [
+   "Bu değişiklik \"{0}\" taslağını çözülemez yapıyor (ölçü değeri geçersiz ya da kısıtlarla çelişiyor): geri alındı",
+   "此更改使草图“{0}”无法求解（尺寸值无效或与约束冲突）：已撤销"
   ],
   [
    "Tahmin maxGlobalCells ({0}) değerini aşıyor: inceltme yarıda kesilir. Seviyeyi düşürün ya da sınırı yükseltin.",
@@ -6079,6 +6480,10 @@
   [
    "{0} kenar atlandı (bu kenarda yüzey kapalı kalmadı; ölçüyü ya da segment sayısını değiştirmeyi deneyin): {1}",
    "已跳过 {0} 条边（该边处表面未能保持闭合；请尝试其他尺寸或段数）：{1}"
+  ],
+  [
+   "constant/triSurface içindeki başka yüzeyler de mesh'e girer: {0}. Gerekmiyorsa Geometri panelinden silin.",
+   "constant/triSurface 中的其他表面也会进入网格：{0}。如不需要，请在“几何”面板中删除。"
   ],
   [
    "{0} ile {1} arasında arayüz oluşmadı: modelde bu iki bölge birbirine değiyor ama mesh'te ortak yüzleri yok.",
@@ -6133,6 +6538,10 @@
    "总厚度为 {0}× Δs：snappy 通常无法生成如此厚的层（覆盖率下降）。"
   ],
   [
+   "Seçili çözücü ({0}) MRFProperties okumuyor: dönen bölge çözümde etkisiz kalır. MRF'yi okuyanlar: {1}.",
+   "所选求解器（{0}）不读取 MRFProperties：旋转区域对求解不起作用。读取 MRF 的求解器：{1}。"
+  ],
+  [
    "Tüm grad/div/laplacian/snGrad şemaları \"{0}\" ile güncellensin mi? (mevcut hali geçmişe yedeklenir)",
    "使用 \"{0}\" 更新所有 grad/div/laplacian/snGrad 格式？（当前版本将备份到历史记录）"
   ],
@@ -6165,8 +6574,24 @@
    "瞬态解：差值还包含储存在各区域中的热量。{0} → {1} 之间的储热量 ≈ {2} W。"
   ],
   [
+   "{0} yüzeyinin z aralığı ({1} … {2}) 2B kaydını ({3} … {4}) tutmuyor: modeli CAD panelinden yeniden gönderin.",
+   "表面 {0} 的 z 范围（{1} … {2}）与 2D 记录（{3} … {4}）不符：请从 CAD 面板重新发送模型。"
+  ],
+  [
+   "{0} Açıkken geometriyi saran kutu otomatik yazılır (dış akışta rüzgar tüneli, iç akışta %2 pay).",
+   "{0} 启用时会自动写入包围几何的盒子（外流为风洞，内流留 2% 余量）。"
+  ],
+  [
+   "{0}: yüzey kapalı değil ({1} açık, {2} manifold olmayan kenar); bu varyantın mesh'i başarısız olabilir",
+   "{0}：表面未封闭（{1} 条开放边，{2} 条非流形边）；此变体的网格划分可能失败"
+  ],
+  [
    "Son katman çekirdek hücreden kalın (oran {0}): snappy katmanları sıkıştırır/atar. N'yi azaltın.",
    "最后一层比核心单元厚（比值 {0}）：snappy 会挤压/丢弃层。请减小 N。"
+  ],
+  [
+   "\"{0}\" {1} yerde kullanılıyor: {2}. Silinirse bu alanlar şimdiki değerlerinde sabitlenir. Silinsin mi?",
+   "“{0}”在 {1} 处被使用：{2}。删除后，这些字段将保持当前值。是否删除？"
   ],
   [
    "{0} ortalama y+ ≈ {1}. '{2}' ile viskoz alt tabaka çözülür; bunun için y+ ≈ 1 (en fazla ~5) gerekir.",
@@ -6183,6 +6608,10 @@
   [
    "{0} bölge oluşturuldu: {1}. Sıradaki adım: Dışa aktar bölümünde \"Çok bölgeli olarak dışa aktar\".",
    "已创建 {0} 个区域：{1}。下一步：在“导出”部分使用“导出为多区域”。"
+  ],
+  [
+   "{0} geometri bekleniyor: varyantlar çalıştırılmadan önce CAD modelinden üretilip yüklenmeli.",
+   "待处理的几何有 {0} 个：运行变体之前，必须从 CAD 模型生成并上传。"
   ],
   [
    "{0} projesi çöpe taşınsın mı? (~/.myfoam/trash; derlenmiş kütüphane/uygulama yerinde kalır)",
@@ -6221,6 +6650,10 @@
    "膨胀比 {0} 较高（> 1.3）：层间突然增长会降低求解精度。"
   ],
   [
+   "2B mesh yalnız {0} ile kurulur; {1} dışarıda kalır (gerekmiyorsa Geometri panelinden silin).",
+   "2D 网格仅使用 {0} 设置；{1} 被排除（如不需要，请在几何面板中删除）。"
+  ],
+  [
    "Kendi derlediğiniz koşul (lib{0}.so). Seçildiğinde controlDict 'libs' listesine eklenir.",
    "您自己编译的条件（lib{0}.so）。选中时将添加到 controlDict 的 'libs' 列表。"
   ],
@@ -6229,12 +6662,24 @@
    "(endTime − startTime) / writeInterval = {0} 不是整数；endTime 处的结果将不会被写出。"
   ],
   [
+   "Bölme olan modelde bölge gövdesi kullanılamaz: {0} rolünü kaldırın ya da bölmeyi çözün.",
+   "有分区的模型中不能使用区域实体：请移除 {0} 的角色或解除分区。"
+  ],
+  [
    "'{0}' sizin derlediğiniz lib{1}.so içinde; kütüphane 'libs' ile yüklenmeden kullanılamaz.",
    "'{0}' 位于您编译的 lib{1}.so 中；除非通过 'libs' 加载，否则无法使用该库。"
   ],
   [
    "'{0}' yamasının mesh tipi '{1}'; bu kısıt tipinde tüm alanlar '{2}' sınır koşulu kullanmalı.",
    "边界面 '{0}' 的网格类型为 '{1}'；对于此约束类型，所有场都必须使用 '{2}' 边界条件。"
+  ],
+  [
+   "Vakada ν bulunamadı: gözenekli bölgelerin viskoz katsayısı ν = {0} m²/s ile hesaplandı",
+   "在算例中未找到 ν：多孔区域的粘性系数按 ν = {0} m²/s 计算"
+  ],
+  [
+   "Gönderilen yüzey yok: constant/triSurface/{0} (modeli CAD panelinden yeniden gönderin)",
+   "没有已发送的表面：constant/triSurface/{0}（请从 CAD 面板重新发送模型）"
   ],
   [
    "çalışan exe yeniden adlandırılamadı ({0}); yeni myFoam.exe'yi elle indirip değiştirin",
@@ -6289,6 +6734,10 @@
    "您自己编译的求解器 — 基于 {0}（模板和运行前检查的行为与 {1} 相同）。"
   ],
   [
+   "{0} modeli bu vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın",
+   "模型 {0} 尚未发送到此算例：请先在 CAD 面板中点击“发送到网格”"
+  ],
+  [
    "k = {0} ve |U| ≈ {1} m/s → I = √(2k/3)/|U| ≈ %{2}. Tipik değerler %1–10 aralığındadır.",
    "k = {0}，|U| ≈ {1} m/s → I = √(2k/3)/|U| ≈ {2}%。典型值在 1–10% 范围内。"
   ],
@@ -6301,12 +6750,28 @@
    "分辨率：表面等级 {0}，最薄区域的厚度方向上约 {1} 个单元"
   ],
   [
+   "Bölge gövdeleri kesişiyor: {0}, {1} (ortak hücreler yalnız birinin bölgesine girer)",
+   "区域实体相交：{0}、{1}（共有单元只归入其中一个区域）"
+  ],
+  [
    "{0} gövde seçili. Boolean işlemi yapabilir, kopyalayabilir ya da silebilirsiniz.",
    "已选择 {0} 个实体。您可以执行布尔运算、复制或删除。"
   ],
   [
    "{0} · {1}_to_{2} — sıcaklık ve ısı akısı sürekli (turbulentTemperatureRadCoupledMixed)",
    "{0} · {1}_to_{2} — 温度和热流密度连续（turbulentTemperatureRadCoupledMixed）"
+  ],
+  [
+   "2B yüzeyi yok: constant/triSurface/{0}. Modeli CAD panelinden yeniden gönderin.",
+   "缺少 2D 表面：constant/triSurface/{0}。请从 CAD 面板重新发送模型。"
+  ],
+  [
+   "[myFoam] 2B: {0}/{1} güncellenemedi (front / back sınır koşulunu elle empty yapın)",
+   "[myFoam] 2D：无法更新 {0}/{1}（请手动将 front / back 边界条件设为 empty）"
+  ],
+  [
+   "{0} farklı geometri çok fazla (CAD parametrelerinin değer birleşimleri en çok {1})",
+   "{0} 个不同的几何过多（CAD 参数取值组合最多 {1} 种）"
   ],
   [
    "Δf = {0} Hz · fs = {1} Hz · {2} örnek (düzgün aralık) · t = {3} … {4} s · ortalama {5} · RMS {6}",
@@ -6353,6 +6818,10 @@
    "在区域 \"{0}\" 内部未找到点（实体未封闭或过薄）"
   ],
   [
+   "{0} modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin",
+   "模型 {0} 没有已发送的副本：请从 CAD 面板重新发送模型"
+  ],
+  [
    "myFoam yalnızca bu bilgisayardan (127.0.0.1) dinler; --host {0} reddedildi.",
    "myFoam 仅监听本机（127.0.0.1）；已拒绝 --host {0}。"
   ],
@@ -6371,6 +6840,10 @@
   [
    "'{0}': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli (en çok 48)",
    "'{0}': 名称必须以字母开头，且只能包含字母、数字和 _（最多 48 个）"
+  ],
+  [
+   "Arka plan hücre sayısı '{0}' okunamadı (yalnızca tam sayı ya da $değişken)",
+   "无法读取背景单元数 '{0}'（仅支持整数或 $变量）"
   ],
   [
    "[myFoam] anlık görüntü: {0} ({1} dosya) — Geçmiş panelinden geri dönülebilir",
@@ -6585,6 +7058,10 @@
    "{0} 内部场为 0。湍流模型会因除以零而崩溃。"
   ],
   [
+   "{0}: taslak ölçüsü bu değerle çözülemiyor (kısıtlar çelişiyor)",
+   "{0}：草图尺寸无法用此值求解（约束冲突）"
+  ],
+  [
    "Geçersiz bölge adı: '{0}' (harf ile başlamalı; harf, rakam, _)",
    "无效的区域名称：'{0}'（必须以字母开头；字母、数字、_）"
   ],
@@ -6595,6 +7072,10 @@
   [
    "Sunucu: myFoam {0} · {1} OpenFOAM uygulaması · {2} çekirdek · MPI: {3}",
    "服务器：myFoam {0} · {1} 个 OpenFOAM 应用程序 · {2} 个核心 · MPI：{3}"
+  ],
+  [
+   "Geometri dosyası {0}: taban vakanın gönderilen yüzeyi {1} olmalı",
+   "几何文件 {0}：必须是基础算例已发送的表面 {1}"
   ],
   [
    "'{0}' geometrisi ve ilgili inceltme girdileri kaldırılsın mı?",
@@ -6657,6 +7138,10 @@
    "约束不允许此更改。相关约束：{0}"
   ],
   [
+   "{0} varyant oluşturulacak; {1} geometri tarayıcıda üretilecek.",
+   "将创建 {0} 个变体；将在浏览器中生成 {1} 个几何。"
+  ],
+  [
    "Her işlemciye en az ~20-50 bin hücre düşmesi verimlidir{0}.",
    "每个处理器至少约 2-5 万个单元才有效率{0}。"
   ],
@@ -6687,6 +7172,18 @@
   [
    "{0}=0 türbülans modelinde sıfıra bölmeye yol açar (çökme).",
    "{0}=0 会导致湍流模型中除以零（崩溃）。"
+  ],
+  [
+   "Arka plan kutusu {0}×{1}×{2} hücre olurdu: hücre boyunu büyütün.",
+   "背景盒将有 {0}×{1}×{2} 个单元：请使用更大的单元尺寸。"
+  ],
+  [
+   "Geçersiz bölge adı: {0} (harfle başlayan harf / rakam / _)",
+   "无效的区域名称：{0}（以字母开头的字母 / 数字 / _）"
+  ],
+  [
+   "Arka plan kutusu yeni yüzeye uyduruldu: {0} → {1} hücre ({2} → {3})",
+   "背景框已拟合到新表面：{0} → {1} 个单元（{2} → {3}）"
   ],
   [
    "atası {0}: şablonlar, alanlar ve ön kontrol bu çözücü gibi",
@@ -6729,6 +7226,10 @@
    "算例已转换为多区域（CHT）算例：求解器 {0}。"
   ],
   [
+   "Geometri yüz adları taban vakadan farklı: {0} (taban: {1})",
+   "几何的面名称与基础算例不同：{0}（基础算例：{1}）"
+  ],
+  [
    "{0} kapalı değil: onarın ya da \"Yine de devam et\"i açın",
    "{0} 未封闭：请修复它或开启“仍然继续”"
   ],
@@ -6761,6 +7262,10 @@
    "{0}: 量纲必须是 7 个数字，格式为 [kg m s K mol A cd]"
   ],
   [
+   "{0}/{1} hazır (her CAD değer birleşimi için bir geometri)",
+   "{0}/{1} 已就绪（每种 CAD 取值组合一个几何）"
+  ],
+  [
    "{0}: y+ ≈ {1} — düşük-Re duvar yaklaşımı için çok yüksek",
    "{0}：y+ ≈ {1} — 对低雷诺数壁面方法来说过高"
   ],
@@ -6783,6 +7288,10 @@
   [
    "{0} için beklenen dimensions [{1} 0 0], dosyada [{2} ...].",
    "{0} 期望的量纲为 [{1} 0 0]，文件中为 [{2} ...]。"
+  ],
+  [
+   "{0}: boyut {1} {2} · min ({3}) · maks ({4}) · hacim {5} {6}³ · alan {7} {8}²",
+   "{0}：尺寸 {1} {2} · 最小 ({3}) · 最大 ({4}) · 体积 {5} {6}³ · 面积 {7} {8}²"
   ],
   [
    "snappyHexMeshDict oluşturuldu{0}. locationInMesh = {1} {2}",
@@ -6829,6 +7338,10 @@
    "processor 文件夹（{0}）≠ numberOfSubdomains（{1}）"
   ],
   [
+   "Yüzey kapalı değil: {0} açık, {1} manifold-dışı kenar",
+   "表面未封闭：{0} 条开放边，{1} 条非流形边"
+  ],
+  [
    "{0}: üretilen {1} W, yüzeylerinden çıkan {2} W (fark %{3})",
    "{0}：产生 {1} W，经其表面流出 {2} W（差值 {3}%）"
   ],
@@ -6863,6 +7376,14 @@
   [
    "{0} kenar bulunamadı (gövde değişmiş olabilir): {1}",
    "未找到 {0} 条边（实体可能已更改）：{1}"
+  ],
+  [
+   "{0} var, güncelliği bilinmiyor: yeniden gönderin",
+   "{0} 已存在，但可能已过时：请重新发送"
+  ],
+  [
+   "[myFoam] 2B: {0} alanlarında front / back empty:",
+   "[myFoam] 2D：{0} 场中 front / back 为 empty："
   ],
   [
    "Bu vakanın kütüphaneleri (controlDict libs: {0})",
@@ -6907,6 +7428,10 @@
   [
    "\"{0}\" boş (hesaplanamadı ya da geometrisi yok)",
    "\"{0}\" 为空（无法计算或没有几何）"
+  ],
+  [
+   "Bölge gövdesi dilimi boydan boya kesmiyor: {0}",
+   "区域实体没有完全切穿切片：{0}"
   ],
   [
    "{0}: {1} üçgen — boolean işlemleri yavaş olabilir",
@@ -7045,6 +7570,10 @@
    "[myFoam] 网格就绪：{0} 个单元，{1} 个面，{2} 个边界面"
   ],
   [
+   "{0} triSurface içinde yok: yeniden gönderin",
+   "{0} 不在 triSurface 中：请重新发送"
+  ],
+  [
    "{0} kaydedilmedi. Değişiklikler atılsın mı?",
    "{0} 尚未保存。放弃更改？"
   ],
@@ -7091,6 +7620,14 @@
   [
    "Sorun bulundu: {0} — Teşhis paneline bakın",
    "发现问题：{0} — 请查看“诊断”面板"
+  ],
+  [
+   "Geometri paketinde geçersiz dosya adı: {0}",
+   "几何包中的文件名无效：{0}"
+  ],
+  [
+   "CAD parametresi değerleri sayı olmalı: {0}",
+   "CAD 参数值必须是数字：{0}"
   ],
   [
    "Bölgesel inceltme (refinementRegions: {0})",
@@ -7157,6 +7694,10 @@
    "\"{0}\" 与目标不相交：减法无效"
   ],
   [
+   "2B'de dönen bölgenin ekseni z olmalı: {0}",
+   "2D 中旋转区域的轴必须是 z：{0}"
+  ],
+  [
    "· atası {0} (şablon ve ön kontrol mirası)",
    "· 父级 {0}（继承模板和运行前检查）"
   ],
@@ -7195,6 +7736,26 @@
   [
    "{0} son düzeltici adımında '{1}Final' arar.",
    "{0} 在最终修正步中搜索 '{1}Final'。"
+  ],
+  [
+   "{0}: model inertial ya da viscous olmalı",
+   "{0}：模型必须是 inertial 或 viscous"
+  ],
+  [
+   "Taban vakada constant/triSurface/{0} yok",
+   "基础算例中没有 constant/triSurface/{0}"
+  ],
+  [
+   "snappy kutuları geometriyle taşındı: {0}",
+   "snappy 框已随几何移动：{0}"
+  ],
+  [
+   "\"{0}\" bir fonksiyon: {1}(…) biçiminde yazın",
+   "“{0}”是函数：请写成 {1}(…) 的形式"
+  ],
+  [
+   "CAD modeli okunamadı ({0}): sözlük değil",
+   "无法读取 CAD 模型（{0}）：不是字典"
   ],
   [
    "{0} tutorial'larından birini kopyalayın.",
@@ -7247,6 +7808,10 @@
   [
    "Dağıtım: {0} · Vaka klasörü Windows'ta:",
    "分布：{0} · Windows 中的算例文件夹："
+  ],
+  [
+   "Giriş / çıkışı adsız akışkan bölge: {0}",
+   "入口 / 出口未命名的流体区域：{0}"
   ],
   [
    "{0}: derleme başarısız — hatalara bakın",
@@ -7303,6 +7868,10 @@
   [
    "OpenFOAM {0} için web arayüzü · sürüm {1}",
    "OpenFOAM {0} 的 Web 界面 · 版本 {1}"
+  ],
+  [
+   "{0} yazıldı (2B): {1} üçgen, {2}, bölgeler: {3}",
+   "已写出 {0}（2D）：{1} 个三角形，{2}，区域：{3}"
   ],
   [
    "Kütlesel: giren {0} kg/s, çıkan {1} kg/s.",
@@ -7369,6 +7938,18 @@
    "无法处理 \"{0}\"，因为目标为空"
   ],
   [
+   "Bölge listesi en fazla {0} öğe olmalı",
+   "区域列表最多可有 {0} 项"
+  ],
+  [
+   "2B arka plan kutusu: {0} hücre (h = {1})",
+   "2D 背景框：{0} 个单元（h = {1}）"
+  ],
+  [
+   "blockMeshDict içinde '{0}' bulunamadı",
+   "在 blockMeshDict 中未找到 '{0}'"
+  ],
+  [
    "Basınç düşümü: giriş ({0}) → çıkış ({1})",
    "压降：入口（{0}）→ 出口（{1}）"
   ],
@@ -7433,6 +8014,14 @@
    "没有 {0} 文件，求解器无法运行。"
   ],
   [
+   "{0} — adsız yüzler duvar (wall) olur",
+   "{0} — 未命名的面成为壁面 (wall)"
+  ],
+  [
+   "\"{0}\" adında bir parametre zaten var",
+   "已存在名为“{0}”的参数"
+  ],
+  [
    "Kendi derlediğiniz koşul — lib{0}.so",
    "您自己编译的条件 — lib{0}.so"
   ],
@@ -7487,6 +8076,18 @@
   [
    "… ve {0} duvar daha (Mesh → Kalite)",
    "… 以及另外 {0} 个壁面（网格 → 质量）"
+  ],
+  [
+   "CAD modeli bulunamadı: cad/{0}.json",
+   "未找到 CAD 模型：cad/{0}.json"
+  ],
+  [
+   "{0} modelinde '{1}' adlı parametre yok",
+   "模型 {0} 中没有名为 '{1}' 的参数"
+  ],
+  [
+   "İfadede beklenmeyen karakter: \"{0}\"",
+   "表达式中有意外字符：“{0}”"
   ],
   [
    "{0} çekirdek · {1} OpenFOAM uygulaması",
@@ -7669,6 +8270,18 @@
    "r={0} > {1}：建议 {2} 方向单元数为 {3}"
   ],
   [
+   "{0} gövde · kapalı · 2B · +{1} bölge",
+   "{0} 个实体 · 封闭 · 2D · +{1} 个区域"
+  ],
+  [
+   "Yüz alanı {0} {1}² (düz olmayan yüz)",
+   "面积 {0} {1}²（非平面）"
+  ],
+  [
+   "{0} geometri üretildi ve yüklendi",
+   "已生成并上传 {0} 个几何"
+  ],
+  [
    "{0} yazıldı: {1} üçgen, {2}, bölgeler: {3}",
    "已写出 {0}：{1} 个三角形，{2}，区域：{3}"
   ],
@@ -7817,6 +8430,22 @@
    "{0}: 未知参数类型 {1}"
   ],
   [
+   "{0}: gözenekli bölge verisi yok",
+   "{0}：无多孔区域数据"
+  ],
+  [
+   "Bu çalışmada {0} geometrisi yok",
+   "此研究中没有几何 {0}"
+  ],
+  [
+   "Bölge gövdesi kapalı değil: {0}",
+   "区域实体未封闭：{0}"
+  ],
+  [
+   "Bölge gövdeleri de yazıldı: {0}",
+   "同时写入了区域实体：{0}"
+  ],
+  [
    "{0} -postProcess (kuvvetler t={1})",
    "{0} -postProcess (forces t={1})"
   ],
@@ -7899,6 +8528,18 @@
   [
    "(isteğe bağlı, varsayılan {0})",
    "（可选，默认 {0}）"
+  ],
+  [
+   "Bölge dosya adı çakışıyor: {0}",
+   "区域文件名冲突：{0}"
+  ],
+  [
+   "\"{0}\" adında bir parametre yok",
+   "没有名为“{0}”的参数"
+  ],
+  [
+   "Geçersiz geometri kimliği: {0}",
+   "无效的几何 ID：{0}"
   ],
   [
    "{0} açık, {1} manifold-dışı kenar",
@@ -7995,6 +8636,22 @@
   [
    "katman kalınlıkları (1 → {0}){1}",
    "层厚度（1 → {0}）{1}"
+  ],
+  [
+   "Tahmini 2B hücre sayısı: ~{0}",
+   "估计 2D 单元数：约 {0}"
+  ],
+  [
+   "[myFoam] cellZone {0}: {1} hücre",
+   "[myFoam] cellZone {0}：{1} 个单元"
+  ],
+  [
+   "Modelde '{0}' parametresi yok",
+   "模型中没有参数 '{0}'"
+  ],
+  [
+   "CAD modeli kopyalanamadı: {0}",
+   "无法复制 CAD 模型：{0}"
   ],
   [
    "Bunu mu demek istediniz: {0}?",
@@ -8099,6 +8756,30 @@
   [
    "Ön kontrol: {0} hata, {1} uyarı",
    "运行前检查：{0} 个错误，{1} 个警告"
+  ],
+  [
+   "Çok bölgeli model: {0} bölge",
+   "多区域模型：{0} 个区域"
+  ],
+  [
+   "CAD modeli okunamadı ({0}): {1}",
+   "无法读取 CAD 模型（{0}）：{1}"
+  ],
+  [
+   "{0} gövde · kapalı · +{1} bölge",
+   "{0} 个实体 · 封闭 · +{1} 个区域"
+  ],
+  [
+   "{0} – {1}: değiyor (aralık yok)",
+   "{0} – {1}：接触（无间隙）"
+  ],
+  [
+   "Geometri üretimi durdu — {0}",
+   "几何生成已停止 — {0}"
+  ],
+  [
+   "Geçersiz CAD modeli adı: {0}",
+   "无效的 CAD 模型名称：{0}"
   ],
   [
    "Kendi kütüphaneleriniz ({0})",
@@ -8217,6 +8898,22 @@
    "{0}：初始值为零"
   ],
   [
+   "{0}: bilinmeyen bölge türü {1}",
+   "{0}：未知的区域类型 {1}"
+  ],
+  [
+   "{0}: seviye tam sayı olmalı",
+   "{0}：等级必须是整数"
+  ],
+  [
+   "Mesafe {0} {1} (dx {2}, dy {3}, dz {4})",
+   "距离 {0} {1}（dx {2}，dy {3}，dz {4}）"
+  ],
+  [
+   "Yüz alanı {0} {1}² · normal ({2})",
+   "面积 {0} {1}² · 法向 ({2})"
+  ],
+  [
    "+{0} daha… aramayı daraltın",
    "另有 +{0} 项… 请缩小搜索范围"
   ],
@@ -8291,6 +8988,10 @@
   [
    "(+{0} başka kodlu girdide)",
    "（另有 +{0} 个在其他 coded 条目中）"
+  ],
+  [
+   "Geometri paketinde {0} yok",
+   "几何包中没有 {0}"
   ],
   [
    "Girişler ({0}) güncellendi",
@@ -8387,6 +9088,22 @@
   [
    "çekirdek hücre Δs = {0} m",
    "核心单元 Δs = {0} m"
+  ],
+  [
+   "{0} sonlu bir sayı olmalı",
+   "{0} 必须是有限数"
+  ],
+  [
+   "{0} {1} … {2} aralığında olmalı",
+   "{0} 必须在 {1} … {2} 范围内"
+  ],
+  [
+   "Bilinmeyen fonksiyon: {0}",
+   "未知函数：{0}"
+  ],
+  [
+   "İfadede beklenmeyen \"{0}\"",
+   "表达式中有意外的“{0}”"
   ],
   [
    "{0}: {1} → {2} alan güncellendi",
@@ -8503,6 +9220,18 @@
   [
    "{0}/{1}: giriş değeri sıfır",
    "{0}/{1}：入口值为零"
+  ],
+  [
+   "Geometri paketi yok: {0}",
+   "没有几何包：{0}"
+  ],
+  [
+   "\"{0}\" parametresi hatalı",
+   "参数“{0}”无效"
+  ],
+  [
+   "{0} – {1}: en kısa mesafe {2} {3}",
+   "{0} – {1}：最短距离 {2} {3}"
   ],
   [
    "Uygunluk uyarıları — {0}",
@@ -8627,6 +9356,26 @@
   [
    "{0}: 'bounded' önerilir",
    "{0}：建议使用 'bounded'"
+  ],
+  [
+   "{0} gövde · kapalı · 2B",
+   "{0} 个主体 · 封闭 · 2D"
+  ],
+  [
+   "{0} üç bileşenli olmalı",
+   "{0} 必须有三个分量"
+  ],
+  [
+   "{0}: geçersiz dosya adı",
+   "{0}：无效的文件名"
+  ],
+  [
+   "{0}: geçersiz yama adı {1}",
+   "{0}：无效的边界面名称 {1}"
+  ],
+  [
+   "Geometri okunamadı: {0}",
+   "无法读取几何：{0}"
   ],
   [
    "{0} hücre, {1} yüz, {2} nokta",
@@ -8763,6 +9512,10 @@
   [
    "'{0}': sayı bekleniyor",
    "'{0}'：应为数字"
+  ],
+  [
+   "İfadede fazladan \"{0}\"",
+   "表达式中多了“{0}”"
   ],
   [
    "myFoam {0} · {1} çekirdek{2}",
@@ -8917,6 +9670,26 @@
    "网格就绪：{0} 个单元"
   ],
   [
+   "{0} ad listesi olmalı",
+   "{0} 必须是名称列表"
+  ],
+  [
+   "{0}: değer sayı değil",
+   "{0}：值不是数字"
+  ],
+  [
+   "\"{0}\" ayrılmış bir ad",
+   "“{0}”是保留名称"
+  ],
+  [
+   "Yüzler arası açı {0}°",
+   "面之间的夹角 {0}°"
+  ],
+  [
+   "{0} (taslak ölçüsü): {1}",
+   "{0}（草图尺寸）：{1}"
+  ],
+  [
    "Vaka oluşturuldu: {0}",
    "算例已创建：{0}"
   ],
@@ -9033,6 +9806,14 @@
    "{0}：已选边"
   ],
   [
+   "bilinmeyen şekil {0}",
+   "未知形状 {0}"
+  ],
+  [
+   "mesh kurulamadı: {0}",
+   "无法建立网格：{0}"
+  ],
+  [
    "{0} yama · {1} alan ({2}/)",
    "{0} 个边界面 · {1} 个场（{2}/）"
   ],
@@ -9125,6 +9906,26 @@
    "其他条目：{0} → {1}"
   ],
   [
+   "{0}: MRF verisi yok",
+   "{0}：无 MRF 数据"
+  ],
+  [
+   "{0}: STL verisi yok",
+   "{0}：无 STL 数据"
+  ],
+  [
+   "Döngüsel tanım: {0}",
+   "循环定义：{0}"
+  ],
+  [
+   "İfadede \"{0}\" eksik",
+   "表达式中缺少“{0}”"
+  ],
+  [
+   "Kenar uzunluğu {0} {1}",
+   "边长 {0} {1}"
+  ],
+  [
    "{0} dosya yazıldı: {1}",
    "已写出 {0} 个文件：{1}"
   ],
@@ -9205,6 +10006,42 @@
    "{0} 个构建错误"
   ],
   [
+   "{0} gövde · kapalı",
+   "{0} 个主体 · 封闭"
+  ],
+  [
+   "{0} bölge · kapalı",
+   "{0} 个区域 · 封闭"
+  ],
+  [
+   "{0} negatif olamaz",
+   "{0} 不能为负"
+  ],
+  [
+   "{0} pozitif olmalı",
+   "{0} 必须为正"
+  ],
+  [
+   "{0}: duran yamalar",
+   "{0}：静止边界面"
+  ],
+  [
+   "{0}: dönen yamalar",
+   "{0}：旋转边界面"
+  ],
+  [
+   "Bilinmeyen ad: {0}",
+   "未知名称：{0}"
+  ],
+  [
+   "Geçersiz alan: {0}",
+   "无效的场：{0}"
+  ],
+  [
+   "{0} (gönderilmedi)",
+   "{0}（未发送）"
+  ],
+  [
    "{0}/{1} tipini '{2}' yap",
    "将 {0}/{1} 类型设为 '{2}'"
   ],
@@ -9283,6 +10120,14 @@
   [
    "{0} çözücüsü ekle",
    "添加 {0} 求解器"
+  ],
+  [
+   "{0}: dik yön katı",
+   "{0}：横向系数"
+  ],
+  [
+   "{0} – {1}: kesişiyor",
+   "{0} – {1}：相交"
   ],
   [
    "{0}: okunamadı ({1})",
@@ -9509,6 +10354,10 @@
    "已完成：{0}"
   ],
   [
+   "Geometri {0} / {1}",
+   "几何 {0} / {1}"
+  ],
+  [
    "{0} yüz seçili:",
    "已选择 {0} 个面："
   ],
@@ -9621,6 +10470,10 @@
    "边（{0}）"
   ],
   [
+   "{0} gönderildi",
+   "{0} 已发送"
+  ],
+  [
    "{0} açık kenar",
    "{0} 条开放边"
   ],
@@ -9711,6 +10564,14 @@
   [
    "{0}: kenarlar",
    "{0}：边"
+  ],
+  [
+   "Alan yok: {0}",
+   "没有此场：{0}"
+  ],
+  [
+   "otomatik: {0}",
+   "自动：{0}"
   ],
   [
    "{0} (işlenen)",
@@ -9897,6 +10758,14 @@
    "{0}（结果）"
   ],
   [
+   "{0}: merkez",
+   "{0}：中心"
+  ],
+  [
+   "{0}: seviye",
+   "{0}：等级"
+  ],
+  [
    "konum ({0})",
    "位置（{0}）"
   ],
@@ -9991,6 +10860,14 @@
   [
    "· {0} yama",
    "· {0} 个边界面"
+  ],
+  [
+   "{0}: eksen",
+   "{0}：轴"
+  ],
+  [
+   "{0} (ölçü)",
+   "{0}（尺寸）"
   ],
   [
    "{0} değeri",

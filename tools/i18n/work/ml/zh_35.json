@@ -1,0 +1,14 @@
+{
+ "Adsız yüzler duvar (wall) olur": "未命名的面将成为壁面 (wall)",
+ "Bütün gövdeler gizli: birini görünür yapın": "所有几何体都已隐藏：请显示其中一个",
+ "Sonuç boş: Sonuç bölümüne bakın": "结果为空：请查看“结果”部分",
+ "Önce bir taslak oluşturun (Ekle → Taslak), sonra taslağı seçip bu işlemi uygulayın.": "请先创建草图（添加 → 草图），然后选择草图并应用此操作。",
+ "Adımlar: çizimden mesh": "步骤：从绘图到网格",
+ "\"Ekle\" menüsünde kutu, silindir, küre, koni, boru, dirsek, taslak ve taslaktan katı (çek, döndür, süpür, loft) vardır. Gövdeleri Ctrl+tık ile seçince yanında yalnız uygun işlemler çıkar: ∪ birleştir, − çıkar, ∩ kesiştir, radyus, dizi… Sayı kutuları 0.5/2 gibi ifadeleri kabul eder.": "“添加”菜单包含盒体、圆柱、球、圆锥、管、弯头、草图以及由草图生成的实体（拉伸、旋转、扫掠、放样）。用 Ctrl+点击选择几何体后，旁边只显示适用的操作：∪ 并集、− 差集、∩ 交集、圆角、阵列…… 数值框接受 0.5/2 这样的表达式。",
+ "Görünür gövdeler kapalı, çok yamalı (her yama adı ayrı solid) bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve yamaları gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin. Model bölgelere ayrılmışsa düğmenin adı \"Çok bölgeli olarak dışa aktar\" olur. Adımlar bölümündeki \"Mesh'e gönder\" ikisini tek tıkta yapar.": "可见实体以封闭的多边界面 STL（每个边界面名称为一个单独的 solid）写入 constant/triSurface；面板显示封闭性、体积和边界面。然后用“snappyHexMesh 向导”按钮进入网格步骤。如果模型已拆分为区域，该按钮的名称变为“导出为多区域”。“步骤”部分中的“发送到网格”一键完成这两步。",
+ "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) iki gövdeyi seçip \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.": "如果固体和流体要一起求解（例如管壁及其内部的流体），请选中两个几何体并使用“拆分为区域…”而不是“− 差集”：实体不会被删除，而是被拆分为互不相交的区域；相交体积留在列表中位于下方的实体中。\n如果已经做了差集操作，请选择该操作节点：“属性”部分中的“拆分为区域…”会将被减去的实体作为单独的区域恢复。随后“导出为多区域”将表面、区域列表和区域点写入算例。",
+ "Panelin başındaki dört adım sıradaki işi gösterir: geometri → (isteğe bağlı) akış alanı → yüz adları → Mesh'e gönder. Her satırın düğmesi o işi yapar; mesh adımı model gönderildikten sonra değişirse bunu söyler.": "面板顶部的四个步骤显示接下来要做的事：几何 → （可选）流动域 → 面名称 → 发送到网格。每一行的按钮完成相应的工作；如果模型在发送后发生了变化，网格步骤会提示。",
+ "Seçili gövdeyi (seçim yoksa bütün görünür gövdeleri) bir rüzgar tüneli ya da kanal kutusuyla çevreleyip çıkarır. Yamalar hazırdır: x min = inlet, x maks = outlet, diğer yüzler sides; gövde yüzeyleri kendi adlarıyla.": "用风洞或通道盒包围所选几何体（未选择时为所有可见几何体）并从中减去。边界面已就绪：x min = inlet，x max = outlet，其他面为 sides；几何体表面保留各自的名称。",
+ "{0} var, güncelliği bilinmiyor: yeniden gönderin": "{0} 已存在，但可能已过时：请重新发送",
+ "{0} bölge · kapalı": "{0} 个区域 · 封闭"
+}

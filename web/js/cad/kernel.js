@@ -949,6 +949,112 @@ export function triangulateRings(rings) {
   return tris;
 }
 
+/**
+ * z = z0 ve z = z1 düzlemlerindeki kapak çokgenlerini atıp kapakları, yan yüzlerin bu düzlemlerdeki kenarlarından
+ * (dış sınırlar ve delikler) yeniden üçgenler. BSP'nin düz kapağı gövdenin neredeyse paralel komşu düzlemleriyle
+ * (ör. kanat profilinin firar kenarı) uçtan uca bölmesinden doğan ince, kaynaklanamayan parçaları ortadan kaldırır
+ * (2B akış alanı). Bir kapak kurulamazsa (sınır kapanmıyor, alan tutmuyor…) o kapak olduğu gibi bırakılır.
+ */
+export function rebuildCaps(polys, z0, z1) {
+  if (!polys.length) return polys;
+  const size = sizeOf(bounds(polys));
+  let out = polys;
+  for (const [z, up] of [[z1, true], [z0, false]]) {
+    try {
+      const r = capPlane(out, z, up, 1e-7 * size);
+      if (r) out = r;
+    } catch { /* kurulamadı: kapak aynen kalır */ }
+  }
+  return out;
+}
+
+function capPlane(polys, z, up, tol) {
+  const onP = (q) => Math.abs(q[2] - z) <= tol;
+  const caps = [], rest = [];
+  for (const p of polys) (p.v.every(onP) ? caps : rest).push(p);
+  if (!caps.length) return null;
+  const areaOf = (v) => { let a = 0; for (let i = 1; i + 1 < v.length; i++) a += orient2(v[0], v[i], v[i + 1]); return Math.abs(a) / 2; };
+  const tagArea = new Map();
+  let capArea = 0;
+  for (const p of caps) { const a = areaOf(p.v); capArea += a; tagArea.set(p.tag, (tagArea.get(p.tag) || 0) + a); }
+  let tag = null, best = -1;
+  for (const [t, a] of tagArea) if (a > best) { best = a; tag = t; }
+  // köşe kaynağı (xy ızgarası)
+  const pts = [], grid = new Map();
+  const vid = (q) => {
+    const ix = Math.round(q[0] / tol), iy = Math.round(q[1] / tol);
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+      const c = grid.get(`${ix + dx},${iy + dy}`);
+      if (c) for (const k of c) if (Math.abs(pts[k][0] - q[0]) <= tol && Math.abs(pts[k][1] - q[1]) <= tol) return k;
+    }
+    pts.push(q);
+    const key = `${ix},${iy}`;
+    if (grid.has(key)) grid.get(key).push(pts.length - 1); else grid.set(key, [pts.length - 1]);
+    return pts.length - 1;
+  };
+  // yan yüzün düzlemdeki a → b kenarı, kapakta b → a olarak dolaşılır
+  const nextOf = new Map();
+  for (const p of rest) {
+    const v = p.v;
+    for (let i = 0; i < v.length; i++) {
+      const a = v[i], b = v[(i + 1) % v.length];
+      if (!onP(a) || !onP(b)) continue;
+      const ia = vid(a), ib = vid(b);
+      if (ia === ib) continue;
+      if (nextOf.has(ib)) return null;
+      nextOf.set(ib, ia);
+    }
+  }
+  const loops = [], seen = new Set();
+  for (const s0 of nextOf.keys()) {
+    if (seen.has(s0)) continue;
+    const L = [];
+    let c = s0;
+    while (c !== undefined && !seen.has(c)) { seen.add(c); L.push(c); c = nextOf.get(c); }
+    if (c !== s0 || L.length < 3) return null;
+    loops.push(L);
+  }
+  if (!loops.length) return null;
+  // 2B: üst kapak +z'den, alt kapak −z'den bakılarak (x aynalanır) — dış sınırlar saat yönü tersi, delikler saat yönü
+  const q2 = (k) => [up ? pts[k][0] : -pts[k][0], pts[k][1]];
+  const ring = (L) => L.map(q2);
+  const outers = [], holes = [];
+  for (const L of loops) { const a = area2(ring(L)); (a > 0 ? outers : holes).push({ L, a: Math.abs(a) }); }
+  if (!outers.length) return null;
+  const inside = (pt, R) => {
+    let c = false;
+    for (let i = 0, j = R.length - 1; i < R.length; j = i++) {
+      const a = R[i], b = R[j];
+      if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < ((b[0] - a[0]) * (pt[1] - a[1])) / (b[1] - a[1]) + a[0]) c = !c;
+    }
+    return c;
+  };
+  const groups = outers.map((o) => ({ o, hs: [] }));
+  for (const hl of holes) {
+    const R0 = ring(hl.L);
+    // deliğin bir köşesi dış sınırın üstünde olabilir: kenar ortası denenir
+    const pt = [(R0[0][0] + R0[1][0]) / 2, (R0[0][1] + R0[1][1]) / 2];
+    let host = null;
+    for (const g of groups) if (inside(pt, ring(g.o.L)) && (!host || g.o.a < host.o.a)) host = g;
+    if (!host) return null;
+    host.hs.push(hl);
+  }
+  const made = [];
+  let sum = 0;
+  for (const g of groups) {
+    const Ls = [g.o.L, ...g.hs.map((x) => x.L)];
+    const idx = [].concat(...Ls);
+    for (const [i, j, k] of triangulateRings(Ls.map(ring))) {
+      const v = [pts[idx[i]], pts[idx[j]], pts[idx[k]]];
+      sum += areaOf(v);
+      const pg = polygon(v, tag);
+      if (pg) made.push(pg);
+    }
+  }
+  if (Math.abs(sum - capArea) > 1e-6 * Math.max(capArea, 1e-300)) return null;
+  return rest.concat(made);
+}
+
 function earClip(ring, pts, epsA) {
   const n = ring.length;
   const P = (i) => pts[ring[i]];

@@ -18,10 +18,21 @@ const KIND_OPTS = [
   ['chtPower', 'CHT ısı kaynağı gücü [W]'],
   ['mesh', 'Mesh hücre çarpanı (blockMesh)'],
   ['dict', 'Herhangi bir sözlük girdisi (dosya + anahtar yolu)'],
+  ['cad', 'CAD parametresi (geometri)'],
 ];
 const MODE_OPTS = [['number', 'sayı (son sayı değişir, birim korunur)'], ['magnitude', 'vektör büyüklüğü (yön korunur)'],
   ['x', 'vektörün x bileşeni'], ['y', 'vektörün y bileşeni'], ['z', 'vektörün z bileşeni'], ['raw', 'ham metin (değerin tamamı)']];
 const LEVEL = { ok: 'ok-box', warn: 'warn-box', error: 'error-box', info: 'info-box' };
+
+// ---- CAD parametresi: her değer birleşiminin geometrisi tarayıcıda üretilir (cad/genworker.js) ve yüklenir
+// (/api/study/geometry). Üretim panelden bağımsız sürer; görünüm GEN.listeners ile güncellenir.
+const GEN = { dir: null, running: false, done: 0, total: 0, label: '', error: null, cancel: false, uploaded: new Set(), listeners: new Set() };
+const genNotify = () => GEN.listeners.forEach((f) => { try { f(); } catch (e) { console.warn(e); } });
+/** Varyantların beklediği, henüz yüklenmemiş geometriler */
+const missingGeoms = (st) => {
+  const need = new Set((st.variants || []).map((v) => v.geom).filter(Boolean));
+  return (st.geometries || []).filter((g) => need.has(g.id) && !g.ready);
+};
 
 const num = (x, d = 5) => (x == null || (typeof x === 'number' && !isFinite(x)) ? '—' : (typeof x === 'number' ? fmt(x, d) : String(x)));
 const statusBadge = (s) => badge((STATUS[s] || [s])[0], (STATUS[s] || [])[1] || '');
@@ -114,17 +125,28 @@ async function studyView(root, ctx, variantOf) {
     const n = st.variants.length;
     const done = variantsDone();
     const failed = st.variants.filter((v) => v.status === 'failed').length;
+    const miss = missingGeoms(st).length;
+    const nGeom = (st.geometries || []).length;
+    // üretim sürerken st'deki hazır bayrakları eskidir: bu turda yüklenenler de sayılır
+    const nReady = (st.geometries || []).filter((g) => g.ready || (GEN.dir === st.dir && GEN.uploaded.has(g.id))).length;
     headBox.appendChild(h('div.kv',
       h('span', 'Çalışma'), h('span', st.name),
       h('span', 'Tür'), h('span', kindTxt),
       h('span', 'Temel vaka'), h('span', h('a', { href: '#', onclick: async (e) => { e.preventDefault(); await openCase(st.base); ctx.rerender(); } }, st.baseName)),
       h('span', 'Klasör'), h('span.mono', { dataset: { i18nSkip: '' } }, st.dir),
-      h('span', 'Durum'), h('span', statusBadge(st.status), ` ${done}/${n} tamam`, failed ? ` · ${failed} başarısız` : ''),
+      h('span', 'Durum'), h('span', miss && !running() ? badge('geometri bekleniyor', 'warn') : statusBadge(st.status), ` ${done}/${n} tamam`, failed ? ` · ${failed} başarısız` : ''),
+      ...(nGeom ? [h('span', 'Geometri'), h('span', `${nReady}/${nGeom} hazır (her CAD değer birleşimi için bir geometri)`)] : []),
       ...(st.params || []).flatMap((p) => [h('span', p.label), h('span', (p.values || []).map((x) => num(x)).join(', ') + (p.baseValue != null ? `  (temel: ${num(p.baseValue)})` : ''))]),
       ...(st.gci ? [h('span', 'İnceltme'), h('span', `r = ${st.gci.ratio}, ${st.gci.n} mesh, mevcut mesh ${({ fine: 'en ince', medium: 'orta', coarse: 'en kaba' })[st.gci.base]}${st.gci.meshKind === 'snappy' ? ' · snappyHexMesh: arka plan mesh\'i ölçeklenir, inceltme seviyeleri korunur' : ''}`)] : []),
     ));
     const pct = n ? (100 * st.variants.filter((v) => ['done', 'failed', 'stopped'].includes(v.status)).length) / n : 0;
     headBox.appendChild(h('div.progress' + (done === n ? '.ok' : ''), h('div', { style: { width: pct.toFixed(1) + '%' } })));
+    if (GEN.running && GEN.dir === st.dir) {
+      headBox.appendChild(h('div.hstack', h('span.muted', `Geometri ${Math.min(GEN.done + 1, GEN.total)} / ${GEN.total}`), GEN.label ? h('span.faint', GEN.label) : null));
+      headBox.appendChild(h('div.progress', h('div', { style: { width: (100 * GEN.done / Math.max(1, GEN.total)).toFixed(1) + '%' } })));
+    } else if (GEN.error && GEN.dir === st.dir && miss) {
+      headBox.appendChild(h('div.error-box', `Geometri üretimi durdu — ${GEN.error}`));
+    }
     if (st.error) headBox.appendChild(h('div.error-box', st.error));
   }
 
@@ -140,9 +162,18 @@ async function studyView(root, ctx, variantOf) {
         refresh(true);
       } catch (e) { toast(e.message, 'error', 8000); }
     };
+    const miss = missingGeoms(st).length;
+    if (GEN.running && GEN.dir === st.dir) {
+      ctlBox.appendChild(h('div.btn-row', btn('Geometri üretimini durdur', () => { GEN.cancel = true; genNotify(); }, { icon: 'stop', small: true, disabled: GEN.cancel })));
+      return;
+    }
+    if (miss && !running()) {
+      ctlBox.appendChild(h('div.warn-box', `${miss} geometri bekleniyor: varyantlar çalıştırılmadan önce CAD modelinden üretilip yüklenmeli.`));
+    }
     ctlBox.appendChild(h('div.btn-row',
+      miss && !running() ? btn('Geometriyi yeniden üret', () => generateGeometries(st), { primary: true, icon: 'refresh', title: 'Eksik geometrileri CAD modelinden (her değer birleşimi için) yeniden üretip yükler', disabled: GEN.running }) : null,
       running() ? btn('Durdur (yaz ve dur)', async () => { await api.post('study/stop', { dir: st.dir, mode: 'write' }); toast('Durduruluyor: çalışan varyantlar son durumu yazıp duracak', 'warn'); refresh(true); }, { icon: 'stop', danger: true })
-        : (left ? btn(st.status === 'idle' && left === st.variants.length ? 'Çalıştır' : 'Devam et', () => run({}), { primary: true, icon: 'play', title: 'Bekleyen ve yarıda kalan varyantları çalıştırır' }) : null),
+        : (left ? btn(st.status === 'idle' && left === st.variants.length ? 'Çalıştır' : 'Devam et', () => run({}), { primary: !miss, icon: 'play', title: 'Bekleyen ve yarıda kalan varyantları çalıştırır', disabled: Boolean(miss) }) : null),
       running() ? btn('Öldür', async () => { await api.post('study/stop', { dir: st.dir, mode: 'kill' }); refresh(true); }, { icon: 'x', small: true }) : null,
       !running() && bad ? btn('Başarısızları yeniden çalıştır', () => run({ only: st.variants.filter((v) => ['failed', 'stopped'].includes(v.status)).map((v) => v.id) }), { icon: 'refresh', small: true }) : null,
       !running() && !left && !bad ? btn('Tümünü yeniden çalıştır', async () => {
@@ -443,9 +474,90 @@ async function studyView(root, ctx, variantOf) {
     const live = running() || st.variants.some((v) => v.status === 'running');
     if (live) timer = setTimeout(() => refresh(false), 1500);
   }
+  // geometri üretimi: ilerlemede baş ve denetimler, bitince study.json yeniden okunur (hazır bayrakları)
+  let genWas = GEN.running && GEN.dir === st.dir;
+  const onGen = () => {
+    if (GEN.dir !== st.dir) return;
+    if (GEN.running) { genWas = true; drawHead(); drawControls(); } else if (genWas) { genWas = false; refresh(true); } else { drawHead(); drawControls(); }
+  };
+  GEN.listeners.add(onGen);
   drawAll(true);
   schedule();
-  return () => { clearTimeout(timer); timer = null; if (plot) plot.dispose(); if (gplot) gplot.dispose(); };
+  return () => { GEN.listeners.delete(onGen); clearTimeout(timer); timer = null; if (plot) plot.dispose(); if (gplot) gplot.dispose(); };
+}
+
+/**
+ * Eksik geometrileri sırayla üret ve yükle. Bir birleşimde hata (işçi, paket ya da sunucu denetimi) üretimi durdurur:
+ * mesaj birleşimi söyler ("D = 0.2: …"). thenRun: hepsi yüklenince çalışmayı bu eşzamanlılıkla başlat.
+ */
+async function generateGeometries(st, { thenRun = null } = {}) {
+  if (GEN.running) { toast('Geometri üretimi zaten sürüyor', 'warn'); return false; }
+  const todo = missingGeoms(st);
+  if (!todo.length) return true;
+  const cadp = (st.params || []).filter((p) => p.kind === 'cad');
+  const combo = (g) => cadp.filter((p) => p.id in g.values).map((p) => `${p.name} = ${num(g.values[p.id])}`).join(', ');
+  Object.assign(GEN, { dir: st.dir, running: true, done: 0, total: todo.length, label: '', error: null, cancel: false, uploaded: new Set() });
+  genNotify();
+  let w = null;
+  try {
+    // çalışma oluşturulurken dondurulan, temel vakaya gönderilmiş model (sonraki düzenlemeler girmez)
+    const { model } = await api.get('study/cadmodel', { dir: st.dir });
+    // içe aktarılan yüzeyler: işçiye ilk istekte bir kez
+    const imports = [];
+    for (const n of model.nodes || []) {
+      const path = n.kind === 'import' && n.params && n.params.path;
+      if (path && !imports.some(([x]) => x === path)) imports.push([path, await api.get('cad/surface', { case: st.base, path })]);
+    }
+    w = new Worker(new URL('../cad/genworker.js', import.meta.url), { type: 'module' });
+    let seq = 0;
+    const pending = new Map();
+    w.onmessage = (e) => { const f = pending.get(e.data.id); if (f) { pending.delete(e.data.id); f(e.data); } };
+    w.onerror = (e) => { e.preventDefault(); for (const f of pending.values()) f({ error: e.message || 'geometri işçisi açılamadı' }); pending.clear(); };
+    const ask = (msg) => new Promise((res) => { const id = ++seq; pending.set(id, res); w.postMessage({ id, ...msg }); });
+    const file = String(cadp[0].file || '').replace(/\.stl$/i, '');
+    let first = true;
+    for (const g of todo) {
+      if (GEN.cancel) break;
+      const c = combo(g);
+      GEN.label = c;
+      genNotify();
+      const values = {};
+      for (const p of cadp) if (p.id in g.values) values[p.name] = g.values[p.id];
+      const r = await ask({ model, values, imports: first ? imports : [], file });
+      first = false;
+      if (r.error) throw new Error(`${c}: ${r.error}`);
+      const pkg = r.pkg;
+      if (pkg.errors.length) throw new Error(`${c}: ${pkg.errors.join(' · ')}`);
+      for (const x of pkg.warnings) toast(`${c}: ${x}`, 'warn', 8000);
+      if (pkg.info.nOpen || pkg.info.nNonManifold) {
+        toast(`${c}: yüzey kapalı değil (${pkg.info.nOpen} açık, ${pkg.info.nNonManifold} manifold olmayan kenar); bu varyantın mesh'i başarısız olabilir`, 'warn', 9000);
+      }
+      try {
+        await api.post('study/geometry', { study: st.dir, gid: g.id, package: { file: pkg.file, stl: pkg.stl, twoD: pkg.twoD, zones: pkg.zones } });
+      } catch (e) { throw new Error(`${c}: ${e.message}`); }
+      GEN.done++;
+      GEN.uploaded.add(g.id);
+      genNotify();
+    }
+  } catch (e) {
+    GEN.error = e.message;
+  } finally {
+    if (w) w.terminate();
+    GEN.running = false;
+    GEN.label = '';
+  }
+  const ok = !GEN.error && !GEN.cancel;
+  if (GEN.error) toast(`Geometri üretimi durdu — ${GEN.error}`, 'error', 12000);
+  else if (GEN.cancel) toast('Geometri üretimi durduruldu', 'warn');
+  else toast(`${GEN.done} geometri üretildi ve yüklendi`, 'ok');
+  if (ok && thenRun) {
+    try {
+      await api.post('study/run', { dir: st.dir, parallel: thenRun });
+      toast('Çalışma başlatıldı: varyantlar iş olarak sıraya alındı', 'info', 2500);
+    } catch (e) { toast(e.message, 'error', 8000); }
+  }
+  genNotify();
+  return ok;
 }
 
 function verdictLabel(v) {
@@ -471,7 +583,7 @@ function editorFrom(st) {
   e.points = (st.points || []).map((p) => ({ field: p.field, comp: p.comp, region: p.region, point: `(${p.point.join(' ')})` }));
   if (st.gci) e.gci = { ratio: st.gci.ratio, n: st.gci.n, base: st.gci.base };
   e.params = (st.params || []).map((p) => ({ kind: p.kind, region: p.region || '', field: p.field, patch: p.patch, key: p.key, mode: p.mode,
-    file: p.file, path: Array.isArray(p.path) ? p.path.join('/') : p.path, values: (p.values || []).join(', ') }));
+    file: p.file, path: Array.isArray(p.path) ? p.path.join('/') : p.path, model: p.model, name: p.name, values: (p.values || []).join(', ') }));
   return e;
 }
 
@@ -490,7 +602,7 @@ async function editorView(E, ctx) {
     case: S.case, kind: E.kind, name: E.name, mode: E.mode, baseline: E.baseline, parallel: E.parallel, np: E.np, forces: E.forces,
     gci: E.gci,
     params: E.params.map((p) => ({ kind: p.kind, region: p.region || undefined, field: p.field, patch: p.patch, key: p.key, mode: p.mode,
-      file: p.file, path: p.path, values: p.values })),
+      file: p.kind === 'cad' ? undefined : p.file, path: p.path, model: p.model, name: p.name, values: p.values })),
     points: E.points.map((p) => ({ field: p.field, comp: p.comp, region: p.region, point: (String(p.point).match(/-?[\d.]+(?:e[-+]?\d+)?/gi) || []).map(Number) })),
   });
 
@@ -498,7 +610,7 @@ async function editorView(E, ctx) {
     clear(previewBox);
     try {
       const r = await api.post('study/preview', body());
-      previewBox.appendChild(h('div.ok-box', `${r.n} varyant oluşturulacak.`));
+      previewBox.appendChild(h('div.ok-box', r.geometries ? `${r.n} varyant oluşturulacak; ${r.geometries.length} geometri tarayıcıda üretilecek.` : `${r.n} varyant oluşturulacak.`));
       previewBox.appendChild(h('div.tbl-scroll', h('table.tbl',
         h('tr', h('th', 'Varyant'), h('th', 'Klasör'), r.kind === 'gci' || r.variants.some((v) => v.cellsEstimate) ? h('th', 'tahmini hücre') : null),
         r.variants.slice(0, 60).map((v) => h('tr', h('td', v.label), h('td.mono', v.dir), v.cellsEstimate ? h('td.num', String(v.cellsEstimate)) : null)))));
@@ -514,8 +626,13 @@ async function editorView(E, ctx) {
       const st = await api.post('study/create', body());
       UI.dir = st.dir;
       UI.editor = null;
-      if (runNow) await api.post('study/run', { dir: st.dir, parallel: E.parallel });
-      toast(runNow ? 'Çalışma oluşturuldu ve başlatıldı' : 'Çalışma oluşturuldu', 'ok');
+      if (missingGeoms(st).length) {
+        generateGeometries(st, { thenRun: runNow ? E.parallel : null });     // panelden bağımsız sürer
+        toast(runNow ? 'Çalışma oluşturuldu; geometriler üretilince başlatılacak' : 'Çalışma oluşturuldu; geometriler üretiliyor', 'ok');
+      } else {
+        if (runNow) await api.post('study/run', { dir: st.dir, parallel: E.parallel });
+        toast(runNow ? 'Çalışma oluşturuldu ve başlatıldı' : 'Çalışma oluşturuldu', 'ok');
+      }
       ctx.rerender();
     } catch (e) { clear(previewBox); previewBox.appendChild(h('div.error-box', e.message)); }
   }
@@ -584,6 +701,24 @@ async function editorView(E, ctx) {
         } else if (p.kind === 'mesh') {
           ctl.appendChild(base.blockMesh ? h('div.faint', `Değerler her yöndeki hücre sayısının çarpanıdır (1 = mevcut, ${base.blockMesh.cells} hücre). Örnek: 0.5, 1, 2.`)
             : h('div.warn-box', base.blockMeshError || 'blockMeshDict yok.'));
+        } else if (p.kind === 'cad') {
+          const models = base.cad || [];
+          if (!models.length) {
+            ctl.appendChild(h('div.warn-box', 'Bu vakada adlı parametresi olan CAD modeli yok: CAD panelinde modele parametre ekleyin, ölçüleri parametreye bağlayın ve Mesh\'e gönderin.'));
+          } else {
+            if (!models.some((m) => m.model === p.model)) { p.model = models[0].model; p.name = undefined; }
+            const M = models.find((m) => m.model === p.model);
+            if (!M.params.some((q) => q.name === p.name)) p.name = M.params[0].name;
+            ctl.append(...[
+              row('Model', select(models.map((m) => [m.model, m.exported ? m.model : `${m.model} (gönderilmedi)`]), p.model, (v) => { p.model = v; p.name = undefined; fill(); })),
+              row('Parametre', select(M.params.map((q) => [q.name, `${q.name} = ${q.expr}`]), p.name, (v) => { p.name = v; })),
+              M.exported
+                ? h('div.faint', `Her değer için model tarayıcıda yeniden üretilip ${M.exported}.stl yerine konur ve mesh yeniden kurulur: arka plan kutusu ile locationInMesh yeni geometriye uyar.`)
+                : h('div.warn-box', 'Bu model vakaya henüz gönderilmedi: önce CAD panelinde Mesh\'e gönder\'e basın ve temel vakayı meshleyin.'),
+              M.exported && M.changed
+                ? h('div.warn-box', 'Model gönderildikten sonra değişti: geometriler temel vakaya gönderilen sürümden üretilir. Değişikliklerin girmesi için modeli yeniden gönderin ve temel vakayı yeniden meshleyin.')
+                : null].filter(Boolean));
+          }
         } else if (p.kind === 'dict') {
           const dl = 'study-files-' + i;
           const cur = h('div.faint');

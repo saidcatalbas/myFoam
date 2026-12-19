@@ -1,0 +1,247 @@
+[
+{
+"src": "Çizim",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Seçili",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Kısıt ekle:",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Sil (Delete)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Seçili varlıkları ve onlara bağlı kısıtları siler",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yardımcı yap / normal yap (X)",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Yardımcı varlıklar profile girmez; döndürme ekseni, süpürme yolu ya da kılavuz çizgi olarak kullanılır",
+"kind": "exact",
+"file": "web/js/cad/sketcher.js"
+},
+{
+"src": "Akış alanı",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Önce geometri",
+"kind": "exact",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Gövde ekleyin ya da bir taslak çizip katıya çevirin",
+"kind": "exact",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "{0} gövde · kapalı",
+"kind": "pattern",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Yüzey kapalı değil: {0} açık, {1} manifold-dışı kenar",
+"kind": "pattern",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Kapalı olmayan bölge var: Sonuç bölümüne bakın",
+"kind": "exact",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Çok bölgeli model: {0} bölge",
+"kind": "pattern",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Akışkan hacmi modelde (inlet ve outlet yüzeyleri var)",
+"kind": "exact",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "İsteğe bağlı: gövdenin etrafındaki akış kutusunu mesh adımı kurar",
+"kind": "exact",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Giriş / çıkışı adsız akışkan bölge: {0}",
+"kind": "pattern",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "{0} — adsız yüzler duvar (wall) olur",
+"kind": "pattern",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Bölge sorunları var: Sonuç bölümüne bakın",
+"kind": "exact",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Henüz gönderilmedi",
+"kind": "exact",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "{0} triSurface içinde yok: yeniden gönderin",
+"kind": "pattern",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Model gönderimden sonra değişti: yeniden gönderin",
+"kind": "exact",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "{0} gönderildi",
+"kind": "pattern",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Adımlar: çizimden mesh'e",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Mesh'e gönder",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yüzeyi constant/triSurface içine yazar (çok bölgeli modelde bölgeleri de vakaya kaydeder) ve snappyHexMesh adımını açar",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yüzey tam kapalı değil ({0} açık, {1} manifold-dışı kenar): snappyHexMesh içi / dışı ayıramayabilir. Yine de gönderilsin mi?",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yine de gönder",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "constant/triSurface içindeki başka yüzeyler de mesh'e girer: {0}. Gerekmiyorsa Geometri panelinden silin.",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Sonuç henüz hesaplanmadı: hesaplama bitince yeniden deneyin.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Dışa aktarılacak gövde yok",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Gövde, taslak, taslaktan katı ya da içe aktarılmış yüzey ekle",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Bir gövde ya da taslak seçin: uygun işlemler burada görünür.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Gövdeyi tünel / kanal kutusuyla çevreleyip çıkarır: kutunun boyutunu, zemin ve simetri düzlemini kendiniz seçersiniz (seçim yoksa bütün görünür gövdeler)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Temel şekil",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslak (2B çizim)",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Taslaktan katı",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "önce taslak",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Yüzey (STL / OBJ / VTK)…",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Nokta listesinden profil çek",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Nokta listesinden profil döndür",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Model boş. \"Ekle\" ile bir gövde ya da taslak ekleyin.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "\"Ekle\" ile temel şekil, taslak (2B çizim), taslaktan katı ya da içe aktarılmış yüzey ekleyin; seçtiğiniz şeye uyan işlemler Ekle'nin yanında görünür.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Adımlar bölümü sıradaki işi gösterir: geometri → (isteğe bağlı) akış alanı → yüzleri adlandır → Mesh'e gönder.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Boolean için gövdeleri ağaçta ya da 3B görünümde Ctrl+tık ile seçin: Çıkar işleminde ilk seçilen hedef, diğerleri araçtır; işlenenler düğümün altında düzenlenebilir kalır.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Boyut / konum / dönüş Özellikler bölümünde girilir (↑↓ ile artırma, Shift ×10; \"0.5/2\", \"2*pi*0.1\" gibi ifadeler geçerli).",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Sınırlar: \"Yüz seçerek adlandır\" ile 3B görünümde yüzlere tıklayıp ad verin (inlet, outlet, walls…); aynı adı taşıyan yüzler tek yama olur.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Çok bölgeli model (ör. boru cidarı + içindeki akışkan): gövdeleri seçip \"Bölgelere ayır…\"; her bölgenin türünü (akışkan / katı) seçin, sonra Mesh'e gönder.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "eski yöntem",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+}
+]

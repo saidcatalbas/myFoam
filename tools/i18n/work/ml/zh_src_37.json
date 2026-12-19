@@ -1,0 +1,22 @@
+[
+ {
+  "k": "Gövdenin alt yüzü düz değil: zemine yalnız bir çizgide değer ve yüzey kapanmaz. \"Zemin aralığı\"nı sıfırdan büyük yapın (ör. 0,1: gövde boyunun %10'u kadar boşluk).",
+  "en": "The body's underside is not flat: it touches the ground only along a line and the surface cannot be closed. Set \"Ground clearance\" above zero (e.g. 0.1: a gap of 10 % of the body length)."
+ },
+ {
+  "k": "Zemin aralığı negatif olamaz",
+  "en": "Ground clearance cannot be negative"
+ },
+ {
+  "k": "Açıkken alanın alt kenarı (y min) \"ground\" yamasıdır: gövdenin en altında ya da zemin aralığı kadar aşağıda",
+  "en": "When on, the domain's lower edge (y min) is the \"ground\" patch: at the bottom of the body or the ground clearance below it"
+ },
+ {
+  "k": "Zemin aralığı",
+  "en": "Ground clearance"
+ },
+ {
+  "k": "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (zemin etkisindeki kanat: ör. 0,1). Alt yüzü düz olmayan gövde (kanat, silindir) zemine değemez: aralık gerekir.",
+  "en": "With ground on, the gap between the underside of the body and the ground, as a multiple of the body length (x) (a wing in ground effect: e.g. 0.1). A body whose underside is not flat (airfoil, cylinder) cannot touch the ground: it needs a clearance."
+ }
+]

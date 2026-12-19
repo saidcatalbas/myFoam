@@ -14,7 +14,7 @@ Teknik başvuru: [docs/REFERANS.md](docs/REFERANS.md)
 
 | Adım | myFoam'da |
 |---|---|
-| **CAD** | XY / XZ / YZ düzlemlerinde ya da bir gövde yüzünde 2B taslak (çizgi, yay, daire, dikdörtgen, çokgen, eğri; köşe yuvarlama, pah, kırpma, ayna, ofset; yakalama, sayısal koordinat girişi, DXF ve nokta listesi içe aktarma), **ölçüler ve geometrik kısıtlar** (yatay, dikey, çakışık, paralel, dik, teğet, eşit, eşmerkezli, simetrik, sabit…; kalan serbestlik derecesi gösterilir, ölçü değişince katılar güncellenir) ve taslaktan katı: çekme (eğimli), döndürme, süpürme, loft. Parametrik katılar (kutu, silindir, küre, koni, simit, boru, kama, dirsek, STL içe aktarma), birleştir / çıkar / kesiştir, dizi, dönüşümler, 3B görünümde seçilen kenarlara **radyus ve pah**. Yüzlere 3B'de tıklayarak ad verin; adlar mesh yamaları olur. Akış alanı (rüzgar tüneli / kanal) sihirbazı. Kapalı, çok bölgeli STL dışa aktarır. **Bölgelere ayır**: iç içe ya da birbirine değen gövdeler (boru cidarı ve içindeki akışkan) ayrı akışkan ve katı bölgeler olarak tutulur, tek adımda çok bölgeli (CHT) vaka olarak dışa aktarılır. |
+| **CAD** | Geometri oluşturan her şey tek *Ekle* menüsünde, yanında yalnız seçime uyan işlemler; **Adımlar** listesi (geometri → akış alanı → yüz adları → *Mesh'e gönder*) kalan işi gösterir ve modeli tek tıkla snappyHexMesh sihirbazına götürür. XY / XZ / YZ düzlemlerinde ya da bir gövde yüzünde 2B taslak (çizgi, yay, daire, dikdörtgen, çokgen, eğri; köşe yuvarlama, pah, kırpma, ayna, ofset; yakalama, sayısal koordinat girişi, DXF ve nokta listesi içe aktarma), **ölçüler ve geometrik kısıtlar** (yatay, dikey, çakışık, paralel, dik, teğet, eşit, eşmerkezli, simetrik, sabit…; kalan serbestlik derecesi gösterilir, ölçü değişince katılar güncellenir) ve taslaktan katı: çekme (eğimli), döndürme, süpürme, loft. Parametrik katılar (kutu, silindir, küre, koni, simit, boru, kama, dirsek, STL içe aktarma) ve yüzleri adlı **hazır CFD şekilleri** (NACA kanat profili, düz boru, T-bağlantı, venturi / lüle, kanatçıklı soğutucu), birleştir / çıkar / kesiştir, dizi, dönüşümler, 3B görünümde seçilen kenarlara **radyus ve pah**. Yüzlere 3B'de tıklayarak ad verin; adlar mesh yamaları olur. Her ölçü kutusunda ve taslak ölçüsünde **adlı parametreler** (`D = 0.1`) ve ifadeler (`D/2`); **ölçüm aracı** (mesafe, kenar, yüz alanı, açı, gövde boyutu, gövdeler arası boşluk). Akış alanı (rüzgar tüneli / kanal) sihirbazı; alan boyutu değişen **gövdeyi izler**. **Bölge gövdeleri**: bir gövdeye inceltme, dönen (MRF) ya da gözenekli rol verin, *Mesh'e gönder* `refinementRegions`, cellZone (`topoSet`), `MRFProperties` ve `fvOptions`'taki gözeneklilik girdisini kurar. **2B vakalar**: 2B akış alanı (ya da öyle çekilmiş bir taslak) tek hücre kalınlıkta meshlenir — snappyHexMesh, ardından extrudeMesh; `front` / `back` mesh'te ve alanlarda `empty` olur. Kapalı, çok bölgeli STL dışa aktarır. **Bölgelere ayır**: iç içe ya da birbirine değen gövdeler (boru cidarı ve içindeki akışkan) ayrı akışkan ve katı bölgeler olarak tutulur, tek adımda çok bölgeli (CHT) vaka olarak dışa aktarılır. |
 | **Geometri** | STL/OBJ/VTK içe aktarma, kapalılık ve normal denetimi, birim dönüştürme, surfaceCheck / surfaceFeatureExtract. |
 | **Mesh** | blockMesh ve snappyHexMesh sihirbazları (inceltme seviyeleri, hedef y+'dan katmanlar, `locationInMesh`'i 3B'de tıklayarak koyma), Fluent/Gmsh/STAR/… mesh içe aktarma, kötü hücreleri 3B'de gösteren checkMesh, mesh'ten önce hücre sayısı tahmini, her mesh işinden sonra otomatik **y+ raporu**. Bölge sihirbazı çok bölgeli CAD modellerini mesh'ler, mesh'i bölgelere ayırır ve her bölgenin ve arayüzün oluştuğunu denetler. |
 | **Hazır başlangıç vakaları** | Tek tıkla mesh'lenip çözülen, parametreli hazır vakalar: kayan (AMI) rotorlu karıştırma tankı, salınan ve overset silindir, girdap kaynaklı titreşimde yaylı silindir (6 serbestlik derecesi), parçacıklı kanal (MPPICFoam), metan–hava karşıt akış alevi (reactingFoam), kavitasyonlu venturi, soğuk duvarda yoğuşma. |
@@ -25,7 +25,7 @@ Teknik başvuru: [docs/REFERANS.md](docs/REFERANS.md)
 | **Çalıştırma** | Seri ya da MPI ile paralel çözüm; canlı residual, Courant sayısı ve kalan süre; ön kontrol; "yaz ve durdur"; yakınsama kararı. |
 | **Sonuçlar** | WebGL görüntüleyici: yüzeylerde alanlar, kesit, kırpma, vektörler, akım çizgileri ve eş-yüzeyler (OpenFOAM hesaplar), parçacıklar, hareketli mesh, prob, çizgi grafiği, istatistik, mühendislik özeti (debi dengesi, basınç düşümü, y+, Cd/Cl), yüzey kesiti boyunca Cp / Cf, sinyal spektrumu (FFT, Strouhal sayısı), GIF / WebM animasyon, VTK/EnSight dışa aktarma. |
 | **Son işlem fonksiyonları** | OpenFOAM fonksiyon nesnelerinden oluşan bir katalog, formdan `postProcess` ya da `<çözücü> -postProcess` ile çalışır: türetilmiş alanlar (girdaplılık, Q, λ2, gradyanlar, Courant/Péclet sayıları, toplam ve statik basınç, Cp), duvar büyüklükleri (y+, duvar kayma gerilmesi, ısı akısı), kuvvetler ve katsayılar, yüzey ve hacim istatistikleri, basınç düşümü, problar, çizgi ve yüzey örnekleme, akım çizgileri, eş-yüzeyler ve kesit düzlemleri; zaman aralığı, paralel çalışma ve CHT bölgeleri desteklenir. Tablolar çizilir, alanlar Sonuçlar'da açılır. |
-| **Çalışmalar** | Parametrik çalışma (herhangi bir sınır değeri, viskozite, ısı gücü, mesh boyutu ya da sözlük girdisi; tam faktöriyel ya da tek tek) varyant kopyalarında çözülür; sonuç tablosu ve grafikler. Ağ Yakınsama İndeksi (GCI, Celik vd. 2008) ile mesh bağımsızlığı. 2–4 vakanın yan yana karşılaştırması. |
+| **Çalışmalar** | Parametrik çalışma (herhangi bir sınır değeri, viskozite, ısı gücü, mesh boyutu, sözlük girdisi ya da bir **CAD model parametresi** — geometri her değer için yeniden üretilip meshlenir; tam faktöriyel ya da tek tek) varyant kopyalarında çözülür; sonuç tablosu ve grafikler. Ağ Yakınsama İndeksi (GCI, Celik vd. 2008) ile mesh bağımsızlığı. 2–4 vakanın yan yana karşılaştırması. |
 | **Rapor** | Tek tıkla HTML ve Word (DOCX) raporu: vaka kurulumu, mesh, yakınsama, mühendislik özeti, grafikler ve açıklamalı 3B görünümler. |
 | **Doğrulama** | Kendini kurup çözen ve yayımlanmış verilerle karşılaştıran yedi klasik test vakası: kapak sürüklemeli kavite (Ghia vd.), Poiseuille, Blasius, silindir Strouhal sayısı, geriye dönük basamak, kompozit duvar. |
 | **Uzak çalıştırma** | Vakayı SSH ile (yalnız anahtarla giriş) bir Linux iş istasyonuna ya da HPC kümesine gönderin, SLURM / PBS ile ya da onlarsız; residual ve logları izleyin, sonra sonuçları indirin. |
@@ -150,6 +150,15 @@ python3 tests/test_validation.py     # test vakaları yayımlanmış verilere ka
 node tests/cad/test_kernel.mjs
 node tests/cad/test_constraints.mjs  # taslak kısıt çözücüsü
 node tests/cad/test_fillet.mjs       # katılarda 3B radyus ve pah
+node tests/cad/test_workflow.mjs     # CAD paneli: seçime uyan işlemler, mesh'e adımlar
+node tests/cad/test_shapes.mjs       # hazır CFD şekilleri, 2B akış alanları
+python3 tests/test_mesh2d.py --unit  # 2B mesh kurulumu
+python3 tests/test_cad_2d.py         # CAD'den 2B vaka uçtan uca (kendi sunucusunu başlatır)
+node tests/cad/test_measure.mjs      # ölçüm aracı
+node tests/cad/test_params.mjs       # model parametreleri ve ifadeler, gövdeyi izleyen akış alanı
+node tests/cad/test_zones.mjs        # bölge gövdeleri (inceltme / MRF / gözenekli) ve dışa aktarma paketi
+python3 tests/test_cadzones.py       # vakada bölge gövdeleri: sözlükler, topoSet, cellZone'lar (--unit: OpenFOAM'suz)
+python3 tests/test_study_cad.py      # CAD parametreli Parametrik Çalışma (--unit: OpenFOAM'suz)
 ```
 
 Windows'ta `tools\test-native.ps1 -Sandbox <klasör> -Port <port> tests\test_x.py …` testleri paketteki
@@ -158,7 +167,7 @@ dosyasında.
 
 GitHub Actions ([.github/workflows/tests.yml](.github/workflows/tests.yml)) her push ve pull request'te hızlı
 testleri çalıştırır — OpenCFD'nin apt deposundan OpenFOAM v2606 kurulu Ubuntu 24.04: test vakaları, sözlük
-ayrıştırıcı, mesh okuyucular, kurulum kuralları, güncelleme denetimi, güvenlik, API duman testi, CAD çekirdeği, taslak kısıt çözücüsü ve 3B radyus —
+ayrıştırıcı, mesh okuyucular, kurulum kuralları, güncelleme denetimi, güvenlik, API duman testi, CAD çekirdeği, taslak kısıt çözücüsü, 3B radyus, CAD paneli kuralları, CFD şekilleri ve 2B vaka yolu, ölçüm aracı, model parametreleri, bölge gövdeleri ve çalışmalarda CAD parametresi —
 ayrıca bir lint işi (`python -m compileall`, her `web/js` dosyasına `node --check`). `tests/test_launcher.py`
 (yalnızca Windows) `myFoam.exe`'yi derler; çalışma ortamı katmanını ve güncelle-yeniden başlat döngüsünü denetler.
 

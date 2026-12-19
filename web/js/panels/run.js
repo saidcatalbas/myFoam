@@ -19,10 +19,24 @@ function suggest() {
   const chtNeed = cht && (!meshOk || !sm.cht.regions.every((r) => r.split));
   const steps = [];
   if (!sm.times.includes('0') && sm.has0orig) steps.push({ key: 'restore0', fn: 'restore0', name: '0.orig → 0', on: true });
-  if (has('system/surfaceFeatureExtractDict')) steps.push({ key: 'sfe', app: 'surfaceFeatureExtract', on: !meshOk });
+  const m2 = sm.mesh2d;
+  const two2d = Boolean(!cht && m2 && m2.record && m2.dicts);   // 2B dilim: kenar dosyası kullanılmaz (features ())
+  if (has('system/surfaceFeatureExtractDict')) steps.push({ key: 'sfe', app: 'surfaceFeatureExtract', on: !meshOk && !two2d });
   if (has('system/blockMeshDict')) steps.push({ key: 'bm', app: 'blockMesh', on: !meshOk });
   if (has('system/snappyHexMeshDict')) steps.push({ key: 'shm', app: 'snappyHexMesh', args: ['-overwrite'], on: !meshOk, meshPar: true });
+  // 2D case from a CAD slice: the snappy mesh is rebuilt one cell thick from the back patch, front / back → empty
+  if (has('system/snappyHexMeshDict') && two2d) {
+    steps.push({ key: 'ext2d', app: 'extrudeMesh', name: 'extrudeMesh (2B: tek hücre kalınlık)', on: !meshOk });
+    steps.push({ key: 'empty2d', fn: 'mesh2DEmpty', name: '2B: front / back → empty', on: !meshOk });
+  }
   if (has('system/meshDict') && S.env.apps.includes('cartesianMesh')) steps.push({ key: 'cf', app: 'cartesianMesh', on: false });
+  // CAD zone bodies (MRF / porous): their STLs become cellZones after the mesh; also when the mesh lacks them
+  const cz = sm.cadzones;
+  if (!cht && cz && cz.cellZones && has('system/topoSetDict.cadZones')) {
+    const need = !meshOk || !cz.meshZones;
+    steps.push({ key: 'cz', app: 'topoSet', args: ['-dict', 'system/topoSetDict.cadZones'], name: 'topoSet (CAD bölgeleri)', on: need });
+    steps.push({ key: 'czCheck', fn: 'cadZonesCheck', name: 'CAD bölgeleri denetimi', on: need });
+  }
   steps.push({ key: 'cm', app: 'checkMesh', on: !meshOk, allowFail: true });
   if (has('system/topoSetDict')) steps.push({ key: 'ts', app: 'topoSet', on: chtNeed });
   if (cht) {
@@ -265,7 +279,9 @@ async function start() {
   }
   if (opts.mode === 'latest') {
     await setDict('system/controlDict', ['startFrom'], 'latestTime', { silent: true });
-    steps = steps.filter((s) => !['blockMesh', 'snappyHexMesh', 'surfaceFeatureExtract', 'setFields', 'restore0', 'potentialFoam'].includes(s.app || s.fn));
+    // meshing steps never run when continuing: extrudeMesh on an already 2D mesh would extrude its back patch again
+    steps = steps.filter((s) => !['blockMesh', 'snappyHexMesh', 'extrudeMesh', 'mesh2DEmpty', 'surfaceFeatureExtract', 'setFields', 'restore0', 'potentialFoam', 'cadZonesCheck'].includes(s.app || s.fn)
+      && !(s.key === 'cz'));
   } else if (opts.mode === 'fresh') {
     if (!await confirmDialog('0 dışındaki tüm zaman klasörleri, processor* ve postProcessing silinecek. Devam?', { danger: true, ok: 'Sil ve başlat' })) return;
     await api.post('cases/clean', { case: S.case, what: ['times', 'processors', 'postProcessing'] });

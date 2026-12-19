@@ -1,0 +1,7 @@
+{
+ "Gövdenin alt yüzü düz değil: zemine yalnız bir çizgide değer ve yüzey kapanmaz. \"Zemin aralığı\"nı sıfırdan büyük yapın (ör. 0,1: gövde boyunun %10'u kadar boşluk).": "Die Unterseite des Körpers ist nicht eben: Sie berührt den Boden nur entlang einer Linie, und die Oberfläche lässt sich nicht schließen. Setzen Sie den „Bodenabstand“ größer als null (z. B. 0,1: ein Spalt von 10 % der Körperlänge).",
+ "Zemin aralığı negatif olamaz": "Der Bodenabstand darf nicht negativ sein",
+ "Açıkken alanın alt kenarı (y min) \"ground\" yamasıdır: gövdenin en altında ya da zemin aralığı kadar aşağıda": "Wenn aktiv, ist der untere Rand des Gebiets (y min) der Patch „ground“: an der Unterseite des Körpers oder um den Bodenabstand darunter",
+ "Zemin aralığı": "Bodenabstand",
+ "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (zemin etkisindeki kanat: ör. 0,1). Alt yüzü düz olmayan gövde (kanat, silindir) zemine değemez: aralık gerekir.": "Bei aktivem Boden der Spalt zwischen der Unterseite des Körpers und dem Boden, als Vielfaches der Körperlänge (x) (Flügel im Bodeneffekt: z. B. 0,1). Ein Körper mit nicht ebener Unterseite (Profil, Zylinder) kann den Boden nicht berühren: Er braucht einen Abstand."
+}

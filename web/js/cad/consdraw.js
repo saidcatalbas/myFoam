@@ -27,11 +27,12 @@ export function inferDistType(a, b, pos) {
   return 'distance';
 }
 
-/** Ölçü yazısı: sürülen ölçüde değer, referans ölçüde ölçülen değer parantez içinde */
+/** Ölçü yazısı: sürülen ölçüde değer (model parametresine bağlıysa "ifade = değer"), referans ölçüde ölçülen değer parantez içinde */
 export function dimText(params, c) {
   const v = c.driving === false ? measure(params, c) : Number(c.value);
   const s = (c.type === 'radius' ? 'R' : c.type === 'diameter' ? 'Ø' : '') + fmtNum(v) + (c.type === 'angle' ? '°' : '');
-  return c.driving === false ? `(${s})` : s;
+  if (c.driving === false) return `(${s})`;
+  return c.expr ? `${c.expr} = ${s}` : s;
 }
 
 /** Hizalı ölçü (a→b doğrultusunda), yazı pos'ta */

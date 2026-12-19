@@ -1,0 +1,82 @@
+[
+{
+"src": "): sözlük değil",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Bu çalışmada CAD parametresi yok",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "CAD modeli kopyalanamadı:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "CAD modeli kopyalanamadı: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "CAD modeli okunamadı ({0}): sözlük değil",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Geçersiz CAD modeli adı:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Geçersiz CAD modeli adı: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "Geçersiz geometri kimliği:",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "Geçersiz geometri kimliği: {0}",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin",
+"kind": "exact",
+"file": "server/study.py"
+},
+{
+"src": "{0} modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin",
+"kind": "pattern",
+"file": "server/study.py"
+},
+{
+"src": "CAD bölge gövdesinde hücre yok: {0}. Bu bölge çözümde etkisiz kalır: gövde mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)",
+"kind": "pattern",
+"file": "web/js/main.js"
+},
+{
+"src": "Gizli bölge gövdeleri gönderilmeyecek: {0}. Vakadaki girdileri bu gönderimle kaldırılır ve çözümde etkileri olmaz. Korumak için gövdeleri görünür yapın.",
+"kind": "pattern",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Gizli bölge gövdesi",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Model değişti: yeniden gönderin.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Model gönderildikten sonra değişti: geometriler temel vakaya gönderilen sürümden üretilir. Değişikliklerin girmesi için modeli yeniden gönderin ve temel vakayı yeniden meshleyin.",
+"kind": "exact",
+"file": "web/js/panels/study.js"
+}
+]

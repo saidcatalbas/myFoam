@@ -196,6 +196,36 @@ const closed = (polys) => { const me = toMesh(polys); return { ok: me.nOpen === 
   ck('result() = union of the children', near(me.volume, 1, 1e-9) && me.nOpen === 0, `${me.volume}`);
 }
 
+{ // 6b) sonuç hazır mı: gizli gövde ve kullanılmayan taslak sonucu etkilemez (hafif modelde yalnız görünenler hesaplanır)
+  const m = newModel('t');
+  const sk = newNode(m, 'sketch', { name: 'taslak', plane: 'XY', entities: [] });
+  const gizli = box(m, 'gizli', [1, 1, 1], [5, 0, 0], { hidden: true });
+  const a = box(m, 'a', [1, 1, 1]);
+  const p = part(m, [cyl(m, 'dis', 0.05, 0.2).id, cyl(m, 'ic', 0.03, 0.2).id]);
+  const ev = new Evaluator();
+  ck('ready: nothing computed → not ready', !ev.isReady(m));
+  ev.bodies(m); ev.result(m);                            // panelin hafif model yolu: yalnız görünen üst düzey gövdeler
+  ck('ready: visible bodies + result computed → ready', ev.isReady(m));
+  ck('ready: isCached still wants hidden body and sketch', !ev.isCached(m), `${sk.id} ${gizli.id}`);
+  a.params.size = [2, 1, 1];
+  ck('ready: edited visible body → not ready', !ev.isReady(m));
+  ev.bodies(m); ev.result(m);
+  ck('ready: recomputed → ready', ev.isReady(m));
+  const ev2 = new Evaluator();
+  ev2.solid(m, a.id); ev2.solid(m, p.id); ev2.result(m);
+  ev2.pieceCache.clear();
+  ck('ready: partition without pieces → not ready', !ev2.isReady(m));
+  // panelin çok bölgeli yolu birleşimi (result) hiç hesaplamaz: yalnız gövdeler + bölge yüzeyi
+  const m3 = newModel('t');
+  part(m3, [cyl(m3, 'dis', 0.05, 0.2).id, cyl(m3, 'ic', 0.03, 0.2).id], { parts: {} });
+  const ev3 = new Evaluator();
+  ev3.bodies(m3); regionSurface(m3, ev3);
+  ck('ready: region path (no union) → ready without result', ev3.isReady(m3, { result: false }));
+  ck('ready: region path → full readiness still wants the union', !ev3.isReady(m3));
+  byId(m3, m3.nodes[0].id).params.r = 0.06;
+  ck('ready: region path edited → not ready', !ev3.isReady(m3, { result: false }));
+}
+
 { // 7) işçi paketi: parçalar da taşınır, ana iş parçacığı yeniden hesaplamaz
   const m = newModel('t');
   const a = cyl(m, 'dis', 0.05, 0.2), b = cyl(m, 'ic', 0.03, 0.2);

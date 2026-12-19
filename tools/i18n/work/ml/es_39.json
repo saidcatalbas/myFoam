@@ -1,0 +1,18 @@
+{
+"): sözlük değil": "): no es un diccionario",
+"Bu çalışmada CAD parametresi yok": "Este estudio no tiene ningún parámetro CAD",
+"CAD modeli kopyalanamadı:": "No se pudo copiar el modelo CAD:",
+"CAD modeli kopyalanamadı: {0}": "No se pudo copiar el modelo CAD: {0}",
+"CAD modeli okunamadı ({0}): sözlük değil": "No se pudo leer el modelo CAD ({0}): no es un diccionario",
+"Geçersiz CAD modeli adı:": "Nombre de modelo CAD no válido:",
+"Geçersiz CAD modeli adı: {0}": "Nombre de modelo CAD no válido: {0}",
+"Geçersiz geometri kimliği:": "Identificador de geometría no válido:",
+"Geçersiz geometri kimliği: {0}": "Identificador de geometría no válido: {0}",
+"modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin": "no tiene copia enviada: vuelva a enviar el modelo desde el panel CAD",
+"{0} modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin": "El modelo {0} no tiene copia enviada: vuelva a enviar el modelo desde el panel CAD",
+"CAD bölge gövdesinde hücre yok: {0}. Bu bölge çözümde etkisiz kalır: gövde mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)": "No hay celdas en el cuerpo de zona CAD: {0}. Esta zona no tiene efecto en la solución: ¿el cuerpo está dentro de la parte fluida de la malla? (consulte el registro de topoSet)",
+"Gizli bölge gövdeleri gönderilmeyecek: {0}. Vakadaki girdileri bu gönderimle kaldırılır ve çözümde etkileri olmaz. Korumak için gövdeleri görünür yapın.": "Los cuerpos de zona ocultos no se enviarán: {0}. Sus entradas en el caso se eliminan con este envío y no tienen efecto en la solución. Para conservarlas, haga visibles los cuerpos.",
+"Gizli bölge gövdesi": "Cuerpo de zona oculto",
+"Model değişti: yeniden gönderin.": "El modelo ha cambiado: vuelva a enviarlo.",
+"Model gönderildikten sonra değişti: geometriler temel vakaya gönderilen sürümden üretilir. Değişikliklerin girmesi için modeli yeniden gönderin ve temel vakayı yeniden meshleyin.": "El modelo cambió después de enviarse: las geometrías se generan a partir de la versión enviada al caso base. Para incluir los cambios, vuelva a enviar el modelo y vuelva a mallar el caso base."
+}

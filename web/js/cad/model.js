@@ -2,11 +2,12 @@
 // ve önbellekli değerlendirme. DOM'dan bağımsızdır (node ile test edilir).
 import {
   polygon, union, subtract, intersect, transform, trs, translation, axisRotation, mul, retag,
-  triangulate2d, area2, selfIntersects, toMesh, toSTL, bounds, planeOf, interiorPoint, pointInSolid, outside, insideOrOn, lumps,
+  triangulate2d, area2, selfIntersects, toMesh, toSTL, bounds, planeOf, interiorPoint, pointInSolid, outside, insideOrOn, lumps, rebuildCaps,
 } from './kernel.js';
 import { buildFeature, sketchRefs, featureFaceKeys, isSketchFeature, SKETCH_FEATURES } from './features.js';
-import { newSketchParams, polylineEnts, addEnt, mkLine } from './sketch.js';
+import { newSketchParams, polylineEnts, addEnt, mkLine, planeFrame, toWorld } from './sketch.js';
 import { applyFillet } from './fillet.js';
+import { SHAPE_KINDS, shapePolys } from './shapes.js';
 
 export const KINDS = {
   box: { label: 'Kutu', icon: 'box', faces: ['xmin', 'xmax', 'ymin', 'ymax', 'zmin', 'zmax'] },
@@ -17,6 +18,11 @@ export const KINDS = {
   tube: { label: 'Boru', icon: 'tube', faces: ['bottom', 'top', 'outer', 'inner'] },
   wedge: { label: 'Kama', icon: 'wedge', faces: ['bottom', 'back', 'slope', 'left', 'right'] },
   bend: { label: 'Dirsek', icon: 'tube', faces: ['inlet', 'outlet', 'wall'] },
+  naca: { label: 'NACA kanat profili', icon: 'airfoil', faces: ['surface', 'tips'] },
+  pipe: { label: 'Düz boru (akış hacmi)', icon: 'pipe', faces: ['inlet', 'outlet', 'wall'] },
+  tee: { label: 'T-bağlantı (akış hacmi)', icon: 'tee', faces: ['inlet', 'outlet', 'branch', 'wall'] },
+  venturi: { label: 'Venturi / lüle', icon: 'venturi', faces: ['inlet', 'outlet', 'wall'] },
+  heatsink: { label: 'Kanatçıklı soğutucu', icon: 'heatsink', faces: ['base', 'fins'] },
   extrude: { label: 'Profil çekme', icon: 'extrude', faces: null },
   revolve: { label: 'Döndürme (nokta listesi)', icon: 'revolve', faces: null },
   import: { label: 'STL içe aktarma', icon: 'upload', faces: null },
@@ -38,6 +44,7 @@ export const FACE_LABELS = {
   bottom: 'alt kapak', top: 'üst kapak', side: 'yan yüzey', surface: 'yüzey', outer: 'dış yüzey', inner: 'iç yüzey',
   back: 'arka', slope: 'eğik yüz', left: 'sol', right: 'sağ', inlet: 'giriş ucu', outlet: 'çıkış ucu', wall: 'duvar',
   capA: 'başlangıç kapağı', capB: 'bitiş kapağı', start: 'başlangıç kapağı', end: 'bitiş kapağı',
+  tips: 'uçlar', branch: 'dal ucu', base: 'taban', fins: 'kanatçıklar',
 };
 
 export const DEFAULTS = {
@@ -48,7 +55,12 @@ export const DEFAULTS = {
   torus: { R: 0.5, r: 0.15, n: 48, m: 24 },
   tube: { ro: 0.25, ri: 0.2, h: 1, n: 48 },
   wedge: { size: [1, 0.5, 0.5] },
-  bend: { R: 0.5, r: 0.1, angle: 90, n: 48, m: 24 },
+  bend: { R: 0.15, r: 0.05, angle: 90, n: 48, m: 24, Lin: 0.5, Lout: 0.5 },
+  naca: { code: '0012', c: 1, span: 0.5, aoa: 0, n: 60 },
+  pipe: { D: 0.1, L: 1, n: 48 },
+  tee: { D: 0.1, L: 1, d: 0.05, Lb: 0.4, branch: 'inlet', n: 48 },
+  venturi: { D1: 0.1, d: 0.05, D2: 0.1, L1: 0.2, Lc: 0.135, Lt: 0.05, Ld: 0.19, L2: 0.3, n: 48 },
+  heatsink: { W: 0.1, Lx: 0.1, tb: 0.005, nf: 8, tf: 0.002, hf: 0.03 },
   extrude: { pts: [[0, 0], [1, 0], [1, 0.5], [0.5, 0.8], [0, 0.5]], h: 0.3 },
   revolve: { pts: [[0, 0], [0.4, 0], [0.4, 0.2], [0.15, 0.5], [0.15, 1], [0, 1]], n: 48, angle: 360 },
   sketch: newSketchParams(),
@@ -86,6 +98,7 @@ const ring = (r, z, n) => Array.from({ length: n }, (_, i) => {
 });
 
 export function prim(kind, p) {
+  if (SHAPE_KINDS.includes(kind)) return shapePolys(kind, p);
   const out = [];
   if (kind === 'box') {
     const [x, y, z] = p.size.map((s) => Math.abs(s) / 2);
@@ -162,8 +175,22 @@ export function prim(kind, p) {
       return [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)];
     };
     for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) P([pt(i, j), pt(i, j + 1), pt(i + 1, j + 1), pt(i + 1, j)], 'wall', out);
-    P(Array.from({ length: n }, (_, i) => pt(i, 0)), 'inlet', out);
-    P(Array.from({ length: n }, (_, i) => pt(n - 1 - i, m)), 'outlet', out);
+    // isteğe bağlı düz bölümler: giriş halkasından −y'ye Lin, çıkış halkasından teğet yönde Lout (aynı n ve faz, CSG yok)
+    const Lin = Math.max(0, Number(p.Lin) || 0), Lout = Math.max(0, Number(p.Lout) || 0);
+    let inRing = (i) => pt(i, 0), outRing = (i) => pt(i, m);
+    if (Lin > 0) {
+      const q = (i) => { const a = pt(i, 0); return [a[0], a[1] - Lin, a[2]]; };
+      for (let i = 0; i < n; i++) P([q(i), pt(i, 0), pt(i + 1, 0), q(i + 1)], 'wall', out);
+      inRing = q;
+    }
+    if (Lout > 0) {
+      const tx = -Math.sin(ang) * Lout, ty = Math.cos(ang) * Lout;
+      const q = (i) => { const a = pt(i, m); return [a[0] + tx, a[1] + ty, a[2]]; };
+      for (let i = 0; i < n; i++) P([pt(i, m), q(i), q(i + 1), pt(i + 1, m)], 'wall', out);
+      outRing = q;
+    }
+    P(Array.from({ length: n }, (_, i) => inRing(i)), 'inlet', out);
+    P(Array.from({ length: n }, (_, i) => outRing(n - 1 - i)), 'outlet', out);
   } else if (kind === 'extrude') {
     let pts = cleanProfile(p.pts);
     if (pts.length < 3) throw new Error('Profil en az 3 nokta olmalı');
@@ -226,6 +253,18 @@ export function prim(kind, p) {
 
 const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
+/**
+ * Hazır CFD şekillerinin yüz adları (düğüm oluşturulurken regions'a yazılır): akış hacimlerinde inlet / outlet / wall
+ * (T-bağlantının dal ucu inlet2 ya da outlet2), kanat profilinde airfoil, soğutucuda base / heatsink. Diğer türlerde boş.
+ */
+export function presetRegions(kind, p = {}) {
+  if (kind === 'naca') return { surface: 'airfoil', tips: 'airfoil' };
+  if (kind === 'pipe' || kind === 'venturi' || kind === 'bend') return { inlet: 'inlet', outlet: 'outlet', wall: 'wall' };
+  if (kind === 'tee') return { inlet: 'inlet', outlet: 'outlet', branch: p.branch === 'outlet' ? 'outlet2' : 'inlet2', wall: 'wall' };
+  if (kind === 'heatsink') return { base: 'base', fins: 'heatsink' };
+  return {};
+}
+
 function cleanProfile(raw) {
   const pts = (raw || []).map((q) => [Number(q[0]), Number(q[1])]).filter((q) => isFinite(q[0]) && isFinite(q[1]));
   const out = [];
@@ -275,7 +314,7 @@ export function newNode(model, kind, extra = {}) {
   const base = KINDS[kind] ? KINDS[kind].label : kind;
   const used = new Set(model.nodes.map((n) => n.name));
   const stem = word({ box: 'kutu', cylinder: 'silindir', cone: 'koni', sphere: 'kure', torus: 'simit', tube: 'boru', wedge: 'kama',
-    extrude: 'profil', revolve: 'donel', bend: 'dirsek', import: 'stl', boolean: 'govde', pattern: 'dizi', partition: 'bolme', fillet: 'radyus',
+    extrude: 'profil', revolve: 'donel', bend: 'dirsek', naca: 'naca', pipe: 'boruhacmi', tee: 'tbaglanti', venturi: 'venturi', heatsink: 'sogutucu', import: 'stl', boolean: 'govde', pattern: 'dizi', partition: 'bolme', fillet: 'radyus',
     sketch: 'taslak', sk_extrude: 'cekme', sk_revolve: 'donme', sweep: 'supurme', loft: 'loft' }[kind] || base);
   let i = 1;
   while (used.has(`${stem}${i}`)) i++;
@@ -535,9 +574,11 @@ export class Evaluator {
     if (!n) return 'missing';
     if (seen.has(id)) throw new Error('döngüsel referans');
     seen.add(id);
-    // adlar geometriyi değiştirmez (etiketler kaynak yüz kimliğidir) → yeniden adlandırma önbelleği bozmaz
-    const { hidden, color, name, regions, split, parts, ...rest } = n;
-    void hidden; void color; void name; void regions; void split; void parts;
+    // adlar geometriyi değiştirmez (etiketler kaynak yüz kimliğidir) → yeniden adlandırma önbelleği bozmaz;
+    // ifadeler de girmez (değer düğümde yazılıdır, params.js); bölge rolü katıyı değiştirmez (sonuç anahtarı
+    // bölge gövdelerini ayrıca dışlar, workflow.modelSig rolü ayrıca sayar)
+    const { hidden, color, name, regions, split, parts, expr, role, ...rest } = n;
+    void hidden; void color; void name; void regions; void split; void parts; void expr; void role;
     const ch = (n.children || []).map((c) => this.key(model, c, new Set(seen)));
     const imp = n.kind === 'import' ? (this.imports.get(n.params.path) || {}).version : '';
     // taslak tabanlı özellik: başvurulan taslakların geometrisi anahtara girer (taslak düzenlenince yeniden hesaplanır);
@@ -566,9 +607,10 @@ export class Evaluator {
     let polys;
     this._note = null;
     this._pieces = null;
+    this._fitted = null;
     try {
       polys = this._compute(model, n);
-      this.meta.set(k, { note: this._note });
+      this.meta.set(k, { note: this._note, ...(n && n.kind === 'boolean' && this._fitted ? { fitted: this._fitted } : {}) });
     } catch (e) {
       this.meta.set(k, { error: e.message || String(e) });
       polys = [];
@@ -615,6 +657,22 @@ export class Evaluator {
     } catch { return false; }
   }
 
+  /**
+   * Görünen sonuç güncel mi: görünür üst düzey düğümler (bölmelerde parçalarıyla) ve birleşim önbellekte.
+   * isCached'den farkı: gizli gövdeler ve kullanılmayan taslaklar sonucu etkilemez, hafif modelde hiç hesaplanmazlar.
+   * result: false → birleşim aranmaz (panelin çok bölgeli yolu birleşimi hiç hesaplamaz; bölgeler parçalardan kurulur).
+   */
+  isReady(model, { result = true } = {}) {
+    try {
+      for (const n of topLevel(model)) {
+        if (n.hidden) continue;
+        const k = this.key(model, n.id);
+        if (!this.cache.has(k) || (n.kind === 'partition' && !this.pieceCache.has(k))) return false;
+      }
+      return !result || !!this.resultMemoFor(model);
+    } catch { return false; }
+  }
+
   /** Çalışan (worker) tarafından hesaplanmış girdileri içeri al. */
   inject(entries, metas, resultKey, result, pieces) {
     for (const [k, polys] of entries) this.cache.set(k, polys);
@@ -636,10 +694,30 @@ export class Evaluator {
     return { entries, metas, pieces };
   }
 
+  /**
+   * İzleyen tünel: çıkarma boolean'ının ilk çocuğu follow'lu kutuysa, kutu öteki çocukların o anki sınır kutusundan
+   * tunnelBox ile uydurulur (yüz etiketleri aynı: düğüm kimliği değişmez). Dönüş { kids, fitted } ya da null.
+   */
+  _followKids(model, n) {
+    const ch = n.children || [];
+    const t0 = byId(model, ch[0]);
+    if (n.op !== 'subtract' || ch.length < 2 || !t0 || t0.kind !== 'box' || !t0.follow) return null;
+    const rest = ch.slice(1).map((c) => this.solid(model, c));
+    const all = [].concat(...rest);
+    if (!all.length) return null;
+    const { lo, hi } = tunnelBox(bounds(all), { ...t0.follow, polys: all });
+    const size = hi.map((x, i) => x - lo[i]), t = hi.map((x, i) => (x + lo[i]) / 2);
+    const fitted = { ...t0, params: { ...t0.params, size }, tf: { t, r: [0, 0, 0], s: [1, 1, 1] } };
+    return { kids: [this._compute(model, fitted), ...rest], fitted: { size, t } };
+  }
+
   _compute(model, n) {
     const M = nodeMatrix(n);
     if (n.kind === 'boolean') {
-      const kids = (n.children || []).map((c) => this.solid(model, c));
+      const fk = this._followKids(model, n);
+      const kids = fk ? fk.kids : (n.children || []).map((c) => this.solid(model, c));
+      // çocukların solid() çağrıları _fitted'ı değiştirir: bu düğümünkü çocuklardan sonra yazılır
+      this._fitted = fk ? fk.fitted : null;
       if (!kids.length) return [];
       let acc = kids[0];
       const notes = [];
@@ -656,6 +734,12 @@ export class Evaluator {
         else if (n.op === 'intersect') acc = intersect(acc, b);
         else acc = union(acc, b);
       });
+      // 2B akış alanı (tabanı 2B işaretli çıkarma): back / front kapakları yan yüzlerin kenarlarından yeniden kurulur
+      const base = byId(model, (n.children || [])[0]);
+      if (n.op === 'subtract' && acc.length && kids[0].length && base && (twoDFlag(base) || [...descendants(model, base.id)].some((d) => twoDFlag(byId(model, d))))) {
+        const bz = bounds(kids[0]);
+        acc = rebuildCaps(acc, bz[0][2], bz[1][2]);
+      }
       if (!acc.length && !notes.length) notes.push('Sonuç boş: gövdeler tamamen birbirini siliyor');
       else if (!acc.length) notes.push('Sonuç boş');
       if (notes.length) this._note = notes.join('; ');
@@ -746,7 +830,7 @@ export class Evaluator {
       if (n.hidden) continue;
       if (n.kind === 'partition') {
         for (const p of this.pieces(model, n.id)) if (p.polys.length) out.push({ node: n, id: pieceId(n.id, p.src), piece: p, polys: p.polys });
-      } else out.push({ node: n, id: n.id, polys: this.solid(model, n.id) });
+      } else out.push({ node: n, id: n.id, polys: this.solid(model, n.id), ...(isZoneBody(n) ? { zone: true } : {}) });
     }
     return out;
   }
@@ -766,15 +850,16 @@ export class Evaluator {
 
   /** Dışa aktarılacak tek katı: görünür üst düzey gövdelerin birleşimi */
   resultMemoFor(model) {
-    const key = topLevel(model).filter((n) => !n.hidden).map((n) => this.key(model, n.id)).join('+');
+    const key = resultBodies(model).map((n) => this.key(model, n.id)).join('+');
     return this.resultMemo && this.resultMemo.key === key ? this.resultMemo : null;
   }
 
+  /** Dışa aktarılan ana yüzey: bölge gövdeleri (inceltme / MRF / gözenekli) girmez, ayrı STL olurlar (package.js) */
   result(model) {
-    const key = topLevel(model).filter((n) => !n.hidden).map((n) => this.key(model, n.id)).join('+');
+    const key = resultBodies(model).map((n) => this.key(model, n.id)).join('+');
     if (this.resultMemo && this.resultMemo.key === key) return this.resultMemo.polys;
     let acc = [];
-    for (const n of topLevel(model)) if (!n.hidden) acc = union(acc, this.whole(model, n.id));
+    for (const n of resultBodies(model)) acc = union(acc, this.whole(model, n.id));
     this.resultMemo = { key, polys: acc };
     return acc;
   }
@@ -1015,13 +1100,87 @@ function axisVec(a) {
  * opts: { mode:'external'|'internal', up, down, side, top, bottom, ground, symmetry, offset }
  * @returns {{tunnel, bool}} oluşturulan düğümler (commit içinde çağrılmalıdır)
  */
-export function addTunnel(model, ids, bb, opts = {}) {
-  const o = { mode: 'external', up: 3, down: 6, side: 2, top: 3, bottom: 3, ground: false, symmetry: false, offset: 0.1, ...opts };
+/**
+ * 2B akış alanı diyaloğunun varsayılan dilim kalınlığı: min(xy boyunun %5'i, z yüksekliğinin yarısı), iki anlamlı
+ * basamağa AŞAĞI yuvarlanır (yukarı yuvarlamak addTunnel'ın H ≥ 2T sınırını aşabilirdi).
+ */
+export function sliceDefault(Lxy, Hz) {
+  const t = Math.min(0.05 * Lxy, Hz / 2);
+  if (!(t > 0) || !Number.isFinite(t)) return 0;
+  const e = 10 ** (Math.floor(Math.log10(t)) - 1);
+  const r = Math.floor(t / e * (1 + 1e-12)) * e;
+  return +(r > t ? r - e : r).toPrecision(2);
+}
+
+/** x–z izdüşümünde (px, pz) poligonun içinde ya da kenarında mı (tol: kenara uzaklık) */
+function inPolyXZ(px, pz, v, tol) {
+  let inside = false;
+  for (let i = 0, j = v.length - 1; i < v.length; j = i++) {
+    const ax = v[j][0], az = v[j][2], dx = v[i][0] - ax, dz = v[i][2] - az, l2 = dx * dx + dz * dz;
+    const t = l2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / l2)) : 0;
+    if (Math.hypot(ax + t * dx - px, az + t * dz - pz) <= tol) return true;
+    if ((az > pz) !== (v[i][2] > pz) && px < ax + ((pz - az) * dx) / dz) inside = !inside;
+  }
+  return inside;
+}
+
+/**
+ * Gövdeler y = y0 tabanına yalnız düz yüzlerle mi değiyor: tabandaki her köşe, tamamı tabanda olan bir poligonun içinde
+ * ya da kenarında olmalı. Eğri alt yüzün en alt çizgisi (kanat, silindir) zemine teğet değer ve yüzey kapanmaz.
+ */
+export function flatBase(polys, y0, tol) {
+  const flat = [], low = [];
+  for (const p of polys) {
+    const at = p.v.map((q) => Math.abs(q[1] - y0) <= tol);
+    if (at.every(Boolean)) flat.push(p.v);
+    else p.v.forEach((q, i) => { if (at[i]) low.push(q); });
+  }
+  return low.every((q) => flat.some((v) => inPolyXZ(q[0], q[2], v, tol)));
+}
+
+/** Akış alanı payları (izleyen tünelin follow alanında saklananlar) */
+const FOLLOW_KEYS = ['mode', 'up', 'down', 'side', 'top', 'bottom', 'ground', 'symmetry', 'offset', 'twoD', 'T', 'gap'];
+const TUNNEL_DEFAULTS = { mode: 'external', up: 3, down: 6, side: 2, top: 3, bottom: 3, ground: false, symmetry: false, offset: 0.1, twoD: false, T: 0, gap: 0 };
+
+/**
+ * Akış alanı kutusu: gövdelerin sınır kutusu bb = [mn, mx] ve paylardan { lo, hi, regions }. opts.polys verilirse 2B
+ * zeminde gövde tabanının düz olduğu denetlenir. addTunnel ve izleyen tünel (değerlendirici) aynı kuralı kullanır.
+ */
+export function tunnelBox(bb, opts = {}) {
+  const o = { ...TUNNEL_DEFAULTS, ...opts };
   const [mn, mx] = bb;
   const L = Math.max(mx[0] - mn[0], 1e-9), W = Math.max(mx[1] - mn[1], 1e-9), H = Math.max(mx[2] - mn[2], 1e-9);
   let lo, hi;
   const regions = {};
-  if (o.mode === 'internal') {
+  if (o.twoD) {
+    // 2B (XY, kalınlık z): gövdelerin z ortasında T kalınlığında dilim; dış akışta paylar x boyunun (veter) katı,
+    // y yukarı yöndür (zemin / simetri alt kenarda); z yüzleri back / front (mesh adımında empty olur)
+    const T = Number(o.T);
+    if (!(T > 0)) throw new Error('Dilim kalınlığı pozitif olmalı');
+    if (o.ground && o.symmetry) throw new Error('2B akış alanında zemin ve simetri birlikte seçilemez (ikisi de alt kenardır)');
+    if (H < 2 * T) throw new Error("Gövde dilimi boydan boya kesmiyor: gövdeyi z'de uzatın ya da dilim kalınlığını küçültün");
+    const zc = (mn[2] + mx[2]) / 2;
+    if (o.mode === 'internal') {
+      const d = o.offset * Math.max(L, W);
+      lo = [mn[0] - d, mn[1] - d, zc - T / 2];
+      hi = [mx[0] + d, mx[1] + d, zc + T / 2];
+      regions.xmin = 'inlet'; regions.xmax = 'outlet'; regions.ymin = 'walls'; regions.ymax = 'walls';
+    } else {
+      const yc = (mn[1] + mx[1]) / 2;
+      const gap = Number(o.gap) || 0;
+      if (gap < 0) throw new Error('Zemin aralığı negatif olamaz');
+      // eğri alt yüz (kanat, silindir) zemine yalnız bir çizgide değer: BSP o teğet çizgiyi kapatamaz → aralık iste
+      if (o.ground && gap === 0 && o.polys && !flatBase(o.polys, mn[1], 1e-9 * Math.max(L, W, H))) {
+        throw new Error('Gövdenin alt yüzü düz değil: zemine yalnız bir çizgide değer ve yüzey kapanmaz. "Zemin aralığı"nı sıfırdan büyük yapın (ör. 0,1: gövde boyunun %10\'u kadar boşluk).');
+      }
+      lo = [mn[0] - o.up * L, o.ground ? mn[1] - gap * L : o.symmetry ? yc : mn[1] - o.side * L, zc - T / 2];
+      hi = [mx[0] + o.down * L, mx[1] + o.side * L, zc + T / 2];
+      regions.xmin = 'inlet'; regions.xmax = 'outlet';
+      regions.ymin = o.ground ? 'ground' : o.symmetry ? 'symmetry' : 'sides';
+      regions.ymax = 'sides';
+    }
+    regions.zmin = 'back'; regions.zmax = 'front';
+  } else if (o.mode === 'internal') {
     const d = o.offset * Math.max(L, W, H);
     lo = [mn[0] - d, mn[1] - d, mn[2] - d];
     hi = [mx[0] + d, mx[1] + d, mx[2] + d];
@@ -1029,8 +1188,10 @@ export function addTunnel(model, ids, bb, opts = {}) {
     for (const k of ['ymin', 'ymax', 'zmin', 'zmax']) regions[k] = 'walls';
   } else {
     const yc = (mn[1] + mx[1]) / 2;
-    lo = [mn[0] - o.up * L, o.symmetry ? yc : mn[1] - o.side * W, o.ground ? mn[2] : mn[2] - o.bottom * H];
-    hi = [mx[0] + o.down * L, mx[1] + o.side * W, mx[2] + o.top * H];
+    // ince gövdede (kanat, levha) yan / üst / alt paylar en az boyun dörtte biri sayılır
+    const Wm = Math.max(W, L / 4), Hm = Math.max(H, L / 4);
+    lo = [mn[0] - o.up * L, o.symmetry ? yc : mn[1] - o.side * Wm, o.ground ? mn[2] : mn[2] - o.bottom * Hm];
+    hi = [mx[0] + o.down * L, mx[1] + o.side * Wm, mx[2] + o.top * Hm];
     // far-field faces of a wind tunnel are NOT no-slip walls: "sides" → patch → slip wall role (templates.guess_role)
     regions.xmin = 'inlet'; regions.xmax = 'outlet';
     regions.ymin = o.symmetry ? 'symmetry' : 'sides';
@@ -1038,9 +1199,22 @@ export function addTunnel(model, ids, bb, opts = {}) {
     regions.zmin = o.ground ? 'ground' : 'sides';
     regions.zmax = 'sides';
   }
+  return { lo, hi, regions };
+}
+
+/**
+ * Seçili gövdelerin çevresine akış alanı: kutu (tunel) − gövdeler. Yeni tünel paylarını follow alanında saklar:
+ * değerlendirici boyutunu ve konumunu her seferinde gövdelerin o anki sınır kutusundan uydurur (gövdeyi izler).
+ */
+export function addTunnel(model, ids, bb, opts = {}) {
+  const o = { ...TUNNEL_DEFAULTS, ...opts };
+  const { lo, hi, regions } = tunnelBox(bb, o);
+  const follow = {};
+  for (const k of FOLLOW_KEYS) follow[k] = o[k];
   const tunnel = newNode(model, 'box', {
     name: 'tunel', params: { size: hi.map((x, i) => x - lo[i]) }, split: true, regions,
     tf: { t: hi.map((x, i) => (x + lo[i]) / 2), r: [0, 0, 0], s: [1, 1, 1] },
+    ...(o.twoD ? { twoD: true } : {}), follow,
   });
   // aynı ad (tunel) varsa newNode "tunel1" yapar
   const first = byId(model, ids[0]);
@@ -1048,6 +1222,139 @@ export function addTunnel(model, ids, bb, opts = {}) {
   bool.params = {};
   bool.name = word(`akis_alani_${first ? first.name : ''}`);
   return { tunnel, bool };
+}
+
+/**
+ * Gövdeyi izlemeyi kapat: tünel uydurulmuş boyutta ve konumda sabitlenir (fitted = ev.meta'daki { size, t }), follow
+ * silinir. Modeli değiştirir; tüneli döndürür.
+ */
+export function stopFollow(model, boolId, fitted) {
+  const b = byId(model, boolId);
+  const t = b && byId(model, (b.children || [])[0]);
+  if (!t || !t.follow) return null;
+  if (fitted && Array.isArray(fitted.size) && Array.isArray(fitted.t)) {
+    t.params = { ...t.params, size: fitted.size.slice() };
+    t.tf = { ...t.tf, t: fitted.t.slice(), r: [0, 0, 0], s: [1, 1, 1] };
+  }
+  delete t.follow;
+  return t;
+}
+
+// ---------------------------------------------------------------------------
+// bölge gövdeleri: inceltme / MRF / gözenekli (mesh'te cellZone; ana yüzeye girmez)
+// ---------------------------------------------------------------------------
+export const ROLE_KINDS = ['refine', 'mrf', 'porous'];
+export const ROLE_DEFAULTS = {
+  refine: { level: 2 },
+  mrf: { rpm: 1000, level: 0, auto: true },
+  porous: { dir: [1, 0, 0], dp: 100, U: 1, L: null, model: 'inertial', aniso: 1000, rho: 1.2, level: 0 },
+};
+
+/** Düğüm bölge gövdesi mi (geçerli rolü var) */
+export function isZoneBody(n) { return !!(n && n.role && ROLE_KINDS.includes(n.role.kind)); }
+
+/** Ana yüzeye giren gövdeler: görünür, bölge gövdesi olmayan üst düzey düğümler */
+function resultBodies(model) { return topLevel(model).filter((n) => !n.hidden && !isZoneBody(n)); }
+
+/** Akış alanı (tünel) seçimsiz kurulurken çevrelenecek gövdeler: görünür üst düzey, bölge gövdesi değil */
+export function domainBodies(model) { return resultBodies(model).map((n) => n.id); }
+
+/** Gövde rol alabilir mi: üst düzey, taslak değil, modelde bölme yok (bölgeli / CHT modelde bölge gövdesi yok) */
+export function canHaveRole(model, id) {
+  const n = byId(model, id);
+  if (!n || isSketch(n) || n.kind === 'partition' || parentOf(model, id)) return false;
+  return !model.nodes.some((x) => x.kind === 'partition');
+}
+
+/** Rol ver (eksik alanlar varsayılanlardan) ya da kaldır (role = null). Modeli değiştirir. */
+export function setRole(model, id, role) {
+  const n = byId(model, id);
+  if (!n) throw new Error('Düğüm yok');
+  if (!role) { delete n.role; return n; }
+  if (!ROLE_KINDS.includes(role.kind)) throw new Error('Geçersiz bölge rolü');
+  if (!canHaveRole(model, id)) throw new Error('Bölge rolü yalnız bölmesiz modelde üst düzey gövdeye verilebilir');
+  n.role = { kind: role.kind, ...JSON.parse(JSON.stringify(ROLE_DEFAULTS[role.kind])), ...role };
+  return n;
+}
+
+const applyM = (M, p) => [0, 1, 2].map((r) => M[4 * r] * p[0] + M[4 * r + 1] * p[1] + M[4 * r + 2] * p[2] + M[4 * r + 3]);
+const applyD = (M, d) => {
+  const v = [0, 1, 2].map((r) => M[4 * r] * d[0] + M[4 * r + 1] * d[1] + M[4 * r + 2] * d[2]);
+  const l = Math.hypot(...v) || 1;
+  return v.map((x) => x / l);
+};
+
+/**
+ * Dönen bölgenin ekseni ve merkezi (model birimi): silindir / koni / nokta listeli döndürme → dönüşümün yerel z'si ve
+ * konumu; taslaktan döndürme → döndürme ekseni; başka gövde → [0,0,1] ve sınır kutusu merkezi. role.auto === false
+ * ise rolün axis / origin değerleri.
+ */
+export function mrfAxis(model, ev, id) {
+  const n = byId(model, id);
+  const r = (n && n.role) || {};
+  if (r.auto === false && Array.isArray(r.axis) && Array.isArray(r.origin)) {
+    const l = Math.hypot(...r.axis) || 1;
+    return { axis: r.axis.map((x) => x / l), origin: r.origin.slice() };
+  }
+  const M = nodeMatrix(n || {});
+  if (n && ['cylinder', 'cone', 'revolve', 'tube'].includes(n.kind)) return { axis: applyD(M, [0, 0, 1]), origin: applyM(M, [0, 0, 0]) };
+  if (n && n.kind === 'sk_revolve') {
+    const sk = byId(model, (n.params || {}).sketch);
+    if (sk && sk.params) {
+      const F = planeFrame(sk.params.plane);
+      let A = [0, 0], D = [0, 1];
+      const ax = n.params.axis;
+      if (ax === 'x') D = [1, 0];
+      else if (ax && ax !== 'y') {
+        const e = (sk.params.ents || []).find((q) => q.id === ax);
+        if (e && e.type === 'line') { const L = Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]) || 1; A = e.a; D = [(e.b[0] - e.a[0]) / L, (e.b[1] - e.a[1]) / L]; }
+      }
+      const Aw = toWorld(F, A[0], A[1]);
+      const Dw = [0, 1, 2].map((k) => F.U[k] * D[0] + F.V[k] * D[1]);
+      return { axis: applyD(M, Dw), origin: applyM(M, Aw) };
+    }
+  }
+  const polys = ev.solid(model, id);
+  const [mn, mx] = polys.length ? bounds(polys) : [[0, 0, 0], [0, 0, 0]];
+  return { axis: [0, 0, 1], origin: mn.map((v, i) => (v + mx[i]) / 2) };
+}
+
+/** Düğüm 2B işaretli mi (2B akış alanı tüneli ya da 2B taslak çekme) */
+const twoDFlag = (n) => !!n && (n.twoD === true || !!(n.params && n.params.twoD));
+
+/**
+ * Model 2B mi: görünür her üst düzey gövdenin kendisi ya da alt ağacı 2B işaretli ve görünür bölme yok.
+ * (Görünür 3B bir gövde de varsa model 2B sayılmaz: dışa aktarılan yüzeyin z aralığı dilim olmaz.)
+ */
+export function isTwoD(model) {
+  const top = topLevel(model).filter((n) => !n.hidden && !isZoneBody(n));
+  if (!top.length || top.some(isPartition)) return false;
+  return top.every((n) => twoDFlag(n) || [...descendants(model, n.id)].some((id) => twoDFlag(byId(model, id))));
+}
+
+/**
+ * Taslaktan çekmeyi 2B akış alanı yapar ya da geri alır: simetrik T kalınlık, eğimsiz; kapaklar back (−z) / front (+z).
+ * Yalnız normali ±z olan taslakta. Kapatınca twoD ve hâlâ back / front olan kapak adları silinir.
+ */
+export function setTwoD(model, id, on, T) {
+  const n = byId(model, id);
+  if (!n || n.kind !== 'sk_extrude') throw new Error('2B seçeneği yalnız taslaktan çekmede var');
+  const rg = n.regions || (n.regions = {});
+  if (on) {
+    const sk = byId(model, n.params.sketch);
+    if (!sk) throw new Error('Önce bir taslak seçin');
+    const N = planeFrame(sk.params.plane).N;
+    if (Math.abs(N[2]) < 1 - 1e-9) throw new Error('2B için taslak XY düzleminde (normali ±z) olmalı');
+    const t = Number(T);
+    if (!(t > 0)) throw new Error('Dilim kalınlığı pozitif olmalı');
+    n.params.twoD = true; n.params.dir = 'sym'; n.params.d = t; n.params.draft = 0;
+    rg.bottom = N[2] > 0 ? 'back' : 'front';
+    rg.top = N[2] > 0 ? 'front' : 'back';
+  } else {
+    delete n.params.twoD;
+    for (const k of ['bottom', 'top']) if (rg[k] === 'back' || rg[k] === 'front') delete rg[k];
+  }
+  return n;
 }
 
 /**

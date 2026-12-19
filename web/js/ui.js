@@ -88,6 +88,7 @@ const P = {
   stop: 'M6 6h12v12H6z',
   pause: 'M7 5h3v14H7zM14 5h3v14h-3z',
   fit: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+  ruler: 'M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2',
   camera: 'M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',
   external: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
@@ -122,6 +123,11 @@ const P = {
   torus: 'M12 18c5 0 9-2.7 9-6s-4-6-9-6-9 2.7-9 6 4 6 9 6zM8 12c0-1.1 1.8-2 4-2s4 .9 4 2-1.8 2-4 2-4-.9-4-2z',
   tube: 'M6 6c0-1.7 2.7-3 6-3s6 1.3 6 3v12c0 1.7-2.7 3-6 3s-6-1.3-6-3zM6 6c0 1.7 2.7 3 6 3s6-1.3 6-3M9.5 6c0 .6 1.1 1 2.5 1s2.5-.4 2.5-1-1.1-1-2.5-1-2.5.4-2.5 1z',
   wedge: 'M4 20h12L4 8zM4 8l5-4 11 12-4 4',
+  airfoil: 'M3 12c0-2 3-3.5 8-3.5 4 0 7.5 1.5 10 3.5-2.5 1-6 1.5-10 1.5-5 0-8-.4-8-1.5z',
+  pipe: 'M5 8h14M5 16h14M5 8c-1.1 0-2 1.8-2 4s.9 4 2 4M19 8c1.1 0 2 1.8 2 4s-.9 4-2 4-2-1.8-2-4 .9-4 2-4z',
+  tee: 'M2 11h7V3h6v8h7M2 17h20M9 3h6',
+  venturi: 'M2 7h5l4 3h2l4-3h5M2 17h5l4-3h2l4 3h5',
+  heatsink: 'M3 20h18v-4H3zM5 16V6M9 16V6M13 16V6M17 16V6',
   extrude: 'M12 2v7M9 5l3-3 3 3M4 13l8 4 8-4-8-4zM4 13v4l8 4 8-4v-4',
   revolve: 'M12 2v20M4 12a8 3.5 0 1 0 16 0 8 3.5 0 1 0-16 0',
   pattern: 'M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4z',
@@ -421,25 +427,52 @@ export function splitter(el, { axis = 'x', onMove, onEnd }) {
   });
 }
 
-export function menu(anchor, items) {
+/**
+ * Açılır menü. Öğeler: { label, icon, hint, title, disabled, danger, onClick }, '-' ayırıcı, { header } grup başlığı
+ * (sonraki öğeler bir sonraki başlığa kadar o grupta kalır). opts.cols: gruplar iki sütuna dizilir.
+ */
+export function menu(anchor, items, opts = {}) {
   document.querySelectorAll('.menu').forEach((m) => m.remove());
-  const m = h('div.menu');
+  const m = h('div.menu', { class: opts.cols ? 'cols' : '' });
+  let grp = m;
   for (const it of items) {
-    if (it === '-') { m.appendChild(h('div.menu-sep')); continue; }
-    const r = h('button.menu-item', { type: 'button', disabled: it.disabled, class: it.danger ? 'danger' : '' },
+    if (!it) continue;
+    if (it === '-') { grp.appendChild(h('div.menu-sep')); continue; }
+    if (it.header) { grp = h('div.menu-grp', h('div.menu-head', it.header)); m.appendChild(grp); continue; }
+    const r = h('button.menu-item', { type: 'button', disabled: it.disabled, class: it.danger ? 'danger' : '', title: it.title || '' },
       it.icon ? icon(it.icon, 14) : h('span.ico-sp'), h('span', it.label), it.hint ? h('span.menu-hint', it.hint) : null);
     r.addEventListener('click', () => { m.remove(); it.onClick && it.onClick(); });
-    m.appendChild(r);
+    grp.appendChild(r);
+  }
+  if (opts.cols) {
+    // iki sütun: gruplar sırası bozulmadan, satır sayısı en dengeli olacak yerden bölünür (uzun menü dikey kayar)
+    const grps = [...m.children];
+    const size = grps.map((g) => g.children.length);
+    const total = size.reduce((a, b) => a + b, 0);
+    let k = 0, acc = 0, best = Infinity;
+    for (let i = 0; i <= grps.length; i++) {
+      const worst = Math.max(acc, total - acc);
+      if (worst < best) { best = worst; k = i; }
+      if (i < grps.length) acc += size[i];
+    }
+    const c1 = h('div.menu-col'), c2 = h('div.menu-col');
+    grps.forEach((g, i) => (i < k ? c1 : c2).appendChild(g));
+    m.append(c1, c2);
   }
   document.body.appendChild(m);
   const r = anchor.getBoundingClientRect();
   const mw = m.offsetWidth;
   const mh = m.offsetHeight;
-  m.style.left = Math.min(r.left, window.innerWidth - mw - 8) + 'px';
-  m.style.top = (r.bottom + mh + 4 > window.innerHeight ? r.top - mh - 4 : r.bottom + 4) + 'px';
+  m.style.left = Math.max(8, Math.min(r.left, window.innerWidth - mw - 8)) + 'px';
+  const top = r.bottom + mh + 4 > window.innerHeight ? r.top - mh - 4 : r.bottom + 4;
+  m.style.top = Math.max(8, Math.min(top, window.innerHeight - mh - 8)) + 'px';
   setTimeout(() => {
-    const off = (e) => { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('mousedown', off); } };
+    const done = () => { m.remove(); document.removeEventListener('mousedown', off); document.removeEventListener('keydown', key, true); };
+    const off = (e) => { if (!m.contains(e.target)) done(); };
+    // Esc closes the menu only (not the panel's own Esc action); a menu already gone just drops its listeners
+    const key = (e) => { if (!m.isConnected) done(); else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(); } };
     document.addEventListener('mousedown', off);
+    document.addEventListener('keydown', key, true);
   }, 0);
   return m;
 }

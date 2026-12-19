@@ -1,0 +1,27 @@
+[
+{
+"src": "Gövdenin alt yüzü düz değil: zemine yalnız bir çizgide değer ve yüzey kapanmaz. \"Zemin aralığı\"nı sıfırdan büyük yapın (ör. 0,1: gövde boyunun %10'u kadar boşluk).",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Zemin aralığı negatif olamaz",
+"kind": "exact",
+"file": "web/js/cad/model.js"
+},
+{
+"src": "Açıkken alanın alt kenarı (y min) \"ground\" yamasıdır: gövdenin en altında ya da zemin aralığı kadar aşağıda",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Zemin aralığı",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (zemin etkisindeki kanat: ör. 0,1). Alt yüzü düz olmayan gövde (kanat, silindir) zemine değemez: aralık gerekir.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+}
+]

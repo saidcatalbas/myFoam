@@ -665,7 +665,7 @@ def block_mesh_box(mn, mx, cells, patches=None, grading=(1, 1, 1), scale=1):
 
 def snappy_dict(geometry, refinement_surfaces, location, features=None, regions=None, layers=None,
                 castellated=True, snap=True, add_layers=False, max_global=2000000, n_between=3,
-                resolve_angle=30, quality_include=True, layer_params=None):
+                resolve_angle=30, quality_include=True, layer_params=None, snap_controls=None):
     geo = {}
     for g in geometry:
         geo[g["file"] if g.get("type", "triSurfaceMesh") == "triSurfaceMesh" else g["name"]] = \
@@ -703,6 +703,8 @@ def snappy_dict(geometry, refinement_surfaces, location, features=None, regions=
         d["addLayersControls"].update({k: str(v) for k, v in layer_params.items()})
         for k in [k for k, v in layer_params.items() if v is None]:
             d["addLayersControls"].pop(k, None)
+    if snap_controls:  # e.g. 2D slice: no feature edges, implicit feature snapping
+        d["snapControls"].update({k: str(v) for k, v in snap_controls.items() if k in d["snapControls"]})
     return d
 
 

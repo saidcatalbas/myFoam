@@ -3861,6 +3861,366 @@
   "karışık": "mixta",
   "kenar (imleç)": "arista (cursor)",
   "İç köşe: malzeme eklenir": "Esquina interior: se añade material",
+  "Çizim": "Dibujo",
+  "Seçili": "Seleccionado",
+  "Kısıt ekle:": "Añadir restricción:",
+  "Sil (Delete)": "Eliminar (Supr)",
+  "Seçili varlıkları ve onlara bağlı kısıtları siler": "Elimina las entidades seleccionadas y las restricciones vinculadas a ellas",
+  "Yardımcı yap / normal yap (X)": "Hacer de construcción / normal (X)",
+  "Yardımcı varlıklar profile girmez; döndürme ekseni, süpürme yolu ya da kılavuz çizgi olarak kullanılır": "Las entidades de construcción no forman parte del perfil; sirven como eje de revolución, trayectoria de barrido o línea guía",
+  "Akış alanı": "Dominio de flujo",
+  "Önce geometri": "Primero la geometría",
+  "Gövde ekleyin ya da bir taslak çizip katıya çevirin": "Añada un cuerpo, o dibuje un croquis y conviértalo en sólido",
+  "Kapalı olmayan bölge var: Sonuç bölümüne bakın": "Hay una región no cerrada: vea la sección Resultado",
+  "Akışkan hacmi modelde (inlet ve outlet yüzeyleri var)": "El volumen de fluido está en el modelo (tiene caras inlet y outlet)",
+  "İsteğe bağlı: gövdenin etrafındaki akış kutusunu mesh adımı kurar": "Opcional: el paso de mallado construye la caja de flujo alrededor del cuerpo",
+  "Bölge sorunları var: Sonuç bölümüne bakın": "Algunas regiones tienen problemas: vea la sección Resultado",
+  "Henüz gönderilmedi": "Aún no enviado",
+  "Model gönderimden sonra değişti: yeniden gönderin": "El modelo cambió después del envío: envíelo de nuevo",
+  "Adımlar: çizimden mesh'e": "Pasos: del dibujo a la malla",
+  "Mesh'e gönder": "Enviar a la malla",
+  "Yüzeyi constant/triSurface içine yazar (çok bölgeli modelde bölgeleri de vakaya kaydeder) ve snappyHexMesh adımını açar": "Escribe la superficie en constant/triSurface (en un modelo multirregión también guarda las regiones en el caso) y abre el paso de snappyHexMesh",
+  "Yine de gönder": "Enviar de todos modos",
+  "Sonuç henüz hesaplanmadı: hesaplama bitince yeniden deneyin.": "El resultado aún no se ha calculado: vuelva a intentarlo cuando termine el cálculo.",
+  "Dışa aktarılacak gövde yok": "No hay cuerpos para exportar",
+  "Gövde, taslak, taslaktan katı ya da içe aktarılmış yüzey ekle": "Añadir un cuerpo, un croquis, un sólido a partir de un croquis o una superficie importada",
+  "Bir gövde ya da taslak seçin: uygun işlemler burada görünür.": "Seleccione un cuerpo o un croquis: las operaciones adecuadas aparecen aquí.",
+  "Gövdeyi tünel / kanal kutusuyla çevreleyip çıkarır: kutunun boyutunu, zemin ve simetri düzlemini kendiniz seçersiniz (seçim yoksa bütün görünür gövdeler)": "Rodea el cuerpo con una caja de túnel / canal y lo resta: usted elige el tamaño de la caja, el suelo y el plano de simetría (sin selección: todos los cuerpos visibles)",
+  "Temel şekil": "Forma básica",
+  "Taslak (2B çizim)": "Croquis (dibujo 2D)",
+  "Taslaktan katı": "Sólido a partir de croquis",
+  "önce taslak": "primero un croquis",
+  "Yüzey (STL / OBJ / VTK)…": "Superficie (STL / OBJ / VTK)…",
+  "Nokta listesinden profil çek": "Extruir un perfil desde una lista de puntos",
+  "Nokta listesinden profil döndür": "Revolucionar un perfil desde una lista de puntos",
+  "Model boş. \"Ekle\" ile bir gövde ya da taslak ekleyin.": "El modelo está vacío. Añada un cuerpo o un croquis con \"Añadir\".",
+  "\"Ekle\" ile temel şekil, taslak (2B çizim), taslaktan katı ya da içe aktarılmış yüzey ekleyin; seçtiğiniz şeye uyan işlemler Ekle'nin yanında görünür.": "Con \"Añadir\" se agrega una forma básica, un croquis (dibujo 2D), un sólido a partir de un croquis o una superficie importada; las operaciones que encajan con la selección aparecen junto a Añadir.",
+  "Adımlar bölümü sıradaki işi gösterir: geometri → (isteğe bağlı) akış alanı → yüzleri adlandır → Mesh'e gönder.": "La sección Pasos muestra lo siguiente que hay que hacer: geometría → (opcional) dominio de flujo → nombrar las caras → Enviar a la malla.",
+  "Boolean için gövdeleri ağaçta ya da 3B görünümde Ctrl+tık ile seçin: Çıkar işleminde ilk seçilen hedef, diğerleri araçtır; işlenenler düğümün altında düzenlenebilir kalır.": "Para una operación booleana, seleccione los cuerpos con Ctrl+clic en el árbol o en la vista 3D: al restar, el primero seleccionado es el objetivo y los demás son herramientas; los operandos siguen editables bajo el nodo.",
+  "Boyut / konum / dönüş Özellikler bölümünde girilir (↑↓ ile artırma, Shift ×10; \"0.5/2\", \"2*pi*0.1\" gibi ifadeler geçerli).": "Tamaño / posición / rotación se introducen en la sección Propiedades (↑↓ para variar, Mayús ×10; se admiten expresiones como \"0.5/2\" o \"2*pi*0.1\").",
+  "Sınırlar: \"Yüz seçerek adlandır\" ile 3B görünümde yüzlere tıklayıp ad verin (inlet, outlet, walls…); aynı adı taşıyan yüzler tek yama olur.": "Contornos: con \"Nombrar seleccionando caras\" haga clic en las caras en la vista 3D y póngales nombre (inlet, outlet, walls…); las caras con el mismo nombre forman un solo patch.",
+  "Çok bölgeli model (ör. boru cidarı + içindeki akışkan): gövdeleri seçip \"Bölgelere ayır…\"; her bölgenin türünü (akışkan / katı) seçin, sonra Mesh'e gönder.": "Modelo multirregión (p. ej. pared de tubo + el fluido interior): seleccione los cuerpos y use \"Dividir en regiones…\"; elija el tipo de cada región (fluido / sólido) y luego Enviar a la malla.",
+  "eski yöntem": "heredado",
+  "Adsız yüzler duvar (wall) olur": "Las caras sin nombre se convierten en paredes (wall)",
+  "Bütün gövdeler gizli: birini görünür yapın": "Todos los cuerpos están ocultos: haga visible alguno",
+  "Sonuç boş: Sonuç bölümüne bakın": "El resultado está vacío: consulte la sección Resultado",
+  "Önce bir taslak oluşturun (Ekle → Taslak), sonra taslağı seçip bu işlemi uygulayın.": "Cree primero un boceto (Añadir → Boceto), luego seleccione el boceto y aplique esta operación.",
+  "Adımlar: çizimden mesh": "Pasos: del dibujo a la malla",
+  "\"Ekle\" menüsünde kutu, silindir, küre, koni, boru, dirsek, taslak ve taslaktan katı (çek, döndür, süpür, loft) vardır. Gövdeleri Ctrl+tık ile seçince yanında yalnız uygun işlemler çıkar: ∪ birleştir, − çıkar, ∩ kesiştir, radyus, dizi… Sayı kutuları 0.5/2 gibi ifadeleri kabul eder.": "El menú \"Añadir\" incluye caja, cilindro, esfera, cono, tubería, codo, boceto y sólidos a partir de un boceto (extrusión, revolución, barrido, loft). Al seleccionar cuerpos con Ctrl+clic, junto a ellos solo aparecen las operaciones que encajan: ∪ unión, − sustracción, ∩ intersección, redondeo, patrón… Los campos numéricos aceptan expresiones como 0.5/2.",
+  "Görünür gövdeler kapalı, çok yamalı (her yama adı ayrı solid) bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve yamaları gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin. Model bölgelere ayrılmışsa düğmenin adı \"Çok bölgeli olarak dışa aktar\" olur. Adımlar bölümündeki \"Mesh'e gönder\" ikisini tek tıkta yapar.": "Los cuerpos visibles se escriben en constant/triSurface como un STL cerrado y con varios patches (cada nombre de patch es un solid independiente); el panel muestra el cierre, el volumen y los patches. Luego pase al paso de malla con el botón \"Asistente de snappyHexMesh\". Si el modelo está dividido en regiones, el botón se llama \"Exportar como multirregión\". \"Enviar a la malla\", en la sección Pasos, hace ambas cosas con un clic.",
+  "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) iki gövdeyi seçip \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.": "Si el sólido y el fluido van a resolverse juntos (p. ej., una pared de tubería y el fluido de su interior), seleccione ambos cuerpos y use \"Dividir en regiones…\" en lugar de \"− Resta\": los cuerpos no se eliminan, se dividen en regiones que no se intersecan; el volumen de intersección se queda en el cuerpo que está más abajo en la lista.\nSi ya ha hecho la resta, seleccione el nodo de la operación: \"Dividir en regiones…\" en la sección Propiedades recupera el cuerpo restado como región separada. Después, \"Exportar como multirregión\" escribe en el caso la superficie, la lista de regiones y los puntos de región.",
+  "Panelin başındaki dört adım sıradaki işi gösterir: geometri → (isteğe bağlı) akış alanı → yüz adları → Mesh'e gönder. Her satırın düğmesi o işi yapar; mesh adımı model gönderildikten sonra değişirse bunu söyler.": "Los cuatro pasos de la parte superior del panel muestran lo que sigue: geometría → (opcional) dominio de flujo → nombres de caras → Enviar a la malla. El botón de cada fila hace esa tarea; el paso de malla avisa si el modelo cambió después de enviarlo.",
+  "Seçili gövdeyi (seçim yoksa bütün görünür gövdeleri) bir rüzgar tüneli ya da kanal kutusuyla çevreleyip çıkarır. Yamalar hazırdır: x min = inlet, x maks = outlet, diğer yüzler sides; gövde yüzeyleri kendi adlarıyla.": "Rodea el cuerpo seleccionado (sin selección, todos los cuerpos visibles) con un túnel de viento o una caja de canal y lo sustrae. Los patches ya están listos: x mín = inlet, x máx = outlet, las demás caras son laterales; las superficies del cuerpo conservan sus propios nombres.",
+  "twoD {z0, z1} olmalı": "twoD debe ser {z0, z1}",
+  "twoD: z0 / z1 sayı olmalı": "twoD: z0 / z1 deben ser números",
+  "twoD: z0 < z1 olmalı": "twoD: z0 debe ser menor que z1",
+  "adım, en yüksek residual": "iteraciones, residuo más alto",
+  "adım.": "iteraciones.",
+  "dekad düştü).": "décadas de caída).",
+  "eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış (ör. önceki mesh'te potentialFoam, setFields ya da bir çözüm tarafından). İç alanı uniform bir değerle yeniden oluşturun (Başlangıç panelinde \"Uniform yap\") ya da mapFields ile yeni mesh'e aktarın.": "elementos. El archivo de campo se escribió para otra malla (anterior) (p. ej., por potentialFoam, setFields o una solución en la malla anterior). Vuelva a crear el campo interno con un valor uniforme (\"Hacer uniforme\" en el panel Condiciones iniciales) o transfiéralo a la nueva malla con mapFields.",
+  "eleman bekliyor. Alan dosyası başka (eski) bir mesh için yazılmış: mesh yeniden oluşturulduktan sonra eski sonuç/bilgi alanları kalmış. Bu dosya snappyHexMesh'in yazdığı bir bilgi alanı; silinmesi güvenlidir.": "elementos. El archivo de campo se escribió para otra malla (anterior): quedaron campos antiguos de resultados/información después de regenerar la malla. Este archivo es un campo de información escrito por snappyHexMesh; se puede eliminar sin riesgo.",
+  ") 2B kaydını (": ") no coincide con el registro 2D (",
+  ") tutmuyor: modeli CAD panelinden yeniden gönderin.": "): vuelva a enviar el modelo desde el panel CAD.",
+  ". Modeli CAD panelinden yeniden gönderin.": ". Vuelva a enviar el modelo desde el panel CAD.",
+  "2B kaydı: geçersiz yüzey dosyası adı": "Registro 2D: nombre de archivo de superficie no válido",
+  "2B kaydı: z0 / z1 sayı olmalı": "Registro 2D: z0 / z1 deben ser números",
+  "2B kaydı: z0 < z1 olmalı": "Registro 2D: z0 debe ser menor que z1",
+  "2B yüzeyi yok: constant/triSurface/": "Falta la superficie 2D: constant/triSurface/",
+  "2B yüzeyinde dilimin içinden geçen yüz yok": "Ninguna cara de la superficie 2D atraviesa la rebanada",
+  "2B: constant/polyMesh/boundary yok (extrudeMesh çalıştı mı?)": "2D: falta constant/polyMesh/boundary (¿se ejecutó extrudeMesh?)",
+  "Arka plan kutusu": "Caja de fondo",
+  "Hücre boyu pozitif olmalı": "El tamaño de celda debe ser positivo",
+  "Hücre boyu sayı olmalı": "El tamaño de celda debe ser un número",
+  "Vakada 2B kaydı yok: 2B modeli CAD panelinden Mesh'e gönderin.": "El caso no tiene registro 2D: envíe el modelo 2D a la malla desde el panel CAD.",
+  "[myFoam] 2B: 0/polyMesh kaldırıldı (snappyHexMesh'in extrude öncesi noktaları)": "[myFoam] 2D: se eliminó 0/polyMesh (puntos de snappyHexMesh antes de la extrusión)",
+  "[myFoam] 2B: extrude öncesi mesh'in bilgi alanları kaldırıldı:": "[myFoam] 2D: se eliminaron los campos de información de la malla antes de la extrusión:",
+  "[myFoam] 2B: front ve back yamaları empty yapıldı": "[myFoam] 2D: parches front y back cambiados a empty",
+  "alanlarında front / back empty:": "campos: front / back empty:",
+  "güncellenemedi (front / back sınır koşulunu elle empty yapın)": "no se pudo actualizar (cambie a mano la condición de contorno de front / back a empty)",
+  "hücre olurdu: hücre boyunu büyütün.": "celdas: use un tamaño de celda mayor.",
+  "yaması yok; extrudeMesh back yamasından çekmedi.": "falta el parche; extrudeMesh no extruyó desde el parche back.",
+  "yüzeyinin z aralığı (": "rango z de la superficie (",
+  "2B akış alanında zemin ve simetri birlikte seçilemez (ikisi de alt kenardır)": "Un dominio de flujo 2D no puede tener suelo y simetría a la vez (ambos son el borde inferior)",
+  "2B için taslak XY düzleminde (normali ±z) olmalı": "Para 2D el croquis debe estar en el plano XY (normal ±z)",
+  "2B seçeneği yalnız taslaktan çekmede var": "La opción 2D solo existe al extruir un croquis",
+  "Dilim kalınlığı pozitif olmalı": "El espesor de la rebanada debe ser positivo",
+  "Düz boru (akış hacmi)": "Tubo recto (volumen de flujo)",
+  "Gövde dilimi boydan boya kesmiyor: gövdeyi z'de uzatın ya da dilim kalınlığını küçültün": "El cuerpo no atraviesa toda la rebanada: alargue el cuerpo en z o reduzca el espesor de la rebanada",
+  "Kanatçıklı soğutucu": "Disipador de aletas",
+  "NACA kanat profili": "Perfil aerodinámico NACA",
+  "T-bağlantı (akış hacmi)": "Unión en T (volumen de flujo)",
+  "Venturi / lüle": "Venturi / tobera",
+  "kanatçıklar": "aletas",
+  "uçlar": "puntas",
+  "Önce bir taslak seçin": "Seleccione primero un croquis",
+  "Ana boru boyu": "Longitud del tubo principal",
+  "Ana boru boyu dal çapından uzun olmalı": "La longitud del tubo principal debe ser mayor que el diámetro del ramal",
+  "Ana boru çapı": "Diámetro del tubo principal",
+  "Boy": "Longitud",
+  "Boğaz boyu": "Longitud de la garganta",
+  "Boğaz çapı": "Diámetro de la garganta",
+  "Boğaz çapı giriş ve çıkış çaplarından büyük olamaz": "El diámetro de la garganta no puede ser mayor que los diámetros de entrada y salida",
+  "Dal boyu": "Longitud del ramal",
+  "Dal boyu (ana boru ekseninden) ana borunun yarıçapından uzun olmalı": "La longitud del ramal (desde el eje del tubo principal) debe ser mayor que el radio del tubo principal",
+  "Dal çapı": "Diámetro del ramal",
+  "Dal çapı ana boru çapından büyük olamaz": "El diámetro del ramal no puede ser mayor que el diámetro del tubo principal",
+  "Daralma boyu": "Longitud de la contracción",
+  "Genişleme boyu": "Longitud del difusor",
+  "Giriş boyu": "Longitud de entrada",
+  "Giriş çapı": "Diámetro de entrada",
+  "Kamberli NACA profilinde kamber konumu (ikinci rakam) sıfır olamaz": "En un perfil NACA con curvatura la posición de la curvatura (segundo dígito) no puede ser cero",
+  "Kanatçık kalınlığı": "Espesor de aleta",
+  "Kanatçık sayısı en az 1 olmalı": "El número de aletas debe ser al menos 1",
+  "Kanatçık yüksekliği": "Altura de aleta",
+  "Kanatçıklar tabana sığmıyor (sayı × kalınlık < taban genişliği olmalı)": "Las aletas no caben en la base (número × espesor debe ser menor que el ancho de la base)",
+  "NACA kalınlığı (son iki rakam) sıfır olamaz": "El espesor NACA (dos últimos dígitos) no puede ser cero",
+  "NACA kodu 4 rakam olmalı (ör. 0012, 2412)": "El código NACA debe tener 4 dígitos (p. ej., 0012, 2412)",
+  "NACA profili boş": "El perfil NACA está vacío",
+  "NACA profili kendini kesiyor (kodu ya da nokta sayısını değiştirin)": "El perfil NACA se interseca a sí mismo (cambie el código o el número de puntos)",
+  "Taban genişliği": "Ancho de la base",
+  "Taban kalınlığı": "Espesor de la base",
+  "Toplam boy sıfır olamaz": "La longitud total no puede ser cero",
+  "Veter": "Cuerda",
+  "Çıkış boyu": "Longitud de salida",
+  "Çıkış çapı": "Diámetro de salida",
+  "2B (XY düzlemi, tek hücre kalınlık)": "2D (plano XY, una celda de espesor)",
+  "2B akış alanı": "Dominio de flujo 2D",
+  "2B akış alanında dilim kalınlığının en az iki katı olmalı": "En un dominio de flujo 2D debe ser al menos el doble del espesor de la rebanada",
+  "2B: akış x–y düzleminde, y yukarı. z yüzleri back / front olur; mesh adımında \"empty\" yapılır.": "2D: flujo en el plano x–y, y hacia arriba. Las caras z pasan a ser back / front y se cambian a \"empty\" en el paso de mallado.",
+  "2B: gövdenin z ortasından ince bir dilim alınır (kanat profili, silindir, taslaktan çekilmiş kesit…)": "2D: se toma una rebanada fina del plano medio en z del cuerpo (perfil aerodinámico, cilindro, sección extruida de un croquis…)",
+  "4 haneli NACA: 1. rakam kamber (% veter), 2. rakam kamber konumu (veterin onda biri), son ikisi kalınlık (% veter). 0012: simetrik, %12 kalın.": "NACA de 4 dígitos: 1.er dígito curvatura (% de la cuerda), 2.º dígito posición de la curvatura (décimas de la cuerda), los dos últimos espesor (% de la cuerda). 0012: simétrico, 12 % de espesor.",
+  "Ana boru boyu (x)": "Longitud del tubo principal (x)",
+  "Ana boru ekseninden dal ucuna (+y yönünde)": "Desde el eje del tubo principal hasta el extremo del ramal (dirección +y)",
+  "Ana boru ve dal: yüzler inlet / outlet / inlet2 (ya da outlet2) / wall. Mesh'e doğrudan gönderilebilir.": "Tubo principal y ramal: caras inlet / outlet / inlet2 (o outlet2) / wall. Se puede enviar directamente a la malla.",
+  "Ana boru çapından büyük olamaz": "No puede ser mayor que el diámetro del tubo principal",
+  "Açıkken alanın alt kenarı (y min) gövdenin en altındadır ve \"ground\" yamasıdır": "Si está activo, el borde inferior del dominio (y min) está en la parte inferior del cuerpo y es el parche \"ground\"",
+  "Açıklık (z)": "Envergadura (z)",
+  "Burun x = 0'da, akış +x yönünde; kanat z boyunca ortalanır.": "Borde de ataque en x = 0, flujo en +x; el ala está centrada a lo largo de z.",
+  "Dal ucundan akış girer mi (karışım) yoksa çıkar mı (ayrılma)? Yüz adı buna göre inlet2 ya da outlet2 olur.": "¿El flujo entra por el extremo del ramal (mezcla) o sale por él (división)? La cara se llama inlet2 u outlet2 según el caso.",
+  "Daralma, boğaz ve genişleme x ekseninde: yüzler inlet / outlet / wall. Mesh'e doğrudan gönderilebilir.": "Contracción, garganta y difusor a lo largo del eje x: caras inlet / outlet / wall. Se puede enviar directamente a la malla.",
+  "Dilim kalınlığı": "Espesor de la rebanada",
+  "Dirsek (akış hacmi)": "Codo (volumen de flujo)",
+  "Düz giriş ve çıkış bölümlü boru dirseği: yüzler inlet / outlet / wall. Mesh'e doğrudan gönderilebilir.": "Codo de tubo con tramos rectos de entrada y salida: caras inlet / outlet / wall. Se puede enviar directamente a la malla.",
+  "Dış akış gövdesi: 4 haneli NACA kesiti z boyunca çekilir, yüzü airfoil. Ardından Akış alanı ekleyin (2B için \"2B (XY)\").": "Cuerpo para flujo externo: una sección NACA de 4 dígitos extruida a lo largo de z, cara airfoil. Después añada un Dominio de flujo (\"2D (XY)\" para 2D).",
+  "Giriş (inlet2)": "Entrada (inlet2)",
+  "Giriş düz bölümü": "Tramo recto de entrada",
+  "Giriş ucundan geriye (−y yönünde) düz boru; 0 → yok": "Tubo recto hacia atrás desde el extremo de entrada (dirección −y); 0 → ninguno",
+  "Giriş x = 0'da, akış +x yönünde.": "Entrada en x = 0, flujo en +x.",
+  "Giriş x = 0'da, akış +x yönünde. Çıkış çapı = boğaz çapı ve genişleme boyu 0 → lüle.": "Entrada en x = 0, flujo en +x. Diámetro de salida = diámetro de la garganta y longitud del difusor 0 → tobera.",
+  "Giriş x = 0'da, akış +x yönünde; dal x = L/2'de.": "Entrada en x = 0, flujo en +x; ramal en x = L/2.",
+  "Gövdenin arkasında, gövde boyu katı (art iz için ≥ 10)": "Detrás del cuerpo, en longitudes del cuerpo (≥ 10 para la estela)",
+  "Gövdenin önünde, gövde boyu (x; kanatta veter) katı": "Delante del cuerpo, en longitudes del cuerpo (x; en un ala, la cuerda)",
+  "Hazır CFD şekilleri": "Formas CFD",
+  "Hücum açısı": "Ángulo de ataque",
+  "Kanatçık sayısı": "Número de aletas",
+  "Katı gövde: taban (base) z = 0 düzleminde, kanatçıklar (heatsink) +z yönünde. Akış alanıyla ya da Bölgelere ayır ile kullanılır.": "Cuerpo sólido: base (base) en el plano z = 0, aletas (heatsink) en +z. Úselo con un Dominio de flujo o con Dividir en regiones.",
+  "Kenarları adlandırın (inlet, outlet, walls…): Sınırlar bölümünden ya da yüz seçerek. Engelleri (silindir, profil…) bu gövdeden çıkarın.": "Nombre los bordes (inlet, outlet, walls…) en la sección Contornos o seleccionando caras. Reste los obstáculos (cilindro, perfil…) de este cuerpo.",
+  "NACA kodu": "Código NACA",
+  "Taban (base) z = 0 düzleminde, kanatçıklar +z yönünde; kanatçık sayısı × kalınlık taban genişliğinden küçük olmalı.": "Base (base) en el plano z = 0, aletas en +z; número de aletas × espesor debe ser menor que el ancho de la base.",
+  "Taban genişliği (y)": "Ancho de la base (y)",
+  "Taslaktaki bölge tek hücre kalınlığında 2B akış alanı olur: simetrik çekme, kapaklar back / front (mesh adımında empty)": "La región del croquis se convierte en un dominio de flujo 2D de una celda de espesor: extrusión simétrica, tapas back / front (empty en el paso de mallado)",
+  "Venturi / lüle (akış hacmi)": "Venturi / tobera (volumen de flujo)",
+  "Yarım model: alan gövdenin y ortasından başlar, o kenar \"symmetry\" olur (zeminle birlikte seçilemez)": "Medio modelo: el dominio empieza en el plano medio en y del cuerpo y ese borde pasa a ser \"symmetry\" (no se puede combinar con suelo)",
+  "Yay girişi (R 0 0) merkezli, y=0 düzleminde; akış +y yönünde girer ve döner. Düz bölümler uçlara eklenir; boşsa silindiri ucuna \"Y\" ekseniyle yerleştirin.": "Entrada del arco centrada en (R 0 0) en el plano y=0; el flujo entra en +y y gira. Los tramos rectos se añaden en los extremos; sin ellos, coloque un cilindro en el extremo con el eje \"Y\".",
+  "Yüzey başına nokta (kosinüs aralıklı)": "Puntos por superficie (espaciado coseno)",
+  "x ve y yönlerinde, en büyük gövde boyutunun katı": "En x e y, en múltiplos de la mayor dimensión del cuerpo",
+  "z yönünde; 2B mesh tek hücre kalınlığında olur": "En z; la malla 2D tiene una celda de espesor",
+  "z yönünde; mesh tek hücre kalınlığında olur. Gövdeler z boyunca dilimin en az iki katı uzun olmalı (NACA açıklığı gibi).": "En z; la malla tiene una celda de espesor. Los cuerpos deben medir en z al menos el doble del espesor de la rebanada (como la envergadura NACA).",
+  "Çeyrek veter noktası etrafında; pozitif açı burnu kaldırır": "Alrededor del punto a un cuarto de la cuerda; un ángulo positivo levanta el borde de ataque",
+  "Çıkış (outlet2)": "Salida (outlet2)",
+  "Çıkış düz bölümü": "Tramo recto de salida",
+  "Çıkış ucundan akış yönünde düz boru; 0 → yok": "Tubo recto aguas abajo desde el extremo de salida; 0 → ninguno",
+  "Üst / alt (y) kenarlar \"walls\" olur.": "Los bordes superior / inferior (y) pasan a ser \"walls\".",
+  "Üstte ve altta, gövde boyu (x) katı": "Arriba y abajo, en longitudes del cuerpo (x)",
+  "İç akış hacmi, x ekseninde: yüzler inlet / outlet / wall. Mesh'e doğrudan gönderilebilir.": "Volumen de flujo interno a lo largo del eje x: caras inlet / outlet / wall. Se puede enviar directamente a la malla.",
+  "(2B: arka plan kutusu, kapaksız kopya ve extrudeMeshDict; Mesh oluştur extrudeMesh'i ekler)": "(2D: caja de fondo, copia sin tapas y extrudeMeshDict; Generar malla añade extrudeMesh)",
+  "2B (XY, tek hücre kalınlık)": "2D (XY, una celda de espesor)",
+  "Arka plan kutusu eski bir 2B kurulumdan kalmış: snappyHexMeshDict sihirbazını yeniden çalıştırın (2B ya da 3B).": "La caja de fondo es de una configuración 2D antigua: vuelva a ejecutar el asistente de snappyHexMeshDict (2D o 3D).",
+  "Arka plan kutusu ve bu snappyHexMeshDict eski bir 2B kurulumdan kalmış (model 3B olarak gönderildi): mesh için sihirbazı yeniden çalıştırın.": "La caja de fondo y este snappyHexMeshDict son de una configuración 2D antigua (el modelo se envió como 3D): vuelva a ejecutar el asistente para mallar.",
+  "CAD panelinden 2B model gönderildi. snappyHexMesh dilimin z'de uzatılmış kapaksız bir kopyasında, dilimin üstündeki küp hücreli bir kutuda çalışır; ardından extrudeMesh mesh'i tek hücre kalınlıkta dilimin kendi yerinde (z0 … z1) yeniden kurar, front / back \"empty\" olur.": "Se envió un modelo 2D desde el panel CAD. snappyHexMesh trabaja sobre una copia sin tapas de la rebanada estirada en z, en una caja de celdas cúbicas sobre la rebanada; luego extrudeMesh reconstruye la malla con una celda de espesor en el lugar de la propia rebanada (z0 … z1) y front / back pasan a \"empty\".",
+  "Vakada 2B kaydı var ama mesh sözlükleri 3B: mesh 3B kurulacak. 2B için snappy sihirbazını 2B kipte çalıştırın.": "El caso tiene un registro 2D pero los diccionarios de malla son 3D: la malla será 3D. Para 2D ejecute el asistente de snappy en modo 2D.",
+  "blockMeshDict eski bir 2B kurulumun kutusu (yedeklenip yeniden yazılır).": "blockMeshDict es la caja de una configuración 2D antigua (se respalda y se reescribe).",
+  "extrudeMesh (2B: tek hücre kalınlık)": "extrudeMesh (2D: una celda de espesor)",
+  "Gövdenin alt yüzü düz değil: zemine yalnız bir çizgide değer ve yüzey kapanmaz. \"Zemin aralığı\"nı sıfırdan büyük yapın (ör. 0,1: gövde boyunun %10'u kadar boşluk).": "La cara inferior del cuerpo no es plana: toca el suelo solo a lo largo de una línea y la superficie no se puede cerrar. Ponga la «Separación del suelo» mayor que cero (p. ej. 0,1: un hueco del 10 % de la longitud del cuerpo).",
+  "Zemin aralığı negatif olamaz": "La separación del suelo no puede ser negativa",
+  "Açıkken alanın alt kenarı (y min) \"ground\" yamasıdır: gövdenin en altında ya da zemin aralığı kadar aşağıda": "Si está activo, el borde inferior del dominio (y mín.) es el parche «ground»: en la parte inferior del cuerpo o la separación del suelo por debajo",
+  "Zemin aralığı": "Separación del suelo",
+  "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (zemin etkisindeki kanat: ör. 0,1). Alt yüzü düz olmayan gövde (kanat, silindir) zemine değemez: aralık gerekir.": "Con suelo activo, el hueco entre la parte inferior del cuerpo y el suelo, como múltiplo de la longitud del cuerpo (x) (ala en efecto suelo: p. ej. 0,1). Un cuerpo cuya cara inferior no es plana (perfil, cilindro) no puede tocar el suelo: necesita una separación.",
+  "(harfle başlayan harf / rakam / _)": "(letras / dígitos / _, empezando por una letra)",
+  ": MRF verisi yok": ": no hay datos de MRF",
+  ": STL verisi yok": ": no hay datos de STL",
+  ": bilinmeyen bölge türü": ": tipo de zona desconocido",
+  ": dik yön katı": ": factor transversal",
+  ": duran yamalar": ": patches estacionarios",
+  ": dönen yamalar": ": patches giratorios",
+  ": eksen": ": eje",
+  ": geçersiz dosya adı": ": nombre de archivo no válido",
+  ": geçersiz yama adı": ": nombre de patch no válido",
+  ": gözenekli bölge verisi yok": ": no hay datos de zona porosa",
+  ": merkez": ": centro",
+  ": model inertial ya da viscous olmalı": ": el modelo debe ser inertial o viscous",
+  ": seviye": ": nivel",
+  ": seviye tam sayı olmalı": ": el nivel debe ser un entero",
+  "Bölge dosya adı çakışıyor:": "Conflicto de nombre de archivo de zona:",
+  "Bölge listesi en fazla": "La lista de zonas puede tener como máximo",
+  "Bölge {ad, tür, …} olmalı": "Una zona debe ser {name, kind, …}",
+  "Geçersiz yüzey dosyası adı": "Nombre de archivo de superficie no válido",
+  "Paket bir sözlük olmalı": "El paquete debe ser un diccionario",
+  "Vakada ν bulunamadı: gözenekli bölgelerin viskoz katsayısı ν =": "No se encontró ν en el caso: el coeficiente viscoso de las zonas porosas se calculó con ν =",
+  "[myFoam] Bölge kaydında cellZone yok": "[myFoam] El registro de zona no tiene cellZone",
+  "[myFoam] UYARI: cellZone": "[myFoam] AVISO: cellZone",
+  "ad listesi olmalı": "debe ser una lista de nombres",
+  "aralığında olmalı": "debe estar en el rango",
+  "boş ya da yok: bölge gövdesi mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)": "está vacía o no existe: ¿el cuerpo de la zona está dentro de la parte fluida de la malla? (consulte el registro de topoSet)",
+  "m²/s ile hesaplandı": "m²/s se usó",
+  "pozitif olmalı": "debe ser positivo",
+  "snappyHexMeshDict yok: bölge STL'leri sihirbaz sözlüğü yazınca geometriye eklenir": "No hay snappyHexMeshDict: los STL de zona se añaden a la geometría cuando el asistente escribe el diccionario",
+  "sonlu bir sayı olmalı": "debe ser un número finito",
+  "öğe olmalı": "elementos",
+  "üç bileşenli olmalı": "debe tener tres componentes",
+  "Çalışma çalışırken geometri yüklenemez": "No se puede cargar geometría mientras el estudio se está ejecutando",
+  "' bulunamadı": "' no encontrado",
+  "' okunamadı (yalnızca tam sayı ya da $değişken)": "' no se pudo leer (solo entero o $variable)",
+  "2B arka plan kutusu:": "Caja de fondo 2D:",
+  "Arka plan blockMeshDict'i tek hex blok olmalı": "El blockMeshDict de fondo debe ser un único bloque hex",
+  "Arka plan hücre sayısı '": "Número de celdas de fondo '",
+  "Arka plan kutusu eksenlere hizalı değil: uydurulamıyor": "La caja de fondo no está alineada con los ejes: no se puede ajustar",
+  "Arka plan kutusu yeni yüzeye uyduruldu:": "Caja de fondo ajustada a la nueva superficie:",
+  "Geometri paketi yok:": "No hay paquete de geometría:",
+  "Geometri paketinde": "En el paquete de geometría",
+  "Geometri paketinde geçersiz dosya adı:": "Nombre de archivo no válido en el paquete de geometría:",
+  "Taban vakada constant/triSurface/": "El caso padre no tiene constant/triSurface/",
+  "blockMeshDict bloğu okunamadı": "No se pudo leer el bloque de blockMeshDict",
+  "blockMeshDict içinde '": "En blockMeshDict, '",
+  "blockMeshDict köşeleri sayı değil (değişken / #calc): arka plan kutusu uydurulamıyor": "Los vértices de blockMeshDict no son números (variables / #calc): no se puede ajustar la caja de fondo",
+  "blockMeshDict yok: arka plan kutusu uydurulamıyor": "No hay blockMeshDict: no se puede ajustar la caja de fondo",
+  "hücre (": "celdas (",
+  "hücre (h =": "celdas (h =",
+  "mesh kurulamadı:": "no se pudo configurar la malla:",
+  "snappy kutuları geometriyle taşındı:": "cajas de snappy movidas con la geometría:",
+  "' adlı parametre yok": "': no existe ese parámetro",
+  "(Parametrik Çalışma panelinde Geometriyi yeniden üret)": "(panel Estudio paramétrico: Regenerar geometría)",
+  "(modeli CAD panelinden yeniden gönderin)": "(vuelva a enviar el modelo desde el panel CAD)",
+  ": taban vakanın gönderilen yüzeyi": ": la superficie enviada del caso padre",
+  "Bu çalışmada": "Este estudio no tiene",
+  "CAD modeli bulunamadı: cad/": "No se encontró el modelo CAD: cad/",
+  "CAD modeli okunamadı (": "No se pudo leer el modelo CAD (",
+  "CAD parametreleri aynı modelden olmalı": "Los parámetros CAD deben proceder del mismo modelo",
+  "CAD parametresi değerleri sayı olmalı:": "Los valores del parámetro CAD deben ser números:",
+  "CAD parametresi için arka plan blockMeshDict'i tek hex blok kutu olmalı (her varyantta yeni geometriye uydurulur)": "Un parámetro CAD requiere que el blockMeshDict de fondo sea una caja de un único bloque hex (se ajusta a la nueva geometría en cada variante)",
+  "CAD parametresi için bir CAD modeli seçin": "Elija un modelo CAD para el parámetro CAD",
+  "CAD parametresi snappyHexMesh ile meshlenen vakada kullanılabilir (blockMeshDict + snappyHexMeshDict)": "Un parámetro CAD se puede usar en un caso mallado con snappyHexMesh (blockMeshDict + snappyHexMeshDict)",
+  "Geometri bekleniyor:": "Esperando la geometría:",
+  "Geometri dosyası": "Archivo de geometría",
+  "Geometri okunamadı:": "No se pudo leer la geometría:",
+  "Geometri paketi bir sözlük olmalı": "El paquete de geometría debe ser un diccionario",
+  "Geometri yüz adları taban vakadan farklı:": "Los nombres de cara de la geometría difieren de los del caso padre:",
+  "Gönderilen yüzey yok: constant/triSurface/": "Falta la superficie enviada: constant/triSurface/",
+  "farklı geometri çok fazla (CAD parametrelerinin değer birleşimleri en çok": "hay demasiadas geometrías distintas (combinaciones de valores de parámetros CAD: como máximo",
+  "geometrisi yok": "no tiene geometría",
+  "modeli bu vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın": "el modelo aún no se ha enviado a este caso: primero pulse Enviar a la malla en el panel CAD",
+  "modelinde '": "el modelo no tiene el parámetro '",
+  "olmalı": "debe ser",
+  "Çok bölgeli (CHT) vakada CAD parametresi henüz desteklenmiyor": "Los parámetros CAD aún no se admiten en un caso multirregión (CHT)",
+  "Bölge rolü yalnız bölmesiz modelde üst düzey gövdeye verilebilir": "Un rol de zona solo se puede asignar a un cuerpo de nivel superior en un modelo sin partición",
+  "Düğüm yok": "No existe el nodo",
+  "Geçersiz bölge rolü": "Rol de zona no válido",
+  "Bölme olan modelde bölge gövdesi kullanılamaz: rolleri kaldırın ya da bölmeyi çözün": "No se pueden usar cuerpos de zona en un modelo con partición: quite los roles o resuelva la partición",
+  "Dışa aktarılacak gövde yok (bölge gövdeleri ana yüzeye girmez)": "No hay cuerpos que exportar (los cuerpos de zona no forman parte de la superficie principal)",
+  "Ad harfle ya da _ ile başlamalı; yalnız harf, rakam ve _ içerebilir": "El nombre debe empezar por una letra o _ y solo puede contener letras, dígitos y _",
+  "Geçersiz ifade": "Expresión no válida",
+  "İfade boş": "La expresión está vacía",
+  "İfade yarım kalmış": "La expresión está incompleta",
+  "İfadenin sonucu sayı değil": "El resultado de la expresión no es un número",
+  "Bu taslakta parametre kullanılamaz": "No se pueden usar parámetros en este boceto",
+  "Ölçü değeri: ifade ya da model parametresi yazılabilir (0.5/2, 2*pi*0.1, D/2)": "Valor de la cota: se puede escribir una expresión o un parámetro del modelo (0.5/2, 2*pi*0.1, D/2)",
+  "Adlı değerler tanımlayın (ör. D = 0,1) ve ölçü kutularına adlarını içeren ifadeler yazın (ör. D/2): parametre değişince bağlı bütün ölçüler güncellenir. Parametrik Çalışma bu parametreleri değiştirerek her varyant için geometriyi yeniden üretebilir.": "Defina valores con nombre (p. ej. D = 0,1) y escriba en las casillas de cota expresiones que contengan esos nombres (p. ej. D/2): al cambiar un parámetro, se actualizan todas las cotas vinculadas. Un Estudio paramétrico puede variar estos parámetros y regenerar la geometría para cada variante.",
+  "Akışa dik yönlerde direnç bu katsayıyla çarpılır": "La resistencia transversal al flujo se multiplica por este factor",
+  "Atalet (Δp ∝ U², filtre / ızgara)": "Inercial (Δp ∝ U², filtro / rejilla)",
+  "Açı için düz bir yüz seçin": "Elija una cara plana para el ángulo",
+  "Açıklama": "Nota",
+  "Basınç düşüşü Δp": "Caída de presión Δp",
+  "Bir gövdeye tıklayın": "Haga clic en un cuerpo",
+  "Bir kenara tıklayın": "Haga clic en una arista",
+  "Bir yüze tıklayın": "Haga clic en una cara",
+  "Boyut (gövdeyi izliyor)": "Tamaño (sigue al cuerpo)",
+  "Boş → gövdenin akış yönündeki boyu": "Vacío → longitud del cuerpo en la dirección del flujo",
+  "Boşluk": "Holgura",
+  "Bölge gövdeleri (inceltme / MRF / gözenekli) akış alanından çıkarılmaz: seçimden düşüldü.": "Los cuerpos de zona (refinamiento / MRF / poroso) no se restan del dominio de flujo: se quitaron de la selección.",
+  "Bölge gövdesi: akış alanından çıkarılmaz, mesh'te ayrı bölge olur": "Cuerpo de zona: no se resta del dominio de flujo, pasa a ser una zona aparte en la malla",
+  "Bölge rolü (mesh)": "Rol de zona (malla)",
+  "Bölgenin içinde ek inceltme; 0 → yok": "Refinamiento adicional dentro de la zona; 0 → ninguno",
+  "Bölgenin içindeki hücreler bu seviyeye inceltilir (snappy refinementRegions, mode inside)": "Las celdas dentro de la zona se refinan hasta este nivel (snappy refinementRegions, mode inside)",
+  "Bölme olan modelde bölge gövdesi kullanılamaz: rolü kaldırın ya da bölmeyi çözün.": "No se pueden usar cuerpos de zona en un modelo con partición: quite el rol o resuelva la partición.",
+  "Değer / ifade": "Valor / expresión",
+  "Direnç bu yönde Δp'yi verir; dik yönlerde aşağıdaki kat kadar büyüktür": "La resistencia da Δp en esta dirección; en las transversales es mayor en el factor indicado abajo",
+  "Dönen bölge (MRF)": "Zona giratoria (MRF)",
+  "Dönen duvarlar": "Paredes giratorias",
+  "Eksen etrafında sağ el kuralına göre; ω = devir · 2π / 60": "Según la regla de la mano derecha respecto al eje; ω = rpm · 2π / 60",
+  "Eksen ve merkez otomatik": "Eje y centro automáticos",
+  "Elle girildi": "Introducido a mano",
+  "Gövdeyi izle": "Seguir al cuerpo",
+  "Gözenekli bölge": "Zona porosa",
+  "Kalınlık L": "Espesor L",
+  "Kalınlık pozitif bir sayı olmalı (boş → gövdenin akış yönündeki boyu)": "El espesor debe ser un número positivo (vacío → longitud del cuerpo en la dirección del flujo)",
+  "Kapat (Esc)": "Cerrar (Esc)",
+  "Kapatınca kutu şimdiki boyutunda ve konumunda sabitlenir; sonra boyutu elle değiştirilebilir.": "Al desactivarlo, la caja queda fija en su tamaño y posición actuales; después se puede cambiar su tamaño a mano.",
+  "Kenar": "Arista",
+  "Kutunun boyutu ve konumu çıkarılan gövdelerin sınır kutusundan paylarla hesaplanır: gövde büyüyünce alan da büyür.": "El tamaño y la posición de la caja se calculan a partir de la caja envolvente de los cuerpos restados más los márgenes: si el cuerpo crece, el dominio también.",
+  "Kısayollar: Ctrl+Z / Ctrl+Y, Delete, Ctrl+D, M (ölç), Esc (seçimi bırak / yüz seçiminden ya da ölçümden çık).": "Atajos: Ctrl+Z / Ctrl+Y, Delete, Ctrl+D, M (medir), Esc (borrar la selección / salir de la selección de caras o de la medición).",
+  "Mesh'e gönderilince hesaplanır": "Se calcula al enviar a la malla",
+  "Otomatik; değiştirilirse elle girilen değer kullanılır": "Automático; si se cambia, se usa el valor introducido a mano",
+  "Parametreler": "Parámetros",
+  "Parametreler bölümünde adlı değerler tanımlayın (ör. D = 0,1); ölçü kutusuna adını içeren bir ifade yazın (ör. D/2): parametre değişince bağlı ölçüler güncellenir. Parametrik Çalışma bu parametreleri değiştirerek geometriyi yeniden üretebilir.": "Defina valores con nombre en la sección Parámetros (p. ej. D = 0,1); escriba en una casilla de cota una expresión con el nombre (p. ej. D/2): al cambiar el parámetro, se actualizan las cotas vinculadas. Un Estudio paramétrico puede variar estos parámetros y regenerar la geometría.",
+  "Parametreyi sil": "Eliminar el parámetro",
+  "Rolü olan gövde akış alanından çıkarılmaz ve ana yüzeye girmez: ayrı bir STL olarak gönderilir, mesh'te inceltme ya da cellZone (MRF / gözenekli) olur": "Un cuerpo con rol no se resta del dominio de flujo ni forma parte de la superficie principal: se envía como un STL aparte y en la malla pasa a ser un refinamiento o una cellZone (MRF / poroso)",
+  "Seviye (içinde)": "Nivel (interior)",
+  "Silindir / koni: kendi ekseni ve konumu; döndürme: döndürme ekseni; başka gövde: z ekseni ve sınır kutusu merkezi": "Cilindro / cono: su propio eje y posición; revolución: el eje de revolución; otros cuerpos: el eje z y el centro de la caja envolvente",
+  "Tamamen bölgenin içinde kalan adlı yüzler döner (pervane); kısmen içeride olanlar (kanal duvarı, mil) duran duvar (nonRotatingPatches) olarak yazılır": "Las caras con nombre totalmente dentro de la zona giran (rodete); las que están solo en parte dentro (pared del conducto, eje) se escriben como paredes estacionarias (nonRotatingPatches)",
+  "Viskoz (Δp ∝ U, köpük / lifli)": "Viscoso (Δp ∝ U, espuma / fibroso)",
+  "Yakında keskin bir kenar yok: kenarın üstüne tıklayın": "No hay ninguna arista viva cerca: haga clic sobre la arista",
+  "Yok (katı gövde)": "Ninguno (cuerpo sólido)",
+  "d / f katsayıları gönderimde vakanın ν değeriyle hesaplanır (Bölgeler panelindeki formül) ve fvOptions'a porosity_<ad> olarak yazılır.": "Los coeficientes d / f se calculan al enviar con la ν del caso (la fórmula del panel Zonas) y se escriben en fvOptions como porosity_<nombre>.",
+  "değiyor": "tocándose",
+  "gözenekli": "poroso",
+  "kesişiyor": "intersecándose",
+  "yok (bölgenin tamamen içinde kalan yüz yok)": "ninguna (no hay ninguna cara totalmente dentro de la zona)",
+  "Ölç": "Medir",
+  "Ölç (M): mesafe, kenar, yüz alanı, açı, gövde boyutu, gövdeler arası boşluk": "Medir (M): distancia, arista, área de cara, ángulo, tamaño de cuerpo, holgura entre cuerpos",
+  "Ölçülen ya da istenen basınç kaybı": "Pérdida de presión medida o requerida",
+  "ölçü": "cota",
+  "İki düz yüze tıklayın": "Haga clic en dos caras planas",
+  "İki gövdeye tıklayın: aralarındaki en kısa mesafe": "Haga clic en dos cuerpos: la distancia más corta entre ellos",
+  "İki noktaya tıklayın (köşeye yakın nokta köşeye yapışır)": "Haga clic en dos puntos (un punto cercano a un vértice se ajusta a él)",
+  "İkinci olarak başka bir gövdeye tıklayın": "Ahora haga clic en otro cuerpo",
+  "İnceltme bölgesi": "Zona de refinamiento",
+  "Δp'yi kinematik basınca çevirmek için (hava ≈ 1.2, su ≈ 1000)": "Para convertir Δp en presión cinemática (aire ≈ 1.2, agua ≈ 1000)",
+  "…bu hızda U": "…a esta velocidad U",
+  "CAD bölgeleri denetimi": "Comprobación de zonas CAD",
+  "topoSet (CAD bölgeleri)": "topoSet (zonas CAD)",
+  "Bu model vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın ve temel vakayı meshleyin.": "Este modelo aún no se ha enviado al caso: primero pulse Enviar a la malla en el panel CAD y malle el caso padre.",
+  "Bu vakada adlı parametresi olan CAD modeli yok: CAD panelinde modele parametre ekleyin, ölçüleri parametreye bağlayın ve Mesh'e gönderin.": "Este caso no tiene ningún modelo CAD con parámetros con nombre: añada parámetros al modelo en el panel CAD, vincule las cotas a ellos y envíelo a la malla.",
+  "CAD parametresi (geometri)": "Parámetro CAD (geometría)",
+  "Eksik geometrileri CAD modelinden (her değer birleşimi için) yeniden üretip yükler": "Regenera las geometrías que faltan a partir del modelo CAD (una por cada combinación de valores) y las carga",
+  "Geometri üretimi durduruldu": "Generación de geometría cancelada",
+  "Geometri üretimi zaten sürüyor": "La generación de geometría ya está en curso",
+  "Geometri üretimini durdur": "Detener la generación de geometría",
+  "Geometriyi yeniden üret": "Regenerar geometría",
+  "Parametre": "Parámetro",
+  "geometri bekleniyor": "esperando la geometría",
+  "geometri işçisi açılamadı": "no se pudo iniciar el proceso de geometría",
+  "Çalışma oluşturuldu; geometriler üretilince başlatılacak": "Estudio creado; se iniciará cuando se generen las geometrías",
+  "Çalışma oluşturuldu; geometriler üretiliyor": "Estudio creado; generando las geometrías",
+  "Bu girdi CAD modelinden gelir; burada yapılan değişiklik bir sonraki Mesh'e gönder'de CAD'deki değerle değişir.": "Esta entrada procede del modelo CAD; un cambio hecho aquí se sustituye por el valor del CAD en el próximo Enviar a la malla.",
+  "): sözlük değil": "): no es un diccionario",
+  "Bu çalışmada CAD parametresi yok": "Este estudio no tiene ningún parámetro CAD",
+  "CAD modeli kopyalanamadı:": "No se pudo copiar el modelo CAD:",
+  "Geçersiz CAD modeli adı:": "Nombre de modelo CAD no válido:",
+  "Geçersiz geometri kimliği:": "Identificador de geometría no válido:",
+  "modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin": "no tiene copia enviada: vuelva a enviar el modelo desde el panel CAD",
+  "Gizli bölge gövdesi": "Cuerpo de zona oculto",
+  "Model değişti: yeniden gönderin.": "El modelo ha cambiado: vuelva a enviarlo.",
+  "Model gönderildikten sonra değişti: geometriler temel vakaya gönderilen sürümden üretilir. Değişikliklerin girmesi için modeli yeniden gönderin ve temel vakayı yeniden meshleyin.": "El modelo cambió después de enviarse: las geometrías se generan a partir de la versión enviada al caso base. Para incluir los cambios, vuelva a enviar el modelo y vuelva a mallar el caso base.",
   "Zaman klasörleri": "Directorios de tiempo",
   "iş yok": "sin ejecuciones",
   "k hücre": "k celdas",
@@ -5661,7 +6021,8 @@
   "Radyus (yuvarlatma)": "Redondeo (redondo)",
   "radyus": "redondeo",
   "pah": "chaflán",
-  "kaynak": "origen"
+  "kaynak": "origen",
+  "Yinele (Ctrl+Y)": "Rehacer (Ctrl+Y)"
  },
  "patterns": [
   [
@@ -5801,6 +6162,10 @@
    "Las caras de entrada / salida de la región de fluido \"{0}\" no están nombradas. Si va a haber flujo, use \"Nombrar seleccionando caras\" en la sección Contornos para nombrar las caras de los extremos como inlet y outlet (no es necesario si es un volumen cerrado)."
   ],
   [
+   "Dilim: {0}, z = {1} … {2} m. 2B kipte arka plan kutusu (blockMeshDict) her zaman yeniden yazılır, eskisi yedeklenir; snappyHexMesh dilimin kapaksız kopyasını ({3}) meshler, kenar inceltmesi kullanılmaz.",
+   "Rebanada: {0}, z = {1} … {2} m. En modo 2D la caja de fondo (blockMeshDict) siempre se reescribe y la anterior se respalda; snappyHexMesh malla la copia sin tapas de la rebanada ({3}) sin refinamiento de aristas."
+  ],
+  [
    "Genel mesh yok. Bölgeler CAD modelinden ({0}) geliyor: mesh'i Mesh panelinin snappyHexMesh sekmesindeki çok bölgeli sihirbazla oluşturun; mesh'ten sonra bölgelere ayırma kendiliğinden yapılır.",
    "No hay malla global. Las regiones proceden del modelo CAD ({0}): genere la malla con el asistente multirregión de la pestaña snappyHexMesh del panel Malla; la división en regiones se hace automáticamente después del mallado."
   ],
@@ -5869,6 +6234,10 @@
    "El solver falló inesperadamente (código de salida {0}) — en el tiempo {1}, sin mensaje de error en el registro. En Windows suele ser una excepción de coma flotante, es decir, la solución ha divergido."
   ],
   [
+   "CAD panelinden 2B model gönderildi ({0}) ama bu snappyHexMeshDict 2B kurulum için yazılmamış ya da eski gönderime ait. 2B mesh için sihirbazı yeniden çalıştırın.",
+   "Se envió un modelo 2D desde el panel CAD ({0}), pero este snappyHexMeshDict no se escribió para la configuración 2D o pertenece a una exportación anterior. Vuelva a ejecutar el asistente para una malla 2D."
+  ],
+  [
    "Iraksama: mesh inceldikçe {0} değişimi büyüyor (R = {1} ≥ 1). Mesh bağımsızlığı yok — mesh'ler asimptotik bölgenin dışında ya da çözümler yakınsamamış olabilir.",
    "Divergencia: al refinar la malla, el cambio en {0} aumenta (R = {1} ≥ 1). No hay independencia de malla: las mallas pueden estar fuera del rango asintótico o las soluciones pueden no haber convergido."
   ],
@@ -5887,6 +6256,14 @@
   [
    "CAD modeli yeniden dışa aktarıldı ve yüzey adları değişti ({0}). Bu snappyHexMeshDict eski adlarla yazılmış: yama adları ve bölge denetimi yanlış çıkar.",
    "El modelo CAD se exportó de nuevo y los nombres de superficie cambiaron ({0}). Este snappyHexMeshDict se escribió con los nombres antiguos: los nombres de patch y la comprobación de regiones saldrán mal."
+  ],
+  [
+   "Her değer için model tarayıcıda yeniden üretilip {0}.stl yerine konur ve mesh yeniden kurulur: arka plan kutusu ile locationInMesh yeni geometriye uyar.",
+   "Para cada valor el modelo se regenera en el navegador y sustituye a {0}.stl, y la malla se reconstruye: la caja de fondo y locationInMesh se adaptan a la nueva geometría."
+  ],
+  [
+   "Gizli bölge gövdeleri gönderilmeyecek: {0}. Vakadaki girdileri bu gönderimle kaldırılır ve çözümde etkileri olmaz. Korumak için gövdeleri görünür yapın.",
+   "Los cuerpos de zona ocultos no se enviarán: {0}. Sus entradas en el caso se eliminan con este envío y no tienen efecto en la solución. Para conservarlas, haga visibles los cuerpos."
   ],
   [
    "Fark alanı yalnızca aynı mesh'i (aynı nokta ve hücreler) paylaşan vakalarda hesaplanır: {0}. Farklı mesh'ler için \"Çizgi boyunca\" sekmesini kullanın.",
@@ -5925,8 +6302,16 @@
    "Se resolverán {0} pasos, pero los resultados se escriben cada {1} pasos; el resultado de los últimos {2} pasos no se guarda (la solución termina pero el estado final no se escribe en disco)."
   ],
   [
+   "snappyHexMesh'in ara (3B) mesh'i ~{0} hücre: dilim z'de {1} hücre, inceltme z'yi de böler. extrudeMesh bunu tek hücre kalınlığa indirir.",
+   "Malla intermedia (3D) de snappyHexMesh ~{0} celdas: {1} celdas a través de la rebanada en z, y el refinamiento también divide z. extrudeMesh la reduce a una celda de espesor."
+  ],
+  [
    "Kapalı olmayan bölge var ({0}): çok ince / teğet kesişimler olabilir. Gövdeleri biraz kaydırın ya da segment sayılarını eşitleyin.",
    "Hay una región que no está cerrada ({0}): puede haber intersecciones muy delgadas / tangentes. Desplace un poco los cuerpos o iguale los números de segmentos."
+  ],
+  [
+   "CAD bölge gövdesinde hücre yok: {0}. Bu bölge çözümde etkisiz kalır: gövde mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)",
+   "No hay celdas en el cuerpo de zona CAD: {0}. Esta zona no tiene efecto en la solución: ¿el cuerpo está dentro de la parte fluida de la malla? (consulte el registro de topoSet)"
   ],
   [
    "[myFoam] y+ tahmini — U = {0} m/s{1}, ν = {2} m²/s, duvar başına düz levha (gövde) / kanal (alanı boydan boya geçen duvar) korelasyonu",
@@ -5955,6 +6340,10 @@
   [
    "Bu vaka şu an tek bölgeli ({0}). Bölgeli geometri ancak çok bölgeli (eşlenik ısı transferi, CHT) bir vakada kullanılabilir.",
    "Este caso es actualmente de una sola región ({0}). La geometría con regiones solo puede usarse en un caso multirregión (transferencia de calor conjugada, CHT)."
+  ],
+  [
+   "Yüzey tam kapalı değil ({0} açık, {1} manifold-dışı kenar): snappyHexMesh içi / dışı ayıramayabilir. Yine de gönderilsin mi?",
+   "La superficie no está totalmente cerrada ({0} abiertas, {1} aristas no variedad): snappyHexMesh puede no distinguir el interior del exterior. ¿Enviar de todos modos?"
   ],
   [
    "$FOAM_SRC içinde {0} türetilmiş koşul. Sınıf adları ve TypeName yeni ada çevrilir, Make/options modülüne göre hazırlanır.",
@@ -5997,6 +6386,10 @@
    "processor* tiene t={0} (último tiempo reconstruido: {1}): se omite la redescomposición, se reanudará donde se quedó"
   ],
   [
+   "Seçili çözücü ({0}) fvOptions okumuyor: gözenekli bölge çözümde etkisiz kalır (ör. simpleFoam ya da pimpleFoam seçin).",
+   "El solver seleccionado ({0}) no lee fvOptions: la zona porosa no tiene efecto en la solución (elija p. ej. simpleFoam o pimpleFoam)."
+  ],
+  [
    "Vakanın bölge listesinde olmayan noktalar: {0} (mesh'te hücre bölgesi olur, ama çözücü bölgesi olarak tanımlı değil).",
    "Puntos que no están en la lista de regiones del caso: {0} (pasan a ser zonas de celdas en la malla, pero no están definidos como regiones del solver)."
   ],
@@ -6037,12 +6430,20 @@
    "La biblioteca existe solo en el directorio de usuario de {0}; no funcionará con {1} (ABI distinta). Recompile el código fuente con esta versión."
   ],
   [
+   "[myFoam] UYARI: cellZone {0} boş ya da yok: bölge gövdesi mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)",
+   "[myFoam] AVISO: la cellZone {0} está vacía o no existe: ¿el cuerpo de la zona está dentro de la parte fluida de la malla? (consulte el registro de topoSet)"
+  ],
+  [
    "{0} çözücünün kaynağı bulundu. Klon, atasının şablonlarını, alan listesini ve ön kontrol kurallarını miras alır.",
    "Se encontró el código fuente del solver {0}. El clon hereda las plantillas, la lista de campos y las reglas de comprobación previa de su origen."
   ],
   [
    "{0} kapalı bir akış alanı (inlet/outlet yüzeyleri var): akışkan geometrinin İÇİNDE, bu yüzden \"İç akış\" seçildi.",
    "{0} es un dominio de flujo cerrado (tiene superficies de entrada/salida): el fluido está DENTRO de la geometría, por lo que se seleccionó \"Flujo interno\"."
+  ],
+  [
+   "Bu değişiklik \"{0}\" taslağını çözülemez yapıyor (ölçü değeri geçersiz ya da kısıtlarla çelişiyor): geri alındı",
+   "Este cambio hace que el boceto \"{0}\" no se pueda resolver (el valor de la cota no es válido o contradice las restricciones): deshecho"
   ],
   [
    "Tahmin maxGlobalCells ({0}) değerini aşıyor: inceltme yarıda kesilir. Seviyeyi düşürün ya da sınırı yükseltin.",
@@ -6079,6 +6480,10 @@
   [
    "{0} kenar atlandı (bu kenarda yüzey kapalı kalmadı; ölçüyü ya da segment sayısını değiştirmeyi deneyin): {1}",
    "{0} arista(s) omitida(s) (la superficie no quedó cerrada en esta arista; pruebe otra medida u otro número de segmentos): {1}"
+  ],
+  [
+   "constant/triSurface içindeki başka yüzeyler de mesh'e girer: {0}. Gerekmiyorsa Geometri panelinden silin.",
+   "Otras superficies de constant/triSurface también entran en la malla: {0}. Elimínelas en el panel Geometría si no se necesitan."
   ],
   [
    "{0} ile {1} arasında arayüz oluşmadı: modelde bu iki bölge birbirine değiyor ama mesh'te ortak yüzleri yok.",
@@ -6133,6 +6538,10 @@
    "El espesor total es {0}× Δs: snappy normalmente no puede formar una capa tan gruesa (la cobertura disminuye)."
   ],
   [
+   "Seçili çözücü ({0}) MRFProperties okumuyor: dönen bölge çözümde etkisiz kalır. MRF'yi okuyanlar: {1}.",
+   "El solver seleccionado ({0}) no lee MRFProperties: la zona giratoria no tiene efecto en la solución. Solvers que leen MRF: {1}."
+  ],
+  [
    "Tüm grad/div/laplacian/snGrad şemaları \"{0}\" ile güncellensin mi? (mevcut hali geçmişe yedeklenir)",
    "¿Actualizar todos los esquemas grad/div/laplacian/snGrad con \"{0}\"? (la versión actual se guarda en el historial)"
   ],
@@ -6165,8 +6574,24 @@
    "Solución transitoria: la diferencia incluye también el calor almacenado en las regiones. Almacenamiento entre {0} → {1} ≈ {2} W."
   ],
   [
+   "{0} yüzeyinin z aralığı ({1} … {2}) 2B kaydını ({3} … {4}) tutmuyor: modeli CAD panelinden yeniden gönderin.",
+   "El rango z de la superficie {0} ({1} … {2}) no coincide con el registro 2D ({3} … {4}): vuelva a enviar el modelo desde el panel CAD."
+  ],
+  [
+   "{0} Açıkken geometriyi saran kutu otomatik yazılır (dış akışta rüzgar tüneli, iç akışta %2 pay).",
+   "{0} Si está activo, se escribe automáticamente una caja alrededor de la geometría (un túnel de viento en flujo externo, un margen del 2 % en flujo interno)."
+  ],
+  [
+   "{0}: yüzey kapalı değil ({1} açık, {2} manifold olmayan kenar); bu varyantın mesh'i başarısız olabilir",
+   "{0}: la superficie no es cerrada ({1} abiertas, {2} aristas no manifold); el mallado de esta variante puede fallar"
+  ],
+  [
    "Son katman çekirdek hücreden kalın (oran {0}): snappy katmanları sıkıştırır/atar. N'yi azaltın.",
    "La última capa es más gruesa que la celda del núcleo (relación {0}): snappy comprimirá/descartará capas. Reduzca N."
+  ],
+  [
+   "\"{0}\" {1} yerde kullanılıyor: {2}. Silinirse bu alanlar şimdiki değerlerinde sabitlenir. Silinsin mi?",
+   "\"{0}\" se usa en {1} lugar(es): {2}. Si se elimina, estos campos conservan sus valores actuales. ¿Eliminar?"
   ],
   [
    "{0} ortalama y+ ≈ {1}. '{2}' ile viskoz alt tabaka çözülür; bunun için y+ ≈ 1 (en fazla ~5) gerekir.",
@@ -6183,6 +6608,10 @@
   [
    "{0} bölge oluşturuldu: {1}. Sıradaki adım: Dışa aktar bölümünde \"Çok bölgeli olarak dışa aktar\".",
    "{0} regiones creadas: {1}. Siguiente paso: \"Exportar como multirregión\" en la sección Exportar."
+  ],
+  [
+   "{0} geometri bekleniyor: varyantlar çalıştırılmadan önce CAD modelinden üretilip yüklenmeli.",
+   "{0} geometría(s) pendiente(s): deben generarse a partir del modelo CAD y cargarse antes de ejecutar las variantes."
   ],
   [
    "{0} projesi çöpe taşınsın mı? (~/.myfoam/trash; derlenmiş kütüphane/uygulama yerinde kalır)",
@@ -6221,6 +6650,10 @@
    "La razón de expansión {0} es alta (> 1.3): un crecimiento brusco entre capas reduce la precisión de la solución."
   ],
   [
+   "2B mesh yalnız {0} ile kurulur; {1} dışarıda kalır (gerekmiyorsa Geometri panelinden silin).",
+   "La malla 2D se configura solo con {0}; {1} queda fuera (elimínelo en el panel Geometría si no lo necesita)."
+  ],
+  [
    "Kendi derlediğiniz koşul (lib{0}.so). Seçildiğinde controlDict 'libs' listesine eklenir.",
    "Su propia condición compilada (lib{0}.so). Se añade a la lista 'libs' de controlDict al seleccionarla."
   ],
@@ -6229,12 +6662,24 @@
    "(endTime − startTime) / writeInterval = {0} no es un entero; el resultado en endTime no se escribirá."
   ],
   [
+   "Bölme olan modelde bölge gövdesi kullanılamaz: {0} rolünü kaldırın ya da bölmeyi çözün.",
+   "No se pueden usar cuerpos de zona en un modelo con partición: quite el rol de {0} o resuelva la partición."
+  ],
+  [
    "'{0}' sizin derlediğiniz lib{1}.so içinde; kütüphane 'libs' ile yüklenmeden kullanılamaz.",
    "'{0}' está en su lib{1}.so compilada; la biblioteca no puede usarse a menos que se cargue mediante 'libs'."
   ],
   [
    "'{0}' yamasının mesh tipi '{1}'; bu kısıt tipinde tüm alanlar '{2}' sınır koşulu kullanmalı.",
    "El patch '{0}' tiene el tipo de malla '{1}'; para este tipo de restricción todos los campos deben usar la condición de contorno '{2}'."
+  ],
+  [
+   "Vakada ν bulunamadı: gözenekli bölgelerin viskoz katsayısı ν = {0} m²/s ile hesaplandı",
+   "No se encontró ν en el caso: el coeficiente viscoso de las zonas porosas se calculó con ν = {0} m²/s"
+  ],
+  [
+   "Gönderilen yüzey yok: constant/triSurface/{0} (modeli CAD panelinden yeniden gönderin)",
+   "Falta la superficie enviada: constant/triSurface/{0} (vuelva a enviar el modelo desde el panel CAD)"
   ],
   [
    "çalışan exe yeniden adlandırılamadı ({0}); yeni myFoam.exe'yi elle indirip değiştirin",
@@ -6289,6 +6734,10 @@
    "Su propio solver compilado — basado en {0} (las plantillas y la comprobación previa se comportan como {1})."
   ],
   [
+   "{0} modeli bu vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın",
+   "El modelo {0} aún no se ha enviado a este caso: primero pulse Enviar a la malla en el panel CAD"
+  ],
+  [
    "k = {0} ve |U| ≈ {1} m/s → I = √(2k/3)/|U| ≈ %{2}. Tipik değerler %1–10 aralığındadır.",
    "k = {0} y |U| ≈ {1} m/s → I = √(2k/3)/|U| ≈ {2} %. Los valores típicos están en el rango de 1–10 %."
   ],
@@ -6301,12 +6750,28 @@
    "Resolución: nivel de superficie {0}, unas {1} celdas a lo largo del espesor en la región más delgada"
   ],
   [
+   "Bölge gövdeleri kesişiyor: {0}, {1} (ortak hücreler yalnız birinin bölgesine girer)",
+   "Los cuerpos de zona se intersecan: {0}, {1} (las celdas compartidas pasan a una sola de las zonas)"
+  ],
+  [
    "{0} gövde seçili. Boolean işlemi yapabilir, kopyalayabilir ya da silebilirsiniz.",
    "{0} cuerpos seleccionados. Puede realizar una operación booleana, copiarlos o eliminarlos."
   ],
   [
    "{0} · {1}_to_{2} — sıcaklık ve ısı akısı sürekli (turbulentTemperatureRadCoupledMixed)",
    "{0} · {1}_to_{2} — la temperatura y el flujo de calor son continuos (turbulentTemperatureRadCoupledMixed)"
+  ],
+  [
+   "2B yüzeyi yok: constant/triSurface/{0}. Modeli CAD panelinden yeniden gönderin.",
+   "Falta la superficie 2D: constant/triSurface/{0}. Vuelva a enviar el modelo desde el panel CAD."
+  ],
+  [
+   "[myFoam] 2B: {0}/{1} güncellenemedi (front / back sınır koşulunu elle empty yapın)",
+   "[myFoam] 2D: no se pudo actualizar {0}/{1} (cambie a mano la condición de contorno de front / back a empty)"
+  ],
+  [
+   "{0} farklı geometri çok fazla (CAD parametrelerinin değer birleşimleri en çok {1})",
+   "Hay demasiadas geometrías distintas ({0}; como máximo {1} combinaciones de valores de parámetros CAD)"
   ],
   [
    "Δf = {0} Hz · fs = {1} Hz · {2} örnek (düzgün aralık) · t = {3} … {4} s · ortalama {5} · RMS {6}",
@@ -6353,6 +6818,10 @@
    "No se encontró ningún punto dentro de la región \"{0}\" (el cuerpo no está cerrado o es demasiado delgado)"
   ],
   [
+   "{0} modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin",
+   "El modelo {0} no tiene copia enviada: vuelva a enviar el modelo desde el panel CAD"
+  ],
+  [
    "myFoam yalnızca bu bilgisayardan (127.0.0.1) dinler; --host {0} reddedildi.",
    "myFoam solo escucha en este equipo (127.0.0.1); se rechazó --host {0}."
   ],
@@ -6371,6 +6840,10 @@
   [
    "'{0}': ad harfle başlamalı, yalnızca harf, rakam ve _ içermeli (en çok 48)",
    "'{0}': el nombre debe empezar con una letra y contener solo letras, dígitos y _ (máx. 48)"
+  ],
+  [
+   "Arka plan hücre sayısı '{0}' okunamadı (yalnızca tam sayı ya da $değişken)",
+   "El número de celdas de fondo '{0}' no se pudo leer (solo entero o $variable)"
   ],
   [
    "[myFoam] anlık görüntü: {0} ({1} dosya) — Geçmiş panelinden geri dönülebilir",
@@ -6585,6 +7058,10 @@
    "El campo interno de {0} es 0. El modelo de turbulencia falla con un error de división por cero."
   ],
   [
+   "{0}: taslak ölçüsü bu değerle çözülemiyor (kısıtlar çelişiyor)",
+   "{0}: la cota del boceto no se puede resolver con este valor (las restricciones se contradicen)"
+  ],
+  [
    "Geçersiz bölge adı: '{0}' (harf ile başlamalı; harf, rakam, _)",
    "Nombre de región no válido: '{0}' (debe empezar con una letra; letras, dígitos, _)"
   ],
@@ -6595,6 +7072,10 @@
   [
    "Sunucu: myFoam {0} · {1} OpenFOAM uygulaması · {2} çekirdek · MPI: {3}",
    "Servidor: myFoam {0} · {1} aplicaciones de OpenFOAM · {2} núcleos · MPI: {3}"
+  ],
+  [
+   "Geometri dosyası {0}: taban vakanın gönderilen yüzeyi {1} olmalı",
+   "Archivo de geometría {0}: debe ser la superficie enviada del caso padre {1}"
   ],
   [
    "'{0}' geometrisi ve ilgili inceltme girdileri kaldırılsın mı?",
@@ -6657,6 +7138,10 @@
    "Las restricciones no permiten este cambio. Restricciones implicadas: {0}"
   ],
   [
+   "{0} varyant oluşturulacak; {1} geometri tarayıcıda üretilecek.",
+   "Se crearán {0} variante(s); se generarán {1} geometría(s) en el navegador."
+  ],
+  [
    "Her işlemciye en az ~20-50 bin hücre düşmesi verimlidir{0}.",
    "Al menos ~20-50 mil celdas por procesador es eficiente{0}."
   ],
@@ -6687,6 +7172,18 @@
   [
    "{0}=0 türbülans modelinde sıfıra bölmeye yol açar (çökme).",
    "{0}=0 provoca una división por cero en el modelo de turbulencia (fallo)."
+  ],
+  [
+   "Arka plan kutusu {0}×{1}×{2} hücre olurdu: hücre boyunu büyütün.",
+   "La caja de fondo tendría {0}×{1}×{2} celdas: use un tamaño de celda mayor."
+  ],
+  [
+   "Geçersiz bölge adı: {0} (harfle başlayan harf / rakam / _)",
+   "Nombre de zona no válido: {0} (letras / dígitos / _, empezando por una letra)"
+  ],
+  [
+   "Arka plan kutusu yeni yüzeye uyduruldu: {0} → {1} hücre ({2} → {3})",
+   "Caja de fondo ajustada a la nueva superficie: {0} → {1} celdas ({2} → {3})"
   ],
   [
    "atası {0}: şablonlar, alanlar ve ön kontrol bu çözücü gibi",
@@ -6729,6 +7226,10 @@
    "Caso convertido en un caso multirregión (CHT): solver {0}."
   ],
   [
+   "Geometri yüz adları taban vakadan farklı: {0} (taban: {1})",
+   "Los nombres de cara de la geometría difieren de los del caso padre: {0} (padre: {1})"
+  ],
+  [
    "{0} kapalı değil: onarın ya da \"Yine de devam et\"i açın",
    "{0} no está cerrada: repárela o active \"Continuar de todos modos\""
   ],
@@ -6761,6 +7262,10 @@
    "{0}: las dimensiones deben ser 7 números con la forma [kg m s K mol A cd]"
   ],
   [
+   "{0}/{1} hazır (her CAD değer birleşimi için bir geometri)",
+   "{0}/{1} listas (una geometría por cada combinación de valores CAD)"
+  ],
+  [
    "{0}: y+ ≈ {1} — düşük-Re duvar yaklaşımı için çok yüksek",
    "{0}: y+ ≈ {1} — demasiado alto para un enfoque de pared de bajo Re"
   ],
@@ -6783,6 +7288,10 @@
   [
    "{0} için beklenen dimensions [{1} 0 0], dosyada [{2} ...].",
    "Se esperaban las dimensiones [{1} 0 0] para {0}, el archivo tiene [{2} ...]."
+  ],
+  [
+   "{0}: boyut {1} {2} · min ({3}) · maks ({4}) · hacim {5} {6}³ · alan {7} {8}²",
+   "{0}: tamaño {1} {2} · mín ({3}) · máx ({4}) · volumen {5} {6}³ · área {7} {8}²"
   ],
   [
    "snappyHexMeshDict oluşturuldu{0}. locationInMesh = {1} {2}",
@@ -6829,6 +7338,10 @@
    "carpetas processor ({0}) ≠ numberOfSubdomains ({1})"
   ],
   [
+   "Yüzey kapalı değil: {0} açık, {1} manifold-dışı kenar",
+   "Superficie no cerrada: {0} abiertas, {1} aristas no variedad"
+  ],
+  [
    "{0}: üretilen {1} W, yüzeylerinden çıkan {2} W (fark %{3})",
    "{0}: generado {1} W, saliente por sus superficies {2} W (diferencia {3} %)"
   ],
@@ -6863,6 +7376,14 @@
   [
    "{0} kenar bulunamadı (gövde değişmiş olabilir): {1}",
    "{0} arista(s) no encontrada(s) (puede que el cuerpo haya cambiado): {1}"
+  ],
+  [
+   "{0} var, güncelliği bilinmiyor: yeniden gönderin",
+   "{0} existe, pero puede estar desactualizado: vuelva a enviarlo"
+  ],
+  [
+   "[myFoam] 2B: {0} alanlarında front / back empty:",
+   "[myFoam] 2D: front / back empty en los campos {0}:"
   ],
   [
    "Bu vakanın kütüphaneleri (controlDict libs: {0})",
@@ -6907,6 +7428,10 @@
   [
    "\"{0}\" boş (hesaplanamadı ya da geometrisi yok)",
    "\"{0}\" está vacío (no se pudo calcular o no tiene geometría)"
+  ],
+  [
+   "Bölge gövdesi dilimi boydan boya kesmiyor: {0}",
+   "El cuerpo de zona no atraviesa todo el corte: {0}"
   ],
   [
    "{0}: {1} üçgen — boolean işlemleri yavaş olabilir",
@@ -7045,6 +7570,10 @@
    "[myFoam] Malla lista: {0} celdas, {1} caras, {2} patches"
   ],
   [
+   "{0} triSurface içinde yok: yeniden gönderin",
+   "{0} no está en triSurface: envíelo de nuevo"
+  ],
+  [
    "{0} kaydedilmedi. Değişiklikler atılsın mı?",
    "{0} no está guardado. ¿Descartar los cambios?"
   ],
@@ -7091,6 +7620,14 @@
   [
    "Sorun bulundu: {0} — Teşhis paneline bakın",
    "Problema encontrado: {0} — vea el panel Diagnóstico"
+  ],
+  [
+   "Geometri paketinde geçersiz dosya adı: {0}",
+   "Nombre de archivo no válido en el paquete de geometría: {0}"
+  ],
+  [
+   "CAD parametresi değerleri sayı olmalı: {0}",
+   "Los valores del parámetro CAD deben ser números: {0}"
   ],
   [
    "Bölgesel inceltme (refinementRegions: {0})",
@@ -7157,6 +7694,10 @@
    "\"{0}\" no interseca el objetivo: la resta no tiene efecto"
   ],
   [
+   "2B'de dönen bölgenin ekseni z olmalı: {0}",
+   "En 2D el eje de una zona giratoria debe ser z: {0}"
+  ],
+  [
    "· atası {0} (şablon ve ön kontrol mirası)",
    "· origen {0} (herencia de plantilla y comprobación previa)"
   ],
@@ -7195,6 +7736,26 @@
   [
    "{0} son düzeltici adımında '{1}Final' arar.",
    "{0} busca '{1}Final' en el paso corrector final."
+  ],
+  [
+   "{0}: model inertial ya da viscous olmalı",
+   "{0}: el modelo debe ser inertial o viscous"
+  ],
+  [
+   "Taban vakada constant/triSurface/{0} yok",
+   "El caso padre no tiene constant/triSurface/{0}"
+  ],
+  [
+   "snappy kutuları geometriyle taşındı: {0}",
+   "cajas de snappy movidas con la geometría: {0}"
+  ],
+  [
+   "\"{0}\" bir fonksiyon: {1}(…) biçiminde yazın",
+   "\"{0}\" es una función: escríbala como {1}(…)"
+  ],
+  [
+   "CAD modeli okunamadı ({0}): sözlük değil",
+   "No se pudo leer el modelo CAD ({0}): no es un diccionario"
   ],
   [
    "{0} tutorial'larından birini kopyalayın.",
@@ -7247,6 +7808,10 @@
   [
    "Dağıtım: {0} · Vaka klasörü Windows'ta:",
    "Distribución: {0} · Carpeta del caso en Windows:"
+  ],
+  [
+   "Giriş / çıkışı adsız akışkan bölge: {0}",
+   "Región de fluido sin entrada / salida con nombre: {0}"
   ],
   [
    "{0}: derleme başarısız — hatalara bakın",
@@ -7303,6 +7868,10 @@
   [
    "OpenFOAM {0} için web arayüzü · sürüm {1}",
    "Interfaz web para OpenFOAM {0} · versión {1}"
+  ],
+  [
+   "{0} yazıldı (2B): {1} üçgen, {2}, bölgeler: {3}",
+   "{0} escrito (2D): {1} triángulos, {2}, regiones: {3}"
   ],
   [
    "Kütlesel: giren {0} kg/s, çıkan {1} kg/s.",
@@ -7369,6 +7938,18 @@
    "No se pudo procesar \"{0}\" porque el objetivo está vacío"
   ],
   [
+   "Bölge listesi en fazla {0} öğe olmalı",
+   "La lista de zonas puede tener como máximo {0} elementos"
+  ],
+  [
+   "2B arka plan kutusu: {0} hücre (h = {1})",
+   "Caja de fondo 2D: {0} celdas (h = {1})"
+  ],
+  [
+   "blockMeshDict içinde '{0}' bulunamadı",
+   "No se encontró '{0}' en blockMeshDict"
+  ],
+  [
    "Basınç düşümü: giriş ({0}) → çıkış ({1})",
    "Caída de presión: entrada ({0}) → salida ({1})"
   ],
@@ -7433,6 +8014,14 @@
    "El solver no puede ejecutarse sin el archivo {0}."
   ],
   [
+   "{0} — adsız yüzler duvar (wall) olur",
+   "{0} — las caras sin nombre pasan a ser pared (wall)"
+  ],
+  [
+   "\"{0}\" adında bir parametre zaten var",
+   "Ya existe un parámetro llamado \"{0}\""
+  ],
+  [
    "Kendi derlediğiniz koşul — lib{0}.so",
    "Su propia condición compilada — lib{0}.so"
   ],
@@ -7487,6 +8076,18 @@
   [
    "… ve {0} duvar daha (Mesh → Kalite)",
    "… y {0} paredes más (Malla → Calidad)"
+  ],
+  [
+   "CAD modeli bulunamadı: cad/{0}.json",
+   "No se encontró el modelo CAD: cad/{0}.json"
+  ],
+  [
+   "{0} modelinde '{1}' adlı parametre yok",
+   "El modelo {0} no tiene ningún parámetro llamado '{1}'"
+  ],
+  [
+   "İfadede beklenmeyen karakter: \"{0}\"",
+   "Carácter inesperado en la expresión: \"{0}\""
   ],
   [
    "{0} çekirdek · {1} OpenFOAM uygulaması",
@@ -7669,6 +8270,18 @@
    "r={0} > {1}: se recomienda un número de celdas {2} de {3}"
   ],
   [
+   "{0} gövde · kapalı · 2B · +{1} bölge",
+   "{0} cuerpo(s) · cerrado · 2D · +{1} zona(s)"
+  ],
+  [
+   "Yüz alanı {0} {1}² (düz olmayan yüz)",
+   "Área de cara {0} {1}² (cara no plana)"
+  ],
+  [
+   "{0} geometri üretildi ve yüklendi",
+   "{0} geometría(s) generada(s) y cargada(s)"
+  ],
+  [
    "{0} yazıldı: {1} üçgen, {2}, bölgeler: {3}",
    "{0} escrito: {1} triángulos, {2}, regiones: {3}"
   ],
@@ -7817,6 +8430,22 @@
    "{0}: tipo de parámetro desconocido {1}"
   ],
   [
+   "{0}: gözenekli bölge verisi yok",
+   "{0}: no hay datos de zona porosa"
+  ],
+  [
+   "Bu çalışmada {0} geometrisi yok",
+   "Este estudio no tiene la geometría {0}"
+  ],
+  [
+   "Bölge gövdesi kapalı değil: {0}",
+   "El cuerpo de zona no está cerrado: {0}"
+  ],
+  [
+   "Bölge gövdeleri de yazıldı: {0}",
+   "También se escribieron los cuerpos de zona: {0}"
+  ],
+  [
    "{0} -postProcess (kuvvetler t={1})",
    "{0} -postProcess (fuerzas t={1})"
   ],
@@ -7899,6 +8528,18 @@
   [
    "(isteğe bağlı, varsayılan {0})",
    "(opcional, por defecto {0})"
+  ],
+  [
+   "Bölge dosya adı çakışıyor: {0}",
+   "Conflicto de nombre de archivo de zona: {0}"
+  ],
+  [
+   "\"{0}\" adında bir parametre yok",
+   "No hay ningún parámetro llamado \"{0}\""
+  ],
+  [
+   "Geçersiz geometri kimliği: {0}",
+   "Identificador de geometría no válido: {0}"
   ],
   [
    "{0} açık, {1} manifold-dışı kenar",
@@ -7995,6 +8636,22 @@
   [
    "katman kalınlıkları (1 → {0}){1}",
    "espesores de capa (1 → {0}){1}"
+  ],
+  [
+   "Tahmini 2B hücre sayısı: ~{0}",
+   "Número estimado de celdas 2D: ~{0}"
+  ],
+  [
+   "[myFoam] cellZone {0}: {1} hücre",
+   "[myFoam] cellZone {0}: {1} celdas"
+  ],
+  [
+   "Modelde '{0}' parametresi yok",
+   "El modelo no tiene el parámetro '{0}'"
+  ],
+  [
+   "CAD modeli kopyalanamadı: {0}",
+   "No se pudo copiar el modelo CAD: {0}"
   ],
   [
    "Bunu mu demek istediniz: {0}?",
@@ -8099,6 +8756,30 @@
   [
    "Ön kontrol: {0} hata, {1} uyarı",
    "Comprobación previa: {0} errores, {1} advertencias"
+  ],
+  [
+   "Çok bölgeli model: {0} bölge",
+   "Modelo multirregión: {0} región(es)"
+  ],
+  [
+   "CAD modeli okunamadı ({0}): {1}",
+   "No se pudo leer el modelo CAD ({0}): {1}"
+  ],
+  [
+   "{0} gövde · kapalı · +{1} bölge",
+   "{0} cuerpo(s) · cerrado · +{1} zona(s)"
+  ],
+  [
+   "{0} – {1}: değiyor (aralık yok)",
+   "{0} – {1}: tocándose (sin separación)"
+  ],
+  [
+   "Geometri üretimi durdu — {0}",
+   "Generación de geometría detenida — {0}"
+  ],
+  [
+   "Geçersiz CAD modeli adı: {0}",
+   "Nombre de modelo CAD no válido: {0}"
   ],
   [
    "Kendi kütüphaneleriniz ({0})",
@@ -8217,6 +8898,22 @@
    "{0}: el valor inicial es cero"
   ],
   [
+   "{0}: bilinmeyen bölge türü {1}",
+   "{0}: tipo de zona desconocido {1}"
+  ],
+  [
+   "{0}: seviye tam sayı olmalı",
+   "{0}: el nivel debe ser un entero"
+  ],
+  [
+   "Mesafe {0} {1} (dx {2}, dy {3}, dz {4})",
+   "Distancia {0} {1} (dx {2}, dy {3}, dz {4})"
+  ],
+  [
+   "Yüz alanı {0} {1}² · normal ({2})",
+   "Área de cara {0} {1}² · normal ({2})"
+  ],
+  [
    "+{0} daha… aramayı daraltın",
    "+{0} más… acote la búsqueda"
   ],
@@ -8291,6 +8988,10 @@
   [
    "(+{0} başka kodlu girdide)",
    "(+{0} en otras entradas codificadas)"
+  ],
+  [
+   "Geometri paketinde {0} yok",
+   "El paquete de geometría no tiene {0}"
   ],
   [
    "Girişler ({0}) güncellendi",
@@ -8387,6 +9088,22 @@
   [
    "çekirdek hücre Δs = {0} m",
    "Δs de la celda del núcleo = {0} m"
+  ],
+  [
+   "{0} sonlu bir sayı olmalı",
+   "{0} debe ser un número finito"
+  ],
+  [
+   "{0} {1} … {2} aralığında olmalı",
+   "{0} debe estar en el rango {1} … {2}"
+  ],
+  [
+   "Bilinmeyen fonksiyon: {0}",
+   "Función desconocida: {0}"
+  ],
+  [
+   "İfadede beklenmeyen \"{0}\"",
+   "\"{0}\" inesperado en la expresión"
   ],
   [
    "{0}: {1} → {2} alan güncellendi",
@@ -8503,6 +9220,18 @@
   [
    "{0}/{1}: giriş değeri sıfır",
    "{0}/{1}: el valor de entrada es cero"
+  ],
+  [
+   "Geometri paketi yok: {0}",
+   "No hay paquete de geometría: {0}"
+  ],
+  [
+   "\"{0}\" parametresi hatalı",
+   "El parámetro \"{0}\" no es válido"
+  ],
+  [
+   "{0} – {1}: en kısa mesafe {2} {3}",
+   "{0} – {1}: distancia más corta {2} {3}"
   ],
   [
    "Uygunluk uyarıları — {0}",
@@ -8627,6 +9356,26 @@
   [
    "{0}: 'bounded' önerilir",
    "{0}: se recomienda 'bounded'"
+  ],
+  [
+   "{0} gövde · kapalı · 2B",
+   "{0} cuerpo(s) · cerrado · 2D"
+  ],
+  [
+   "{0} üç bileşenli olmalı",
+   "{0} debe tener tres componentes"
+  ],
+  [
+   "{0}: geçersiz dosya adı",
+   "{0}: nombre de archivo no válido"
+  ],
+  [
+   "{0}: geçersiz yama adı {1}",
+   "{0}: nombre de patch no válido {1}"
+  ],
+  [
+   "Geometri okunamadı: {0}",
+   "No se pudo leer la geometría: {0}"
   ],
   [
    "{0} hücre, {1} yüz, {2} nokta",
@@ -8763,6 +9512,10 @@
   [
    "'{0}': sayı bekleniyor",
    "'{0}': se esperaba un número"
+  ],
+  [
+   "İfadede fazladan \"{0}\"",
+   "\"{0}\" de más en la expresión"
   ],
   [
    "myFoam {0} · {1} çekirdek{2}",
@@ -8917,6 +9670,26 @@
    "Malla lista: {0} celdas"
   ],
   [
+   "{0} ad listesi olmalı",
+   "{0} debe ser una lista de nombres"
+  ],
+  [
+   "{0}: değer sayı değil",
+   "{0}: el valor no es un número"
+  ],
+  [
+   "\"{0}\" ayrılmış bir ad",
+   "\"{0}\" es un nombre reservado"
+  ],
+  [
+   "Yüzler arası açı {0}°",
+   "Ángulo entre caras {0}°"
+  ],
+  [
+   "{0} (taslak ölçüsü): {1}",
+   "{0} (cota del boceto): {1}"
+  ],
+  [
    "Vaka oluşturuldu: {0}",
    "Caso creado: {0}"
   ],
@@ -9033,6 +9806,14 @@
    "{0}: aristas seleccionadas"
   ],
   [
+   "bilinmeyen şekil {0}",
+   "forma desconocida {0}"
+  ],
+  [
+   "mesh kurulamadı: {0}",
+   "no se pudo configurar la malla: {0}"
+  ],
+  [
    "{0} yama · {1} alan ({2}/)",
    "{0} patches · {1} campos ({2}/)"
   ],
@@ -9125,6 +9906,26 @@
    "otra entrada: {0} → {1}"
   ],
   [
+   "{0}: MRF verisi yok",
+   "{0}: no hay datos de MRF"
+  ],
+  [
+   "{0}: STL verisi yok",
+   "{0}: no hay datos de STL"
+  ],
+  [
+   "Döngüsel tanım: {0}",
+   "Definición circular: {0}"
+  ],
+  [
+   "İfadede \"{0}\" eksik",
+   "Falta \"{0}\" en la expresión"
+  ],
+  [
+   "Kenar uzunluğu {0} {1}",
+   "Longitud de arista {0} {1}"
+  ],
+  [
    "{0} dosya yazıldı: {1}",
    "{0} archivos escritos: {1}"
   ],
@@ -9205,6 +10006,42 @@
    "{0} errores de compilación"
   ],
   [
+   "{0} gövde · kapalı",
+   "{0} cuerpo(s) · cerrado"
+  ],
+  [
+   "{0} bölge · kapalı",
+   "{0} regiones · cerrado"
+  ],
+  [
+   "{0} negatif olamaz",
+   "{0} no puede ser negativo"
+  ],
+  [
+   "{0} pozitif olmalı",
+   "{0} debe ser positivo"
+  ],
+  [
+   "{0}: duran yamalar",
+   "{0}: patches estacionarios"
+  ],
+  [
+   "{0}: dönen yamalar",
+   "{0}: patches giratorios"
+  ],
+  [
+   "Bilinmeyen ad: {0}",
+   "Nombre desconocido: {0}"
+  ],
+  [
+   "Geçersiz alan: {0}",
+   "Campo no válido: {0}"
+  ],
+  [
+   "{0} (gönderilmedi)",
+   "{0} (no enviado)"
+  ],
+  [
    "{0}/{1} tipini '{2}' yap",
    "Establecer el tipo de {0}/{1} en '{2}'"
   ],
@@ -9283,6 +10120,14 @@
   [
    "{0} çözücüsü ekle",
    "Añadir solver {0}"
+  ],
+  [
+   "{0}: dik yön katı",
+   "{0}: factor transversal"
+  ],
+  [
+   "{0} – {1}: kesişiyor",
+   "{0} – {1}: intersecándose"
   ],
   [
    "{0}: okunamadı ({1})",
@@ -9509,6 +10354,10 @@
    "Completado: {0}"
   ],
   [
+   "Geometri {0} / {1}",
+   "Geometría {0} / {1}"
+  ],
+  [
    "{0} yüz seçili:",
    "{0} caras seleccionadas:"
   ],
@@ -9621,6 +10470,10 @@
    "Aristas ({0})"
   ],
   [
+   "{0} gönderildi",
+   "{0} enviado"
+  ],
+  [
    "{0} açık kenar",
    "{0} aristas abiertas"
   ],
@@ -9711,6 +10564,14 @@
   [
    "{0}: kenarlar",
    "{0}: aristas"
+  ],
+  [
+   "Alan yok: {0}",
+   "No existe el campo: {0}"
+  ],
+  [
+   "otomatik: {0}",
+   "automático: {0}"
   ],
   [
    "{0} (işlenen)",
@@ -9897,6 +10758,14 @@
    "{0} (resultado)"
   ],
   [
+   "{0}: merkez",
+   "{0}: centro"
+  ],
+  [
+   "{0}: seviye",
+   "{0}: nivel"
+  ],
+  [
    "konum ({0})",
    "ubicación ({0})"
   ],
@@ -9991,6 +10860,14 @@
   [
    "· {0} yama",
    "· {0} patches"
+  ],
+  [
+   "{0}: eksen",
+   "{0}: eje"
+  ],
+  [
+   "{0} (ölçü)",
+   "{0} (cota)"
   ],
   [
    "{0} değeri",

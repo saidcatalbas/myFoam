@@ -1,0 +1,7 @@
+{
+ "Gövdenin alt yüzü düz değil: zemine yalnız bir çizgide değer ve yüzey kapanmaz. \"Zemin aralığı\"nı sıfırdan büyük yapın (ör. 0,1: gövde boyunun %10'u kadar boşluk).": "La cara inferior del cuerpo no es plana: toca el suelo solo a lo largo de una línea y la superficie no se puede cerrar. Ponga la «Separación del suelo» mayor que cero (p. ej. 0,1: un hueco del 10 % de la longitud del cuerpo).",
+ "Zemin aralığı negatif olamaz": "La separación del suelo no puede ser negativa",
+ "Açıkken alanın alt kenarı (y min) \"ground\" yamasıdır: gövdenin en altında ya da zemin aralığı kadar aşağıda": "Si está activo, el borde inferior del dominio (y mín.) es el parche «ground»: en la parte inferior del cuerpo o la separación del suelo por debajo",
+ "Zemin aralığı": "Separación del suelo",
+ "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (zemin etkisindeki kanat: ör. 0,1). Alt yüzü düz olmayan gövde (kanat, silindir) zemine değemez: aralık gerekir.": "Con suelo activo, el hueco entre la parte inferior del cuerpo y el suelo, como múltiplo de la longitud del cuerpo (x) (ala en efecto suelo: p. ej. 0,1). Un cuerpo cuya cara inferior no es plana (perfil, cilindro) no puede tocar el suelo: necesita una separación."
+}

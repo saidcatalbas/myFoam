@@ -265,7 +265,10 @@ def get_intent(case):
 def set_intent(case, mode):
     if mode not in ("external", "internal"):
         raise ValueError("mode external|internal olmalı")
-    _jsave(case, "meshintent.json", {"mode": mode, "ts": time.time()})
+    d = _jload(case, "meshintent.json")     # other keys (the 2D record of mesh2d.py) are kept
+    d = d if isinstance(d, dict) else {}
+    d.update({"mode": mode, "ts": time.time()})
+    _jsave(case, "meshintent.json", d)
     return mode
 
 
@@ -380,8 +383,44 @@ def estimate(surfaces, level_min, level_max, feature_level, n_between, n_layers,
             "parts": {"background": int(base), "surface": int(surf + edges), "regions": int(wk), "layers": int(layers)}}
 
 
-def estimate_from_case(case, surfs, bg, mode=None):
-    """Estimate from the case's own snappyHexMeshDict + blockMesh box. surfs: surfaces.Surface list; bg: {"mn","mx","cells"}."""
+def estimate_2d(surfaces, level_min, level_max, n_between, n_layers, bg, thickness, regions=None):
+    """estimate() for a 2D slice: the same calibration in the xy plane (surface area / slice thickness = perimeter).
+
+    cells: the 2D mesh extrudeMesh builds (one cell per back-patch face); twoD.cells3d: snappyHexMesh's intermediate
+    mesh, where a cell at level L is nz · 2^L cells deep because refinement splits z as well.
+    """
+    mn, mx = np.array(bg["mn"], float), np.array(bg["mx"], float)
+    n = [float(x) for x in bg["cells"]]
+    nz = max(1, int(n[2]))
+    h0 = float(np.mean((mx[:2] - mn[:2]) / np.array(n[:2])))
+    hl = lambda lv: h0 / (2.0 ** lv)  # noqa: E731
+    deep = lambda lv: nz * 2.0 ** lv  # noqa: E731
+    nb = max(1.0, float(n_between))
+    th = max(float(thickness), 1e-300)
+    P = sum(s.get("area", 0.0) for s in surfaces) / th
+    V = sum(s.get("volume") or 0.0 for s in surfaces)
+    area = V / th if V > 0 else float(np.prod(mx[:2] - mn[:2]))
+    band = 1.4 * nb * P / hl(level_min) if level_min > 0 else 0.0
+    sharp = 0.15 * P / hl(level_max) if level_max > level_min else 0.0
+    wk = wk3 = r_area = 0.0
+    for rg in regions or []:
+        a = float(np.prod(np.maximum(np.minimum(np.array(rg["mx"], float)[:2], mx[:2]) - np.maximum(np.array(rg["mn"], float)[:2], mn[:2]), 0)))
+        r_area += a
+        wk += a / hl(rg["level"]) ** 2
+        wk3 += a / hl(rg["level"]) ** 2 * deep(rg["level"])
+    base = max(area - r_area, 0.0) / h0 ** 2
+    layers = 0.9 * P / hl(level_min) * n_layers if n_layers and level_min > 0 else 0.0
+    total = base + band + sharp + wk + layers
+    c3 = base * nz + (band + layers) * deep(level_min) + sharp * deep(level_max) + wk3
+    return {"cells": round(total), "low": round(total / 1.6), "high": round(total * 1.6), "h0": h0,
+            "levels": [{"level": L, "size": hl(L)} for L in range(0, 9)],
+            "parts": {"background": round(base), "surface": round(band + sharp), "regions": round(wk), "layers": round(layers)},
+            "twoD": {"cells3d": round(c3), "nz": nz}}
+
+
+def estimate_from_case(case, surfs, bg, mode=None, two_d=None):
+    """Estimate from the case's own snappyHexMeshDict + blockMesh box. surfs: surfaces.Surface list; bg: {"mn","mx","cells"}.
+    two_d: slice thickness when the dict is a 2D set-up (mesh2d) → estimate_2d()."""
     import foamdict as fd
     import templates as T
     d = fd.load(os.path.join(case, "system", "snappyHexMeshDict")).to_json()
@@ -422,6 +461,10 @@ def estimate_from_case(case, surfs, bg, mode=None):
     sd = surface_data(surfs, coarse_of)
     nb = float(str(cm.get("nCellsBetweenLevels", 3)))
     mode = mode or get_intent(case) or "external"
+    if two_d:
+        return estimate_2d(sd, lmin, lmax, nb, nl, bg, two_d, regions=regions), {
+            "levelMin": lmin, "levelMax": lmax, "feature": 0, "layers": nl,
+            "maxGlobalCells": int(float(str(cm.get("maxGlobalCells", 0)) or 0))}
     return estimate(sd, lmin, lmax, fl, nb, nl, bg, mode, regions=regions), {
         "levelMin": lmin, "levelMax": lmax, "feature": fl, "layers": nl, "maxGlobalCells": int(float(str(cm.get("maxGlobalCells", 0)) or 0))}
 

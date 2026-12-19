@@ -7,6 +7,8 @@ Study (folder next to the base case, see study.py):
   POST /api/study/entry                    {case, file, path} -> current value of a dictionary entry
   POST /api/study/preview                  {case, kind, params, mode, gci, …} -> planned variants (nothing written)
   POST /api/study/create                   same body -> new study folder + study.json
+  POST /api/study/geometry                 {study, gid, package} -> stores the CAD package of one geometry (kind 'cad')
+  GET  /api/study/cadmodel?dir=            -> {model}: the sent CAD model the study's geometries are generated from
   POST /api/study/run                      {dir, parallel?, only?: [ids], rerun?} -> runs variants as normal jobs
   POST /api/study/stop                     {dir, mode: write|kill}
   POST /api/study/collect                  {dir, points?, refs?} -> recompute results from the variant folders
@@ -22,6 +24,7 @@ Comparison (read-only, never writes into the compared cases):
 """
 from __future__ import annotations
 
+import json
 import os
 
 import study as SD
@@ -127,6 +130,38 @@ def register(A):
         except Exception:  # noqa
             out["application"] = None
         out["hasForcesDict"] = os.path.isfile(os.path.join(c, "system", "myFoamEng_forces"))
+        # CAD models with named parameters (kind 'cad'): the one sent last first. A sent model offers the parameters
+        # of the copy it was sent as (the study is built from that); 'changed': it was edited after the send.
+        cad = []
+        cdir = os.path.join(c, "cad")
+
+        def read(p):
+            try:
+                with open(p, encoding="utf-8") as f:
+                    m = json.load(f)
+                return m if isinstance(m, dict) else None
+            except (OSError, ValueError):
+                return None
+
+        def strip(m):
+            return {k: v for k, v in m.items() if k != "exported"}
+
+        for fn in sorted(os.listdir(cdir)) if os.path.isdir(cdir) else []:
+            if not fn.endswith(".json"):
+                continue
+            live = read(os.path.join(cdir, fn))
+            if live is None:
+                continue
+            sent = read(SD.sent_model_path(c, fn[:-5])) if SD.CAD_MODEL.fullmatch(fn[:-5]) else None
+            m = sent or live
+            pars = [{"name": q.get("name"), "expr": q.get("expr")} for q in (m.get("params") or []) if isinstance(q, dict) and q.get("name")]
+            ex = m.get("exported") if sent and isinstance(m.get("exported"), dict) else {}
+            if pars:
+                cad.append({"model": fn[:-5], "params": pars, "exported": ex.get("file"),
+                            "changed": bool(sent) and strip(live) != strip(sent),
+                            "mtime": os.path.getmtime(os.path.join(cdir, fn))})
+        cad.sort(key=lambda x: (not x["exported"], -x["mtime"]))
+        out["cad"] = cad
         return out
 
     @A.route("POST", "/api/study/entry")
@@ -151,7 +186,7 @@ def register(A):
         except SD.StudyError as e:
             raise err(e)
         return {"kind": st["kind"], "params": st.get("params"), "variants": st["variants"], "gci": st.get("gci"),
-                "baseCells": st.get("baseCells"), "n": len(st["variants"])}
+                "baseCells": st.get("baseCells"), "n": len(st["variants"]), "geometries": st.get("geometries")}
 
     @A.route("POST", "/api/study/create")
     def api_study_create(q, body):
@@ -161,6 +196,26 @@ def register(A):
         except SD.StudyError as e:
             raise err(e)
         return SD.live_view(st, hooks())
+
+    @A.route("GET", "/api/study/cadmodel")
+    def api_study_cadmodel(q, body):
+        """The CAD model the study's geometries are generated from (frozen at create)."""
+        d = need_study(q)
+        try:
+            return {"model": SD.cad_model(d)}
+        except SD.StudyError as e:
+            raise err(e)
+
+    @A.route("POST", "/api/study/geometry")
+    def api_study_geometry(q, body):
+        d = need_study({"dir": body.get("study") or body.get("dir")})
+        if SD.runner_for(d):
+            raise A.ApiError(409, "Çalışma çalışırken geometri yüklenemez")
+        try:
+            g = SD.put_geometry(d, str(body.get("gid") or ""), body.get("package"))
+        except SD.StudyError as e:
+            raise err(e)
+        return {"geometry": g, "missing": SD.missing_geometries(SD.load(d))}
 
     @A.route("POST", "/api/study/run")
     def api_study_run(q, body):

@@ -1,0 +1,207 @@
+[
+ {
+  "k": "Çizim",
+  "en": "Draw"
+ },
+ {
+  "k": "Seçili",
+  "en": "Selected"
+ },
+ {
+  "k": "Kısıt ekle:",
+  "en": "Add constraint:"
+ },
+ {
+  "k": "Sil (Delete)",
+  "en": "Delete (Delete)"
+ },
+ {
+  "k": "Seçili varlıkları ve onlara bağlı kısıtları siler",
+  "en": "Deletes the selected entities and the constraints attached to them"
+ },
+ {
+  "k": "Yardımcı yap / normal yap (X)",
+  "en": "Make construction / normal (X)"
+ },
+ {
+  "k": "Yardımcı varlıklar profile girmez; döndürme ekseni, süpürme yolu ya da kılavuz çizgi olarak kullanılır",
+  "en": "Construction entities are not part of the profile; they serve as a revolve axis, a sweep path or a guide line"
+ },
+ {
+  "k": "Akış alanı",
+  "en": "Flow domain"
+ },
+ {
+  "k": "Önce geometri",
+  "en": "Geometry first"
+ },
+ {
+  "k": "Gövde ekleyin ya da bir taslak çizip katıya çevirin",
+  "en": "Add a body, or draw a sketch and turn it into a solid"
+ },
+ {
+  "k": "Kapalı olmayan bölge var: Sonuç bölümüne bakın",
+  "en": "A region is not closed: see the Result section"
+ },
+ {
+  "k": "Akışkan hacmi modelde (inlet ve outlet yüzeyleri var)",
+  "en": "The fluid volume is in the model (it has inlet and outlet faces)"
+ },
+ {
+  "k": "İsteğe bağlı: gövdenin etrafındaki akış kutusunu mesh adımı kurar",
+  "en": "Optional: the mesh step builds the flow box around the body"
+ },
+ {
+  "k": "Bölge sorunları var: Sonuç bölümüne bakın",
+  "en": "Some regions have problems: see the Result section"
+ },
+ {
+  "k": "Henüz gönderilmedi",
+  "en": "Not sent yet"
+ },
+ {
+  "k": "Model gönderimden sonra değişti: yeniden gönderin",
+  "en": "The model changed after it was sent: send it again"
+ },
+ {
+  "k": "Adımlar: çizimden mesh'e",
+  "en": "Steps: from drawing to mesh"
+ },
+ {
+  "k": "Mesh'e gönder",
+  "en": "Send to mesh"
+ },
+ {
+  "k": "Yüzeyi constant/triSurface içine yazar (çok bölgeli modelde bölgeleri de vakaya kaydeder) ve snappyHexMesh adımını açar",
+  "en": "Writes the surface into constant/triSurface (for a multi-region model it also saves the regions to the case) and opens the snappyHexMesh step"
+ },
+ {
+  "k": "Yine de gönder",
+  "en": "Send anyway"
+ },
+ {
+  "k": "Sonuç henüz hesaplanmadı: hesaplama bitince yeniden deneyin.",
+  "en": "The result has not been computed yet: try again when the computation finishes."
+ },
+ {
+  "k": "Dışa aktarılacak gövde yok",
+  "en": "No bodies to export"
+ },
+ {
+  "k": "Gövde, taslak, taslaktan katı ya da içe aktarılmış yüzey ekle",
+  "en": "Add a body, a sketch, a solid from a sketch or an imported surface"
+ },
+ {
+  "k": "Bir gövde ya da taslak seçin: uygun işlemler burada görünür.",
+  "en": "Select a body or a sketch: the operations that fit it appear here."
+ },
+ {
+  "k": "Gövdeyi tünel / kanal kutusuyla çevreleyip çıkarır: kutunun boyutunu, zemin ve simetri düzlemini kendiniz seçersiniz (seçim yoksa bütün görünür gövdeler)",
+  "en": "Surrounds the body with a tunnel / channel box and subtracts it: you choose the box size, the ground and the symmetry plane (with no selection, all visible bodies)"
+ },
+ {
+  "k": "Temel şekil",
+  "en": "Basic shape"
+ },
+ {
+  "k": "Taslak (2B çizim)",
+  "en": "Sketch (2D drawing)"
+ },
+ {
+  "k": "Taslaktan katı",
+  "en": "Solid from sketch"
+ },
+ {
+  "k": "önce taslak",
+  "en": "sketch first"
+ },
+ {
+  "k": "Yüzey (STL / OBJ / VTK)…",
+  "en": "Surface (STL / OBJ / VTK)…"
+ },
+ {
+  "k": "Nokta listesinden profil çek",
+  "en": "Extrude a profile from a point list"
+ },
+ {
+  "k": "Nokta listesinden profil döndür",
+  "en": "Revolve a profile from a point list"
+ },
+ {
+  "k": "Model boş. \"Ekle\" ile bir gövde ya da taslak ekleyin.",
+  "en": "The model is empty. Add a body or a sketch with \"Add\"."
+ },
+ {
+  "k": "\"Ekle\" ile temel şekil, taslak (2B çizim), taslaktan katı ya da içe aktarılmış yüzey ekleyin; seçtiğiniz şeye uyan işlemler Ekle'nin yanında görünür.",
+  "en": "Use \"Add\" for a basic shape, a sketch (2D drawing), a solid from a sketch or an imported surface; the operations that fit your selection appear next to Add."
+ },
+ {
+  "k": "Adımlar bölümü sıradaki işi gösterir: geometri → (isteğe bağlı) akış alanı → yüzleri adlandır → Mesh'e gönder.",
+  "en": "The Steps section shows what to do next: geometry → (optional) flow domain → name the faces → Send to mesh."
+ },
+ {
+  "k": "Boolean için gövdeleri ağaçta ya da 3B görünümde Ctrl+tık ile seçin: Çıkar işleminde ilk seçilen hedef, diğerleri araçtır; işlenenler düğümün altında düzenlenebilir kalır.",
+  "en": "For a Boolean, select the bodies with Ctrl+click in the tree or the 3D view: in Subtract the first one selected is the target and the others are tools; the operands stay editable under the node."
+ },
+ {
+  "k": "Boyut / konum / dönüş Özellikler bölümünde girilir (↑↓ ile artırma, Shift ×10; \"0.5/2\", \"2*pi*0.1\" gibi ifadeler geçerli).",
+  "en": "Size / position / rotation are entered in the Properties section (↑↓ to step, Shift ×10; expressions such as \"0.5/2\" and \"2*pi*0.1\" work)."
+ },
+ {
+  "k": "Sınırlar: \"Yüz seçerek adlandır\" ile 3B görünümde yüzlere tıklayıp ad verin (inlet, outlet, walls…); aynı adı taşıyan yüzler tek yama olur.",
+  "en": "Boundaries: with \"Name by selecting faces\", click faces in the 3D view and name them (inlet, outlet, walls…); faces with the same name become one patch."
+ },
+ {
+  "k": "Çok bölgeli model (ör. boru cidarı + içindeki akışkan): gövdeleri seçip \"Bölgelere ayır…\"; her bölgenin türünü (akışkan / katı) seçin, sonra Mesh'e gönder.",
+  "en": "Multi-region model (e.g. a pipe wall + the fluid inside): select the bodies and use \"Split into regions…\"; choose each region's type (fluid / solid), then Send to mesh."
+ },
+ {
+  "k": "Yüzey tam kapalı değil ({0} açık, {1} manifold-dışı kenar): snappyHexMesh içi / dışı ayıramayabilir. Yine de gönderilsin mi?",
+  "en": "The surface is not fully closed ({0} open, {1} non-manifold edge(s)): snappyHexMesh may not tell inside from outside. Send it anyway?",
+  "pattern": true
+ },
+ {
+  "k": "constant/triSurface içindeki başka yüzeyler de mesh'e girer: {0}. Gerekmiyorsa Geometri panelinden silin.",
+  "en": "Other surfaces in constant/triSurface also go into the mesh: {0}. Delete them in the Geometry panel if they are not needed.",
+  "pattern": true
+ },
+ {
+  "k": "Yüzey kapalı değil: {0} açık, {1} manifold-dışı kenar",
+  "en": "Surface not closed: {0} open, {1} non-manifold edge(s)",
+  "pattern": true
+ },
+ {
+  "k": "{0} triSurface içinde yok: yeniden gönderin",
+  "en": "{0} is not in triSurface: send it again",
+  "pattern": true
+ },
+ {
+  "k": "Giriş / çıkışı adsız akışkan bölge: {0}",
+  "en": "Fluid region without a named inlet / outlet: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} — adsız yüzler duvar (wall) olur",
+  "en": "{0} — unnamed faces become a wall",
+  "pattern": true
+ },
+ {
+  "k": "Çok bölgeli model: {0} bölge",
+  "en": "Multi-region model: {0} region(s)",
+  "pattern": true
+ },
+ {
+  "k": "{0} gövde · kapalı",
+  "en": "{0} body(ies) · closed",
+  "pattern": true
+ },
+ {
+  "k": "{0} gönderildi",
+  "en": "{0} sent",
+  "pattern": true
+ },
+ {
+  "k": "eski yöntem",
+  "en": "legacy"
+ }
+]

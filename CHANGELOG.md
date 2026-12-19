@@ -2,6 +2,86 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
+## Unreleased
+
+- **Simpler CAD panel.** A single *Add* menu holds everything that creates something: basic shapes, a sketch on a
+  plane or a body face, a solid from a sketch (extrude, revolve, sweep, loft) and surface import. Next to it, only the
+  operations that fit the current selection are shown: a sketch offers extrude, revolve and edit; two sketches sweep
+  and loft; one body fillet, pattern, flow domain and duplicate; several bodies union, subtract, intersect and split
+  into regions. The old rows of buttons, most of them greyed out for the selection, are gone.
+- **Steps from drawing to mesh.** A *Steps* list at the top of the CAD panel shows where the model stands:
+  ① geometry (closed or not, with the open and non-manifold edge count), ② flow domain (optional: the mesh step can
+  build the box around the body), ③ face names (which patches exist, unnamed faces become a wall), ④ mesh. Each step
+  has the button that does it, and *Send to mesh* writes the surface to `constant/triSurface` (a multi-region model
+  with its regions) and opens the snappyHexMesh wizard in one click. The list remembers what was sent: after a change
+  it says the mesh is out of date, and undo brings it back to "sent". Other surfaces in `constant/triSurface`, which
+  the snappy wizard would also mesh, are named under the list.
+- **Sketch toolbar** in titled groups (Draw, Edit, Constraints, Selected); hovering a tool shows its name, shortcut
+  and how to use it. With entities selected, the side panel lists only the constraints that fit them (*Add
+  constraint: Horizontal, Parallel, Equal…*), one click each.
+- **Ready CFD shapes** in *Add → CFD shapes*, with their faces already named: a NACA 4-digit airfoil (code, chord,
+  span, angle of attack; face `airfoil`), a straight pipe, a T-junction and a venturi / nozzle as flow volumes
+  (`inlet`, `outlet`, `wall`; the T-junction's branch is `inlet2` or `outlet2`, mixing or splitting), and a finned
+  heat sink (`base`, `heatsink`). The *Bend* got straight runs before and after the elbow.
+- **2D cases from the CAD panel.** *Flow domain…* has a *2D* option: a slice of the given thickness around the
+  body's mid-plane in z, with `back` / `front` faces. A sketch on the XY plane can also be extruded as a *2D flow
+  domain* (subtract an obstacle from it as usual). The Steps list says "2D", and *Send to mesh* records the slice.
+  The snappyHexMesh wizard then offers *2D (XY, one cell thick)*: it meshes the slice, `extrudeMesh` rebuilds the mesh
+  one cell thick exactly in the slice, and `front` / `back` become `empty` in the mesh and in every field. Boundary
+  layers work in 2D, parallel meshing works too, and the cell estimate gives the 2D count and the size of snappy's
+  intermediate mesh. The Run panel adds the same steps (and leaves them out when continuing from the latest time).
+  Sending the same model again with the same slice and size keeps the set-up and your snappyHexMesh settings, as in
+  3D. A 3D export (including *Write bodies separately*) ends the 2D set-up, and a leftover 2D box is never meshed as
+  3D by mistake. In 2D, *Ground* has a *Ground clearance*: a body whose underside is not flat (an airfoil, a
+  cylinder) cannot sit on the ground, because it would touch it only along a line and the surface would not close.
+- **Measure tool** in the CAD panel (*Measure* on the toolbar, or M): the distance between two points (a point near a
+  corner snaps to it), an edge's length, a face's area and normal, the angle between two flat faces, a body's size,
+  bounding box, volume and area, and the clearance between two bodies (shortest distance, or "touching" /
+  "intersecting"). Results are listed and drawn in the scene, in the model's unit, until you clear them or close the
+  tool (Esc).
+- **Zone bodies: refinement, MRF and porous zones drawn in the CAD panel.** A top-level body can get a *Zone role*: a
+  *refinement zone* (cells inside are refined to the given level), a *rotating zone (MRF)* (rpm, axis and centre —
+  taken from a cylinder's or a revolve's own axis unless you enter them — plus an optional refinement level) or a
+  *porous zone* (flow direction, a measured or required pressure drop Δp at a velocity U over a thickness L, inertial
+  or viscous model, resistance factor across the flow, density). A zone body is drawn translucent in its colour, is
+  never subtracted from the flow domain and is not part of the main surface: *Send to mesh* writes it as its own STL
+  next to the main one and sets the case up — `refinementRegions` in snappyHexMeshDict, a cellZone made with `topoSet`
+  after meshing (`system/topoSetDict.cadZones`), `MRF_<name>` in MRFProperties (faces entirely inside the zone rotate,
+  the others are listed as `nonRotatingPatches`) and `porosity_<name>` in fvOptions with d / f computed from Δp and
+  the case's ν. The *Mesh* and *Run* steps add `topoSet (CAD zones)` and a check that every cellZone got cells; a zone
+  that got none is named in a warning as soon as the check ends, before the solver runs. The Zones panel marks these
+  entries "from CAD", and removing the role (or the body) and sending again removes them; sending while a zone body
+  is hidden asks first, naming the hidden zones. A warning appears when the selected solver does not read
+  MRFProperties or fvOptions. Works in 2D too (the zone body must cut through the slice; an MRF axis must then be z).
+- **Named model parameters.** The CAD panel's *Parameters* section holds named values (`D = 0.1`, `L = 10*D`); every
+  dimension box of a body and every sketch dimension accepts an expression (`D/2`, `2*pi*0.1`, `sqrt(A)`) and stays
+  linked to it. Changing a parameter updates every linked dimension in one undoable step; renaming one updates the
+  expressions that use it, deleting one asks first and freezes the linked fields at their current values. Errors
+  (unknown names, circular definitions) are shown on the parameter and the field.
+- **A flow domain that follows the body.** A new *Flow domain…* box remembers its margins (*Follow the body* is on by
+  default): when the body grows or shrinks — by hand or through a parameter — the box is rebuilt around it. Turning it
+  off fixes the box at its current size.
+- **CAD parameters in Parametric Study.** *CAD parameter (geometry)* varies a named parameter of a CAD model that has
+  been sent to the case: for every combination of values the browser rebuilds the model and uploads it as the
+  variant's geometry (zone bodies and the 2D slice included). Each variant is meshed again — the background box
+  follows the new surface with the same cell size, box refinement regions move with it and `locationInMesh` is found
+  again — then solved as usual; variants with only a boundary-condition change keep the base mesh. The study shows
+  "waiting for geometry" with a progress bar while the geometries are generated (*Regenerate geometry* produces only
+  the missing ones, e.g. after a page reload), and a combination whose model fails or whose face names differ from
+  the base case stops the generation with the value named. Mixed studies (a CAD parameter × an inlet velocity) share
+  one geometry per CAD value. Geometries are built from the model as it was last sent to the base case (*Send to
+  mesh* keeps that copy), frozen into the study when it is created; if the model was edited since, the study editor
+  says so. Limits: at most 50 geometries, one CAD model per study, snappyHexMesh cases with a single-block
+  background box, not in multi-region (CHT) cases.
+- Re-meshed study variants no longer report "binary field could not be fixed" for snappyHexMesh's `0/cellLevel` and
+  `0/pointLevel`: the old mesh's level fields are removed with the old mesh.
+- Menus (the *Add* menu, the model tree's row menus and the others) now close with Esc.
+- Fixed: re-meshing after a snappyHexMesh run with boundary layers could read the old run's points
+  (`0/polyMesh/points`, which snappyHexMesh writes even with `-overwrite`) and fail with "point is not inside the
+  mesh"; every mesh job now removes them first.
+- Fixed: in a light model with a hidden body or an unused sketch, *Save to triSurface* and the multi-region export
+  could refuse forever with "the result has not been updated yet".
+
 ## 1.11.0 — 2026-12-14
 
 - **Sketch dimensions and constraints**: the sketch editor has a *Dimension* tool and geometric constraints —

@@ -1,0 +1,7 @@
+{
+ "Gövdenin alt yüzü düz değil: zemine yalnız bir çizgide değer ve yüzey kapanmaz. \"Zemin aralığı\"nı sıfırdan büyük yapın (ör. 0,1: gövde boyunun %10'u kadar boşluk).": "物体底面不是平面：它只沿一条线接触地面，表面无法闭合。请将“离地间隙”设为大于零（例如 0.1：间隙为物体长度的 10%）。",
+ "Zemin aralığı negatif olamaz": "离地间隙不能为负",
+ "Açıkken alanın alt kenarı (y min) \"ground\" yamasıdır: gövdenin en altında ya da zemin aralığı kadar aşağıda": "开启时，计算域下边界（y 最小）为 “ground” 面片：位于物体底部，或在其下方离地间隙处",
+ "Zemin aralığı": "离地间隙",
+ "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (zemin etkisindeki kanat: ör. 0,1). Alt yüzü düz olmayan gövde (kanat, silindir) zemine değemez: aralık gerekir.": "开启地面时，物体底面与地面之间的间隙，以物体长度（x）的倍数表示（地面效应中的机翼：例如 0.1）。底面不是平面的物体（翼型、圆柱）不能接触地面：需要留出间隙。"
+}

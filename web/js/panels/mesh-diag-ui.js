@@ -21,15 +21,18 @@ export function estimateBox() {
     if (my !== seq) return;
     clear(box);
     const mg = maxGlobal || (r.settings && r.settings.maxGlobalCells) || 2000000;
-    const cls = r.cells > mg ? 'error-box' : r.cells > 2e6 ? 'error-box' : r.cells > 5e5 ? 'warn-box' : 'ok-box';
+    // 2B: snappy'nin süresini ve maxGlobalCells sınırını belirleyen ara (3B) mesh'tir
+    const big = r.twoD ? r.twoD.cells3d : r.cells;
+    const cls = big > mg ? 'error-box' : big > 2e6 ? 'error-box' : big > 5e5 ? 'warn-box' : 'ok-box';
     const p = r.parts || {};
     const lv = params.level || (r.settings ? [r.settings.levelMin, r.settings.levelMax] : null);
     const sizes = lv ? `Arka plan hücresi ${fmt(r.h0, 3)} m → seviye ${lv[0]}: ${fmt(r.h0 / 2 ** lv[0], 3)} m, seviye ${lv[1]}: ${fmt(r.h0 / 2 ** lv[1], 3)} m. ` : '';
     box.append(h(`div.${cls}`,
-      h('b', `Tahmini hücre sayısı: ~${kfmt(r.cells)}`), ` (aralık ${kfmt(r.low)} – ${kfmt(r.high)}). `,
+      h('b', r.twoD ? `Tahmini 2B hücre sayısı: ~${kfmt(r.cells)}` : `Tahmini hücre sayısı: ~${kfmt(r.cells)}`), ` (aralık ${kfmt(r.low)} – ${kfmt(r.high)}). `,
       h('div.faint', `${sizes}Dağılım: arka plan ~${kfmt(p.background || 0)}, yüzey/kenar ~${kfmt(p.surface || 0)}, bölgesel inceltme ~${kfmt(p.regions || 0)}, katmanlar ~${kfmt(p.layers || 0)}.`),
-      r.cells > mg ? h('div', `Tahmin maxGlobalCells (${kfmt(mg)}) değerini aşıyor: inceltme yarıda kesilir. Seviyeyi düşürün ya da sınırı yükseltin.`) : null,
-      r.cells > 5e5 && r.cells <= mg ? h('div', 'Bu boyutta mesh uzun sürer ve bol RAM ister; seviyeyi bir azaltmak hücre sayısını ~4-8 kat düşürür.') : null));
+      r.twoD ? h('div.faint', `snappyHexMesh'in ara (3B) mesh'i ~${kfmt(r.twoD.cells3d)} hücre: dilim z'de ${r.twoD.nz} hücre, inceltme z'yi de böler. extrudeMesh bunu tek hücre kalınlığa indirir.`) : null,
+      big > mg ? h('div', `Tahmin maxGlobalCells (${kfmt(mg)}) değerini aşıyor: inceltme yarıda kesilir. Seviyeyi düşürün ya da sınırı yükseltin.`) : null,
+      big > 5e5 && big <= mg ? h('div', 'Bu boyutta mesh uzun sürer ve bol RAM ister; seviyeyi bir azaltmak hücre sayısını ~4-8 kat düşürür.') : null));
   };
   return box;
 }

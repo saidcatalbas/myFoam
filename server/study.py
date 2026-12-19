@@ -30,14 +30,22 @@ import time
 
 import numpy as np
 
+import cadzones as CZ
 import cases as CS
 import cht as CH
 import foamdict as fd
+import geomvariant as GV
+import mesh2d as M2
 import polymesh as pm
 
 STUDY_FILE = "study.json"
 VARIANT_META = ".myfoam/study_variant.json"
 MAX_VARIANTS = 200
+MAX_GEOMETRIES = 50              # CAD parameter value combinations (each one is evaluated and uploaded by the browser)
+GEOM_ID = re.compile(r"g\d{2,3}")          # geometry ids are path components (<study>/geom/<id>): nothing else
+CAD_MODEL = re.compile(r"[\w.\-]{1,64}")    # CAD model names (cad/<name>.json)
+SENT_DIR = ("cad", ".exported")           # POST /api/cad/export keeps here the model it sent (the base geometry)
+STUDY_MODEL = "model.json"                # <study>/geom/model.json: that copy, frozen when the study is created
 FS = 1.25                       # safety factor of the GCI for three-grid studies (Celik et al. 2008)
 NUM = r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?"
 NUM_RE = re.compile(NUM)
@@ -406,7 +414,7 @@ def mesh_size(mesh):
 # parameters
 # =====================================================================================================================
 
-KINDS = ("bc", "nu", "chtPower", "mesh", "dict")
+KINDS = ("bc", "nu", "chtPower", "mesh", "dict", "cad")
 
 
 def _zero_dirs(case):
@@ -561,7 +569,7 @@ def numeric_of(text, mode="number"):
 def apply_param(case, p, value):
     """Apply one parameter value to a (variant) case. Mesh parameters are applied by make_variant."""
     k = p["kind"]
-    if k == "mesh":
+    if k in ("mesh", "cad"):        # the geometry of a CAD parameter is put in by make_variant (geomvariant)
         return
     if k == "chtPower":
         x = _num_value(value)
@@ -591,6 +599,8 @@ def _short(p):
         s = "Q" + p["region"]
     elif k == "mesh":
         s = "mesh"
+    elif k == "cad":
+        s = p["name"]
     else:
         s = split_keypath(p["path"])[-1]
     return re.sub(r"[^A-Za-z0-9]+", "", s)[:12] or "p"
@@ -660,6 +670,9 @@ def normalise_param(case, p, idx):
         if CH.kind_of(case, region) != "solid":
             raise StudyError(f"{region} katı bir bölge değil")
         out["label"] = p.get("label") or f"Isı kaynağı {region} [W]"
+    elif k == "cad":
+        out.update(_cad_target(case, p, out["values"]))
+        out["label"] = p.get("label") or f"CAD {out['model']}: {out['name']}"
     elif k == "mesh":
         info = blockmesh_info(case)
         bad = [v for v in out["values"] if not isinstance(v, float) or v <= 0]
@@ -689,6 +702,144 @@ def normalise_param(case, p, idx):
         out["baseValue"] = 1.0
     out["short"] = _short(out)
     return out
+
+
+def _cad_target(case, p, values):
+    """Model, parameter name, sent surface and base value of a CAD parameter (validated against the case)."""
+    if CH.is_multi_region(case):
+        raise StudyError("Çok bölgeli (CHT) vakada CAD parametresi henüz desteklenmiyor")
+    model, name = str(p.get("model") or ""), str(p.get("name") or "")
+    if not CAD_MODEL.fullmatch(model):
+        raise StudyError("CAD parametresi için bir CAD modeli seçin")
+    # the model as it was sent: the base case's surface was built from it (later edits do not count until sent)
+    sp = sent_model_path(case, model)
+    if not os.path.isfile(sp):
+        if not os.path.isfile(os.path.join(case, "cad", model + ".json")):
+            raise StudyError(f"CAD modeli bulunamadı: cad/{model}.json")
+        raise StudyError(f"{model} modeli bu vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın")
+    m = _read_model(sp, model)
+    pars = {q.get("name"): q for q in (m.get("params") or []) if isinstance(q, dict)}
+    if name not in pars:
+        raise StudyError(f"{model} modelinde '{name}' adlı parametre yok")
+    ex = (m.get("exported") or {}).get("file") if isinstance(m.get("exported"), dict) else None
+    if not ex:
+        raise StudyError(f"{model} modeli bu vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın")
+    file = ex if str(ex).lower().endswith(".stl") else f"{ex}.stl"
+    if not M2.NAME.fullmatch(file) or not os.path.isfile(os.path.join(case, "constant", "triSurface", file)):
+        raise StudyError(f"Gönderilen yüzey yok: constant/triSurface/{file} (modeli CAD panelinden yeniden gönderin)")
+    if mesh_kind(case) != "snappy":
+        raise StudyError("CAD parametresi snappyHexMesh ile meshlenen vakada kullanılabilir (blockMeshDict + snappyHexMeshDict)")
+    if not M2.get_record(case) and len(blockmesh_info(case)["blocks"]) != 1:
+        raise StudyError("CAD parametresi için arka plan blockMeshDict'i tek hex blok kutu olmalı (her varyantta yeni "
+                         "geometriye uydurulur)")
+    bad = [v for v in values if not isinstance(v, float)]
+    if bad:
+        raise StudyError(f"CAD parametresi değerleri sayı olmalı: {bad}")
+    return {"model": model, "name": name, "file": file, "baseValue": _num_value(pars[name].get("expr"))}
+
+
+def sent_model_path(case, model):
+    """cad/.exported/<model>.json: the copy of the model POST /api/cad/export sent (written by app.py)."""
+    return os.path.join(case, *SENT_DIR, model + ".json")
+
+
+def _read_model(p, model):
+    try:
+        with open(p, encoding="utf-8") as f:
+            m = json.load(f)
+    except (OSError, ValueError) as e:
+        raise StudyError(f"CAD modeli okunamadı ({model}): {e}")
+    if not isinstance(m, dict):
+        raise StudyError(f"CAD modeli okunamadı ({model}): sözlük değil")
+    return m
+
+
+def cad_model(sdir):
+    """The CAD model a study's geometries are generated from: the sent copy frozen into the study at create (or the
+    case's sent copy for a study made without one)."""
+    st = load(sdir)
+    cad = next((p for p in st.get("params") or [] if p.get("kind") == "cad"), None)
+    if not cad:
+        raise StudyError("Bu çalışmada CAD parametresi yok")
+    model = str(cad.get("model") or "")
+    if not CAD_MODEL.fullmatch(model):
+        raise StudyError(f"Geçersiz CAD modeli adı: {model!r}")
+    p = os.path.join(sdir, "geom", STUDY_MODEL)
+    if not os.path.isfile(p):
+        p = sent_model_path(st["base"], model)
+    if not os.path.isfile(p):
+        raise StudyError(f"{model} modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin")
+    return _read_model(p, model)
+
+
+def _cad_geometries(params, variants):
+    """One geometry per distinct combination of CAD parameter values (first-seen order); each variant gets its id.
+    A variant that leaves every CAD parameter at its base value keeps the base case's geometry."""
+    cad = [p for p in params if p["kind"] == "cad"]
+    if not cad:
+        return None
+    if len({p["model"] for p in cad}) > 1:
+        raise StudyError("CAD parametreleri aynı modelden olmalı")
+    geoms, ids = [], {}
+    for v in variants:
+        vals = {p["id"]: v["values"][p["id"]] for p in cad if p["id"] in v["values"]}
+        if not vals:
+            continue
+        key = json.dumps(sorted(vals.items()))
+        if key not in ids:
+            ids[key] = f"g{len(geoms) + 1:02d}"
+            geoms.append({"id": ids[key], "values": vals, "ready": False})
+        v["geom"] = ids[key]
+    if len(geoms) > MAX_GEOMETRIES:
+        raise StudyError(f"{len(geoms)} farklı geometri çok fazla (CAD parametrelerinin değer birleşimleri en çok {MAX_GEOMETRIES})")
+    return geoms
+
+
+def missing_geometries(st, only=None):
+    """Geometries the (selected) variants still wait for: not uploaded yet."""
+    need = {v.get("geom") for v in st.get("variants") or [] if v.get("geom") and (not only or v["id"] in only)}
+    return [g["id"] for g in st.get("geometries") or [] if g["id"] in need and not g.get("ready")]
+
+
+def put_geometry(sdir, gid, pkg):
+    """Store the CAD package of geometry gid (built in the browser like a CAD panel export) under
+    <study>/geom/<gid>/. The main file must be the base case's sent surface and give the same face (patch) names."""
+    if not isinstance(gid, str) or not GEOM_ID.fullmatch(gid):
+        raise StudyError(f"Geçersiz geometri kimliği: {gid!r}")
+    st = load(sdir)
+    g = next((x for x in st.get("geometries") or [] if x["id"] == gid), None)
+    if g is None:
+        raise StudyError(f"Bu çalışmada {gid} geometrisi yok")
+    cadp = next(p for p in st["params"] if p["kind"] == "cad")
+    if not isinstance(pkg, dict):
+        raise StudyError("Geometri paketi bir sözlük olmalı")
+    pkg = dict(pkg)
+    f = str(pkg.get("file") or "")
+    pkg["file"] = f if f.lower().endswith(".stl") else f + ".stl"
+    try:
+        pkg = CZ.check_package(pkg)
+    except ValueError as e:
+        raise StudyError(str(e))
+    if pkg["file"] != cadp["file"]:
+        raise StudyError(f"Geometri dosyası {pkg['file']}: taban vakanın gönderilen yüzeyi {cadp['file']} olmalı")
+    gdir = os.path.join(sdir, "geom", gid)
+    GV.store(gdir, pkg)
+    try:
+        new = GV.region_names(os.path.join(gdir, pkg["file"]))
+        old = GV.region_names(os.path.join(st["base"], "constant", "triSurface", cadp["file"]))
+    except Exception as e:  # noqa: BLE001
+        shutil.rmtree(gdir, ignore_errors=True)
+        raise StudyError(f"Geometri okunamadı: {e}")
+    if new != old:
+        shutil.rmtree(gdir, ignore_errors=True)
+        raise StudyError(f"Geometri yüz adları taban vakadan farklı: {', '.join(new)} (taban: {', '.join(old)})")
+
+    def upd(s):
+        for x in s.get("geometries") or []:
+            if x["id"] == gid:
+                x.update(ready=True, uploaded=time.time())
+    update(sdir, upd)
+    return next(x for x in load(sdir)["geometries"] if x["id"] == gid)
 
 
 def _uniq_shorts(params):
@@ -785,6 +936,9 @@ def plan(case, defn):
                 v["factor"] = float(c[mp["id"]])
                 v["cellsEstimate"] = mp["cells"].get(fmtnum(c[mp["id"]]))
             variants.append(v)
+        geoms = _cad_geometries(params, variants)
+        if geoms is not None:
+            out["geometries"] = geoms
     for v in variants:
         v.update(status="pending", job=None, started=None, ended=None, error=None, results=None, notes=[])
     out["variants"] = variants
@@ -936,6 +1090,14 @@ def create(case, defn):
     st.update(version=1, base=case, baseName=os.path.basename(case), created=time.time(), status="idle",
               name=st["name"] or os.path.basename(sdir))
     st["dir"] = sdir
+    cad = next((p for p in st["params"] if p["kind"] == "cad"), None)
+    if cad:     # freeze the sent model: a later edit or send of it does not reach this study's geometries
+        try:
+            os.makedirs(os.path.join(sdir, "geom"), exist_ok=True)
+            shutil.copyfile(sent_model_path(case, cad["model"]), os.path.join(sdir, "geom", STUDY_MODEL))
+        except OSError as e:
+            shutil.rmtree(sdir, ignore_errors=True)
+            raise StudyError(f"CAD modeli kopyalanamadı: {e}")
     save(sdir, _clean_nan(st))
     return load(sdir)
 
@@ -980,8 +1142,19 @@ def has_results(case):
         return False
 
 
+MESH_LEVEL_FIELDS = ("cellLevel", "pointLevel")     # snappyHexMesh's refinement levels: data of the old mesh
+
+
 def remove_mesh(case):
-    """Drop the copied mesh of a variant that is re-meshed (keeps a blockMeshDict stored in constant/polyMesh)."""
+    """Drop the copied mesh of a variant that is re-meshed (keeps a blockMeshDict stored in constant/polyMesh), with
+    snappy's refinement level fields in 0/ (binary lists of the old mesh; snappy writes them again)."""
+    for z in _zero_dirs(case):
+        for fn in os.listdir(os.path.join(case, z)):
+            if fn.split(".gz")[0] in MESH_LEVEL_FIELDS:
+                try:
+                    os.remove(os.path.join(case, z, fn))
+                except OSError:
+                    pass
     dirs = [os.path.join(case, "constant", "polyMesh")]
     dirs += [os.path.join(case, "constant", r, "polyMesh") for r in CH.region_names(case)]
     for d in dirs:
@@ -1100,7 +1273,7 @@ MESH_DICTS = ("system/blockMeshDict", "constant/polyMesh/blockMeshDict", "system
 
 
 def changes_mesh(p):
-    return p.get("kind") == "mesh" or (p.get("kind") == "dict" and str(p.get("file") or "").replace("\\", "/").strip("/") in MESH_DICTS)
+    return p.get("kind") in ("mesh", "cad") or (p.get("kind") == "dict" and str(p.get("file") or "").replace("\\", "/").strip("/") in MESH_DICTS)
 
 
 def make_variant(st, v):
@@ -1120,6 +1293,13 @@ def make_variant(st, v):
         for pid, val in (v.get("values") or {}).items():
             if pid in params:
                 apply_param(dst, params[pid], val)
+        if v.get("geom"):       # CAD parameters: the variant's own geometry (surfaces, zones, background box, location)
+            if not isinstance(v["geom"], str) or not GEOM_ID.fullmatch(v["geom"]):
+                raise StudyError(f"Geçersiz geometri kimliği: {v['geom']!r}")
+            try:
+                notes += GV.apply(dst, base, os.path.join(st["dir"], "geom", v["geom"]))
+            except GV.GeomError as e:
+                raise StudyError(str(e))
         factor = v.get("factor")
         remesh = not _has_mesh(dst) or any(changes_mesh(params[pid]) for pid in (v.get("values") or {}) if pid in params)
         if factor is not None and abs(float(factor) - 1.0) > 1e-12:
@@ -1183,12 +1363,21 @@ def pipeline(case, remesh, np_=1, forces=True, has_apps=None):
         if scripts and not has("system/blockMeshDict"):
             steps.append({"script": "Allrun.pre"})
         else:
-            if has("system/snappyHexMeshDict") and has("system/surfaceFeatureExtractDict") and ok("surfaceFeatureExtract"):
+            m2 = M2.status(case) if not cht else None
+            two = bool(m2 and m2["record"] and m2["dicts"])        # 2D slice from CAD: features are not used
+            if has("system/snappyHexMeshDict") and has("system/surfaceFeatureExtractDict") and ok("surfaceFeatureExtract") and not two:
                 steps.append({"app": "surfaceFeatureExtract"})
             if blockmesh_rel(case):
                 steps.append({"app": "blockMesh"})
             if has("system/snappyHexMeshDict"):
                 steps.append({"app": "snappyHexMesh", "args": ["-overwrite"]})
+                if two:     # one cell thick from the back patch, front / back → empty (as the Mesh panel does)
+                    steps.append({"app": "extrudeMesh", "name": "extrudeMesh (2B: tek hücre kalınlık)"})
+                    steps.append({"fn": "mesh2DEmpty", "name": "2B: front / back → empty"})
+            rec = CZ.load(case) if not cht else None
+            if rec and any(z.get("kind") in ("mrf", "porous") for z in rec.get("zones") or []) and has("system/topoSetDict.cadZones"):
+                steps.append({"app": "topoSet", "args": ["-dict", "system/topoSetDict.cadZones"], "name": "topoSet (CAD bölgeleri)"})
+                steps.append({"fn": "cadZonesCheck", "name": "CAD bölgeleri denetimi"})
             if cht:
                 if has("system/topoSetDict"):
                     steps.append({"app": "topoSet"})
@@ -1515,6 +1704,9 @@ class Runner(threading.Thread):
             r = RUNNERS.get(key)
             if r and r.is_alive():
                 raise StudyError("Bu çalışma zaten çalışıyor")
+            miss = missing_geometries(load(sdir), kw.get("only"))
+            if miss:
+                raise StudyError("Geometri bekleniyor: " + ", ".join(miss) + " (Parametrik Çalışma panelinde Geometriyi yeniden üret)")
             r = cls(sdir, hooks, **kw)
             RUNNERS[key] = r
         r.start()

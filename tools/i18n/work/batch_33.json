@@ -1,0 +1,62 @@
+[
+{
+"src": "Adsız yüzler duvar (wall) olur",
+"kind": "exact",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Bütün gövdeler gizli: birini görünür yapın",
+"kind": "exact",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Sonuç boş: Sonuç bölümüne bakın",
+"kind": "exact",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "{0} bölge · kapalı",
+"kind": "pattern",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "{0} var, güncelliği bilinmiyor: yeniden gönderin",
+"kind": "pattern",
+"file": "web/js/cad/workflow.js"
+},
+{
+"src": "Önce bir taslak oluşturun (Ekle → Taslak), sonra taslağı seçip bu işlemi uygulayın.",
+"kind": "exact",
+"file": "web/js/panels/cad.js"
+},
+{
+"src": "Adımlar: çizimden mesh",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "\"Ekle\" menüsünde kutu, silindir, küre, koni, boru, dirsek, taslak ve taslaktan katı (çek, döndür, süpür, loft) vardır. Gövdeleri Ctrl+tık ile seçince yanında yalnız uygun işlemler çıkar: ∪ birleştir, − çıkar, ∩ kesiştir, radyus, dizi… Sayı kutuları 0.5/2 gibi ifadeleri kabul eder.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Görünür gövdeler kapalı, çok yamalı (her yama adı ayrı solid) bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve yamaları gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin. Model bölgelere ayrılmışsa düğmenin adı \"Çok bölgeli olarak dışa aktar\" olur. Adımlar bölümündeki \"Mesh'e gönder\" ikisini tek tıkta yapar.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) iki gövdeyi seçip \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Panelin başındaki dört adım sıradaki işi gösterir: geometri → (isteğe bağlı) akış alanı → yüz adları → Mesh'e gönder. Her satırın düğmesi o işi yapar; mesh adımı model gönderildikten sonra değişirse bunu söyler.",
+"kind": "exact",
+"file": "web/js/tours.js"
+},
+{
+"src": "Seçili gövdeyi (seçim yoksa bütün görünür gövdeleri) bir rüzgar tüneli ya da kanal kutusuyla çevreleyip çıkarır. Yamalar hazırdır: x min = inlet, x maks = outlet, diğer yüzler sides; gövde yüzeyleri kendi adlarıyla.",
+"kind": "exact",
+"file": "web/js/tours.js"
+}
+]

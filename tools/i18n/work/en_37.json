@@ -1,0 +1,18 @@
+{
+"): sözlük değil": "): not a dictionary",
+"Bu çalışmada CAD parametresi yok": "This study has no CAD parameter",
+"CAD modeli kopyalanamadı:": "Could not copy the CAD model:",
+"CAD modeli kopyalanamadı: {0}": "Could not copy the CAD model: {0}",
+"CAD modeli okunamadı ({0}): sözlük değil": "Could not read the CAD model ({0}): not a dictionary",
+"Geçersiz CAD modeli adı:": "Invalid CAD model name:",
+"Geçersiz CAD modeli adı: {0}": "Invalid CAD model name: {0}",
+"Geçersiz geometri kimliği:": "Invalid geometry id:",
+"Geçersiz geometri kimliği: {0}": "Invalid geometry id: {0}",
+"modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin": "has no sent copy: send the model again from the CAD panel",
+"{0} modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin": "The model {0} has no sent copy: send the model again from the CAD panel",
+"CAD bölge gövdesinde hücre yok: {0}. Bu bölge çözümde etkisiz kalır: gövde mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)": "No cells in the CAD zone body: {0}. This zone has no effect on the solution: is the body inside the fluid part of the mesh? (see the topoSet log)",
+"Gizli bölge gövdeleri gönderilmeyecek: {0}. Vakadaki girdileri bu gönderimle kaldırılır ve çözümde etkileri olmaz. Korumak için gövdeleri görünür yapın.": "Hidden zone bodies will not be sent: {0}. Their entries in the case are removed by this send and they have no effect on the solution. To keep them, make the bodies visible.",
+"Gizli bölge gövdesi": "Hidden zone body",
+"Model değişti: yeniden gönderin.": "The model changed: send it again.",
+"Model gönderildikten sonra değişti: geometriler temel vakaya gönderilen sürümden üretilir. Değişikliklerin girmesi için modeli yeniden gönderin ve temel vakayı yeniden meshleyin.": "The model changed after it was sent: geometries are generated from the version sent to the base case. To include the changes, send the model again and re-mesh the base case."
+}

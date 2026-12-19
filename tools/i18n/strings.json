@@ -224,13 +224,6 @@
 ]
 },
 {
-"src": "Arka plan mesh'i veya geometri yok",
-"kind": "exact",
-"files": [
-"server/app.py"
-]
-},
-{
 "src": "Betik bulunamadı:",
 "kind": "exact",
 "files": [
@@ -577,7 +570,8 @@
 "src": "STL verisi yok",
 "kind": "exact",
 "files": [
-"server/app.py"
+"server/app.py",
+"server/cadzones.py"
 ]
 },
 {
@@ -672,13 +666,6 @@
 ]
 },
 {
-"src": "Tıklanan yüzeyin",
-"kind": "exact",
-"files": [
-"server/app.py"
-]
-},
-{
 "src": "U sayı olmalı",
 "kind": "exact",
 "files": [
@@ -695,13 +682,6 @@
 {
 "src": "Uygulama bulunamadı: {0}",
 "kind": "pattern",
-"files": [
-"server/app.py"
-]
-},
-{
-"src": "Uygun nokta bulunamadı",
-"kind": "exact",
 "files": [
 "server/app.py"
 ]
@@ -745,7 +725,9 @@
 "src": "Vakada çalışan bir iş var: bitmesini bekleyin ya da durdurun",
 "kind": "exact",
 "files": [
-"server/app.py"
+"server/app.py",
+"server/ext_cadzones.py",
+"server/ext_mesh2d.py"
 ]
 },
 {
@@ -1016,13 +998,6 @@
 ]
 },
 {
-"src": "dışında",
-"kind": "exact",
-"files": [
-"server/app.py"
-]
-},
-{
 "src": "eksik alan yok",
 "kind": "exact",
 "files": [
@@ -1055,15 +1030,6 @@
 "kind": "exact",
 "files": [
 "server/app.py"
-]
-},
-{
-"src": "içinde",
-"kind": "exact",
-"files": [
-"server/app.py",
-"server/cht.py",
-"server/study.py"
 ]
 },
 {
@@ -1180,13 +1146,6 @@
 },
 {
 "src": "tip keşfi / kayıt",
-"kind": "exact",
-"files": [
-"server/app.py"
-]
-},
-{
-"src": "uygun nokta bulunamadı (yüzey kapalı mı? arka plan kutusu geometriyi içeriyor mu?)",
 "kind": "exact",
 "files": [
 "server/app.py"
@@ -2380,6 +2339,462 @@
 ]
 },
 {
+"src": "(harfle başlayan harf / rakam / _)",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": MRF verisi yok",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": STL verisi yok",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": bilinmeyen bölge türü",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": dik yön katı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": duran yamalar",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": dönen yamalar",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": eksen",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": geçersiz dosya adı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": geçersiz yama adı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": gözenekli bölge verisi yok",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": merkez",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": model inertial ya da viscous olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": seviye",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": ": seviye tam sayı olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "Bölge dosya adı çakışıyor:",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "Bölge dosya adı çakışıyor: {0}",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "Bölge listesi en fazla",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "Bölge listesi en fazla {0} öğe olmalı",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "Bölge {ad, tür, …} olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "Geçersiz bölge adı:",
+"kind": "exact",
+"files": [
+"server/cadzones.py",
+"server/cht.py",
+"server/motionsetup.py"
+]
+},
+{
+"src": "Geçersiz bölge adı: {0} (harfle başlayan harf / rakam / _)",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "Geçersiz yüzey dosyası adı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "Paket bir sözlük olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "Vakada ν bulunamadı: gözenekli bölgelerin viskoz katsayısı ν =",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "Vakada ν bulunamadı: gözenekli bölgelerin viskoz katsayısı ν = {0} m²/s ile hesaplandı",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "[myFoam] Bölge kaydında cellZone yok",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "[myFoam] UYARI: cellZone",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "[myFoam] UYARI: cellZone {0} boş ya da yok: bölge gövdesi mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "[myFoam] cellZone {0}: {1} hücre",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "ad listesi olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "aralığında olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "boş ya da yok: bölge gövdesi mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "m²/s ile hesaplandı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "pozitif olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "sayı olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py",
+"server/ext_cht.py",
+"server/ext_report.py"
+]
+},
+{
+"src": "snappyHexMeshDict yok: bölge STL'leri sihirbaz sözlüğü yazınca geometriye eklenir",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "sonlu bir sayı olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "sıfır olamaz",
+"kind": "exact",
+"files": [
+"server/cadzones.py",
+"server/motionsetup.py"
+]
+},
+{
+"src": "twoD {z0, z1} olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "twoD: z0 / z1 sayı olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "twoD: z0 < z1 olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0} ad listesi olmalı",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0} sayı olmalı",
+"kind": "pattern",
+"files": [
+"server/cadzones.py",
+"server/ext_cht.py",
+"server/ext_report.py"
+]
+},
+{
+"src": "{0} sonlu bir sayı olmalı",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0} sıfır olamaz",
+"kind": "pattern",
+"files": [
+"server/cadzones.py",
+"server/motionsetup.py"
+]
+},
+{
+"src": "{0} {1} … {2} aralığında olmalı",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0} üç bileşenli olmalı",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: MRF verisi yok",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: STL verisi yok",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: bilinmeyen bölge türü {1}",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: dik yön katı",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: duran yamalar",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: dönen yamalar",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: eksen",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: geçersiz dosya adı",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: geçersiz yama adı {1}",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: gözenekli bölge verisi yok",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: merkez",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: model inertial ya da viscous olmalı",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: seviye",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "{0}: seviye tam sayı olmalı",
+"kind": "pattern",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "öğe olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
+"src": "üç bileşenli olmalı",
+"kind": "exact",
+"files": [
+"server/cadzones.py"
+]
+},
+{
 "src": "0.orig yok",
 "kind": "exact",
 "files": [
@@ -2545,13 +2960,6 @@
 },
 {
 "src": "Akı",
-"kind": "exact",
-"files": [
-"server/catalog.py"
-]
-},
-{
-"src": "Akış yönü",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -5627,14 +6035,6 @@
 ]
 },
 {
-"src": "Geçersiz bölge adı:",
-"kind": "exact",
-"files": [
-"server/cht.py",
-"server/motionsetup.py"
-]
-},
-{
 "src": "Geçersiz bölge adı: '",
 "kind": "exact",
 "files": [
@@ -5822,6 +6222,15 @@
 "kind": "exact",
 "files": [
 "server/cht.py"
+]
+},
+{
+"src": "içinde",
+"kind": "exact",
+"files": [
+"server/cht.py",
+"server/locate.py",
+"server/study.py"
 ]
 },
 {
@@ -9780,26 +10189,10 @@
 ]
 },
 {
-"src": "sayı olmalı",
-"kind": "exact",
-"files": [
-"server/ext_cht.py",
-"server/ext_report.py"
-]
-},
-{
 "src": "t={0} için bölge sıcaklık alanı yok",
 "kind": "pattern",
 "files": [
 "server/ext_cht.py"
-]
-},
-{
-"src": "{0} sayı olmalı",
-"kind": "pattern",
-"files": [
-"server/ext_cht.py",
-"server/ext_report.py"
 ]
 },
 {
@@ -10401,6 +10794,13 @@
 ]
 },
 {
+"src": "Çalışma çalışırken geometri yüklenemez",
+"kind": "exact",
+"files": [
+"server/ext_study.py"
+]
+},
+{
 "src": "Çalışma çalışırken sonuçlar yeniden toplanamaz",
 "kind": "exact",
 "files": [
@@ -10675,6 +11075,209 @@
 ]
 },
 {
+"src": "' bulunamadı",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "' okunamadı (yalnızca tam sayı ya da $değişken)",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "2B arka plan kutusu:",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "2B arka plan kutusu: {0} hücre (h = {1})",
+"kind": "pattern",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Arka plan blockMeshDict'i tek hex blok olmalı",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Arka plan hücre sayısı '",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Arka plan hücre sayısı '{0}' okunamadı (yalnızca tam sayı ya da $değişken)",
+"kind": "pattern",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Arka plan kutusu eksenlere hizalı değil: uydurulamıyor",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Arka plan kutusu yeni yüzeye uyduruldu:",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Arka plan kutusu yeni yüzeye uyduruldu: {0} → {1} hücre ({2} → {3})",
+"kind": "pattern",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Geometri paketi yok:",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Geometri paketi yok: {0}",
+"kind": "pattern",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Geometri paketinde",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Geometri paketinde geçersiz dosya adı:",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Geometri paketinde geçersiz dosya adı: {0}",
+"kind": "pattern",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Geometri paketinde {0} yok",
+"kind": "pattern",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Taban vakada constant/triSurface/",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "Taban vakada constant/triSurface/{0} yok",
+"kind": "pattern",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "blockMeshDict bloğu okunamadı",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "blockMeshDict içinde '",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "blockMeshDict içinde '{0}' bulunamadı",
+"kind": "pattern",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "blockMeshDict köşeleri sayı değil (değişken / #calc): arka plan kutusu uydurulamıyor",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "blockMeshDict yok: arka plan kutusu uydurulamıyor",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "hücre (",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "hücre (h =",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "mesh kurulamadı:",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "mesh kurulamadı: {0}",
+"kind": "pattern",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "snappy kutuları geometriyle taşındı:",
+"kind": "exact",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
+"src": "snappy kutuları geometriyle taşındı: {0}",
+"kind": "pattern",
+"files": [
+"server/geomvariant.py"
+]
+},
+{
 "src": "). İkinci bir çözücü başlatılmaz: önce 'Yaz ve durdur' veya 'Öldür' ile durdurun.",
 "kind": "exact",
 "files": [
@@ -10913,10 +11516,227 @@
 ]
 },
 {
+"src": "Arka plan mesh'i veya geometri yok",
+"kind": "exact",
+"files": [
+"server/locate.py"
+]
+},
+{
+"src": "Tıklanan yüzeyin",
+"kind": "exact",
+"files": [
+"server/locate.py"
+]
+},
+{
+"src": "Uygun nokta bulunamadı",
+"kind": "exact",
+"files": [
+"server/locate.py"
+]
+},
+{
+"src": "dışında",
+"kind": "exact",
+"files": [
+"server/locate.py"
+]
+},
+{
+"src": "uygun nokta bulunamadı (yüzey kapalı mı? arka plan kutusu geometriyi içeriyor mu?)",
+"kind": "exact",
+"files": [
+"server/locate.py"
+]
+},
+{
 "src": "Aborted",
 "kind": "exact",
 "files": [
 "server/logparse.py"
+]
+},
+{
+"src": ") 2B kaydını (",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": ") tutmuyor: modeli CAD panelinden yeniden gönderin.",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": ". Modeli CAD panelinden yeniden gönderin.",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "2B kaydı: geçersiz yüzey dosyası adı",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "2B kaydı: z0 / z1 sayı olmalı",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "2B kaydı: z0 < z1 olmalı",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "2B yüzeyi yok: constant/triSurface/",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "2B yüzeyi yok: constant/triSurface/{0}. Modeli CAD panelinden yeniden gönderin.",
+"kind": "pattern",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "2B yüzeyinde dilimin içinden geçen yüz yok",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "2B: constant/polyMesh/boundary yok (extrudeMesh çalıştı mı?)",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "Arka plan kutusu",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "Arka plan kutusu {0}×{1}×{2} hücre olurdu: hücre boyunu büyütün.",
+"kind": "pattern",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "Hücre boyu pozitif olmalı",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "Hücre boyu sayı olmalı",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "Vakada 2B kaydı yok: 2B modeli CAD panelinden Mesh'e gönderin.",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "[myFoam] 2B: 0/polyMesh kaldırıldı (snappyHexMesh'in extrude öncesi noktaları)",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "[myFoam] 2B: extrude öncesi mesh'in bilgi alanları kaldırıldı:",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "[myFoam] 2B: front ve back yamaları empty yapıldı",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "[myFoam] 2B: {0} alanlarında front / back empty:",
+"kind": "pattern",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "[myFoam] 2B: {0}/{1} güncellenemedi (front / back sınır koşulunu elle empty yapın)",
+"kind": "pattern",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "alanlarında front / back empty:",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "güncellenemedi (front / back sınır koşulunu elle empty yapın)",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "hücre olurdu: hücre boyunu büyütün.",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "yaması yok; extrudeMesh back yamasından çekmedi.",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "yüzeyinin z aralığı (",
+"kind": "exact",
+"files": [
+"server/mesh2d.py"
+]
+},
+{
+"src": "{0} yüzeyinin z aralığı ({1} … {2}) 2B kaydını ({3} … {4}) tutmuyor: modeli CAD panelinden yeniden gönderin.",
+"kind": "pattern",
+"files": [
+"server/mesh2d.py"
 ]
 },
 {
@@ -11818,20 +12638,6 @@
 ]
 },
 {
-"src": "sıfır olamaz",
-"kind": "exact",
-"files": [
-"server/motionsetup.py"
-]
-},
-{
-"src": "{0} sıfır olamaz",
-"kind": "pattern",
-"files": [
-"server/motionsetup.py"
-]
-},
-{
 "src": "{0}: geçersiz sayı",
 "kind": "pattern",
 "files": [
@@ -11869,13 +12675,6 @@
 },
 {
 "src": "Aktivasyon sıcaklığı Ta",
-"kind": "exact",
-"files": [
-"server/mphys.py"
-]
-},
-{
-"src": "Akışkan yoğunluğu ρ",
 "kind": "exact",
 "files": [
 "server/mphys.py"
@@ -18350,6 +19149,13 @@
 ]
 },
 {
+"src": "' adlı parametre yok",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
 "src": "' gerekli",
 "kind": "exact",
 "files": [
@@ -18378,6 +19184,20 @@
 ]
 },
 {
+"src": "(Parametrik Çalışma panelinde Geometriyi yeniden üret)",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "(modeli CAD panelinden yeniden gönderin)",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
 "src": ") mesh'in dışında",
 "kind": "exact",
 "files": [
@@ -18393,6 +19213,13 @@
 },
 {
 "src": "). Mesh'i inceltin.",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "): sözlük değil",
 "kind": "exact",
 "files": [
 "server/study.py"
@@ -18449,6 +19276,13 @@
 },
 {
 "src": ": nokta değeri okunamadı (",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": ": taban vakanın gönderilen yüzeyi",
 "kind": "exact",
 "files": [
 "server/study.py"
@@ -18553,6 +19387,118 @@
 ]
 },
 {
+"src": "Bu çalışmada",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Bu çalışmada CAD parametresi yok",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Bu çalışmada {0} geometrisi yok",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD modeli bulunamadı: cad/",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD modeli bulunamadı: cad/{0}.json",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD modeli kopyalanamadı:",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD modeli kopyalanamadı: {0}",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD modeli okunamadı (",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD modeli okunamadı ({0}): sözlük değil",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD modeli okunamadı ({0}): {1}",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD parametreleri aynı modelden olmalı",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD parametresi değerleri sayı olmalı:",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD parametresi değerleri sayı olmalı: {0}",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD parametresi için arka plan blockMeshDict'i tek hex blok kutu olmalı (her varyantta yeni geometriye uydurulur)",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD parametresi için bir CAD modeli seçin",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "CAD parametresi snappyHexMesh ile meshlenen vakada kullanılabilir (blockMeshDict + snappyHexMeshDict)",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
 "src": "Cd (yalnız basınç)",
 "kind": "exact",
 "files": [
@@ -18651,6 +19597,90 @@
 ]
 },
 {
+"src": "Geometri bekleniyor:",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Geometri dosyası",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Geometri dosyası {0}: taban vakanın gönderilen yüzeyi {1} olmalı",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Geometri okunamadı:",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Geometri okunamadı: {0}",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Geometri paketi bir sözlük olmalı",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Geometri yüz adları taban vakadan farklı:",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Geometri yüz adları taban vakadan farklı: {0} (taban: {1})",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Geçersiz CAD modeli adı:",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Geçersiz CAD modeli adı: {0}",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Geçersiz geometri kimliği:",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Geçersiz geometri kimliği: {0}",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
 "src": "Giren debi",
 "kind": "exact",
 "files": [
@@ -18660,6 +19690,20 @@
 {
 "src": "Giren kütlesel debi",
 "kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Gönderilen yüzey yok: constant/triSurface/",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Gönderilen yüzey yok: constant/triSurface/{0} (modeli CAD panelinden yeniden gönderin)",
+"kind": "pattern",
 "files": [
 "server/study.py"
 ]
@@ -19218,6 +20262,20 @@
 ]
 },
 {
+"src": "farklı geometri çok fazla (CAD parametrelerinin değer birleşimleri en çok",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "geometrisi yok",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
 "src": "her yönde)",
 "kind": "exact",
 "files": [
@@ -19267,7 +20325,35 @@
 ]
 },
 {
+"src": "modeli bu vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "modelinde '",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
 "src": "nonuniform değer ortalamayla değiştirildi (yeni mesh)",
+"kind": "exact",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "olmalı",
 "kind": "exact",
 "files": [
 "server/study.py"
@@ -19365,6 +20451,13 @@
 ]
 },
 {
+"src": "{0} farklı geometri çok fazla (CAD parametrelerinin değer birleşimleri en çok {1})",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
 "src": "{0} katı bir bölge değil",
 "kind": "pattern",
 "files": [
@@ -19373,6 +20466,27 @@
 },
 {
 "src": "{0} maks.{1}",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "{0} modeli bu vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "{0} modelinde '{1}' adlı parametre yok",
+"kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "{0} modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin",
 "kind": "pattern",
 "files": [
 "server/study.py"
@@ -19465,6 +20579,13 @@
 {
 "src": "Çalışma {0}: {1}",
 "kind": "pattern",
+"files": [
+"server/study.py"
+]
+},
+{
+"src": "Çok bölgeli (CHT) vakada CAD parametresi henüz desteklenmiyor",
+"kind": "exact",
 "files": [
 "server/study.py"
 ]
@@ -24029,18 +25150,10 @@
 ]
 },
 {
-"src": "Açı",
-"kind": "exact",
-"files": [
-"web/js/cad/constraints.js",
-"web/js/cad/sketcher.js",
-"web/js/panels/cad.js"
-]
-},
-{
 "src": "Dik",
 "kind": "exact",
 "files": [
+"web/js/cad/constools.js",
 "web/js/cad/constraints.js",
 "web/js/cad/sketcher.js"
 ]
@@ -24049,8 +25162,97 @@
 "src": "Dikey",
 "kind": "exact",
 "files": [
+"web/js/cad/constools.js",
 "web/js/cad/constraints.js",
 "server/catalog.py"
+]
+},
+{
+"src": "Eğri üzerinde",
+"kind": "exact",
+"files": [
+"web/js/cad/constools.js",
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Eşit",
+"kind": "exact",
+"files": [
+"web/js/cad/constools.js",
+"web/js/cad/constraints.js"
+]
+},
+{
+"src": "Eşmerkezli",
+"kind": "exact",
+"files": [
+"web/js/cad/constools.js",
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Orta nokta",
+"kind": "exact",
+"files": [
+"web/js/cad/constools.js",
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js",
+"server/catalog.py"
+]
+},
+{
+"src": "Sabitle",
+"kind": "exact",
+"files": [
+"web/js/cad/constools.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Simetrik",
+"kind": "exact",
+"files": [
+"web/js/cad/constools.js",
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Teğet",
+"kind": "exact",
+"files": [
+"web/js/cad/constools.js",
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Yatay",
+"kind": "exact",
+"files": [
+"web/js/cad/constools.js",
+"web/js/cad/constraints.js"
+]
+},
+{
+"src": "Çakışık",
+"kind": "exact",
+"files": [
+"web/js/cad/constools.js",
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Açı",
+"kind": "exact",
+"files": [
+"web/js/cad/constraints.js",
+"web/js/cad/sketcher.js",
+"web/js/panels/cad.js"
 ]
 },
 {
@@ -24061,58 +25263,10 @@
 ]
 },
 {
-"src": "Eğri üzerinde",
-"kind": "exact",
-"files": [
-"web/js/cad/constraints.js",
-"web/js/cad/sketcher.js"
-]
-},
-{
-"src": "Eşit",
-"kind": "exact",
-"files": [
-"web/js/cad/constraints.js"
-]
-},
-{
-"src": "Eşmerkezli",
-"kind": "exact",
-"files": [
-"web/js/cad/constraints.js",
-"web/js/cad/sketcher.js"
-]
-},
-{
-"src": "Orta nokta",
-"kind": "exact",
-"files": [
-"web/js/cad/constraints.js",
-"web/js/cad/sketcher.js",
-"server/catalog.py"
-]
-},
-{
 "src": "Sabit",
 "kind": "exact",
 "files": [
 "web/js/cad/constraints.js"
-]
-},
-{
-"src": "Simetrik",
-"kind": "exact",
-"files": [
-"web/js/cad/constraints.js",
-"web/js/cad/sketcher.js"
-]
-},
-{
-"src": "Teğet",
-"kind": "exact",
-"files": [
-"web/js/cad/constraints.js",
-"web/js/cad/sketcher.js"
 ]
 },
 {
@@ -24142,13 +25296,6 @@
 ]
 },
 {
-"src": "Yatay",
-"kind": "exact",
-"files": [
-"web/js/cad/constraints.js"
-]
-},
-{
 "src": "Yatay uzaklık",
 "kind": "exact",
 "files": [
@@ -24156,19 +25303,13 @@
 ]
 },
 {
-"src": "Çakışık",
-"kind": "exact",
-"files": [
-"web/js/cad/constraints.js",
-"web/js/cad/sketcher.js"
-]
-},
-{
 "src": "Çap",
 "kind": "exact",
 "files": [
 "web/js/cad/constraints.js",
+"web/js/cad/shapes.js",
 "web/js/cad/sketcher.js",
+"web/js/panels/cad.js",
 "server/mphys.py"
 ]
 },
@@ -24411,6 +25552,27 @@
 ]
 },
 {
+"src": "Modelde '{0}' parametresi yok",
+"kind": "pattern",
+"files": [
+"web/js/cad/genworker.js"
+]
+},
+{
+"src": "{0}: değer sayı değil",
+"kind": "pattern",
+"files": [
+"web/js/cad/genworker.js"
+]
+},
+{
+"src": "{0}: taslak ölçüsü bu değerle çözülemiyor (kısıtlar çelişiyor)",
+"kind": "pattern",
+"files": [
+"web/js/cad/genworker.js"
+]
+},
+{
 "src": "Delik dış sınıra bağlanamadı (profil kendini kesiyor olabilir)",
 "kind": "exact",
 "files": [
@@ -24467,6 +25629,28 @@
 ]
 },
 {
+"src": "2B akış alanında zemin ve simetri birlikte seçilemez (ikisi de alt kenardır)",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "2B için taslak XY düzleminde (normali ±z) olmalı",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
+"src": "2B seçeneği yalnız taslaktan çekmede var",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
 "src": "Birden çok bölme düğümü görünür ({0}): bölgeler yalnızca kendi bölmesinin içinde birbirinden ayrılır, farklı bölmelerin bölgeleri üst üste binebilir. Bütün gövdeleri tek bölmede toplayın (bölme → Özellikler → \"Gövde ekle\") ya da diğer bölmeyi gizleyin.",
 "kind": "pattern",
 "files": [
@@ -24495,7 +25679,21 @@
 ]
 },
 {
+"src": "Bölge rolü yalnız bölmesiz modelde üst düzey gövdeye verilebilir",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
 "src": "Bölme (bölgeler)",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
+"src": "Dilim kalınlığı pozitif olmalı",
 "kind": "exact",
 "files": [
 "web/js/cad/model.js"
@@ -24531,6 +25729,43 @@
 ]
 },
 {
+"src": "Düz boru (akış hacmi)",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Düğüm yok",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js",
+"web/js/cad/params.js"
+]
+},
+{
+"src": "Geçersiz bölge rolü",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
+"src": "Gövde dilimi boydan boya kesmiyor: gövdeyi z'de uzatın ya da dilim kalınlığını küçültün",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
+"src": "Gövdenin alt yüzü düz değil: zemine yalnız bir çizgide değer ve yüzey kapanmaz. \"Zemin aralığı\"nı sıfırdan büyük yapın (ör. 0,1: gövde boyunun %10'u kadar boşluk).",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
 "src": "Hedef boş olduğundan \"{0}\" işlenemedi",
 "kind": "pattern",
 "files": [
@@ -24556,6 +25791,14 @@
 "kind": "exact",
 "files": [
 "web/js/cad/model.js"
+]
+},
+{
+"src": "Kanatçıklı soğutucu",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js",
+"web/js/panels/cad.js"
 ]
 },
 {
@@ -24607,6 +25850,14 @@
 "kind": "exact",
 "files": [
 "web/js/cad/model.js"
+]
+},
+{
+"src": "NACA kanat profili",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js",
+"web/js/panels/cad.js"
 ]
 },
 {
@@ -24688,6 +25939,14 @@
 ]
 },
 {
+"src": "T-bağlantı (akış hacmi)",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js",
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Taslak",
 "kind": "exact",
 "files": [
@@ -24703,6 +25962,13 @@
 ]
 },
 {
+"src": "Venturi / lüle",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
 "src": "Yalnızca nokta listeli profil çekme / döndürme dönüştürülebilir",
 "kind": "exact",
 "files": [
@@ -24711,6 +25977,13 @@
 },
 {
 "src": "Yarıçap / pah mesafesi sıfırdan büyük olmalı",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
+"src": "Zemin aralığı negatif olamaz",
 "kind": "exact",
 "files": [
 "web/js/cad/model.js"
@@ -24787,7 +26060,21 @@
 ]
 },
 {
+"src": "kanatçıklar",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
 "src": "sağ",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
+"src": "uçlar",
 "kind": "exact",
 "files": [
 "web/js/cad/model.js"
@@ -24843,6 +26130,13 @@
 ]
 },
 {
+"src": "Önce bir taslak seçin",
+"kind": "exact",
+"files": [
+"web/js/cad/model.js"
+]
+},
+{
 "src": "çıkış ucu",
 "kind": "exact",
 "files": [
@@ -24854,6 +26148,437 @@
 "kind": "exact",
 "files": [
 "web/js/cad/model.js"
+]
+},
+{
+"src": "2B'de dönen bölgenin ekseni z olmalı: {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/package.js"
+]
+},
+{
+"src": "Bölge gövdeleri kesişiyor: {0}, {1} (ortak hücreler yalnız birinin bölgesine girer)",
+"kind": "pattern",
+"files": [
+"web/js/cad/package.js"
+]
+},
+{
+"src": "Bölge gövdesi dilimi boydan boya kesmiyor: {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/package.js"
+]
+},
+{
+"src": "Bölge gövdesi kapalı değil: {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/package.js"
+]
+},
+{
+"src": "Bölme olan modelde bölge gövdesi kullanılamaz: rolleri kaldırın ya da bölmeyi çözün",
+"kind": "exact",
+"files": [
+"web/js/cad/package.js"
+]
+},
+{
+"src": "Dışa aktarılacak gövde yok (bölge gövdeleri ana yüzeye girmez)",
+"kind": "exact",
+"files": [
+"web/js/cad/package.js"
+]
+},
+{
+"src": "\"{0}\" adında bir parametre yok",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "\"{0}\" adında bir parametre zaten var",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "\"{0}\" ayrılmış bir ad",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "\"{0}\" bir fonksiyon: {1}(…) biçiminde yazın",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "\"{0}\" parametresi hatalı",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "Ad harfle ya da _ ile başlamalı; yalnız harf, rakam ve _ içerebilir",
+"kind": "exact",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "Alan yok: {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "Bilinmeyen ad: {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "Bilinmeyen fonksiyon: {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "Döngüsel tanım: {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "Geçersiz alan: {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "Geçersiz ifade",
+"kind": "exact",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "İfade boş",
+"kind": "exact",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "İfade yarım kalmış",
+"kind": "exact",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "İfadede \"{0}\" eksik",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "İfadede beklenmeyen \"{0}\"",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "İfadede beklenmeyen karakter: \"{0}\"",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "İfadede fazladan \"{0}\"",
+"kind": "pattern",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "İfadenin sonucu sayı değil",
+"kind": "exact",
+"files": [
+"web/js/cad/params.js"
+]
+},
+{
+"src": "Ana boru boyu",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "Ana boru boyu dal çapından uzun olmalı",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "Ana boru çapı",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Açıklık",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/mesh.js"
+]
+},
+{
+"src": "Boy",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "Boğaz boyu",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Boğaz çapı",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Boğaz çapı giriş ve çıkış çaplarından büyük olamaz",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "Dal boyu",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Dal boyu (ana boru ekseninden) ana borunun yarıçapından uzun olmalı",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "Dal çapı",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Dal çapı ana boru çapından büyük olamaz",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "Daralma boyu",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Genişleme boyu",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Giriş boyu",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Giriş çapı",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kamberli NACA profilinde kamber konumu (ikinci rakam) sıfır olamaz",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "Kanatçık kalınlığı",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kanatçık sayısı en az 1 olmalı",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "Kanatçık yüksekliği",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kanatçıklar tabana sığmıyor (sayı × kalınlık < taban genişliği olmalı)",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "NACA kalınlığı (son iki rakam) sıfır olamaz",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "NACA kodu 4 rakam olmalı (ör. 0012, 2412)",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "NACA profili boş",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "NACA profili kendini kesiyor (kodu ya da nokta sayısını değiştirin)",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "Taban genişliği",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "Taban kalınlığı",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Toplam boy sıfır olamaz",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "Veter",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "bilinmeyen şekil {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "{0} negatif olamaz",
+"kind": "pattern",
+"files": [
+"web/js/cad/shapes.js"
+]
+},
+{
+"src": "{0} pozitif olmalı",
+"kind": "pattern",
+"files": [
+"web/js/cad/shapes.js",
+"server/cadzones.py"
+]
+},
+{
+"src": "Çıkış boyu",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Çıkış çapı",
+"kind": "exact",
+"files": [
+"web/js/cad/shapes.js",
+"web/js/panels/cad.js"
 ]
 },
 {
@@ -25193,6 +26918,13 @@
 ]
 },
 {
+"src": "Bu taslakta parametre kullanılamaz",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Bu ölçü taslağı aşırı kısıtlar: değeri zaten belli ya da başka kısıtlarla çelişiyor. Referans ölçü (yalnız gösterilen, taslağı sürmeyen) olarak eklensin mi?",
 "kind": "exact",
 "files": [
@@ -25380,6 +27112,16 @@
 ]
 },
 {
+"src": "Düzenle",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js",
+"web/js/panels/dev.js",
+"web/js/panels/physics.js",
+"web/js/panels/post.js"
+]
+},
+{
 "src": "Düzgün çokgen (P)",
 "kind": "exact",
 "files": [
@@ -25391,6 +27133,7 @@
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js",
+"web/js/panels/cad.js",
 "web/js/panels/control.js",
 "web/js/panels/mesh.js",
 "web/js/panels/physics.js",
@@ -25685,6 +27428,21 @@
 ]
 },
 {
+"src": "Kısıt",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js",
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kısıt ekle:",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Kısıt yok. Araç çubuğundaki kısıt ve ölçü araçlarıyla ekleyin.",
 "kind": "exact",
 "files": [
@@ -25868,13 +27626,6 @@
 ]
 },
 {
-"src": "Sabitle",
-"kind": "exact",
-"files": [
-"web/js/cad/sketcher.js"
-]
-},
-{
 "src": "Sabitle: yerinde sabitlenecek noktayı seçin (uç, merkez ya da nokta)",
 "kind": "exact",
 "files": [
@@ -25904,6 +27655,13 @@
 ]
 },
 {
+"src": "Seçili",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Seçili kısıtları sil",
 "kind": "exact",
 "files": [
@@ -25925,14 +27683,7 @@
 ]
 },
 {
-"src": "Seçili varlıkları sil (Delete)",
-"kind": "exact",
-"files": [
-"web/js/cad/sketcher.js"
-]
-},
-{
-"src": "Seçili varlıkları yardımcı yap / normal yap (X)",
+"src": "Seçili varlıkları ve onlara bağlı kısıtları siler",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -25988,6 +27739,13 @@
 "web/js/panels/remote.js",
 "web/js/panels/report.js",
 "web/js/panels/zones.js"
+]
+},
+{
+"src": "Sil (Delete)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
 ]
 },
 {
@@ -26188,7 +27946,21 @@
 ]
 },
 {
+"src": "Yardımcı varlıklar profile girmez; döndürme ekseni, süpürme yolu ya da kılavuz çizgi olarak kullanılır",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Yardımcı yap / kaldır",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Yardımcı yap / normal yap (X)",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -26308,6 +28080,14 @@
 ]
 },
 {
+"src": "Yinele (Ctrl+Y)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js",
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Yöntem",
 "kind": "exact",
 "files": [
@@ -26423,6 +28203,13 @@
 ]
 },
 {
+"src": "Çizim",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
 "src": "Çokgen: bir köşe (kenar sayısı sağdaki seçeneklerde; tek sayı = çevrel yarıçap)",
 "kind": "exact",
 "files": [
@@ -26445,6 +28232,13 @@
 },
 {
 "src": "Ölçü değeri (ifade yazılabilir: 0.5/2, 2*pi*0.1)",
+"kind": "exact",
+"files": [
+"web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Ölçü değeri: ifade ya da model parametresi yazılabilir (0.5/2, 2*pi*0.1, D/2)",
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
@@ -26504,6 +28298,7 @@
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js",
+"web/js/panels/cad.js",
 "web/js/panels/mesh.js"
 ]
 },
@@ -26512,6 +28307,167 @@
 "kind": "exact",
 "files": [
 "web/js/cad/sketcher.js"
+]
+},
+{
+"src": "Adsız yüzler duvar (wall) olur",
+"kind": "exact",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Akışkan hacmi modelde (inlet ve outlet yüzeyleri var)",
+"kind": "exact",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Bölge sorunları var: Sonuç bölümüne bakın",
+"kind": "exact",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Bütün gövdeler gizli: birini görünür yapın",
+"kind": "exact",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Giriş / çıkışı adsız akışkan bölge: {0}",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Gövde ekleyin ya da bir taslak çizip katıya çevirin",
+"kind": "exact",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Henüz gönderilmedi",
+"kind": "exact",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Kapalı olmayan bölge var: Sonuç bölümüne bakın",
+"kind": "exact",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Model gönderimden sonra değişti: yeniden gönderin",
+"kind": "exact",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Sonuç boş: Sonuç bölümüne bakın",
+"kind": "exact",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Yüzey kapalı değil: {0} açık, {1} manifold-dışı kenar",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "{0} bölge · kapalı",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "{0} gönderildi",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "{0} gövde · kapalı",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "{0} gövde · kapalı · +{1} bölge",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "{0} gövde · kapalı · 2B",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "{0} gövde · kapalı · 2B · +{1} bölge",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "{0} triSurface içinde yok: yeniden gönderin",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "{0} var, güncelliği bilinmiyor: yeniden gönderin",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "{0} — adsız yüzler duvar (wall) olur",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Çok bölgeli model: {0} bölge",
+"kind": "pattern",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "Önce geometri",
+"kind": "exact",
+"files": [
+"web/js/cad/workflow.js"
+]
+},
+{
+"src": "İsteğe bağlı: gövdenin etrafındaki akış kutusunu mesh adımı kurar",
+"kind": "exact",
+"files": [
+"web/js/cad/workflow.js"
 ]
 },
 {
@@ -27121,6 +29077,13 @@
 ]
 },
 {
+"src": "CAD bölge gövdesinde hücre yok: {0}. Bu bölge çözümde etkisiz kalır: gövde mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)",
+"kind": "pattern",
+"files": [
+"web/js/main.js"
+]
+},
+{
 "src": "Dağıtım: {0} · Vaka klasörü Windows'ta:",
 "kind": "pattern",
 "files": [
@@ -27192,8 +29155,10 @@
 "files": [
 "web/js/main.js",
 "web/js/scene.js",
+"web/js/panels/cad.js",
 "web/js/panels/case.js",
-"web/js/panels/diagnostics.js"
+"web/js/panels/diagnostics.js",
+"web/js/panels/study.js"
 ]
 },
 {
@@ -27313,6 +29278,7 @@
 "kind": "exact",
 "files": [
 "web/js/main.js",
+"web/js/panels/cad.js",
 "web/js/panels/case.js",
 "web/js/panels/diagnostics.js",
 "web/js/panels/regions.js",
@@ -27359,6 +29325,7 @@
 "kind": "exact",
 "files": [
 "web/js/main.js",
+"web/js/cad/constools.js",
 "web/js/cad/constraints.js",
 "web/js/cad/sketcher.js",
 "web/js/panels/case.js",
@@ -27577,6 +29544,7 @@
 "web/js/main.js",
 "web/js/panels/mesh.js",
 "web/js/panels/zones.js",
+"server/cadzones.py",
 "server/study.py"
 ]
 },
@@ -27978,7 +29946,8 @@
 "src": "Rol",
 "kind": "exact",
 "files": [
-"web/js/panels/boundary.js"
+"web/js/panels/boundary.js",
+"web/js/panels/cad.js"
 ]
 },
 {
@@ -28147,6 +30116,13 @@
 ]
 },
 {
+"src": "\"Ekle\" ile temel şekil, taslak (2B çizim), taslaktan katı ya da içe aktarılmış yüzey ekleyin; seçtiğiniz şeye uyan işlemler Ekle'nin yanında görünür.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "\"{0}\" CAD modeli silinsin mi? (dışa aktarılmış STL dosyası silinmez)",
 "kind": "pattern",
 "files": [
@@ -28176,6 +30152,13 @@
 },
 {
 "src": "\"{0}\" yamasının yeni adı ({1} yüz):",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "\"{0}\" {1} yerde kullanılıyor: {2}. Silinirse bu alanlar şimdiki değerlerinde sabitlenir. Silinsin mi?",
 "kind": "pattern",
 "files": [
 "web/js/panels/cad.js"
@@ -28219,6 +30202,41 @@
 },
 {
 "src": "0 → sivri koni",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "2B (XY düzlemi, tek hücre kalınlık)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "2B akış alanı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "2B akış alanında dilim kalınlığının en az iki katı olmalı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "2B: akış x–y düzleminde, y yukarı. z yüzleri back / front olur; mesh adımında \"empty\" yapılır.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "2B: gövdenin z ortasından ince bir dilim alınır (kanat profili, silindir, taslaktan çekilmiş kesit…)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28295,6 +30313,13 @@
 ]
 },
 {
+"src": "4 haneli NACA: 1. rakam kamber (% veter), 2. rakam kamber konumu (veterin onda biri), son ikisi kalınlık (% veter). 0012: simetrik, %12 kalın.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "90 → dik dirsek",
 "kind": "exact",
 "files": [
@@ -28337,7 +30362,28 @@
 ]
 },
 {
+"src": "Adlı değerler tanımlayın (ör. D = 0,1) ve ölçü kutularına adlarını içeren ifadeler yazın (ör. D/2): parametre değişince bağlı bütün ölçüler güncellenir. Parametrik Çalışma bu parametreleri değiştirerek her varyant için geometriyi yeniden üretebilir.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Adım (dx dy dz)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Adımlar bölümü sıradaki işi gösterir: geometri → (isteğe bağlı) akış alanı → yüzleri adlandır → Mesh'e gönder.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Adımlar: çizimden mesh'e",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28358,6 +30404,13 @@
 ]
 },
 {
+"src": "Akış alanı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Akış alanı oluştur",
 "kind": "exact",
 "files": [
@@ -28372,6 +30425,21 @@
 ]
 },
 {
+"src": "Akış yönü",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"server/catalog.py"
+]
+},
+{
+"src": "Akışa dik yönlerde direnç bu katsayıyla çarpılır",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Akışkan bölgelerin türbülans modeli; sonradan Fizik panelinden değiştirilebilir",
 "kind": "exact",
 "files": [
@@ -28379,7 +30447,43 @@
 ]
 },
 {
+"src": "Akışkan yoğunluğu ρ",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"server/mphys.py"
+]
+},
+{
 "src": "Alt yarıçap",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Ana boru boyu (x)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Ana boru ekseninden dal ucuna (+y yönünde)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Ana boru ve dal: yüzler inlet / outlet / inlet2 (ya da outlet2) / wall. Mesh'e doğrudan gönderilebilir.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Ana boru çapından büyük olamaz",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28400,7 +30504,7 @@
 ]
 },
 {
-"src": "Aynı adı taşıyan yüzler STL'de tek solid, snappyHexMesh'te tek yama olur ve yama adı tam olarak bu ad olur.",
+"src": "Atalet (Δp ∝ U², filtre / ızgara)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28421,7 +30525,21 @@
 ]
 },
 {
+"src": "Açı için düz bir yüz seçin",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Açık uç var: profil kapanmıyor. Çekme ve döndürme yalnızca kapalı bölgeleri kullanır.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Açıkken alanın alt kenarı (y min) \"ground\" yamasıdır: gövdenin en altında ya da zemin aralığı kadar aşağıda",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28436,6 +30554,20 @@
 },
 {
 "src": "Açıkken kutunun tabanı gövdenin en altındadır ve \"ground\" yamasıdır (yol/zemin)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Açıklama",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Açıklık (z)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28457,6 +30589,13 @@
 },
 {
 "src": "Aşağı (önceliği yükselt: bu gövde bütün kalır)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Basınç düşüşü Δp",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28491,7 +30630,7 @@
 ]
 },
 {
-"src": "Bir düzlemde 2B taslak çizin: çizgi, yay, daire, dikdörtgen, eğri, köşe yuvarlama, kırpma, ofset…",
+"src": "Bir gövde ya da taslak seçin: uygun işlemler burada görünür.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28512,6 +30651,20 @@
 ]
 },
 {
+"src": "Bir gövdeye tıklayın",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bir kenara tıklayın",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Bir satıra tıklayınca o bölge 3B görünümde vurgulanır. \"En dar yer\", bölgenin en ince yerindeki kalınlıktır (duvar, kanatçık ya da iki yüzey arasındaki aralık): mesh bu aralığa en az 4 hücre sığdıracak incelikte olmalıdır (sihirbaz inceltme seviyesini buna göre önerir).",
 "kind": "exact",
 "files": [
@@ -28520,6 +30673,13 @@
 },
 {
 "src": "Bir satıra tıklayınca o yamanın yüzleri 3B görünümde seçilir.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bir yüze tıklayın",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28554,7 +30714,7 @@
 ]
 },
 {
-"src": "Boolean için gövdeleri ağaçta ya da 3B görünümde Ctrl+tık ile seçin: Çıkar işleminde ilk seçilen hedef, diğerleri araçtır.",
+"src": "Boolean için gövdeleri ağaçta ya da 3B görünümde Ctrl+tık ile seçin: Çıkar işleminde ilk seçilen hedef, diğerleri araçtır; işlenenler düğümün altında düzenlenebilir kalır.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28598,6 +30758,13 @@
 ]
 },
 {
+"src": "Boyut (gövdeyi izliyor)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Boyut (x y z)",
 "kind": "exact",
 "files": [
@@ -28605,7 +30772,28 @@
 ]
 },
 {
+"src": "Boyut / konum / dönüş Özellikler bölümünde girilir (↑↓ ile artırma, Shift ×10; \"0.5/2\", \"2*pi*0.1\" gibi ifadeler geçerli).",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Boyutlar büyük: OpenFOAM metre kullanır. Milimetre ile çizdiyseniz aşağıda \"Model birimi\"ni mm yapın (dışa aktarımda ×0.001 uygulanır).",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Boş → gövdenin akış yönündeki boyu",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Boşluk",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28621,6 +30809,13 @@
 {
 "src": "Bu bölgeyi 3B görünümde göster",
 "kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bu değişiklik \"{0}\" taslağını çözülemez yapıyor (ölçü değeri geçersiz ya da kısıtlarla çelişiyor): geri alındı",
+"kind": "pattern",
 "files": [
 "web/js/panels/cad.js"
 ]
@@ -28717,6 +30912,13 @@
 ]
 },
 {
+"src": "Burun x = 0'da, akış +x yönünde; kanat z boyunca ortalanır.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Bölge",
 "kind": "exact",
 "files": [
@@ -28752,6 +30954,34 @@
 },
 {
 "src": "Bölge arayüzü: mesh bölgelere ayrıldığında iki tarafta birbirine eşlenmiş (mappedWall) yamalara dönüşür; ısı bu yüzeyden geçer. Ad verilemez.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bölge gövdeleri (inceltme / MRF / gözenekli) akış alanından çıkarılmaz: seçimden düşüldü.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bölge gövdeleri de yazıldı: {0}",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bölge gövdesi: akış alanından çıkarılmaz, mesh'te ayrı bölge olur",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bölge rolü (mesh)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -28838,6 +31068,20 @@
 ]
 },
 {
+"src": "Bölgenin içinde ek inceltme; 0 → yok",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bölgenin içindeki hücreler bu seviyeye inceltilir (snappy refinementRegions, mode inside)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Bölgeye dönüştürülecek gövde…",
 "kind": "exact",
 "files": [
@@ -28867,6 +31111,20 @@
 },
 {
 "src": "Bölme dışında kalan gövdeler çok bölgeli dışa aktarıma girmez: {0}. Bölge olacaklarsa bölmeyi seçip Özellikler → \"Gövde ekle\" ile ekleyin; gerekmiyorlarsa gizleyin.",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bölme olan modelde bölge gövdesi kullanılamaz: rolü kaldırın ya da bölmeyi çözün.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Bölme olan modelde bölge gövdesi kullanılamaz: {0} rolünü kaldırın ya da bölmeyi çözün.",
 "kind": "pattern",
 "files": [
 "web/js/panels/cad.js"
@@ -28908,6 +31166,20 @@
 ]
 },
 {
+"src": "Dal ucundan akış girer mi (karışım) yoksa çıkar mı (ayrılma)? Yüz adı buna göre inlet2 ya da outlet2 olur.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Daralma, boğaz ve genişleme x ekseninde: yüzler inlet / outlet / wall. Mesh'e doğrudan gönderilebilir.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Delete",
 "kind": "exact",
 "files": [
@@ -28922,7 +31194,51 @@
 ]
 },
 {
+"src": "Devir",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"web/js/panels/zones.js"
+]
+},
+{
+"src": "Değer / ifade",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Dik yön direnç katı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"web/js/panels/zones.js"
+]
+},
+{
 "src": "Dik üçgen kesit x–y düzleminde, z kalınlık",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Dilim kalınlığı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Direnç bu yönde Δp'yi verir; dik yönlerde aşağıdaki kat kadar büyüktür",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Dirsek (akış hacmi)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29000,6 +31316,20 @@
 ]
 },
 {
+"src": "Dönen bölge (MRF)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Dönen duvarlar",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Dönüştür ve dışa aktar",
 "kind": "exact",
 "files": [
@@ -29022,6 +31352,13 @@
 },
 {
 "src": "Dönüşümü sıfırla",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Düz giriş ve çıkış bölümlü boru dirseği: yüzler inlet / outlet / wall. Mesh'e doğrudan gönderilebilir.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29056,6 +31393,13 @@
 ]
 },
 {
+"src": "Dış akış gövdesi: 4 haneli NACA kesiti z boyunca çekilir, yüzü airfoil. Ardından Akış alanı ekleyin (2B için \"2B (XY)\").",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Dış köşe: malzemeden kesilir",
 "kind": "exact",
 "files": [
@@ -29064,6 +31408,13 @@
 },
 {
 "src": "Dış yarıçap",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Dışa aktarılacak gövde yok",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29092,6 +31443,20 @@
 ]
 },
 {
+"src": "Eksen etrafında sağ el kuralına göre; ω = devir · 2π / 60",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Eksen ve merkez otomatik",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Ekseni x yönüne çevir",
 "kind": "exact",
 "files": [
@@ -29107,6 +31472,13 @@
 },
 {
 "src": "Ekseni z yönüne çevir",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Elle girildi",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29171,6 +31543,20 @@
 ]
 },
 {
+"src": "Giriş (inlet2)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Giriş düz bölümü",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Giriş payı",
 "kind": "exact",
 "files": [
@@ -29178,7 +31564,28 @@
 ]
 },
 {
-"src": "Giriş ucu (R 0 0) merkezli, y=0 düzleminde; akış +y yönünde döner. Silindiri ucuna \"Y\" ekseniyle yerleştirin.",
+"src": "Giriş ucundan geriye (−y yönünde) düz boru; 0 → yok",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Giriş x = 0'da, akış +x yönünde.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Giriş x = 0'da, akış +x yönünde. Çıkış çapı = boğaz çapı ve genişleme boyu 0 → lüle.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Giriş x = 0'da, akış +x yönünde; dal x = L/2'de.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29186,6 +31593,20 @@
 },
 {
 "src": "Gizle (dışa aktarılmaz)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Gizli bölge gövdeleri gönderilmeyecek: {0}. Vakadaki girdileri bu gönderimle kaldırılır ve çözümde etkileri olmaz. Korumak için gövdeleri görünür yapın.",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Gizli bölge gövdesi",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29241,13 +31662,6 @@
 ]
 },
 {
-"src": "Gövde ekleyin, Özellikler bölümünde boyut / konum / dönüş girin (sayı alanlarında ↑↓ ile artırma, Shift ×10; \"0.5/2\", \"2*pi*0.1\" gibi ifadeler geçerli).",
-"kind": "exact",
-"files": [
-"web/js/panels/cad.js"
-]
-},
-{
 "src": "Gövde katı olarak da çözülecekse (ör. boru cidarı ve içindeki akışkan: eşlenik ısı transferi) bunun yerine gövdeleri seçip \"Bölgelere ayır…\" kullanın.",
 "kind": "exact",
 "files": [
@@ -29263,6 +31677,13 @@
 },
 {
 "src": "Gövde yüzü düzlemi",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Gövde, taslak, taslaktan katı ya da içe aktarılmış yüzey ekle",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29304,6 +31725,13 @@
 ]
 },
 {
+"src": "Gövdenin arkasında, gövde boyu katı (art iz için ≥ 10)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Gövdenin arkasında, gövde boyu katı (art iz için ≥ 5)",
 "kind": "exact",
 "files": [
@@ -29325,6 +31753,34 @@
 ]
 },
 {
+"src": "Gövdenin önünde, gövde boyu (x; kanatta veter) katı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Gövdeyi izle",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Gövdeyi tünel / kanal kutusuyla çevreleyip çıkarır: kutunun boyutunu, zemin ve simetri düzlemini kendiniz seçersiniz (seçim yoksa bütün görünür gövdeler)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Gözenekli bölge",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Hacim",
 "kind": "exact",
 "files": [
@@ -29333,6 +31789,13 @@
 },
 {
 "src": "Hacim / alan",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Hazır CFD şekilleri",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29430,6 +31893,13 @@
 ]
 },
 {
+"src": "Hücum açısı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "JSON olarak indir",
 "kind": "exact",
 "files": [
@@ -29438,6 +31908,27 @@
 },
 {
 "src": "KAYDEDİLEMEDİ:",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kalınlık L",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kalınlık pozitif bir sayı olmalı (boş → gövdenin akış yönündeki boyu)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kanatçık sayısı",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29465,6 +31956,27 @@
 ]
 },
 {
+"src": "Kapat (Esc)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kapatınca kutu şimdiki boyutunda ve konumunda sabitlenir; sonra boyutu elle değiştirilebilir.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Katı gövde: taban (base) z = 0 düzleminde, kanatçıklar (heatsink) +z yönünde. Akış alanıyla ya da Bölgelere ayır ile kullanılır.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Kaydet noktası adı (sürüm listesinde görünür):",
 "kind": "exact",
 "files": [
@@ -29480,6 +31992,21 @@
 },
 {
 "src": "Kaynak gövdeyi seç (boyutlarını düzenlemek için)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kayıp tipi",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"web/js/panels/zones.js"
+]
+},
+{
+"src": "Kenar",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29514,6 +32041,13 @@
 ]
 },
 {
+"src": "Kenar uzunluğu {0} {1}",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Kenardan iki yüz boyunca eşit geri çekilme",
 "kind": "exact",
 "files": [
@@ -29523,6 +32057,13 @@
 {
 "src": "Kenarlar ({0})",
 "kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Kenarları adlandırın (inlet, outlet, walls…): Sınırlar bölümünden ya da yüz seçerek. Engelleri (silindir, profil…) bu gövdeden çıkarın.",
+"kind": "exact",
 "files": [
 "web/js/panels/cad.js"
 ]
@@ -29640,6 +32181,13 @@
 ]
 },
 {
+"src": "Kutunun boyutu ve konumu çıkarılan gövdelerin sınır kutusundan paylarla hesaplanır: gövde büyüyünce alan da büyür.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Kutuyu köşe koordinatlarıyla tanımlayın (ör. akış alanı)",
 "kind": "exact",
 "files": [
@@ -29647,14 +32195,14 @@
 ]
 },
 {
-"src": "Kısayollar: Ctrl+Z / Ctrl+Y, Delete, Ctrl+D, Esc (seçimi bırak / yüz seçiminden çık).",
+"src": "Kısayollar: Ctrl+Z / Ctrl+Y, Delete, Ctrl+D, M (ölç), Esc (seçimi bırak / yüz seçiminden ya da ölçümden çık).",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
 ]
 },
 {
-"src": "Kısıt",
+"src": "Lin",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29669,6 +32217,13 @@
 },
 {
 "src": "Loft için kesit taslaklarını Özellikler bölümünden sırayla ekleyin (ya da önce Ctrl+tık ile seçin).",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Lout",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29708,7 +32263,28 @@
 ]
 },
 {
+"src": "Mesafe {0} {1} (dx {2}, dy {3}, dz {4})",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Mesh bölgeleri (sıra önemli)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Mesh'e gönder",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Mesh'e gönderilince hesaplanır",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29737,6 +32313,7 @@
 "files": [
 "web/js/panels/cad.js",
 "web/js/panels/physics.js",
+"web/js/panels/study.js",
 "web/js/panels/zones.js",
 "server/mphys.py",
 "server/postproc.py"
@@ -29757,7 +32334,7 @@
 ]
 },
 {
-"src": "Model boş. Yukarıdan bir gövde ekleyin.",
+"src": "Model boş. \"Ekle\" ile bir gövde ya da taslak ekleyin.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29765,6 +32342,13 @@
 },
 {
 "src": "Model değişti ve sonuç henüz güncellenmedi: hesaplama bitince yeniden deneyin.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Model değişti: yeniden gönderin.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29806,6 +32390,13 @@
 ]
 },
 {
+"src": "NACA kodu",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Negatif değer aynalar (ör. y = −1 → xz düzlemine göre ayna)",
 "kind": "exact",
 "files": [
@@ -29820,7 +32411,14 @@
 ]
 },
 {
-"src": "Nokta listesinden…",
+"src": "Nokta listesinden profil döndür",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Nokta listesinden profil çek",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29831,6 +32429,17 @@
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
+]
+},
+{
+"src": "Nokta sayısı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"web/js/panels/compare.js",
+"web/js/panels/post.js",
+"web/js/panels/results.js",
+"server/catalog.py"
 ]
 },
 {
@@ -29887,6 +32496,13 @@
 ]
 },
 {
+"src": "Otomatik; değiştirilirse elle girilen değer kullanılır",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Pah (düz kesim)",
 "kind": "exact",
 "files": [
@@ -29895,6 +32511,35 @@
 },
 {
 "src": "Pah mesafesi",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Parametre ekle",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"web/js/panels/study.js"
+]
+},
+{
+"src": "Parametreler",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Parametreler bölümünde adlı değerler tanımlayın (ör. D = 0,1); ölçü kutusuna adını içeren bir ifade yazın (ör. D/2): parametre değişince bağlı ölçüler güncellenir. Parametrik Çalışma bu parametreleri değiştirerek geometriyi yeniden üretebilir.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Parametreyi sil",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -29929,13 +32574,6 @@
 ]
 },
 {
-"src": "Profil döndür",
-"kind": "exact",
-"files": [
-"web/js/panels/cad.js"
-]
-},
-{
 "src": "Profil eksenin yalnızca bir yanında olmalı; eksen üzerindeki kenarlar kapalı uç verir",
 "kind": "exact",
 "files": [
@@ -29958,13 +32596,6 @@
 },
 {
 "src": "Profil yolun başına taşınmaz: profil taslağını yolun başlangıç noktasında, yola dik bir düzleme çizin. Kesit yol boyunca en az dönen çerçeveyle taşınır.",
-"kind": "exact",
-"files": [
-"web/js/panels/cad.js"
-]
-},
-{
-"src": "Profil çek",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30000,6 +32631,13 @@
 },
 {
 "src": "Radyusu kaldır (gövdeyi geri al)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Rolü olan gövde akış alanından çıkarılmaz ve ana yüzeye girmez: ayrı bir STL olarak gönderilir, mesh'te inceltme ya da cellZone (MRF / gözenekli) olur",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30049,6 +32687,21 @@
 },
 {
 "src": "Segment (çevre)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Seviye",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"web/js/panels/mesh.js"
+]
+},
+{
+"src": "Seviye (içinde)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30147,6 +32800,27 @@
 ]
 },
 {
+"src": "Seçili çözücü ({0}) MRFProperties okumuyor: dönen bölge çözümde etkisiz kalır. MRF'yi okuyanlar: {1}.",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Seçili çözücü ({0}) fvOptions okumuyor: gözenekli bölge çözümde etkisiz kalır (ör. simpleFoam ya da pimpleFoam seçin).",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Silindir / koni: kendi ekseni ve konumu; döndürme: döndürme ekseni; başka gövde: z ekseni ve sınır kutusu merkezi",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Simetri düzlemi",
 "kind": "exact",
 "files": [
@@ -30170,6 +32844,13 @@
 },
 {
 "src": "Sonuç bir boolean düğümü olur (hedef önce, bu özellik araç); sonradan çözülebilir",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Sonuç henüz hesaplanmadı: hesaplama bitince yeniden deneyin.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30243,7 +32924,7 @@
 ]
 },
 {
-"src": "Sınırları adlandırmak için Sınırlar bölümünde \"Yüz seçerek adlandır\"a basın, 3B görünümde yüzlere tıklayın (Ctrl+tık: birden çok) ve ad verin (ör. inlet, outlet, walls).",
+"src": "Sınırlar: \"Yüz seçerek adlandır\" ile 3B görünümde yüzlere tıklayıp ad verin (inlet, outlet, walls…); aynı adı taşıyan yüzler tek yama olur.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30257,7 +32938,35 @@
 ]
 },
 {
+"src": "Taban (base) z = 0 düzleminde, kanatçıklar +z yönünde; kanatçık sayısı × kalınlık taban genişliğinden küçük olmalı.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Taban genişliği (y)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Tamamen bölgenin içinde kalan adlı yüzler döner (pervane); kısmen içeride olanlar (kanal duvarı, mil) duran duvar (nonRotatingPatches) olarak yazılır",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Tanımlılık",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Taslak (2B çizim)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30313,7 +33022,7 @@
 ]
 },
 {
-"src": "Taslaklar: \"Taslak…\" ile bir düzlem (XY, XZ, YZ ya da bir gövde yüzü) seçip düzenleyicide çizin; sonra taslağı seçip Çek / Döndürerek / Süpür / Loft ile katı oluşturun. Taslak değişince katı kendiliğinden güncellenir; yan yüzler taslak varlık kimliğiyle (e1, e2…) adlandırılır.",
+"src": "Taslaktaki bölge tek hücre kalınlığında 2B akış alanı olur: simetrik çekme, kapaklar back / front (mesh adımında empty)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30321,6 +33030,13 @@
 },
 {
 "src": "Taslaktaki kapalı bölgelerden hangileri kullanılsın (bölge kimliği: dış sınırındaki en küçük numaralı varlık)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Taslaktan katı",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30398,6 +33114,13 @@
 },
 {
 "src": "Tek tek verilen ad bunun önüne geçer",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Temel şekil",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30504,6 +33227,20 @@
 ]
 },
 {
+"src": "Venturi / lüle (akış hacmi)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Viskoz (Δp ∝ U, köpük / lifli)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "XY düzlemi (üstten, normal +z)",
 "kind": "exact",
 "files": [
@@ -30526,6 +33263,13 @@
 },
 {
 "src": "YZ düzlemi (yandan, normal +x)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Yakında keskin bir kenar yok: kenarın üstüne tıklayın",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30574,6 +33318,13 @@
 ]
 },
 {
+"src": "Yarım model: alan gövdenin y ortasından başlar, o kenar \"symmetry\" olur (zeminle birlikte seçilemez)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Yarım model: kutu gövdenin y orta düzleminden başlar, o yüz \"symmetry\" olur",
 "kind": "exact",
 "files": [
@@ -30582,6 +33333,13 @@
 },
 {
 "src": "Yay boyunca dilim sayısı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Yay girişi (R 0 0) merkezli, y=0 düzleminde; akış +y yönünde girer ve döner. Düz bölümler uçlara eklenir; boşsa silindiri ucuna \"Y\" ekseniyle yerleştirin.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30633,6 +33391,20 @@
 },
 {
 "src": "Yine de dışa aktar",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Yine de gönder",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Yok (katı gövde)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30702,6 +33474,20 @@
 ]
 },
 {
+"src": "Yüz alanı {0} {1}² (düz olmayan yüz)",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Yüz alanı {0} {1}² · normal ({2})",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Yüz seçerek adlandır",
 "kind": "exact",
 "files": [
@@ -30716,7 +33502,21 @@
 ]
 },
 {
+"src": "Yüzey (STL / OBJ / VTK)…",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Yüzey adları değişti: mevcut snappyHexMeshDict eski adlarla yazılmış. Mesh panelinde \"Sihirbazla yeniden oluştur\" ile yenileyin.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Yüzey başına nokta (kosinüs aralıklı)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30730,6 +33530,20 @@
 ]
 },
 {
+"src": "Yüzey tam kapalı değil ({0} açık, {1} manifold-dışı kenar): snappyHexMesh içi / dışı ayıramayabilir. Yine de gönderilsin mi?",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Yüzeyi constant/triSurface içine yazar (çok bölgeli modelde bölgeleri de vakaya kaydeder) ve snappyHexMesh adımını açar",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Yüzeyi constant/triSurface içine yazar, bölge listesini ve bölge noktalarını vakaya kaydeder",
 "kind": "exact",
 "files": [
@@ -30737,7 +33551,28 @@
 ]
 },
 {
+"src": "Yüzler arası açı {0}°",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Zemin (ground)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Zemin aralığı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (zemin etkisindeki kanat: ör. 0,1). Alt yüzü düz olmayan gövde (kanat, silindir) zemine değemez: aralık gerekir.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30765,6 +33600,14 @@
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
+]
+},
+{
+"src": "açıklama",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"web/js/panels/report.js"
 ]
 },
 {
@@ -30834,6 +33677,13 @@
 ]
 },
 {
+"src": "constant/triSurface içindeki başka yüzeyler de mesh'e girer: {0}. Gerekmiyorsa Geometri panelinden silin.",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "constant/triSurface içindeki bir yüzeyi gövde olarak al",
 "kind": "exact",
 "files": [
@@ -30842,6 +33692,20 @@
 },
 {
 "src": "constant/triSurface/<ad>.stl olarak yazılır (varsa yedeklenip üzerine yazılır)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "d / f katsayıları gönderimde vakanın ν değeriyle hesaplanır (Bölgeler panelindeki formül) ve fvOptions'a porosity_<ad> olarak yazılır.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "değiyor",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -30857,6 +33721,20 @@
 {
 "src": "en dar yer ≈ {0} {1}",
 "kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "eski yöntem",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "gözenekli",
+"kind": "exact",
 "files": [
 "web/js/panels/cad.js"
 ]
@@ -30925,6 +33803,13 @@
 ]
 },
 {
+"src": "kesişiyor",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "komşu: {0}",
 "kind": "pattern",
 "files": [
@@ -30934,6 +33819,13 @@
 {
 "src": "milimetre (mm) → STL ×0.001 ile metreye çevrilir",
 "kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "otomatik: {0}",
+"kind": "pattern",
 "files": [
 "web/js/panels/cad.js"
 ]
@@ -30999,6 +33891,13 @@
 ]
 },
 {
+"src": "x ve y yönlerinde, en büyük gövde boyutunun katı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "x–y düzleminde kapalı profil noktaları, ör. (0 0) (1 0) (1 0.5) (0 0.5). Kenarlar sırayla side1, side2… yüzleridir.",
 "kind": "exact",
 "files": [
@@ -31013,7 +33912,28 @@
 ]
 },
 {
+"src": "yok (bölgenin tamamen içinde kalan yüz yok)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "z ekseni etrafında döndürülecek (r z) noktaları; r ≥ 0. Eksen üzerindeki noktalar (r=0) kapalı uç verir. Kenarlar seg1, seg2… yüzleridir.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "z yönünde; 2B mesh tek hücre kalınlığında olur",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "z yönünde; mesh tek hücre kalınlığında olur. Gövdeler z boyunca dilimin en az iki katı uzun olmalı (NACA açıklığı gibi).",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -31044,6 +33964,20 @@
 },
 {
 "src": "{0} (sonuç)",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "{0} (taslak ölçüsü): {1}",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "{0} (ölçü)",
 "kind": "pattern",
 "files": [
 "web/js/panels/cad.js"
@@ -31162,6 +34096,13 @@
 ]
 },
 {
+"src": "{0} yazıldı (2B): {1} üçgen, {2}, bölgeler: {3}",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "{0} yazıldı. Bölgeler: {1}",
 "kind": "pattern",
 "files": [
@@ -31225,7 +34166,35 @@
 ]
 },
 {
+"src": "{0} – {1}: değiyor (aralık yok)",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "{0} – {1}: en kısa mesafe {2} {3}",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "{0} – {1}: kesişiyor",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "{0}: başka hiçbir bölgeye değmiyor; bu bölge(ler) ile diğerleri arasında ısı geçişi olmaz.",
+"kind": "pattern",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "{0}: boyut {1} {2} · min ({3}) · maks ({4}) · hacim {5} {6}³ · alan {7} {8}²",
 "kind": "pattern",
 "files": [
 "web/js/panels/cad.js"
@@ -31295,6 +34264,13 @@
 ]
 },
 {
+"src": "Çeyrek veter noktası etrafında; pozitif açı burnu kaldırır",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Çift tık da düzenleyiciyi açar",
 "kind": "exact",
 "files": [
@@ -31302,7 +34278,7 @@
 ]
 },
 {
-"src": "Çok bölgeli model (ör. boru cidarı + içindeki akışkan): gövdeleri seçip \"Bölgelere ayır…\"a basın. Gövdeler birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdeye verilir. Her bölgenin türünü (akışkan / katı) seçin, sonra Dışa aktar bölümündeki \"Çok bölgeli olarak dışa aktar\" ile yüzeyi, bölge listesini ve bölge noktalarını tek adımda vakaya yazın.",
+"src": "Çok bölgeli model (ör. boru cidarı + içindeki akışkan): gövdeleri seçip \"Bölgelere ayır…\"; her bölgenin türünü (akışkan / katı) seçin, sonra Mesh'e gönder.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -31358,7 +34334,42 @@
 ]
 },
 {
+"src": "Çıkış (outlet2)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Çıkış düz bölümü",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Çıkış payı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Çıkış ucundan akış yönünde düz boru; 0 → yok",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Ölç",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Ölç (M): mesafe, kenar, yüz alanı, açı, gövde boyutu, gövdeler arası boşluk",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -31372,6 +34383,13 @@
 ]
 },
 {
+"src": "Ölçülen ya da istenen basınç kaybı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Ölçüler",
 "kind": "exact",
 "files": [
@@ -31379,7 +34397,7 @@
 ]
 },
 {
-"src": "Önce bir taslak oluşturun (\"Taslak…\" düğmesi), sonra taslağı seçip bu işlemi uygulayın.",
+"src": "Önce bir taslak oluşturun (Ekle → Taslak), sonra taslağı seçip bu işlemi uygulayın.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -31424,6 +34442,13 @@
 ]
 },
 {
+"src": "Üst / alt (y) kenarlar \"walls\" olur.",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Üst düzeye çıkar (işlemden ayır)",
 "kind": "exact",
 "files": [
@@ -31445,6 +34470,13 @@
 ]
 },
 {
+"src": "Üstte ve altta, gövde boyu (x) katı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Üçgen / nokta",
 "kind": "exact",
 "files": [
@@ -31460,6 +34492,20 @@
 ]
 },
 {
+"src": "ölçü",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "önce taslak",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "ör.",
 "kind": "exact",
 "files": [
@@ -31468,6 +34514,27 @@
 },
 {
 "src": "ör. walls",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "İki düz yüze tıklayın",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "İki gövdeye tıklayın: aralarındaki en kısa mesafe",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "İki noktaya tıklayın (köşeye yakın nokta köşeye yapışır)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -31488,6 +34555,13 @@
 ]
 },
 {
+"src": "İkinci olarak başka bir gövdeye tıklayın",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "İlk gövde hedef, diğerleri araç olur: tek katı kalır",
 "kind": "exact",
 "files": [
@@ -31496,6 +34570,13 @@
 },
 {
 "src": "İlk seçilenden diğerlerini çıkar",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "İnceltme bölgesi",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -31512,6 +34593,13 @@
 },
 {
 "src": "İç akış (gövdeyi ince bir kutuyla sar)",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "İç akış hacmi, x ekseninde: yüzler inlet / outlet / wall. Mesh'e doğrudan gönderilebilir.",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -31559,7 +34647,7 @@
 ]
 },
 {
-"src": "İşlenenler boolean düğümünün altında saklanır ve her zaman düzenlenebilir (parametrik). Seçili boolean'ın işlenenleri saydam gösterilir.",
+"src": "Δp'yi kinematik basınca çevirmek için (hava ≈ 1.2, su ≈ 1000)",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -31567,6 +34655,13 @@
 },
 {
 "src": "— taslak seçin —",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "…bu hızda U",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -32925,16 +36020,6 @@
 ]
 },
 {
-"src": "Nokta sayısı",
-"kind": "exact",
-"files": [
-"web/js/panels/compare.js",
-"web/js/panels/post.js",
-"web/js/panels/results.js",
-"server/catalog.py"
-]
-},
-{
 "src": "Ortak alan yok.",
 "kind": "exact",
 "files": [
@@ -33518,15 +36603,6 @@
 "kind": "exact",
 "files": [
 "web/js/panels/dev.js"
-]
-},
-{
-"src": "Düzenle",
-"kind": "exact",
-"files": [
-"web/js/panels/dev.js",
-"web/js/panels/physics.js",
-"web/js/panels/post.js"
 ]
 },
 {
@@ -36515,6 +39591,13 @@
 ]
 },
 {
+"src": "Tahmini 2B hücre sayısı: ~{0}",
+"kind": "pattern",
+"files": [
+"web/js/panels/mesh-diag-ui.js"
+]
+},
+{
 "src": "Tahmini hücre sayısı: ~{0}",
 "kind": "pattern",
 "files": [
@@ -36569,6 +39652,13 @@
 },
 {
 "src": "seviye {0}, {1} katman",
+"kind": "pattern",
+"files": [
+"web/js/panels/mesh-diag-ui.js"
+]
+},
+{
+"src": "snappyHexMesh'in ara (3B) mesh'i ~{0} hücre: dilim z'de {1} hücre, inceltme z'yi de böler. extrudeMesh bunu tek hücre kalınlığa indirir.",
 "kind": "pattern",
 "files": [
 "web/js/panels/mesh-diag-ui.js"
@@ -36638,6 +39728,13 @@
 ]
 },
 {
+"src": "(2B: arka plan kutusu, kapaksız kopya ve extrudeMeshDict; Mesh oluştur extrudeMesh'i ekler)",
+"kind": "exact",
+"files": [
+"web/js/panels/mesh.js"
+]
+},
+{
 "src": "(arka plan hücresi {0} m)",
 "kind": "pattern",
 "files": [
@@ -36694,6 +39791,13 @@
 ]
 },
 {
+"src": "2B (XY, tek hücre kalınlık)",
+"kind": "exact",
+"files": [
+"web/js/panels/mesh.js"
+]
+},
+{
 "src": "2B (z'de 1 hücre, ön/arka empty)",
 "kind": "exact",
 "files": [
@@ -36703,6 +39807,13 @@
 {
 "src": "2B / eksenel ekstrüzyon (extrudeMesh)",
 "kind": "exact",
+"files": [
+"web/js/panels/mesh.js"
+]
+},
+{
+"src": "2B mesh yalnız {0} ile kurulur; {1} dışarıda kalır (gerekmiyorsa Geometri panelinden silin).",
+"kind": "pattern",
 "files": [
 "web/js/panels/mesh.js"
 ]
@@ -36779,6 +39890,20 @@
 ]
 },
 {
+"src": "Arka plan kutusu eski bir 2B kurulumdan kalmış: snappyHexMeshDict sihirbazını yeniden çalıştırın (2B ya da 3B).",
+"kind": "exact",
+"files": [
+"web/js/panels/mesh.js"
+]
+},
+{
+"src": "Arka plan kutusu ve bu snappyHexMeshDict eski bir 2B kurulumdan kalmış (model 3B olarak gönderildi): mesh için sihirbazı yeniden çalıştırın.",
+"kind": "exact",
+"files": [
+"web/js/panels/mesh.js"
+]
+},
+{
 "src": "Arka plan kutusunu (blockMesh) da oluştur",
 "kind": "exact",
 "files": [
@@ -36815,13 +39940,6 @@
 },
 {
 "src": "Açıkken blockMeshDict modelin sınır kutusuna %2 payla yeniden yazılır (eski hali geçmişe yedeklenir). Kapalıyken mevcut blockMeshDict kullanılır.",
-"kind": "exact",
-"files": [
-"web/js/panels/mesh.js"
-]
-},
-{
-"src": "Açıklık",
 "kind": "exact",
 "files": [
 "web/js/panels/mesh.js"
@@ -36940,8 +40058,31 @@
 ]
 },
 {
+"src": "CAD bölgeleri denetimi",
+"kind": "exact",
+"files": [
+"web/js/panels/mesh.js",
+"web/js/panels/run.js",
+"server/study.py"
+]
+},
+{
 "src": "CAD modeli yeniden dışa aktarıldı ve yüzey adları değişti ({0}). Bu snappyHexMeshDict eski adlarla yazılmış: yama adları ve bölge denetimi yanlış çıkar.",
 "kind": "pattern",
+"files": [
+"web/js/panels/mesh.js"
+]
+},
+{
+"src": "CAD panelinden 2B model gönderildi ({0}) ama bu snappyHexMeshDict 2B kurulum için yazılmamış ya da eski gönderime ait. 2B mesh için sihirbazı yeniden çalıştırın.",
+"kind": "pattern",
+"files": [
+"web/js/panels/mesh.js"
+]
+},
+{
+"src": "CAD panelinden 2B model gönderildi. snappyHexMesh dilimin z'de uzatılmış kapaksız bir kopyasında, dilimin üstündeki küp hücreli bir kutuda çalışır; ardından extrudeMesh mesh'i tek hücre kalınlıkta dilimin kendi yerinde (z0 … z1) yeniden kurar, front / back \"empty\" olur.",
+"kind": "exact",
 "files": [
 "web/js/panels/mesh.js"
 ]
@@ -36976,6 +40117,13 @@
 },
 {
 "src": "Değerler {0} dosyasından da okunuyor; buradaki girdiler onları geçersiz kılar.",
+"kind": "pattern",
+"files": [
+"web/js/panels/mesh.js"
+]
+},
+{
+"src": "Dilim: {0}, z = {1} … {2} m. 2B kipte arka plan kutusu (blockMeshDict) her zaman yeniden yazılır, eskisi yedeklenir; snappyHexMesh dilimin kapaksız kopyasını ({3}) meshler, kenar inceltmesi kullanılmaz.",
 "kind": "pattern",
 "files": [
 "web/js/panels/mesh.js"
@@ -37939,13 +41087,6 @@
 ]
 },
 {
-"src": "Seviye",
-"kind": "exact",
-"files": [
-"web/js/panels/mesh.js"
-]
-},
-{
 "src": "Seviye (min maks)",
 "kind": "exact",
 "files": [
@@ -38146,6 +41287,13 @@
 ]
 },
 {
+"src": "Vakada 2B kaydı var ama mesh sözlükleri 3B: mesh 3B kurulacak. 2B için snappy sihirbazını 2B kipte çalıştırın.",
+"kind": "exact",
+"files": [
+"web/js/panels/mesh.js"
+]
+},
+{
 "src": "Vakanın bölge listesinde olmayan noktalar: {0} (mesh'te hücre bölgesi olur, ama çözücü bölgesi olarak tanımlı değil).",
 "kind": "pattern",
 "files": [
@@ -38330,6 +41478,13 @@
 ]
 },
 {
+"src": "blockMeshDict eski bir 2B kurulumun kutusu (yedeklenip yeniden yazılır).",
+"kind": "exact",
+"files": [
+"web/js/panels/mesh.js"
+]
+},
+{
 "src": "blockMeshDict yazıldı",
 "kind": "exact",
 "files": [
@@ -38344,10 +41499,11 @@
 ]
 },
 {
-"src": "blockMeshDict yok. Açıkken geometriyi saran kutu otomatik yazılır (dış akışta rüzgar tüneli, iç akışta %2 pay).",
+"src": "blockMeshDict yok.",
 "kind": "exact",
 "files": [
-"web/js/panels/mesh.js"
+"web/js/panels/mesh.js",
+"web/js/panels/study.js"
 ]
 },
 {
@@ -38461,6 +41617,15 @@
 "kind": "exact",
 "files": [
 "web/js/panels/mesh.js"
+]
+},
+{
+"src": "extrudeMesh (2B: tek hücre kalınlık)",
+"kind": "exact",
+"files": [
+"web/js/panels/mesh.js",
+"web/js/panels/run.js",
+"server/study.py"
 ]
 },
 {
@@ -38683,6 +41848,15 @@
 ]
 },
 {
+"src": "topoSet (CAD bölgeleri)",
+"kind": "exact",
+"files": [
+"web/js/panels/mesh.js",
+"web/js/panels/run.js",
+"server/study.py"
+]
+},
+{
 "src": "triSurface içinde kullanılmayan yüzeyler: {0}",
 "kind": "pattern",
 "files": [
@@ -38745,6 +41919,13 @@
 "files": [
 "web/js/panels/mesh.js",
 "web/js/panels/zones.js"
+]
+},
+{
+"src": "{0} Açıkken geometriyi saran kutu otomatik yazılır (dış akışta rüzgar tüneli, iç akışta %2 pay).",
+"kind": "pattern",
+"files": [
+"web/js/panels/mesh.js"
 ]
 },
 {
@@ -43094,13 +46275,6 @@
 ]
 },
 {
-"src": "açıklama",
-"kind": "exact",
-"files": [
-"web/js/panels/report.js"
-]
-},
-{
 "src": "fvSchemes, fvSolution (lineer çözücüler, algoritma, gevşetme), controlDict, fonksiyon nesneleri",
 "kind": "exact",
 "files": [
@@ -44936,6 +48110,13 @@
 ]
 },
 {
+"src": "Bu model vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın ve temel vakayı meshleyin.",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
 "src": "Bu tanımla yeni çalışma",
 "kind": "exact",
 "files": [
@@ -44944,6 +48125,13 @@
 },
 {
 "src": "Bu vaka bir çalışma varyantı; yeni çalışmayı temel vaka üzerinde tanımlayın.",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "Bu vakada adlı parametresi olan CAD modeli yok: CAD panelinde modele parametre ekleyin, ölçüleri parametreye bağlayın ve Mesh'e gönderin.",
 "kind": "exact",
 "files": [
 "web/js/panels/study.js"
@@ -44972,6 +48160,13 @@
 },
 {
 "src": "Bu varyantı yeniden çalıştır",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "CAD parametresi (geometri)",
 "kind": "exact",
 "files": [
 "web/js/panels/study.js"
@@ -45027,6 +48222,13 @@
 ]
 },
 {
+"src": "Eksik geometrileri CAD modelinden (her değer birleşimi için) yeniden üretip yükler",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
 "src": "Etkin vaka bu çalışmanın bir varyantı{0}.",
 "kind": "pattern",
 "files": [
@@ -45069,6 +48271,48 @@
 ]
 },
 {
+"src": "Geometri {0} / {1}",
+"kind": "pattern",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "Geometri üretimi durdu — {0}",
+"kind": "pattern",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "Geometri üretimi durduruldu",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "Geometri üretimi zaten sürüyor",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "Geometri üretimini durdur",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "Geometriyi yeniden üret",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
 "src": "Girdi bulunamadı",
 "kind": "exact",
 "files": [
@@ -45099,6 +48343,13 @@
 {
 "src": "Henüz sonuç yok.",
 "kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "Her değer için model tarayıcıda yeniden üretilip {0}.stl yerine konur ve mesh yeniden kurulur: arka plan kutusu ile locationInMesh yeni geometriye uyar.",
+"kind": "pattern",
 "files": [
 "web/js/panels/study.js"
 ]
@@ -45231,6 +48482,13 @@
 ]
 },
 {
+"src": "Model gönderildikten sonra değişti: geometriler temel vakaya gönderilen sürümden üretilir. Değişikliklerin girmesi için modeli yeniden gönderin ve temel vakayı yeniden meshleyin.",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
 "src": "Mühendislik özeti:",
 "kind": "exact",
 "files": [
@@ -45282,7 +48540,7 @@
 ]
 },
 {
-"src": "Parametre ekle",
+"src": "Parametre",
 "kind": "exact",
 "files": [
 "web/js/panels/study.js"
@@ -45593,13 +48851,6 @@
 ]
 },
 {
-"src": "blockMeshDict yok.",
-"kind": "exact",
-"files": [
-"web/js/panels/study.js"
-]
-},
-{
 "src": "boş: klasör adı",
 "kind": "exact",
 "files": [
@@ -45657,6 +48908,20 @@
 },
 {
 "src": "en kaba — daha ince mesh'ler üretilir (yavaş)",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "geometri bekleniyor",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "geometri işçisi açılamadı",
 "kind": "exact",
 "files": [
 "web/js/panels/study.js"
@@ -45797,6 +49062,27 @@
 ]
 },
 {
+"src": "{0} (gönderilmedi)",
+"kind": "pattern",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "{0} geometri bekleniyor: varyantlar çalıştırılmadan önce CAD modelinden üretilip yüklenmeli.",
+"kind": "pattern",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "{0} geometri üretildi ve yüklendi",
+"kind": "pattern",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
 "src": "{0} varyant oluşturulacak.",
 "kind": "pattern",
 "files": [
@@ -45804,7 +49090,28 @@
 ]
 },
 {
+"src": "{0} varyant oluşturulacak; {1} geometri tarayıcıda üretilecek.",
+"kind": "pattern",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "{0}/{1} hazır (her CAD değer birleşimi için bir geometri)",
+"kind": "pattern",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
 "src": "{0}/{1} tamam",
+"kind": "pattern",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "{0}: yüzey kapalı değil ({1} açık, {2} manifold olmayan kenar); bu varyantın mesh'i başarısız olabilir",
 "kind": "pattern",
 "files": [
 "web/js/panels/study.js"
@@ -45855,6 +49162,20 @@
 },
 {
 "src": "Çalışma oluşturuldu ve başlatıldı",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "Çalışma oluşturuldu; geometriler üretilince başlatılacak",
+"kind": "exact",
+"files": [
+"web/js/panels/study.js"
+]
+},
+{
+"src": "Çalışma oluşturuldu; geometriler üretiliyor",
 "kind": "exact",
 "files": [
 "web/js/panels/study.js"
@@ -46310,6 +49631,13 @@
 ]
 },
 {
+"src": "Bu girdi CAD modelinden gelir; burada yapılan değişiklik bir sonraki Mesh'e gönder'de CAD'deki değerle değişir.",
+"kind": "exact",
+"files": [
+"web/js/panels/zones.js"
+]
+},
+{
 "src": "Bu tip için form yok — Dosyalar panelinde düzenleyin.",
 "kind": "exact",
 "files": [
@@ -46339,20 +49667,6 @@
 },
 {
 "src": "Canlı önizleme",
-"kind": "exact",
-"files": [
-"web/js/panels/zones.js"
-]
-},
-{
-"src": "Devir",
-"kind": "exact",
-"files": [
-"web/js/panels/zones.js"
-]
-},
-{
-"src": "Dik yön direnç katı",
 "kind": "exact",
 "files": [
 "web/js/panels/zones.js"
@@ -46579,13 +49893,6 @@
 {
 "src": "Kaynak terimleri ({0})",
 "kind": "pattern",
-"files": [
-"web/js/panels/zones.js"
-]
-},
-{
-"src": "Kayıp tipi",
-"kind": "exact",
 "files": [
 "web/js/panels/zones.js"
 ]
@@ -47637,6 +50944,7 @@
 "files": [
 "web/js/scene.js",
 "web/js/panels/boundary.js",
+"web/js/panels/cad.js",
 "web/js/panels/case.js",
 "web/js/panels/control.js",
 "web/js/panels/history.js",
@@ -47773,6 +51081,7 @@
 "kind": "exact",
 "files": [
 "web/js/scene.js",
+"web/js/panels/cad.js",
 "web/js/panels/mesh.js"
 ]
 },
@@ -48072,6 +51381,13 @@
 ]
 },
 {
+"src": "\"Ekle\" menüsünde kutu, silindir, küre, koni, boru, dirsek, taslak ve taslaktan katı (çek, döndür, süpür, loft) vardır. Gövdeleri Ctrl+tık ile seçince yanında yalnız uygun işlemler çıkar: ∪ birleştir, − çıkar, ∩ kesiştir, radyus, dizi… Sayı kutuları 0.5/2 gibi ifadeleri kabul eder.",
+"kind": "exact",
+"files": [
+"web/js/tours.js"
+]
+},
+{
 "src": "\"Tüm bölgeler\" seçimi sıcaklığı katı ve akışkanda tek renk ölçeğiyle gösterir; prob ve çizgi grafiği bölgeler arasında kesintisiz ilerler. \"Bölge sıcaklık özeti\" her bölgenin en düşük, ortalama ve en yüksek sıcaklığını verir.",
 "kind": "exact",
 "files": [
@@ -48135,6 +51451,13 @@
 "web/js/tours.js",
 "web/js/panels/mesh.js",
 "web/js/panels/run.js"
+]
+},
+{
+"src": "Adımlar: çizimden mesh",
+"kind": "exact",
+"files": [
+"web/js/tours.js"
 ]
 },
 {
@@ -48432,7 +51755,7 @@
 ]
 },
 {
-"src": "Görünür gövdeler kapalı, çok yamalı (her yama adı ayrı solid) bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve yamaları gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin. Model bölgelere ayrılmışsa düğmenin adı \"Çok bölgeli olarak dışa aktar\" olur.",
+"src": "Görünür gövdeler kapalı, çok yamalı (her yama adı ayrı solid) bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve yamaları gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin. Model bölgelere ayrılmışsa düğmenin adı \"Çok bölgeli olarak dışa aktar\" olur. Adımlar bölümündeki \"Mesh'e gönder\" ikisini tek tıkta yapar.",
 "kind": "exact",
 "files": [
 "web/js/tours.js"
@@ -48509,7 +51832,7 @@
 ]
 },
 {
-"src": "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.",
+"src": "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) iki gövdeyi seçip \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.",
 "kind": "exact",
 "files": [
 "web/js/tours.js"
@@ -48539,13 +51862,6 @@
 },
 {
 "src": "Kutu oluşturucu",
-"kind": "exact",
-"files": [
-"web/js/tours.js"
-]
-},
-{
-"src": "Kutu, silindir, küre, koni, boru, dirsek; profil çekme ve döndürme. Gövdeleri Ctrl+tık ile seçip ∪ birleştir, − çıkar, ∩ kesiştir uygulayın. Sayı kutuları 0.5/2 gibi ifadeleri kabul eder.",
 "kind": "exact",
 "files": [
 "web/js/tours.js"
@@ -48633,6 +51949,13 @@
 ]
 },
 {
+"src": "Panelin başındaki dört adım sıradaki işi gösterir: geometri → (isteğe bağlı) akış alanı → yüz adları → Mesh'e gönder. Her satırın düğmesi o işi yapar; mesh adımı model gönderildikten sonra değişirse bunu söyler.",
+"kind": "exact",
+"files": [
+"web/js/tours.js"
+]
+},
+{
 "src": "Residual ve Courant geçmişi ile postProcessing tabloları (forceCoeffs, probes, fieldMinMax…): sütun seçin, yakınlaştırın, PNG ya da CSV alın. Yeniden başlatılan çalıştırmalar tek grafikte birleşir.",
 "kind": "exact",
 "files": [
@@ -48655,7 +51978,7 @@
 ]
 },
 {
-"src": "Seçili gövdeyi bir rüzgar tüneli ya da kanal kutusuyla çevreleyip çıkarır. Yamalar hazırdır: x min = inlet, x maks = outlet, diğer yüzler sides; gövde yüzeyleri kendi adlarıyla.",
+"src": "Seçili gövdeyi (seçim yoksa bütün görünür gövdeleri) bir rüzgar tüneli ya da kanal kutusuyla çevreleyip çıkarır. Yamalar hazırdır: x min = inlet, x maks = outlet, diğer yüzler sides; gövde yüzeyleri kendi adlarıyla.",
 "kind": "exact",
 "files": [
 "web/js/tours.js"

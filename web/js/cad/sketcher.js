@@ -8,7 +8,9 @@
 import { h, btn, icon, iconBtn, toast, modal, confirmDialog, select, toggle, clear, fmt, row } from '../ui.js';
 import * as SK from './sketch.js';
 import * as KC from './constraints.js';
+import { parseExpr, refsOf, evalExpr } from './params.js';
 import { dimGeometry, dimAnchor, glyphAnchors, inferDistType } from './consdraw.js';
+import { CONS_TOOLS, patMatch, consOf, picksOf, consFromPicks, applicableCons } from './constools.js';
 import { parsePoints } from './model.js';
 import { t as tx } from '../i18n.js';
 
@@ -18,7 +20,7 @@ const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
 const TOOLS = [
   { id: 'select', icon: 'cursor', title: 'Seç ve sürükle (Esc)' },
-  '-',
+  { head: 'Çizim' },
   { id: 'line', icon: 'skLine', title: 'Çizgi (L)', key: 'l' },
   { id: 'arc3', icon: 'skArc', title: 'Yay: başlangıç, bitiş, ara nokta (A)', key: 'a' },
   { id: 'arcc', icon: 'skArcC', title: 'Yay: merkez, başlangıç, bitiş' },
@@ -28,7 +30,7 @@ const TOOLS = [
   { id: 'polygon', icon: 'skPoly', title: 'Düzgün çokgen (P)', key: 'p' },
   { id: 'spline', icon: 'skSpline', title: 'Eğri (spline): noktalardan geçer (S)', key: 's' },
   { id: 'point', icon: 'skPoint', title: 'Nokta' },
-  '-',
+  { head: 'Düzenle' },
   { id: 'fillet', icon: 'skFillet', title: 'Köşe yuvarlama (F)', key: 'f' },
   { id: 'chamfer', icon: 'skChamfer', title: 'Pah' },
   { id: 'trim', icon: 'scissors', title: 'Kırp (T)', key: 't' },
@@ -36,7 +38,7 @@ const TOOLS = [
   { id: 'offset', icon: 'skOffset', title: 'Kapalı döngü ofseti (O)', key: 'o' },
   { id: 'move', icon: 'move', title: 'Taşı / kopyala' },
   { id: 'rotate', icon: 'skRotate', title: 'Döndür' },
-  '-',
+  { head: 'Kısıt' },
   { id: 'dim', icon: 'skDim', title: 'Ölçü (D)', key: 'd' },
   { id: 'c_h', icon: 'skCH', title: 'Yatay kısıt (H)', key: 'h' },
   { id: 'c_v', icon: 'skCV', title: 'Dikey kısıt (V)', key: 'v' },
@@ -52,39 +54,7 @@ const TOOLS = [
   { id: 'c_fix', icon: 'skCFix', title: 'Sabitle' },
 ];
 
-/** Kısıt araçları: kısıt tipi ve kabul edilen seçimler (P nokta, L çizgi ya da eksen, C yay ya da daire; sıra serbest) */
-const CONS_TOOLS = {
-  c_h: { type: 'horizontal', pats: ['L', 'PP'] },
-  c_v: { type: 'vertical', pats: ['L', 'PP'] },
-  c_coin: { type: 'coincident', pats: ['PP'] },
-  c_on: { type: 'onCurve', pats: ['PL', 'PC'] },
-  c_par: { type: 'parallel', pats: ['LL'] },
-  c_perp: { type: 'perpendicular', pats: ['LL'] },
-  c_tan: { type: 'tangent', pats: ['LC', 'CC'] },
-  c_eq: { type: 'equal', pats: ['LL', 'CC'] },
-  c_conc: { type: 'concentric', pats: ['CC'] },
-  c_mid: { type: 'midpoint', pats: ['PL'] },
-  c_sym: { type: 'symmetric', pats: ['PPL'] },
-  c_fix: { type: 'fix', pats: ['P'] },
-};
-
-/** Seçilenlerin türleri bir kalıba uyuyor mu: 'full' (tamam), 'partial' (devam), 'no' */
-function patMatch(tool, kinds) {
-  let partial = false;
-  for (const p of CONS_TOOLS[tool].pats) {
-    const need = [...p];
-    let ok = true;
-    for (const k of kinds) { const i = need.indexOf(k); if (i < 0) { ok = false; break; } need.splice(i, 1); }
-    if (ok && !need.length) return 'full';
-    if (ok) partial = true;
-  }
-  return partial ? 'partial' : 'no';
-}
-/** Seçimlerden kısıt: önce noktalar, sonra eğriler (seçim sırasıyla) */
-const consOf = (tool, picks) => ({
-  type: CONS_TOOLS[tool].type,
-  refs: [...picks.filter((q) => q.kind === 'P'), ...picks.filter((q) => q.kind !== 'P')].map((q) => q.ref),
-});
+// kısıt araçlarının tablosu ve seçime uygunluk kuralları constools.js'tedir (DOM'suz, test edilir)
 const sameRef = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const HINTS = {
@@ -160,17 +130,23 @@ function evalNum(s) {
 }
 const fnum = (v) => (v === undefined || v === null || !isFinite(v) ? '' : String(+(+v).toPrecision(10)));
 
+/**
+ * Sayı kutusu. opt.parse(text) → { v, expr } | { err } verilirse (ölçü kutusu) model parametresi adı içeren ifade
+ * kabul edilir: kutuda ifade görünür, onChange(v, expr) çağrılır (düz sayıda expr = null).
+ */
 function numIn(value, onChange, opt = {}) {
-  const el = h('input.inp.num.sk-num', { value: fnum(value), spellcheck: false, title: opt.title || '' });
+  const el = h('input.inp.num.sk-num', { value: opt.expr || fnum(value), spellcheck: false, title: opt.expr ? `${opt.expr} = ${fnum(value)}` : opt.title || '' });
+  if (opt.expr) el.classList.add('linked');
   let last = el.value;
   const commit = () => {
     if (el.value === last) return;
-    const v = evalNum(el.value);
-    if (!isFinite(v)) { el.classList.add('invalid'); return; }
+    const r = opt.parse ? opt.parse(el.value) : { v: evalNum(el.value), expr: null };
+    if (!r || r.err || !isFinite(r.v)) { el.classList.add('invalid'); if (r && r.err) el.title = r.err; return; }
     el.classList.remove('invalid');
-    el.value = fnum(v);
+    el.classList.toggle('linked', !!r.expr);
+    el.value = r.expr || fnum(r.v);
     last = el.value;
-    onChange(v);
+    onChange(r.v, r.expr);
   };
   el.addEventListener('change', commit);
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { commit(); el.blur(); } });
@@ -191,8 +167,9 @@ function niceStep(raw) {
  * @param {number} [o.size]   boş taslakta ilk görünüm boyutu (m)
  * @param {(params:object)=>void} o.onSave  "Tamam" ile çağrılır
  * @param {()=>void} [o.onClose]
+ * @param {Map<string, number>} [o.scope]  model parametreleri: ölçü değerine ad içeren ifade yazılabilir (c.expr)
  */
-export function openSketcher({ params, name, size = 1, onSave, onClose }) {
+export function openSketcher({ params, name, size = 1, onSave, onClose, scope = null }) {
   const S = {
     sk: clone(params),
     hist: [], fut: [], ver: 0,
@@ -218,15 +195,34 @@ export function openSketcher({ params, name, size = 1, onSave, onClose }) {
   const wrap = h('div.sk-canvas-wrap', cv);
   const toolBtns = new Map();
   const toolbar = h('div.sk-tools');
+  // araç ipucu: düğmenin üstüne gelince hemen açılır (ad + kısayol + aracın ilk adım yönergesi)
+  const tip = h('div.sk-tip');
+  const tipFor = (b, title, hint) => {
+    b.setAttribute('aria-label', title);
+    b.addEventListener('mouseenter', () => {
+      clear(tip);
+      tip.append(h('div.sk-tip-title', title), hint ? h('div.sk-tip-hint', hint) : null);
+      const r = b.getBoundingClientRect();
+      tip.style.left = `${r.right + 8}px`;
+      tip.style.top = `${r.top}px`;
+      tip.classList.add('on');
+    });
+    b.addEventListener('mouseleave', () => tip.classList.remove('on'));
+    b.addEventListener('mousedown', () => tip.classList.remove('on'));
+  };
   for (const t of TOOLS) {
-    if (t === '-') { toolbar.appendChild(h('div.sk-tool-sep')); continue; }
-    const b = h('button.sk-tool', { type: 'button', title: t.title, onclick: () => chooseTool(t.id) }, icon(t.icon, 18));
+    if (t.head) { toolbar.appendChild(h('div.sk-tool-head', t.head)); continue; }
+    const b = h('button.sk-tool', { type: 'button', onclick: () => chooseTool(t.id) }, icon(t.icon, 18));
+    tipFor(b, t.title, HINTS[`${t.id}0`] || HINTS[t.id] || '');
     toolBtns.set(t.id, b);
     toolbar.appendChild(b);
   }
-  toolbar.appendChild(h('div.sk-tool-sep'));
-  toolbar.appendChild(h('button.sk-tool', { type: 'button', title: 'Seçili varlıkları yardımcı yap / normal yap (X)', onclick: () => toggleCons() }, icon('skCons', 18)));
-  toolbar.appendChild(h('button.sk-tool', { type: 'button', title: 'Seçili varlıkları sil (Delete)', onclick: () => delSel() }, icon('trash', 18)));
+  toolbar.appendChild(h('div.sk-tool-head', 'Seçili'));
+  const consB = h('button.sk-tool', { type: 'button', onclick: () => toggleCons() }, icon('skCons', 18));
+  tipFor(consB, 'Yardımcı yap / normal yap (X)', 'Yardımcı varlıklar profile girmez; döndürme ekseni, süpürme yolu ya da kılavuz çizgi olarak kullanılır');
+  const delB = h('button.sk-tool', { type: 'button', onclick: () => delSel() }, icon('trash', 18));
+  tipFor(delB, 'Sil (Delete)', 'Seçili varlıkları ve onlara bağlı kısıtları siler');
+  toolbar.append(consB, delB);
 
   const side = h('div.sk-side');
   const hintEl = h('span.sk-hint');
@@ -262,7 +258,7 @@ export function openSketcher({ params, name, size = 1, onSave, onClose }) {
     h('span.grow'),
     btn('Vazgeç', () => cancel(), { small: true }),
     btn('Tamam', () => finish(), { small: true, primary: true, icon: 'check', title: 'Taslağı kaydet ve kapat' }));
-  const root = h('div.sk-overlay', h('div.sk-win', head, h('div.sk-body', toolbar, wrap, side), status));
+  const root = h('div.sk-overlay', h('div.sk-win', head, h('div.sk-body', toolbar, wrap, side), status), tip);
   root.sketch = () => clone(S.sk);       // tanılama / arayüz testi için salt okunur kopya
   document.body.appendChild(root);
 
@@ -368,14 +364,37 @@ export function openSketcher({ params, name, size = 1, onSave, onClose }) {
     }
     return made;
   }
-  /** Sürülen ölçünün değerini değiştir; çözülemezse uyarır ve hiçbir şey değişmez */
-  function setDim(id, v) {
+  /** Ölçü kutusu metni: düz sayı ya da model parametresi adı içeren ifade → { v, expr } | { err } */
+  function parseDim(text) {
+    const t = String(text ?? '').trim();
+    try {
+      const a = parseExpr(t);
+      if (!refsOf(a).size) return { v: evalExpr(a), expr: null };
+      if (!scope) return { err: 'Bu taslakta parametre kullanılamaz' };
+      return { v: evalExpr(a, scope), expr: t };
+    } catch (e) { return { err: e.message }; }
+  }
+  /**
+   * Sürülen ölçünün değerini değiştir; çözülemezse uyarır ve hiçbir şey değişmez. expr: ölçünün model parametresi
+   * ifadesi (null → ifade silinir: düz sayı bağı koparır).
+   */
+  function setDim(id, v, expr = null) {
     const c = consById(id);
     if (!c) return false;
     if (!KC.validValue(c, v)) { toast('Geçersiz değer: uzunluk, yarıçap ve çap sıfırdan büyük, açı 0° ile 180° arasında olmalı', 'warn', 4500); drawSide(); return false; }
-    const r = KC.setValue(S.sk, id, v);
-    if (!r.ok) { toast(`Bu değerle taslak çözülemiyor: ${blockers([], r.conflicts)}`, 'warn', 5000); drawSide(); return false; }
-    mutate(() => { S.sk = r.params; });
+    let next = S.sk;
+    if (Math.abs(v - c.value) > 0) {
+      const r = KC.setValue(S.sk, id, v);
+      if (!r.ok) { toast(`Bu değerle taslak çözülemiyor: ${blockers([], r.conflicts)}`, 'warn', 5000); drawSide(); return false; }
+      next = r.params;
+    }
+    const withExpr = { ...next, constraints: (next.constraints || []).map((q) => {
+      if (q.id !== id) return q;
+      const o = { ...q };
+      if (expr) o.expr = expr; else delete o.expr;
+      return o;
+    }) };
+    mutate(() => { S.sk = withExpr; });
     return true;
   }
   function delCons(ids) {
@@ -442,28 +461,13 @@ export function openSketcher({ params, name, size = 1, onSave, onClose }) {
   }
   /** Seçili varlıklardan kısıt (birden çok çizgiye yatay/dikey tek tek; eşit/paralel/eşmerkezli ilkine bağlanır) */
   function fromSelection(tool) {
-    const picks = [];
-    for (const id of S.sel) {
-      const e = ent(id);
-      if (!e) continue;
-      if (e.type === 'point') picks.push({ kind: 'P', ref: { e: id, k: 'p' } });
-      else if (e.type === 'line') picks.push({ kind: 'L', ref: { e: id } });
-      else if (e.type === 'arc' || e.type === 'circle') picks.push({ kind: 'C', ref: { e: id } });
-      else return false;
-    }
-    if (!picks.length) return false;
-    const type = CONS_TOOLS[tool].type;
-    const all = (k) => picks.every((q) => q.kind === k);
-    let list = null;
-    if ((tool === 'c_h' || tool === 'c_v') && all('L')) list = picks.map((q) => ({ type, refs: [q.ref] }));
-    else if (tool === 'c_fix' && all('P')) list = picks.map((q) => ({ type, refs: [q.ref] }));
-    else if (['c_eq', 'c_par', 'c_conc'].includes(tool) && picks.length > 2 && all(picks[0].kind) && patMatch(tool, [picks[0].kind, picks[0].kind]) === 'full') {
-      list = picks.slice(1).map((q) => ({ type, refs: [picks[0].ref, q.ref] }));
-    } else if (patMatch(tool, picks.map((q) => q.kind)) === 'full') list = [consOf(tool, picks)];
+    const list = consFromPicks(tool, selPicks());
     if (!list) return false;
     applyCons(list);
     return true;
   }
+  /** Seçili varlıkların kısıt seçimleri (kısıt alamayan varlık varsa null) */
+  function selPicks() { return picksOf([...S.sel].map((id) => ent(id)).filter(Boolean)); }
 
   /** Kısıt / ölçü aracında imlecin altındaki seçilebilir şey: tutamak (merkez dahil), orijin, varlık, x/y ekseni */
   function pickAt(w, { axes = true } = {}) {
@@ -527,17 +531,17 @@ export function openSketcher({ params, name, size = 1, onSave, onClose }) {
     if (c.driving === false) { toast('Referans ölçü taslağı sürmez; değeri taslaktan ölçülür', 'info', 3500); return; }
     const g = dimGeometry(S.sk, c, 1 / V.s);
     const at = g && g.at ? W2S(g.at) : S.mouseS;
-    const inp = h('input.inp.sk-vbox', { value: fnum(c.value), spellcheck: false, title: 'Enter: uygula · Esc: ölçülen değer kalsın' });
+    const inp = h('input.inp.sk-vbox', { value: c.expr || fnum(c.value), spellcheck: false, title: 'Enter: uygula · Esc: ölçülen değer kalsın' });
     inp.style.left = `${Math.round(Math.max(4, Math.min(V.w - 110, at[0] - 52)))}px`;
     inp.style.top = `${Math.round(Math.max(4, Math.min(V.h - 30, at[1] - 13)))}px`;
     inp.addEventListener('keydown', (e) => {
       e.stopPropagation();
       if (e.key === 'Enter') {
         e.preventDefault();
-        const v = evalNum(inp.value);
-        if (!isFinite(v)) { inp.classList.add('invalid'); return; }
+        const r = parseDim(inp.value);
+        if (r.err || !isFinite(r.v)) { inp.classList.add('invalid'); if (r.err) inp.title = r.err; return; }
         closeValueBox();
-        if (Math.abs(v - c.value) > 0) setDim(id, v);
+        if (Math.abs(r.v - c.value) > 0 || (r.expr || null) !== (c.expr || null)) setDim(id, r.v, r.expr);
       } else if (e.key === 'Escape') { e.preventDefault(); closeValueBox(); }
     });
     inp.addEventListener('blur', () => { if (S.vbox === inp) closeValueBox(); });
@@ -1381,6 +1385,13 @@ export function openSketcher({ params, name, size = 1, onSave, onClose }) {
         row('Yardımcı', toggle(!!e.cons, (v) => set((x) => { if (v) x.cons = true; else delete x.cons; })), 'Profile girmez; eksen / yol / kılavuz olarak kullanılır'),
         h('div.btn-row', btn('Sil', () => delSel(), { small: true, icon: 'trash', danger: true })));
     }
+    // seçime uygulanabilen kısıtlar adlarıyla (araç simgesini bilmeden): Kimlik / sayı satırının hemen altında
+    const can = ids.length ? applicableCons(selPicks()) : [];
+    if (can.length) {
+      sb.insertBefore(h('div.sk-cons-add', h('span.faint', 'Kısıt ekle:'),
+        ...can.map((id) => btn(CONS_TOOLS[id].label, () => { if (!fromSelection(id)) toast(REASON.invalid, 'warn'); },
+          { small: true, ghost: true, title: HINTS[`${id}0`] || '' }))), sb.children[1] || null);
+    }
     side.appendChild(sec('Seçim', sb));
 
     // kısıtlar: tanımlılık, liste (tek varlık seçiliyse onunkiler), ölçü değeri, silme
@@ -1398,7 +1409,7 @@ export function openSketcher({ params, name, size = 1, onSave, onClose }) {
           const unit = c.type === 'angle' ? '°' : '';
           const val = !T.dim ? null
             : c.driving === false ? h('span.mono.faint', `(${fnum(+KC.measure(S.sk, c).toPrecision(6))}${unit})`)
-              : h('span.sk-cval', numIn(c.value, (v) => setDim(c.id, v), { title: 'Ölçü değeri (ifade yazılabilir: 0.5/2, 2*pi*0.1)' }), unit ? h('span.faint', unit) : null);
+              : h('span.sk-cval', numIn(c.value, (v, expr) => setDim(c.id, v, expr), { title: scope && scope.size ? 'Ölçü değeri: ifade ya da model parametresi yazılabilir (0.5/2, 2*pi*0.1, D/2)' : 'Ölçü değeri (ifade yazılabilir: 0.5/2, 2*pi*0.1)', expr: c.expr || null, parse: parseDim }), unit ? h('span.faint', unit) : null);
           const r = h('div.sk-li', { class: `${S.csel.has(c.id) ? 'sel' : ''} ${bad.has(c.id) ? 'bad' : ''}` },
             h('span.sk-csym', T.sym), h('span', T.label), T.dim && c.driving === false ? h('span.badge', 'referans') : null,
             h('span.grow'), val,

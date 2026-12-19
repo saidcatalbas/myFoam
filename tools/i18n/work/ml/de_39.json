@@ -1,0 +1,18 @@
+{
+"): sözlük değil": "): kein Wörterbuch",
+"Bu çalışmada CAD parametresi yok": "Diese Studie hat keinen CAD-Parameter",
+"CAD modeli kopyalanamadı:": "CAD-Modell konnte nicht kopiert werden:",
+"CAD modeli kopyalanamadı: {0}": "CAD-Modell konnte nicht kopiert werden: {0}",
+"CAD modeli okunamadı ({0}): sözlük değil": "CAD-Modell konnte nicht gelesen werden ({0}): kein Wörterbuch",
+"Geçersiz CAD modeli adı:": "Ungültiger CAD-Modellname:",
+"Geçersiz CAD modeli adı: {0}": "Ungültiger CAD-Modellname: {0}",
+"Geçersiz geometri kimliği:": "Ungültige Geometrie-ID:",
+"Geçersiz geometri kimliği: {0}": "Ungültige Geometrie-ID: {0}",
+"modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin": "hat keine gesendete Kopie: Modell erneut aus dem CAD-Bereich senden",
+"{0} modelinin gönderilen kopyası yok: modeli CAD panelinden yeniden gönderin": "Modell {0} hat keine gesendete Kopie: Modell erneut aus dem CAD-Bereich senden",
+"CAD bölge gövdesinde hücre yok: {0}. Bu bölge çözümde etkisiz kalır: gövde mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)": "Keine Zellen im CAD-Zonenkörper: {0}. Diese Zone bleibt in der Lösung wirkungslos: Liegt der Körper im Fluidbereich des Netzes? (siehe topoSet-Log)",
+"Gizli bölge gövdeleri gönderilmeyecek: {0}. Vakadaki girdileri bu gönderimle kaldırılır ve çözümde etkileri olmaz. Korumak için gövdeleri görünür yapın.": "Verborgene Zonenkörper werden nicht gesendet: {0}. Ihre Einträge im Fall werden mit diesem Senden entfernt und wirken nicht auf die Lösung. Um sie zu behalten, machen Sie die Körper sichtbar.",
+"Gizli bölge gövdesi": "Verborgener Zonenkörper",
+"Model değişti: yeniden gönderin.": "Das Modell hat sich geändert: erneut senden.",
+"Model gönderildikten sonra değişti: geometriler temel vakaya gönderilen sürümden üretilir. Değişikliklerin girmesi için modeli yeniden gönderin ve temel vakayı yeniden meshleyin.": "Das Modell hat sich nach dem Senden geändert: Geometrien werden aus der an den Basisfall gesendeten Version erzeugt. Damit die Änderungen übernommen werden, senden Sie das Modell erneut und vernetzen Sie den Basisfall neu."
+}

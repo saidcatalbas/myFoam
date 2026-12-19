@@ -1,0 +1,52 @@
+[
+ {
+  "k": "Adsız yüzler duvar (wall) olur",
+  "en": "Unnamed faces become walls (wall)"
+ },
+ {
+  "k": "Bütün gövdeler gizli: birini görünür yapın",
+  "en": "All bodies are hidden: make one visible"
+ },
+ {
+  "k": "Sonuç boş: Sonuç bölümüne bakın",
+  "en": "The result is empty: see the Result section"
+ },
+ {
+  "k": "Önce bir taslak oluşturun (Ekle → Taslak), sonra taslağı seçip bu işlemi uygulayın.",
+  "en": "Create a sketch first (Add → Sketch), then select the sketch and apply this operation."
+ },
+ {
+  "k": "Adımlar: çizimden mesh",
+  "en": "Steps: from drawing to mesh"
+ },
+ {
+  "k": "\"Ekle\" menüsünde kutu, silindir, küre, koni, boru, dirsek, taslak ve taslaktan katı (çek, döndür, süpür, loft) vardır. Gövdeleri Ctrl+tık ile seçince yanında yalnız uygun işlemler çıkar: ∪ birleştir, − çıkar, ∩ kesiştir, radyus, dizi… Sayı kutuları 0.5/2 gibi ifadeleri kabul eder.",
+  "en": "The \"Add\" menu has box, cylinder, sphere, cone, pipe, elbow, sketch and solids from a sketch (extrude, revolve, sweep, loft). When you select bodies with Ctrl+click, only the operations that fit appear next to it: ∪ union, − subtract, ∩ intersect, fillet, pattern… Number fields accept expressions like 0.5/2."
+ },
+ {
+  "k": "Görünür gövdeler kapalı, çok yamalı (her yama adı ayrı solid) bir STL olarak constant/triSurface'e yazılır; panel kapalılığı, hacmi ve yamaları gösterir. Ardından \"snappyHexMesh sihirbazı\" düğmesiyle mesh adımına geçin. Model bölgelere ayrılmışsa düğmenin adı \"Çok bölgeli olarak dışa aktar\" olur. Adımlar bölümündeki \"Mesh'e gönder\" ikisini tek tıkta yapar.",
+  "en": "The visible bodies are written to constant/triSurface as a closed, multi-patch STL (each patch name is a separate solid); the panel shows closedness, volume, and patches. Then go to the mesh step with the \"snappyHexMesh wizard\" button. If the model is split into regions, the button is named \"Export as multi-region\". \"Send to mesh\" in the Steps section does both in one click."
+ },
+ {
+  "k": "Katı ve akışkan birlikte çözülecekse (ör. boru cidarı ve içindeki akışkan) iki gövdeyi seçip \"− Çıkar\" yerine \"Bölgelere ayır…\" kullanın: gövdeler silinmez, birbirini kesmeyen bölgelere ayrılır; kesişen hacim listede altta olan gövdede kalır.\nÇıkarma işlemini zaten yaptıysanız işlem düğümünü seçin: Özellikler bölümündeki \"Bölgelere ayır…\" çıkarılan gövdeyi ayrı bir bölge olarak geri getirir. Sonra \"Çok bölgeli olarak dışa aktar\" yüzeyi, bölge listesini ve bölge noktalarını vakaya yazar.",
+  "en": "If solid and fluid are to be solved together (e.g. a pipe wall and the fluid inside it), select both bodies and use \"Split into regions…\" instead of \"− Subtract\": the bodies are not deleted, they are split into non-overlapping regions; the overlapping volume stays with the body that is lower in the list.\nIf you have already done the subtraction, select the operation node: \"Split into regions…\" in the Properties section brings the subtracted body back as a separate region. Then \"Export as multi-region\" writes the surface, the region list and the region points to the case."
+ },
+ {
+  "k": "Panelin başındaki dört adım sıradaki işi gösterir: geometri → (isteğe bağlı) akış alanı → yüz adları → Mesh'e gönder. Her satırın düğmesi o işi yapar; mesh adımı model gönderildikten sonra değişirse bunu söyler.",
+  "en": "The four steps at the top of the panel show what comes next: geometry → (optional) flow domain → face names → Send to mesh. Each row's button does that job; the mesh step tells you when the model has changed since it was sent."
+ },
+ {
+  "k": "Seçili gövdeyi (seçim yoksa bütün görünür gövdeleri) bir rüzgar tüneli ya da kanal kutusuyla çevreleyip çıkarır. Yamalar hazırdır: x min = inlet, x maks = outlet, diğer yüzler sides; gövde yüzeyleri kendi adlarıyla.",
+  "en": "Surrounds the selected body (with nothing selected, all visible bodies) with a wind tunnel or channel box and subtracts it. The patches are ready: x min = inlet, x max = outlet, the other faces are sides; the body surfaces keep their own names."
+ },
+ {
+  "k": "{0} var, güncelliği bilinmiyor: yeniden gönderin",
+  "en": "{0} exists, but it may be out of date: send again",
+  "pattern": true
+ },
+ {
+  "k": "{0} bölge · kapalı",
+  "en": "{0} regions · closed",
+  "pattern": true
+ }
+]

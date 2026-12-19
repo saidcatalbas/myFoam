@@ -1,0 +1,1141 @@
+[
+ {
+  "k": "(harfle başlayan harf / rakam / _)",
+  "en": "(letters / digits / _, starting with a letter)"
+ },
+ {
+  "k": ": MRF verisi yok",
+  "en": ": no MRF data"
+ },
+ {
+  "k": ": STL verisi yok",
+  "en": ": no STL data"
+ },
+ {
+  "k": ": bilinmeyen bölge türü",
+  "en": ": unknown zone type"
+ },
+ {
+  "k": ": dik yön katı",
+  "en": ": transverse factor"
+ },
+ {
+  "k": ": duran yamalar",
+  "en": ": stationary patches"
+ },
+ {
+  "k": ": dönen yamalar",
+  "en": ": rotating patches"
+ },
+ {
+  "k": ": eksen",
+  "en": ": axis"
+ },
+ {
+  "k": ": geçersiz dosya adı",
+  "en": ": invalid file name"
+ },
+ {
+  "k": ": geçersiz yama adı",
+  "en": ": invalid patch name"
+ },
+ {
+  "k": ": gözenekli bölge verisi yok",
+  "en": ": no porous zone data"
+ },
+ {
+  "k": ": merkez",
+  "en": ": center"
+ },
+ {
+  "k": ": model inertial ya da viscous olmalı",
+  "en": ": model must be inertial or viscous"
+ },
+ {
+  "k": ": seviye",
+  "en": ": level"
+ },
+ {
+  "k": ": seviye tam sayı olmalı",
+  "en": ": level must be an integer"
+ },
+ {
+  "k": "Bölge dosya adı çakışıyor:",
+  "en": "Zone file name clash:"
+ },
+ {
+  "k": "Bölge listesi en fazla",
+  "en": "The zone list may have at most"
+ },
+ {
+  "k": "Bölge {ad, tür, …} olmalı",
+  "en": "A zone must be {name, kind, …}"
+ },
+ {
+  "k": "Geçersiz yüzey dosyası adı",
+  "en": "Invalid surface file name"
+ },
+ {
+  "k": "Paket bir sözlük olmalı",
+  "en": "The package must be a dictionary"
+ },
+ {
+  "k": "Vakada ν bulunamadı: gözenekli bölgelerin viskoz katsayısı ν =",
+  "en": "ν not found in the case: the viscous coefficient of the porous zones was computed with ν ="
+ },
+ {
+  "k": "[myFoam] Bölge kaydında cellZone yok",
+  "en": "[myFoam] The zone record has no cellZone"
+ },
+ {
+  "k": "[myFoam] UYARI: cellZone",
+  "en": "[myFoam] WARNING: cellZone"
+ },
+ {
+  "k": "ad listesi olmalı",
+  "en": "must be a list of names"
+ },
+ {
+  "k": "aralığında olmalı",
+  "en": "must be in the range"
+ },
+ {
+  "k": "boş ya da yok: bölge gövdesi mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)",
+  "en": "is empty or missing: is the zone body inside the fluid part of the mesh? (see the topoSet log)"
+ },
+ {
+  "k": "m²/s ile hesaplandı",
+  "en": "m²/s was used"
+ },
+ {
+  "k": "pozitif olmalı",
+  "en": "must be positive"
+ },
+ {
+  "k": "snappyHexMeshDict yok: bölge STL'leri sihirbaz sözlüğü yazınca geometriye eklenir",
+  "en": "No snappyHexMeshDict: the zone STLs are added to the geometry when the wizard writes the dictionary"
+ },
+ {
+  "k": "sonlu bir sayı olmalı",
+  "en": "must be a finite number"
+ },
+ {
+  "k": "öğe olmalı",
+  "en": "items"
+ },
+ {
+  "k": "üç bileşenli olmalı",
+  "en": "must have three components"
+ },
+ {
+  "k": "Çalışma çalışırken geometri yüklenemez",
+  "en": "A geometry cannot be uploaded while the study is running"
+ },
+ {
+  "k": "' bulunamadı",
+  "en": "' not found"
+ },
+ {
+  "k": "' okunamadı (yalnızca tam sayı ya da $değişken)",
+  "en": "' could not be read (integer or $variable only)"
+ },
+ {
+  "k": "2B arka plan kutusu:",
+  "en": "2D background box:"
+ },
+ {
+  "k": "Arka plan blockMeshDict'i tek hex blok olmalı",
+  "en": "The background blockMeshDict must be a single hex block"
+ },
+ {
+  "k": "Arka plan hücre sayısı '",
+  "en": "Background cell count '"
+ },
+ {
+  "k": "Arka plan kutusu eksenlere hizalı değil: uydurulamıyor",
+  "en": "The background box is not axis-aligned: it cannot be fitted"
+ },
+ {
+  "k": "Arka plan kutusu yeni yüzeye uyduruldu:",
+  "en": "Background box fitted to the new surface:"
+ },
+ {
+  "k": "Geometri paketi yok:",
+  "en": "No geometry package:"
+ },
+ {
+  "k": "Geometri paketinde",
+  "en": "In the geometry package"
+ },
+ {
+  "k": "Geometri paketinde geçersiz dosya adı:",
+  "en": "Invalid file name in the geometry package:"
+ },
+ {
+  "k": "Taban vakada constant/triSurface/",
+  "en": "The base case has no constant/triSurface/"
+ },
+ {
+  "k": "blockMeshDict bloğu okunamadı",
+  "en": "The blockMeshDict block could not be read"
+ },
+ {
+  "k": "blockMeshDict içinde '",
+  "en": "In blockMeshDict, '"
+ },
+ {
+  "k": "blockMeshDict köşeleri sayı değil (değişken / #calc): arka plan kutusu uydurulamıyor",
+  "en": "The blockMeshDict vertices are not numbers (variables / #calc): the background box cannot be fitted"
+ },
+ {
+  "k": "blockMeshDict yok: arka plan kutusu uydurulamıyor",
+  "en": "No blockMeshDict: the background box cannot be fitted"
+ },
+ {
+  "k": "hücre (",
+  "en": "cells ("
+ },
+ {
+  "k": "hücre (h =",
+  "en": "cells (h ="
+ },
+ {
+  "k": "mesh kurulamadı:",
+  "en": "mesh could not be set up:"
+ },
+ {
+  "k": "snappy kutuları geometriyle taşındı:",
+  "en": "snappy boxes moved with the geometry:"
+ },
+ {
+  "k": "' adlı parametre yok",
+  "en": "': no such parameter"
+ },
+ {
+  "k": "(Parametrik Çalışma panelinde Geometriyi yeniden üret)",
+  "en": "(Parametric Study panel: Regenerate geometry)"
+ },
+ {
+  "k": "(modeli CAD panelinden yeniden gönderin)",
+  "en": "(send the model again from the CAD panel)"
+ },
+ {
+  "k": ": taban vakanın gönderilen yüzeyi",
+  "en": ": the base case's sent surface"
+ },
+ {
+  "k": "Bu çalışmada",
+  "en": "This study has no"
+ },
+ {
+  "k": "CAD modeli bulunamadı: cad/",
+  "en": "CAD model not found: cad/"
+ },
+ {
+  "k": "CAD modeli okunamadı (",
+  "en": "CAD model could not be read ("
+ },
+ {
+  "k": "CAD parametreleri aynı modelden olmalı",
+  "en": "CAD parameters must come from the same model"
+ },
+ {
+  "k": "CAD parametresi değerleri sayı olmalı:",
+  "en": "CAD parameter values must be numbers:"
+ },
+ {
+  "k": "CAD parametresi için arka plan blockMeshDict'i tek hex blok kutu olmalı (her varyantta yeni geometriye uydurulur)",
+  "en": "A CAD parameter needs a background blockMeshDict that is a single hex block (it is fitted to the new geometry in every variant)"
+ },
+ {
+  "k": "CAD parametresi için bir CAD modeli seçin",
+  "en": "Choose a CAD model for the CAD parameter"
+ },
+ {
+  "k": "CAD parametresi snappyHexMesh ile meshlenen vakada kullanılabilir (blockMeshDict + snappyHexMeshDict)",
+  "en": "A CAD parameter can be used in a case meshed with snappyHexMesh (blockMeshDict + snappyHexMeshDict)"
+ },
+ {
+  "k": "Geometri bekleniyor:",
+  "en": "Waiting for geometry:"
+ },
+ {
+  "k": "Geometri dosyası",
+  "en": "Geometry file"
+ },
+ {
+  "k": "Geometri okunamadı:",
+  "en": "Geometry could not be read:"
+ },
+ {
+  "k": "Geometri paketi bir sözlük olmalı",
+  "en": "The geometry package must be a dictionary"
+ },
+ {
+  "k": "Geometri yüz adları taban vakadan farklı:",
+  "en": "The geometry face names differ from the base case:"
+ },
+ {
+  "k": "Gönderilen yüzey yok: constant/triSurface/",
+  "en": "The sent surface is missing: constant/triSurface/"
+ },
+ {
+  "k": "farklı geometri çok fazla (CAD parametrelerinin değer birleşimleri en çok",
+  "en": "distinct geometries are too many (combinations of CAD parameter values: at most"
+ },
+ {
+  "k": "geometrisi yok",
+  "en": "geometry does not exist"
+ },
+ {
+  "k": "modeli bu vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın",
+  "en": "model has not been sent to this case yet: first press Send to mesh in the CAD panel"
+ },
+ {
+  "k": "modelinde '",
+  "en": "model has no parameter '"
+ },
+ {
+  "k": "olmalı",
+  "en": "must be"
+ },
+ {
+  "k": "Çok bölgeli (CHT) vakada CAD parametresi henüz desteklenmiyor",
+  "en": "CAD parameters are not supported in a multi-region (CHT) case yet"
+ },
+ {
+  "k": "Bölge rolü yalnız bölmesiz modelde üst düzey gövdeye verilebilir",
+  "en": "A zone role can only be given to a top-level body in a model without a partition"
+ },
+ {
+  "k": "Düğüm yok",
+  "en": "No such node"
+ },
+ {
+  "k": "Geçersiz bölge rolü",
+  "en": "Invalid zone role"
+ },
+ {
+  "k": "Bölme olan modelde bölge gövdesi kullanılamaz: rolleri kaldırın ya da bölmeyi çözün",
+  "en": "Zone bodies cannot be used in a model with a partition: remove the roles or dissolve the partition"
+ },
+ {
+  "k": "Dışa aktarılacak gövde yok (bölge gövdeleri ana yüzeye girmez)",
+  "en": "No body to export (zone bodies are not part of the main surface)"
+ },
+ {
+  "k": "Ad harfle ya da _ ile başlamalı; yalnız harf, rakam ve _ içerebilir",
+  "en": "The name must start with a letter or _ and may contain only letters, digits and _"
+ },
+ {
+  "k": "Geçersiz ifade",
+  "en": "Invalid expression"
+ },
+ {
+  "k": "İfade boş",
+  "en": "The expression is empty"
+ },
+ {
+  "k": "İfade yarım kalmış",
+  "en": "The expression is incomplete"
+ },
+ {
+  "k": "İfadenin sonucu sayı değil",
+  "en": "The expression does not evaluate to a number"
+ },
+ {
+  "k": "Bu taslakta parametre kullanılamaz",
+  "en": "Parameters cannot be used in this sketch"
+ },
+ {
+  "k": "Ölçü değeri: ifade ya da model parametresi yazılabilir (0.5/2, 2*pi*0.1, D/2)",
+  "en": "Dimension value: an expression or a model parameter can be entered (0.5/2, 2*pi*0.1, D/2)"
+ },
+ {
+  "k": "Adlı değerler tanımlayın (ör. D = 0,1) ve ölçü kutularına adlarını içeren ifadeler yazın (ör. D/2): parametre değişince bağlı bütün ölçüler güncellenir. Parametrik Çalışma bu parametreleri değiştirerek her varyant için geometriyi yeniden üretebilir.",
+  "en": "Define named values (e.g. D = 0.1) and type expressions with their names into the dimension boxes (e.g. D/2): when a parameter changes, every linked dimension is updated. A Parametric Study can vary these parameters and regenerate the geometry for each variant."
+ },
+ {
+  "k": "Akışa dik yönlerde direnç bu katsayıyla çarpılır",
+  "en": "The resistance across the flow is multiplied by this factor"
+ },
+ {
+  "k": "Atalet (Δp ∝ U², filtre / ızgara)",
+  "en": "Inertial (Δp ∝ U², filter / grille)"
+ },
+ {
+  "k": "Açı için düz bir yüz seçin",
+  "en": "Pick a flat face for the angle"
+ },
+ {
+  "k": "Açıklama",
+  "en": "Note"
+ },
+ {
+  "k": "Basınç düşüşü Δp",
+  "en": "Pressure drop Δp"
+ },
+ {
+  "k": "Bir gövdeye tıklayın",
+  "en": "Click a body"
+ },
+ {
+  "k": "Bir kenara tıklayın",
+  "en": "Click an edge"
+ },
+ {
+  "k": "Bir yüze tıklayın",
+  "en": "Click a face"
+ },
+ {
+  "k": "Boyut (gövdeyi izliyor)",
+  "en": "Size (follows the body)"
+ },
+ {
+  "k": "Boş → gövdenin akış yönündeki boyu",
+  "en": "Empty → the body's length along the flow"
+ },
+ {
+  "k": "Boşluk",
+  "en": "Clearance"
+ },
+ {
+  "k": "Bölge gövdeleri (inceltme / MRF / gözenekli) akış alanından çıkarılmaz: seçimden düşüldü.",
+  "en": "Zone bodies (refinement / MRF / porous) are not subtracted from the flow domain: removed from the selection."
+ },
+ {
+  "k": "Bölge gövdesi: akış alanından çıkarılmaz, mesh'te ayrı bölge olur",
+  "en": "Zone body: not subtracted from the flow domain, becomes a separate zone in the mesh"
+ },
+ {
+  "k": "Bölge rolü (mesh)",
+  "en": "Zone role (mesh)"
+ },
+ {
+  "k": "Bölgenin içinde ek inceltme; 0 → yok",
+  "en": "Extra refinement inside the zone; 0 → none"
+ },
+ {
+  "k": "Bölgenin içindeki hücreler bu seviyeye inceltilir (snappy refinementRegions, mode inside)",
+  "en": "Cells inside the zone are refined to this level (snappy refinementRegions, mode inside)"
+ },
+ {
+  "k": "Bölme olan modelde bölge gövdesi kullanılamaz: rolü kaldırın ya da bölmeyi çözün.",
+  "en": "Zone bodies cannot be used in a model with a partition: remove the role or dissolve the partition."
+ },
+ {
+  "k": "Değer / ifade",
+  "en": "Value / expression"
+ },
+ {
+  "k": "Direnç bu yönde Δp'yi verir; dik yönlerde aşağıdaki kat kadar büyüktür",
+  "en": "The resistance gives Δp in this direction; across it, it is larger by the factor below"
+ },
+ {
+  "k": "Dönen bölge (MRF)",
+  "en": "Rotating zone (MRF)"
+ },
+ {
+  "k": "Dönen duvarlar",
+  "en": "Rotating walls"
+ },
+ {
+  "k": "Eksen etrafında sağ el kuralına göre; ω = devir · 2π / 60",
+  "en": "Right-hand rule about the axis; ω = rpm · 2π / 60"
+ },
+ {
+  "k": "Eksen ve merkez otomatik",
+  "en": "Automatic axis and center"
+ },
+ {
+  "k": "Elle girildi",
+  "en": "Entered by hand"
+ },
+ {
+  "k": "Gövdeyi izle",
+  "en": "Follow the body"
+ },
+ {
+  "k": "Gözenekli bölge",
+  "en": "Porous zone"
+ },
+ {
+  "k": "Kalınlık L",
+  "en": "Thickness L"
+ },
+ {
+  "k": "Kalınlık pozitif bir sayı olmalı (boş → gövdenin akış yönündeki boyu)",
+  "en": "The thickness must be a positive number (empty → the body's length along the flow)"
+ },
+ {
+  "k": "Kapat (Esc)",
+  "en": "Close (Esc)"
+ },
+ {
+  "k": "Kapatınca kutu şimdiki boyutunda ve konumunda sabitlenir; sonra boyutu elle değiştirilebilir.",
+  "en": "When turned off, the box is fixed at its current size and position; its size can then be changed by hand."
+ },
+ {
+  "k": "Kenar",
+  "en": "Edge"
+ },
+ {
+  "k": "Kutunun boyutu ve konumu çıkarılan gövdelerin sınır kutusundan paylarla hesaplanır: gövde büyüyünce alan da büyür.",
+  "en": "The box's size and position are computed from the bounding box of the subtracted bodies plus the margins: when the body grows, so does the domain."
+ },
+ {
+  "k": "Kısayollar: Ctrl+Z / Ctrl+Y, Delete, Ctrl+D, M (ölç), Esc (seçimi bırak / yüz seçiminden ya da ölçümden çık).",
+  "en": "Shortcuts: Ctrl+Z / Ctrl+Y, Delete, Ctrl+D, M (measure), Esc (clear the selection / leave face picking or measuring)."
+ },
+ {
+  "k": "Mesh'e gönderilince hesaplanır",
+  "en": "Computed when sent to mesh"
+ },
+ {
+  "k": "Otomatik; değiştirilirse elle girilen değer kullanılır",
+  "en": "Automatic; once changed, the value entered by hand is used"
+ },
+ {
+  "k": "Parametreler",
+  "en": "Parameters"
+ },
+ {
+  "k": "Parametreler bölümünde adlı değerler tanımlayın (ör. D = 0,1); ölçü kutusuna adını içeren bir ifade yazın (ör. D/2): parametre değişince bağlı ölçüler güncellenir. Parametrik Çalışma bu parametreleri değiştirerek geometriyi yeniden üretebilir.",
+  "en": "Define named values in the Parameters section (e.g. D = 0.1); type an expression with the name into a dimension box (e.g. D/2): when the parameter changes, the linked dimensions are updated. A Parametric Study can vary these parameters and regenerate the geometry."
+ },
+ {
+  "k": "Parametreyi sil",
+  "en": "Delete the parameter"
+ },
+ {
+  "k": "Rolü olan gövde akış alanından çıkarılmaz ve ana yüzeye girmez: ayrı bir STL olarak gönderilir, mesh'te inceltme ya da cellZone (MRF / gözenekli) olur",
+  "en": "A body with a role is not subtracted from the flow domain and is not part of the main surface: it is sent as a separate STL and becomes a refinement or a cellZone (MRF / porous) in the mesh"
+ },
+ {
+  "k": "Seviye (içinde)",
+  "en": "Level (inside)"
+ },
+ {
+  "k": "Silindir / koni: kendi ekseni ve konumu; döndürme: döndürme ekseni; başka gövde: z ekseni ve sınır kutusu merkezi",
+  "en": "Cylinder / cone: its own axis and position; revolve: the revolution axis; other bodies: the z axis and the bounding-box center"
+ },
+ {
+  "k": "Tamamen bölgenin içinde kalan adlı yüzler döner (pervane); kısmen içeride olanlar (kanal duvarı, mil) duran duvar (nonRotatingPatches) olarak yazılır",
+  "en": "Named faces entirely inside the zone rotate (impeller); faces only partly inside (duct wall, shaft) are written as stationary walls (nonRotatingPatches)"
+ },
+ {
+  "k": "Viskoz (Δp ∝ U, köpük / lifli)",
+  "en": "Viscous (Δp ∝ U, foam / fibrous)"
+ },
+ {
+  "k": "Yakında keskin bir kenar yok: kenarın üstüne tıklayın",
+  "en": "No sharp edge nearby: click on the edge"
+ },
+ {
+  "k": "Yok (katı gövde)",
+  "en": "None (solid body)"
+ },
+ {
+  "k": "d / f katsayıları gönderimde vakanın ν değeriyle hesaplanır (Bölgeler panelindeki formül) ve fvOptions'a porosity_<ad> olarak yazılır.",
+  "en": "The d / f coefficients are computed with the case's ν when sent (the formula of the Zones panel) and written to fvOptions as porosity_<name>."
+ },
+ {
+  "k": "değiyor",
+  "en": "touching"
+ },
+ {
+  "k": "gözenekli",
+  "en": "porous"
+ },
+ {
+  "k": "kesişiyor",
+  "en": "intersecting"
+ },
+ {
+  "k": "yok (bölgenin tamamen içinde kalan yüz yok)",
+  "en": "none (no face lies entirely inside the zone)"
+ },
+ {
+  "k": "Ölç",
+  "en": "Measure"
+ },
+ {
+  "k": "Ölç (M): mesafe, kenar, yüz alanı, açı, gövde boyutu, gövdeler arası boşluk",
+  "en": "Measure (M): distance, edge, face area, angle, body size, clearance between bodies"
+ },
+ {
+  "k": "Ölçülen ya da istenen basınç kaybı",
+  "en": "Measured or required pressure loss"
+ },
+ {
+  "k": "ölçü",
+  "en": "dimension"
+ },
+ {
+  "k": "İki düz yüze tıklayın",
+  "en": "Click two flat faces"
+ },
+ {
+  "k": "İki gövdeye tıklayın: aralarındaki en kısa mesafe",
+  "en": "Click two bodies: the shortest distance between them"
+ },
+ {
+  "k": "İki noktaya tıklayın (köşeye yakın nokta köşeye yapışır)",
+  "en": "Click two points (a point near a corner snaps to it)"
+ },
+ {
+  "k": "İkinci olarak başka bir gövdeye tıklayın",
+  "en": "Now click another body"
+ },
+ {
+  "k": "İnceltme bölgesi",
+  "en": "Refinement zone"
+ },
+ {
+  "k": "Δp'yi kinematik basınca çevirmek için (hava ≈ 1.2, su ≈ 1000)",
+  "en": "To convert Δp to kinematic pressure (air ≈ 1.2, water ≈ 1000)"
+ },
+ {
+  "k": "…bu hızda U",
+  "en": "…at this velocity U"
+ },
+ {
+  "k": "CAD bölgeleri denetimi",
+  "en": "CAD zones check"
+ },
+ {
+  "k": "topoSet (CAD bölgeleri)",
+  "en": "topoSet (CAD zones)"
+ },
+ {
+  "k": "Bu model vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın ve temel vakayı meshleyin.",
+  "en": "This model has not been sent to the case yet: first press Send to mesh in the CAD panel and mesh the base case."
+ },
+ {
+  "k": "Bu vakada adlı parametresi olan CAD modeli yok: CAD panelinde modele parametre ekleyin, ölçüleri parametreye bağlayın ve Mesh'e gönderin.",
+  "en": "This case has no CAD model with named parameters: add parameters to the model in the CAD panel, link dimensions to them and send it to mesh."
+ },
+ {
+  "k": "CAD parametresi (geometri)",
+  "en": "CAD parameter (geometry)"
+ },
+ {
+  "k": "Eksik geometrileri CAD modelinden (her değer birleşimi için) yeniden üretip yükler",
+  "en": "Regenerates the missing geometries from the CAD model (one per value combination) and uploads them"
+ },
+ {
+  "k": "Geometri üretimi durduruldu",
+  "en": "Geometry generation cancelled"
+ },
+ {
+  "k": "Geometri üretimi zaten sürüyor",
+  "en": "Geometry generation is already running"
+ },
+ {
+  "k": "Geometri üretimini durdur",
+  "en": "Stop geometry generation"
+ },
+ {
+  "k": "Geometriyi yeniden üret",
+  "en": "Regenerate geometry"
+ },
+ {
+  "k": "Parametre",
+  "en": "Parameter"
+ },
+ {
+  "k": "geometri bekleniyor",
+  "en": "waiting for geometry"
+ },
+ {
+  "k": "geometri işçisi açılamadı",
+  "en": "the geometry worker could not be started"
+ },
+ {
+  "k": "Çalışma oluşturuldu; geometriler üretilince başlatılacak",
+  "en": "Study created; it will start once the geometries are generated"
+ },
+ {
+  "k": "Çalışma oluşturuldu; geometriler üretiliyor",
+  "en": "Study created; generating the geometries"
+ },
+ {
+  "k": "Bu girdi CAD modelinden gelir; burada yapılan değişiklik bir sonraki Mesh'e gönder'de CAD'deki değerle değişir.",
+  "en": "This entry comes from the CAD model; a change made here is replaced by the CAD value at the next Send to mesh."
+ },
+ {
+  "k": "Her değer için model tarayıcıda yeniden üretilip {0}.stl yerine konur ve mesh yeniden kurulur: arka plan kutusu ile locationInMesh yeni geometriye uyar.",
+  "en": "For each value the model is regenerated in the browser and replaces {0}.stl, and the mesh is rebuilt: the background box and locationInMesh follow the new geometry.",
+  "pattern": true
+ },
+ {
+  "k": "Seçili çözücü ({0}) fvOptions okumuyor: gözenekli bölge çözümde etkisiz kalır (ör. simpleFoam ya da pimpleFoam seçin).",
+  "en": "The selected solver ({0}) does not read fvOptions: the porous zone has no effect on the solution (choose e.g. simpleFoam or pimpleFoam).",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] UYARI: cellZone {0} boş ya da yok: bölge gövdesi mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)",
+  "en": "[myFoam] WARNING: cellZone {0} is empty or missing: is the zone body inside the fluid part of the mesh? (see the topoSet log)",
+  "pattern": true
+ },
+ {
+  "k": "Bu değişiklik \"{0}\" taslağını çözülemez yapıyor (ölçü değeri geçersiz ya da kısıtlarla çelişiyor): geri alındı",
+  "en": "This change makes sketch \"{0}\" unsolvable (the dimension value is invalid or conflicts with the constraints): undone",
+  "pattern": true
+ },
+ {
+  "k": "Seçili çözücü ({0}) MRFProperties okumuyor: dönen bölge çözümde etkisiz kalır. MRF'yi okuyanlar: {1}.",
+  "en": "The selected solver ({0}) does not read MRFProperties: the rotating zone has no effect on the solution. Solvers that read MRF: {1}.",
+  "pattern": true
+ },
+ {
+  "k": "{0}: yüzey kapalı değil ({1} açık, {2} manifold olmayan kenar); bu varyantın mesh'i başarısız olabilir",
+  "en": "{0}: the surface is not closed ({1} open, {2} non-manifold edges); meshing this variant may fail",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" {1} yerde kullanılıyor: {2}. Silinirse bu alanlar şimdiki değerlerinde sabitlenir. Silinsin mi?",
+  "en": "\"{0}\" is used in {1} place(s): {2}. If it is deleted, these fields keep their current values. Delete it?",
+  "pattern": true
+ },
+ {
+  "k": "{0} geometri bekleniyor: varyantlar çalıştırılmadan önce CAD modelinden üretilip yüklenmeli.",
+  "en": "{0} geometry(ies) pending: they must be generated from the CAD model and uploaded before the variants run.",
+  "pattern": true
+ },
+ {
+  "k": "Bölme olan modelde bölge gövdesi kullanılamaz: {0} rolünü kaldırın ya da bölmeyi çözün.",
+  "en": "Zone bodies cannot be used in a model with a partition: remove the role of {0} or dissolve the partition.",
+  "pattern": true
+ },
+ {
+  "k": "Vakada ν bulunamadı: gözenekli bölgelerin viskoz katsayısı ν = {0} m²/s ile hesaplandı",
+  "en": "ν not found in the case: the viscous coefficient of the porous zones was computed with ν = {0} m²/s",
+  "pattern": true
+ },
+ {
+  "k": "Gönderilen yüzey yok: constant/triSurface/{0} (modeli CAD panelinden yeniden gönderin)",
+  "en": "The sent surface is missing: constant/triSurface/{0} (send the model again from the CAD panel)",
+  "pattern": true
+ },
+ {
+  "k": "{0} modeli bu vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın",
+  "en": "Model {0} has not been sent to this case yet: first press Send to mesh in the CAD panel",
+  "pattern": true
+ },
+ {
+  "k": "Bölge gövdeleri kesişiyor: {0}, {1} (ortak hücreler yalnız birinin bölgesine girer)",
+  "en": "Zone bodies intersect: {0}, {1} (shared cells go into only one of the zones)",
+  "pattern": true
+ },
+ {
+  "k": "{0} farklı geometri çok fazla (CAD parametrelerinin değer birleşimleri en çok {1})",
+  "en": "{0} distinct geometries are too many (at most {1} combinations of CAD parameter values)",
+  "pattern": true
+ },
+ {
+  "k": "Arka plan hücre sayısı '{0}' okunamadı (yalnızca tam sayı ya da $değişken)",
+  "en": "Background cell count '{0}' could not be read (integer or $variable only)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: taslak ölçüsü bu değerle çözülemiyor (kısıtlar çelişiyor)",
+  "en": "{0}: the sketch dimension cannot be solved with this value (the constraints conflict)",
+  "pattern": true
+ },
+ {
+  "k": "Geometri dosyası {0}: taban vakanın gönderilen yüzeyi {1} olmalı",
+  "en": "Geometry file {0}: it must be the base case's sent surface {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} varyant oluşturulacak; {1} geometri tarayıcıda üretilecek.",
+  "en": "{0} variant(s) will be created; {1} geometry(ies) will be generated in the browser.",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz bölge adı: {0} (harfle başlayan harf / rakam / _)",
+  "en": "Invalid zone name: {0} (letters / digits / _, starting with a letter)",
+  "pattern": true
+ },
+ {
+  "k": "Arka plan kutusu yeni yüzeye uyduruldu: {0} → {1} hücre ({2} → {3})",
+  "en": "Background box fitted to the new surface: {0} → {1} cells ({2} → {3})",
+  "pattern": true
+ },
+ {
+  "k": "Geometri yüz adları taban vakadan farklı: {0} (taban: {1})",
+  "en": "The geometry face names differ from the base case: {0} (base: {1})",
+  "pattern": true
+ },
+ {
+  "k": "{0}/{1} hazır (her CAD değer birleşimi için bir geometri)",
+  "en": "{0}/{1} ready (one geometry per combination of CAD values)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: boyut {1} {2} · min ({3}) · maks ({4}) · hacim {5} {6}³ · alan {7} {8}²",
+  "en": "{0}: size {1} {2} · min ({3}) · max ({4}) · volume {5} {6}³ · area {7} {8}²",
+  "pattern": true
+ },
+ {
+  "k": "Bölge gövdesi dilimi boydan boya kesmiyor: {0}",
+  "en": "Zone body does not cut through the whole slice: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Geometri paketinde geçersiz dosya adı: {0}",
+  "en": "Invalid file name in the geometry package: {0}",
+  "pattern": true
+ },
+ {
+  "k": "CAD parametresi değerleri sayı olmalı: {0}",
+  "en": "CAD parameter values must be numbers: {0}",
+  "pattern": true
+ },
+ {
+  "k": "2B'de dönen bölgenin ekseni z olmalı: {0}",
+  "en": "In 2D the axis of a rotating zone must be z: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: model inertial ya da viscous olmalı",
+  "en": "{0}: model must be inertial or viscous",
+  "pattern": true
+ },
+ {
+  "k": "Taban vakada constant/triSurface/{0} yok",
+  "en": "The base case has no constant/triSurface/{0}",
+  "pattern": true
+ },
+ {
+  "k": "snappy kutuları geometriyle taşındı: {0}",
+  "en": "snappy boxes moved with the geometry: {0}",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" bir fonksiyon: {1}(…) biçiminde yazın",
+  "en": "\"{0}\" is a function: write it as {1}(…)",
+  "pattern": true
+ },
+ {
+  "k": "Bölge listesi en fazla {0} öğe olmalı",
+  "en": "The zone list may have at most {0} items",
+  "pattern": true
+ },
+ {
+  "k": "2B arka plan kutusu: {0} hücre (h = {1})",
+  "en": "2D background box: {0} cells (h = {1})",
+  "pattern": true
+ },
+ {
+  "k": "blockMeshDict içinde '{0}' bulunamadı",
+  "en": "'{0}' not found in blockMeshDict",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" adında bir parametre zaten var",
+  "en": "A parameter named \"{0}\" already exists",
+  "pattern": true
+ },
+ {
+  "k": "CAD modeli bulunamadı: cad/{0}.json",
+  "en": "CAD model not found: cad/{0}.json",
+  "pattern": true
+ },
+ {
+  "k": "{0} modelinde '{1}' adlı parametre yok",
+  "en": "Model {0} has no parameter named '{1}'",
+  "pattern": true
+ },
+ {
+  "k": "İfadede beklenmeyen karakter: \"{0}\"",
+  "en": "Unexpected character in the expression: \"{0}\"",
+  "pattern": true
+ },
+ {
+  "k": "{0} gövde · kapalı · 2B · +{1} bölge",
+  "en": "{0} body(ies) · closed · 2D · +{1} zone(s)",
+  "pattern": true
+ },
+ {
+  "k": "Yüz alanı {0} {1}² (düz olmayan yüz)",
+  "en": "Face area {0} {1}² (non-planar face)",
+  "pattern": true
+ },
+ {
+  "k": "{0} geometri üretildi ve yüklendi",
+  "en": "{0} geometry(ies) generated and uploaded",
+  "pattern": true
+ },
+ {
+  "k": "{0}: gözenekli bölge verisi yok",
+  "en": "{0}: no porous zone data",
+  "pattern": true
+ },
+ {
+  "k": "Bu çalışmada {0} geometrisi yok",
+  "en": "This study has no geometry {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bölge gövdesi kapalı değil: {0}",
+  "en": "Zone body is not closed: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bölge gövdeleri de yazıldı: {0}",
+  "en": "Zone bodies written as well: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Bölge dosya adı çakışıyor: {0}",
+  "en": "Zone file name clash: {0}",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" adında bir parametre yok",
+  "en": "There is no parameter named \"{0}\"",
+  "pattern": true
+ },
+ {
+  "k": "[myFoam] cellZone {0}: {1} hücre",
+  "en": "[myFoam] cellZone {0}: {1} cells",
+  "pattern": true
+ },
+ {
+  "k": "Modelde '{0}' parametresi yok",
+  "en": "The model has no parameter '{0}'",
+  "pattern": true
+ },
+ {
+  "k": "CAD modeli okunamadı ({0}): {1}",
+  "en": "CAD model could not be read ({0}): {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} gövde · kapalı · +{1} bölge",
+  "en": "{0} body(ies) · closed · +{1} zone(s)",
+  "pattern": true
+ },
+ {
+  "k": "{0} – {1}: değiyor (aralık yok)",
+  "en": "{0} – {1}: touching (no gap)",
+  "pattern": true
+ },
+ {
+  "k": "Geometri üretimi durdu — {0}",
+  "en": "Geometry generation stopped — {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: bilinmeyen bölge türü {1}",
+  "en": "{0}: unknown zone type {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: seviye tam sayı olmalı",
+  "en": "{0}: level must be an integer",
+  "pattern": true
+ },
+ {
+  "k": "Mesafe {0} {1} (dx {2}, dy {3}, dz {4})",
+  "en": "Distance {0} {1} (dx {2}, dy {3}, dz {4})",
+  "pattern": true
+ },
+ {
+  "k": "Yüz alanı {0} {1}² · normal ({2})",
+  "en": "Face area {0} {1}² · normal ({2})",
+  "pattern": true
+ },
+ {
+  "k": "Geometri paketinde {0} yok",
+  "en": "The geometry package has no {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} sonlu bir sayı olmalı",
+  "en": "{0} must be a finite number",
+  "pattern": true
+ },
+ {
+  "k": "{0} {1} … {2} aralığında olmalı",
+  "en": "{0} must be in the range {1} … {2}",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen fonksiyon: {0}",
+  "en": "Unknown function: {0}",
+  "pattern": true
+ },
+ {
+  "k": "İfadede beklenmeyen \"{0}\"",
+  "en": "Unexpected \"{0}\" in the expression",
+  "pattern": true
+ },
+ {
+  "k": "Geometri paketi yok: {0}",
+  "en": "No geometry package: {0}",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" parametresi hatalı",
+  "en": "Parameter \"{0}\" is invalid",
+  "pattern": true
+ },
+ {
+  "k": "{0} – {1}: en kısa mesafe {2} {3}",
+  "en": "{0} – {1}: shortest distance {2} {3}",
+  "pattern": true
+ },
+ {
+  "k": "{0} üç bileşenli olmalı",
+  "en": "{0} must have three components",
+  "pattern": true
+ },
+ {
+  "k": "{0}: geçersiz dosya adı",
+  "en": "{0}: invalid file name",
+  "pattern": true
+ },
+ {
+  "k": "{0}: geçersiz yama adı {1}",
+  "en": "{0}: invalid patch name {1}",
+  "pattern": true
+ },
+ {
+  "k": "Geometri okunamadı: {0}",
+  "en": "Geometry could not be read: {0}",
+  "pattern": true
+ },
+ {
+  "k": "İfadede fazladan \"{0}\"",
+  "en": "Extra \"{0}\" in the expression",
+  "pattern": true
+ },
+ {
+  "k": "{0} ad listesi olmalı",
+  "en": "{0} must be a list of names",
+  "pattern": true
+ },
+ {
+  "k": "{0}: değer sayı değil",
+  "en": "{0}: the value is not a number",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" ayrılmış bir ad",
+  "en": "\"{0}\" is a reserved name",
+  "pattern": true
+ },
+ {
+  "k": "Yüzler arası açı {0}°",
+  "en": "Angle between faces {0}°",
+  "pattern": true
+ },
+ {
+  "k": "{0} (taslak ölçüsü): {1}",
+  "en": "{0} (sketch dimension): {1}",
+  "pattern": true
+ },
+ {
+  "k": "mesh kurulamadı: {0}",
+  "en": "mesh could not be set up: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: MRF verisi yok",
+  "en": "{0}: no MRF data",
+  "pattern": true
+ },
+ {
+  "k": "{0}: STL verisi yok",
+  "en": "{0}: no STL data",
+  "pattern": true
+ },
+ {
+  "k": "Döngüsel tanım: {0}",
+  "en": "Circular definition: {0}",
+  "pattern": true
+ },
+ {
+  "k": "İfadede \"{0}\" eksik",
+  "en": "\"{0}\" is missing in the expression",
+  "pattern": true
+ },
+ {
+  "k": "Kenar uzunluğu {0} {1}",
+  "en": "Edge length {0} {1}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: duran yamalar",
+  "en": "{0}: stationary patches",
+  "pattern": true
+ },
+ {
+  "k": "{0}: dönen yamalar",
+  "en": "{0}: rotating patches",
+  "pattern": true
+ },
+ {
+  "k": "Bilinmeyen ad: {0}",
+  "en": "Unknown name: {0}",
+  "pattern": true
+ },
+ {
+  "k": "Geçersiz alan: {0}",
+  "en": "Invalid field: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0} (gönderilmedi)",
+  "en": "{0} (not sent)",
+  "pattern": true
+ },
+ {
+  "k": "{0}: dik yön katı",
+  "en": "{0}: transverse factor",
+  "pattern": true
+ },
+ {
+  "k": "{0} – {1}: kesişiyor",
+  "en": "{0} – {1}: intersecting",
+  "pattern": true
+ },
+ {
+  "k": "Geometri {0} / {1}",
+  "en": "Geometry {0} / {1}",
+  "pattern": true
+ },
+ {
+  "k": "Alan yok: {0}",
+  "en": "No such field: {0}",
+  "pattern": true
+ },
+ {
+  "k": "otomatik: {0}",
+  "en": "automatic: {0}",
+  "pattern": true
+ },
+ {
+  "k": "{0}: merkez",
+  "en": "{0}: center",
+  "pattern": true
+ },
+ {
+  "k": "{0}: seviye",
+  "en": "{0}: level",
+  "pattern": true
+ },
+ {
+  "k": "{0}: eksen",
+  "en": "{0}: axis",
+  "pattern": true
+ },
+ {
+  "k": "{0} (ölçü)",
+  "en": "{0} (dimension)",
+  "pattern": true
+ }
+]

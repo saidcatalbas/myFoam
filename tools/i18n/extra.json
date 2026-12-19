@@ -122,5 +122,6 @@
  "Radyus (yuvarlatma)": "Fillet (round)",
  "radyus": "fillet",
  "pah": "chamfer",
- "kaynak": "source"
+ "kaynak": "source",
+ "Yinele (Ctrl+Y)": "Redo (Ctrl+Y)"
 }

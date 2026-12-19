@@ -328,12 +328,21 @@ async function snappyTab(root) {
 
   // çok bölgeli: tek locationInMesh yerine bölge başına nokta (locationsInMesh); ikisi birlikte yazılamaz
   const multi = cmc.locationsInMesh !== undefined && cmc.locationsInMesh !== null;
+  const sm2 = S.summary.mesh2d || {};
   if (mr && mr.cadFileChanged) root.appendChild(surfaceChangedBox(mr));
   if (mr && !surfFiles.includes(mr.cad.file)) {
     root.appendChild(h('div.warn-box', `CAD panelinden çok bölgeli model dışa aktarıldı (${mr.cad.file}) ama bu snappyHexMeshDict o dosyayı kullanmıyor. `,
       btn('Sihirbazla yeniden oluştur', rebuildSnappy, { small: true, icon: 'wand', cls: 'box-btn' })));
   } else if (mr && !multi) {
     root.appendChild(h('div.warn-box', 'Bu vaka çok bölgeli ama snappyHexMeshDict içinde bölge noktaları (locationsInMesh) yok: mesh tek bölge olarak çıkar. ',
+      btn('Sihirbazla yeniden oluştur', rebuildSnappy, { small: true, icon: 'wand', cls: 'box-btn' })));
+  } else if (!mr && sm2.active && !sm2.dicts) {
+    // CAD'den 2B dilim gönderildi (ya da yeniden gönderildi): sözlük 2B kuruluma (kapaksız kopya) ait değil
+    root.appendChild(h('div.warn-box', `CAD panelinden 2B model gönderildi (${sm2.record.file}) ama bu snappyHexMeshDict 2B kurulum için yazılmamış ya da eski gönderime ait. 2B mesh için sihirbazı yeniden çalıştırın. `,
+      btn('Sihirbazla yeniden oluştur', rebuildSnappy, { small: true, icon: 'wand', cls: 'box-btn' })));
+  } else if (!mr && sm2.slab && !sm2.dicts) {
+    // 2B kurulumdan kalan kutu ve sözlük: model 3B gönderildi ya da 2B kayıt silindi
+    root.appendChild(h('div.warn-box', 'Arka plan kutusu ve bu snappyHexMeshDict eski bir 2B kurulumdan kalmış (model 3B olarak gönderildi): mesh için sihirbazı yeniden çalıştırın. ',
       btn('Sihirbazla yeniden oluştur', rebuildSnappy, { small: true, icon: 'wand', cls: 'box-btn' })));
   } else if (mr && mr.snappyStale) {
     // model yeniden dışa aktarılmış: sözlük eski yüzey adlarını (bölge / arayüz) taşıyor
@@ -436,7 +445,9 @@ async function snappyTab(root) {
     }
     rsec.body.appendChild(c);
   }
-  const notRefined = geoNames.filter((n, i) => !rs[n] && ['triSurfaceMesh', 'distributedTriSurfaceMesh', undefined].includes(geoEntries[i][1]?.type));
+  // CAD zone bodies are refinement regions / cellZone sources, not wall surfaces: no "add surface refinement" hint for them
+  const czGeo = new Set((((S.summary.cadzones || {}).generated || {}).geometry) || []);
+  const notRefined = geoNames.filter((n, i) => !rs[n] && !czGeo.has(geoEntries[i][0]) && ['triSurfaceMesh', 'distributedTriSurfaceMesh', undefined].includes(geoEntries[i][1]?.type));
   for (const n of notRefined) {
     rsec.body.appendChild(h('div.hstack', h('span.muted.grow', `${n} için yüzey inceltme yok`),
       btn('Ekle', async () => { await setDict(SN, ['castellatedMeshControls', 'refinementSurfaces', n], { level: '(2 3)', patchInfo: { type: 'wall' } }); navigate('mesh'); }, { small: true })));
@@ -713,7 +724,11 @@ function runBar(binfo, loc, cht) {
     h('div.btn-row',
       btn('Mesh oluştur', async () => {
         const steps = [];
-        if (st.features && S.summary.dicts['system/surfaceFeatureExtractDict']) steps.push({ app: 'surfaceFeatureExtract' });
+        // 2B vaka (CAD dilimi): kenar dosyası kullanılmaz; mesh back yamasından tek hücre kalınlıkta yeniden kurulur
+        let two = null;
+        try { two = await api.get('mesh2d', { case: S.case }); } catch { two = null; }
+        const two2d = !!(two && two.record && two.dicts && !cht);
+        if (st.features && !two2d && S.summary.dicts['system/surfaceFeatureExtractDict']) steps.push({ app: 'surfaceFeatureExtract' });
         steps.push({ app: 'blockMesh' });
         if (st.parallel && st.np > 1) {
           steps.push({ app: 'decomposePar', args: ['-force', '-copyZero'], np: st.np });
@@ -722,6 +737,16 @@ function runBar(binfo, loc, cht) {
         } else {
           steps.push({ app: 'snappyHexMesh', args: ['-overwrite'] });
         }
+        if (two2d) {   // reconstructParMesh'ten sonra
+          steps.push({ app: 'extrudeMesh', name: 'extrudeMesh (2B: tek hücre kalınlık)' }, { fn: 'mesh2DEmpty', name: '2B: front / back → empty' });
+        } else if (two && two.slab && !cht) {
+          // 2B dilim kutusu duruyor ama kurulum bu dışa aktarıma ait değil (model yeniden gönderildi ya da 3B'ye geçildi)
+          toast('Arka plan kutusu eski bir 2B kurulumdan kalmış: snappyHexMeshDict sihirbazını yeniden çalıştırın (2B ya da 3B).', 'error', 10000);
+          return;
+        } else if (two && two.record && !cht) {
+          toast('Vakada 2B kaydı var ama mesh sözlükleri 3B: mesh 3B kurulacak. 2B için snappy sihirbazını 2B kipte çalıştırın.', 'info', 9000);
+        }
+        if (!cht && S.summary.cadzones && S.summary.cadzones.cellZones) steps.push(...CAD_ZONE_STEPS);
         steps.push({ app: 'checkMesh', args: ['-writeSets', 'vtk'], allowFail: true });
         const split = !!(cht && st.split);
         if (split) {
@@ -836,12 +861,35 @@ function blSections(data) {
 const IO_RE = /inlet|outlet|inflow|outflow|giris|cikis|farfield|atmosphere/i;
 // far-field faces of a CAD flow domain (Akış alanı: tünel − gövde): not walls, no layers, background resolution
 const FAR_RE = /^(sides?|top|bottom|farfield|freestream|symmetry)$/i;
+/** CAD bölge gövdeleri (MRF / gözenekli): mesh'ten sonra STL'lerinin içindeki hücreler cellZone olur */
+const CAD_ZONE_STEPS = [{ app: 'topoSet', args: ['-dict', 'system/topoSetDict.cadZones'], name: 'topoSet (CAD bölgeleri)' },
+  { fn: 'cadZonesCheck', name: 'CAD bölgeleri denetimi' }];
 
 function snappyWizard() {
-  const hasBM = !!(S.summary.dicts && S.summary.dicts[BM]);
-  const st = { level: '(2 3)', feature: '3', layers: '3', mode: 'external', box: true, bg: !hasBM, U: '', L: '', yp: '', force: false };
-  const files = (S.summary.surfaces || []).filter((f) => !f.endsWith('.eMesh'));
+  // a 2D slice's background box (back / front patches) is never reused for a 3D mesh: it is rewritten
+  const sm2 = S.summary.mesh2d || {};
+  const hasBM = !!(S.summary.dicts && S.summary.dicts[BM]) && !sm2.slab;
+  const st = { level: '(2 3)', feature: '3', layers: '3', mode: 'external', box: true, bg: !hasBM, U: '', L: '', yp: '', force: false, twoD: false };
+  // the cap-free copy of a 2D slice (<model>_2d.stl) is the 2D set-up's own: never meshed as a surface of its own;
+  // CAD zone bodies (and their 2D copies) are not walls: the server adds them to the dictionary as refinement regions
+  const zoneFiles = new Set(((S.summary.cadzones || {}).files) || []);
+  const files = (S.summary.surfaces || []).filter((f) => !f.endsWith('.eMesh') && f !== sm2.side && !zoneFiles.has(f));
   snappyScene(files, null).catch(() => {});
+  // 2D case from a CAD slice ({record, active, dicts} from the server): only the slice's surface is meshed
+  let m2 = null;
+  const twoOn = () => !!(st.twoD && m2 && m2.active);
+  const used = () => (twoOn() ? [m2.record.file] : files);
+  const sel = (infos) => infos.filter(([f]) => used().includes(f));
+  const twoBox = h('div');
+  /** 2B arka plan kutusu (sunucudaki mesh2d.setup ile aynı kural): xy %2 pay, z dilimin üstünde iki küp hücre */
+  const bg2d = (b) => {
+    const r = m2.record;
+    const pad = 0.02 * Math.max(b[1][0] - b[0][0], b[1][1] - b[0][1]);
+    const sx = b[1][0] - b[0][0] + 2 * pad, sy = b[1][1] - b[0][1] + 2 * pad;
+    const h0 = +Math.min(Math.sqrt(sx * sy / 20000), Math.min(sx, sy) / 10).toPrecision(2);
+    const mn = [b[0][0] - pad, b[0][1] - pad, r.z1], mx = [b[1][0] + pad, b[1][1] + pad, r.z1 + 2 * h0];
+    return { mn, mx, cells: [Math.ceil(sx / h0 - 1e-9), Math.ceil(sy / h0 - 1e-9), 2], h0 };
+  };
   const regionInfo = h('div');
   const openBox = h('div');
   const est = estimateBox();
@@ -865,6 +913,7 @@ function snappyWizard() {
   };
   /** arka plan kutusu: yeni oluşturulacaksa autoBackground, varsa blockMeshDict */
   const bgFor = async (bounds) => {
+    if (twoOn() && bounds) return bg2d(bounds);
     if (!hasBM && st.bg && bounds) { const a = autoBackground({ mn: bounds[0], mx: bounds[1] }, st.mode); return { mn: a.mn, mx: a.mx, cells: a.cells, h0: a.size }; }
     if (hasBM) {
       try {
@@ -886,9 +935,10 @@ function snappyWizard() {
   const ypPlan = async () => {
     const yp = +st.yp, U = +st.U;
     if (!(yp > 0) || !(U > 0)) return null;
-    const b = boundsOf(await getInfos());
+    const b = boundsOf(sel(await getInfos()));
     if (!b) return null;
-    const span = b[1].map((x, i) => x - b[0][i]);
+    // 2D: z is the slice thickness, not a flow length (it would make L = T)
+    const span = b[1].map((x, i) => x - b[0][i]).slice(0, twoOn() ? 2 : 3);
     const L = +st.L > 0 ? +st.L : (st.mode === 'internal' ? Math.min(...span.filter((x) => x > 1e-9)) : Math.max(...span));
     const w = wallUnits({ U, L, nu: 1.5e-5, flow: st.mode === 'internal' ? 'internal' : 'external' });
     const t1 = heightForYplus(yp, w);
@@ -900,14 +950,14 @@ function snappyWizard() {
     return { t1, N, r, L, hcell, yp, U, tooBig: hcell ? t1 > 0.8 * hcell : false };
   };
   const refresh = async () => {
-    const b = boundsOf(await getInfos());
+    const b = boundsOf(sel(await getInfos()));
     if (!b) return;
     const lv = nums(st.level);
     const bg = await bgFor(b);
     const plan = await ypPlan();
     const regions = st.box && st.mode === 'external' ? [wakeFor(b)] : [];
-    est.update({ files, level: [lv[0] || 0, lv[1] ?? lv[0] ?? 0], feature: +st.feature || 0, nBetween: 3, layers: plan ? plan.N : (+st.layers || 0), mode: st.mode,
-      bg: bg ? { mn: bg.mn, mx: bg.mx, cells: bg.cells } : undefined, regions });
+    est.update({ files: used(), level: [lv[0] || 0, lv[1] ?? lv[0] ?? 0], feature: twoOn() ? 0 : (+st.feature || 0), nBetween: 3, layers: plan ? plan.N : (+st.layers || 0), mode: st.mode,
+      bg: bg ? { mn: bg.mn, mx: bg.mx, cells: bg.cells } : undefined, regions, twoD: twoOn() });
     clear(ypBox);
     if (plan) {
       ypBox.append(h('div', `Hedef y+ ≈ ${plan.yp} (U = ${plan.U} m/s, L = ${fmt(plan.L, 3)} m, ν = 1.5e-5): ilk katman Δy₁ = ${fmt(plan.t1, 3)} m, ${plan.N} katman, büyüme oranı ${plan.r}`
@@ -938,10 +988,32 @@ function snappyWizard() {
       regionInfo.append(h('div.info-box', `${domains.join(', ')} kapalı bir akış alanı (inlet/outlet yüzeyleri var): akışkan geometrinin İÇİNDE, bu yüzden "İç akış" seçildi. `
         + 'Uzak alan yüzleri (sides/symmetry, inlet, outlet) arka plan çözünürlüğünde kalır; gövde yüzeyleri inceltilir ve katman alır.'));
     }
+    try { m2 = await api.get('mesh2d', { case: S.case }); } catch { m2 = null; }
+    if (m2 && m2.active) {
+      st.twoD = true;
+      const others = files.filter((f) => f !== m2.record.file);
+      twoBox.append(h('div.form',
+        row('2B (XY, tek hücre kalınlık)', toggle(st.twoD, (v) => { st.twoD = v; apply2D(); refresh(); }),
+          'CAD panelinden 2B model gönderildi. snappyHexMesh dilimin z\'de uzatılmış kapaksız bir kopyasında, dilimin üstündeki küp hücreli bir kutuda çalışır; ardından extrudeMesh mesh\'i tek hücre kalınlıkta dilimin kendi yerinde (z0 … z1) yeniden kurar, front / back "empty" olur.')),
+        h('div.faint', `Dilim: ${m2.record.file}, z = ${fmt(m2.record.z0, 4)} … ${fmt(m2.record.z1, 4)} m. 2B kipte arka plan kutusu (blockMeshDict) her zaman yeniden yazılır, eskisi yedeklenir; snappyHexMesh dilimin kapaksız kopyasını (${m2.side}) meshler, kenar inceltmesi kullanılmaz.`),
+        others.length ? h('div.warn-box', `2B mesh yalnız ${m2.record.file} ile kurulur; ${others.join(', ')} dışarıda kalır (gerekmiyorsa Geometri panelinden silin).`) : null);
+      apply2D();
+    }
     refresh();
   })();
+  /** 2B açıkken akış tipi iç akış, arka plan ve iz kutusu satırları gizli */
+  const apply2D = () => {
+    const on = twoOn();
+    if (on) { st.mode = 'internal'; modeSel.value = 'internal'; }
+    modeSel.disabled = on;
+    for (const r of [bgRow, wakeRow]) if (r) r.style.display = on ? 'none' : '';
+    snappyScene(used(), null).catch(() => {});
+  };
   const chg = (k) => (v) => { st[k] = v; refresh(); };
   const modeSel = select([['external', 'Dış akış — gövdenin etrafı tutulur'], ['internal', 'İç akış — geometrinin içi tutulur (boru, kanal, CAD akış alanı)']], st.mode, chg('mode'));
+  const wakeRow = row('İz bölgesi inceltme kutusu (dış akış)', toggle(st.box, chg('box')), 'Gövdenin arkasında (2 boy) yüzey min seviyesinin bir altıyla inceltilir. Daha ince iz için kutuyu snappyHexMesh sekmesindeki bölge inceltmesinden yükseltin.');
+  const bgRow = hasBM ? null : row('Arka plan kutusunu (blockMesh) da oluştur', toggle(st.bg, chg('bg')),
+    `${sm2.slab ? 'blockMeshDict eski bir 2B kurulumun kutusu (yedeklenip yeniden yazılır).' : 'blockMeshDict yok.'} Açıkken geometriyi saran kutu otomatik yazılır (dış akışta rüzgar tüneli, iç akışta %2 pay).`);
   const sec = section('snappyHexMeshDict sihirbazı', {},
     files.length ? h('div.info-box', `Geometri: ${files.join(', ')}`) : h('div.warn-box', 'constant/triSurface içinde geometri yok. Önce Geometri panelinden STL yükleyin ya da CAD panelinde çizin.'),
     regionInfo,
@@ -956,13 +1028,14 @@ function snappyWizard() {
         'Seçilirse ilk katman kalınlığı akış hızından düz levha/kanal korelasyonuyla hesaplanıp mutlak boyutla yazılır (firstLayerThickness).'),
       row('Akış hızı (hedef y+ için)', input(st.U, chg('U'), { cls: 'num', placeholder: 'm/s' })),
       row('Referans uzunluk', input(st.L, chg('L'), { cls: 'num', placeholder: 'boş = geometriden' }), 'Dış akışta gövde boyu, iç akışta kanal çapı (en küçük boyut) alınır.'),
-      row('İz bölgesi inceltme kutusu (dış akış)', toggle(st.box, chg('box')), 'Gövdenin arkasında (2 boy) yüzey min seviyesinin bir altıyla inceltilir. Daha ince iz için kutuyu snappyHexMesh sekmesindeki bölge inceltmesinden yükseltin.'),
-      hasBM ? null : row('Arka plan kutusunu (blockMesh) da oluştur', toggle(st.bg, chg('bg')),
-        'blockMeshDict yok. Açıkken geometriyi saran kutu otomatik yazılır (dış akışta rüzgar tüneli, iç akışta %2 pay).')),
+      wakeRow,
+      bgRow),
+    twoBox,
     est, ypBox,
     h('div.btn-row.end', btn('Oluştur', async () => {
       if (!files.length) { toast('Geometri yok', 'warn'); return; }
-      const infos = await getInfos();
+      const two = twoOn();
+      const infos = sel(await getInfos());
       const openFiles = infos.filter(([, i]) => i && !i.closed && !(i.multiRegion && !i.openEdges)).map(([f]) => f);
       if (openFiles.length && !st.force) { toast(`${openFiles.join(', ')} kapalı değil: onarın ya da "Yine de devam et"i açın`, 'error', 8000); openBox.scrollIntoView({ behavior: 'smooth' }); return; }
       const geometry = [];
@@ -974,7 +1047,16 @@ function snappyWizard() {
       const plan = await ypPlan();
       // arka plan kutusu (yoksa oluştur); yama adları CAD bölge adlarıyla çakışmasın
       let bgPatches = [];
-      if (!hasBM && st.bg && bounds) {
+      let meshInfos = infos;
+      if (two) {
+        // 2B: arka plan dilimin içinde (back / front yamalı); snappy kapaksız kopyayı meshler (kapaklar olsa kutunun
+        // kenar noktaları onlara yapışıp düzlemden çıkardı)
+        let r2;
+        try { r2 = await api.post('mesh2d/setup', { case: S.case }); } catch (e) { toast(e.message, 'error', 9000); return; }
+        invalidateDicts(BM);
+        bgPatches = ['background', 'back', 'front'];
+        meshInfos = [[r2.surface, { regions: r2.regions.map((name) => ({ name })), featureEdgeLength: 0, closed: true }]];
+      } else if (!hasBM && st.bg && bounds) {
         const a = autoBackground({ mn: bounds[0], mx: bounds[1] }, st.mode);
         if (st.mode !== 'external') for (const k of Object.keys(a.patches)) a.patches[k] = ['background', 'wall'];   // snappy hepsini siler
         await api.post('template/dict', { case: S.case, kind: 'blockMeshBox', params: { min: a.mn, max: a.mx, cells: a.cells, patches: a.patches, grading: [1, 1, 1] } });
@@ -985,10 +1067,10 @@ function snappyWizard() {
       }
       // aynı bölge adı birden çok dosyada (ya da arka plan kutusunda) varsa snappy'nin varsayılan "<geometri>_<bölge>" adı kalır
       const regCount = {};
-      for (const [, i] of infos) for (const r of ((i && i.regions) || [])) regCount[r.name] = (regCount[r.name] || 0) + 1;
+      for (const [, i] of meshInfos) for (const r of ((i && i.regions) || [])) regCount[r.name] = (regCount[r.name] || 0) + 1;
       for (const p of bgPatches) regCount[p] = (regCount[p] || 0) + 1;
       const nL = plan ? plan.N : (+st.layers > 0 ? st.layers : null);
-      for (const [f, i] of infos) {
+      for (const [f, i] of meshInfos) {
         const nm = f.replace(/\.(stl|obj|vtk|vtp|gz)$/gi, '').replace(/\./g, '_');
         const g = { file: f, type: 'triSurfaceMesh', name: nm };
         refinementSurfaces[nm] = { level: st.level, patchInfo: { type: 'wall' } };
@@ -1021,16 +1103,20 @@ function snappyWizard() {
       }
       let location = null;
       let chk = null;
-      try { const r = await api.post('locate', { case: S.case, mode: st.mode, files }); location = r.location; chk = r.check; } catch (e) { toast('locationInMesh bulunamadı: ' + e.message + ' — snappyHexMesh sekmesinde 3B görünümde yüzeye tıklayarak seçin', 'warn', 9000); }
+      try { const r = await api.post('locate', { case: S.case, mode: st.mode, files: used() }); location = r.location; chk = r.check; } catch (e) { toast('locationInMesh bulunamadı: ' + e.message + ' — snappyHexMesh sekmesinde 3B görünümde yüzeye tıklayarak seçin', 'warn', 9000); }
       const layerParams = plan ? { relativeSizes: 'false', firstLayerThickness: +plan.t1.toPrecision(4), expansionRatio: plan.r,
         finalLayerThickness: null, thickness: null, minThickness: +(0.1 * plan.t1).toPrecision(3) } : undefined;
-      await api.post('template/dict', { case: S.case, kind: 'snappy', params: { geometry, refinementSurfaces, location: location || [0, 0, 0], features, regions, layers, addLayers: +nL > 0, layerParams } });
-      await api.post('template/dict', { case: S.case, kind: 'surfaceFeatureExtract', params: { files, angle: 150 } });
+      // 2B: açık kenarlar (dilimin z0 / z1 kenarları) özellik sayılmasın; köşeler örtük özellik yakalamayla
+      const snapControls = two ? { explicitFeatureSnap: 'false', implicitFeatureSnap: 'true' } : undefined;
+      // sunucu, vakada CAD bölge gövdesi kaydı varsa onları (geometri + refinementRegions) bu sözlüğe yeniden ekler
+      const wr = await api.post('template/dict', { case: S.case, kind: 'snappy', params: { geometry, refinementSurfaces, location: location || [0, 0, 0], features, regions, layers, addLayers: +nL > 0, layerParams, snapControls } });
+      for (const n of wr.notes || []) toast(n, 'info', 9000);
+      if (!two) await api.post('template/dict', { case: S.case, kind: 'surfaceFeatureExtract', params: { files: used(), angle: 150 } });
       await api.post('mesh/intent', { case: S.case, mode: st.mode }).catch(() => {});
       invalidateDicts(SN);
       await refreshSummary();
       const where = chk ? (chk.inside.length ? 'geometrinin içinde (iç akış)' : 'geometrinin dışında (dış akış)') : '';
-      toast(`snappyHexMeshDict oluşturuldu${!hasBM && st.bg ? ' (+ arka plan blockMeshDict)' : ''}. locationInMesh = ${location ? vstr(location) : '—'} ${where}`, location ? 'ok' : 'warn', 8000);
+      toast(`snappyHexMeshDict oluşturuldu${two ? ' (2B: arka plan kutusu, kapaksız kopya ve extrudeMeshDict; Mesh oluştur extrudeMesh\'i ekler)' : !hasBM && st.bg ? ' (+ arka plan blockMeshDict)' : ''}. locationInMesh = ${location ? vstr(location) : '—'} ${where}`, location ? 'ok' : 'warn', 8000);
       navigate('mesh', 'snappy:locationInMesh');
     }, { primary: true, icon: 'wand' })));
   return sec;

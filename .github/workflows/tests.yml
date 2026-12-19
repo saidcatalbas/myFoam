@@ -69,7 +69,25 @@ jobs:
         run: node tests/cad/test_constraints.mjs
       - name: CAD fillets and chamfers (edges, mitres, corners, model step)
         run: node tests/cad/test_fillet.mjs
+      - name: CAD panel rules (selection actions, steps to mesh, sketch constraint picks)
+        run: node tests/cad/test_workflow.mjs
       - name: CAD partition (regions, seed points, single-copy interfaces)
         run: node tests/cad/test_partition.mjs
+      - name: CAD ready shapes and 2D flow domains
+        run: node tests/cad/test_shapes.mjs
+      - name: 2D mesh set-up (record, cap-free copy, background box, estimate)
+        run: /usr/bin/python3 tests/test_mesh2d.py --unit
+      - name: CAD measure tool (distance, edge, face area, angle, body info, clearance)
+        run: node tests/cad/test_measure.mjs
+      - name: CAD model parameters (expressions, linked dimensions, following flow domain, geometry worker)
+        run: node tests/cad/test_params.mjs
+      - name: CAD zone bodies (roles, export package, checks)
+        run: node tests/cad/test_zones.mjs
+      - name: CAD zone dictionaries (refinementRegions, topoSet, MRFProperties, fvOptions)
+        run: /usr/bin/python3 tests/test_cadzones.py --unit
+      - name: Parametric Study with a CAD parameter (plan, geometry upload, background fit, pipeline)
+        run: /usr/bin/python3 tests/test_study_cad.py --unit
       - name: CAD multi-region export (convert, mesh, split, check)
         run: /usr/bin/python3 tests/test_cad_regions.py
+      - name: CAD 2D case (export, snappyHexMesh, extrudeMesh, empty patches, simpleFoam)
+        run: /usr/bin/python3 tests/test_cad_2d.py
