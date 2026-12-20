@@ -81,6 +81,23 @@ All notable changes to myFoam. Dates are in YYYY-MM-DD.
   mesh"; every mesh job now removes them first.
 - Fixed: in a light model with a hidden body or an unused sketch, *Save to triSurface* and the multi-region export
   could refuse forever with "the result has not been updated yet".
+- **cfMesh in the Windows package.** The Mesh panel's cfMesh section (*Tools* tab: cartesianMesh, tetMesh, pMesh,
+  cartesian2DMesh) now works in the Windows package too. cfMesh v2606 is built for Windows with the package's own
+  tools and comes inside `myFoam.exe`, so the single-file update brings it (installs older than 1.8.0 need the full
+  package). The *Mesher* list shows only the meshers that are installed. All cfMesh programs are included except
+  `FMSToVTK` (an FMS → VTK converter myFoam does not use). Each release also publishes the built cfMesh source with
+  myFoam's Windows changes (`cfmesh-src-v2606.zip`, GPL v3).
+- Starting the Windows package is a little faster: when the runtime files carried by the exe are already in place,
+  they are no longer compared one by one at every start, only checked to be there; a file that went missing (deleted
+  by hand or by an antivirus program) is put back at the next start.
+- Fixed (Windows, Compiler): a project file that includes `"Time.H"` itself, before any other OpenFOAM header, got
+  the system's `time.h` and failed with errors about `Foam::Time`; OpenFOAM's headers are now found first. Include
+  OpenFOAM headers with quotes (`#include "fvCFD.H"`), as OpenFOAM's own code does: `#include <fvCFD.H>` is no
+  longer found.
+- Fixed: meshes written by cfMesh could not be shown in the 3D view or the mesh summary: their faces are written in
+  binary as a plain face list ("invalid literal for int()"), and their neighbour list has an entry for every face,
+  with -1 for boundary faces ("'list' argument must have no negative elements"). Binary mesh files from OpenFOAM
+  builds with 64-bit labels were also read as 32-bit.
 
 ## 1.11.0 — 2026-12-14
 

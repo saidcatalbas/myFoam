@@ -16,7 +16,7 @@ Teknik başvuru: [docs/REFERANS.md](docs/REFERANS.md)
 |---|---|
 | **CAD** | Geometri oluşturan her şey tek *Ekle* menüsünde, yanında yalnız seçime uyan işlemler; **Adımlar** listesi (geometri → akış alanı → yüz adları → *Mesh'e gönder*) kalan işi gösterir ve modeli tek tıkla snappyHexMesh sihirbazına götürür. XY / XZ / YZ düzlemlerinde ya da bir gövde yüzünde 2B taslak (çizgi, yay, daire, dikdörtgen, çokgen, eğri; köşe yuvarlama, pah, kırpma, ayna, ofset; yakalama, sayısal koordinat girişi, DXF ve nokta listesi içe aktarma), **ölçüler ve geometrik kısıtlar** (yatay, dikey, çakışık, paralel, dik, teğet, eşit, eşmerkezli, simetrik, sabit…; kalan serbestlik derecesi gösterilir, ölçü değişince katılar güncellenir) ve taslaktan katı: çekme (eğimli), döndürme, süpürme, loft. Parametrik katılar (kutu, silindir, küre, koni, simit, boru, kama, dirsek, STL içe aktarma) ve yüzleri adlı **hazır CFD şekilleri** (NACA kanat profili, düz boru, T-bağlantı, venturi / lüle, kanatçıklı soğutucu), birleştir / çıkar / kesiştir, dizi, dönüşümler, 3B görünümde seçilen kenarlara **radyus ve pah**. Yüzlere 3B'de tıklayarak ad verin; adlar mesh yamaları olur. Her ölçü kutusunda ve taslak ölçüsünde **adlı parametreler** (`D = 0.1`) ve ifadeler (`D/2`); **ölçüm aracı** (mesafe, kenar, yüz alanı, açı, gövde boyutu, gövdeler arası boşluk). Akış alanı (rüzgar tüneli / kanal) sihirbazı; alan boyutu değişen **gövdeyi izler**. **Bölge gövdeleri**: bir gövdeye inceltme, dönen (MRF) ya da gözenekli rol verin, *Mesh'e gönder* `refinementRegions`, cellZone (`topoSet`), `MRFProperties` ve `fvOptions`'taki gözeneklilik girdisini kurar. **2B vakalar**: 2B akış alanı (ya da öyle çekilmiş bir taslak) tek hücre kalınlıkta meshlenir — snappyHexMesh, ardından extrudeMesh; `front` / `back` mesh'te ve alanlarda `empty` olur. Kapalı, çok bölgeli STL dışa aktarır. **Bölgelere ayır**: iç içe ya da birbirine değen gövdeler (boru cidarı ve içindeki akışkan) ayrı akışkan ve katı bölgeler olarak tutulur, tek adımda çok bölgeli (CHT) vaka olarak dışa aktarılır. |
 | **Geometri** | STL/OBJ/VTK içe aktarma, kapalılık ve normal denetimi, birim dönüştürme, surfaceCheck / surfaceFeatureExtract. |
-| **Mesh** | blockMesh ve snappyHexMesh sihirbazları (inceltme seviyeleri, hedef y+'dan katmanlar, `locationInMesh`'i 3B'de tıklayarak koyma), Fluent/Gmsh/STAR/… mesh içe aktarma, kötü hücreleri 3B'de gösteren checkMesh, mesh'ten önce hücre sayısı tahmini, her mesh işinden sonra otomatik **y+ raporu**. Bölge sihirbazı çok bölgeli CAD modellerini mesh'ler, mesh'i bölgelere ayırır ve her bölgenin ve arayüzün oluştuğunu denetler. |
+| **Mesh** | blockMesh ve snappyHexMesh sihirbazları (inceltme seviyeleri, hedef y+'dan katmanlar, `locationInMesh`'i 3B'de tıklayarak koyma), cfMesh (cartesianMesh, tetMesh, pMesh; Windows paketinde de), Fluent/Gmsh/STAR/… mesh içe aktarma, kötü hücreleri 3B'de gösteren checkMesh, mesh'ten önce hücre sayısı tahmini, her mesh işinden sonra otomatik **y+ raporu**. Bölge sihirbazı çok bölgeli CAD modellerini mesh'ler, mesh'i bölgelere ayırır ve her bölgenin ve arayüzün oluştuğunu denetler. |
 | **Hazır başlangıç vakaları** | Tek tıkla mesh'lenip çözülen, parametreli hazır vakalar: kayan (AMI) rotorlu karıştırma tankı, salınan ve overset silindir, girdap kaynaklı titreşimde yaylı silindir (6 serbestlik derecesi), parçacıklı kanal (MPPICFoam), metan–hava karşıt akış alevi (reactingFoam), kavitasyonlu venturi, soğuk duvarda yoğuşma. |
 | **Fizik** | 20+ çözücü şablonu, laminer/RAS/LES modeller, taşınım ve termofiziksel özellikler, MRF, gözeneklilik, fvOptions. Hareketli mesh (katı cisim dönmesi ve salınımı, AMI, overset, mesh deformasyonu, 6 serbestlik dereceli cisimler), Lagrange parçacık bulutları, yanma ve kimya, kavitasyon ve faz değişimi; her biri kendi formuyla. Çözücü ya da model değiştirmek sınır koşullarınızı korur. |
 | **Eşlenik ısı transferi (CHT)** | Akışkan ve katı bölgeler birlikte çözülür (`chtMultiRegionSimpleFoam`, `chtMultiRegionFoam`): malzeme ve ısı kaynağıyla bölge listesi; topoSet, snappyHexMesh bölge noktaları ya da içe aktarılan mesh'ten hücre bölgeleri; tek tıkla bölgelere ayırma; ısıl olarak bağlı arayüzler; her kurulum panelinde bölge seçimi; tüm bölgelerde tek renk ölçeğinde sıcaklık; yüzey başına salım katsayısıyla ısıl ışınım (fvDOM / P1). Sonuçlar: kararlı enerji dengesi, her duvar ve arayüzden geçen ısı, ısı taşınım katsayısı h ve Nusselt sayısı, en sıcak nokta, 3B'de duvar ısı akısı. OpenFOAM'un CHT örnekleri olduğu gibi çalışır. |
@@ -60,7 +60,8 @@ Kayıpsız düzenleme: formlar OpenFOAM sözlüklerinde yalnızca değiştirdiğ
 3. `myFoam.exe`'yi çalıştırın.
 
 Her şey klasörün içindedir (`runtime\`): OpenFOAM v2606 (OpenCFD'nin resmi Windows derlemesi), numpy'lı gömülü
-Python, paralel çözüm için Microsoft MPI ve kendi kodunuzu derlemek için MSYS2/GCC. İlk açılış, Windows Defender
+Python, paralel çözüm için Microsoft MPI, cfMesh (myFoam'un Windows için derlediği) ve kendi kodunuzu derlemek
+için MSYS2/GCC. İlk açılış, Windows Defender
 dosyaları taradığı için ~30–60 sn sürebilir; sonrakiler birkaç saniyedir. Exe kod imzalı olmadığından Windows
 "bilinmeyen yayımcı" uyarısı gösterebilir: *Ek bilgi → Yine de çalıştır*.
 
@@ -159,6 +160,9 @@ node tests/cad/test_params.mjs       # model parametreleri ve ifadeler, gövdeyi
 node tests/cad/test_zones.mjs        # bölge gövdeleri (inceltme / MRF / gözenekli) ve dışa aktarma paketi
 python3 tests/test_cadzones.py       # vakada bölge gövdeleri: sözlükler, topoSet, cellZone'lar (--unit: OpenFOAM'suz)
 python3 tests/test_study_cad.py      # CAD parametreli Parametrik Çalışma (--unit: OpenFOAM'suz)
+python3 tests/test_build_cfmesh.py --unit  # Windows paketi için cfMesh derleme betiği (OpenFOAM'suz)
+python3 tests/test_cfmesh.py         # uçtan uca cfMesh: meshDict, her mesher + checkMesh (cfMesh yoksa SKIP)
+python3 tests/test_polymesh_unit.py  # mesh yüz okuyucu: ascii / ikili yüz listeleri, 64 bit etiket (OpenFOAM'suz)
 ```
 
 Windows'ta `tools\test-native.ps1 -Sandbox <klasör> -Port <port> tests\test_x.py …` testleri paketteki
@@ -167,7 +171,7 @@ dosyasında.
 
 GitHub Actions ([.github/workflows/tests.yml](.github/workflows/tests.yml)) her push ve pull request'te hızlı
 testleri çalıştırır — OpenCFD'nin apt deposundan OpenFOAM v2606 kurulu Ubuntu 24.04: test vakaları, sözlük
-ayrıştırıcı, mesh okuyucular, kurulum kuralları, güncelleme denetimi, güvenlik, API duman testi, CAD çekirdeği, taslak kısıt çözücüsü, 3B radyus, CAD paneli kuralları, CFD şekilleri ve 2B vaka yolu, ölçüm aracı, model parametreleri, bölge gövdeleri ve çalışmalarda CAD parametresi —
+ayrıştırıcı, mesh okuyucular, kurulum kuralları, güncelleme denetimi, güvenlik, API duman testi, CAD çekirdeği, taslak kısıt çözücüsü, 3B radyus, CAD paneli kuralları, CFD şekilleri ve 2B vaka yolu, ölçüm aracı, model parametreleri, bölge gövdeleri, çalışmalarda CAD parametresi, cfMesh derleme betiği ve cfMesh'in kendisi —
 ayrıca bir lint işi (`python -m compileall`, her `web/js` dosyasına `node --check`). `tests/test_launcher.py`
 (yalnızca Windows) `myFoam.exe`'yi derler; çalışma ortamı katmanını ve güncelle-yeniden başlat döngüsünü denetler.
 
@@ -178,7 +182,7 @@ koymaz: herkes dilediği gibi indirebilir, kullanabilir, değiştirebilir, adın
 dağıtabilir — kişisel ya da ticari amaçla, değiştirerek ya da olduğu gibi. Kaynak belirtmek hoş olur ama zorunlu
 değildir. Yazılım **hiçbir garanti olmadan** sunulur; CFD sonuçlarına güvenmeden önce onları doğrulayın.
 
-Windows paketindeki üçüncü taraf bileşenler (OpenFOAM, Python, numpy, MS-MPI, MSYS2/GCC) kendi lisanslarına
+Windows paketindeki üçüncü taraf bileşenler (OpenFOAM, cfMesh, Python, numpy, MS-MPI, MSYS2/GCC) kendi lisanslarına
 tabidir — bkz. [NOTICE.md](NOTICE.md).
 
 Bu yazılım OpenCFD Limited tarafından onaylanmamış veya desteklenmemiştir. OpenCFD Limited, OpenFOAM yazılımının

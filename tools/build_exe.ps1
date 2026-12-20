@@ -6,11 +6,27 @@
 #   overlay.zip  runtime overlay: repo files that belong in runtime\ + idempotent fix-ups (see Launcher.cs, class Overlay)
 # Version: VERSION in server\app.py is the single source; it is stamped into the exe (BuildInfo.cs, AssemblyVersion)
 # and into the overlay manifest.
+#   -CfMesh <folder>: cfMesh built by tools\native\build_cfmesh.py (bin\, doc\, cfmesh-manifest.txt); its programs go
+#   into the overlay as openfoam/@FOAM@/site/<foam>/platforms/<wmoptions>/bin (FOAM_SITE_APPBIN, on PATH)
 param(
     [string]$Out = '',   # output exe (default: <project>\myFoam.exe)
-    [string]$Obj = ''    # work folder (default: tools\launcher\obj)
+    [string]$Obj = '',   # work folder (default: tools\launcher\obj)
+    [string]$CfMesh = '' # cfMesh folder (default: none — a development build without cfMesh)
 )
 $ErrorActionPreference = 'Stop'
+$cf = $null
+if ($CfMesh) {
+    $cfManifest = Join-Path $CfMesh 'cfmesh-manifest.txt'
+    if (-not (Test-Path $cfManifest)) { throw "-CfMesh: $cfManifest yok (tools\native\build_cfmesh.py çıktısı değil)" }
+    if (-not (Test-Path (Join-Path $CfMesh 'bin\cartesianMesh.exe'))) { throw "-CfMesh: $(Join-Path $CfMesh 'bin\cartesianMesh.exe') yok" }
+    $cfText = Get-Content -Raw -Encoding UTF8 $cfManifest
+    $cf = @{
+        dir  = (Resolve-Path $CfMesh).Path
+        foam = ([regex]::Match($cfText, '(?m)^foam\s+(\S+)')).Groups[1].Value
+        wmo  = ([regex]::Match($cfText, '(?m)^wmoptions\s+(\S+)')).Groups[1].Value
+    }
+    if (-not $cf.foam -or -not $cf.wmo) { throw "-CfMesh: cfmesh-manifest.txt 'foam' ya da 'wmoptions' satırı yok" }
+}
 $root = Split-Path -Parent $PSScriptRoot
 $src = Join-Path $PSScriptRoot 'launcher\Launcher.cs'
 $defaultOut = -not $Out
@@ -51,6 +67,19 @@ foreach ($f in Get-ChildItem (Join-Path $native 'cmd') -Filter '*.cmd' | Sort-Ob
 }
 foreach ($f in Get-ChildItem (Join-Path $native 'rules\win64Mingw') -File | Sort-Object Name) {
     $ovFiles += @{ src = $f.FullName; rel = "openfoam/@FOAM@/wmake/rules/win64Mingw/$($f.Name)" }
+}
+# cfMesh (optional): programs + DLLs next to each other in the site bin; licence, source note and manifest beside them
+if ($cf) {
+    foreach ($f in Get-ChildItem (Join-Path $cf.dir 'bin') -File | Sort-Object Name) {
+        $ovFiles += @{ src = $f.FullName; rel = "openfoam/@FOAM@/site/$($cf.foam)/platforms/$($cf.wmo)/bin/$($f.Name)" }
+    }
+    $cfDoc = @(Get-ChildItem (Join-Path $cf.dir 'doc') -File -ErrorAction SilentlyContinue | Sort-Object Name) + @(Get-Item (Join-Path $cf.dir 'cfmesh-manifest.txt'))
+    foreach ($f in $cfDoc) {
+        $ovFiles += @{ src = $f.FullName; rel = "openfoam/@FOAM@/site/$($cf.foam)/cfmesh/$($f.Name)" }
+    }
+    Write-Host ("cfMesh: {0} dosya katmana ekleniyor ({1})" -f ($ovFiles | Where-Object { $_.rel -like '*/site/*' }).Count, $cf.dir)
+} else {
+    Write-Host "cfMesh yok: katman cfMesh'siz (yalnız geliştirme derlemesi)"
 }
 # fix-ups: py <script> <args> (@RT@ = runtime folder); each must be idempotent
 $ovFixups = @(

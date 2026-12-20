@@ -12,6 +12,8 @@ let tab = 'block';
 let layersFocus = false;
 const SN = 'system/snappyHexMeshDict';
 const BM = 'system/blockMeshDict';
+// cfMesh meshers: [application, label]; the section lists those present in S.env.apps
+const CF_MESHERS = [['cartesianMesh', 'cartesianMesh (hex-dominant)'], ['tetMesh', 'tetMesh (tetra)'], ['pMesh', 'pMesh (polihedral)'], ['cartesian2DMesh', 'cartesian2DMesh']];
 
 export default async function render(root, ctx) {
   const sc = scope();
@@ -1397,9 +1399,11 @@ async function toolsTab(root) {
   // cfMesh
   if (S.env.apps.includes('cartesianMesh')) {
     const files = (S.summary.surfaces || []).filter((f) => /\.(stl|fms|ftr|obj)$/i.test(f));
-    const cf = { surface: files[0] || '', max: '0.1', boundary: '0.05', min: '', app: 'cartesianMesh' };
+    // only the meshers this environment has (a package may leave out one that does not build on Windows)
+    const meshers = CF_MESHERS.filter(([a]) => S.env.apps.includes(a));
+    const cf = { surface: files[0] || '', max: '0.1', boundary: '0.05', min: '', app: meshers[0][0] };
     root.appendChild(section('cfMesh (cartesianMesh / tetMesh / pMesh)', { open: false }, h('div.form',
-      row('Mesher', select([['cartesianMesh', 'cartesianMesh (hex-dominant)'], ['tetMesh', 'tetMesh (tetra)'], ['pMesh', 'pMesh (polihedral)'], ['cartesian2DMesh', 'cartesian2DMesh']], cf.app, (v) => { cf.app = v; })),
+      row('Mesher', select(meshers, cf.app, (v) => { cf.app = v; })),
       row('Yüzey dosyası', select(files, cf.surface, (v) => { cf.surface = v; })),
       row('Maks hücre boyutu', input(cf.max, (v) => { cf.max = v; }, { cls: 'num' }), null, { unit: 'm' }),
       row('Sınır hücre boyutu', input(cf.boundary, (v) => { cf.boundary = v; }, { cls: 'num' }), null, { unit: 'm' }),

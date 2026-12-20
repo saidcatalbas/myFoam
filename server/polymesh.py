@@ -54,7 +54,8 @@ def split_header(data: bytes):
     hdr = {}
     if not m:
         return hdr, data
-    for kv in re.finditer(rb"(\w+)\s+([^;]*);", m.group(1)):
+    # a quoted value may hold ';' (arch "LSB;label=64;scalar=64")
+    for kv in re.finditer(rb'(\w+)\s+("[^"]*"|[^;]*);', m.group(1)):
         hdr[kv.group(1).decode()] = kv.group(2).decode(errors="replace").strip().strip('"')
     return hdr, data[m.end():]
 
@@ -156,6 +157,34 @@ def read_list_file(path, ncomp=1, dtype=np.float64):
     return hdr, _read_list_ascii(body, p, n, ncomp, dtype)[0]
 
 
+_FACE_HEAD = re.compile(rb"\s*(\d+)\s*\(")
+
+
+def _read_face_list_binary(body, start_paren, n, lab):
+    """Binary faceList (cfMesh writes faces this way): N ( k(<k raw labels>) k(...) ... ), each face's size in ascii
+    and its labels as k*lab raw bytes. Returns (offsets[F+1], verts) as int64 arrays."""
+    sizes = np.empty(n, np.int64)
+    chunks = []
+    pos = start_paren + 1
+    match = _FACE_HEAD.match
+    for f in range(n):
+        m = match(body, pos)
+        if not m:
+            raise ValueError(f"binary faceList: face {f} not found")
+        k = int(m.group(1))
+        a = m.end()
+        b = a + k * lab
+        if body[b:b + 1] != b")":
+            raise ValueError(f"binary faceList: face {f} is not closed")
+        chunks.append(body[a:b])
+        sizes[f] = k
+        pos = b + 1
+    offs = np.zeros(n + 1, np.int64)
+    np.cumsum(sizes, out=offs[1:])
+    verts = np.frombuffer(b"".join(chunks), dtype=np.int32 if lab == 4 else np.int64).astype(np.int64)
+    return offs, verts
+
+
 def read_faces(path):
     """Returns (offsets[F+1], verts) as int64 arrays."""
     data = _open_bytes(path)
@@ -177,6 +206,9 @@ def read_faces(path):
         else:
             verts, _ = _read_list_ascii(body, p2, n2, 1, np.int64)
         return offs.astype(np.int64), verts.astype(np.int64)
+    if binary:
+        n, p = _find_count_list(body)
+        return _read_face_list_binary(body, p, n, lab)
     # ascii faceList: N ( k(a b c) ... )
     n, p = _find_count_list(body)
     end = body.rfind(b")")
@@ -239,6 +271,11 @@ class Mesh:
         ohdr, owner = read_list_file(os.path.join(mesh_dir, "owner"), 1, np.int64)
         self.owner = owner.astype(np.int64)
         _, neigh = read_list_file(os.path.join(mesh_dir, "neighbour"), 1, np.int64)
+        neg = np.flatnonzero(neigh < 0)
+        if len(neg):
+            # one entry per face with -1 for boundary faces (cfMesh writes it so): like OpenFOAM's polyMesh, the
+            # internal faces are the ones before the first negative entry
+            neigh = neigh[:neg[0]]
         self.neighbour = neigh.astype(np.int64)
         self.boundary = read_boundary(os.path.join(mesh_dir, "boundary"))
         note = ohdr.get("note", "")

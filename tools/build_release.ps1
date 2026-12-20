@@ -7,21 +7,35 @@
   başlıkları) + lisans metinleri + KURULUM.txt. WSL veya kurulum gerekmez.
   runtime\ klasörü tools\native\build_runtime.ps1 ile üretilir (-Runtime ile verilir; zaten hedefteyse kopyalanmaz).
   Yayına eklenecekler (OutDir): myFoam-<sürüm>-windows.zip (tam paket), myFoam.exe (tek dosyalık güncelleme;
-  uygulama içi güncelleme bu adı arar) ve SHA256SUMS.txt.
+  uygulama içi güncelleme bu adı arar), cfmesh-src-<foam>.zip (exe'deki cfMesh'in derlenen GPL kaynağı) ve
+  SHA256SUMS.txt. cfMesh zorunludur: -CfMesh <klasör> = tools\native\build_cfmesh.py çıktısı.
 #>
 param(
     [string]$OutDir = '',   # çıktı klasörü (boş: <proje>\dist)
     [string]$Runtime = '',  # runtime klasörü (boş: <OutDir>\myFoam-<sürüm>\runtime zaten varsa o)
     [string]$Exe = '',      # önceden derlenmiş myFoam.exe (boş: tools\build_exe.ps1 ile <proje>\myFoam.exe derlenir)
+    [string]$CfMesh = '',   # cfMesh klasörü (tools\native\build_cfmesh.py --out): zorunlu
     [switch]$NoZip
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+# cfMesh is part of every release: its programs come with the exe's runtime overlay, its built source is a release file
+if (-not $CfMesh -or -not (Test-Path (Join-Path $CfMesh 'cfmesh-manifest.txt'))) {
+    throw "cfMesh klasörü gerekli: -CfMesh <klasör> (tools\native\build_cfmesh.py çıktısı)"
+}
+$CfMesh = (Resolve-Path $CfMesh).Path
+$cfText = Get-Content -Raw -Encoding UTF8 (Join-Path $CfMesh 'cfmesh-manifest.txt')
+$cfFoam = ([regex]::Match($cfText, '(?m)^foam\s+(\S+)')).Groups[1].Value
+$cfWmo = ([regex]::Match($cfText, '(?m)^wmoptions\s+(\S+)')).Groups[1].Value
+$cfSrc = ([regex]::Match($cfText, '(?m)^srczip\s+(\S+)')).Groups[1].Value
+$cfFiles = @([regex]::Matches($cfText, '(?m)^file\s+([0-9a-f]{64})\s+\d+\s+bin/(\S+)') | ForEach-Object { @{ sha = $_.Groups[1].Value; name = $_.Groups[2].Value } })
+if (-not $cfFoam -or -not $cfWmo -or -not $cfSrc -or -not $cfFiles.Count) { throw "cfmesh-manifest.txt eksik (foam / wmoptions / srczip / file satırları): $CfMesh" }
+if (-not (Test-Path (Join-Path $CfMesh $cfSrc))) { throw "cfMesh kaynak zip'i yok: $(Join-Path $CfMesh $cfSrc)" }
 $ver = ([regex]::Match((Get-Content -Raw -Encoding UTF8 (Join-Path $root 'server\app.py')), '(?m)^VERSION = "([^"]+)"')).Groups[1].Value
 Write-Host "myFoam $ver dağıtımı hazırlanıyor"
 
 if (-not $Exe) {
-    & (Join-Path $PSScriptRoot 'build_exe.ps1')
+    & (Join-Path $PSScriptRoot 'build_exe.ps1') -CfMesh $CfMesh
     $Exe = Join-Path $root 'myFoam.exe'
 }
 $exeVer = (Get-Item $Exe).VersionInfo.ProductVersion
@@ -42,6 +56,15 @@ if ($Runtime -and ((Resolve-Path $Runtime).Path -ne $rtDst)) {
 foreach ($need in 'python\python.exe', 'openfoam', 'msmpi\mpiexec.exe', 'tools\usr\bin\bash.exe') {
     if (-not (Test-Path (Join-Path $rtDst $need))) { throw "runtime eksik: $need  (tools\native\build_runtime.ps1)" }
 }
+# the package's cfMesh must come from the exe's overlay, not from a development install in the copied runtime:
+# empty the site bin and drop the stamp in the copy, so the overlay below writes the programs (and an exe without
+# cfMesh fails). The whole folder, not only this build's files: a program an earlier install left there (one no
+# longer built) would otherwise ship without its source in this release.
+$ofDir = Get-ChildItem (Join-Path $rtDst 'openfoam') -Directory -Filter 'OpenFOAM-v*' | Select-Object -First 1
+$cfBin = Join-Path $ofDir.FullName "site\$cfFoam\platforms\$cfWmo\bin"
+Remove-Item -LiteralPath $cfBin -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath (Join-Path $ofDir.FullName "site\$cfFoam\cfmesh") -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath (Join-Path $rtDst '.overlay-version') -Force -ErrorAction SilentlyContinue
 # runtime overlay (repo files in runtime\ + fix-ups, embedded in the exe): apply it now and stamp
 # runtime\.overlay-version, so the first start of the release does not have to
 $ovReport = Join-Path $OutDir 'overlay-report.txt'
@@ -49,6 +72,13 @@ $ov = Start-Process -FilePath (Join-Path $dist 'myFoam.exe') -ArgumentList '--ap
 Get-Content $ovReport -ErrorAction SilentlyContinue | Where-Object { $_ -match '^(before|result|after)=' } | ForEach-Object { "  katman: $_" }
 if ($ov.ExitCode -ne 0) { throw "çalışma ortamı katmanı uygulanamadı ($($ov.ExitCode)): $ovReport" }
 Remove-Item -Force $ovReport -ErrorAction SilentlyContinue
+foreach ($f in $cfFiles) {
+    $p = Join-Path $cfBin $f.name
+    if (-not (Test-Path $p) -or (Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLower() -ne $f.sha) {
+        throw "myFoam.exe cfMesh içermiyor ya da eksik: $($f.name) (-Exe ile verilen exe -CfMesh ile derlenmemiş olabilir)"
+    }
+}
+Write-Host ("  cfMesh: {0} dosya katmandan geldi ({1})" -f $cfFiles.Count, $cfBin)
 # Python byte-code caches embed the absolute path of the machine that produced them (incl. the user name):
 # never ship them — each user's Python recreates them on first use
 $pyc = @(Get-ChildItem (Join-Path $rtDst 'python') -Recurse -Directory -Filter '__pycache__' -ErrorAction SilentlyContinue)
@@ -79,6 +109,7 @@ It is provided "as is", without any warranty.
 runtime\ klasöründeki üçüncü taraf bileşenler kendi lisanslarıyla dağıtılır (bu paketi yeniden
 dağıtan, özellikle GPL v3 koşullarına uymalıdır):
   • OpenFOAM v2606 (OpenCFD Ltd., Windows/mingw derlemesi) — GNU GPL v3: GPL-3.txt, KAYNAK-KODU.txt
+  • cfMesh (OpenFOAM v2606 modülü, myFoam için Windows'ta derlendi) — GNU GPL v3: GPL-3.txt, KAYNAK-KODU.txt
   • Python 3.12 — PSF lisansı: runtime\python\LICENSE.txt
   • numpy — BSD: runtime\python\Lib\site-packages\numpy-*.dist-info\
   • Microsoft MPI 10.1 — Microsoft MPI Redistributable lisansı: runtime\msmpi\
@@ -104,6 +135,10 @@ OpenFOAM v2606: https://develop.openfoam.com/Development/openfoam (etiket OpenFO
   OpenFOAM-v2606-windows-mingw.exe, OpenCFD). runtime\openfoam\OpenFOAM-v2606\src altında derleme için
   gereken başlık/şablon dosyaları da vardır. Windows dosya adları büyük/küçük harf ayırmadığından yalnızca
   harf büyüklüğüyle ayrılan ~130 dosya yeniden adlandırılmıştır: src\case-renames.txt.
+cfMesh (OpenFOAM v2606 modülü): myFoam için Windows'ta derlendi. Derlenen kaynak, myFoam'un Windows
+  değişiklikleriyle birlikte, bu sürümün GitHub Release'indeki $cfSrc dosyasıdır:
+  https://github.com/saidcatalbas/myFoam/releases/tag/v$ver (değişiklikler: zip içindeki MYFOAM-CHANGES.txt).
+  Programlar: runtime\openfoam\$($ofDir.Name)\site\$cfFoam\platforms\$cfWmo\bin
 MSYS2 / mingw-w64 GCC 16: https://packages.msys2.org, https://gcc.gnu.org
 Microsoft MPI: https://github.com/microsoft/Microsoft-MPI
 
@@ -160,9 +195,12 @@ if (-not $NoZip) {
 # (the in-app updater looks for this asset and checks the SHA-256 "digest" GitHub publishes for it)
 $asset = Join-Path $OutDir 'myFoam.exe'
 Copy-Item (Join-Path $dist 'myFoam.exe') $asset -Force
-$sums = foreach ($f in @($asset) + @(Get-ChildItem $OutDir -Filter "myFoam-$ver-windows.zip" | ForEach-Object FullName)) {
+# cfMesh's built GPL source: a release file of its own (KAYNAK-KODU.txt and the overlay's KAYNAK.txt point to it)
+$cfSrcOut = Join-Path $OutDir $cfSrc
+Copy-Item (Join-Path $CfMesh $cfSrc) $cfSrcOut -Force
+$sums = foreach ($f in @($asset, $cfSrcOut) + @(Get-ChildItem $OutDir -Filter "myFoam-$ver-windows.zip" | ForEach-Object FullName)) {
     '{0}  {1}' -f (Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash.ToLower(), (Split-Path -Leaf $f)
 }
 [IO.File]::WriteAllText((Join-Path $OutDir 'SHA256SUMS.txt'), (($sums -join "`n") + "`n"), (New-Object Text.UTF8Encoding $false))
-Write-Host "Yayın dosyaları: myFoam-$ver-windows.zip, myFoam.exe (tek dosyalık güncelleme), SHA256SUMS.txt -> $OutDir"
+Write-Host "Yayın dosyaları: myFoam-$ver-windows.zip, myFoam.exe (tek dosyalık güncelleme), $cfSrc (cfMesh kaynağı), SHA256SUMS.txt -> $OutDir"
 Write-Host "Klasör: $dist"

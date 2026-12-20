@@ -936,7 +936,7 @@ namespace MyFoam
                 sb.AppendLine(nrt != null ? "decision=native" : "decision=confirm-runtime");
                 try
                 {
-                    Overlay.Plan op = Overlay.MakePlan(nrt ?? disc);
+                    Overlay.Plan op = Overlay.MakePlan(nrt ?? disc, true);
                     sb.AppendLine("version=" + BuildInfo.Version);
                     sb.AppendLine("overlay=" + op.Summary());
                     sb.AppendLine("overlayChanged=" + string.Join(";", op.Changed.ToArray()));
@@ -1265,7 +1265,7 @@ namespace MyFoam
         {
             try
             {
-                Overlay.Plan p = Overlay.MakePlan(nativeRt);
+                Overlay.Plan p = Overlay.MakePlan(nativeRt, false);
                 Log("[başlatıcı] çalışma ortamı katmanı: " + p.Summary());
                 if (p.Decision != "apply") return;
                 Status("Çalışma ortamı güncelleniyor…");
@@ -1286,7 +1286,7 @@ namespace MyFoam
             try
             {
                 string rt = Path.GetFullPath(applyOverlayRt);
-                Overlay.Plan p = Overlay.MakePlan(rt);
+                Overlay.Plan p = Overlay.MakePlan(rt, true);
                 sb.AppendLine("runtime=" + rt);
                 sb.AppendLine("before=" + p.Summary());
                 if (p.Decision == "apply")
@@ -1299,7 +1299,7 @@ namespace MyFoam
                     ok = p.Decision == "current" || p.Decision == "runtime-newer";
                     sb.AppendLine("result=" + p.Decision);
                 }
-                sb.AppendLine("after=" + Overlay.MakePlan(rt).Summary());
+                sb.AppendLine("after=" + Overlay.MakePlan(rt, true).Summary());
             }
             catch (Exception ex)
             {
@@ -1414,7 +1414,6 @@ namespace MyFoam
     static class Overlay
     {
         public const string StampFile = ".overlay-version";
-        static byte[] zipData;
 
         public class Plan
         {
@@ -1422,22 +1421,19 @@ namespace MyFoam
             public List<string[]> Files = new List<string[]>();   // { sha256, rel }
             public List<string[]> Py = new List<string[]>();      // { script, args… }
             public List<string> Changed = new List<string>();     // rel paths whose content differs from the overlay
+            public bool Compared;                                 // false: files were not hashed (Changed is empty)
             public string Summary()
             {
-                return Decision + " (runtime=" + (Stamp ?? "-") + "; exe=" + ExeVersion + " " + ExeId + "; changed=" + Changed.Count +
+                return Decision + " (runtime=" + (Stamp ?? "-") + "; exe=" + ExeVersion + " " + ExeId + "; changed=" + (Compared ? Changed.Count.ToString() : "-") +
                        (Reason.Length > 0 ? "; " + Reason : "") + ")";
             }
         }
 
-        static byte[] ZipData()
+        /// <summary>The embedded overlay.zip, read in place (a seekable resource stream, no copy); null when the exe has
+        /// none. The caller disposes it.</summary>
+        static Stream OpenZip()
         {
-            if (zipData != null) return zipData;
-            using (Stream rs = Assembly.GetExecutingAssembly().GetManifestResourceStream("overlay.zip"))
-            {
-                if (rs == null) return null;
-                using (MemoryStream ms = new MemoryStream()) { rs.CopyTo(ms); zipData = ms.ToArray(); }
-            }
-            return zipData;
+            return Assembly.GetExecutingAssembly().GetManifestResourceStream("overlay.zip");
         }
 
         public static string ReadStamp(string rt)
@@ -1446,14 +1442,17 @@ namespace MyFoam
             catch { return null; }
         }
 
-        public static Plan MakePlan(string rt)
+        /// <summary>compareFiles=false (normal start): the overlay files are not hashed, so a current runtime costs no
+        /// more than reading the manifest and checking that its files exist; Apply checks each file itself when the
+        /// decision is "apply".</summary>
+        public static Plan MakePlan(string rt, bool compareFiles)
         {
             Plan p = new Plan();
             p.Runtime = rt;
             p.Stamp = ReadStamp(rt);
-            byte[] data = ZipData();
-            if (data == null) { p.Reason = "no overlay in this exe"; return p; }
-            using (ZipArchive z = new ZipArchive(new MemoryStream(data), ZipArchiveMode.Read))
+            Stream zs = OpenZip();
+            if (zs == null) { p.Reason = "no overlay in this exe"; return p; }
+            using (ZipArchive z = new ZipArchive(zs, ZipArchiveMode.Read))
             {
                 ZipArchiveEntry me = z.GetEntry("overlay.manifest");
                 if (me == null) { p.Reason = "no overlay.manifest"; return p; }
@@ -1473,14 +1472,34 @@ namespace MyFoam
             string fr = Launcher.FoamRoot(rt);
             p.Foam = fr != null ? Path.GetFileName(fr) : null;
             if (p.Foam == null) p.Reason = "no OpenFOAM folder";
-            foreach (string[] f in p.Files)
+            if (compareFiles)
             {
-                string target = Target(rt, f[1], p.Foam);
-                if (target == null) continue;
-                try { if (!File.Exists(target) || Sha256File(target) != f[0]) p.Changed.Add(f[1]); }
-                catch { p.Changed.Add(f[1]); }
+                p.Compared = true;
+                foreach (string[] f in p.Files)
+                {
+                    string target = Target(rt, f[1], p.Foam);
+                    if (target == null) continue;
+                    try { if (!File.Exists(target) || Sha256File(target) != f[0]) p.Changed.Add(f[1]); }
+                    catch { p.Changed.Add(f[1]); }
+                }
             }
             p.Decision = Decide(p.Stamp, p.ExeVersion, p.ExeId);
+            if (p.Decision == "current")
+            {
+                // the stamp says current, but a file may have gone since it was written (a virus scanner removing a
+                // program): checking that each one exists is cheap, and a missing one makes the overlay apply again
+                int missing = 0;
+                foreach (string[] f in p.Files)
+                {
+                    string target = Target(rt, f[1], p.Foam);
+                    if (target != null && !File.Exists(target)) missing++;
+                }
+                if (missing > 0)
+                {
+                    p.Decision = "apply";
+                    p.Reason = (p.Reason.Length > 0 ? p.Reason + "; " : "") + "missing: " + missing;
+                }
+            }
             return p;
         }
 
@@ -1521,10 +1540,10 @@ namespace MyFoam
 
         public static bool Apply(Plan p, string rt, Action<string> log)
         {
-            byte[] data = ZipData();
-            if (data == null) return false;
+            Stream zs = OpenZip();
+            if (zs == null) return false;
             int fail = 0, wrote = 0;
-            using (ZipArchive z = new ZipArchive(new MemoryStream(data), ZipArchiveMode.Read))
+            using (ZipArchive z = new ZipArchive(zs, ZipArchiveMode.Read))
             {
                 // .NET Framework's ZipFile.CreateFromDirectory writes '\' separators: look entries up by '/' names
                 Dictionary<string, ZipArchiveEntry> entries = new Dictionary<string, ZipArchiveEntry>(StringComparer.Ordinal);

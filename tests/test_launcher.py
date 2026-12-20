@@ -36,16 +36,34 @@ def ck(name, ok, info=""):
         fails += 1
 
 
-def build(tmp):
+def build(tmp, cfmesh=None, name="build"):
     exe = os.environ.get("MYFOAM_TEST_EXE")
-    if exe:
+    if exe and not cfmesh:
         return exe
-    exe = os.path.join(tmp, "build", "myFoam.exe")
+    exe = os.path.join(tmp, name, "myFoam.exe")
+    args = ["-Out", exe, "-Obj", os.path.join(tmp, name, "obj")] + (["-CfMesh", cfmesh] if cfmesh else [])
     r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-                        os.path.join(ROOT, "tools", "build_exe.ps1"), "-Out", exe, "-Obj", os.path.join(tmp, "build", "obj")],
+                        os.path.join(ROOT, "tools", "build_exe.ps1")] + args,
                        capture_output=True, text=True, errors="replace")
-    ck("build_exe.ps1 -Out", r.returncode == 0 and os.path.isfile(exe), (r.stdout + r.stderr).strip().splitlines()[-1:])
+    ck("build_exe.ps1 -Out" + (" -CfMesh" if cfmesh else ""), r.returncode == 0 and os.path.isfile(exe),
+       (r.stdout + r.stderr).strip().splitlines()[-1:])
     return exe
+
+
+def fake_cfmesh(d):
+    """A cfMesh folder as tools/native/build_cfmesh.py writes it (two tiny stand-in binaries)."""
+    bins = {"cartesianMesh.exe": b"fake cartesianMesh", "libmeshLibrary.dll": b"fake dll"}
+    for n, data in bins.items():
+        write(os.path.join(d, "bin", n), data)
+    write(os.path.join(d, "doc", "KAYNAK.txt"), "cfMesh kaynak\n")
+    write(os.path.join(d, "cfmesh-src-v2606.zip"), b"not really a zip")
+    files = "".join(f"file {hashlib.sha256(data).hexdigest()} {len(data)} bin/{n}\n" for n, data in sorted(bins.items()))
+    write(os.path.join(d, "cfmesh-manifest.txt"),
+          "# test\nfoam v2606\nwmoptions win64MingwDPInt32Opt\n"
+          f"source OpenFOAM-v2606.tgz sha256 {'a' * 64}\n"
+          f"srczip cfmesh-src-v2606.zip sha256 {hashlib.sha256(b'not really a zip').hexdigest()}\n"
+          "compressed 100\n" + files)
+    return d
 
 
 def write(p, data):
@@ -225,6 +243,30 @@ def main():
         ck("locked file: failure reported, stamp not advanced", rc == 1 and a4.get("result") == "failed"
            and open(stamp).read().startswith("1.0.0"), a4.get("result"))
 
+        # ---- cfMesh in the overlay (build_exe.ps1 -CfMesh): programs land in the OpenFOAM site bin
+        write(stamp, "1.0.0 000000000000\n")
+        site_bin = os.path.join(rt, "openfoam", "OpenFOAM-v2606", "site", "v2606", "platforms", "win64MingwDPInt32Opt", "bin")
+        ck("plain exe: no cfMesh in the overlay", "site/" not in kv(os.path.join(tmp, "plan.txt")).get("overlayChanged", ""))
+        cf = fake_cfmesh(os.path.join(tmp, "cfmesh"))
+        exe_cf = build(tmp, cfmesh=cf, name="build-cf")
+        rc = run_exe(exe_cf, ["--apply-overlay", rt, os.path.join(tmp, "apply-cf.txt")], env)
+        ck("cfMesh overlay: applied", rc == 0 and kv(os.path.join(tmp, "apply-cf.txt")).get("result") == "applied",
+           kv(os.path.join(tmp, "apply-cf.txt")) if os.path.exists(os.path.join(tmp, "apply-cf.txt")) else rc)
+        ck("cfMesh overlay: programs in the site bin",
+           os.path.isfile(os.path.join(site_bin, "cartesianMesh.exe")) and read(os.path.join(site_bin, "cartesianMesh.exe")) == b"fake cartesianMesh"
+           and read(os.path.join(site_bin, "libmeshLibrary.dll")) == b"fake dll")
+        ck("cfMesh overlay: manifest + doc in site/v2606/cfmesh", os.path.isfile(os.path.join(
+            rt, "openfoam", "OpenFOAM-v2606", "site", "v2606", "cfmesh", "cfmesh-manifest.txt")) and os.path.isfile(os.path.join(
+            rt, "openfoam", "OpenFOAM-v2606", "site", "v2606", "cfmesh", "KAYNAK.txt")))
+        ck("cfMesh overlay: source zip not in the runtime",
+           not any("cfmesh-src" in f for _, _, fs in os.walk(rt) for f in fs))
+        os.remove(os.path.join(cf, "cfmesh-manifest.txt"))
+        r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(ROOT, "tools", "build_exe.ps1"),
+                            "-Out", os.path.join(tmp, "bad", "myFoam.exe"), "-Obj", os.path.join(tmp, "bad", "obj"), "-CfMesh", cf],
+                           capture_output=True, text=True, errors="replace")
+        ck("-CfMesh without a manifest: refused", r.returncode != 0 and "cfmesh-manifest.txt" in r.stdout + r.stderr,
+           (r.stdout + r.stderr).strip().splitlines()[-2:])
+
         # ---- selftest: start applies the overlay, removes old exes, starts the server from the embedded app
         write(os.path.join(rel, "myFoam.old.exe"), "junk")
         write(os.path.join(rel, "myFoam.update.tmp"), "junk")
@@ -233,6 +275,28 @@ def main():
         ck("--selftest: OK", st.startswith("OK mode=native"), st[:300])
         ck("start: overlay applied", open(stamp).read().split()[0] == ver and read(runsh) == repo_runsh)
         ck("start: old exe + half download removed", sorted(os.listdir(rel)) == ["myFoam.exe", "runtime"], sorted(os.listdir(rel)))
+
+        # ---- start with a current stamp: files are not hashed, nothing is rewritten
+        write(runsh, "edited by hand")
+        rc = run_exe(exe, ["--selftest", os.path.join(tmp, "st2.txt"), "--port", str(PORT)], env)
+        log = open(os.path.join(tmp, "ldata", "server.log"), encoding="utf-8", errors="replace").read()
+        line = next((l for l in log.splitlines() if "çalışma ortamı katmanı:" in l), "")
+        ck("start, stamp current: decision current, files not compared",
+           line.split("katmanı: ", 1)[-1].startswith("current") and "changed=-" in line, line)
+        ck("start, stamp current: nothing rewritten", read(runsh) == b"edited by hand")
+        write(runsh, repo_runsh)
+
+        # ---- start with a current stamp but an overlay file gone (a virus scanner may remove a program after the
+        # stamp was written): the overlay is applied again and the file is back
+        rule_c = os.path.join(rt, "openfoam", "OpenFOAM-v2606", "wmake", "rules", "win64Mingw", "c")
+        os.remove(rule_c)
+        rc = run_exe(exe, ["--selftest", os.path.join(tmp, "st3.txt"), "--port", str(PORT)], env)
+        log = open(os.path.join(tmp, "ldata", "server.log"), encoding="utf-8", errors="replace").read()
+        line = [l for l in log.splitlines() if "çalışma ortamı katmanı:" in l][-1:] or [""]
+        ck("start, stamp current, file missing: applied again",
+           line[0].split("katmanı: ", 1)[-1].startswith("apply") and "missing: 1" in line[0], line[0])
+        ck("start, stamp current, file missing: file back", os.path.isfile(rule_c)
+           and read(rule_c) == read(os.path.join(ROOT, "tools", "native", "rules", "win64Mingw", "c")))
 
         # ---- end to end: check -> install (SHA-256) -> restart by the launcher -> old exe removed
         Mock.asset = read(exe_built)

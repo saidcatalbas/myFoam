@@ -27,6 +27,7 @@ OpenFOAM and the GCC/MSYS2 tools. The package itself contains the licence texts 
 | Component | Licence | Source |
 |---|---|---|
 | OpenFOAM v2606 (OpenCFD Ltd., official Windows/mingw build) | GPL-3.0-or-later | <https://develop.openfoam.com/Development/openfoam> (tag `OpenFOAM-v2606`), <https://sourceforge.net/projects/openfoam/files/v2606/> |
+| cfMesh (OpenFOAM v2606 module), built for Windows by myFoam (`tools/native/build_cfmesh.py`) | GPL-3.0-or-later | The built source with myFoam's Windows changes: `cfmesh-src-v2606.zip` on each GitHub Release (<https://github.com/saidcatalbas/myFoam/releases>); original: `plugins/cfmesh` of the OpenFOAM v2606 source |
 | Python 3.12 (embeddable) | PSF License | <https://www.python.org> |
 | numpy | BSD-3-Clause | <https://numpy.org> |
 | Microsoft MPI 10.1 | Microsoft MPI Redistributable License | <https://github.com/microsoft/Microsoft-MPI> |
@@ -58,8 +59,9 @@ owners.
   kullanılmadan önce uzman biri tarafından doğrulanmalıdır.
 - `tools/native/rules/win64Mingw/*` dosyaları OpenFOAM'un wmake kurallarından uyarlanmıştır ve onlar gibi
   **GPL v3** kapsamındadır.
-- Windows paketindeki `runtime\` bileşenleri (OpenFOAM, Python, numpy, MS-MPI, MSYS2/GCC) kendi lisanslarına
-  tabidir. Paketi yeniden dağıtan kişi bu lisanslara, özellikle OpenFOAM ve GCC için GPL v3'ün kaynak kodu
+- Windows paketindeki `runtime\` bileşenleri (OpenFOAM, cfMesh, Python, numpy, MS-MPI, MSYS2/GCC) kendi
+  lisanslarına tabidir. myFoam'un Windows için derlediği cfMesh'in kaynağı (değişiklikleriyle) her GitHub
+  Release'te `cfmesh-src-v2606.zip` olarak yayımlanır. Paketi yeniden dağıtan kişi bu lisanslara, özellikle OpenFOAM ve GCC için GPL v3'ün kaynak kodu
   koşullarına uymalıdır.
 - Bu yazılım OpenCFD Limited tarafından onaylanmamış veya desteklenmemiştir. OPENFOAM® ve OpenCFD® OpenCFD
   Limited'in ticari markalarıdır.

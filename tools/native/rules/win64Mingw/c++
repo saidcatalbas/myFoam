@@ -5,8 +5,10 @@
 #
 # Windows file names are case-insensitive: with plain -I, <time.h>, <string.h>, <complex.h> …
 # would resolve to OpenFOAM's Time.H, string.H, complex.H. OpenFOAM includes its own headers with
-# quotes, so its directories are given as -iquote (quoted includes only) and again as -idirafter
-# (angle-bracket includes, searched after the system headers).
+# quotes, so its directories are given as -iquote only (quoted includes, searched before the system
+# headers). Not again as -idirafter: GCC then drops the -iquote entry as "a non-system directory that
+# duplicates a system directory", and a quoted "Time.H" outside OpenFOAM's own folders (cfMesh, a
+# user project) finds the system time.h first.
 #------------------------------------------------------------------------------
 include $(GENERAL_RULES)/Gcc/c++
 
@@ -17,8 +19,7 @@ ifneq (,$(strip $(WM_COMPILE_OPTION)))
     sinclude $(DEFAULT_RULES)/c++$(WM_COMPILE_OPTION)
 endif
 
-FOAM_HEADER_DIRS = $(subst -I,-iquote ,$(LIB_HEADER_DIRS)) \
-    $(subst -I,-idirafter ,$(filter -I%,$(LIB_HEADER_DIRS)))
+FOAM_HEADER_DIRS = $(subst -I,-iquote ,$(LIB_HEADER_DIRS))
 
 c++FLAGS    = \
     $(c++ARCH) $(GFLAGS) $(c++WARN) $(c++OPT) $(c++DBUG) $(ptFLAGS) \

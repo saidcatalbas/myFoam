@@ -12,7 +12,7 @@ endif
 
 cFLAGS      = \
     $(cARCH) $(GFLAGS) $(cWARN) $(cOPT) $(cDBUG) \
-    $(FOAM_EXTRA_CFLAGS) $(subst -I,-iquote ,$(LIB_HEADER_DIRS)) $(subst -I,-idirafter ,$(filter -I%,$(LIB_HEADER_DIRS)))
+    $(FOAM_EXTRA_CFLAGS) $(subst -I,-iquote ,$(LIB_HEADER_DIRS))
 
 ctoo        = $(WM_SCHEDULER) $(cc) $(cFLAGS) -c $< -o $@
 

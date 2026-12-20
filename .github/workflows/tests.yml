@@ -55,6 +55,8 @@ jobs:
         run: /usr/bin/python3 tests/test_foamdict_unit.py
       - name: Mesh and field readers
         run: /usr/bin/python3 tests/test_polymesh.py
+      - name: Mesh face reader (binary face lists, 64-bit labels)
+        run: /usr/bin/python3 tests/test_polymesh_unit.py
       - name: Setup rules
         run: /usr/bin/python3 tests/test_setup_rules.py
       - name: Update check (local mock feed, no network)
@@ -85,6 +87,10 @@ jobs:
         run: node tests/cad/test_zones.mjs
       - name: CAD zone dictionaries (refinementRegions, topoSet, MRFProperties, fvOptions)
         run: /usr/bin/python3 tests/test_cadzones.py --unit
+      - name: cfMesh build script for the Windows package (source preparation, manifest, install)
+        run: /usr/bin/python3 tests/test_build_cfmesh.py --unit
+      - name: cfMesh end to end (meshDict, cartesianMesh / tetMesh / pMesh + checkMesh; SKIP without cfMesh)
+        run: /usr/bin/python3 tests/test_cfmesh.py
       - name: Parametric Study with a CAD parameter (plan, geometry upload, background fit, pipeline)
         run: /usr/bin/python3 tests/test_study_cad.py --unit
       - name: CAD multi-region export (convert, mesh, split, check)
