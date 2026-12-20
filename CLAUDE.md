@@ -30,8 +30,20 @@
   (`762381c`) 2026-12-19'da yerelde `main`'e birleştirildi; GitHub'a gönderilmedi, Release yok (son Release 1.11.0).
   Bu değişiklikten önce gönderilmiş CAD modellerinin gönderilen kopyası yok: CAD parametreli çalışma için model bir
   kez daha *Mesh'e gönder*ilmeli. Word/PDF kılavuzlar bu üç aşamayı anlatmıyor. STEP içe aktarma ayrı proje
-  (ertelendi). Sıradaki iş: cfMesh'i Windows paketine ekleme (indirme gerektirir, önce tasarım + onay).
-  Commit/push yalnız kullanıcı isteyince.
+  (ertelendi). Commit/push yalnız kullanıcı isteyince.
+- **Biten iş (kullanıcı, 2026-12-19/20): cfMesh'i Windows paketine ekleme** — tasarım
+  `docs/superpowers/specs/2026-12-19-cfmesh-windows-design.md` (onaylı: exe katmanında, Release'e kaynak zip'i),
+  plan `docs/superpowers/plans/2026-12-20-cfmesh-windows.md`, defter `.superpowers/sdd/2026-12-20-cfmesh-windows/
+  progress.md` (kararlar ve ertelenenler). Bütün dal incelemesi yapıldı, önemli bulguları düzeltildi; tek commit'te
+  (`795d886`) 2026-12-20'de yerelde `main`'e birleştirildi; GitHub'a gönderilmedi, Release yok (son Release 1.11.0;
+  sonraki Release cfMesh'li, `-CfMesh` ile üretilir). cfMesh `tools/native/build_cfmesh.py` ile runtime'ın kendi
+  araçlarıyla derlenir, `build_exe.ps1 -CfMesh` ile exe katmanına girer (`site\v2606\platforms\…\bin`), Release'e
+  `cfmesh-src-v2606.zip` eklenir; `build_release.ps1` `-CfMesh`'siz durur. Yan bulgular: win64Mingw wmake kuralları
+  OpenFOAM başlık klasörlerini `-iquote` + `-idirafter` veriyordu, GCC 16.2 `-iquote`'u atıp doğrudan `"Time.H"`'ı
+  sistemin `time.h`'ına düşürüyordu → kurallar yalnız `-iquote` (katmanla kullanıcılara gider; Derleyici'yi de
+  düzeltir; `#include <X.H>` artık bulunmaz, tırnak gerekir). `FMSToVTK` her pakette dışarıda (Kaspersky'nin
+  sezgiseli bağlanır bağlanmaz siliyor, hatalı alarm). Başlatıcı güncel damgada da dosyaların varlığını denetler,
+  eksik dosyayı yeniden yazar; `build_release.ps1` kopyadaki cfMesh `site` bin klasörünü önce boşaltır.
 - Ayrıntılı Türkçe teknik başvuru: `docs/REFERANS.md` (paneller, mimari, **tam test listesi**). Kullanıcıya dönük
   özellik listesi: `README.md` / `README.tr.md`. Ayrıntı için önce oraya bak; burada tekrarlanmıyor.
 
@@ -62,7 +74,21 @@
   `C:\Program Files\...` altına bak.
 - **Runtime** (2026-12-14 açıldı): `%USERPROFILE%\myFoam-dagitim\myFoam-1.9.0\runtime` (kökteki 1.9.0 zip'inden;
   `tar` Windows'ta özel karakterli adlarda takıldı, Python `zipfile` ile açıldı). Dev/test betikleri bunu bulur;
-  1.11.0 paketi de bununla üretildi (`tools/native` v1.8.0'dan beri değişmedi).
+  1.11.0 paketi de bununla üretildi (`tools/native` v1.8.0'dan beri değişmedi; 2026-12-20'de wmake
+  kuralları değişti, exe katmanıyla gelir).
+- **cfMesh** (2026-12-20): kaynak `%USERPROFILE%\myFoam-dagitim\cfmesh-v2606\src\OpenFOAM-v2606.tgz` (69 MB,
+  SourceForge, SHA1 `build_runtime.ps1` ile aynı, SHA256 `build_cfmesh.py`'de sabitli; cfMesh içinde
+  `plugins/cfmesh`), çıktı `%USERPROFILE%\myFoam-dagitim\cfmesh-v2606\out` (Release'te `-CfMesh` buraya), çalışma
+  klasörü `C:\mf-work\cfmesh` (her derlemede silinir; derleme ~10 dk, `-j 12`). Geliştirme runtime'ına `--install`
+  ile kuruldu (`site\v2606\…`). `%TEMP%` altındaki bir çalışma klasöründe wmake çalışmaz (MSYS2 onu `/tmp` yapar).
+- **Virüs koruması: Kaspersky 21.27** (Defender'ın gerçek zamanlı koruması kapalı; Defender kaydında iz aramak boşuna).
+  Kendi raporu salt okunur alınır: `& "C:\Program Files (x86)\Kaspersky Lab\Kaspersky 21.27\avp.com" REPORT
+  File_Monitoring /RA:<dosya>` (davranış analizi için `SW2`). 2026-12-20'de: `FMSToVTK.exe`'yi derlenir derlenmez
+  sildi (`VHO:Trojan-PSW.Win32.Convagent.gen`); `test_launcher`'a eklenen, `%TEMP%`'teki sahte runtime'la
+  `build_release.ps1` çalıştıran adımda PowerShell'i "PDM:Trojan.Win32.Generic" diye durdurup **depodaki
+  `tools/build_release.ps1`'i karantinaya alıp sildi** (bir sonraki denemede süreç 15 dk asılı kaldı). O adım
+  kaldırıldı; testlerden `build_release.ps1` çalıştırma. Gerçek sürüm koşuları (`C:\mf-dist-test`) işaretlenmedi,
+  `myFoam.exe` temiz. Kaspersky ayarlarına (dışlama vb.) yalnız kullanıcı dokunur.
 - Yok:
   - **`kure` demo vakası** (`%USERPROFILE%\myFoam\cases\kure`, çözülmüş küre vakası; test_meshops, test_bccheck,
     test_postproc ister; `MYFOAM_KURE=<vaka>` ile de verilir). Repoda yok, eski bilgisayardan taşınmalı.
@@ -87,7 +113,9 @@ py -3 -m compileall -q server tests tools     # CI lint (Python)
 node tests\cad\test_kernel.mjs                # + test_partition.mjs, test_sketch.mjs, test_features.mjs, test_constraints.mjs, test_fillet.mjs, test_workflow.mjs, test_shapes.mjs, test_measure.mjs, test_params.mjs, test_zones.mjs, fuzz_kernel.mjs 300 7
 powershell -ExecutionPolicy Bypass -File tools\build_exe.ps1                  # → kökte myFoam.exe (web\favicon.ico'yu da yazar)
 powershell -ExecutionPolicy Bypass -File tools\build_exe.ps1 -Out C:\tmp\mf\myFoam.exe -Obj C:\tmp\mf\obj   # repoya dokunmadan
-powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-dist -Runtime <runtime>      # zip + exe + SHA256SUMS
+py -3 tools\native\build_cfmesh.py --runtime <runtime> --source <OpenFOAM-v2606.tgz> --out <cfMesh out> [--install]   # cfMesh, ~10 dk
+powershell -ExecutionPolicy Bypass -File tools\build_exe.ps1 -CfMesh <cfMesh out>   # exe katmanında cfMesh (Release exe'si hep böyle)
+powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-dist -Runtime <runtime> -CfMesh <cfMesh out>   # zip + exe + cfmesh-src zip + SHA256SUMS
 ```
 - Her sandbox kendi `USERPROFILE`'ını (vakalar, `~/.myfoam`, testcases) alır; paralel test takımlarına ayrı
   sandbox + port ver. İlk kullanımda `tests/make_testcases.py` çalışır (OpenFOAM tutorial'larını kopyalar).
@@ -125,9 +153,9 @@ powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-d
 - Sürüm commit'i: `myFoam X.Y.Z: <özet>` + ayrıntılı gövde; düzeltmeler kısa başlık + madde listesi. Sürüm etiketleri
   `vX.Y.Z` (v1.9.0 / v1.10.0 etiketi yok).
 - Release (yalnız kullanıcı onayıyla; kullanıcı denemeyi Release paketinden yapar, kaynak ZIP'te runtime yok):
-  `VERSION` + CHANGELOG başlığı + `manual_content.py` `VERSION` → commit → `build_release.ps1` (583 MB zip, dakikalar
-  sürer) → paketi test et → etiketi ve `main`'i gönder → `gh release create vX.Y.Z --draft --verify-tag` ile zip + exe +
-  SHA256SUMS yükle → GitHub'daki özetleri karşılaştır → `gh release edit vX.Y.Z --draft=false --latest`. Notlar EN +
+  `VERSION` + CHANGELOG başlığı + `manual_content.py` `VERSION` → commit → `build_release.ps1 -CfMesh <cfMesh out>`
+  (~590 MB zip, dakikalar sürer) → paketi test et → etiketi ve `main`'i gönder → `gh release create vX.Y.Z --draft
+  --verify-tag` ile zip + exe + `cfmesh-src-v2606.zip` + SHA256SUMS yükle → GitHub'daki özetleri karşılaştır → `gh release edit vX.Y.Z --draft=false --latest`. Notlar EN +
   TR, önceki Release'lerin biçiminde; runtime exe katmanının onaramayacağı kadar değiştiyse notlara
   `<!-- myfoam:full-package -->` eklenir (uygulama içi güncelleme o zaman yalnız tam paketi önerir).
 - Build çıktılarını asla commit etme (`myFoam.exe`, zip'ler, `runtime\`, `dist\`, `tools/launcher/obj/`); GitHub
@@ -136,7 +164,7 @@ powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-d
 
 ## Bilinen sınırlamalar
 - Windows'ta kodlu girdiler (codedFixedValue vb.) OpenFOAM'un `isAdministrator()` hatası yüzünden engelli → Derleyici
-  projesi önerilir. cfMesh Windows paketinde yok.
+  projesi önerilir.
 - CAD: taslak kısıtları spline'ı eğri olarak kısıtlamaz (yalnız kontrol noktaları); 600 değişkenden büyük taslakta
   tanımlılık analizi atlanır; süpürmede profil yol başında çizilmeli; loft kesitleri deliksiz tek döngü; 3B radyus
   segmentli (gerçek eğri değil), dış+iç kenarın ya da 3'ten çok kenarın buluştuğu köşeler yaklaşık kapanır; iki
@@ -170,5 +198,16 @@ powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-d
   - Çalışma: ifade olan parametrede `baseValue` None; arka planın eksene hizalı / düz köşe denetimi yalnız varyant
     kurulurken; `fit_background` `doc._replace` (özel) kullanır; `MESH_DICTS` topoSetDict.cadZones'u içermez;
     `setPath` `length` parçasını kabul eder.
+- İncelemede bulunup ertelenen küçük sorunlar (cfMesh, Windows paketi):
+  - cfMesh her yamayı `wall` yazar (meshDict'te `renameBoundary` yoksa); öznitelik kenarı verilmezse keskin kenarlar
+    pahlı çıkar. `FMSToVTK` pakette yok.
+  - `--install` sahipliği dosya adına göre (özete göre değil); lnInclude'daki yalnız harf büyüklüğüyle çakışan adlar
+    denetlenmiyor; `build_release.ps1` sabitlenmemiş ya da 50 MB'ı aşan cfMesh çıktısını da kabul eder; polymesh'te
+    ikili başlıklı ama metin gövdeli dosyaya geri dönüş yok; `test_cfmesh` ortam bağlanamayınca / önceki vaka
+    kalınca çökebilir; tasarım ile plan seçili testte (selftest) ayrışıyor; kaynak zip'indeki `MYFOAM-CHANGES.txt` ve
+    paketteki `KAYNAK-KODU.txt` derleme betiklerini (`build_cfmesh.py`, win64Mingw wmake kuralları) anmıyor.
+  - `build_release.ps1`'in "kalıntı program pakete girmez" düzeltmesinin otomatik testi yok (Kaspersky yüzünden test
+    kaldırıldı; elle doğrulandı). Test sandbox'ında `%LOCALAPPDATA%` yoksa `--apply-overlay` veri klasörünü göreli
+    `myFoam` olarak çalışma klasörüne açar (kullanıcıda olmaz; testte `MYFOAM_LAUNCHER_DATA` ver).
 - CHT'de `wallHeatFlux` `-postProcess` kipinde sıfır verebilir; vaka başına tek son işlem listesi.
 - Kodda TODO/FIXME notu yok.
