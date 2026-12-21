@@ -1,6 +1,6 @@
 # Text of the user manuals (tools/manual/build_manual.py).
 # Inline markup: *italic* for interface labels, file names and terms. Block kinds: h1, h2, p, steps, fig, table, refs.
-VERSION = "1.11.0"
+VERSION = "1.12.0"
 AUTHOR = "Salih Said ÇATALBAŞ"
 CONTACT = "saidcatalbas@gmail.com"
 

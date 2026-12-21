@@ -5,9 +5,10 @@
   sonuçlar, artı teşhis, derleyici, CHT, parametrik çalışma, rapor ve doğrulama. Windows paketi kurulumsuz çalışır
   (`myFoam.exe` + `runtime\` = OpenFOAM mingw derlemesi, gömülü Python + numpy, MS-MPI, MSYS2/GCC).
 - Tek geliştirici: Salih Said ÇATALBAŞ. Repo: github.com/saidcatalbas/myFoam (`origin`). Lisans: Unlicense (kamu malı).
-- Sürüm **1.11.0** (tek kaynak: `server/app.py` `VERSION`), 2026-12-14'te GitHub Release olarak yayınlandı (1.9.0 ve
-  1.10.0 Release olarak hiç yayınlanmadı; 1.11.0 onları da içerir). 1.10.0: CAD'den çok bölgeli model (*Bölgelere
-  ayır*, CHT dışa aktarma, bölge mesh sihirbazı).
+- Sürüm **1.12.0** (tek kaynak: `server/app.py` `VERSION`), 2026-12-21'de GitHub Release olarak yayınlandı: CAD
+  sadeleştirme, hazır CFD şekilleri, 2B vakalar, bölge gövdeleri, parametreler ve Windows paketinde cfMesh. Önceki
+  Release 1.11.0 (2026-12-14); 1.9.0 ve 1.10.0 Release olarak hiç yayınlanmadı, 1.11.0 onları da içerir. 1.10.0:
+  CAD'den çok bölgeli model (*Bölgelere ayır*, CHT dışa aktarma, bölge mesh sihirbazı).
 - **Süren iş (kullanıcı, 2026-12-13/14): yeni özellikler, sırayla** — (1) taslak ölçü / geometrik kısıt çözücüsü
   (`web/js/cad/constraints.js`, `consdraw.js`) ve (2) katılarda 3B radyus/pah (`web/js/cad/fillet.js`, ağaçta
   `fillet` düğümü) bitti, `main`'de ve 1.11.0'da (`09edf3f`, `fabe3f7`). Word/PDF kılavuzlar hâlâ 1.10.0'ınki:
@@ -27,7 +28,7 @@
   `.superpowers/sdd/2026-12-19-cad-zones-params-measure/progress.md`); bütün dal incelemesi yapıldı, önemli
   bulguları düzeltildi (geometri kimliği denetimi, gizli bölge gövdesi onayı, çalışma modeli gönderilen kopyadan
   `cad/.exported/<model>.json` → `<çalışma>/geom/model.json`, boş cellZone uyarısı). Üçü de tek commit'te
-  (`762381c`) 2026-12-19'da yerelde `main`'e birleştirildi; GitHub'a gönderilmedi, Release yok (son Release 1.11.0).
+  (`762381c`) 2026-12-19'da `main`'e birleştirildi; 1.12.0'da yayınlandı.
   Bu değişiklikten önce gönderilmiş CAD modellerinin gönderilen kopyası yok: CAD parametreli çalışma için model bir
   kez daha *Mesh'e gönder*ilmeli. Word/PDF kılavuzlar bu üç aşamayı anlatmıyor. STEP içe aktarma ayrı proje
   (ertelendi). Commit/push yalnız kullanıcı isteyince.
@@ -35,8 +36,8 @@
   `docs/superpowers/specs/2026-12-19-cfmesh-windows-design.md` (onaylı: exe katmanında, Release'e kaynak zip'i),
   plan `docs/superpowers/plans/2026-12-20-cfmesh-windows.md`, defter `.superpowers/sdd/2026-12-20-cfmesh-windows/
   progress.md` (kararlar ve ertelenenler). Bütün dal incelemesi yapıldı, önemli bulguları düzeltildi; tek commit'te
-  (`795d886`) 2026-12-20'de yerelde `main`'e birleştirildi; GitHub'a gönderilmedi, Release yok (son Release 1.11.0;
-  sonraki Release cfMesh'li, `-CfMesh` ile üretilir). cfMesh `tools/native/build_cfmesh.py` ile runtime'ın kendi
+  (`795d886`) 2026-12-20'de `main`'e birleştirildi; 1.12.0'da yayınlandı (Release'ler `-CfMesh` ile üretilir).
+  cfMesh `tools/native/build_cfmesh.py` ile runtime'ın kendi
   araçlarıyla derlenir, `build_exe.ps1 -CfMesh` ile exe katmanına girer (`site\v2606\platforms\…\bin`), Release'e
   `cfmesh-src-v2606.zip` eklenir; `build_release.ps1` `-CfMesh`'siz durur. Yan bulgular: win64Mingw wmake kuralları
   OpenFOAM başlık klasörlerini `-iquote` + `-idirafter` veriyordu, GCC 16.2 `-iquote`'u atıp doğrudan `"Time.H"`'ı
@@ -74,7 +75,7 @@
   `C:\Program Files\...` altına bak.
 - **Runtime** (2026-12-14 açıldı): `%USERPROFILE%\myFoam-dagitim\myFoam-1.9.0\runtime` (kökteki 1.9.0 zip'inden;
   `tar` Windows'ta özel karakterli adlarda takıldı, Python `zipfile` ile açıldı). Dev/test betikleri bunu bulur;
-  1.11.0 paketi de bununla üretildi (`tools/native` v1.8.0'dan beri değişmedi; 2026-12-20'de wmake
+  1.11.0 ve 1.12.0 paketleri de bununla üretildi (`tools/native` v1.8.0'dan beri değişmedi; 2026-12-20'de wmake
   kuralları değişti, exe katmanıyla gelir).
 - **cfMesh** (2026-12-20): kaynak `%USERPROFILE%\myFoam-dagitim\cfmesh-v2606\src\OpenFOAM-v2606.tgz` (69 MB,
   SourceForge, SHA1 `build_runtime.ps1` ile aynı, SHA256 `build_cfmesh.py`'de sabitli; cfMesh içinde
@@ -98,7 +99,7 @@
   `tools/test-native.ps1 -Serve` ile yalıtılmış sunucuyu 8650'de açar (tarayıcı önizlemesi için).
 - Bu bilgisayarda doğrulananlar: `compileall`; `test_foamdict_unit`, `test_results_diag_unit`, `test_study --unit`,
   `test_remote --unit`; `tests/cad/*` takımları; `test_updater`, `test_launcher` (test-native ile); `build_release.ps1`
-  ile 1.11.0 paketi (açılan zip'te `myFoam.exe --selftest <dosya> --port N` gerçek runtime ile geçti).
+  ile 1.11.0 ve 1.12.0 paketleri (açılan zip'te `myFoam.exe --selftest <dosya> --port N` gerçek runtime ile geçti).
 
 ## Komutlar (PowerShell, repo kökünden)
 ```powershell

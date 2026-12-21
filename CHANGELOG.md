@@ -2,7 +2,7 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
-## Unreleased
+## 1.12.0 — 2026-12-21
 
 - **Simpler CAD panel.** A single *Add* menu holds everything that creates something: basic shapes, a sketch on a
   plane or a body face, a solid from a sketch (extrude, revolve, sweep, loft) and surface import. Next to it, only the
@@ -98,6 +98,8 @@ All notable changes to myFoam. Dates are in YYYY-MM-DD.
   binary as a plain face list ("invalid literal for int()"), and their neighbour list has an entry for every face,
   with -1 for boundary faces ("'list' argument must have no negative elements"). Binary mesh files from OpenFOAM
   builds with 64-bit labels were also read as 32-bit.
+- The user manuals in this release are still those of 1.10.0 and do not describe the features of 1.11.0 and 1.12.0
+  yet.
 
 ## 1.11.0 — 2026-12-14
 
