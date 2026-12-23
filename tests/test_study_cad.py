@@ -344,6 +344,25 @@ def unit_pipeline():
               and "surfaceFeatureExtract" not in names, f"2B + bölge boru hattı: {names}")
         steps, app = SD.pipeline(c, False)
         check(not any((s.get("app") or s.get("fn")) in ("extrudeMesh", "topoSet", "cadZonesCheck") for s in steps), "mesh yeniden kurulmazsa bu adımlar yok")
+        # 1.13.0: expression baseValue (L = 2*D = 0.2), topoSetDict.cadZones in MESH_DICTS, with_mesh_report order
+        stL = SD.plan(c, {"params": [cad_param([0.1, 0.3], name="L")], "mode": "factorial"})
+        check(abs((stL["params"][0].get("baseValue") or 0) - 0.2) < 1e-12, f"ifade parametresi baseValue (2*D=0.2): {stL['params'][0]}")
+        check(SD.changes_mesh({"kind": "dict", "file": "system/topoSetDict.cadZones"}), "topoSetDict.cadZones changes_mesh True")
+        import app as APP
+        wmr = APP.with_mesh_report([{"app": "blockMesh"}, {"app": "snappyHexMesh"}, {"app": "extrudeMesh"},
+                                    {"fn": "mesh2DEmpty"}, {"app": "topoSet"}, {"fn": "cadZonesCheck"}, {"app": "simpleFoam"}])
+        seq = [s.get("app") or s.get("fn") for s in wmr]
+        check(seq.index("meshReport") == seq.index("cadZonesCheck") + 1, f"with_mesh_report sırası (mesh2DEmpty/cadZonesCheck sonrası): {seq}")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    # non-literal vertex in blockMeshDict rejected upfront at SD.plan()
+    root, c = base_case()
+    try:
+        bm = fd.read_text(os.path.join(c, "system", "blockMeshDict"))[0]
+        bm = bm.replace("(-1 -1 -1)", "($x0 -1 -1)")
+        write(c, "system/blockMeshDict", bm)
+        e = error_of(lambda: SD.plan(c, {"params": [cad_param([0.1, 0.2])]}))
+        check(e and "köşeleri" in e, f"değişken köşeli blockMeshDict başta reddedildi: {e}")
     finally:
         shutil.rmtree(root, ignore_errors=True)
 

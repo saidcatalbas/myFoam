@@ -319,12 +319,23 @@ function sweep(model, n) {
   const T = [];
   for (let k = 0; k < segs; k++) T.push(v3.unit(v3.sub(P[(k + 1) % m], P[k])));
   // ilk çerçeve: profil düzleminin x ekseni, yol teğetine dik düzleme izdüşürülür
+  const align = !!p.align;
   const Fr = planeFrame(prof.params.plane);
   let R = v3.sub(Fr.U, v3.mul(T[0], v3.dot(Fr.U, T[0])));
   if (v3.len(R) < 1e-6) R = v3.sub(Fr.V, v3.mul(T[0], v3.dot(Fr.V, T[0])));
   R = v3.unit(R);
-  if (Math.abs(v3.dot(Fr.N, T[0])) < 0.98) notes.push('Profil düzlemi yolun başlangıcına dik değil: profil, yola dik düzleme izdüşürüldü');
+  if (!align && Math.abs(v3.dot(Fr.N, T[0])) < 0.98) notes.push('Profil düzlemi yolun başlangıcına dik değil: profil, yola dik düzleme izdüşürüldü');
   const Rs = [R], Ss = [v3.cross(T[0], R)];
+  // align: profilin 2B sınır kutusu merkezi yolun başlangıcına (P[0]) taşınır ve profil yola tam dik yerleşir
+  let pc = [0, 0];
+  if (align) {
+    let mnX = Infinity, mnY = Infinity, mxX = -Infinity, mxY = -Infinity;
+    for (const Rg of regs) for (const q of Rg.rings[0].pts) {
+      mnX = Math.min(mnX, q[0]); mnY = Math.min(mnY, q[1]);
+      mxX = Math.max(mxX, q[0]); mxY = Math.max(mxY, q[1]);
+    }
+    if (isFinite(mnX)) pc = [(mnX + mxX) / 2, (mnY + mxY) / 2];
+  }
   const transport = (Rv, Sv, ta, tb) => {
     const ax = v3.cross(ta, tb), s = v3.len(ax), c = v3.dot(ta, tb);
     if (c < -0.999) throw new Error('Yol kendi üzerine geri dönüyor (180° köşe)');
@@ -357,6 +368,7 @@ function sweep(model, n) {
   for (const Rg of regs) {
     // profil noktaları → başlangıç çerçevesinde (b, c)
     const bc = Rg.rings.map((ring) => ring.pts.map((q) => {
+      if (align) return [q[0] - pc[0], q[1] - pc[1]];
       const X = v3.sub(toWorld(Fr, q[0], q[1]), P[0]);
       return [v3.dot(X, Rs[0]), v3.dot(X, Ss[0])];
     }));
@@ -401,63 +413,78 @@ function sweep(model, n) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// loft
+// loft (dolu ya da eşleşen delikli kesitler; isteğe bağlı Catmull–Rom yumuşak geçiş)
 // ---------------------------------------------------------------------------------------------------------------
-function loft(model, n) {
-  const p = n.params || {};
-  const ids = (p.sections || []).filter(Boolean);
-  if (ids.length < 2) throw new Error('Loft için en az iki kesit taslağı seçin');
-  if (new Set(ids).size !== ids.length) throw new Error('Aynı taslak loft\'ta iki kez kullanılamaz');
-  const notes = [];
-  const secs = ids.map((id) => {
-    const sk = getSketch(model, id);
-    const regs = regionsOf(sk, null, notes);
-    if (regs.length !== 1 || regs[0].rings.length !== 1) throw new Error(`"${sk.name}": loft kesitinde tek, deliksiz kapalı döngü olmalı`);
-    const F = planeFrame(sk.params.plane);
-    let pts = regs[0].rings[0].pts, keys = regs[0].rings[0].keys;
-    // alan merkezi
-    let A = 0, cx = 0, cy = 0;
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[i], b = pts[(i + 1) % pts.length], c = a[0] * b[1] - b[0] * a[1];
-      A += c; cx += (a[0] + b[0]) * c; cy += (a[1] + b[1]) * c;
+function ringCentroid2(pts) {
+  let A = 0, cx = 0, cy = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length], c = a[0] * b[1] - b[0] * a[1];
+    A += c; cx += (a[0] + b[0]) * c; cy += (a[1] + b[1]) * c;
+  }
+  return Math.abs(A) > 1e-30 ? [cx / (3 * A), cy / (3 * A)] : pts[0].slice();
+}
+
+/** Merkezcil Catmull–Rom eğrisi (3B noktalar, her aralık sub parçaya bölünür) */
+function smoothStations(rings3, sub = 4) {
+  const K = rings3.length, M = rings3[0].length;
+  const out = [];
+  const cr = (p0, p1, p2, p3, u) => {
+    const u2 = u * u, u3 = u2 * u;
+    return [0, 1, 2].map((c) => 0.5 * (
+      2 * p1[c] + (-p0[c] + p2[c]) * u + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * u2
+      + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * u3
+    ));
+  };
+  for (let i = 0; i + 1 < K; i++) {
+    out.push(rings3[i]);
+    const i0 = Math.max(0, i - 1), i3 = Math.min(K - 1, i + 2);
+    for (let s = 1; s < sub; s++) {
+      const u = s / sub;
+      const st = new Array(M);
+      for (let k = 0; k < M; k++) st[k] = cr(rings3[i0][k], rings3[i][k], rings3[i + 1][k], rings3[i3][k], u);
+      out.push(st);
     }
-    const c2 = [cx / (3 * A), cy / (3 * A)];
-    return { sk, F, pts, keys, c2, c3: toWorld(F, c2[0], c2[1]) };
-  });
+  }
+  out.push(rings3[K - 1]);
+  return out;
+}
+
+/** Aynı halka katmanını (dış ya da k. delik) bütün kesitlerde ortak yay uzunluğunda yeniden örnekle */
+function buildLoftLayer(secs, ringIdx, wantCCW) {
   const K = secs.length;
-  // yön: her kesitin normali loft yönüyle aynı olsun
-  secs.forEach((s, i) => {
-    const d = i < K - 1 ? v3.sub(secs[i + 1].c3, s.c3) : v3.sub(s.c3, secs[i - 1].c3);
-    if (v3.len(d) < 1e-12) throw new Error('Loft kesitleri aynı yerde');
-    s.dir = v3.unit(d);
-    if (v3.dot(s.F.N, s.dir) < 0) {
-      const m = s.pts.length;
-      s.keys = s.pts.map((_, j) => s.keys[(((m - 2 - j) % m) + m) % m]);
-      s.pts = s.pts.slice().reverse();
+  const layer = secs.map((s) => {
+    let pts = s.rings[ringIdx].pts.slice();
+    let keys = s.rings[ringIdx].keys.slice();
+    // yön: kesitin normali loft yönüne göre (dış CCW, delik CW)
+    const flip = (v3.dot(s.F.N, s.dir) < 0) !== !wantCCW;
+    if ((loopArea(pts) > 0) !== !flip) {
+      const m = pts.length;
+      keys = pts.map((_, j) => keys[(((m - 2 - j) % m) + m) % m]);
+      pts = pts.slice().reverse();
     }
+    const c2 = ringCentroid2(pts);
+    return { F: s.F, pts, keys, c3: toWorld(s.F, c2[0], c2[1]) };
   });
-  // başlangıç hizalama: önceki kesitin başlangıç yönüne en yakın köşe
   const relDir = (s, q) => v3.unit(v3.sub(toWorld(s.F, q[0], q[1]), s.c3));
   for (let i = 1; i < K; i++) {
-    const prev = secs[i - 1], s = secs[i];
+    const prev = layer[i - 1], s = layer[i];
     const ref = relDir(prev, prev.pts[0]);
     let best = 0, bd = -Infinity;
     s.pts.forEach((q, j) => { const d = v3.dot(relDir(s, q), ref); if (d > bd) { bd = d; best = j; } });
     if (best) { s.pts = s.pts.slice(best).concat(s.pts.slice(0, best)); s.keys = s.keys.slice(best).concat(s.keys.slice(0, best)); }
   }
-  // yay uzunluğu parametreleri ve ortak parametre kümesi
-  for (const s of secs) {
+  for (const s of layer) {
     const m = s.pts.length;
     const L = [0];
     for (let j = 0; j < m; j++) L.push(L[j] + Math.hypot(s.pts[(j + 1) % m][0] - s.pts[j][0], s.pts[(j + 1) % m][1] - s.pts[j][1]));
     s.t = L.map((x) => x / L[m]);
   }
   let all = [];
-  for (const s of secs) for (let j = 0; j < s.pts.length; j++) all.push(s.t[j]);
+  for (const s of layer) for (let j = 0; j < s.pts.length; j++) all.push(s.t[j]);
   all.sort((a, b) => a - b);
   all = all.filter((x, i) => i === 0 || x - all[i - 1] > 1e-9);
   const keys0 = [];
-  const rings2 = secs.map((s, si) => {
+  const rings2 = layer.map((s, si) => {
     const out = [];
     let j = 0;
     for (const t of all) {
@@ -470,21 +497,84 @@ function loft(model, n) {
     }
     return out;
   });
-  const rings3 = rings2.map((r, i) => r.map((q) => toWorld(secs[i].F, q[0], q[1])));
-  let size = 0;
-  for (const r of rings3) for (const q of r) size = Math.max(size, v3.len(v3.sub(q, rings3[0][0])));
-  const tol = 1e-9 * Math.max(size, 1e-9);
-  const out = [];
-  const M = all.length;
-  for (let i = 0; i + 1 < K; i++) {
-    const A = rings3[i], B = rings3[i + 1];
-    for (let k = 0; k < M; k++) {
-      const k2 = (k + 1) % M;
-      quad(out, A[k], A[k2], B[k2], B[k], keys0[k], tol);
+  const rings3 = rings2.map((r, i) => r.map((q) => toWorld(layer[i].F, q[0], q[1])));
+  return { rings2, rings3, keys0 };
+}
+
+function loft(model, n) {
+  const p = n.params || {};
+  const ids = (p.sections || []).filter(Boolean);
+  if (ids.length < 2) throw new Error('Loft için en az iki kesit taslağı seçin');
+  if (new Set(ids).size !== ids.length) throw new Error('Aynı taslak loft\'ta iki kez kullanılamaz');
+  const notes = [];
+  const secs = ids.map((id) => {
+    const sk = getSketch(model, id);
+    const regs = regionsOf(sk, null, notes);
+    if (regs.length !== 1) throw new Error(`"${sk.name}": loft kesitinde tek bir kapalı bölge olmalı`);
+    const F = planeFrame(sk.params.plane);
+    const c2 = ringCentroid2(regs[0].rings[0].pts);
+    return { sk, F, rings: regs[0].rings, c2, c3: toWorld(F, c2[0], c2[1]) };
+  });
+  const nRings = secs[0].rings.length;
+  for (const s of secs) {
+    if (s.rings.length !== nRings) {
+      throw new Error(`"${s.sk.name}": bütün loft kesitlerinde aynı sayıda delik olmalı (${nRings - 1} delik bekleniyor, ${s.rings.length - 1} var)`);
     }
   }
-  cap(out, [rings2[0]], [rings3[0]], v3.mul(secs[0].dir, -1), 'start');
-  cap(out, [rings2[K - 1]], [rings3[K - 1]], secs[K - 1].dir, 'end');
+  const K = secs.length;
+  secs.forEach((s, i) => {
+    const d = i < K - 1 ? v3.sub(secs[i + 1].c3, s.c3) : v3.sub(s.c3, secs[i - 1].c3);
+    if (v3.len(d) < 1e-12) throw new Error('Loft kesitleri aynı yerde');
+    s.dir = v3.unit(d);
+  });
+  // çok delikli kesitlerde delikleri önceki kesitin delik merkezlerine en yakın sırada eşle
+  if (nRings > 2) {
+    for (let i = 1; i < K; i++) {
+      const prevC = secs[i - 1].rings.slice(1).map((r) => toWorld(secs[i - 1].F, ...ringCentroid2(r.pts)));
+      const avail = secs[i].rings.slice(1).map((r) => ({ r, c3: toWorld(secs[i].F, ...ringCentroid2(r.pts)) }));
+      const ordered = [secs[i].rings[0]];
+      for (const pc of prevC) {
+        let bi = 0, bd = Infinity;
+        avail.forEach((a, idx) => { const dd = v3.len(v3.sub(a.c3, pc)); if (dd < bd) { bd = dd; bi = idx; } });
+        ordered.push(avail.splice(bi, 1)[0].r);
+      }
+      secs[i].rings = ordered;
+    }
+  }
+  const layers = [];
+  for (let ri = 0; ri < nRings; ri++) layers.push(buildLoftLayer(secs, ri, ri === 0));
+  const useSmooth = !!p.smooth && K >= 3;
+  const stations = layers.map((L) => (useSmooth ? smoothStations(L.rings3, 4) : L.rings3));
+  let size = 0;
+  for (const st of stations[0]) for (const q of st) size = Math.max(size, v3.len(v3.sub(q, stations[0][0][0])));
+  const tol = 1e-9 * Math.max(size, 1e-9);
+  const out = [];
+  layers.forEach((L, ri) => {
+    const st = stations[ri];
+    const M = st[0].length;
+    for (let i = 0; i + 1 < st.length; i++) {
+      const A = st[i], B = st[i + 1];
+      for (let k = 0; k < M; k++) {
+        const k2 = (k + 1) % M;
+        quad(out, A[k], A[k2], B[k2], B[k], L.keys0[k], tol);
+      }
+    }
+  });
+  // kapaklar: başlangıç ve bitiş kesitleri (dış halka + varsa delikler)
+  const capFor = (si, want, tag) => {
+    const r2 = layers.map((L) => L.rings2[si]);
+    const r3 = layers.map((L) => L.rings3[si]);
+    // triangulateRings: dış halka CCW, delikler CW olmalı
+    const norm2 = [], norm3 = [];
+    r2.forEach((pts, ri) => {
+      const wantPos = ri === 0;
+      if ((loopArea(pts) > 0) === wantPos) { norm2.push(pts); norm3.push(r3[ri]); }
+      else { norm2.push(pts.slice().reverse()); norm3.push(r3[ri].slice().reverse()); }
+    });
+    cap(out, norm2, norm3, want, tag);
+  };
+  capFor(0, v3.mul(secs[0].dir, -1), 'start');
+  capFor(K - 1, secs[K - 1].dir, 'end');
   return finish(out, notes);
 }
 

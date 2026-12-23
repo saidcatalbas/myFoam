@@ -240,6 +240,24 @@ def unit():
     finally:
         shutil.rmtree(c, ignore_errors=True)
 
+    # ---- 1.13.0: two viscous porous zones with different rho and thermophysicalProperties (mu) get per-zone nu = mu/rho
+    c = new_case(nu=False)
+    try:
+        fd.write_text(os.path.join(c, "constant", "thermophysicalProperties"),
+                      fd.new_file_text("thermophysicalProperties", {"mixture": {"transport": {"mu": "1.8e-5"}}}, location="constant"))
+        z1 = zone("filtre1", "porous", 0, (-0.4, -0.1, -0.1), (-0.2, 0.1, 0.1), model="viscous")
+        z2 = zone("filtre2", "porous", 0, (0.2, -0.1, -0.1), (0.4, 0.1, 0.1), model="viscous")
+        z1["porous"]["rho"], z2["porous"]["rho"] = 1.0, 2.0
+        CZ.apply_package(c, pkg([z1, z2]))
+        fv = doc(c, "constant/fvOptions")
+        d1 = float(fv.get_text(["porosity_filtre1", "explicitPorositySourceCoeffs", "d"]).strip("() ").split()[0])
+        d2 = float(fv.get_text(["porosity_filtre2", "explicitPorositySourceCoeffs", "d"]).strip("() ").split()[0])
+        # d = dp / (rho * nu * U * L) = dp / (mu * U * L): with per-zone nu = mu/rho both equal dp/(mu*U*L), NOT half!
+        want = 100.0 / (1.8e-5 * 1.0 * 0.1)
+        check(abs(d1 - want) / want < 1e-4 and abs(d2 - want) / want < 1e-4, f"farklı rho'lu viskoz bölgelerde bölge başına ν: d1={d1:g} d2={d2:g} want={want:g}")
+    finally:
+        shutil.rmtree(c, ignore_errors=True)
+
     # ---- 2D: zone copies stretched like the slice's
     c = new_case(snappy=False)
     try:

@@ -1,0 +1,857 @@
+[
+ {
+  "src": "2B mesh kurulumu öncesi",
+  "kind": "exact",
+  "file": "server/ext_mesh2d.py"
+ },
+ {
+  "src": "2B yüzeyi z yönünde düz bir prizma değil (eğik yan yüzler var): 2B dilim yalnız z eksenine dik duvarlardan oluşmalı",
+  "kind": "exact",
+  "file": "server/mesh2d.py"
+ },
+ {
+  "src": "\"{0}\": bütün loft kesitlerinde aynı sayıda delik olmalı ({1} delik bekleniyor, {2} var)",
+  "kind": "pattern",
+  "file": "web/js/cad/features.js"
+ },
+ {
+  "src": "\"{0}\": loft kesitinde tek bir kapalı bölge olmalı",
+  "kind": "pattern",
+  "file": "web/js/cad/features.js"
+ },
+ {
+  "src": "Ayna (simetri)",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "Dirsek açısı 0° ile 360° arasında olmalı (tam halka için Simit kullanın)",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "Geçiş / difüzör (akış hacmi)",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "Gövdenin alt yüzü düz değil: 3B zemine teğet temas mesh kalitesini düşürebilir — \"Zemin aralığı\" ekleyebilirsiniz.",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "Helisel boru (serpantin)",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "Kabuk (et kalınlığı)",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "Kollektör / dağıtıcı",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "T / Y-bağlantı (akış hacmi)",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "dal uçları",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "dış kabuk",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "iç kabuk",
+  "kind": "exact",
+  "file": "web/js/cad/model.js"
+ },
+ {
+  "src": "Bölge gövdesi 2B dilime kırpılınca kapalı kalmadı: {0}",
+  "kind": "pattern",
+  "file": "web/js/cad/package.js"
+ },
+ {
+  "src": "Değer en az {0} olmalı (hesaplanan: {1})",
+  "kind": "pattern",
+  "file": "web/js/cad/params.js"
+ },
+ {
+  "src": "Boru çapı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Dal ana boru uçlarına taşıyor: ana boru boyunu büyütün ya da dal konumunu ortalayın",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Dal açısı 20° ile 160° arasında olmalı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Dal boyu (ana boru ekseninden) ana borunun dışına taşmalı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Dal konumu (boy oranı) 0 ile 1 arasında olmalı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Dal sayısı 2 ile 32 arasında olmalı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Dallar birbirine değiyor: ana boru boyunu büyütün, dal çapını ya da dal sayısını küçültün",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Eksen kaydırması sayı olmalı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Firar kenarı kalınlığı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Firar kenarı kalınlığı profil kalınlığından küçük olmalı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Genişleme ve çıkış boyları 0 iken çıkış çapı boğaz çapıyla aynı olmalı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Geçiş boyu",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Giriş genişliği",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Giriş ve daralma boyları 0 iken giriş çapı boğaz çapıyla aynı olmalı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Giriş yüksekliği",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Hatve (adım)",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Hatve boru çapından büyük olmalı (sarımlar birbirine değmemeli)",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Sargı yarıçapı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Sargı yarıçapı boru yarıçapından büyük olmalı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Sarım sayısı",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Çıkış genişliği",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Çıkış yüksekliği",
+  "kind": "exact",
+  "file": "web/js/cad/shapes.js"
+ },
+ {
+  "src": "Açık yüzler delinemedi: farklı kalınlık deneyin",
+  "kind": "exact",
+  "file": "web/js/cad/shell.js"
+ },
+ {
+  "src": "Bütün yüzler açık seçildi: kabuk duvarı kalmaz",
+  "kind": "exact",
+  "file": "web/js/cad/shell.js"
+ },
+ {
+  "src": "Dışa kabuk oluşturulamadı (köşe/eğrilik için kalınlık çok büyük olabilir): kalınlığı küçültün",
+  "kind": "exact",
+  "file": "web/js/cad/shell.js"
+ },
+ {
+  "src": "Et kalınlığı bu gövde için çok büyük: kalınlığı küçültün",
+  "kind": "exact",
+  "file": "web/js/cad/shell.js"
+ },
+ {
+  "src": "Et kalınlığı gövdenin en ince yerinden büyük (yüzler çakışıyor): kalınlığı küçültün",
+  "kind": "exact",
+  "file": "web/js/cad/shell.js"
+ },
+ {
+  "src": "Et kalınlığı sıfırdan büyük olmalı",
+  "kind": "exact",
+  "file": "web/js/cad/shell.js"
+ },
+ {
+  "src": "Kabuk boşluk açamadı: et kalınlığını küçültün",
+  "kind": "exact",
+  "file": "web/js/cad/shell.js"
+ },
+ {
+  "src": "Kabuk işlemi için kapalı bir gövde gerekir: gövde olduğu gibi kaldı",
+  "kind": "exact",
+  "file": "web/js/cad/shell.js"
+ },
+ {
+  "src": "Kabuk sonucu kapalı kalmadı (kalınlığı biraz değiştirmeyi deneyin): gövde olduğu gibi kaldı",
+  "kind": "exact",
+  "file": "web/js/cad/shell.js"
+ },
+ {
+  "src": "Seçili {0} açık yüz artık gövdede bulunamadı (gövde değişmiş olabilir)",
+  "kind": "pattern",
+  "file": "web/js/cad/shell.js"
+ },
+ {
+  "src": "Elips yarı eksenleri sıfır olamaz",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Elips: büyük eksen ucu (tek sayı = birinci yarı eksen)",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Elips: küçük eksen genişliği için bir nokta (tek sayı = ikinci yarı eksen)",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Elips: merkez",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Elips: merkez, ana eksen ve yan yarıçap",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Referansı temizle",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Seçili gövde yüzünden {0} referans kenar yansıtıldı (köşelere ve orta noktalara yakalanır).",
+  "kind": "pattern",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Yansıtılan yüz kenarlarını ölçü/kısıt bağlanabilen yardımcı çizgilere çevirir",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Yardımcı çizgiye kopyala",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Yuva / oluk: iki merkez ve yarıçap",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Yuva / oluk: ikinci yay merkezi (tek sayı = merkezler arası uzaklık)",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Yuva / oluk: ilk yay merkezi",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Yuva / oluk: yarıçap için bir nokta (tek sayı = yarıçap)",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Yuva yarıçapı sıfır olamaz",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "Yüz referansı",
+  "kind": "exact",
+  "file": "web/js/cad/sketcher.js"
+ },
+ {
+  "src": "2B kaydı başka bir gönderimle değişti: yeniden gönderin",
+  "kind": "exact",
+  "file": "web/js/cad/workflow.js"
+ },
+ {
+  "src": "\"Dışa sar\" bir akışkan hacminin (boru, dirsek, kollektör…) etrafına tek tip kalınlıkta katı cidar sarar",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "\"{0}\" gövdesini orijine ya da eksen düzlemlerine oturtun.",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "(açık)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "3 ve daha çok kesitte kesitler arası Catmull–Rom eğrisiyle yumuşatılır",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "3B görünümde açık bırakılacak yüzlere tıklayın (Esc: bitir)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "3B görünümde açık bırakılacak yüzlere tıklayın (yeniden tıklamak kapatır). Esc: bitir",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "4'ün katına yuvarlanır (köşe hizalaması)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "90° = dik T-bağlantı; 30°–60° = akışa eğik Y-bağlantı (20°–160°)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Alt sınırı 0 yap (oturt)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Ana boru boyu boyunca oran (0,5 = tam orta)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Ana boru ekseninden dal ucuna",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Ana boru ucu kapalı",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Ana boru ve açılı dal (90° = T, 30°–60° = Y): yüzler inlet / outlet / inlet2 (ya da outlet2) / wall.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Ana boru ve eşit aralıklı dallar: yüzler inlet / outlet / outlets (ya da inlets) / wall.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Aslını koru ve birleştir",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Ayna",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Ayna düzlemi",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Ayna düzleminin koordinatı (0 = eksen düzlemi)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Ayna için tek gövde seçin",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Aynayı kaldır (gövdeyi geri al)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Açık yüz seç",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Açık yüz seç (3B görünümde)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Açık yüz seçimi açık: 3B görünümde açık bırakılacak yüzlere tıklayın (kırmızı = açık, yeniden tıklamak kapatır). Esc ile çıkın.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Açık yüzler ({0})",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Açıkken profil merkezi kendiliğinden yolun başlangıcına taşınır ve yola tam dik yerleşir; kapalıysa profil çizildiği yerde kullanılır",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Açıkken x = L ucu duvar olur (dağıtıcı); kapalıysa outlet olur",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Açıkken yarım gövde aynalanmış kopyasıyla tek katıda birleşir; kapalıysa yalnız aynalanmış kopya kalır",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bilgisayardan STL / OBJ / VTK yükle…",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Bir tam sarımda z artışı (hatve > D)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Boru segmenti",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Boru çevresindeki yüz sayısı",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Boş → gövdenin akış yönündeki boyu (parametre ifadesi yazılabilir)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Boşluk (yaslamada)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Dairesel ve dikdörtgen kesitler arası geçiş, difüzör ya da eksantrik redüksiyon: yüzler inlet / outlet / wall.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Dal açısı",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Dal konumu",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Dal sayısı",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Dal uçları",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Değiştirme",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Dikdörtgen",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Duvar kalınlığı (> 0; gövdenin en ince yerinin yarısından küçük olmalı)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Dışa sar (iç hacim korunur — CHT cidar)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Eksantrik geçiş için çıkış merkezinin y kayması",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Eksantrik geçiş için çıkış merkezinin z kayması",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Eksen kaydırması dy",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Eksen kaydırması dz",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Et kalınlığı",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Eşit aralıklı dal adedi (2–32)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Geçiş / difüzör (daire ↔ dikdörtgen)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Giriş genişliği (y)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Giriş kesiti",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Giriş x = 0'da, akış +x yönünde; dal x = konum · L'de.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Giriş x = 0'da, akış +x yönünde; yüzler inlet / outlet / wall.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Giriş x = 0'da, dallar +y yönünde; yüzler inlet / outlets (ya da inlets) / wall.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Giriş yüksekliği (z)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Girişler (inlets)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Gövdeyi orijine / zemine oturt ya da seçili ikinci gövdeye yasla / hizala",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Hedef (sabit): \"{0}\". Taşınacaklar: {1}.",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Hedefin + tarafına yasla",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Hedefin − tarafına yasla",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Helis boyunca pürüzsüzlük",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Helis ekseni z boyunca; yüzler inlet / outlet / wall. Dışa kabuk (Kabuk işlemi) ekleyerek CHT boru cidarı kurabilirsiniz.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Helis merkezinin z ekseninden uzaklığı (Rc > D/2)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Helisel boru / serpantin (akış hacmi)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Her kesit tek bölge olmalı (eşleşen delikler desteklenir: içi boş kanal / lüle geçişi)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Kabuk",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Kabuk eklendi. Uç / üst yüzleri açık bırakmak için Özellikler bölümünde \"Açık yüz seç\"e basıp 3B görünümde yüzlere tıklayın.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Kabuk için tek gövde seçin",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Kabuğu kaldır (gövdeyi geri al)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Kesirli olabilir (ör. 2,5)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Kollektör / dağıtıcı (akış hacmi)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Maks hizala",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Merkezleri hizala",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Orijine ortala (0)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Orijine ortala (X Y Z)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Pozitif değer iki gövde arasında boşluk bırakır; 0 = tam temas",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Profili yolun başına hizala",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Sarım başına segment",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Seçilen yüzler delinerek açık bırakılır (ör. boruda inlet ve outlet, kutuda üst kapak)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Seçili gövdeyi XY / XZ / YZ düzlemine göre aynalar (isteğe bağlı aslıyla birleştirir)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Seçili gövdeyi tek tip et kalınlığıyla içe oyar ya da dıştan sarar (isteğe bağlı açık yüzlerle — boru cidarı, kutu, CHT)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Süpürülecek kesit (kapalı bölge)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Veterin yüzdesi: 0 = keskin kapalı kenar; 0,2–0,5 = mesh için düz sonlu firar kenarı",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "X ekseni",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "XY düzlemi (z = konum)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "XZ düzlemi (y = konum)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Y = 0 düzlemine oturt",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Y ekseni",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "YZ düzlemi (x = konum)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Yok (kapalı boşluk)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Yumuşak geçiş (eğrisel)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Yüzü kapat",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Z ekseni",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (alt yüzü düz olmayan silindir / küre / kanat için > 0 gerekir)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (eğri alt yüzlerde > 0 gerekir)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Zemine oturt (Z = 0)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "constant/triSurface içinde",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "z ekseni etrafında helisel boru ve düz uçlar: yüzler inlet / outlet / wall.",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "{0} yükleniyor…",
+  "kind": "pattern",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Çıkış genişliği (y)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Çıkış kesiti",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Çıkış yüksekliği (z)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Çıkışlar (outlets)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "Üst sınırı 0 yap",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "İçe oy (dış ölçü korunur)",
+  "kind": "exact",
+  "file": "web/js/panels/cad.js"
+ },
+ {
+  "src": "CAD panelinden 2B model gönderildi ({0}), ancak bu mesh 3B kipte kurulu. 2B mesh isterseniz sihirbazı 2B kipte yeniden çalıştırın.",
+  "kind": "pattern",
+  "file": "web/js/panels/mesh.js"
+ }
+]

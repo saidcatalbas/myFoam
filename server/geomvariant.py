@@ -123,17 +123,12 @@ def _count(doc, tok):
     return int(txt)
 
 
-def fit_background(case, old_bb, new_bb):
-    """Move the single-block background box (blockMeshDict) and the box geometries of snappyHexMeshDict with the map
-    old_bb → new_bb of the main surface's bounding box; the cell size of every block direction is kept, the counts
-    become max(1, round(span / h)). Returns notes."""
-    f = _mapper(old_bb, new_bb)
-    notes = []
+def _parse_background(case):
+    """Validate and parse a single-block axis-aligned literal-vertex blockMeshDict."""
     rel = next((r for r in ("system/blockMeshDict", "constant/polyMesh/blockMeshDict") if os.path.isfile(os.path.join(case, r))), None)
     if not rel:
         raise GeomError("blockMeshDict yok: arka plan kutusu uydurulamıyor")
-    p = os.path.join(case, rel)
-    doc = fd.load(p)
+    doc = fd.load(os.path.join(case, rel))
     j = doc.to_json()
     sc = T.fnum(j.get("scale", j.get("convertToMeters", "1")), 1) or 1.0
     # vertices: every entry must be a literal (x y z)
@@ -144,7 +139,6 @@ def fit_background(case, old_bb, new_bb):
     if not hits or not re.fullmatch(r"\s*\(\s*\)\s*", rest):
         raise GeomError("blockMeshDict köşeleri sayı değil (değişken / #calc): arka plan kutusu uydurulamıyor")
     old = np.array([[float(x) for x in m.groups()] for m in hits]) * sc
-    new = np.array([f(v) for v in old])
     # the block: one axis-aligned hex
     ba, bb = _entry_span(doc, "blocks")
     bseg = _strip_comments(doc.text[ba:bb])
@@ -156,18 +150,33 @@ def fit_background(case, old_bb, new_bb):
     if len(idx) != 8 or len(toks) != 3 or max(idx) >= len(old):
         raise GeomError("blockMeshDict bloğu okunamadı")
     counts = [_count(doc, t) for t in toks]
-    newc = []
+    axes = []
     for k, (i, jj) in enumerate(((0, 1), (0, 3), (0, 4))):
         d_old = old[idx[jj]] - old[idx[i]]
         ax = int(np.argmax(np.abs(d_old)))
         if np.abs(np.delete(d_old, ax)).max() > 1e-9 * abs(d_old[ax]) or abs(d_old[ax]) == 0:
             raise GeomError("Arka plan kutusu eksenlere hizalı değil: uydurulamıyor")
-        h = abs(d_old[ax]) / counts[k]
-        span = abs(new[idx[jj]][ax] - new[idx[i]][ax])
-        newc.append(max(1, int(round(span / h))))
+        axes.append((i, jj, ax, abs(d_old[ax]) / counts[k]))
+    return doc, sc, old, ba, hx[0], idx, counts, axes
+
+
+def check_background(case):
+    """Raise GeomError if the case's blockMeshDict cannot be fitted by fit_background()."""
+    _parse_background(case)
+
+
+def fit_background(case, old_bb, new_bb):
+    """Move the single-block background box (blockMeshDict) and the box geometries of snappyHexMeshDict with the map
+    old_bb → new_bb of the main surface's bounding box; the cell size of every block direction is kept, the counts
+    become max(1, round(span / h)). Returns notes."""
+    f = _mapper(old_bb, new_bb)
+    notes = []
+    doc, sc, old, ba, hx0, idx, counts, axes = _parse_background(case)
+    new = np.array([f(v) for v in old])
+    newc = [max(1, int(round(abs(new[idx[jj]][ax] - new[idx[i]][ax]) / h))) for i, jj, ax, h in axes]
     # write: the block counts first (later in the file), then the vertices
-    s0, s1 = hx[0].span(2)
-    doc._replace(ba + s0, ba + s1, " ".join(str(n) for n in newc))
+    s0, s1 = hx0.span(2)
+    doc.replace_span(ba + s0, ba + s1, " ".join(str(n) for n in newc))
     a, b = _entry_span(doc, "vertices")
     raw = doc.text[a:b]
     seg = _strip_comments(raw)
@@ -177,7 +186,7 @@ def fit_background(case, old_bb, new_bb):
         out.append(_fmt_vec(v / sc))
         last = m.end()
     out.append(raw[last:])
-    doc._replace(a, b, "".join(out))
+    doc.replace_span(a, b, "".join(out))
     fd.save(doc)
     c0, c1 = int(np.prod(counts)), int(np.prod(newc))
     notes.append(f"Arka plan kutusu yeni yüzeye uyduruldu: {'×'.join(map(str, counts))} → {'×'.join(map(str, newc))} hücre "

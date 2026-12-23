@@ -28,6 +28,8 @@ const TOOLS = [
   { id: 'rect', icon: 'skRect', title: 'Dikdörtgen: iki köşe (R)', key: 'r' },
   { id: 'rectc', icon: 'skRectC', title: 'Dikdörtgen: merkez ve köşe' },
   { id: 'polygon', icon: 'skPoly', title: 'Düzgün çokgen (P)', key: 'p' },
+  { id: 'slot', icon: 'skSlot', title: 'Yuva / oluk: iki merkez ve yarıçap' },
+  { id: 'ellipse', icon: 'skEllipse', title: 'Elips: merkez, ana eksen ve yan yarıçap' },
   { id: 'spline', icon: 'skSpline', title: 'Eğri (spline): noktalardan geçer (S)', key: 's' },
   { id: 'point', icon: 'skPoint', title: 'Nokta' },
   { head: 'Düzenle' },
@@ -75,6 +77,12 @@ const HINTS = {
   rectc1: 'Dikdörtgen: bir köşe',
   polygon0: 'Çokgen: merkez',
   polygon1: 'Çokgen: bir köşe (kenar sayısı sağdaki seçeneklerde; tek sayı = çevrel yarıçap)',
+  slot0: 'Yuva / oluk: ilk yay merkezi',
+  slot1: 'Yuva / oluk: ikinci yay merkezi (tek sayı = merkezler arası uzaklık)',
+  slot2: 'Yuva / oluk: yarıçap için bir nokta (tek sayı = yarıçap)',
+  ellipse0: 'Elips: merkez',
+  ellipse1: 'Elips: büyük eksen ucu (tek sayı = birinci yarı eksen)',
+  ellipse2: 'Elips: küçük eksen genişliği için bir nokta (tek sayı = ikinci yarı eksen)',
   spline0: 'Eğri: ilk nokta',
   spline1: 'Eğri: sonraki noktalar. Çift tık, Enter ya da sağ tık bitirir; ilk noktaya tıklamak eğriyi kapatır',
   point0: 'Nokta: konuma tıklayın',
@@ -114,7 +122,7 @@ const REASON = {
 
 const SNAP_LABEL = { end: 'uç nokta', mid: 'orta nokta', centre: 'merkez', quad: 'çeyrek nokta', int: 'kesişim', grid: 'ızgara', h: 'yatay', v: 'dikey' };
 const TYPE_LABEL = { line: 'Çizgi', arc: 'Yay', circle: 'Daire', spline: 'Eğri (spline)', point: 'Nokta' };
-const DRAW_TOOLS = ['line', 'arc3', 'arcc', 'circle', 'rect', 'rectc', 'polygon', 'spline', 'point'];
+const DRAW_TOOLS = ['line', 'arc3', 'arcc', 'circle', 'rect', 'rectc', 'polygon', 'slot', 'ellipse', 'spline', 'point'];
 const SEL_TOOLS = ['mirror', 'move', 'rotate'];
 
 /** Sayı ifadesi: "0.5/2", "2*pi*0.1" gibi */
@@ -430,13 +438,16 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
     if (!S.hist.length) return;
     S.fut.push(JSON.stringify(S.sk));
     S.sk = JSON.parse(S.hist.pop());
-    S.draft = [];
+    S.draft = []; S.draftSnap = []; S.pick = []; S.hoverPick = null;
+    closeValueBox();
     changed();
   }
   function redo() {
     if (!S.fut.length) return;
     S.hist.push(JSON.stringify(S.sk));
     S.sk = JSON.parse(S.fut.pop());
+    S.draft = []; S.draftSnap = []; S.pick = []; S.hoverPick = null;
+    closeValueBox();
     changed();
   }
   const addNew = (e) => SK.addEnt(S.sk, S.opts.cons ? { ...e, cons: true } : e);
@@ -579,6 +590,10 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
       else if (e.type === 'spline') for (const q of e.pts || []) pts.push({ p: q, t: 'end' });
     }
     if (list.length <= 400) for (const p of SK.allIntersections(list, S.sk.tess, 3000)) pts.push({ p, t: 'int' });
+    // yüz düzleminden yansıtılan referans kenarların köşeleri ve orta noktaları da yakalanır
+    for (const seg of S.sk.refEdges || []) {
+      if (seg && seg.length === 2) pts.push({ p: seg[0], t: 'end' }, { p: seg[1], t: 'end' }, { p: mid(seg[0], seg[1]), t: 'mid' });
+    }
     S.snapCache = { key, pts };
     return pts;
   }
@@ -650,6 +665,12 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
 
   function fit() {
     let [mn, mx] = SK.sketchBBox(ents());
+    for (const seg of S.sk.refEdges || []) {
+      for (const p of seg || []) {
+        mn = [Math.min(mn[0], p[0]), Math.min(mn[1], p[1])];
+        mx = [Math.max(mx[0], p[0]), Math.max(mx[1], p[1])];
+      }
+    }
     if (!isFinite(mn[0])) { mn = [-size / 2, -size / 2]; mx = [size / 2, size / 2]; }
     for (const c of consList()) {     // ölçü yazıları da görünsün
       const p = labelAt(c);
@@ -776,8 +797,31 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
     else if (t === 'rect' && D.length === 1) out.push(...SK.rectEnts(D[0], m));
     else if (t === 'rectc' && D.length === 1) { const v = [m[0] - D[0][0], m[1] - D[0][1]]; out.push(...SK.rectEnts([D[0][0] - v[0], D[0][1] - v[1]], m)); }
     else if (t === 'polygon' && D.length === 1 && SK.dist(D[0], m) > 0) out.push(...SK.polygonEnts(D[0], m, S.opts.sides));
+    else if (t === 'slot') {
+      if (D.length === 1) out.push({ ...SK.mkLine(D[0], m), _guide: true });
+      else if (D.length === 2) {
+        const r = perpDist(D[0], D[1], m);
+        out.push({ ...SK.mkLine(D[0], D[1]), _guide: true });
+        if (r > 1e-12) out.push(...SK.slotEnts(D[0], D[1], r));
+      }
+    } else if (t === 'ellipse') {
+      if (D.length === 1) out.push({ ...SK.mkLine(D[0], m), _guide: true });
+      else if (D.length === 2) {
+        const rx = SK.dist(D[0], D[1]), ry = perpDist(D[0], D[1], m);
+        out.push({ ...SK.mkLine(D[0], D[1]), _guide: true });
+        if (rx > 1e-12 && ry > 1e-12) out.push(SK.ellipseEnt(D[0], rx, ry, SK.angOf(D[0], D[1])));
+      }
+    }
     else if (t === 'spline' && D.length) out.push({ type: 'spline', pts: D.concat([m]), closed: false });
     return out;
+  }
+
+  /** m noktasının a–b doğrusuna dik uzaklığı (0'sa b'ye uzaklığı) */
+  function perpDist(a, b, m) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy);
+    if (!(l > 1e-12)) return SK.dist(a, m);
+    const d = Math.abs(((m[0] - a[0]) * dy - (m[1] - a[1]) * dx) / l);
+    return d > 1e-12 ? d : SK.dist(b, m);
   }
 
   function arcCentre(c, s, m) {
@@ -909,6 +953,20 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
     ctx.fillStyle = C.bg;
     ctx.fillRect(0, 0, V.w, V.h);
     drawGrid();
+    // gövde yüzü düzleminde açılan taslakta o yüzün yansıtılan kenarları (yakalanabilir kılavuz)
+    if (S.sk.refEdges && S.sk.refEdges.length) {
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+      ctx.lineWidth = 1.25;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      for (const seg of S.sk.refEdges) {
+        if (!seg || seg.length !== 2) continue;
+        const a = W2S(seg[0]), b = W2S(seg[1]);
+        ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     const an = analysis();
     // bölgeler (tek–çift dolgu)
     an.regions.forEach((rg, i) => {
@@ -989,10 +1047,12 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
       for (const q of S.draft) marker(q, 'end', C.accent);
       const m = S.snap ? S.snap.p : S.mouse;
       const D = S.draft;
-      if (D.length && ['line', 'circle', 'polygon', 'arcc', 'rect', 'rectc', 'move'].includes(S.tool)) {
+      if (D.length && ['line', 'circle', 'polygon', 'arcc', 'rect', 'rectc', 'slot', 'ellipse', 'move'].includes(S.tool)) {
         const a = D[D.length - 1];
         if (S.tool === 'rect' || S.tool === 'rectc') label(m, `${fmt(Math.abs(m[0] - a[0]) * (S.tool === 'rectc' ? 2 : 1), 5)} × ${fmt(Math.abs(m[1] - a[1]) * (S.tool === 'rectc' ? 2 : 1), 5)}`);
         else if (S.tool === 'arcc' && D.length === 2) label(m, `${fmt(SK.mod360((S.arcAcc >= 0 ? 1 : -1) * (SK.angOf(D[0], m) - SK.angOf(D[0], D[1]))), 5)}°`);
+        else if (S.tool === 'slot' && D.length === 2) label(m, `R ${fmt(perpDist(D[0], D[1], m), 5)}`);
+        else if (S.tool === 'ellipse' && D.length === 2) label(m, `${fmt(SK.dist(D[0], D[1]), 5)} × ${fmt(perpDist(D[0], D[1], m), 5)}`);
         else label(m, `${fmt(SK.dist(a, m), 5)}   ${fmt(SK.angOf(a, m), 4)}°`);
       }
       if (S.tool === 'rotate' && D.length === 2) label(m, `${fmt(SK.mod360(SK.angOf(D[0], m) - SK.angOf(D[0], D[1])), 5)}°`);
@@ -1107,6 +1167,35 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
         if (Math.abs(v[0]) < 1e-12 || Math.abs(v[1]) < 1e-12) { toast('Dikdörtgenin genişliği ya da yüksekliği sıfır', 'warn'); return; }
         mutate(() => autoRect(SK.rectEnts([c[0] - v[0], c[1] - v[1]], p).map(addNew)));
       }
+      S.draft = [];
+      return;
+    }
+    if (t === 'slot') {
+      if (D.length < 2) { if (!D.length || !same(D[0], p)) D.push(p); return; }
+      const r = perpDist(D[0], D[1], p);
+      if (!(r > 1e-12)) { toast('Yuva yarıçapı sıfır olamaz', 'warn'); return; }
+      mutate(() => {
+        const made = SK.slotEnts(D[0], D[1], r).map(addNew);
+        if (made.length === 4) {
+          const [l1, a2, l2, a1] = made;
+          autoCons([
+            { type: 'parallel', refs: [{ e: l1.id }, { e: l2.id }] },
+            { type: 'equal', refs: [{ e: a1.id }, { e: a2.id }] },
+            { type: 'tangent', refs: [{ e: l1.id }, { e: a2.id }] },
+            { type: 'tangent', refs: [{ e: l2.id }, { e: a2.id }] },
+            { type: 'tangent', refs: [{ e: l2.id }, { e: a1.id }] },
+            { type: 'tangent', refs: [{ e: l1.id }, { e: a1.id }] },
+          ]);
+        }
+      });
+      S.draft = [];
+      return;
+    }
+    if (t === 'ellipse') {
+      if (D.length < 2) { if (!D.length || !same(D[0], p)) D.push(p); return; }
+      const rx = SK.dist(D[0], D[1]), ry = perpDist(D[0], D[1], p);
+      if (!(rx > 1e-12 && ry > 1e-12)) { toast('Elips yarı eksenleri sıfır olamaz', 'warn'); return; }
+      mutate(() => addNew(SK.ellipseEnt(D[0], rx, ry, SK.angOf(D[0], D[1]))));
       S.draft = [];
       return;
     }
@@ -1330,6 +1419,15 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
     }
     const toolTitle = (TOOLS.find((x) => x && x.id === t) || {}).title || '';
     side.appendChild(sec('Araç', h('div.sk-tool-name', toolTitle), ...(opt.length ? [h('div.form', ...opt)] : [])));
+    if (S.sk.refEdges && S.sk.refEdges.length) {
+      side.appendChild(sec('Yüz referansı',
+        h('div.faint', `Seçili gövde yüzünden ${S.sk.refEdges.length} referans kenar yansıtıldı (köşelere ve orta noktalara yakalanır).`),
+        h('div.btn-row',
+          btn('Yardımcı çizgiye kopyala', () => mutate(() => {
+            for (const seg of S.sk.refEdges) if (seg && seg.length === 2) SK.addEnt(S.sk, SK.mkLine(seg[0], seg[1], true));
+          }), { small: true, title: 'Yansıtılan yüz kenarlarını ölçü/kısıt bağlanabilen yardımcı çizgilere çevirir' }),
+          btn('Referansı temizle', () => mutate(() => { delete S.sk.refEdges; }), { small: true, ghost: true }))));
+    }
 
     // seçim
     const ids = [...S.sel].filter((id) => ent(id));
@@ -1721,13 +1819,13 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
       } else if (d.was && S.sel.size > 1) { S.sel = new Set([d.clickId]); drawSide(); }
       S.snap = null;
     } else if (d.type === 'box') {
-      if (!d.moved) { if (!d.shift && S.sel.size) { S.sel.clear(); drawSide(); } }
+      if (!d.moved) { if (!d.shift && (S.sel.size || S.csel.size)) { S.sel.clear(); S.csel.clear(); drawSide(); } }
       else {
         const a = S2W(d.sp[0], d.sp[1]), b = S2W(sp[0], sp[1]);
         const crossing = sp[0] < d.sp[0];
         const mn = [Math.min(a[0], b[0]), Math.min(a[1], b[1])], mx = [Math.max(a[0], b[0]), Math.max(a[1], b[1])];
         const hit = ents().filter((e) => SK.entInBox(e, mn, mx, crossing, S.sk.tess)).map((e) => e.id);
-        if (!d.shift) S.sel = new Set(hit); else for (const id of hit) S.sel.add(id);
+        if (!d.shift) { S.sel = new Set(hit); S.csel.clear(); } else for (const id of hit) S.sel.add(id);
         drawSide();
       }
     }

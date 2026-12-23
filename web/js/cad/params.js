@@ -226,20 +226,62 @@ const segs = (path) => {
 
 export function getPath(obj, path) {
   let o = obj;
-  for (const s of segs(path)) { if (o == null || typeof o !== 'object') return undefined; o = o[s]; }
+  for (const s of segs(path)) {
+    if (o == null || typeof o !== 'object') return undefined;
+    if (Array.isArray(o) && (typeof s !== 'number' || !Number.isInteger(s) || s < 0 || s >= o.length)) return undefined;
+    o = o[s];
+  }
   return o;
 }
 
-/** Yolu yazar; ara nesne yoksa hata verir (yapı uydurulmaz) */
+/** Yolu yazar; ara nesne yoksa ya da dizi dizini geçersizse hata verir (yapı uydurulmaz) */
 export function setPath(obj, path, v) {
   const S = segs(path);
   let o = obj;
   for (const s of S.slice(0, -1)) {
-    if (o == null || typeof o !== 'object' || !Object.prototype.hasOwnProperty.call(o, s)) throw new Error(`Alan yok: ${path}`);
+    if (o == null || typeof o !== 'object') throw new Error(`Alan yok: ${path}`);
+    if (Array.isArray(o)) {
+      if (typeof s !== 'number' || !Number.isInteger(s) || s < 0 || s >= o.length) throw new Error(`Alan yok: ${path}`);
+    } else if (!Object.prototype.hasOwnProperty.call(o, s)) throw new Error(`Alan yok: ${path}`);
     o = o[s];
   }
+  const last = S[S.length - 1];
   if (o == null || typeof o !== 'object') throw new Error(`Alan yok: ${path}`);
-  o[S[S.length - 1]] = v;
+  if (Array.isArray(o) && (typeof last !== 'number' || !Number.isInteger(last) || last < 0 || last >= o.length)) throw new Error(`Alan yok: ${path}`);
+  o[last] = v;
+}
+
+/** Bilinen düğüm alanlarının tamsayı / alt sınır / mutlak değer kuralları (arayüzle aynı) */
+export function fieldRule(node, path) {
+  const k = node && node.kind;
+  if (path === 'params.size.0' || path === 'params.size.1' || path === 'params.size.2') return { abs: true };
+  if (path === 'params.n') {
+    const min = k === 'transition' ? 16 : k === 'manifold' || k === 'naca' ? 8 : k === 'sphere' || k === 'torus' || k === 'coil' ? 6 : 3;
+    return { int: true, min };
+  }
+  if (path === 'params.m') return { int: true, min: k === 'bend' ? 1 : 3 };
+  if (path === 'params.nt') return { int: true, min: 8 };
+  if (path === 'params.nb') return { int: true, min: 2 };
+  if (path === 'params.nf') return { int: true, min: 1 };
+  if (path === 'params.seg') return { int: true, min: 1 };
+  if (path === 'params.count') return { int: true, min: 1 };
+  if (path === 'params.t' && k === 'shell') return { min: 1e-9 };
+  if (path === 'params.angle' && k === 'tee') return { min: 20 };
+  if (path === 'params.pos' && k === 'tee') return { min: 0.05 };
+  if (/^params\.(Lin|Lout|L1|Lc|Lt|Ld|L2|te)$/.test(path)) return { min: 0 };
+  if (path === 'role.level') return { int: true, min: node.role && node.role.kind === 'refine' ? 1 : 0 };
+  if (path === 'role.dp' || path === 'role.aniso') return { min: 0 };
+  if (path === 'role.U' || path === 'role.L' || path === 'role.rho') return { min: 1e-12 };
+  return null;
+}
+
+function applyRule(node, path, v) {
+  const r = fieldRule(node, path);
+  if (!r) return v;
+  let x = r.abs ? Math.abs(v) : v;
+  if (r.int) x = Math.round(x);
+  if (r.min !== undefined && x < r.min) throw new Error(`Değer en az ${r.min} olmalı (hesaplanan: ${fmtNum(x)})`);
+  return x;
 }
 
 const hasExpr = (n) => n && n.expr && typeof n.expr === 'object' && Object.keys(n.expr).length > 0;
@@ -263,9 +305,9 @@ export function applyParams(model) {
     if (hasExpr(n)) {
       for (const [path, text] of Object.entries(n.expr)) {
         try {
-          const v = evalWith(text, values, perr);
           const cur = getPath(n, path);
           if (typeof cur !== 'number') throw new Error(`Alan yok: ${path}`);
+          const v = applyRule(n, path, evalWith(text, values, perr));
           if (cur !== v) setPath(n, path, v);
         } catch (e) { errors.push({ nodeId: n.id, path, msg: e.message }); }
       }
@@ -299,12 +341,12 @@ export function setExpr(model, nodeId, path, text) {
   const ast = parseExpr(src);
   if (typeof getPath(n, path) !== 'number') throw new Error(`Alan yok: ${path}`);
   if (!refsOf(ast).size) {
-    const v = evalExpr(ast);
+    const v = applyRule(n, path, evalExpr(ast));
     setPath(n, path, v);
     if (n.expr) { delete n.expr[path]; if (!Object.keys(n.expr).length) delete n.expr; }
     return { value: v, bound: false };
   }
-  const v = evalText(src, model);
+  const v = applyRule(n, path, evalText(src, model));
   n.expr = { ...(n.expr || {}), [path]: src };
   setPath(n, path, v);
   return { value: v, bound: true };

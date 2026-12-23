@@ -8,6 +8,7 @@ The record itself is written / cleared by /api/cad/export (app.py).
 from __future__ import annotations
 
 import mesh2d as M2
+import snapshots as SNAP
 
 
 def register(A):
@@ -21,6 +22,7 @@ def register(A):
         if A.JM.running_for(c):
             raise A.ApiError(409, "Vakada çalışan bir iş var: bitmesini bekleyin ya da durdurun")
         try:
+            SNAP.auto(c, "2B mesh kurulumu öncesi")
             return M2.setup(c, body.get("h0"))
         except M2.Mesh2DError as e:
             raise A.ApiError(400, str(e))

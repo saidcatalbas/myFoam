@@ -1,0 +1,733 @@
+[
+ {
+  "k": "2B mesh kurulumu öncesi",
+  "en": "Before 2D mesh setup"
+ },
+ {
+  "k": "2B yüzeyi z yönünde düz bir prizma değil (eğik yan yüzler var): 2B dilim yalnız z eksenine dik duvarlardan oluşmalı",
+  "en": "The 2D surface is not a straight prism along z (slanted side faces found): a 2D slice must have walls perpendicular to the z axis only"
+ },
+ {
+  "k": "Ayna (simetri)",
+  "en": "Mirror (symmetry)"
+ },
+ {
+  "k": "Dirsek açısı 0° ile 360° arasında olmalı (tam halka için Simit kullanın)",
+  "en": "Bend angle must be between 0° and 360° (use Torus for a full ring)"
+ },
+ {
+  "k": "Geçiş / difüzör (akış hacmi)",
+  "en": "Transition / diffuser (flow volume)"
+ },
+ {
+  "k": "Gövdenin alt yüzü düz değil: 3B zemine teğet temas mesh kalitesini düşürebilir — \"Zemin aralığı\" ekleyebilirsiniz.",
+  "en": "The body's bottom face is not flat: tangent contact with the 3D ground may degrade mesh quality — you can add a \"Ground clearance\"."
+ },
+ {
+  "k": "Helisel boru (serpantin)",
+  "en": "Helical pipe (coil)"
+ },
+ {
+  "k": "Kabuk (et kalınlığı)",
+  "en": "Shell (wall thickness)"
+ },
+ {
+  "k": "Kollektör / dağıtıcı",
+  "en": "Manifold / distributor"
+ },
+ {
+  "k": "T / Y-bağlantı (akış hacmi)",
+  "en": "T / Y-junction (flow volume)"
+ },
+ {
+  "k": "dal uçları",
+  "en": "branch ends"
+ },
+ {
+  "k": "dış kabuk",
+  "en": "outer shell"
+ },
+ {
+  "k": "iç kabuk",
+  "en": "inner shell"
+ },
+ {
+  "k": "Boru çapı",
+  "en": "Pipe diameter"
+ },
+ {
+  "k": "Dal ana boru uçlarına taşıyor: ana boru boyunu büyütün ya da dal konumunu ortalayın",
+  "en": "Branch extends past the main pipe ends: increase main pipe length or center the branch position"
+ },
+ {
+  "k": "Dal açısı 20° ile 160° arasında olmalı",
+  "en": "Branch angle must be between 20° and 160°"
+ },
+ {
+  "k": "Dal boyu (ana boru ekseninden) ana borunun dışına taşmalı",
+  "en": "Branch length (from the main pipe axis) must extend outside the main pipe"
+ },
+ {
+  "k": "Dal konumu (boy oranı) 0 ile 1 arasında olmalı",
+  "en": "Branch position (length fraction) must be between 0 and 1"
+ },
+ {
+  "k": "Dal sayısı 2 ile 32 arasında olmalı",
+  "en": "Number of branches must be between 2 and 32"
+ },
+ {
+  "k": "Dallar birbirine değiyor: ana boru boyunu büyütün, dal çapını ya da dal sayısını küçültün",
+  "en": "Branches touch each other: increase main pipe length, or reduce branch diameter or count"
+ },
+ {
+  "k": "Eksen kaydırması sayı olmalı",
+  "en": "Axis offset must be a number"
+ },
+ {
+  "k": "Firar kenarı kalınlığı",
+  "en": "Trailing-edge thickness"
+ },
+ {
+  "k": "Firar kenarı kalınlığı profil kalınlığından küçük olmalı",
+  "en": "Trailing-edge thickness must be smaller than the airfoil thickness"
+ },
+ {
+  "k": "Genişleme ve çıkış boyları 0 iken çıkış çapı boğaz çapıyla aynı olmalı",
+  "en": "When diffuser and outlet lengths are 0, outlet diameter must equal throat diameter"
+ },
+ {
+  "k": "Geçiş boyu",
+  "en": "Transition length"
+ },
+ {
+  "k": "Giriş genişliği",
+  "en": "Inlet width"
+ },
+ {
+  "k": "Giriş ve daralma boyları 0 iken giriş çapı boğaz çapıyla aynı olmalı",
+  "en": "When inlet and contraction lengths are 0, inlet diameter must equal throat diameter"
+ },
+ {
+  "k": "Giriş yüksekliği",
+  "en": "Inlet height"
+ },
+ {
+  "k": "Hatve (adım)",
+  "en": "Pitch"
+ },
+ {
+  "k": "Hatve boru çapından büyük olmalı (sarımlar birbirine değmemeli)",
+  "en": "Pitch must be larger than pipe diameter (coils must not touch)"
+ },
+ {
+  "k": "Sargı yarıçapı",
+  "en": "Coil radius"
+ },
+ {
+  "k": "Sargı yarıçapı boru yarıçapından büyük olmalı",
+  "en": "Coil radius must be larger than pipe radius"
+ },
+ {
+  "k": "Sarım sayısı",
+  "en": "Number of turns"
+ },
+ {
+  "k": "Çıkış genişliği",
+  "en": "Outlet width"
+ },
+ {
+  "k": "Çıkış yüksekliği",
+  "en": "Outlet height"
+ },
+ {
+  "k": "Açık yüzler delinemedi: farklı kalınlık deneyin",
+  "en": "Could not open the selected faces: try a different thickness"
+ },
+ {
+  "k": "Bütün yüzler açık seçildi: kabuk duvarı kalmaz",
+  "en": "All faces are marked open: no shell wall would remain"
+ },
+ {
+  "k": "Dışa kabuk oluşturulamadı (köşe/eğrilik için kalınlık çok büyük olabilir): kalınlığı küçültün",
+  "en": "Could not create outward shell (thickness may be too large for corners/curvature): reduce thickness"
+ },
+ {
+  "k": "Et kalınlığı bu gövde için çok büyük: kalınlığı küçültün",
+  "en": "Wall thickness is too large for this body: reduce thickness"
+ },
+ {
+  "k": "Et kalınlığı gövdenin en ince yerinden büyük (yüzler çakışıyor): kalınlığı küçültün",
+  "en": "Wall thickness exceeds the thinnest part of the body (faces intersect): reduce thickness"
+ },
+ {
+  "k": "Et kalınlığı sıfırdan büyük olmalı",
+  "en": "Wall thickness must be greater than zero"
+ },
+ {
+  "k": "Kabuk boşluk açamadı: et kalınlığını küçültün",
+  "en": "Shell could not hollow out the body: reduce wall thickness"
+ },
+ {
+  "k": "Kabuk işlemi için kapalı bir gövde gerekir: gövde olduğu gibi kaldı",
+  "en": "Shell requires a closed body: body left unchanged"
+ },
+ {
+  "k": "Kabuk sonucu kapalı kalmadı (kalınlığı biraz değiştirmeyi deneyin): gövde olduğu gibi kaldı",
+  "en": "Shell result did not stay closed (try adjusting the thickness slightly): body left unchanged"
+ },
+ {
+  "k": "Elips yarı eksenleri sıfır olamaz",
+  "en": "Ellipse semi-axes cannot be zero"
+ },
+ {
+  "k": "Elips: büyük eksen ucu (tek sayı = birinci yarı eksen)",
+  "en": "Ellipse: major axis endpoint (single number = first semi-axis)"
+ },
+ {
+  "k": "Elips: küçük eksen genişliği için bir nokta (tek sayı = ikinci yarı eksen)",
+  "en": "Ellipse: point for minor axis width (single number = second semi-axis)"
+ },
+ {
+  "k": "Elips: merkez",
+  "en": "Ellipse: center"
+ },
+ {
+  "k": "Elips: merkez, ana eksen ve yan yarıçap",
+  "en": "Ellipse: center, major axis, and minor radius"
+ },
+ {
+  "k": "Referansı temizle",
+  "en": "Clear reference"
+ },
+ {
+  "k": "Yansıtılan yüz kenarlarını ölçü/kısıt bağlanabilen yardımcı çizgilere çevirir",
+  "en": "Converts projected face edges into construction lines that dimensions/constraints can attach to"
+ },
+ {
+  "k": "Yardımcı çizgiye kopyala",
+  "en": "Copy as construction lines"
+ },
+ {
+  "k": "Yuva / oluk: iki merkez ve yarıçap",
+  "en": "Slot: two centers and radius"
+ },
+ {
+  "k": "Yuva / oluk: ikinci yay merkezi (tek sayı = merkezler arası uzaklık)",
+  "en": "Slot: second arc center (single number = center-to-center distance)"
+ },
+ {
+  "k": "Yuva / oluk: ilk yay merkezi",
+  "en": "Slot: first arc center"
+ },
+ {
+  "k": "Yuva / oluk: yarıçap için bir nokta (tek sayı = yarıçap)",
+  "en": "Slot: point for radius (single number = radius)"
+ },
+ {
+  "k": "Yuva yarıçapı sıfır olamaz",
+  "en": "Slot radius cannot be zero"
+ },
+ {
+  "k": "Yüz referansı",
+  "en": "Face reference"
+ },
+ {
+  "k": "2B kaydı başka bir gönderimle değişti: yeniden gönderin",
+  "en": "2D record was overwritten by another export: send again"
+ },
+ {
+  "k": "\"Dışa sar\" bir akışkan hacminin (boru, dirsek, kollektör…) etrafına tek tip kalınlıkta katı cidar sarar",
+  "en": "\"Wrap outward\" wraps a uniform-thickness solid wall around a fluid volume (pipe, bend, manifold…)"
+ },
+ {
+  "k": "(açık)",
+  "en": "(open)"
+ },
+ {
+  "k": "3 ve daha çok kesitte kesitler arası Catmull–Rom eğrisiyle yumuşatılır",
+  "en": "With 3 or more sections, transitions are smoothed using a Catmull–Rom spline"
+ },
+ {
+  "k": "3B görünümde açık bırakılacak yüzlere tıklayın (Esc: bitir)",
+  "en": "Click faces in the 3D view to leave open (Esc: finish)"
+ },
+ {
+  "k": "3B görünümde açık bırakılacak yüzlere tıklayın (yeniden tıklamak kapatır). Esc: bitir",
+  "en": "Click faces in the 3D view to leave open (click again to close). Esc: finish"
+ },
+ {
+  "k": "4'ün katına yuvarlanır (köşe hizalaması)",
+  "en": "Rounded to a multiple of 4 (corner alignment)"
+ },
+ {
+  "k": "90° = dik T-bağlantı; 30°–60° = akışa eğik Y-bağlantı (20°–160°)",
+  "en": "90° = perpendicular T-junction; 30°–60° = angled Y-junction (20°–160°)"
+ },
+ {
+  "k": "Alt sınırı 0 yap (oturt)",
+  "en": "Set min to 0 (seat on plane)"
+ },
+ {
+  "k": "Ana boru boyu boyunca oran (0,5 = tam orta)",
+  "en": "Fraction along the main pipe length (0.5 = midpoint)"
+ },
+ {
+  "k": "Ana boru ekseninden dal ucuna",
+  "en": "From main pipe axis to branch end"
+ },
+ {
+  "k": "Ana boru ucu kapalı",
+  "en": "Main pipe end capped"
+ },
+ {
+  "k": "Ana boru ve açılı dal (90° = T, 30°–60° = Y): yüzler inlet / outlet / inlet2 (ya da outlet2) / wall.",
+  "en": "Main pipe and angled branch (90° = T, 30°–60° = Y): faces inlet / outlet / inlet2 (or outlet2) / wall."
+ },
+ {
+  "k": "Ana boru ve eşit aralıklı dallar: yüzler inlet / outlet / outlets (ya da inlets) / wall.",
+  "en": "Main pipe and evenly spaced branches: faces inlet / outlet / outlets (or inlets) / wall."
+ },
+ {
+  "k": "Aslını koru ve birleştir",
+  "en": "Keep original and merge"
+ },
+ {
+  "k": "Ayna",
+  "en": "Mirror"
+ },
+ {
+  "k": "Ayna düzlemi",
+  "en": "Mirror plane"
+ },
+ {
+  "k": "Ayna düzleminin koordinatı (0 = eksen düzlemi)",
+  "en": "Coordinate of the mirror plane (0 = axis plane)"
+ },
+ {
+  "k": "Ayna için tek gövde seçin",
+  "en": "Select a single body for Mirror"
+ },
+ {
+  "k": "Aynayı kaldır (gövdeyi geri al)",
+  "en": "Remove mirror (restore body)"
+ },
+ {
+  "k": "Açık yüz seç",
+  "en": "Pick open faces"
+ },
+ {
+  "k": "Açık yüz seç (3B görünümde)",
+  "en": "Pick open faces (in 3D view)"
+ },
+ {
+  "k": "Açık yüz seçimi açık: 3B görünümde açık bırakılacak yüzlere tıklayın (kırmızı = açık, yeniden tıklamak kapatır). Esc ile çıkın.",
+  "en": "Open-face selection active: click faces in the 3D view to leave open (red = open, click again to close). Press Esc to exit."
+ },
+ {
+  "k": "Açıkken profil merkezi kendiliğinden yolun başlangıcına taşınır ve yola tam dik yerleşir; kapalıysa profil çizildiği yerde kullanılır",
+  "en": "When enabled, the profile center is moved to the path start and aligned perpendicular to the path; when disabled, the profile is used in place"
+ },
+ {
+  "k": "Açıkken x = L ucu duvar olur (dağıtıcı); kapalıysa outlet olur",
+  "en": "When enabled, the x = L end becomes a wall (distributor); when disabled, it becomes outlet"
+ },
+ {
+  "k": "Açıkken yarım gövde aynalanmış kopyasıyla tek katıda birleşir; kapalıysa yalnız aynalanmış kopya kalır",
+  "en": "When enabled, the half-body merges with its mirrored copy into one solid; when disabled, only the mirrored copy is kept"
+ },
+ {
+  "k": "Bilgisayardan STL / OBJ / VTK yükle…",
+  "en": "Upload STL / OBJ / VTK from computer…"
+ },
+ {
+  "k": "Bir tam sarımda z artışı (hatve > D)",
+  "en": "Z rise per full turn (pitch > D)"
+ },
+ {
+  "k": "Boru segmenti",
+  "en": "Pipe segments"
+ },
+ {
+  "k": "Boru çevresindeki yüz sayısı",
+  "en": "Number of faces around the pipe circumference"
+ },
+ {
+  "k": "Boş → gövdenin akış yönündeki boyu (parametre ifadesi yazılabilir)",
+  "en": "Empty → body length along flow direction (accepts parameter expressions)"
+ },
+ {
+  "k": "Boşluk (yaslamada)",
+  "en": "Gap (when flush)"
+ },
+ {
+  "k": "Dairesel ve dikdörtgen kesitler arası geçiş, difüzör ya da eksantrik redüksiyon: yüzler inlet / outlet / wall.",
+  "en": "Transition between circular and rectangular sections, diffuser, or eccentric reducer: faces inlet / outlet / wall."
+ },
+ {
+  "k": "Dal açısı",
+  "en": "Branch angle"
+ },
+ {
+  "k": "Dal konumu",
+  "en": "Branch position"
+ },
+ {
+  "k": "Dal sayısı",
+  "en": "Branch count"
+ },
+ {
+  "k": "Dal uçları",
+  "en": "Branch ends"
+ },
+ {
+  "k": "Değiştirme",
+  "en": "Keep unchanged"
+ },
+ {
+  "k": "Dikdörtgen",
+  "en": "Rectangle"
+ },
+ {
+  "k": "Duvar kalınlığı (> 0; gövdenin en ince yerinin yarısından küçük olmalı)",
+  "en": "Wall thickness (> 0; must be less than half the body's thinnest dimension)"
+ },
+ {
+  "k": "Dışa sar (iç hacim korunur — CHT cidar)",
+  "en": "Wrap outward (inner volume kept — CHT wall)"
+ },
+ {
+  "k": "Eksantrik geçiş için çıkış merkezinin y kayması",
+  "en": "Y offset of the outlet center for an eccentric transition"
+ },
+ {
+  "k": "Eksantrik geçiş için çıkış merkezinin z kayması",
+  "en": "Z offset of the outlet center for an eccentric transition"
+ },
+ {
+  "k": "Eksen kaydırması dy",
+  "en": "Axis offset dy"
+ },
+ {
+  "k": "Eksen kaydırması dz",
+  "en": "Axis offset dz"
+ },
+ {
+  "k": "Et kalınlığı",
+  "en": "Wall thickness"
+ },
+ {
+  "k": "Eşit aralıklı dal adedi (2–32)",
+  "en": "Number of evenly spaced branches (2–32)"
+ },
+ {
+  "k": "Geçiş / difüzör (daire ↔ dikdörtgen)",
+  "en": "Transition / diffuser (circle ↔ rectangle)"
+ },
+ {
+  "k": "Giriş genişliği (y)",
+  "en": "Inlet width (y)"
+ },
+ {
+  "k": "Giriş kesiti",
+  "en": "Inlet section"
+ },
+ {
+  "k": "Giriş x = 0'da, akış +x yönünde; dal x = konum · L'de.",
+  "en": "Inlet at x = 0, flow in +x; branch at x = position · L."
+ },
+ {
+  "k": "Giriş x = 0'da, akış +x yönünde; yüzler inlet / outlet / wall.",
+  "en": "Inlet at x = 0, flow in +x; faces inlet / outlet / wall."
+ },
+ {
+  "k": "Giriş x = 0'da, dallar +y yönünde; yüzler inlet / outlets (ya da inlets) / wall.",
+  "en": "Inlet at x = 0, branches in +y; faces inlet / outlets (or inlets) / wall."
+ },
+ {
+  "k": "Giriş yüksekliği (z)",
+  "en": "Inlet height (z)"
+ },
+ {
+  "k": "Girişler (inlets)",
+  "en": "Inlets (inlets)"
+ },
+ {
+  "k": "Gövdeyi orijine / zemine oturt ya da seçili ikinci gövdeye yasla / hizala",
+  "en": "Seat body on origin / ground or align / flush against a second selected body"
+ },
+ {
+  "k": "Hedefin + tarafına yasla",
+  "en": "Flush to + side of target"
+ },
+ {
+  "k": "Hedefin − tarafına yasla",
+  "en": "Flush to − side of target"
+ },
+ {
+  "k": "Helis boyunca pürüzsüzlük",
+  "en": "Smoothness along the helix"
+ },
+ {
+  "k": "Helis ekseni z boyunca; yüzler inlet / outlet / wall. Dışa kabuk (Kabuk işlemi) ekleyerek CHT boru cidarı kurabilirsiniz.",
+  "en": "Helix axis along z; faces inlet / outlet / wall. Add an outward Shell to create a CHT pipe wall."
+ },
+ {
+  "k": "Helis merkezinin z ekseninden uzaklığı (Rc > D/2)",
+  "en": "Distance from helix center to z axis (Rc > D/2)"
+ },
+ {
+  "k": "Helisel boru / serpantin (akış hacmi)",
+  "en": "Helical pipe / coil (flow volume)"
+ },
+ {
+  "k": "Her kesit tek bölge olmalı (eşleşen delikler desteklenir: içi boş kanal / lüle geçişi)",
+  "en": "Each section must be one region (matching holes are supported: hollow duct / nozzle transition)"
+ },
+ {
+  "k": "Kabuk",
+  "en": "Shell"
+ },
+ {
+  "k": "Kabuk eklendi. Uç / üst yüzleri açık bırakmak için Özellikler bölümünde \"Açık yüz seç\"e basıp 3B görünümde yüzlere tıklayın.",
+  "en": "Shell added. To leave end or top faces open, click \"Pick open faces\" in Properties and click faces in the 3D view."
+ },
+ {
+  "k": "Kabuk için tek gövde seçin",
+  "en": "Select a single body for Shell"
+ },
+ {
+  "k": "Kabuğu kaldır (gövdeyi geri al)",
+  "en": "Remove shell (restore body)"
+ },
+ {
+  "k": "Kesirli olabilir (ör. 2,5)",
+  "en": "May be fractional (e.g. 2.5)"
+ },
+ {
+  "k": "Kollektör / dağıtıcı (akış hacmi)",
+  "en": "Manifold / distributor (flow volume)"
+ },
+ {
+  "k": "Maks hizala",
+  "en": "Align max"
+ },
+ {
+  "k": "Merkezleri hizala",
+  "en": "Align centers"
+ },
+ {
+  "k": "Orijine ortala (0)",
+  "en": "Center on origin (0)"
+ },
+ {
+  "k": "Orijine ortala (X Y Z)",
+  "en": "Center on origin (X Y Z)"
+ },
+ {
+  "k": "Pozitif değer iki gövde arasında boşluk bırakır; 0 = tam temas",
+  "en": "Positive value leaves a gap between the two bodies; 0 = exact contact"
+ },
+ {
+  "k": "Profili yolun başına hizala",
+  "en": "Align profile to path start"
+ },
+ {
+  "k": "Sarım başına segment",
+  "en": "Segments per turn"
+ },
+ {
+  "k": "Seçilen yüzler delinerek açık bırakılır (ör. boruda inlet ve outlet, kutuda üst kapak)",
+  "en": "Selected faces are opened (e.g. inlet and outlet on a pipe, top face on a box)"
+ },
+ {
+  "k": "Seçili gövdeyi XY / XZ / YZ düzlemine göre aynalar (isteğe bağlı aslıyla birleştirir)",
+  "en": "Mirrors the selected body across an XY / XZ / YZ plane (optionally merging with the original)"
+ },
+ {
+  "k": "Seçili gövdeyi tek tip et kalınlığıyla içe oyar ya da dıştan sarar (isteğe bağlı açık yüzlerle — boru cidarı, kutu, CHT)",
+  "en": "Hollows inward or wraps outward with uniform wall thickness (with optional open faces — pipe wall, enclosure, CHT)"
+ },
+ {
+  "k": "Süpürülecek kesit (kapalı bölge)",
+  "en": "Cross-section to sweep (closed region)"
+ },
+ {
+  "k": "Veterin yüzdesi: 0 = keskin kapalı kenar; 0,2–0,5 = mesh için düz sonlu firar kenarı",
+  "en": "Percentage of chord: 0 = sharp closed edge; 0.2–0.5 = flat finite trailing edge for meshing"
+ },
+ {
+  "k": "X ekseni",
+  "en": "X axis"
+ },
+ {
+  "k": "XY düzlemi (z = konum)",
+  "en": "XY plane (z = position)"
+ },
+ {
+  "k": "XZ düzlemi (y = konum)",
+  "en": "XZ plane (y = position)"
+ },
+ {
+  "k": "Y = 0 düzlemine oturt",
+  "en": "Seat on Y = 0 plane"
+ },
+ {
+  "k": "Y ekseni",
+  "en": "Y axis"
+ },
+ {
+  "k": "YZ düzlemi (x = konum)",
+  "en": "YZ plane (x = position)"
+ },
+ {
+  "k": "Yok (kapalı boşluk)",
+  "en": "None (closed cavity)"
+ },
+ {
+  "k": "Yumuşak geçiş (eğrisel)",
+  "en": "Smooth transition (curved)"
+ },
+ {
+  "k": "Yüzü kapat",
+  "en": "Close face"
+ },
+ {
+  "k": "Z ekseni",
+  "en": "Z axis"
+ },
+ {
+  "k": "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (alt yüzü düz olmayan silindir / küre / kanat için > 0 gerekir)",
+  "en": "Clearance between body bottom and ground as a multiple of body length (x) when ground is enabled (requires > 0 for curved bottoms such as cylinders, spheres, or airfoils)"
+ },
+ {
+  "k": "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (eğri alt yüzlerde > 0 gerekir)",
+  "en": "Clearance between body bottom and ground as a multiple of body length (x) when ground is enabled (requires > 0 for curved bottom faces)"
+ },
+ {
+  "k": "Zemine oturt (Z = 0)",
+  "en": "Seat on ground (Z = 0)"
+ },
+ {
+  "k": "constant/triSurface içinde",
+  "en": "in constant/triSurface"
+ },
+ {
+  "k": "z ekseni etrafında helisel boru ve düz uçlar: yüzler inlet / outlet / wall.",
+  "en": "Helical pipe around the z axis with straight leads: faces inlet / outlet / wall."
+ },
+ {
+  "k": "Çıkış genişliği (y)",
+  "en": "Outlet width (y)"
+ },
+ {
+  "k": "Çıkış kesiti",
+  "en": "Outlet section"
+ },
+ {
+  "k": "Çıkış yüksekliği (z)",
+  "en": "Outlet height (z)"
+ },
+ {
+  "k": "Çıkışlar (outlets)",
+  "en": "Outlets (outlets)"
+ },
+ {
+  "k": "Üst sınırı 0 yap",
+  "en": "Set max to 0"
+ },
+ {
+  "k": "İçe oy (dış ölçü korunur)",
+  "en": "Hollow inward (outer dimensions kept)"
+ },
+ {
+  "k": "2B: front / back → empty",
+  "en": "2D: front / back → empty"
+ },
+ {
+  "k": "iç duvar",
+  "en": "inner wall"
+ },
+ {
+  "k": "dış duvar",
+  "en": "outer wall"
+ },
+ {
+  "k": "ana giriş",
+  "en": "header inlet"
+ },
+ {
+  "k": "ana çıkış",
+  "en": "header outlet"
+ },
+ {
+  "k": "uç kapak",
+  "en": "end cap"
+ },
+ {
+  "k": "dal",
+  "en": "branch"
+ },
+ {
+  "k": "kabuk",
+  "en": "shell"
+ },
+ {
+  "k": "ayna",
+  "en": "mirror"
+ },
+ {
+  "k": "CAD panelinden 2B model gönderildi ({0}), ancak bu mesh 3B kipte kurulu. 2B mesh isterseniz sihirbazı 2B kipte yeniden çalıştırın.",
+  "en": "A 2D model was sent from the CAD panel ({0}), but this mesh is configured in 3D mode. Re-run the wizard in 2D mode if you want a 2D mesh.",
+  "pattern": true
+ },
+ {
+  "k": "Seçili gövde yüzünden {0} referans kenar yansıtıldı (köşelere ve orta noktalara yakalanır).",
+  "en": "{0} reference edge(s) projected from the selected body face (snaps to corners and midpoints).",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\": bütün loft kesitlerinde aynı sayıda delik olmalı ({1} delik bekleniyor, {2} var)",
+  "en": "\"{0}\": all loft sections must have the same number of holes (expected {1}, found {2})",
+  "pattern": true
+ },
+ {
+  "k": "Seçili {0} açık yüz artık gövdede bulunamadı (gövde değişmiş olabilir)",
+  "en": "{0} selected open face(s) could no longer be found on the body (the body may have changed)",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\" gövdesini orijine ya da eksen düzlemlerine oturtun.",
+  "en": "Place body \"{0}\" at the origin or on axis planes.",
+  "pattern": true
+ },
+ {
+  "k": "Bölge gövdesi 2B dilime kırpılınca kapalı kalmadı: {0}",
+  "en": "Zone body did not stay closed after clipping to the 2D slice: {0}",
+  "pattern": true
+ },
+ {
+  "k": "\"{0}\": loft kesitinde tek bir kapalı bölge olmalı",
+  "en": "\"{0}\": each loft section must have a single closed region",
+  "pattern": true
+ },
+ {
+  "k": "Değer en az {0} olmalı (hesaplanan: {1})",
+  "en": "Value must be at least {0} (computed: {1})",
+  "pattern": true
+ },
+ {
+  "k": "Hedef (sabit): \"{0}\". Taşınacaklar: {1}.",
+  "en": "Target (fixed): \"{0}\". Moving: {1}.",
+  "pattern": true
+ },
+ {
+  "k": "Açık yüzler ({0})",
+  "en": "Open faces ({0})",
+  "pattern": true
+ },
+ {
+  "k": "{0} yükleniyor…",
+  "en": "Uploading {0}…",
+  "pattern": true
+ }
+]

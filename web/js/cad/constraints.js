@@ -593,12 +593,12 @@ function runOnce(params, opts) {
   if (bad.length) return fail(bad);
   const active = new Uint8Array(S.x.length);
   let iters = 0, maxRes = 0;
-  const maxIter = opts.maxIter || 60;
   for (const c of comps) {
     if (!c.seed) continue;
     // zaten sağlanmış bileşene dokunma (sürüklemede başka bileşenler titremesin)
     const f0 = maxAbs(c.eqs.map((e) => e.f(S.x)));
     if (f0 <= S.okTol) { maxRes = Math.max(maxRes, f0); continue; }
+    const maxIter = opts.maxIter || Math.max(80, Math.min(200, 60 + Math.floor(c.eqs.length / 2)));
     const r = solveComponent(S, c.eqs, maxIter);
     iters += r.iters;
     if (!r.ok) {
@@ -831,7 +831,9 @@ export function addConstraint(params, c0) {
   const after = analyzeDof(sol.params);
   if (Number.isFinite(after.dof)) {
     const before = analyzeDof({ ...sol.params, constraints: params.constraints || [] });
-    if (Number.isFinite(before.dof) && before.dof - after.dof < (EQN[c.type] || 1)) return { ok: false, reason: 'redundant' };
+    // iki denklemli kısıt (çakışık / sabit / orta nokta / simetrik) en az 1 serbestlik derecesi düşürüyorsa kabul edilir;
+    // hiç düşürmüyorsa (0) gerçekten yeni bir şey eklemiyordur ve reddedilir
+    if (Number.isFinite(before.dof) && before.dof - after.dof < 1) return { ok: false, reason: 'redundant' };
   }
   return { ok: true, params: sol.params, id: c.id };
 }
@@ -949,14 +951,31 @@ export function afterTrim(before, after, id) {
     if (p) for (const n of fresh) for (const [k, h] of handlesOf(n, true)) if (k !== 'c' && dist(h, p) <= mt) return { e: n.id, k };
     return null;
   };
+  const extra = [];
+  const usedIds = new Set(after.constraints.map((c) => c.id));
+  let kseq = after.kseq || 0;
+  const freshLines = ea && ea.type === 'line' ? fresh.filter((e) => e.type === 'line') : [];
   after.constraints = after.constraints.filter((c) => {
     const onCurve = (c.refs || []).some((r) => r && r.e === id && r.k == null);
     if (onCurve && ea && ea.type === 'line' && (c.type === 'length' || c.type === 'equal' || c.type === 'midpoint')) return false;
     const refs = (c.refs || []).map(remap);
     if (refs.some((r) => r === null)) return false;
     c.refs = refs;
+    // kırpmayla ikiye bölünen çizginin yeni parçası yatay / dikey / paralel kısıtlarını miras alır
+    if (onCurve && freshLines.length && (c.type === 'horizontal' || c.type === 'vertical' || c.type === 'parallel')) {
+      for (const fl of freshLines) {
+        do { kseq++; } while (usedIds.has(`k${kseq}`));
+        usedIds.add(`k${kseq}`);
+        extra.push({
+          ...clone(c),
+          id: `k${kseq}`,
+          refs: c.refs.map((r) => (r && r.e === id && r.k == null ? { e: fl.id } : clone(r))),
+        });
+      }
+    }
     return true;
   });
+  if (extra.length) { after.constraints.push(...extra); after.kseq = kseq; }
   return prune(after);
 }
 

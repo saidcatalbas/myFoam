@@ -1,6 +1,6 @@
 # Text of the user manuals (tools/manual/build_manual.py).
 # Inline markup: *italic* for interface labels, file names and terms. Block kinds: h1, h2, p, steps, fig, table, refs.
-VERSION = "1.12.0"
+VERSION = "1.13.0"
 AUTHOR = "Salih Said ÇATALBAŞ"
 CONTACT = "saidcatalbas@gmail.com"
 
@@ -40,10 +40,11 @@ TR = {
               "yürütülmüştür; verilen çözüm süreleri bu donanıma aittir."),
         ("h2", "1.2 Sistem gereksinimleri"),
         ("p", "Windows paketi, OpenFOAM'ın resmî Windows derlemesini, gömülü bir Python yorumlayıcısını, paralel "
-              "hesaplama için Microsoft MPI kütüphanesini ve kullanıcı kodunun derlenmesi için MSYS2/GCC araçlarını "
-              "içerir. Bu nedenle ayrıca bir kurulum, yönetici izni ya da internet bağlantısı gerekmez. Önerilen donanım "
-              "{T:sys'da} verilmiştir. Kaynak koddan çalıştırıldığında program, OpenFOAM v2606 kurulu bir Linux "
-              "sisteminde ya da WSL ortamında da kullanılabilir."),
+              "hesaplama için Microsoft MPI kütüphanesini, *cfMesh* ağ üreticisini (*cartesianMesh*, *tetMesh*, "
+              "*pMesh*, *cartesian2DMesh*) ve kullanıcı kodunun derlenmesi için MSYS2/GCC araçlarını içerir. Bu nedenle "
+              "ayrıca bir kurulum, yönetici izni ya da internet bağlantısı gerekmez. Önerilen donanım {T:sys'da} "
+              "verilmiştir. Kaynak koddan çalıştırıldığında program, OpenFOAM v2606 kurulu bir Linux sisteminde ya da "
+              "WSL ortamında da kullanılabilir."),
         ("table", "Önerilen sistem özellikleri", [
             ["Bileşen", "En az", "Önerilen"],
             ["İşletim sistemi", "Windows 10, 64 bit", "Windows 11, 64 bit"],
@@ -95,42 +96,73 @@ TR = {
               "Önceki sürümlere *Dosyalar* panelindeki *Geçmiş* bölümünden ulaşılabilir."),
 
         ("h1", "Parametrik CAD modelleme: taslaklar ve katı işlemleri", "cad"),
-        ("p", "*CAD* paneli, akış hacmini ya da akış içindeki cisimleri hesaplama ağı üretilmeden önce program içinde "
-              "oluşturmak için kullanılan basit bir katı modelleyicidir. Panel bir genel amaçlı CAD programının yerine "
-              "geçmez; amacı, *snappyHexMesh* için kapalı ve yüzeyleri adlandırılmış bir STL dosyasını ayrı bir "
-              "programa gerek duymadan hazırlamaktır. Bu bölümde modelin yapısı, taslaklar, taslaktan katı üretme "
-              "işlemleri ve modelleyicinin sınırlamaları anlatılmıştır."),
-        ("h2", "Model ağacı ve temel cisimler"),
+        ("p", "*CAD* paneli, akış hacmini ya da akış içindeki cisimleri hesaplama ağı üretilmeden önce harici bir CAD "
+              "yazılımına gerek duymadan program içinde oluşturmak için kullanılan parametrik bir katı modelleyicidir. "
+              "Panel; hazır HAD şekilleri, kısıtlı iki boyutlu taslaklar, katı işlemleri (radyus, pah, kabuk, ayna, "
+              "hizalama, boolean ve dizi), ölçüm aracı, bölge gövdeleri, iki boyutlu dilimler, çok bölgeli (CHT) "
+              "ayrıştırma ve adlı model parametreleriyle doğrudan *snappyHexMesh* veya *cfMesh* için kapalı ve yüzeyleri "
+              "adlandırılmış STL paketleri üretir. Bu bölümde modelin yapısı, taslaklar, katı işlemleri, özel HAD "
+              "araçları ve modelleyicinin sınırlamaları anlatılmıştır."),
+        ("h2", "Model ağacı, temel cisimler ve hazır HAD şekilleri"),
+        ("p", "Geometri oluşturan bütün komutlar tek bir *Ekle* menüsünde toplanır; yanında yalnızca o anki seçime uyan "
+              "işlemler gösterilir (örneğin tek taslakta çekme ve döndürme, iki taslakta süpürme ve loft, tek gövdede "
+              "radyus, kabuk, ayna, dizi, hizalama ve akış alanı, birden çok gövdede boolean ve bölgelere ayırma). "
+              "Panelin üstündeki *Adımlar* şeridi modelin durumunu dört aşamada izler: ① geometri (gövde sayısı ve "
+              "kapalılık), ② akış alanı, ③ sınır adları ve ④ mesh. *Mesh'e gönder* komutu modeli *constant/triSurface* "
+              "klasörüne yazar ve *snappyHexMesh* sihirbazını tek tıkla açar; model sonradan değiştirildiğinde şerit "
+              "güncelliğin bozulduğunu bildirir."),
         ("p", "Model bir ağaç yapısında tutulur. Ağacın her düğümü bir temel cisim (kutu, silindir, koni, küre, simit, "
-              "boru, kama, dirsek), bir taslak, taslaktan üretilen bir katı, içe aktarılmış bir STL yüzeyi, bir dizi "
-              "(doğrusal ya da dairesel kopyalar) ya da bir boolean işlemidir (birleştirme, çıkarma, kesişim). Boolean "
-              "düğümünde ilk alt düğüm hedef, diğerleri araç olarak kullanılır. Her düğümün sonucuna ayrıca öteleme, "
-              "döndürme ve ölçekleme uygulanabilir. Bir parametre değiştirildiğinde ona bağlı bütün düğümler yeniden "
-              "hesaplanır; geri al ve yinele komutları bütün değişiklikleri kapsar. Model, vaka klasöründe "
-              "*cad/<ad>.json* dosyasında saklanır."),
+              "boru, kama, dirsek), hazır bir HAD şekli, bir taslak, taslaktan üretilen bir katı, içe aktarılmış bir "
+              "STL/OBJ/VTK yüzeyi (vaka klasöründen ya da doğrudan bilgisayardan yüklenebilir), bir dizi (doğrusal ya da "
+              "dairesel kopyalar), bir kabuk/ayna/radyus adımı ya da bir boolean işlemidir (birleştirme, çıkarma, "
+              "kesişim). Boolean düğümünde ilk alt düğüm hedef, diğerleri araç olarak kullanılır. Her düğümün sonucuna "
+              "ayrıca öteleme, döndürme ve ölçekleme uygulanabilir. Bir parametre değiştirildiğinde ona bağlı bütün "
+              "düğümler yeniden hesaplanır; geri al ve yinele komutları bütün değişiklikleri kapsar. Model, vaka "
+              "klasöründe *cad/<ad>.json* dosyasında saklanır."),
+        ("p", "*Ekle → Hazır CFD şekilleri* menüsü, yüzleri önceden adlandırılmış dokuz parametrik akış ve katı şekli "
+              "sunar: 4 haneli NACA kanat profili (veter, açıklık, hücum açısı ve mesh için isteğe bağlı düz sonlu firar "
+              "kenarı kalınlığı; *airfoil*), düz boru akış hacmi (*inlet*, *outlet*, *wall*), giriş ve çıkış düz "
+              "bölümlü dirsek, 20°–160° açılı dal ve ayarlanabilir konumlu T / Y-bağlantı (*inlet*, *outlet*, "
+              "*inlet2*/*outlet2*, *wall*), venturi / lüle, daire ↔ dikdörtgen kanal geçişi / difüzör ve eksantrik "
+              "redüksiyon, eşit aralıklı 2–32 dallı kollektör / dağıtıcı (manifold; isteğe bağlı kapalı uç), helisel "
+              "boru / serpantin (düz giriş–çıkış uçlarıyla) ve kanatçıklı soğutucu (*base*, *heatsink*)."),
         ("p", "*Akış alanı…* komutu, seçilen gövdelerin sınır kutusuna göre bir tünel kutusu ekler ve gövdeleri bu "
               "kutudan çıkarır. Dış akışta kutunun akış yukarı ve akış aşağı uzunlukları gövde boyunun, yan, üst ve alt "
-              "boşlukları gövde genişliğinin ve yüksekliğinin katları olarak girilir; zemin ve simetri düzlemi "
-              "seçenekleri bulunur. Akış +x yönünde kabul edilir; kutunun yüzleri *inlet*, *outlet* ve seçeneklere göre "
-              "*walls*, *symmetry* ya da *ground* olarak adlandırılır. İç akış için gövdenin çevresine her yönde eşit "
-              "pay bırakılır."),
-        ("h2", "Taslaklar"),
+              "boşlukları gövde genişliğinin ve yüksekliğinin katları olarak girilir; zemin (isteğe bağlı *Zemin "
+              "aralığı* ile) ve simetri düzlemi seçenekleri bulunur. Akış +x yönünde kabul edilir; kutunun yüzleri "
+              "*inlet*, *outlet* ve seçeneklere göre *sides*, *symmetry* ya da *ground* olarak adlandırılır. İç akış "
+              "için gövdenin çevresine her yönde eşit pay bırakılır. Yeni oluşturulan akış alanlarında *Gövdeyi izle* "
+              "varsayılan olarak açıktır: gövde elle ya da bir parametreyle büyüyüp küçüldüğünde akış alanı kutusu "
+              "payları koruyarak kendiliğinden güncellenir."),
+        ("h2", "Taslaklar, ölçüler ve geometrik kısıtlar"),
         ("p", "Taslak, bir düzlem üzerinde çizilen iki boyutlu bir geometridir. Düzlem, ana düzlemlerden biri (XY, XZ, "
               "YZ) ve bu düzlemin normali boyunca bir öteleme ya da üç boyutlu görünümde seçilen bir gövde yüzünün "
-              "düzlemi olarak tanımlanır. Taslak düzenleyicisi tam ekran bir çizim alanında açılır ({F:17-cad-sketch}). "
-              "Çizim araçları; zincir hâlinde çizgi, üç noktadan ya da merkezden yay, daire, iki köşeden ya da "
-              "merkezden dikdörtgen, düzgün çokgen, noktalardan geçen eğri (merkezcil Catmull–Rom eğrisi) ve noktadır. "
-              "Düzenleme araçları ise köşe yuvarlama, pah, kırpma, ayna, kapalı döngü ofseti, taşıma ya da kopyalama "
-              "ve döndürmedir. İmleç ızgaraya, varlıkların uç, orta, merkez, çeyrek ve kesişim noktalarına ve yatay ya "
-              "da dikey hizalara yakalanır. Her araç fareyle ya da durum çubuğundaki alana koordinat yazılarak "
-              "kullanılır: *x y* mutlak, *@dx dy* göreli, *@uzunluk<açı* kutupsal koordinatı belirtir; bir çizgi için "
-              "tek bir sayı ise fare yönünde o uzunluğu verir. Seçili "
-              "bir varlığın uç noktaları, merkezi, yarıçapı ve açıları sağdaki alanlarda sayısal olarak "
-              "düzenlenebilir. Geometri bir nokta listesinden ya da ASCII DXF dosyasından (LINE, ARC, CIRCLE, "
-              "LWPOLYLINE, POLYLINE ve SPLINE varlıkları, birim çarpanıyla) da alınabilir."),
+              "düzlemi olarak tanımlanır. Bir gövde yüzü seçildiğinde o yüzün sınır kenarları taslak düzlemine kesikli "
+              "referans kenarları olarak yansıtılır; imleç bu kenarların köşe ve orta noktalarına yakalanır ve kenarlar "
+              "tek tıkla ölçü/kısıt bağlanabilen yardımcı çizgilere kopyalanabilir. Taslak düzenleyicisi tam ekran bir "
+              "çizim alanında açılır ({F:17-cad-sketch}); araç çubuğu *Çizim*, *Düzenle*, *Kısıt* ve *Seçili* "
+              "gruplarına ayrılmıştır. Çizim araçları; zincir hâlinde çizgi, üç noktadan ya da merkezden yay, daire, "
+              "iki köşeden ya da merkezden dikdörtgen, yuva / oluk (slot), elips, düzgün çokgen, noktalardan geçen eğri "
+              "(merkezcil Catmull–Rom eğrisi) ve noktadır. Düzenleme araçları ise köşe yuvarlama, pah, kırpma, ayna, "
+              "kapalı döngü ofseti, taşıma ya da kopyalama ve döndürmedir. İmleç ızgaraya, varlıkların uç, orta, merkez, "
+              "çeyrek ve kesişim noktalarına ve yatay ya da dikey hizalara yakalanır. Her araç fareyle ya da durum "
+              "çubuğundaki alana koordinat yazılarak kullanılır: *x y* mutlak, *@dx dy* göreli, *@uzunluk<açı* kutupsal "
+              "koordinatı belirtir; bir çizgi için tek bir sayı ise fare yönünde o uzunluğu verir. Seçili bir varlığın "
+              "uç noktaları, merkezi, yarıçapı ve açıları sağdaki alanlarda sayısal olarak düzenlenebilir. Geometri bir "
+              "nokta listesinden ya da ASCII DXF dosyasından (LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE ve SPLINE "
+              "varlıkları, birim çarpanıyla) da alınabilir."),
         ("fig", "17-cad-sketch.png", "Taslak düzenleyicisi: Ahmed gövdesinin XZ düzlemindeki yan profili. Seçili yayın "
                                   "merkezi, yarıçapı ve açıları sağda sayısal olarak gösterilmektedir; altta profil "
                                   "özeti ve eğri çözünürlüğü yer alır."),
+        ("p", "Taslakta geometrik kısıtlar (yatay, dikey, çakışık, eğri üzerinde, paralel, dik, teğet, eşit, eşmerkezli, "
+              "orta nokta, simetrik, sabit) ve sürükleyici ya da referans ölçüler (uzunluk, yatay/dikey/hizalı uzaklık, "
+              "yarıçap, çap, açı) tanımlanabilir. Çizim sırasında yatay/dikey çizgiler, dikdörtgen kenarları, yuva "
+              "teğetleri ve köşe yuvarlamaları kendiliğinden kısıtlanır; seçim yapıldığında yan panel yalnızca seçilen "
+              "varlıklara uyan kısıt düğmelerini listeler. Kısıt çözücüsü (Levenberg–Marquardt) sürükleme ve ölçü "
+              "değişikliklerinde en küçük geometri değişimini bularak profili günceller; durum çubuğu kalan serbestlik "
+              "derecesini (DOF) gösterir, tam tanımlı varlıklar yeşil, çelişen ya da gereksiz kısıtlar kırmızı çizilir. "
+              "Taslak ölçüleri doğrudan CAD panelindeki *Özellikler* bölümünden de değiştirilebilir ve model "
+              "parametrelerine ifade olarak bağlanabilir."),
         ("p", "Taslaktaki kapalı döngüler kendiliğinden bulunur; iç içe döngüler tek–çift kuralına göre delikli "
               "bölgeler oluşturur. Açık uçlar, dallanmalar ve kendini kesen varlıklar düzenleyicide belirtilir; "
               "yardımcı olarak işaretlenen varlıklar profile katılmaz. Yay, daire ve eğriler tam geometri olarak "
@@ -141,12 +173,16 @@ TR = {
         ("bullets", [
             "*Çekme:* taslağın seçilen bölgeleri (ya da tamamı) taslak normali boyunca çekilir. Yön normal, ters, "
             "simetrik (mesafenin yarısı her iki yana) ya da iki yönlü (iki ayrı mesafe) seçilebilir; ±89°'den küçük "
-            "bir eğim (koniklik) açısı verilebilir.",
+            "bir eğim (koniklik) açısı verilebilir. XY düzlemindeki bir taslak doğrudan *2B akış alanı* olarak "
+            "simetrik çekilebilir (*back* / *front* kapaklarıyla).",
             "*Döndürme:* profil, taslağın x ya da y ekseni veya taslaktaki bir çizgi çevresinde tam ya da kısmi bir "
             "açıyla döndürülür.",
-            "*Süpürme:* bir taslaktaki profil, başka bir taslaktaki yol boyunca süpürülür. Kesit, yol boyunca dönmesini "
-            "en aza indiren çerçevelerle taşınır; yolun köşelerinde gönye kesitleri kullanılır.",
-            "*Loft:* iki ya da daha fazla kesit taslağı arasında düz (doğrusal) yüzeylerle geçiş oluşturulur.",
+            "*Süpürme:* bir taslaktaki profil, başka bir taslaktaki yol boyunca süpürülür. *Profili yolun başına "
+            "hizala* seçeneği açıkken profil merkezi kendiliğinden yolun başlangıcına taşınır ve yola dik yerleşir; "
+            "kesit yol boyunca dönmesini en aza indiren çerçevelerle taşınır, köşelerde gönye kesitleri kullanılır.",
+            "*Loft:* iki ya da daha fazla kesit taslağı arasında geçiş oluşturulur. Eşleşen sayıda delik içeren içi "
+            "boş kesitler (halka / kanal / lüle geçişleri) desteklenir; üç ve daha çok kesitte *Yumuşak geçiş* "
+            "seçeneği kesitler arasını Catmull–Rom eğrisiyle yumuşatır.",
         ]),
         ("p", "Üretilen katının yan yüzleri taslaktaki varlık kimlikleriyle (örneğin *cekme1_e3*), kapakları alt ve "
               "üst ya da başlangıç ve bitiş olarak etiketlenir. Bir yayın ya da eğrinin bütün parçaları aynı etiketi "
@@ -158,14 +194,56 @@ TR = {
               "taslaktan çekilen katıların kesişimiyle oluşturulan Ahmed gövdesini göstermektedir."),
         ("fig", "18-cad-solid.png", "İki taslaktan üretilen gövde: yan profil (*taslak1*) simetrik olarak, üstten görünüş "
                                  "(*taslak2*) düşey olarak çekilmiş ve iki katının kesişimi alınmıştır."),
-        ("h2", "Boolean işlemleri, yüz adları ve dışa aktarma"),
-        ("p", "Boolean işlemleri, katıların düzlemsel çokgenlerle temsil edildiği ikili uzay bölümleme (BSP) "
-              "ağaçlarıyla yapılır (Thibault ve Naylor, 1987). Sonuç; çakışık köşeleri birleştirilmiş, T-birleşimleri "
-              "giderilmiş, kapalı ve manifold bir üçgen ağıdır. *Sınırlar* bölümü yüz adlarını, her addaki yüz "
-              "sayısını ve toplam alanı listeler; *Yüz seçerek adlandır* komutu üç boyutlu görünümde tıklanan yüzlere "
-              "ad verir. *triSurface'e kaydet* komutu modeli *constant/triSurface* klasörüne çok bölgeli bir STL "
-              "dosyası olarak yazar: her yüz adı STL dosyasında ayrı bir bölge olur ve *snappyHexMesh* bu bölgeleri "
-              "ayrı yamalar olarak oluşturur."),
+        ("h2", "Katı işlemleri: radyus / pah, kabuk, ayna, hizalama ve boolean"),
+        ("p", "Temel cisimler, hazır şekiller ve taslaktan üretilen katılar üzerinde aşağıdaki parametrik katı "
+              "işlemleri uygulanabilir:"),
+        ("bullets", [
+            "*Boolean ve dizi:* birleştirme, çıkarma ve kesişim işlemleri ikili uzay bölümleme (BSP) ağaçlarıyla "
+            "(Thibault ve Naylor, 1987) yapılır; sonuç çakışık köşeleri birleştirilmiş, T-birleşimleri giderilmiş, "
+            "kapalı ve manifold bir üçgen ağıdır. Doğrusal ve dairesel dizi ile gövdeler çoğaltılabilir.",
+            "*Radyus / Pah (3B):* seçili gövdenin üzerine bir radyus/pah düğümü eklenir; *Kenar seç* kipinde üç "
+            "boyutlu görünümde tıklanan keskin kenarlar yuvarlatılır ya da pahlanır. Dış kenarlardan malzeme kesilir, "
+            "iç kenarlara dolgu eklenir; buluşan kenarlar gönyelenir ve üç dik dış kenarın köşesine küre parçası "
+            "konur. Kenarlar yüz etiket çiftleriyle saklandığından ana gövde boyutu değiştiğinde radyus parametrik "
+            "olarak güncellenir.",
+            "*Kabuk (et kalınlığı):* kapalı bir gövdeyi tek tip duvar kalınlığıyla *İçe oy* (dış ölçüler korunur — "
+            "kutu, kanal, kap) ya da *Dışa sar* (iç akışkan hacmi korunur — boru, dirsek, kollektör veya serpantin "
+            "etrafına CHT katı cidarı oluşturma) biçiminde kabuğa çevirir. *Açık yüz seç* komutuyla üç boyutlu "
+            "görünümde tıklanan yüzler (örneğin boru giriş ve çıkışları ya da kutu üst kapağı) açık bırakılır.",
+            "*Ayna (simetri):* seçili gövdeyi XY, XZ veya YZ düzlemine (isteğe bağlı ofsetle) göre aynalar; *Aslını "
+            "koru ve birleştir* açıkken yarım gövde simetriğiyle tek kapalı katıda birleştirilir.",
+            "*Hizala / Yasla:* tek gövdeyi orijine ya da zemin düzlemine (Z = 0) oturtur; iki ya da daha fazla gövde "
+            "seçildiğinde gövdeleri ilk seçilen sabit hedef gövdeye eksen başına en küçük, merkez, en büyük ya da "
+            "−/+ taraftan (isteğe bağlı boşlukla) hizalar ve tam temas ettirir.",
+        ]),
+        ("p", "*Sınırlar* bölümü yüz adlarını, her addaki yüz sayısını ve toplam alanı listeler; *Yüz seçerek adlandır* "
+              "komutu üç boyutlu görünümde tıklanan yüzlere ad verir. *Mesh'e gönder* (ya da *triSurface'e kaydet*) "
+              "komutu modeli *constant/triSurface* klasörüne çok bölgeli bir STL dosyası olarak yazar: her yüz adı STL "
+              "dosyasında ayrı bir bölge olur ve *snappyHexMesh* bu bölgeleri ayrı yamalar olarak oluşturur."),
+        ("h2", "Ölçüm, bölge gövdeleri, parametreler ve 2B vakalar"),
+        ("p", "CAD paneli, harici bir araca geçmeden doğrudan çözüm kurulumuna bağlanan dört yardımcı yetenek daha "
+              "içerir:"),
+        ("bullets", [
+            "*Ölçüm aracı (M):* iki nokta arası mesafe (köşeye yakalama ve dx/dy/dz bileşenleriyle), kenar uzunluğu, "
+            "yüz alanı ve normali, iki düz yüz arası açı, gövde boyutu/hacmi/alanı ve iki gövde arasındaki en kısa "
+            "boşluk (değme ve kesişme ayrımıyla) modelin biriminde ölçülür ve sahnede çizilir.",
+            "*Bölge gövdeleri (inceltme, MRF, gözenekli):* bölmesi olmayan bir modelde üst düzey bir gövdeye "
+            "*İnceltme bölgesi*, *Dönen bölge (MRF)* ya da *Gözenekli bölge* rolü verilebilir. Bölge gövdesi yarı "
+            "saydam çizilir ve ana yüzeye girmez; *Mesh'e gönder* onu ayrı STL olarak yazar ve *snappyHexMeshDict* "
+            "(*refinementRegions*), *system/topoSetDict.cadZones*, *constant/MRFProperties* ve *fvOptions* "
+            "(Darcy–Forchheimer katsayıları ölçülen Δp, U ve L değerlerinden hesaplanır) girdilerini kendiliğinden "
+            "kurar. *Mesh* ve *Çalıştır* panelleri ağ üretiminden sonra *topoSet* ve hücre sayısı denetimini ekler.",
+            "*Adlı model parametreleri:* *Parametreler* bölümünde tanımlanan değerler (*D = 0.1*, *L = 10*D*) her "
+            "gövde ölçü kutusunda ve taslak ölçüsünde matematiksel ifade (*D/2*, *2*pi*0.1*, *sqrt(A)*) olarak "
+            "kullanılabilir. Bir parametre değiştirildiğinde bağlı bütün ölçüler ve gövdeyi izleyen akış alanı tek "
+            "adımda güncellenir; parametreler *Parametrik Çalışma* panelinde geometri taraması için de seçilebilir.",
+            "*İki boyutlu (2B) vakalar:* *Akış alanı…* penceresindeki *2B (XY)* seçeneği ya da XY taslaktan *2B akış "
+            "alanı* çekmesi, z ekseni boyunca tek dilim kalınlığında *back* / *front* kapaklı bir yüzey üretir. "
+            "*Mesh'e gönder* 2B kaydını vakaya yazar; *snappyHexMesh* sihirbazı kapaksız uzatılmış kopya "
+            "(*<ad>_2d.stl*) ile ağı kurar, ardından *extrudeMesh* ağı tek hücre kalınlığında yeniden oluşturur ve "
+            "*front* / *back* yamalarını ağda ve bütün alanlarda *empty* yapar. Sınır tabakası, bölge gövdeleri ve "
+            "paralel ağ üretimi 2B kipte de çalışır.",
+        ]),
         ("h2", "Çok bölgeli modeller: bölgelere ayırma", "cad-regions"),
         ("p", "Çıkarma işlemi tek bir katı bırakır: araç olarak kullanılan gövde modelden silinir. Katı–akışkan eşlenik "
               "ısı transferi gibi çok bölgeli problemlerde ise iç içe olan ya da birbirine değen gövdelerin her biri "
@@ -223,10 +301,11 @@ TR = {
         ("p", "Taslak kısıtları eğriyi (spline) eğri olarak kısıtlamaz, yalnızca kontrol noktalarını; çok büyük "
               "taslaklarda (600 değişkenden fazla) tanımlılık analizi atlanır. Katılardaki 3B radyus ve pah düzlemsel "
               "segmentlerle yaklaşıklanır; dış ve iç kenarın aynı köşede buluştuğu köşeler ve üçten fazla kenarın "
-              "buluştuğu köşeler yaklaşık kapanır. Eğri yüzeyler düzlemsel yüzlerle yaklaşık olarak temsil edilir ve boolean "
-              "işlemlerinin süresi çokgen sayısıyla artar. STEP ve IGES gibi CAD biçimleri içe aktarılamaz; bu tür "
-              "geometriler başka bir programda STL biçimine dönüştürüldükten sonra modele ya da *Geometri* paneline "
-              "eklenebilir."),
+              "buluştuğu köşeler yaklaşık kapanır. Kabuk işleminde et kalınlığı gövdenin en ince yerinin yarısından "
+              "küçük olmalıdır. Eğri yüzeyler düzlemsel yüzlerle yaklaşık olarak temsil edilir ve boolean işlemlerinin "
+              "süresi çokgen sayısıyla artar. STEP ve IGES gibi B-rep CAD biçimleri doğrudan içe aktarılamaz; bu tür "
+              "geometriler başka bir programda STL, OBJ ya da VTK biçimine dönüştürüldükten sonra doğrudan CAD paneline "
+              "ya da *Geometri* paneline yüklenebilir."),
 
         ("h1", "Örnek uygulama: Ahmed gövdesi etrafında akış", "ahmed"),
         ("h2", "Problemin tanımı"),
@@ -271,7 +350,9 @@ TR = {
         ("fig", "01-cad.png", "CAD panelinde akış hacmi (*akis_alani*): tünel kutusu ile ondan çıkarılan gövde ve "
                               "yüzey adlarının listesi."),
         ("h2", "Hesaplama ağının oluşturulması"),
-        ("p", "Hesaplama ağı *snappyHexMesh* ile üretilmiştir. *Mesh* panelindeki sihirbaz, giriş ve çıkış yüzleri "
+        ("p", "Hesaplama ağı *snappyHexMesh* ile üretilmiştir. (*Mesh* panelinde ayrıca *blockMesh* ve *Araçlar* "
+              "sekmesinde Windows paketine de dâhil olan *cfMesh* — *cartesianMesh*, *tetMesh*, *pMesh* ve "
+              "*cartesian2DMesh* — seçenekleri bulunur.) *Mesh* panelindeki sihirbaz, giriş ve çıkış yüzleri "
               "bulunan kapalı bir STL dosyasını iç akış hacmi olarak tanır, arka plan kutusunu (*blockMeshDict*) yazar "
               "ve akışkan bölgesinin içinde bir *locationInMesh* noktası belirler. Kullanılan ayarlar "
               "{T:snappy'da} verilmiştir. Gövde ve zemin aynı inceltme seviyesindedir; iz bölgesi için ayrı bir hacim "
@@ -690,8 +771,12 @@ TR = {
         ("h2", "8.1 Parametrik çalışma ve vaka karşılaştırma"),
         ("p", "*Parametrik Çalışma* paneli, bir vakanın parametreleri değiştirilmiş kopyalarını (varyantlarını) "
               "oluşturur, çalıştırır ve sonuçlarını bir tabloda toplar. Değiştirilebilecek parametreler; sınır koşulu "
-              "değerleri, viskozite, CHT vakalarında ısı gücü, blockMesh hücre sayısı çarpanı ve herhangi bir sözlük "
-              "girdisidir. Değerler tam faktöriyel (bütün kombinasyonlar) ya da tek tek (her seferinde bir parametre) "
+              "değerleri, viskozite, CHT vakalarında ısı gücü, blockMesh hücre sayısı çarpanı, herhangi bir sözlük "
+              "girdisi ve vakaya gönderilmiş bir CAD modelinin adlı parametreleridir. CAD parametresi seçildiğinde "
+              "tarayıcı her değer birleşimi için CAD geometrisini (varsa 2B dilimi ve bölge gövdeleriyle birlikte) "
+              "yeniden üretir; sunucu her varyantta arka plan kutusunu ve *snappyHexMesh* kutu bölgelerini aynı hücre "
+              "boyutuyla yeni yüzeye uydurur, *locationInMesh* noktasını yeniden bulur ve ağı kurduktan sonra çözücüyü "
+              "çalıştırır. Değerler tam faktöriyel (bütün kombinasyonlar) ya da tek tek (her seferinde bir parametre) "
               "düzende birleştirilir. Varyantlar vaka klasörünün yanında *<vaka>_study* klasöründe ayrı vakalar olarak "
               "oluşturulur; temel vakaya yazılmaz. Varyantlar sırayla ya da belirli sayıda eş zamanlı olarak, isteğe "
               "bağlı olarak MPI ile paralel çalıştırılır. Her varyant için artıklar ve yakınsama kararı, mühendislik "
@@ -957,10 +1042,11 @@ EN = {
               "run times given refer to this hardware."),
         ("h2", "1.2 System requirements"),
         ("p", "The Windows package contains the official Windows build of OpenFOAM, an embedded Python interpreter, the "
-              "Microsoft MPI library for parallel computation and the MSYS2/GCC tools for compiling user code. No "
-              "separate installation, administrator rights or internet connection are therefore required. The "
-              "recommended hardware is given in {T:sys}. When run from the source code, the program can also be used "
-              "on a Linux system or under WSL with OpenFOAM v2606 installed."),
+              "Microsoft MPI library for parallel computation, the *cfMesh* mesher (*cartesianMesh*, *tetMesh*, *pMesh*, "
+              "*cartesian2DMesh*) and the MSYS2/GCC tools for compiling user code. No separate installation, "
+              "administrator rights or internet connection are therefore required. The recommended hardware is given in "
+              "{T:sys}. When run from the source code, the program can also be used on a Linux system or under WSL with "
+              "OpenFOAM v2606 installed."),
         ("table", "Recommended system configuration", [
             ["Component", "Minimum", "Recommended"],
             ["Operating system", "Windows 10, 64-bit", "Windows 11, 64-bit"],
@@ -1013,47 +1099,78 @@ EN = {
               "before every change. Earlier versions are available under *History* in the *Files* panel."),
 
         ("h1", "Parametric CAD modelling: sketches and solid operations", "cad"),
-        ("p", "The *CAD* panel is a simple solid modeller used to build the flow volume, or the bodies placed in the "
-              "flow, inside the program before a mesh is generated. It does not replace a general-purpose CAD "
-              "program; its purpose is to prepare a closed STL file with named surfaces for *snappyHexMesh* without "
-              "another program. This chapter describes the structure of a model, sketches, the operations that turn "
-              "sketches into solids, and the limitations of the modeller."),
-        ("h2", "Model tree and primitive bodies"),
+        ("p", "The *CAD* panel is a parametric solid modeller built to create flow volumes and bodies placed in a flow "
+              "entirely inside the program, without an external CAD package. With ready-made CFD shapes, constrained "
+              "two-dimensional sketches, solid operations (fillet, chamfer, shell, mirror, align, Booleans and arrays), "
+              "a measure tool, zone bodies, two-dimensional slices, multi-region (CHT) partitioning and named model "
+              "parameters, it produces closed, patch-named STL packages ready for *snappyHexMesh* or *cfMesh*. This "
+              "chapter describes the model tree, sketches, solid operations, CFD-specific CAD tools and the limitations "
+              "of the modeller."),
+        ("h2", "Model tree, primitive bodies and ready CFD shapes"),
+        ("p", "Everything that creates geometry is placed under a single *Add* menu; beside it, the toolbar shows only "
+              "the operations that match the current selection (for example extrude and revolve for a single sketch, "
+              "sweep and loft for two sketches, fillet, shell, mirror, pattern, align and flow domain for one body, and "
+              "Booleans or split into regions for multiple bodies). A *Steps* strip at the top tracks four stages: "
+              "① geometry (body count and closedness), ② flow domain, ③ boundary names and ④ mesh. *Send to mesh* "
+              "writes the surface to *constant/triSurface* and opens the *snappyHexMesh* wizard in one click, and the "
+              "strip warns whenever the model has changed since the last export."),
         ("p", "A model is held as a tree. Each node of the tree is a primitive body (box, cylinder, cone, sphere, torus, "
-              "pipe, wedge, elbow), a sketch, a solid made from a sketch, an imported STL surface, an array (linear or "
-              "circular copies) or a Boolean operation (union, subtraction, intersection). In a Boolean node the first "
-              "child is the target and the others are tools. A translation, rotation and scaling can also be applied "
-              "to the result of every node. When a parameter is changed, all nodes that depend on it are recomputed; "
-              "undo and redo cover every change. The model is stored in the case folder as *cad/<name>.json*."),
+              "pipe, wedge, elbow), a ready CFD shape, a sketch, a solid made from a sketch, an imported STL/OBJ/VTK "
+              "surface (chosen from the case folder or uploaded directly from disk), an array (linear or circular "
+              "copies), a shell, mirror or fillet step, or a Boolean operation (union, subtraction, intersection). In a "
+              "Boolean node the first child is the target and the others are tools. A translation, rotation and scaling "
+              "can also be applied to the result of every node. When a parameter is changed, all nodes that depend on it "
+              "are recomputed; undo and redo cover every change. The model is stored in the case folder as "
+              "*cad/<name>.json*."),
+        ("p", "The *Add → CFD shapes* menu offers nine parametric fluid and solid shapes with pre-named faces: a "
+              "4-digit NACA airfoil (chord, span, angle of attack and optional flat finite trailing-edge thickness for "
+              "meshing; *airfoil*), a straight pipe flow volume (*inlet*, *outlet*, *wall*), an elbow with straight "
+              "inlet and outlet runs, an angled T / Y-junction (branch angle 20°–160° and adjustable position; *inlet*, "
+              "*outlet*, *inlet2*/*outlet2*, *wall*), a venturi / nozzle, a circle ↔ rectangle duct transition / "
+              "diffuser and eccentric reducer, a manifold / distributor with 2–32 evenly spaced branches (with optional "
+              "end cap), a helical pipe / coil with straight leads, and a finned heat sink (*base*, *heatsink*)."),
         ("p", "The *Flow domain…* command adds a tunnel box around the bounding box of the selected bodies and "
               "subtracts the bodies from it. For external flow the upstream and downstream lengths of the box are "
               "given as multiples of the body length, and the side, top and bottom clearances as multiples of the "
-              "body width and height; a ground plane and a symmetry plane are available as options. The flow is "
-              "assumed to be in the +x direction; the faces of the box are named *inlet*, *outlet* and, depending on "
-              "the options, *walls*, *symmetry* or *ground*. For internal flow an equal margin is left around the "
-              "body in every direction."),
+              "body width and height; a ground plane (with an optional *Ground clearance*) and a symmetry plane are "
+              "available as options. The flow is assumed to be in the +x direction; the faces of the box are named "
+              "*inlet*, *outlet* and, depending on the options, *sides*, *symmetry* or *ground*. For internal flow an "
+              "equal margin is left around the body in every direction. Newly created flow domains have *Follow the "
+              "body* enabled by default: when the body grows or shrinks by hand or through a model parameter, the "
+              "surrounding tunnel box automatically resizes while keeping its margins."),
         ("p", "The default names given to new nodes are Turkish words in every interface language, for example "
               "*taslak* (sketch), *cekme* (extrusion) and *kutu* (box); the *Flow domain…* command names its "
               "nodes *tunel* (tunnel) and *akis_alani_<body>* (flow domain). The names used in the example of Chapter {S:ahmed} are of this kind; every node can be "
               "renamed."),
-        ("h2", "Sketches"),
+        ("h2", "Sketches, dimensions and geometric constraints"),
         ("p", "A sketch is a two-dimensional geometry drawn on a plane. The plane is one of the principal planes (XY, "
               "XZ, YZ) with an offset along its normal, or the plane of a body face picked in the three-dimensional "
-              "view. The sketch editor opens as a full-screen drawing area ({F:17-cad-sketch}). The "
-              "drawing tools are chained lines, arcs through three points or about a centre, circles, rectangles from "
-              "two corners or about a centre, regular polygons, curves through points (centripetal Catmull–Rom "
-              "splines) and points. The editing tools are fillet, chamfer, trim, mirror, offset of a closed loop, move "
-              "or copy, and rotate. The cursor snaps to the grid, to the end, mid, centre, quadrant and intersection "
-              "points of entities, and to horizontal and vertical alignments. Every tool can be used with the mouse or "
-              "by typing coordinates in the field of the status bar: *x y* gives absolute, *@dx dy* relative and "
-              "*@length<angle* polar coordinates, and for a line a single number gives that length in the direction "
-              "of the mouse. The "
-              "end points, centre, radius and angles of a selected entity can be edited numerically on the right. "
-              "Geometry can also be taken from a list of points or from an ASCII DXF file (LINE, ARC, CIRCLE, "
-              "LWPOLYLINE, POLYLINE and SPLINE entities, with a unit factor)."),
+              "view. When a body face is picked, its boundary edges are projected onto the sketch plane as dashed "
+              "reference edges whose corners and midpoints can be snapped to or copied into construction lines with one "
+              "click. The sketch editor opens as a full-screen drawing area ({F:17-cad-sketch}) with grouped toolbars "
+              "(*Draw*, *Edit*, *Constraints*, *Selected*). The drawing tools are chained lines, arcs through three "
+              "points or about a centre, circles, rectangles from two corners or about a centre, slots, ellipses, "
+              "regular polygons, curves through points (centripetal Catmull–Rom splines) and points. The editing tools "
+              "are fillet, chamfer, trim, mirror, offset of a closed loop, move or copy, and rotate. The cursor snaps "
+              "to the grid, to the end, mid, centre, quadrant and intersection points of entities, and to horizontal "
+              "and vertical alignments. Every tool can be used with the mouse or by typing coordinates in the field of "
+              "the status bar: *x y* gives absolute, *@dx dy* relative and *@length<angle* polar coordinates, and for a "
+              "line a single number gives that length in the direction of the mouse. The end points, centre, radius and "
+              "angles of a selected entity can be edited numerically on the right. Geometry can also be taken from a "
+              "list of points or from an ASCII DXF file (LINE, ARC, CIRCLE, LWPOLYLINE, POLYLINE and SPLINE entities, "
+              "with a unit factor)."),
         ("fig", "17-cad-sketch.png", "The sketch editor: side profile of the Ahmed body in the XZ plane. The centre, "
                                   "radius and angles of the selected arc are shown numerically on the right, with the "
                                   "profile summary and the curve resolution below."),
+        ("p", "Geometric constraints (horizontal, vertical, coincident, on curve, parallel, perpendicular, tangent, "
+              "equal, concentric, midpoint, symmetric, fixed) and driving or reference dimensions (length, horizontal / "
+              "vertical / aligned distance, radius, diameter, angle) can be placed on any sketch. While drawing, "
+              "horizontal/vertical lines, rectangles, slot tangencies and corner fillets are constrained automatically; "
+              "when entities are selected, the side panel offers only the constraint buttons that apply to them. A "
+              "Levenberg–Marquardt solver finds the smallest geometry update on drags and dimension edits; the status "
+              "bar reports the remaining degrees of freedom (DOF), fully defined entities turn green, and conflicting "
+              "or redundant constraints are highlighted in red. Sketch dimensions can also be edited directly from the "
+              "CAD panel's *Properties* view and linked to named model parameters."),
         ("p", "Closed loops in a sketch are found automatically; nested loops form regions with holes according to the "
               "even–odd rule. Open ends, branches and self-intersecting entities are reported in the editor, and "
               "entities marked as construction geometry do not take part in the profile. Arcs, circles and curves are "
@@ -1064,13 +1181,17 @@ EN = {
         ("bullets", [
             "*Extrude:* the selected regions of a sketch (or all of them) are extruded along the sketch normal. The "
             "direction can be normal, reversed, symmetric (half the distance to each side) or two-sided (two "
-            "separate distances), and a draft (taper) angle smaller than ±89° can be given.",
+            "separate distances), and a draft (taper) angle smaller than ±89° can be given. A sketch in the XY plane "
+            "can also be extruded directly as a *2D flow domain* with *back* and *front* caps.",
             "*Revolve:* the profile is revolved about the x or y axis of the sketch, or about a line of the sketch, "
             "through a full or partial angle.",
-            "*Sweep:* the profile of one sketch is swept along a path in another sketch. The section is carried along "
-            "the path with frames that minimise its rotation, and mitred sections are used at the corners of the "
-            "path.",
-            "*Loft:* a transition is made between two or more section sketches with ruled (straight) surfaces.",
+            "*Sweep:* the profile of one sketch is swept along a path in another sketch. When *Align profile to path "
+            "start* is enabled, the profile centre is automatically moved to the start of the path and oriented "
+            "perpendicular to it; the section is carried along the path with frames that minimise its rotation, and "
+            "mitred sections are used at corners.",
+            "*Loft:* a transition is made between two or more section sketches. Hollow sections with matching hole "
+            "counts (annular ducts and nozzles) are supported, and for three or more sections *Smooth transition* "
+            "interpolates stations along a Catmull–Rom spline.",
         ]),
         ("p", "The side faces of the resulting solid are labelled with the identifiers of the sketch entities (for "
               "example *cekme1_e3*), and the caps as bottom and top or start and end. Because all segments of an arc or "
@@ -1084,15 +1205,56 @@ EN = {
         ("fig", "18-cad-solid.png", "Body made from two sketches: the side profile (*taslak1*) extruded symmetrically and "
                                  "the plan view (*taslak2*) extruded vertically, followed by the intersection of the two "
                                  "solids."),
-        ("h2", "Boolean operations, face names and export"),
-        ("p", "Boolean operations are performed with binary space partitioning (BSP) trees in which solids are "
-              "represented by planar polygons (Thibault and Naylor, 1987). The result is a closed, manifold triangle "
-              "mesh whose coincident vertices are merged and whose T-junctions are removed. The *Boundaries* section "
-              "lists the face names together with the number of faces and the total area of each; the *Name by "
-              "selecting faces* command names faces clicked in the three-dimensional view. The *Save to triSurface* "
-              "command writes the model to the *constant/triSurface* folder as a multi-region STL file: every face name "
-              "becomes a separate region of the STL file, and *snappyHexMesh* creates these regions as separate "
-              "patches."),
+        ("h2", "Solid operations: fillet / chamfer, shell, mirror, align and Booleans"),
+        ("p", "The following parametric solid operations can be applied to primitives, ready shapes and sketch-based "
+              "solids:"),
+        ("bullets", [
+            "*Booleans and arrays:* union, subtraction and intersection are performed with binary space partitioning "
+            "(BSP) trees (Thibault and Naylor, 1987), yielding a closed, manifold triangle mesh whose coincident "
+            "vertices are merged and whose T-junctions are removed. Linear and circular arrays create repeated copies.",
+            "*3D Fillet / Chamfer:* adds a parametric fillet/chamfer node above the selected body; in *Pick edges* "
+            "mode, sharp edges clicked in the 3D view are rounded or chamfered. Outer edges are cut and inner edges "
+            "are filled; meeting edges are mitred and a spherical patch closes three-edge orthogonal outer corners. "
+            "Because edges are stored by face-tag pairs, fillets re-evaluate automatically when the source body is "
+            "resized.",
+            "*Shell (wall thickness):* turns a closed solid into a uniform-thickness shell, either *Hollow inward* "
+            "(keeping outer dimensions — enclosures, ducts, cups) or *Wrap outward* (keeping the inner fluid volume — "
+            "creating a solid CHT pipe wall around a pipe, bend, manifold or coil). With *Pick open faces*, faces "
+            "clicked in the 3D view (such as pipe inlets/outlets or a box top) are left open.",
+            "*Mirror (symmetry):* mirrors the selected body across the XY, XZ or YZ plane (with an optional offset); "
+            "when *Keep original and merge* is enabled, the half-body merges with its reflection into one closed solid.",
+            "*Align / Flush:* seats a single body on the origin or the ground plane (Z = 0), or aligns and flushes "
+            "selected bodies against the first (fixed) target body per axis (min, centre, max, flush −/+ with an "
+            "optional gap).",
+        ]),
+        ("p", "The *Boundaries* section lists the face names together with the number of faces and the total area of "
+              "each; the *Name by selecting faces* command names faces clicked in the three-dimensional view. *Send to "
+              "mesh* (or *Save to triSurface*) writes the model to *constant/triSurface* as a multi-region STL file: "
+              "every face name becomes a separate region of the STL file, and *snappyHexMesh* creates these regions as "
+              "separate patches."),
+        ("h2", "Measuring, zone bodies, parameters and 2D cases"),
+        ("p", "Four additional CFD-oriented tools connect the CAD panel directly to meshing and simulation setup:"),
+        ("bullets", [
+            "*Measure tool (M):* measures point-to-point distance (with corner snapping and dx/dy/dz components), edge "
+            "length, face area and normal, angle between two flat faces, body dimensions/volume/area, and the "
+            "shortest clearance between two bodies (reporting touching or intersecting bodies), drawn in the 3D scene "
+            "in the model's unit.",
+            "*Zone bodies (refinement, MRF, porous):* in a model without a partition, a top-level body can be given a "
+            "*Refinement zone*, *Rotating zone (MRF)* or *Porous zone* role. Zone bodies are displayed translucent "
+            "and excluded from the main surface; *Send to mesh* writes each as its own STL and automatically sets up "
+            "*refinementRegions* in *snappyHexMeshDict*, *system/topoSetDict.cadZones*, *constant/MRFProperties* and "
+            "*fvOptions* (Darcy–Forchheimer coefficients derived from measured Δp, U and L). The *Mesh* and *Run* "
+            "panels append *topoSet* and a cell-count check automatically.",
+            "*Named model parameters:* values defined in *Parameters* (*D = 0.1*, *L = 10*D*) can be referenced as "
+            "mathematical expressions (*D/2*, *2*pi*0.1*, *sqrt(A)*) in every body dimension box and sketch dimension. "
+            "Changing a parameter updates all linked dimensions and any body-following flow domain in one undoable "
+            "step; parameters can also be swept in *Parametric Study*.",
+            "*Two-dimensional (2D) cases:* the *2D (XY)* option in *Flow domain…* or a *2D flow domain* extrusion "
+            "produces a single-slice surface in z with *back* and *front* caps. *Send to mesh* records the slice, "
+            "the *snappyHexMesh* wizard meshes a cap-free stretched copy (*<name>_2d.stl*), *extrudeMesh* rebuilds "
+            "the mesh one cell thick in the slice, and *front* / *back* are set to *empty* in both the mesh and all "
+            "fields. Boundary layers, zone bodies and parallel meshing all work in 2D.",
+        ]),
         ("h2", "Multi-region models: splitting into regions", "cad-regions"),
         ("p", "A subtraction leaves a single solid: the body used as the tool is removed from the model. In multi-region "
               "problems such as conjugate heat transfer, however, nested or touching bodies must each be kept as a "
@@ -1154,10 +1316,11 @@ EN = {
         ("p", "Sketch constraints do not constrain a spline as a curve, only its control points; in very large "
               "sketches (more than 600 variables) the analysis of what is fully defined is skipped. 3D fillets and "
               "chamfers on solids are approximated by planar segments; corners where an outer and an inner edge meet, "
-              "and corners where more than three edges meet, are closed approximately. Curved surfaces are approximated by planar faces, and the "
-              "time taken by Boolean operations grows with the number of polygons. CAD formats such as STEP and IGES "
-              "cannot be imported; such geometry can be converted to STL in another program and then added to the "
-              "model or to the *Geometry* panel."),
+              "and corners where more than three edges meet, are closed approximately. In the shell operation, wall "
+              "thickness must be smaller than half of the body's thinnest section. Curved surfaces are approximated by "
+              "planar faces, and the time taken by Boolean operations grows with the number of polygons. B-rep CAD "
+              "formats such as STEP and IGES cannot be imported directly; such geometry can be converted to STL, OBJ "
+              "or VTK in another program and uploaded directly from the CAD panel or the *Geometry* panel."),
 
         ("h1", "Worked example: flow around the Ahmed body", "ahmed"),
         ("h2", "Problem definition"),
@@ -1202,7 +1365,9 @@ EN = {
         ("fig", "01-cad.png", "The flow volume (*akis_alani*) in the CAD panel: the tunnel box with the body subtracted "
                               "from it, and the list of surface names."),
         ("h2", "Generating the mesh"),
-        ("p", "The mesh was generated with *snappyHexMesh*. The wizard of the *Mesh* panel recognises a closed STL file "
+        ("p", "The mesh was generated with *snappyHexMesh*. (The *Mesh* panel also provides *blockMesh* and, under the "
+              "*Tools* tab, *cfMesh* — *cartesianMesh*, *tetMesh*, *pMesh* and *cartesian2DMesh* — including in the "
+              "Windows package.) The wizard of the *Mesh* panel recognises a closed STL file "
               "with inlet and outlet faces as an internal flow volume, writes the background box (*blockMeshDict*) and "
               "places a *locationInMesh* point inside the fluid region. The settings used are given in {T:snappy}. "
               "The body and the ground have the same refinement level; no volume refinement was defined for the wake. "
@@ -1641,14 +1806,17 @@ EN = {
         ("h2", "8.1 Parametric studies and case comparison"),
         ("p", "The *Parametric Study* panel creates copies of a case with changed parameters (variants), runs them and "
               "collects their results in a table. The parameters that can be varied are boundary-condition values, "
-              "the viscosity, the heat power in CHT cases, a cell-count factor of blockMesh and any dictionary entry. "
-              "The values are combined either as a full factorial design (all combinations) or one at a time. The "
-              "variants are created as separate cases in a *<case>_study* folder next to the case; the base case is "
-              "never written. Variants run one after another or a given number at a time, optionally in parallel with "
-              "MPI. For every variant the residuals and the convergence verdict, the engineering summary, the final "
-              "values of function objects, the minimum and maximum of the fields, the values at chosen points, the "
-              "number of cells and the run time are collected. The results are shown in a sortable table, can be saved "
-              "as CSV and plotted against a parameter."),
+              "the viscosity, the heat power in CHT cases, a cell-count factor of blockMesh, any dictionary entry, and "
+              "named parameters of a CAD model sent to the case. When a CAD parameter is varied, the browser rebuilds "
+              "the geometry (including 2D slices and zone bodies) for each combination; for every variant the server "
+              "refits the background box and *snappyHexMesh* box regions at the same cell size, re-computes "
+              "*locationInMesh* and re-meshes before running the solver. The values are combined either as a full "
+              "factorial design (all combinations) or one at a time. The variants are created as separate cases in a "
+              "*<case>_study* folder next to the case; the base case is never written. Variants run one after another "
+              "or a given number at a time, optionally in parallel with MPI. For every variant the residuals and the "
+              "convergence verdict, the engineering summary, the final values of function objects, the minimum and "
+              "maximum of the fields, the values at chosen points, the number of cells and the run time are collected. "
+              "The results are shown in a sortable table, can be saved as CSV and plotted against a parameter."),
         ("p", "The *Compare* panel places two to four cases (for example the variants of a study) side by side: the "
               "residual histories are drawn in one plot, the engineering summaries are listed with percentage "
               "differences relative to the first case, field values along a line are compared, and for cases on the "

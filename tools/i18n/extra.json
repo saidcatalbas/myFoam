@@ -123,5 +123,16 @@
  "radyus": "fillet",
  "pah": "chamfer",
  "kaynak": "source",
- "Yinele (Ctrl+Y)": "Redo (Ctrl+Y)"
+ "Yinele (Ctrl+Y)": "Redo (Ctrl+Y)",
+ "2B: front / back → empty": "2D: front / back → empty",
+ "iç duvar": "inner wall",
+ "dış duvar": "outer wall",
+ "giriş": "inlet",
+ "çıkış": "outlet",
+ "ana giriş": "header inlet",
+ "ana çıkış": "header outlet",
+ "uç kapak": "end cap",
+ "dal": "branch",
+ "kabuk": "shell",
+ "ayna": "mirror"
 }

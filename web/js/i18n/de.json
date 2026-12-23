@@ -4221,6 +4221,166 @@
   "Gizli bölge gövdesi": "Verborgener Zonenkörper",
   "Model değişti: yeniden gönderin.": "Das Modell hat sich geändert: erneut senden.",
   "Model gönderildikten sonra değişti: geometriler temel vakaya gönderilen sürümden üretilir. Değişikliklerin girmesi için modeli yeniden gönderin ve temel vakayı yeniden meshleyin.": "Das Modell hat sich nach dem Senden geändert: Geometrien werden aus der an den Basisfall gesendeten Version erzeugt. Damit die Änderungen übernommen werden, senden Sie das Modell erneut und vernetzen Sie den Basisfall neu.",
+  "2B mesh kurulumu öncesi": "Vor der 2D-Netzeinrichtung",
+  "2B yüzeyi z yönünde düz bir prizma değil (eğik yan yüzler var): 2B dilim yalnız z eksenine dik duvarlardan oluşmalı": "Die 2D-Oberfläche ist kein gerades Prisma entlang z (schräge Seitenflächen gefunden): Eine 2D-Scheibe darf nur Wände senkrecht zur z-Achse haben",
+  "Ayna (simetri)": "Spiegeln (Symmetrie)",
+  "Dirsek açısı 0° ile 360° arasında olmalı (tam halka için Simit kullanın)": "Krümmerwinkel muss zwischen 0° und 360° liegen (für einen vollen Ring Torus verwenden)",
+  "Geçiş / difüzör (akış hacmi)": "Übergang / Diffusor (Strömungsvolumen)",
+  "Gövdenin alt yüzü düz değil: 3B zemine teğet temas mesh kalitesini düşürebilir — \"Zemin aralığı\" ekleyebilirsiniz.": "Die Unterseite des Körpers ist nicht eben: Tangentialer Kontakt mit dem 3D-Boden kann die Netzqualität verschlechtern — Sie können einen \"Bodenabstand\" hinzufügen.",
+  "Helisel boru (serpantin)": "Wendelrohr (Rohrschlange)",
+  "Kabuk (et kalınlığı)": "Schale (Wandstärke)",
+  "Kollektör / dağıtıcı": "Sammler / Verteiler",
+  "T / Y-bağlantı (akış hacmi)": "T- / Y-Verzweigung (Strömungsvolumen)",
+  "dal uçları": "Abzweigenden",
+  "dış kabuk": "äußere Schale",
+  "iç kabuk": "innere Schale",
+  "Boru çapı": "Rohrdurchmesser",
+  "Dal ana boru uçlarına taşıyor: ana boru boyunu büyütün ya da dal konumunu ortalayın": "Abzweig ragt über die Hauptrohrenden hinaus: Hauptrohrlänge vergrößern oder Abzweigposition zentrieren",
+  "Dal açısı 20° ile 160° arasında olmalı": "Abzweigwinkel muss zwischen 20° und 160° liegen",
+  "Dal boyu (ana boru ekseninden) ana borunun dışına taşmalı": "Abzweiglänge (von der Hauptrohrachse) muss über das Hauptrohr hinausragen",
+  "Dal konumu (boy oranı) 0 ile 1 arasında olmalı": "Abzweigposition (Längenanteil) muss zwischen 0 und 1 liegen",
+  "Dal sayısı 2 ile 32 arasında olmalı": "Anzahl der Abzweige muss zwischen 2 und 32 liegen",
+  "Dallar birbirine değiyor: ana boru boyunu büyütün, dal çapını ya da dal sayısını küçültün": "Abzweige berühren sich: Hauptrohrlänge vergrößern oder Abzweigdurchmesser bzw. -anzahl verringern",
+  "Eksen kaydırması sayı olmalı": "Achsversatz muss eine Zahl sein",
+  "Firar kenarı kalınlığı": "Hinterkantendicke",
+  "Firar kenarı kalınlığı profil kalınlığından küçük olmalı": "Hinterkantendicke muss kleiner als die Profildicke sein",
+  "Genişleme ve çıkış boyları 0 iken çıkış çapı boğaz çapıyla aynı olmalı": "Wenn Diffusor- und Auslasslänge 0 sind, muss der Auslassdurchmesser gleich dem Halsdurchmesser sein",
+  "Geçiş boyu": "Übergangslänge",
+  "Giriş genişliği": "Einlassbreite",
+  "Giriş ve daralma boyları 0 iken giriş çapı boğaz çapıyla aynı olmalı": "Wenn Einlass- und Verengungslänge 0 sind, muss der Einlassdurchmesser gleich dem Halsdurchmesser sein",
+  "Giriş yüksekliği": "Einlasshöhe",
+  "Hatve (adım)": "Steigung",
+  "Hatve boru çapından büyük olmalı (sarımlar birbirine değmemeli)": "Steigung muss größer als der Rohrdurchmesser sein (Windungen dürfen sich nicht berühren)",
+  "Sargı yarıçapı": "Windungsradius",
+  "Sargı yarıçapı boru yarıçapından büyük olmalı": "Windungsradius muss größer als der Rohrradius sein",
+  "Sarım sayısı": "Windungszahl",
+  "Çıkış genişliği": "Auslassbreite",
+  "Çıkış yüksekliği": "Auslasshöhe",
+  "Açık yüzler delinemedi: farklı kalınlık deneyin": "Ausgewählte Flächen konnten nicht geöffnet werden: andere Wandstärke versuchen",
+  "Bütün yüzler açık seçildi: kabuk duvarı kalmaz": "Alle Flächen sind als offen markiert: es bleibt keine Schalenwand übrig",
+  "Dışa kabuk oluşturulamadı (köşe/eğrilik için kalınlık çok büyük olabilir): kalınlığı küçültün": "Äußere Schale konnte nicht erzeugt werden (Wandstärke evtl. zu groß für Ecken/Krümmung): Wandstärke verringern",
+  "Et kalınlığı bu gövde için çok büyük: kalınlığı küçültün": "Wandstärke ist für diesen Körper zu groß: Wandstärke verringern",
+  "Et kalınlığı gövdenin en ince yerinden büyük (yüzler çakışıyor): kalınlığı küçültün": "Wandstärke überschreitet die dünnste Stelle des Körpers (Flächen schneiden sich): Wandstärke verringern",
+  "Et kalınlığı sıfırdan büyük olmalı": "Wandstärke muss größer als null sein",
+  "Kabuk boşluk açamadı: et kalınlığını küçültün": "Schale konnte den Körper nicht aushöhlen: Wandstärke verringern",
+  "Kabuk işlemi için kapalı bir gövde gerekir: gövde olduğu gibi kaldı": "Schale erfordert einen geschlossenen Körper: Körper unverändert belassen",
+  "Kabuk sonucu kapalı kalmadı (kalınlığı biraz değiştirmeyi deneyin): gövde olduğu gibi kaldı": "Schalenergebnis blieb nicht geschlossen (Wandstärke leicht anpassen): Körper unverändert belassen",
+  "Elips yarı eksenleri sıfır olamaz": "Halbachsen der Ellipse dürfen nicht null sein",
+  "Elips: büyük eksen ucu (tek sayı = birinci yarı eksen)": "Ellipse: Endpunkt der Hauptachse (einzelne Zahl = erste Halbachse)",
+  "Elips: küçük eksen genişliği için bir nokta (tek sayı = ikinci yarı eksen)": "Ellipse: Punkt für die Nebenachse (einzelne Zahl = zweite Halbachse)",
+  "Elips: merkez": "Ellipse: Mittelpunkt",
+  "Elips: merkez, ana eksen ve yan yarıçap": "Ellipse: Mittelpunkt, Hauptachse und Nebenradius",
+  "Referansı temizle": "Referenz entfernen",
+  "Yansıtılan yüz kenarlarını ölçü/kısıt bağlanabilen yardımcı çizgilere çevirir": "Wandelt projizierte Flächenkanten in Hilfslinien um, an die Maße/Zwangsbedingungen gebunden werden können",
+  "Yardımcı çizgiye kopyala": "Als Hilfslinien kopieren",
+  "Yuva / oluk: iki merkez ve yarıçap": "Langloch: zwei Mittelpunkte und Radius",
+  "Yuva / oluk: ikinci yay merkezi (tek sayı = merkezler arası uzaklık)": "Langloch: zweiter Bogenmittelpunkt (einzelne Zahl = Mittenabstand)",
+  "Yuva / oluk: ilk yay merkezi": "Langloch: erster Bogenmittelpunkt",
+  "Yuva / oluk: yarıçap için bir nokta (tek sayı = yarıçap)": "Langloch: Punkt für den Radius (einzelne Zahl = Radius)",
+  "Yuva yarıçapı sıfır olamaz": "Langlochradius darf nicht null sein",
+  "Yüz referansı": "Flächenreferenz",
+  "2B kaydı başka bir gönderimle değişti: yeniden gönderin": "2D-Eintrag wurde durch einen anderen Export überschrieben: erneut senden",
+  "\"Dışa sar\" bir akışkan hacminin (boru, dirsek, kollektör…) etrafına tek tip kalınlıkta katı cidar sarar": "\"Nach außen umhüllen\" legt eine gleichmäßige Festkörperwand um ein Strömungsvolumen (Rohr, Krümmer, Sammler…)",
+  "(açık)": "(offen)",
+  "3 ve daha çok kesitte kesitler arası Catmull–Rom eğrisiyle yumuşatılır": "Bei 3 oder mehr Querschnitten werden Übergänge mit einer Catmull–Rom-Kurve geglättet",
+  "3B görünümde açık bırakılacak yüzlere tıklayın (Esc: bitir)": "Im 3D-Fenster auf Flächen klicken, die offen bleiben sollen (Esc: fertig)",
+  "3B görünümde açık bırakılacak yüzlere tıklayın (yeniden tıklamak kapatır). Esc: bitir": "Im 3D-Fenster auf Flächen klicken, die offen bleiben sollen (erneutes Klicken schließt). Esc: fertig",
+  "4'ün katına yuvarlanır (köşe hizalaması)": "Auf ein Vielfaches von 4 gerundet (Eckenausrichtung)",
+  "90° = dik T-bağlantı; 30°–60° = akışa eğik Y-bağlantı (20°–160°)": "90° = rechtwinkliges T-Stück; 30°–60° = schräges Y-Stück (20°–160°)",
+  "Alt sınırı 0 yap (oturt)": "Minimum auf 0 setzen (auflegen)",
+  "Ana boru boyu boyunca oran (0,5 = tam orta)": "Anteil entlang der Hauptrohrlänge (0,5 = Mitte)",
+  "Ana boru ekseninden dal ucuna": "Von der Hauptrohrachse bis zum Abzweigende",
+  "Ana boru ucu kapalı": "Hauptrohrende verschlossen",
+  "Ana boru ve açılı dal (90° = T, 30°–60° = Y): yüzler inlet / outlet / inlet2 (ya da outlet2) / wall.": "Hauptrohr und geneigter Abzweig (90° = T, 30°–60° = Y): Flächen inlet / outlet / inlet2 (oder outlet2) / wall.",
+  "Ana boru ve eşit aralıklı dallar: yüzler inlet / outlet / outlets (ya da inlets) / wall.": "Hauptrohr und gleichmäßig verteilte Abzweige: Flächen inlet / outlet / outlets (oder inlets) / wall.",
+  "Aslını koru ve birleştir": "Original behalten und vereinigen",
+  "Ayna": "Spiegeln",
+  "Ayna düzlemi": "Spiegelebene",
+  "Ayna düzleminin koordinatı (0 = eksen düzlemi)": "Koordinate der Spiegelebene (0 = Achsenebene)",
+  "Ayna için tek gövde seçin": "Einen einzelnen Körper zum Spiegeln auswählen",
+  "Aynayı kaldır (gövdeyi geri al)": "Spiegelung entfernen (Körper wiederherstellen)",
+  "Açık yüz seç": "Offene Flächen wählen",
+  "Açık yüz seç (3B görünümde)": "Offene Flächen wählen (im 3D-Fenster)",
+  "Açık yüz seçimi açık: 3B görünümde açık bırakılacak yüzlere tıklayın (kırmızı = açık, yeniden tıklamak kapatır). Esc ile çıkın.": "Auswahl offener Flächen aktiv: Im 3D-Fenster auf Flächen klicken (rot = offen, erneutes Klicken schließt). Mit Esc beenden.",
+  "Açıkken profil merkezi kendiliğinden yolun başlangıcına taşınır ve yola tam dik yerleşir; kapalıysa profil çizildiği yerde kullanılır": "Aktiviert: Profilmitte wird automatisch zum Pfadanfang verschoben und senkrecht ausgerichtet; deaktiviert: Profil bleibt an seiner Zeichenposition",
+  "Açıkken x = L ucu duvar olur (dağıtıcı); kapalıysa outlet olur": "Aktiviert: das Ende bei x = L wird wall (Verteiler); deaktiviert: es wird outlet",
+  "Açıkken yarım gövde aynalanmış kopyasıyla tek katıda birleşir; kapalıysa yalnız aynalanmış kopya kalır": "Aktiviert: Halbkörper verschmilzt mit seiner gespiegelten Kopie zu einem Körper; deaktiviert: nur die gespiegelte Kopie bleibt",
+  "Bilgisayardan STL / OBJ / VTK yükle…": "STL / OBJ / VTK vom Computer hochladen…",
+  "Bir tam sarımda z artışı (hatve > D)": "z-Anstieg pro voller Windung (Steigung > D)",
+  "Boru segmenti": "Rohrsegmente",
+  "Boru çevresindeki yüz sayısı": "Anzahl der Flächen um den Rohrumfang",
+  "Boş → gövdenin akış yönündeki boyu (parametre ifadesi yazılabilir)": "Leer → Körperlänge in Strömungsrichtung (Parameterausdrücke zulässig)",
+  "Boşluk (yaslamada)": "Spalt (beim Anlegen)",
+  "Dairesel ve dikdörtgen kesitler arası geçiş, difüzör ya da eksantrik redüksiyon: yüzler inlet / outlet / wall.": "Übergang zwischen rundem und rechteckigem Querschnitt, Diffusor oder exzentrische Reduktion: Flächen inlet / outlet / wall.",
+  "Dal açısı": "Abzweigwinkel",
+  "Dal konumu": "Abzweigposition",
+  "Dal sayısı": "Abzweiganzahl",
+  "Dal uçları": "Abzweigenden",
+  "Değiştirme": "Unverändert",
+  "Dikdörtgen": "Rechteck",
+  "Duvar kalınlığı (> 0; gövdenin en ince yerinin yarısından küçük olmalı)": "Wandstärke (> 0; muss kleiner als die Hälfte der dünnsten Körperabmessung sein)",
+  "Dışa sar (iç hacim korunur — CHT cidar)": "Nach außen umhüllen (Innenvolumen bleibt — CHT-Wand)",
+  "Eksantrik geçiş için çıkış merkezinin y kayması": "y-Versatz der Auslassmitte für exzentrischen Übergang",
+  "Eksantrik geçiş için çıkış merkezinin z kayması": "z-Versatz der Auslassmitte für exzentrischen Übergang",
+  "Eksen kaydırması dy": "Achsversatz dy",
+  "Eksen kaydırması dz": "Achsversatz dz",
+  "Et kalınlığı": "Wandstärke",
+  "Eşit aralıklı dal adedi (2–32)": "Anzahl gleichmäßig verteilter Abzweige (2–32)",
+  "Geçiş / difüzör (daire ↔ dikdörtgen)": "Übergang / Diffusor (Kreis ↔ Rechteck)",
+  "Giriş genişliği (y)": "Einlassbreite (y)",
+  "Giriş kesiti": "Einlassquerschnitt",
+  "Giriş x = 0'da, akış +x yönünde; dal x = konum · L'de.": "Einlass bei x = 0, Strömung in +x; Abzweig bei x = Position · L.",
+  "Giriş x = 0'da, akış +x yönünde; yüzler inlet / outlet / wall.": "Einlass bei x = 0, Strömung in +x; Flächen inlet / outlet / wall.",
+  "Giriş x = 0'da, dallar +y yönünde; yüzler inlet / outlets (ya da inlets) / wall.": "Einlass bei x = 0, Abzweige in +y; Flächen inlet / outlets (oder inlets) / wall.",
+  "Giriş yüksekliği (z)": "Einlasshöhe (z)",
+  "Girişler (inlets)": "Einlässe (inlets)",
+  "Gövdeyi orijine / zemine oturt ya da seçili ikinci gövdeye yasla / hizala": "Körper am Ursprung / Boden ausrichten oder an einem zweiten ausgewählten Körper anlegen / ausrichten",
+  "Hedefin + tarafına yasla": "An + Seite des Ziels anlegen",
+  "Hedefin − tarafına yasla": "An − Seite des Ziels anlegen",
+  "Helis boyunca pürüzsüzlük": "Glätte entlang der Wendel",
+  "Helis ekseni z boyunca; yüzler inlet / outlet / wall. Dışa kabuk (Kabuk işlemi) ekleyerek CHT boru cidarı kurabilirsiniz.": "Wendelachse entlang z; Flächen inlet / outlet / wall. Mit einer äußeren Schale (Schale-Operation) lässt sich eine CHT-Rohrwand erstellen.",
+  "Helis merkezinin z ekseninden uzaklığı (Rc > D/2)": "Abstand der Wendelmitte zur z-Achse (Rc > D/2)",
+  "Helisel boru / serpantin (akış hacmi)": "Wendelrohr / Rohrschlange (Strömungsvolumen)",
+  "Her kesit tek bölge olmalı (eşleşen delikler desteklenir: içi boş kanal / lüle geçişi)": "Jeder Querschnitt muss ein Bereich sein (passende Bohrungen werden unterstützt: Hohlkanal / Düsenübergang)",
+  "Kabuk": "Schale",
+  "Kabuk eklendi. Uç / üst yüzleri açık bırakmak için Özellikler bölümünde \"Açık yüz seç\"e basıp 3B görünümde yüzlere tıklayın.": "Schale hinzugefügt. Um End- oder Deckflächen offen zu lassen, in den Eigenschaften \"Offene Flächen wählen\" klicken und Flächen im 3D-Fenster anklicken.",
+  "Kabuk için tek gövde seçin": "Einen einzelnen Körper für Schale auswählen",
+  "Kabuğu kaldır (gövdeyi geri al)": "Schale entfernen (Körper wiederherstellen)",
+  "Kesirli olabilir (ör. 2,5)": "Kann gebrochen sein (z. B. 2,5)",
+  "Kollektör / dağıtıcı (akış hacmi)": "Sammler / Verteiler (Strömungsvolumen)",
+  "Maks hizala": "Maximum ausrichten",
+  "Merkezleri hizala": "Mittelpunkte ausrichten",
+  "Orijine ortala (0)": "Am Ursprung zentrieren (0)",
+  "Orijine ortala (X Y Z)": "Am Ursprung zentrieren (X Y Z)",
+  "Pozitif değer iki gövde arasında boşluk bırakır; 0 = tam temas": "Positiver Wert lässt einen Spalt zwischen den Körpern; 0 = exakter Kontakt",
+  "Profili yolun başına hizala": "Profil am Pfadanfang ausrichten",
+  "Sarım başına segment": "Segmente pro Windung",
+  "Seçilen yüzler delinerek açık bırakılır (ör. boruda inlet ve outlet, kutuda üst kapak)": "Ausgewählte Flächen werden geöffnet (z. B. inlet und outlet am Rohr, Deckfläche am Quader)",
+  "Seçili gövdeyi XY / XZ / YZ düzlemine göre aynalar (isteğe bağlı aslıyla birleştirir)": "Spiegelt den ausgewählten Körper an einer XY- / XZ- / YZ-Ebene (optional mit dem Original vereinigt)",
+  "Seçili gövdeyi tek tip et kalınlığıyla içe oyar ya da dıştan sarar (isteğe bağlı açık yüzlerle — boru cidarı, kutu, CHT)": "Höhlt nach innen aus oder umhüllt nach außen mit gleichmäßiger Wandstärke (optional mit offenen Flächen — Rohrwand, Gehäuse, CHT)",
+  "Süpürülecek kesit (kapalı bölge)": "Zu extrudierender Querschnitt entlang Pfad (geschlossener Bereich)",
+  "Veterin yüzdesi: 0 = keskin kapalı kenar; 0,2–0,5 = mesh için düz sonlu firar kenarı": "Prozent der Profiltiefe: 0 = scharfe geschlossene Kante; 0,2–0,5 = flache endliche Hinterkante für die Vernetzung",
+  "X ekseni": "X-Achse",
+  "XY düzlemi (z = konum)": "XY-Ebene (z = Position)",
+  "XZ düzlemi (y = konum)": "XZ-Ebene (y = Position)",
+  "Y = 0 düzlemine oturt": "Auf Y = 0-Ebene auflegen",
+  "Y ekseni": "Y-Achse",
+  "YZ düzlemi (x = konum)": "YZ-Ebene (x = Position)",
+  "Yok (kapalı boşluk)": "Keine (geschlossener Hohlraum)",
+  "Yumuşak geçiş (eğrisel)": "Weicher Übergang (gekrümmt)",
+  "Yüzü kapat": "Fläche schließen",
+  "Z ekseni": "Z-Achse",
+  "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (alt yüzü düz olmayan silindir / küre / kanat için > 0 gerekir)": "Abstand zwischen Körperunterseite und Boden als Vielfaches der Körperlänge (x) bei aktivem Boden (> 0 erforderlich für gekrümmte Unterseiten wie Zylinder, Kugel oder Profil)",
+  "Zemin açıkken gövdenin altıyla zemin arasındaki boşluk, gövde boyu (x) katı (eğri alt yüzlerde > 0 gerekir)": "Abstand zwischen Körperunterseite und Boden als Vielfaches der Körperlänge (x) bei aktivem Boden (> 0 für gekrümmte Unterseiten)",
+  "Zemine oturt (Z = 0)": "Auf Boden auflegen (Z = 0)",
+  "constant/triSurface içinde": "in constant/triSurface",
+  "z ekseni etrafında helisel boru ve düz uçlar: yüzler inlet / outlet / wall.": "Wendelrohr um die z-Achse mit geraden Endstücken: Flächen inlet / outlet / wall.",
+  "Çıkış genişliği (y)": "Auslassbreite (y)",
+  "Çıkış kesiti": "Auslassquerschnitt",
+  "Çıkış yüksekliği (z)": "Auslasshöhe (z)",
+  "Çıkışlar (outlets)": "Auslässe (outlets)",
+  "Üst sınırı 0 yap": "Maximum auf 0 setzen",
+  "İçe oy (dış ölçü korunur)": "Nach innen aushöhlen (Außenmaße bleiben)",
   "Zaman klasörleri": "Zeitverzeichnisse",
   "iş yok": "keine Jobs",
   "k hücre": "Tsd. Zellen",
@@ -6022,7 +6182,16 @@
   "radyus": "Verrundung",
   "pah": "Fase",
   "kaynak": "Quelle",
-  "Yinele (Ctrl+Y)": "Wiederholen (Strg+Y)"
+  "Yinele (Ctrl+Y)": "Wiederholen (Strg+Y)",
+  "2B: front / back → empty": "2D: front / back → empty",
+  "iç duvar": "Innenwand",
+  "dış duvar": "Außenwand",
+  "ana giriş": "Haupteinlass",
+  "ana çıkış": "Hauptauslass",
+  "uç kapak": "Endkappe",
+  "dal": "Abzweig",
+  "kabuk": "Schale",
+  "ayna": "Spiegel"
  },
  "patterns": [
   [
@@ -6308,6 +6477,10 @@
   [
    "Kapalı olmayan bölge var ({0}): çok ince / teğet kesişimler olabilir. Gövdeleri biraz kaydırın ya da segment sayılarını eşitleyin.",
    "Es gibt eine nicht geschlossene Region ({0}): Möglicherweise liegen sehr dünne / tangentiale Überschneidungen vor. Verschieben Sie die Körper leicht oder gleichen Sie die Segmentanzahlen an."
+  ],
+  [
+   "CAD panelinden 2B model gönderildi ({0}), ancak bu mesh 3B kipte kurulu. 2B mesh isterseniz sihirbazı 2B kipte yeniden çalıştırın.",
+   "Aus dem CAD-Panel wurde ein 2D-Modell gesendet ({0}), dieses Netz ist jedoch im 3D-Modus eingerichtet. Führen Sie den Assistenten im 2D-Modus erneut aus, um ein 2D-Netz zu erzeugen."
   ],
   [
    "CAD bölge gövdesinde hücre yok: {0}. Bu bölge çözümde etkisiz kalır: gövde mesh'in akışkan kısmında mı? (topoSet günlüğüne bakın)",
@@ -6614,6 +6787,10 @@
    "{0} Geometrie(n) ausstehend: Sie müssen aus dem CAD-Modell erzeugt und hochgeladen werden, bevor die Varianten laufen."
   ],
   [
+   "Seçili gövde yüzünden {0} referans kenar yansıtıldı (köşelere ve orta noktalara yakalanır).",
+   "{0} Referenzkante(n) von der ausgewählten Körperfläche projiziert (fängt an Ecken und Mittelpunkten)."
+  ],
+  [
    "{0} projesi çöpe taşınsın mı? (~/.myfoam/trash; derlenmiş kütüphane/uygulama yerinde kalır)",
    "Projekt {0} in den Papierkorb verschieben? (~/.myfoam/trash; die kompilierte Bibliothek/Anwendung bleibt erhalten)"
   ],
@@ -6736,6 +6913,10 @@
   [
    "{0} modeli bu vakaya henüz gönderilmedi: önce CAD panelinde Mesh'e gönder'e basın",
    "Modell {0} wurde noch nicht an diesen Fall gesendet: Klicken Sie zuerst im CAD-Bereich auf An Mesh senden"
+  ],
+  [
+   "\"{0}\": bütün loft kesitlerinde aynı sayıda delik olmalı ({1} delik bekleniyor, {2} var)",
+   "\"{0}\": Alle Loft-Querschnitte müssen dieselbe Anzahl an Bohrungen haben (erwartet {1}, gefunden {2})"
   ],
   [
    "k = {0} ve |U| ≈ {1} m/s → I = √(2k/3)/|U| ≈ %{2}. Tipik değerler %1–10 aralığındadır.",
@@ -6892,6 +7073,10 @@
   [
    "{0}: '$internalField' makrosu liste (nonuniform) iç alanla kullanılmış",
    "{0}: Makro '$internalField' mit einem inneren Feld als Liste (nonuniform) verwendet"
+  ],
+  [
+   "Seçili {0} açık yüz artık gövdede bulunamadı (gövde değişmiş olabilir)",
+   "{0} ausgewählte offene Fläche(n) wurden am Körper nicht mehr gefunden (der Körper hat sich möglicherweise geändert)"
   ],
   [
    "{0} reaksiyon — ayrıntılı mekanizmayı Dosyalar panelinden düzenleyin.",
@@ -7210,6 +7395,10 @@
    "Das Netz ist für {0} Teilgebiete klein ({1} Zellen → ≈{2} pro Prozessor)"
   ],
   [
+   "\"{0}\" gövdesini orijine ya da eksen düzlemlerine oturtun.",
+   "Körper \"{0}\" am Ursprung oder an den Achsenebenen ausrichten."
+  ],
+  [
    "Debi dengesi: giren {0} m³/s, çıkan {1} m³/s, net {2} m³/s ({3} {4}).",
    "Strömungsbilanz: ein {0} m³/s, aus {1} m³/s, netto {2} m³/s ({3} {4})."
   ],
@@ -7264,6 +7453,10 @@
   [
    "{0}/{1} hazır (her CAD değer birleşimi için bir geometri)",
    "{0}/{1} fertig (eine Geometrie je Kombination von CAD-Werten)"
+  ],
+  [
+   "Bölge gövdesi 2B dilime kırpılınca kapalı kalmadı: {0}",
+   "Zonenkörper blieb nach dem Zuschneiden auf die 2D-Scheibe nicht geschlossen: {0}"
   ],
   [
    "{0}: y+ ≈ {1} — düşük-Re duvar yaklaşımı için çok yüksek",
@@ -7360,6 +7553,10 @@
   [
    "Mesh'teki '{0}' ({1}) yaması {2}/{3} içinde tanımlı değil.",
    "Der Patch '{0}' ({1}) im Netz ist in {2}/{3} nicht definiert."
+  ],
+  [
+   "\"{0}\": loft kesitinde tek bir kapalı bölge olmalı",
+   "\"{0}\": Jeder Loft-Querschnitt muss einen einzelnen geschlossenen Bereich enthalten"
   ],
   [
    "Durağanlık: t = {0} → {1} arasında en büyük değişim",
@@ -7948,6 +8145,14 @@
   [
    "blockMeshDict içinde '{0}' bulunamadı",
    "'{0}' nicht in blockMeshDict gefunden"
+  ],
+  [
+   "Değer en az {0} olmalı (hesaplanan: {1})",
+   "Wert muss mindestens {0} betragen (berechnet: {1})"
+  ],
+  [
+   "Hedef (sabit): \"{0}\". Taşınacaklar: {1}.",
+   "Ziel (fest): \"{0}\". Zu verschieben: {1}."
   ],
   [
    "Basınç düşümü: giriş ({0}) → çıkış ({1})",
@@ -10130,6 +10335,10 @@
    "{0} – {1}: schneidend"
   ],
   [
+   "Açık yüzler ({0})",
+   "Offene Flächen ({0})"
+  ],
+  [
    "{0}: okunamadı ({1})",
    "{0}: konnte nicht gelesen werden ({1})"
   ],
@@ -10356,6 +10565,10 @@
   [
    "Geometri {0} / {1}",
    "Geometrie {0} / {1}"
+  ],
+  [
+   "{0} yükleniyor…",
+   "{0} wird hochgeladen…"
   ],
   [
    "{0} yüz seçili:",

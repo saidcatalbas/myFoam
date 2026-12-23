@@ -2,6 +2,60 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
+## 1.13.0 — 2026-12-23
+
+- **3D Shell (wall thickness) operation.** Hollow any closed body inward (keeping outer dimensions — enclosures, ducts,
+  cups) or wrap it outward with a uniform solid wall (keeping the inner fluid volume — ideal for creating a solid pipe,
+  bend, manifold or coil casing for conjugate heat transfer). Pick open faces directly in the 3D view (e.g. pipe
+  inlets/outlets or a box lid) to leave them open (`web/js/cad/shell.js`).
+- **3D Mirror (symmetry) operation.** Mirror a body across the XY, XZ or YZ plane (with an optional plane offset) and
+  optionally merge the half-body with its reflection into one closed solid.
+- **Align / Flush tool.** Seat a single body on the origin or the ground plane (Z = 0), or align and flush selected
+  bodies against a fixed target body per axis (min, center, max, flush −/+ with an optional gap; `web/js/cad/align.js`).
+- **New and upgraded ready CFD shapes** in *Add → CFD shapes* (all with named patches):
+  - **Transition / diffuser**: circular ↔ rectangular, rect ↔ rect, or circle ↔ circle duct transition with optional
+    eccentric axis offsets (`dy`, `dz`) and straight inlet/outlet collars.
+  - **Manifold / distributor**: main header pipe with 2–32 evenly spaced branches and optional closed end cap.
+  - **Helical pipe / coil**: helical flow volume around z with configurable coil radius, pipe diameter, pitch, turns
+    and straight leads (zero CSG).
+  - **T / Y-junction**: added branch angle (20°–160°, 90° = T, 30°–60° = Y) and branch position along the main pipe.
+  - **NACA airfoil**: added optional flat finite trailing-edge thickness (`te`, % chord) for cleaner meshing.
+- **Sketcher, Sweep & Loft upgrades:**
+  - **Slot** and **Ellipse** drawing tools in the 2D sketch editor (slot adds automatic tangency/parallel constraints).
+  - **Face-sketch projected reference edges**: creating a sketch on a 3D body face projects the face's boundary edges
+    onto the sketch plane (dashed cyan) for endpoint/midpoint snapping and one-click *Copy as construction lines*.
+  - **Sweep auto-alignment**: *Align profile to path start* (on by default on new sweeps) automatically centers and
+    orients the profile perpendicular to the path start.
+  - **Hollow & smooth Loft**: loft now supports matching holes across sections (hollow ducts/nozzles) and optional
+    Catmull–Rom *Smooth transition* for 3+ sections.
+  - **Direct surface upload** (*Upload STL / OBJ / VTK from computer…*) directly inside the CAD import dialog.
+- **Reliability & workflow fixes across CAD, 2D, zones, parameters and studies:**
+  - **3D Fillets:** detected overlapping setbacks on a narrow shared face so both edges are cleanly skipped with a note;
+    computed sharp-edge lists in the Web Worker to avoid main-thread pauses; hid smooth tangent seams (`< 20°`) when
+    chaining a second fillet on a rounded body; stopped child notes from leaking onto parent fillet/pattern/shell/mirror
+    nodes.
+  - **Sketch constraints:** scaled solver iteration limit adaptively for larger sketches (up to 200); accepted
+    multi-equation constraints (`fix`, `coincident`) that reduce DOF by at least 1 instead of rejecting them as
+    redundant; copied horizontal/vertical/parallel constraints onto newly split line pieces after trim; fixed glyph
+    anchors when the first reference is the origin; cleared draft/selection state on undo/redo and constraint selection
+    on box-select/blank click.
+  - **Parameters & flow domain:** enforced `int`/`min`/`abs` field bounds in `applyParams` and `setExpr`; blocked
+    writing `length` or out-of-range keys on arrays in `getPath`/`setPath`; added parameter expression bindings for
+    porous `L` / direction and MRF axis / origin; added 3D *Ground clearance* (`gap`) and tangent-ground warning note;
+    fixed follow-tunnel ghost preview and *Follow the body* freeze when `fitted` is not cached; stripped zone roles when
+    a body becomes a child of an operation; rejected zero-thickness Venturi flanges and 360° self-overlapping bends.
+  - **2D cases, zones & studies:** checked that `snappyHexMeshDict` references the 2D copy (`snappy2d`) and softened the
+    snappy-tab message when a 2D slice is intentionally meshed in 3D; rejected tilted non-prism surfaces in 2D setup;
+    fixed far-from-origin 2D cap tolerance; updated both `0/` and `0.orig/` in `mesh2DEmpty`; took an automatic snapshot
+    before `mesh2d/setup`; placed `meshReport` after `mesh2DEmpty` and `cadZonesCheck`; flagged stale 2D records in the
+    CAD *Steps* strip; validated closedness of 2D-clipped zone bodies; computed per-zone `nu` for viscous porous zones
+    with differing densities; resolved expression-valued CAD parameter `baseValue` in Parametric Study; validated
+    single-block literal-vertex `blockMeshDict` upfront at study creation; added `system/topoSetDict.cadZones` to
+    `MESH_DICTS`; exposed public `FoamDoc.replace_span()`.
+- **Updated User Manuals (TR & EN, Word + PDF).** Fully updated both manuals for 1.11.0–1.13.0 features (simplified CAD
+  workflow, sketch constraints, 3D fillets/chamfers, shell, mirror, align, ready CFD shapes, measure tool, zone bodies,
+  named parameters, 2D CAD cases, CAD parametric studies and bundled cfMesh).
+
 ## 1.12.0 — 2026-12-21
 
 - **Simpler CAD panel.** A single *Add* menu holds everything that creates something: basic shapes, a sketch on a

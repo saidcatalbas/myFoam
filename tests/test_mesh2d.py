@@ -374,6 +374,48 @@ def unit():
     finally:
         shutil.rmtree(c, ignore_errors=True)
 
+    # ---- 1.13.0: far-from-origin cap tolerance, both 0 and 0.orig updated, z-prism check, snappy2d status
+    c = new_case()
+    try:
+        with open(os.path.join(c, "constant/triSurface/uzak.stl"), "w") as f:
+            f.write(slab_stl((0, 0, 1000.0), (1, 0.5, 1000.01)))
+        M2.set_record(c, "uzak.stl", 1000.0, 1000.01)
+        r = M2.setup(c)
+        sd = SF.read_any(os.path.join(c, "constant/triSurface/uzak_2d.stl"))
+        check(len(sd.tris) == 8 and r["surface"] == "uzak_2d.stl", f"orijinden uzak dilim kapak toleransı: {len(sd.tris)} üçgen")
+        import templates as TT
+        # snappyHexMeshDict referencing 3D file → snappy2d False; referencing _2d file → snappy2d True
+        with open(os.path.join(c, "system/snappyHexMeshDict"), "w") as f:
+            f.write(fd.new_file_text("snappyHexMeshDict", TT.snappy_dict(
+                [{"file": "uzak.stl", "name": "uzak"}], {"uzak": {"level": "(1 1)"}}, [0.5, 0.25, 1000.005]), location="system"))
+        check(M2.status(c)["snappy2d"] is False, "3B snappyHexMeshDict → snappy2d False")
+        with open(os.path.join(c, "system/snappyHexMeshDict"), "w") as f:
+            f.write(fd.new_file_text("snappyHexMeshDict", TT.snappy_dict(
+                [{"file": "uzak_2d.stl", "name": "uzak_2d"}], {"uzak_2d": {"level": "(1 1)"}}, [0.5, 0.25, 1000.02]), location="system"))
+        check(M2.status(c)["snappy2d"] is True, "2B snappyHexMeshDict → snappy2d True")
+        # tilted (non-vertical) non-cap face → z-prism check rejects
+        tilted_stl = ("solid s\n"
+                      "  facet normal 0 0 1\n    outer loop\n      vertex 0 0 0\n      vertex 1 0 0.05\n      vertex 0 1 0.1\n    endloop\n  endfacet\n"
+                      "endsolid s\n")
+        with open(os.path.join(c, "constant/triSurface/egik.stl"), "w") as f:
+            f.write(tilted_stl)
+        M2.set_record(c, "egik.stl", 0.0, 0.1)
+        check(raises(lambda: M2.setup(c), M2.Mesh2DError), "eğik yan yüzlü yüzey z-prizma denetiminde reddedildi")
+        # fn_empty updates BOTH 0/ and 0.orig/
+        os.makedirs(os.path.join(c, "0.orig"), exist_ok=True)
+        with open(os.path.join(c, "constant/polyMesh/boundary"), "w") as f:
+            f.write(BOUNDARY)
+        for zd in ("0", "0.orig"):
+            with open(os.path.join(c, zd, "U"), "w") as f:
+                f.write(FIELD_U)
+        M2.fn_empty(c, {}, lambda _: None)
+        u0 = fd.load(os.path.join(c, "0/U"))
+        u0o = fd.load(os.path.join(c, "0.orig/U"))
+        check(u0.get(["boundaryField", "front", "type"]) == "empty" and u0o.get(["boundaryField", "front", "type"]) == "empty",
+              "fn_empty hem 0 hem 0.orig alanlarını empty yaptı")
+    finally:
+        shutil.rmtree(c, ignore_errors=True)
+
 
 # ---------------------------------------------------------------------------------------------------------------------
 def call(method, path, body=None, params=None):

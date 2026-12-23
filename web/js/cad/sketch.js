@@ -627,6 +627,34 @@ export function polygonEnts(c, v, n) {
   return P.map((p, i) => mkLine(p, P[(i + 1) % k]));
 }
 
+/** Yuva / oluk (stadyum): p1–p2 merkez çizgisi, r yarıçaplı uç yaylar → [line1, arc2, line2, arc1] */
+export function slotEnts(p1, p2, r) {
+  const L = dist(p1, p2);
+  if (!(r > 0) || !(L > 1e-12)) return [];
+  const ang = angOf(p1, p2);
+  const nx = -sind(ang), ny = cosd(ang);
+  const a1 = [p1[0] - nx * r, p1[1] - ny * r], b1 = [p2[0] - nx * r, p2[1] - ny * r];
+  const b2 = [p2[0] + nx * r, p2[1] + ny * r], a2 = [p1[0] + nx * r, p1[1] + ny * r];
+  return [
+    mkLine(a1, b1),
+    { type: 'arc', c: [p2[0], p2[1]], r, a0: mod360(ang - 90), a1: mod360(ang + 90) },
+    mkLine(b2, a2),
+    { type: 'arc', c: [p1[0], p1[1]], r, a0: mod360(ang + 90), a1: mod360(ang - 90) },
+  ];
+}
+
+/** Elips: merkez c, yarı eksenler rx / ry, dönüş açısı rotDeg → düzgün kapalı spline (12 nokta, radyal hata < %0.02) */
+export function ellipseEnt(c, rx, ry, rotDeg = 0, n = 12) {
+  const N = Math.max(8, Math.round(n || 12));
+  const ca = cosd(rotDeg), sa = sind(rotDeg);
+  const pts = Array.from({ length: N }, (_, i) => {
+    const a = (360 * i) / N;
+    const x = rx * cosd(a), y = ry * sind(a);
+    return [c[0] + x * ca - y * sa, c[1] + x * sa + y * ca];
+  });
+  return { type: 'spline', pts, closed: true };
+}
+
 export function polylineEnts(pts, closed) {
   const P = [];
   for (const q of pts) { const l = P[P.length - 1]; if (!l || dist(l, q) > 0) P.push([Number(q[0]), Number(q[1])]); }

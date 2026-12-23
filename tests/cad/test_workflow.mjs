@@ -61,12 +61,12 @@ const same = (name, got, want) => ck(name, eq(got, want), eq(got, want) ? '' : `
   same('işlem: tek taslak', act(s1.id), ['sk_extrude', 'sk_revolve', 'editSketch', 'delete']);
   same('işlem: iki taslak', act(s1.id, s2.id), ['sweep', 'loft', 'delete']);
   same('işlem: üç taslak', act(s1.id, s2.id, s3.id), ['loft', 'delete']);
-  same('işlem: tek gövde', act(a.id), ['fillet', 'pattern', 'tunnel', 'duplicate', 'delete']);
-  same('işlem: üst düzey çıkarma', act(sub.id), ['fillet', 'pattern', 'tunnel', 'partition', 'duplicate', 'delete']);
-  same('işlem: iki üst düzey gövde', act(a.id, b.id), ['union', 'subtract', 'intersect', 'partition', 'tunnel', 'duplicate', 'delete']);
+  same('işlem: tek gövde', act(a.id), ['fillet', 'shell', 'mirror', 'pattern', 'align', 'tunnel', 'duplicate', 'delete']);
+  same('işlem: üst düzey çıkarma', act(sub.id), ['fillet', 'shell', 'mirror', 'pattern', 'align', 'tunnel', 'partition', 'duplicate', 'delete']);
+  same('işlem: iki üst düzey gövde', act(a.id, b.id), ['union', 'subtract', 'intersect', 'align', 'partition', 'tunnel', 'duplicate', 'delete']);
   same('işlem: farklı düzeyde iki gövde (boolean yok)', act(a.id, c.id), ['duplicate', 'delete']);
-  same('işlem: aynı boolean içindeki iki gövde', act(c.id, d.id), ['union', 'subtract', 'intersect', 'duplicate', 'delete']);
-  same('işlem: boolean içindeki tek gövde (akış alanı yok)', act(c.id), ['fillet', 'pattern', 'duplicate', 'delete']);
+  same('işlem: aynı boolean içindeki iki gövde', act(c.id, d.id), ['union', 'subtract', 'intersect', 'align', 'duplicate', 'delete']);
+  same('işlem: boolean içindeki tek gövde (akış alanı yok)', act(c.id), ['fillet', 'shell', 'mirror', 'pattern', 'align', 'duplicate', 'delete']);
   same('işlem: taslak + gövde', act(s1.id, a.id), ['duplicate', 'delete']);
 
   const m2 = newModel('p');
@@ -77,15 +77,15 @@ const same = (name, got, want) => ck(name, eq(got, want), eq(got, want) ? '' : `
   toPartition(m2, bo.id);
   same('işlem: yalnız bölme', selectionActions(m2, [bo.id]), ['delete']);
   same('işlem: bölme + gövde', selectionActions(m2, [bo.id, z.id]), ['partition', 'delete']);
-  same('işlem: bölme içindeki gövde', selectionActions(m2, [x.id]), ['fillet', 'pattern', 'duplicate', 'delete']);
+  same('işlem: bölme içindeki gövde', selectionActions(m2, [x.id]), ['fillet', 'shell', 'mirror', 'pattern', 'align', 'duplicate', 'delete']);
   const sk2 = newNode(m2, 'sketch', { params: { plane: { type: 'XY', offset: 0 }, ents: [] } });
   same('işlem: bölme + taslak (kopya bölmeyi kopyalayamaz)', selectionActions(m2, [bo.id, sk2.id]), ['delete']);
   // görünür bir bölme varken başka bir çıkarma bölmeye çevrilemez (panel reddeder): önerilmez
   const q1 = newNode(m2, 'box'), q2 = newNode(m2, 'cylinder');
   const sub2 = newNode(m2, 'boolean', { op: 'subtract', children: [q1.id, q2.id] });
-  same('işlem: görünür bölme varken çıkarma', selectionActions(m2, [sub2.id]), ['fillet', 'pattern', 'tunnel', 'duplicate', 'delete']);
+  same('işlem: görünür bölme varken çıkarma', selectionActions(m2, [sub2.id]), ['fillet', 'shell', 'mirror', 'pattern', 'align', 'tunnel', 'duplicate', 'delete']);
   byId(m2, bo.id).hidden = true;
-  same('işlem: bölme gizliyken çıkarma bölmeye çevrilebilir', selectionActions(m2, [sub2.id]), ['fillet', 'pattern', 'tunnel', 'partition', 'duplicate', 'delete']);
+  same('işlem: bölme gizliyken çıkarma bölmeye çevrilebilir', selectionActions(m2, [sub2.id]), ['fillet', 'shell', 'mirror', 'pattern', 'align', 'tunnel', 'partition', 'duplicate', 'delete']);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -174,6 +174,11 @@ const same = (name, got, want) => ck(name, eq(got, want), eq(got, want) ? '' : `
   ck('adım: bütün gövdeler gizli', hid.geo.state === 'todo' && /gizli/.test(hid.geo.text), hid.geo.text);
   const mr = st({ ...base, bodies: 3, multi: { regions: 3, noIO: [], blockers: 0 } });
   ck('adım: çok bölgede bölge sayısı', /3 bölge/.test(mr.geo.text), mr.geo.text);
+  // 2B kayıt uyuşmazlığı: başka gönderim 2B kaydını ezdiyse uyarı, eşleşiyorsa ok
+  const stale2d = st({ ...base, twoD: true, twoDFile: 'baska.stl', exported: { file: 'model', sig: 'aaaa0000' }, surfaces: ['model.stl'] });
+  ck('adım: 2B kayıt başka dosyaya ait → uyarı', stale2d.mesh.state === 'warn' && /2B kaydı/.test(stale2d.mesh.text), stale2d.mesh.text);
+  const ok2d = st({ ...base, twoD: true, twoDFile: 'model.stl', exported: { file: 'model', sig: 'aaaa0000' }, surfaces: ['model.stl'] });
+  ck('adım: 2B kayıt güncel → ok', ok2d.mesh.state === 'ok', ok2d.mesh.text);
 }
 
 console.log(`\n${oks} ok, ${fails} FAIL`);

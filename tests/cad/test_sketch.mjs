@@ -7,7 +7,7 @@ import {
   Evaluator, newModel, newNode, toMesh, namedMesh, setFaceName, addTunnel, bounds, legacyToSketch, deleteBlockers, topLevel, parsePoints,
 } from '../../web/js/cad/model.js';
 import {
-  analyze, addEnt, mkLine, rectEnts, polylineEnts, findCorner, fillet, chamfer, trim, mirror, offsetLoop, transformEnts, parseDXF,
+  analyze, addEnt, mkLine, rectEnts, polylineEnts, slotEnts, ellipseEnt, findCorner, fillet, chamfer, trim, mirror, offsetLoop, transformEnts, parseDXF,
   ends, entById, sweepOf, angOf, dist, newSketchParams, arc3, pathChain, setRef, refsAt,
 } from '../../web/js/cad/sketch.js';
 import { triangulateRings } from '../../web/js/cad/kernel.js';
@@ -453,6 +453,63 @@ const ngon = (n) => (n / (2 * Math.PI)) * Math.sin((2 * Math.PI) / n);     // d�
   const { me } = mesh(m);
   const tE = performance.now() - t0;
   ck('extrude 40 filleted regions < 500 ms', closed(me) && tE < 500, `${tE.toFixed(0)} ms tri=${me.nTriangles}`);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+{ // 1.13.0: slotEnts, ellipseEnt, sweep align, delikli loft ve yumuşak loft
+  // Slot (yarık): L = 2, r = 0.5 → alan = 2*(2*0.5) + π*0.25 = 2 + 0.7854
+  const ps = sk('XY', { mode: 'n', n: 64 });
+  add(ps, slotEnts([0, 0], [2, 0], 0.5));
+  const as = analyze(ps);
+  const As = 2 * 1 + Math.PI * 0.25;
+  ck('slotEnts kapalı bölge ve alan', as.regions.length === 1 && near(Math.abs(as.regions[0].area), As, 0.01 * As), `${as.regions[0]?.area} vs ${As}`);
+
+  // Elips: rx = 1, ry = 0.4, 30° dönük → alan ≈ π*0.4
+  const pe = sk('XY');
+  add(pe, ellipseEnt([1, 2], 1, 0.4, 30, 48));
+  const ae = analyze(pe);
+  const Ae = Math.PI * 0.4;
+  ck('ellipseEnt kapalı bölge ve alan', ae.regions.length === 1 && near(Math.abs(ae.regions[0].area), Ae, 0.02 * Ae), `${ae.regions[0]?.area} vs ${Ae}`);
+
+  // Süpürme otomatik hizalama (align: true): XY düzlemindeki uzak daire eğri XY yol boyunca taşınır
+  const ms = newModel('sw');
+  const pr = sk({ type: 'XY', offset: 0 }, { mode: 'n', n: 32 });
+  add(pr, circle([5, 5], 0.05));
+  const pa = sk({ type: 'XY', offset: 0 }, { mode: 'n', n: 64 });
+  add(pa, mkLine([0, 0], [1, 0]), mkLine([1, 0], [1, 1]));
+  fillet(pa, findCorner(pa, [1, 0], 0.01), 0.3);
+  const spr = sketchNode(ms, pr), spa = sketchNode(ms, pa);
+  const sw = newNode(ms, 'sweep', { params: { profile: spr.id, path: spa.id, align: true } });
+  const rsw = mesh(ms);
+  const Lsw = 0.7 + 0.7 + Math.PI * 0.3 / 2;
+  const Vsw = Math.PI * 0.05 * 0.05 * ngon(32) * Lsw;
+  ck('sweep align=true: kapalı, hacim doğru, diklik uyarısı yok', closed(rsw.me) && near(rsw.me.volume, Vsw, 0.02 * Vsw) && !rsw.ev.notes.get(sw.id),
+    `open=${rsw.me.nOpen} V=${rsw.me.volume} vs ${Vsw} note=${rsw.ev.notes.get(sw.id)}`);
+
+  // Delikli loft (dış kare + iç kare delik → kesik içi boş piramit)
+  const ml = newModel('lh');
+  const la = sk({ type: 'XY', offset: 0 }), lb = sk({ type: 'XY', offset: 1 });
+  add(la, rectEnts([-1, -1], [1, 1]), rectEnts([-0.5, -0.5], [0.5, 0.5]));
+  add(lb, rectEnts([-0.8, -0.8], [0.8, 0.8]), rectEnts([-0.3, -0.3], [0.3, 0.3]));
+  const sla = sketchNode(ml, la), slb = sketchNode(ml, lb);
+  newNode(ml, 'loft', { params: { sections: [sla.id, slb.id] } });
+  const rlh = mesh(ml);
+  const Vout = (1 / 3) * (4 + 2.56 + Math.sqrt(4 * 2.56));
+  const Vin = (1 / 3) * (1 + 0.36 + Math.sqrt(1 * 0.36));
+  ck('loft delikli: kapalı ve hacim = V_dış − V_iç', closed(rlh.me) && near(rlh.me.volume, Vout - Vin, 0.02 * (Vout - Vin)),
+    `open=${rlh.me.nOpen} V=${rlh.me.volume} vs ${Vout - Vin} ${errs(rlh.ev)}`);
+
+  // Yumuşak (smooth) loft: 3 kesit
+  const msm = newModel('ls');
+  const s1 = sk({ type: 'XY', offset: 0 }), s2 = sk({ type: 'XY', offset: 1 }), s3 = sk({ type: 'XY', offset: 2 });
+  add(s1, circle([0, 0], 0.3)); add(s2, circle([0, 0], 0.6)); add(s3, circle([0, 0], 0.3));
+  const ids = [s1, s2, s3].map((x) => sketchNode(msm, x).id);
+  const lLin = newNode(msm, 'loft', { params: { sections: ids, smooth: false } });
+  const rLin = mesh(msm);
+  lLin.params.smooth = true;
+  const rSm = mesh(msm);
+  ck('loft smooth=true: kapalı, daha fazla üçgen ve hacim > doğrusal', closed(rSm.me) && rSm.me.nTriangles > rLin.me.nTriangles && rSm.me.volume > rLin.me.volume,
+    `tri=${rSm.me.nTriangles}>${rLin.me.nTriangles} V=${rSm.me.volume}>${rLin.me.volume}`);
 }
 
 console.log(fails ? `${fails} HATA` : 'TÜM TASLAK TESTLERİ GEÇTİ');

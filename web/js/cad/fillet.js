@@ -17,6 +17,7 @@ const unit = (a) => { const l = len(a); return l > 0 ? [a[0] / l, a[1] / l, a[2]
 const clamp1 = (x) => Math.max(-1, Math.min(1, x));
 
 const COS_FLAT = Math.cos(Math.PI / 180);       // yüzler arası açı < 1° → kenar değil (eş düzlemli)
+const COS_FILLET_SMOOTH = Math.cos((20 * Math.PI) / 180); // radyus yüzü ile teğet komşu yüz arasındaki yumuşak geçiş eşiği
 const COS_SMOOTH = Math.cos(Math.PI / 6);       // zincirde dönüş < 30° → gönyeyle birleşir
 const OPEN_END = 0.3;                           // uç yüzü normali · kenar yönü ≥ bu → açık uç (araç uç yüzünün dışına uzar)
 const EXT = 0.05;                               // araç kesitinin yüzlerin dışına (dolguda içine) uzatılması (× ölçü)
@@ -93,10 +94,20 @@ function analyze(polys) {
 /**
  * Katının keskin kenarları: [{ key, a, b, segs, convex: true|false|'mixed', length, area }]. a < b (sözlük sırası);
  * segs[i] = { p, q, nA, nB, convex } (nA a yüzünün, nB b yüzünün dış normali); area = iki yüzün toplam alanı.
+ * opts.smoothNodes: Set<düğümId> (ör. alt ağaçtaki önceki radyus düğümleri) — bu düğümlerin yüzleriyle teğet buluşan
+ * yumuşak dikişler (< 20°) keskin kenar sayılmaz.
  */
-export function edgesOf(polys) {
+export function edgesOf(polys, opts = {}) {
   if (!polys || !polys.length) return [];
-  return [...analyze(polys).byKey.values()];
+  const list = [...analyze(polys).byKey.values()];
+  const sm = opts && opts.smoothNodes;
+  if (!sm || !sm.size) return list;
+  const nodeOf = (tag) => { const i = String(tag).indexOf('|'); return i < 0 ? null : String(tag).slice(0, i); };
+  return list.filter((E) => {
+    if (!sm.has(nodeOf(E.a)) && !sm.has(nodeOf(E.b))) return true;
+    // radyus yüzünün komşusuyla her segmenti yumuşak teğet geçiş (< 20°) ise keskin kenar değildir
+    return E.segs.some((s) => dot(s.nA, s.nB) <= COS_FILLET_SMOOTH);
+  });
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -342,7 +353,7 @@ export function applyFillet(polys, { mode = 'round', r, seg = 8, edges = [], tag
   const seg0 = Math.max(1, Math.round(seg) || 8);
   const missing = [], tooBig = [];
   // 1) seçili kenarların segmentleri (ölçü denetiminden geçenler)
-  const segs = [];
+  const cand = [];
   for (const e of edges) {
     const key = e.a < e.b ? `${e.a}#${e.b}` : `${e.b}#${e.a}`;
     const E = A.byKey.get(key);
@@ -360,6 +371,53 @@ export function applyFillet(polys, { mode = 'round', r, seg = 8, edges = [], tag
       if (!pointInSolid(polys, sub(T1, mul(s.nA, 0.2 * sb))) || !pointInSolid(polys, sub(T2, mul(s.nB, 0.2 * sb)))) { ok = false; break; }
     }
     if (!ok) { tooBig.push(e); skipped.push(e.id); continue; }
+    cand.push({ e, mine });
+  }
+  // 1b) iki radyusun paylaştığı dar yüz denetimi: aynı düz yüzün karşıt kenarlarından gelen geri çekilmelerin toplamı
+  //     yüz genişliğini aşıyorsa her iki çakışan kenar da açıkça bildirilir (yanlış kenar suçlanmaz)
+  const faceUses = new Map();     // yüz etiketi → [{ edge, M, n, dir, sb }]
+  for (const { e, mine } of cand) {
+    for (const s of mine) {
+      const M = mul(add(s.p, s.q), 0.5);
+      const [T1, T2] = tangents(M, s.mA, s.mB, mode, r);
+      const sb = len(sub(T1, M));
+      if (!(sb > tol)) continue;
+      for (const [fTag, nF, T] of [[s.ta, s.nA, T1], [s.tb, s.nB, T2]]) {
+        const d = unit(sub(T, M));
+        if (len(d) < 0.5) continue;
+        let l = faceUses.get(fTag);
+        if (!l) { l = []; faceUses.set(fTag, l); }
+        l.push({ edge: e, M, n: nF, dir: d, sb });
+      }
+    }
+  }
+  const narrowBad = new Set();
+  for (const list of faceUses.values()) {
+    if (list.length < 2) continue;
+    for (let i = 0; i < list.length; i++) {
+      const a = list[i];
+      for (let j = i + 1; j < list.length; j++) {
+        const b = list[j];
+        if (a.edge === b.edge) continue;
+        if (dot(a.n, b.n) < 1 - 1e-6) continue;
+        const dv = sub(b.M, a.M);
+        if (Math.abs(dot(dv, a.n)) > 1e-5 * A.size) continue;
+        if (dot(a.dir, b.dir) > -0.7) continue;         // karşıt yönlü geri çekilme (yüzün iki karşı kenarı)
+        const along = dot(dv, a.dir);
+        if (along > tol && a.sb + b.sb > along + 1e-5 * A.size) {
+          // kenarlar yüz boyunca gerçekten karşılıklı mı (yüzün diğer doğrultusunda çakışma payı)
+          const perp = sub(dv, mul(a.dir, along));
+          if (len(perp) < Math.max(along, a.sb + b.sb) * 2) {
+            narrowBad.add(a.edge);
+            narrowBad.add(b.edge);
+          }
+        }
+      }
+    }
+  }
+  const segs = [];
+  for (const { e, mine } of cand) {
+    if (narrowBad.has(e)) { tooBig.push(e); skipped.push(e.id); continue; }
     for (const s of mine) segs.push(s);
   }
   // 2) zincirler: köşede iki segment (aynı tür, ortak yüz) küçük açıyla dönüyorsa ya da araçtan uzağa dönüyorsa

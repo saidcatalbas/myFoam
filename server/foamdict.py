@@ -801,6 +801,10 @@ class Doc:
         self.text = self.text[:a] + new + self.text[b:]
         self._parse()
 
+    def replace_span(self, start, end, new):
+        """Replace raw character range [start, end) and re-parse (lossless targeted edits)."""
+        self._replace(start, end, new)
+
     def set(self, path, value):
         """Set value at path (creating intermediate dictionaries)."""
         if not path:

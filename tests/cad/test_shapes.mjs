@@ -301,5 +301,67 @@ const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x))
   ck('isTwoD kanal − profil', isTwoD(m));
 }
 
+// --- 9. 1.13.0 yeni CFD şekilleri ve iyileştirmeler ----------------------------------------------
+{
+  // NACA sonlu firar kenarı kalınlığı (te)
+  const ptsSharp = nacaProfile('0012', 60, 0);
+  const ptsBlunt = nacaProfile('0012', 60, 0.5);
+  ck('naca sonlu firar kenarı daha fazla nokta ve kendini kesmiyor', ptsBlunt.length > ptsSharp.length && !selfIntersects(ptsBlunt));
+  const tePts = ptsBlunt.filter((q) => Math.abs(q[0] - 1) < 1e-9);
+  const teGap = Math.max(...tePts.map((q) => q[1])) - Math.min(...tePts.map((q) => q[1]));
+  ck('naca sonlu firar kenarı kalınlığı ≈ 0.005·c', near(teGap, 0.005, 0.05), `${teGap}`);
+  const mb = build('naca', { code: '2412', te: 0.4 }).me;
+  const ms = build('naca', { code: '2412', te: 0 }).me;
+  ck('naca sonlu firar kenarı kapalı ve hacim > keskin', closed(mb) && mb.volume > ms.volume, `${mb.volume} vs ${ms.volume}`);
+
+  // venturi sıfır kalınlıklı flanş reddi
+  ck('venturi L1=0 Lc=0 D1≠d hata', throws(() => prim('venturi', { ...DEFAULTS.venturi, L1: 0, Lc: 0, D1: 0.1, d: 0.05 })));
+  ck('venturi Ld=0 L2=0 D2≠d hata', throws(() => prim('venturi', { ...DEFAULTS.venturi, Ld: 0, L2: 0, D2: 0.1, d: 0.05 })));
+
+  // bend angle >= 360 reddi
+  ck('bend angle=360 hata', throws(() => prim('bend', { R: 0.2, r: 0.05, angle: 360, n: 24, m: 24 })));
+
+  // eğik Y-bağlantı (tee angle + pos)
+  const y45 = build('tee', { angle: 45, pos: 0.35 }).me;
+  const y135 = build('tee', { angle: 135, pos: 0.65 }).me;
+  ck('tee Y-bağlantı 45° kapalı', closed(y45) && sameSet(y45.regions, ['inlet', 'outlet', 'inlet2', 'wall']), `open=${y45.nOpen}`);
+  ck('tee Y-bağlantı 135° kapalı', closed(y135) && y135.volume > 0, `open=${y135.nOpen}`);
+  ck('tee geçersiz açı hata', throws(() => prim('tee', { ...DEFAULTS.tee, angle: 10 })));
+
+  // kanal geçişi / difüzör (transition): daire→dikdörtgen, dikdörtgen→dikdörtgen, daire→daire, eksantrik
+  const tCR = build('transition', { inShape: 'circle', D1: 0.1, outShape: 'rect', W2: 0.14, H2: 0.08, L: 0.25, Lin: 0.05, Lout: 0.05 }).me;
+  ck('transition daire→dikdörtgen kapalı', closed(tCR) && sameSet(tCR.regions, ['inlet', 'outlet', 'wall']), `open=${tCR.nOpen} reg=${tCR.regions}`);
+  const tRR = build('transition', { inShape: 'rect', W1: 0.1, H1: 0.1, outShape: 'rect', W2: 0.2, H2: 0.2, L: 0.3, Lin: 0, Lout: 0 }).me;
+  const Vrr = (0.3 / 3) * (0.01 + 0.04 + 0.02);
+  ck('transition dikdörtgen→dikdörtgen hacim kesin', closed(tRR) && near(tRR.volume, Vrr, 1e-4), `${tRR.volume} vs ${Vrr}`);
+  const tEcc = build('transition', { inShape: 'circle', D1: 0.1, outShape: 'circle', D2: 0.16, L: 0.2, dy: 0.04, dz: -0.02 }).me;
+  ck('transition eksantrik daire→daire kapalı', closed(tEcc) && tEcc.volume > 0);
+
+  // manifold (kollektör): kapaklı ve açık çıkışlı
+  const mf1 = build('manifold', { D: 0.08, L: 0.6, nb: 4, d: 0.03, Lb: 0.1, endCap: true }).me;
+  ck('manifold kapaklı kapalı ve yüz adları', closed(mf1) && sameSet(mf1.regions, ['inlet', 'wall', 'outlets']), mf1.regions.join(','));
+  const mf2 = build('manifold', { D: 0.08, L: 0.6, nb: 3, d: 0.03, Lb: 0.1, endCap: false }).me;
+  ck('manifold açık çıkışlı kapalı ve yüz adları', closed(mf2) && sameSet(mf2.regions, ['inlet', 'outlet', 'wall', 'outlets']), mf2.regions.join(','));
+
+  // sarmal boru (coil)
+  const cp = { Rc: 0.08, D: 0.02, pitch: 0.04, turns: 2, Lin: 0.05, Lout: 0.05, n: 20, nt: 24 };
+  const mc = build('coil', cp).me;
+  const Lhel = cp.turns * Math.hypot(2 * Math.PI * cp.Rc, cp.pitch) + cp.Lin + cp.Lout;
+  const Vc = ngon(cp.D / 2, cp.n) * Lhel;
+  ck('coil kapalı', closed(mc) && sameSet(mc.regions, ['inlet', 'outlet', 'wall']), `open=${mc.nOpen} nm=${mc.nNonManifold}`);
+  ck('coil hacmi ≈ kesit·boy', near(mc.volume, Vc, 0.03), `${mc.volume} vs ${Vc}`);
+
+  // 3B zemin aralığı (gap) ve teğet temas notu
+  const mg = newModel('g3');
+  const sp = newNode(mg, 'sphere', { params: { r: 0.5, n: 24 } });
+  const evg = new Evaluator();
+  const bbg = bounds(evg.solid(mg, sp.id));
+  const { tunnel: tg, bool: bg } = addTunnel(mg, [sp.id], bbg, { ground: true, gap: 0.2 });
+  ck('3B zemin gap: zmin = gövde altı − gap·L', near(bounds(evg.solid(mg, tg.id))[0][2], bbg[0][2] - 0.2, 1e-9));
+  tg.follow.gap = 0;
+  evg.solid(mg, bg.id);
+  ck('3B zeminde eğri gövde gap=0 → teğet uyarısı notu', /teğet/.test(evg.notes.get(bg.id) || ''), evg.notes.get(bg.id));
+}
+
 console.log(fails ? `\n${fails} FAIL` : '\nhepsi geçti');
 process.exit(fails ? 1 : 0);

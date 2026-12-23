@@ -5,7 +5,7 @@ import { Evaluator, newModel, newNode, addTunnel, bounds, stopFollow, tunnelBox 
 import { bodyInfo } from '../../web/js/cad/measure.js';
 import { newSketchParams, rectEnts, addEnt } from '../../web/js/cad/sketch.js';
 import * as KC from '../../web/js/cad/constraints.js';
-import { parseExpr, evalExpr, refsOf, validName, resolveParams, applyParams, setExpr, usages, renameParam, unbindParam } from '../../web/js/cad/params.js';
+import { parseExpr, evalExpr, refsOf, validName, resolveParams, applyParams, setExpr, getPath, setPath, usages, renameParam, unbindParam } from '../../web/js/cad/params.js';
 import { generate } from '../../web/js/cad/genworker.js';
 
 let fails = 0;
@@ -229,6 +229,27 @@ ck('bilinmeyen ad ve ona bağlı olan hatalı', r3.errors.has('A') && r3.errors.
   // D = 0: silindir kaybolur → yüz listesinde yok (sunucu put_geometry yüz adı farkıyla reddeder)
   const z = generate({ model: m, values: { D: 0 }, file: 'kanal' });
   ck('üretim: D = 0 → silindir yüzü yok', !z.info.patches.includes('silindir'), z.info.patches);
+}
+
+// --- 1.13.0: setPath dizi koruması + applyParams/setExpr int/min/abs kuralları
+{
+  const m = newModel('rules');
+  m.params = [{ name: 'N', expr: '12.6' }, { name: 'S', expr: '-2.5' }, { name: 'BadN', expr: '1' }];
+  const c = newNode(m, 'cylinder', { params: { r: 0.2, h: 1, n: 16 } });
+  const b = newNode(m, 'box', { params: { size: [1, 1, 1] } });
+  ck('getPath dizi length reddedilir', getPath(c, 'tf.t.length') === undefined);
+  ck('setPath dizi length reddedilir', throws(() => setPath(c, 'tf.t.length', 5)));
+  ck('setPath dizi taşma reddedilir', throws(() => setPath(c, 'tf.t.9', 5)));
+  c.expr = { 'params.n': 'N' };
+  b.expr = { 'params.size.0': 'S' };
+  const r = applyParams(m);
+  ck('applyParams int yuvarlar (12.6 → 13)', r.model.nodes.find((x) => x.id === c.id).params.n === 13 && !r.errors.length);
+  ck('applyParams abs uygular (-2.5 → 2.5)', r.model.nodes.find((x) => x.id === b.id).params.size[0] === 2.5);
+  // parametre sonradan min altına düşerse applyParams hata yazar, alan değişmez
+  m.params[0].expr = '1';
+  const r2 = applyParams(m);
+  ck('applyParams min altı hata, değer korunur', r2.errors.some((e) => e.nodeId === c.id && e.path === 'params.n') && r2.model.nodes.find((x) => x.id === c.id).params.n === 16);
+  ck('setExpr min altı reddeder ve ifadeyi yazmaz', throws(() => setExpr(m, c.id, 'params.n', 'BadN')) && c.expr['params.n'] === 'N');
 }
 
 console.log(fails ? `${fails} FAIL` : 'hepsi geçti');

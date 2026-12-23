@@ -402,21 +402,25 @@ def write_dicts(case):
     # --- fvOptions: porosity_<name>
     fv_rel = FV_FILES[0] if os.path.isfile(os.path.join(case, FV_FILES[0])) else FV_FILES[1]
     por = {}
-    nu = None
+    nu_fallback = False
     for z in zones:
         if z["kind"] != "porous":
             continue
         p = z["porous"]
-        if p["model"] == "viscous" and nu is None:
-            nu = _case_nu(case, p["rho"])
-            if nu is None:
-                nu = NU_DEFAULT
-                notes.append(f"Vakada ν bulunamadı: gözenekli bölgelerin viskoz katsayısı ν = {NU_DEFAULT:g} m²/s ile hesaplandı")
-        k = porous_coeffs(p["dp"], p["U"], p["L"], p["model"], p["aniso"], p["rho"], nu or NU_DEFAULT)
+        nu = NU_DEFAULT
+        if p["model"] == "viscous":
+            nu_c = _case_nu(case, p["rho"])
+            if nu_c is None:
+                nu_fallback = True
+            else:
+                nu = nu_c
+        k = porous_coeffs(p["dp"], p["U"], p["L"], p["model"], p["aniso"], p["rho"], nu)
         por["porosity_" + z["name"]] = {"type": "explicitPorositySource", "explicitPorositySourceCoeffs": {
             "selectionMode": "cellZone", "cellZone": z["name"], "type": "DarcyForchheimer",
             "d": _vec_text(k["d"], "%.6g"), "f": _vec_text(k["f"], "%.6g"),
             "coordinateSystem": {"origin": "(0 0 0)", "e1": _vec_text(p["e1"], "%.6g"), "e3": _vec_text(p["e3"], "%.6g")}}}
+    if nu_fallback:
+        notes.append(f"Vakada ν bulunamadı: gözenekli bölgelerin viskoz katsayısı ν = {NU_DEFAULT:g} m²/s ile hesaplandı")
     old_fv = gen.get("fvfile")
     if old_fv and old_fv != fv_rel and gen.get("fvoptions"):      # the case got the other fvOptions file meanwhile
         _edit(case, old_fv, lambda doc: _drop_entries(doc, [], gen["fvoptions"], {}))

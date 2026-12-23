@@ -1,12 +1,13 @@
 // myFoam CAD modeli: parametrik özellik ağacı (primitifler, profil çekme/döndürme, içe aktarma, boolean, dizi)
 // ve önbellekli değerlendirme. DOM'dan bağımsızdır (node ile test edilir).
 import {
-  polygon, union, subtract, intersect, transform, trs, translation, axisRotation, mul, retag,
+  polygon, union, subtract, intersect, transform, trs, translation, scaling, axisRotation, mul, retag,
   triangulate2d, area2, selfIntersects, toMesh, toSTL, bounds, planeOf, interiorPoint, pointInSolid, outside, insideOrOn, lumps, rebuildCaps,
 } from './kernel.js';
 import { buildFeature, sketchRefs, featureFaceKeys, isSketchFeature, SKETCH_FEATURES } from './features.js';
 import { newSketchParams, polylineEnts, addEnt, mkLine, planeFrame, toWorld } from './sketch.js';
 import { applyFillet } from './fillet.js';
+import { applyShell } from './shell.js';
 import { SHAPE_KINDS, shapePolys } from './shapes.js';
 
 export const KINDS = {
@@ -20,15 +21,20 @@ export const KINDS = {
   bend: { label: 'Dirsek', icon: 'tube', faces: ['inlet', 'outlet', 'wall'] },
   naca: { label: 'NACA kanat profili', icon: 'airfoil', faces: ['surface', 'tips'] },
   pipe: { label: 'Düz boru (akış hacmi)', icon: 'pipe', faces: ['inlet', 'outlet', 'wall'] },
-  tee: { label: 'T-bağlantı (akış hacmi)', icon: 'tee', faces: ['inlet', 'outlet', 'branch', 'wall'] },
+  tee: { label: 'T / Y-bağlantı (akış hacmi)', icon: 'tee', faces: ['inlet', 'outlet', 'branch', 'wall'] },
   venturi: { label: 'Venturi / lüle', icon: 'venturi', faces: ['inlet', 'outlet', 'wall'] },
   heatsink: { label: 'Kanatçıklı soğutucu', icon: 'heatsink', faces: ['base', 'fins'] },
+  transition: { label: 'Geçiş / difüzör (akış hacmi)', icon: 'transition', faces: ['inlet', 'outlet', 'wall'] },
+  manifold: { label: 'Kollektör / dağıtıcı', icon: 'manifold', faces: ['inlet', 'outlet', 'branches', 'wall'] },
+  coil: { label: 'Helisel boru (serpantin)', icon: 'coil', faces: ['inlet', 'outlet', 'wall'] },
   extrude: { label: 'Profil çekme', icon: 'extrude', faces: null },
   revolve: { label: 'Döndürme (nokta listesi)', icon: 'revolve', faces: null },
   import: { label: 'STL içe aktarma', icon: 'upload', faces: null },
   boolean: { label: 'Boolean', icon: 'union', faces: [] },
   pattern: { label: 'Dizi', icon: 'pattern', faces: [] },
   fillet: { label: 'Radyus / Pah', icon: 'skFillet', faces: null },
+  shell: { label: 'Kabuk (et kalınlığı)', icon: 'shell', faces: ['wall'] },
+  mirror: { label: 'Ayna (simetri)', icon: 'mirror', faces: [] },
   partition: { label: 'Bölme (bölgeler)', icon: 'layers', faces: [] },
   sketch: { label: 'Taslak', icon: 'sketch', faces: [] },
   sk_extrude: { label: 'Çekme (taslaktan)', icon: 'extrude', faces: null },
@@ -44,7 +50,7 @@ export const FACE_LABELS = {
   bottom: 'alt kapak', top: 'üst kapak', side: 'yan yüzey', surface: 'yüzey', outer: 'dış yüzey', inner: 'iç yüzey',
   back: 'arka', slope: 'eğik yüz', left: 'sol', right: 'sağ', inlet: 'giriş ucu', outlet: 'çıkış ucu', wall: 'duvar',
   capA: 'başlangıç kapağı', capB: 'bitiş kapağı', start: 'başlangıç kapağı', end: 'bitiş kapağı',
-  tips: 'uçlar', branch: 'dal ucu', base: 'taban', fins: 'kanatçıklar',
+  tips: 'uçlar', branch: 'dal ucu', branches: 'dal uçları', base: 'taban', fins: 'kanatçıklar',
 };
 
 export const DEFAULTS = {
@@ -56,20 +62,25 @@ export const DEFAULTS = {
   tube: { ro: 0.25, ri: 0.2, h: 1, n: 48 },
   wedge: { size: [1, 0.5, 0.5] },
   bend: { R: 0.15, r: 0.05, angle: 90, n: 48, m: 24, Lin: 0.5, Lout: 0.5 },
-  naca: { code: '0012', c: 1, span: 0.5, aoa: 0, n: 60 },
+  naca: { code: '0012', c: 1, span: 0.5, aoa: 0, te: 0, n: 60 },
   pipe: { D: 0.1, L: 1, n: 48 },
-  tee: { D: 0.1, L: 1, d: 0.05, Lb: 0.4, branch: 'inlet', n: 48 },
+  tee: { D: 0.1, L: 1, d: 0.05, Lb: 0.4, angle: 90, pos: 0.5, branch: 'inlet', n: 48 },
   venturi: { D1: 0.1, d: 0.05, D2: 0.1, L1: 0.2, Lc: 0.135, Lt: 0.05, Ld: 0.19, L2: 0.3, n: 48 },
   heatsink: { W: 0.1, Lx: 0.1, tb: 0.005, nf: 8, tf: 0.002, hf: 0.03 },
+  transition: { inShape: 'circle', outShape: 'rect', D1: 0.1, W1: 0.1, H1: 0.1, D2: 0.2, W2: 0.2, H2: 0.15, L: 0.3, Lin: 0.1, Lout: 0.1, dy: 0, dz: 0, n: 48 },
+  manifold: { D: 0.1, L: 0.8, d: 0.04, Lb: 0.2, nb: 4, endCap: true, branch: 'outlet', n: 32 },
+  coil: { Rc: 0.15, D: 0.03, pitch: 0.06, turns: 3, Lin: 0.1, Lout: 0.1, n: 24, nt: 24 },
   extrude: { pts: [[0, 0], [1, 0], [1, 0.5], [0.5, 0.8], [0, 0.5]], h: 0.3 },
   revolve: { pts: [[0, 0], [0.4, 0], [0.4, 0.2], [0.15, 0.5], [0.15, 1], [0, 1]], n: 48, angle: 360 },
   sketch: newSketchParams(),
   sk_extrude: { sketch: null, regionSel: null, dir: 'normal', d: 0.5, d2: 0.25, draft: 0 },
   sk_revolve: { sketch: null, regionSel: null, axis: 'y', angle: 360, n: 48 },
-  sweep: { profile: null, path: null, regionSel: null },
-  loft: { sections: [] },
+  sweep: { profile: null, path: null, regionSel: null, align: false },
+  loft: { sections: [], smooth: false },
   // kenar: { id: 'r<k>', a, b } = buluşan iki yüzün kaynak etiketi (a: seçimde alanı büyük olan; yüzey adı ondan gelir)
   fillet: { mode: 'round', r: 0.05, seg: 8, edges: [], eseq: 0 },
+  shell: { t: 0.01, dir: 'inward', openFaces: [] },
+  mirror: { plane: 'XZ', offset: 0, keepOriginal: true },
 };
 
 export { SKETCH_FEATURES, isSketchFeature, sketchRefs };
@@ -78,6 +89,10 @@ export const isSketch = (n) => !!n && n.kind === 'sketch';
 export const isPartition = (n) => !!n && n.kind === 'partition';
 /** Radyus / pah düğümü: tek çocuk gövdenin seçili kenarlarını yuvarlatır ya da pahlar. */
 export const isFillet = (n) => !!n && n.kind === 'fillet';
+/** Kabuk düğümü: tek çocuk gövdeyi tek tip et kalınlığıyla oyar ya da dıştan sarar. */
+export const isShell = (n) => !!n && n.kind === 'shell';
+/** Ayna düğümü: tek çocuk gövdeyi seçili düzleme göre aynalar (isteğe bağlı aslıyla birleştirir). */
+export const isMirror = (n) => !!n && n.kind === 'mirror';
 export const REGION_KINDS = { fluid: 'akışkan', solid: 'katı' };
 
 /** OpenFOAM kelimesi (yama/bölge adı) */
@@ -169,7 +184,9 @@ export function prim(kind, p) {
     // Giriş ucu (R,0,0) merkezli, y=0 düzleminde; akış +y yönünde. Uç halkaları aynı n'li silindirle birebir örtüşür.
     const n = Math.max(3, Math.round(p.n || 32)), m = Math.max(1, Math.round(p.m || 16));
     const R = Math.abs(p.R), r = Math.min(Math.abs(p.r), R * 0.999);
-    const ang = Math.min(360, Math.max(1, Math.abs(p.angle ?? 90))) * Math.PI / 180;
+    const deg = Math.abs(Number(p.angle ?? 90));
+    if (!(deg > 0 && deg < 360)) throw new Error('Dirsek açısı 0° ile 360° arasında olmalı (tam halka için Simit kullanın)');
+    const ang = (deg * Math.PI) / 180;
     const pt = (i, j) => {
       const v = (2 * Math.PI * (i % n)) / n, u = (ang * j) / m;
       return [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)];
@@ -259,8 +276,9 @@ const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
  */
 export function presetRegions(kind, p = {}) {
   if (kind === 'naca') return { surface: 'airfoil', tips: 'airfoil' };
-  if (kind === 'pipe' || kind === 'venturi' || kind === 'bend') return { inlet: 'inlet', outlet: 'outlet', wall: 'wall' };
+  if (kind === 'pipe' || kind === 'venturi' || kind === 'bend' || kind === 'transition' || kind === 'coil') return { inlet: 'inlet', outlet: 'outlet', wall: 'wall' };
   if (kind === 'tee') return { inlet: 'inlet', outlet: 'outlet', branch: p.branch === 'outlet' ? 'outlet2' : 'inlet2', wall: 'wall' };
+  if (kind === 'manifold') return { inlet: 'inlet', outlet: 'outlet', branches: p.branch === 'inlet' ? 'inlets' : 'outlets', wall: 'wall' };
   if (kind === 'heatsink') return { base: 'base', fins: 'heatsink' };
   return {};
 }
@@ -314,7 +332,9 @@ export function newNode(model, kind, extra = {}) {
   const base = KINDS[kind] ? KINDS[kind].label : kind;
   const used = new Set(model.nodes.map((n) => n.name));
   const stem = word({ box: 'kutu', cylinder: 'silindir', cone: 'koni', sphere: 'kure', torus: 'simit', tube: 'boru', wedge: 'kama',
-    extrude: 'profil', revolve: 'donel', bend: 'dirsek', naca: 'naca', pipe: 'boruhacmi', tee: 'tbaglanti', venturi: 'venturi', heatsink: 'sogutucu', import: 'stl', boolean: 'govde', pattern: 'dizi', partition: 'bolme', fillet: 'radyus',
+    extrude: 'profil', revolve: 'donel', bend: 'dirsek', naca: 'naca', pipe: 'boruhacmi', tee: 'tbaglanti', venturi: 'venturi', heatsink: 'sogutucu',
+    transition: 'gecis', manifold: 'kollektor', coil: 'serpantin',
+    import: 'stl', boolean: 'govde', pattern: 'dizi', partition: 'bolme', fillet: 'radyus', shell: 'kabuk', mirror: 'ayna',
     sketch: 'taslak', sk_extrude: 'cekme', sk_revolve: 'donme', sweep: 'supurme', loft: 'loft' }[kind] || base);
   let i = 1;
   while (used.has(`${stem}${i}`)) i++;
@@ -380,7 +400,7 @@ export function removeNode(model, id) {
   model.nodes = model.nodes.filter((n) => !del.has(n.id));
   // içi boşalan boolean/diziler de silinir
   for (const n of [...model.nodes]) {
-    if (['boolean', 'pattern', 'partition', 'fillet'].includes(n.kind) && (!n.children || !n.children.length)) removeNode(model, n.id);
+    if (['boolean', 'pattern', 'partition', 'fillet', 'shell', 'mirror'].includes(n.kind) && (!n.children || !n.children.length)) removeNode(model, n.id);
   }
 }
 
@@ -400,6 +420,7 @@ export function dissolve(model, id) {
 export function cloneSubtree(model, id) {
   const idMap = {};                       // eski düğüm kimliği → kopyası (bütün alt ağaç)
   const fillets = [];
+  const shells = [];
   const rec = (sid) => {
     const src = byId(model, sid);
     const cp = newNode(model, src.kind);
@@ -414,15 +435,17 @@ export function cloneSubtree(model, id) {
       }
     }
     if (cp.kind === 'fillet') fillets.push(cp);
+    if (cp.kind === 'shell') shells.push(cp);
     return newId;
   };
   const nid = rec(id);
-  // radyus kenarları alt ağaçtaki yüzlere başvurur: kopyanın yüzlerine taşı
+  // radyus kenarları ve kabuk açık yüzleri alt ağaçtaki yüzlere başvurur: kopyanın yüzlerine taşı
   const remap = (tag) => { const { id: tid, key } = parseTag(tag); return tid && idMap[tid] ? srcTag(idMap[tid], key) : tag; };
   for (const f of fillets) for (const e of (f.params && f.params.edges) || []) { e.a = remap(e.a); e.b = remap(e.b); }
-  // tek çocuklu düğümler (dizi, radyus) yalnız ilk çocuğu işler: kopya onların içine değil yanına gider
+  for (const sh of shells) if (sh.params && Array.isArray(sh.params.openFaces)) sh.params.openFaces = sh.params.openFaces.map(remap);
+  // tek çocuklu düğümler (dizi, radyus, kabuk, ayna) yalnız ilk çocuğu işler: kopya onların içine değil yanına gider
   let at = id, par = parentOf(model, id);
-  while (par && (par.kind === 'pattern' || par.kind === 'fillet')) { at = par.id; par = parentOf(model, par.id); }
+  while (par && (par.kind === 'pattern' || par.kind === 'fillet' || par.kind === 'shell' || par.kind === 'mirror')) { at = par.id; par = parentOf(model, par.id); }
   if (par && par.id !== nid) par.children.splice(par.children.indexOf(at) + 1, 0, nid);
   return nid;
 }
@@ -503,6 +526,7 @@ export function faceLabel(model, tag) {
   if (id === IFACE) return `arayüz · ${key}`;
   const n = id && byId(model, id);
   if (n && n.kind === 'fillet') return `${n.name} · ${(n.params || {}).mode === 'chamfer' ? 'pah' : 'radyus'} ${key}`;
+  if (n && n.kind === 'shell') return `${n.name} · ${(n.params || {}).dir === 'outward' ? 'dış kabuk' : 'iç kabuk'}`;
   return `${n ? n.name : '?'} · ${FACE_LABELS[key] || key}`;
 }
 
@@ -705,10 +729,11 @@ export class Evaluator {
     const rest = ch.slice(1).map((c) => this.solid(model, c));
     const all = [].concat(...rest);
     if (!all.length) return null;
-    const { lo, hi } = tunnelBox(bounds(all), { ...t0.follow, polys: all });
+    const { lo, hi, tangentGround } = tunnelBox(bounds(all), { ...t0.follow, polys: all });
     const size = hi.map((x, i) => x - lo[i]), t = hi.map((x, i) => (x + lo[i]) / 2);
     const fitted = { ...t0, params: { ...t0.params, size }, tf: { t, r: [0, 0, 0], s: [1, 1, 1] } };
-    return { kids: [this._compute(model, fitted), ...rest], fitted: { size, t } };
+    const note = tangentGround ? 'Gövdenin alt yüzü düz değil: 3B zemine teğet temas mesh kalitesini düşürebilir — "Zemin aralığı" ekleyebilirsiniz.' : null;
+    return { kids: [this._compute(model, fitted), ...rest], fitted: { size, t }, note };
   }
 
   _compute(model, n) {
@@ -720,7 +745,7 @@ export class Evaluator {
       this._fitted = fk ? fk.fitted : null;
       if (!kids.length) return [];
       let acc = kids[0];
-      const notes = [];
+      const notes = fk && fk.note ? [fk.note] : [];
       (n.children || []).slice(1).forEach((cid, ix) => {
         const b = kids[ix + 1];
         const cn = byId(model, cid);
@@ -764,6 +789,7 @@ export class Evaluator {
     }
     if (n.kind === 'pattern') {
       const src = this.solid(model, (n.children || [])[0]);
+      this._note = null;           // alt gövdenin notu bu düğüme sızmasın
       if (!src.length) return [];
       const p = n.params || {};
       const cnt = Math.max(1, Math.min(500, Math.round(p.count || 2)));
@@ -784,6 +810,7 @@ export class Evaluator {
     }
     if (n.kind === 'fillet') {
       const src = this.solid(model, (n.children || [])[0]);
+      this._note = null;           // alt gövdenin notu radyus düğümüne sızmasın
       if (!src.length) return [];
       const p = n.params || {};
       const r = Number(p.r);
@@ -797,6 +824,33 @@ export class Evaluator {
       });
       if (R.notes.length) this._note = R.notes.join('; ');
       return transform(R.polys, M);
+    }
+    if (n.kind === 'shell') {
+      const src = this.solid(model, (n.children || [])[0]);
+      this._note = null;
+      if (!src.length) return [];
+      const p = n.params || {};
+      const R = applyShell(src, {
+        t: Number(p.t), dir: p.dir === 'outward' ? 'outward' : 'inward',
+        openFaces: Array.isArray(p.openFaces) ? p.openFaces : [],
+        wallTag: srcTag(n.id, 'wall'),
+      });
+      if (R.note) this._note = R.note;
+      return transform(R.polys, M);
+    }
+    if (n.kind === 'mirror') {
+      const src = this.solid(model, (n.children || [])[0]);
+      this._note = null;
+      if (!src.length) return [];
+      const p = n.params || {};
+      const pl = p.plane || 'XZ';
+      const off = Number(p.offset) || 0;
+      const ax = pl === 'XY' ? 2 : pl === 'YZ' ? 0 : 1;
+      const s = [1, 1, 1]; s[ax] = -1;
+      const tr = [0, 0, 0]; tr[ax] = 2 * off;
+      const mir = transform(src, mul(translation(tr), scaling(s)));
+      const acc = p.keepOriginal !== false ? union(src, mir) : mir;
+      return transform(acc, M);
     }
     let local;
     if (n.kind === 'sketch') return [];
@@ -1112,30 +1166,32 @@ export function sliceDefault(Lxy, Hz) {
   return +(r > t ? r - e : r).toPrecision(2);
 }
 
-/** x–z izdüşümünde (px, pz) poligonun içinde ya da kenarında mı (tol: kenara uzaklık) */
-function inPolyXZ(px, pz, v, tol) {
+/** Düzlem (eksen ax = val) üstündeki 2B poligon içinde mi (u, v diğer iki eksen) */
+function inPoly2D(pu, pv, v, uAx, vAx, tol) {
   let inside = false;
   for (let i = 0, j = v.length - 1; i < v.length; j = i++) {
-    const ax = v[j][0], az = v[j][2], dx = v[i][0] - ax, dz = v[i][2] - az, l2 = dx * dx + dz * dz;
-    const t = l2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / l2)) : 0;
-    if (Math.hypot(ax + t * dx - px, az + t * dz - pz) <= tol) return true;
-    if ((az > pz) !== (v[i][2] > pz) && px < ax + ((pz - az) * dx) / dz) inside = !inside;
+    const au = v[j][uAx], av = v[j][vAx], du = v[i][uAx] - au, dv = v[i][vAx] - av, l2 = du * du + dv * dv;
+    const t = l2 ? Math.max(0, Math.min(1, ((pu - au) * du + (pv - av) * dv) / l2)) : 0;
+    if (Math.hypot(au + t * du - pu, av + t * dv - pv) <= tol) return true;
+    if ((av > pv) !== (v[i][vAx] > pv) && pu < au + ((pv - av) * du) / dv) inside = !inside;
   }
   return inside;
 }
 
 /**
- * Gövdeler y = y0 tabanına yalnız düz yüzlerle mi değiyor: tabandaki her köşe, tamamı tabanda olan bir poligonun içinde
- * ya da kenarında olmalı. Eğri alt yüzün en alt çizgisi (kanat, silindir) zemine teğet değer ve yüzey kapanmaz.
+ * Gövdeler (axis = val) tabanına yalnız düz yüzlerle mi değiyor (axis = 1 → y = y0, 2B; axis = 2 → z = z0, 3B):
+ * tabandaki her köşe, tamamı tabanda olan bir poligonun içinde ya da kenarında olmalı. Eğri alt yüzün en alt çizgisi
+ * (kanat, silindir, küre) zemine teğet değer ve yüzey kapanmaz.
  */
-export function flatBase(polys, y0, tol) {
+export function flatBase(polys, val, tol, axis = 1) {
+  const uAx = axis === 2 ? 0 : 0, vAx = axis === 2 ? 1 : 2;
   const flat = [], low = [];
   for (const p of polys) {
-    const at = p.v.map((q) => Math.abs(q[1] - y0) <= tol);
+    const at = p.v.map((q) => Math.abs(q[axis] - val) <= tol);
     if (at.every(Boolean)) flat.push(p.v);
     else p.v.forEach((q, i) => { if (at[i]) low.push(q); });
   }
-  return low.every((q) => flat.some((v) => inPolyXZ(q[0], q[2], v, tol)));
+  return low.every((q) => flat.some((v) => inPoly2D(q[uAx], q[vAx], v, uAx, vAx, tol)));
 }
 
 /** Akış alanı payları (izleyen tünelin follow alanında saklananlar) */
@@ -1188,9 +1244,13 @@ export function tunnelBox(bb, opts = {}) {
     for (const k of ['ymin', 'ymax', 'zmin', 'zmax']) regions[k] = 'walls';
   } else {
     const yc = (mn[1] + mx[1]) / 2;
+    const gap = Number(o.gap) || 0;
+    if (gap < 0) throw new Error('Zemin aralığı negatif olamaz');
+    // 3B zeminde eğri alt yüz teğet temas uyarısı (2B'den farklı olarak 3B kapalı kalabilir; not olarak bildirilir)
+    const tangentGround = !!(o.ground && gap === 0 && o.polys && !flatBase(o.polys, mn[2], 1e-9 * Math.max(L, W, H), 2));
     // ince gövdede (kanat, levha) yan / üst / alt paylar en az boyun dörtte biri sayılır
     const Wm = Math.max(W, L / 4), Hm = Math.max(H, L / 4);
-    lo = [mn[0] - o.up * L, o.symmetry ? yc : mn[1] - o.side * Wm, o.ground ? mn[2] : mn[2] - o.bottom * Hm];
+    lo = [mn[0] - o.up * L, o.symmetry ? yc : mn[1] - o.side * Wm, o.ground ? mn[2] - gap * L : mn[2] - o.bottom * Hm];
     hi = [mx[0] + o.down * L, mx[1] + o.side * Wm, mx[2] + o.top * Hm];
     // far-field faces of a wind tunnel are NOT no-slip walls: "sides" → patch → slip wall role (templates.guess_role)
     regions.xmin = 'inlet'; regions.xmax = 'outlet';
@@ -1198,8 +1258,9 @@ export function tunnelBox(bb, opts = {}) {
     regions.ymax = 'sides';
     regions.zmin = o.ground ? 'ground' : 'sides';
     regions.zmax = 'sides';
+    return { lo, hi, regions, tangentGround };
   }
-  return { lo, hi, regions };
+  return { lo, hi, regions, tangentGround: false };
 }
 
 /**

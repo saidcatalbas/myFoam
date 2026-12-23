@@ -338,10 +338,15 @@ async function snappyTab(root) {
   } else if (mr && !multi) {
     root.appendChild(h('div.warn-box', 'Bu vaka çok bölgeli ama snappyHexMeshDict içinde bölge noktaları (locationsInMesh) yok: mesh tek bölge olarak çıkar. ',
       btn('Sihirbazla yeniden oluştur', rebuildSnappy, { small: true, icon: 'wand', cls: 'box-btn' })));
-  } else if (!mr && sm2.active && !sm2.dicts) {
-    // CAD'den 2B dilim gönderildi (ya da yeniden gönderildi): sözlük 2B kuruluma (kapaksız kopya) ait değil
-    root.appendChild(h('div.warn-box', `CAD panelinden 2B model gönderildi (${sm2.record.file}) ama bu snappyHexMeshDict 2B kurulum için yazılmamış ya da eski gönderime ait. 2B mesh için sihirbazı yeniden çalıştırın. `,
-      btn('Sihirbazla yeniden oluştur', rebuildSnappy, { small: true, icon: 'wand', cls: 'box-btn' })));
+  } else if (!mr && sm2.active && (!sm2.dicts || sm2.snappy2d === false)) {
+    // CAD'den 2B dilim gönderildi: kullanıcı isteyerek 3B kurduysa (slab yok ve snappy ana dosyayı kullanıyor) bilgi ver, yoksa uyar
+    if (!sm2.slab && surfFiles.includes(sm2.record.file)) {
+      root.appendChild(h('div.info-box', `CAD panelinden 2B model gönderildi (${sm2.record.file}), ancak bu mesh 3B kipte kurulu. 2B mesh isterseniz sihirbazı 2B kipte yeniden çalıştırın. `,
+        btn('Sihirbazla yeniden oluştur', rebuildSnappy, { small: true, icon: 'wand', cls: 'box-btn' })));
+    } else {
+      root.appendChild(h('div.warn-box', `CAD panelinden 2B model gönderildi (${sm2.record.file}) ama bu snappyHexMeshDict 2B kurulum için yazılmamış ya da eski gönderime ait. 2B mesh için sihirbazı yeniden çalıştırın. `,
+        btn('Sihirbazla yeniden oluştur', rebuildSnappy, { small: true, icon: 'wand', cls: 'box-btn' })));
+    }
   } else if (!mr && sm2.slab && !sm2.dicts) {
     // 2B kurulumdan kalan kutu ve sözlük: model 3B gönderildi ya da 2B kayıt silindi
     root.appendChild(h('div.warn-box', 'Arka plan kutusu ve bu snappyHexMeshDict eski bir 2B kurulumdan kalmış (model 3B olarak gönderildi): mesh için sihirbazı yeniden çalıştırın. ',
@@ -729,7 +734,7 @@ function runBar(binfo, loc, cht) {
         // 2B vaka (CAD dilimi): kenar dosyası kullanılmaz; mesh back yamasından tek hücre kalınlıkta yeniden kurulur
         let two = null;
         try { two = await api.get('mesh2d', { case: S.case }); } catch { two = null; }
-        const two2d = !!(two && two.record && two.dicts && !cht);
+        const two2d = !!(two && two.record && two.dicts && two.snappy2d !== false && !cht);
         if (st.features && !two2d && S.summary.dicts['system/surfaceFeatureExtractDict']) steps.push({ app: 'surfaceFeatureExtract' });
         steps.push({ app: 'blockMesh' });
         if (st.parallel && st.np > 1) {

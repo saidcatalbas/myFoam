@@ -5,10 +5,14 @@
   sonuçlar, artı teşhis, derleyici, CHT, parametrik çalışma, rapor ve doğrulama. Windows paketi kurulumsuz çalışır
   (`myFoam.exe` + `runtime\` = OpenFOAM mingw derlemesi, gömülü Python + numpy, MS-MPI, MSYS2/GCC).
 - Tek geliştirici: Salih Said ÇATALBAŞ. Repo: github.com/saidcatalbas/myFoam (`origin`). Lisans: Unlicense (kamu malı).
-- Sürüm **1.12.0** (tek kaynak: `server/app.py` `VERSION`), 2026-12-21'de GitHub Release olarak yayınlandı: CAD
-  sadeleştirme, hazır CFD şekilleri, 2B vakalar, bölge gövdeleri, parametreler ve Windows paketinde cfMesh. Önceki
-  Release 1.11.0 (2026-12-14); 1.9.0 ve 1.10.0 Release olarak hiç yayınlanmadı, 1.11.0 onları da içerir. 1.10.0:
-  CAD'den çok bölgeli model (*Bölgelere ayır*, CHT dışa aktarma, bölge mesh sihirbazı).
+- Sürüm **1.13.0** (tek kaynak: `server/app.py` `VERSION`), 2026-12-23: tam bağımsız CAD yükseltmeleri — 3B Kabuk
+  (içe oyma / dışa sarma + 3B açık yüz seçimi; `web/js/cad/shell.js`), 3B Ayna, Hizala/Yasla (`web/js/cad/align.js`),
+  yeni hazır CFD şekilleri (daire↔dikdörtgen Geçiş/Difüzör, Kollektör/Manifold, Helisel Boru/Serpantin, açılı Y-bağlantı,
+  sonlu firar kenarlı NACA), Taslakta Yuva/Elips + yüz taslağında yansıtılan referans kenarlar, Süpürme otomatik hizalama,
+  delikli/yumuşak Loft, doğrudan bilgisayardan STL/OBJ/VTK yükleme, 1.11.0 ve 1.12.0 ertelenen CAD/2B/bölge/parametre/çalışma
+  hatalarının tamamının giderilmesi ve TR/EN Word+PDF kılavuzlarının 1.13.0 için baştan güncellenmesi. Önceki sürümler:
+  1.12.0 (2026-12-21: CAD sadeleştirme, hazır CFD şekilleri, 2B vakalar, bölge gövdeleri, parametreler, Windows cfMesh),
+  1.11.0 (2026-12-14: taslak kısıtları, 3B radyus/pah, CHT çok bölgeli CAD).
 - **Süren iş (kullanıcı, 2026-12-13/14): yeni özellikler, sırayla** — (1) taslak ölçü / geometrik kısıt çözücüsü
   (`web/js/cad/constraints.js`, `consdraw.js`) ve (2) katılarda 3B radyus/pah (`web/js/cad/fillet.js`, ağaçta
   `fillet` düğümü) bitti, `main`'de ve 1.11.0'da (`09edf3f`, `fabe3f7`). Word/PDF kılavuzlar hâlâ 1.10.0'ınki:
@@ -167,38 +171,11 @@ powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -OutDir C:\mf-d
 - Windows'ta kodlu girdiler (codedFixedValue vb.) OpenFOAM'un `isAdministrator()` hatası yüzünden engelli → Derleyici
   projesi önerilir.
 - CAD: taslak kısıtları spline'ı eğri olarak kısıtlamaz (yalnız kontrol noktaları); 600 değişkenden büyük taslakta
-  tanımlılık analizi atlanır; süpürmede profil yol başında çizilmeli; loft kesitleri deliksiz tek döngü; 3B radyus
+  tanımlılık analizi atlanır; kısıt çözücünün maliyeti kübik (600 yaylı zincirde sürükleme karesi ~470 ms); 3B radyus
   segmentli (gerçek eğri değil), dış+iç kenarın ya da 3'ten çok kenarın buluştuğu köşeler yaklaşık kapanır; iki
-  eğri yüzün buluştuğu kenarların bir kısmı kapalı yapılamayıp notla atlanır.
-- İncelemede bulunup ertelenen küçük sorunlar (1.11.0):
-  - Radyus: iki radyusun paylaştığı dar yüz algılanmaz, not yanlış kenarı gösterebilir; kenar listesi ana iş
-    parçacığında hesaplanır (büyük gövdede kısa duraklama); radyus düğümü alt gövdenin notunu gösterebilir; radyus
-    üstüne radyusta yuvarlatılmış yerler keskin kenar gibi listelenebilir.
-  - Kısıtlar: çözücünün 60 yineleme sınırı çok büyük taslakta geçerli bir değişikliği "çelişiyor" diye reddedebilir;
-    maliyet kübik (600 yaylı zincirde sürükleme karesi ~470 ms); kırpmayla bölünen çizginin yeni parçası
-    yatay/düşey/paralel kısıtını almaz; kısmen fazlalık olan çakışık/sabit kısıt "yeni bir şey eklemiyor" diye
-    reddedilir; geri al/yinele yarım seçimi, kutu seçimi de kısıt seçimini temizlemez; ilk öğesi başlangıç noktası
-    olan yatay/düşey kısıtın simgesi çizilmez.
-- İncelemede bulunup ertelenen küçük sorunlar (cad-simplify aşama 2, şekiller + 2B):
-  - 2B: `mesh2d.status().dicts` snappyHexMeshDict'in içine bakmaz; z-prizma olmayan "2B" model sessizce kabul edilir;
-    meshReport `mesh2DEmpty`'den önce basılır; "2B: front / back → empty" adım adı `extra.json`'da yok (İngilizcede
-    "2B" görünür); `mesh2d/setup` sözlükleri `SNAP.auto`'dan önce yazar; kapak toleransı yalnız 1e-6·T (orijinden çok
-    uzak dilimde kapak tanınmaz); `fn_empty` 0 ve 0.orig birlikteyken yalnız 0'ı günceller; dilimi bilerek 3B
-    meshleyen kullanıcıda snappy sekmesi uyarısı kalır; başka model 3B gönderilince CAD Adımlar şeridi 2B model için
-    hâlâ "gönderildi" der.
-  - Her mesh işinden önce `0/polyMesh` yedeksiz silinir (`cases.drop_time0_mesh`). 3B zeminde alt yüzü eğri gövde
-    (zemine teğet silindir) açık yüzey verir (2B'de *Zemin aralığı* ile çözüldü). Venturi L1 = Lc = 0'da sıfır
-    kalınlıklı flanş, 360° dirsek + düz bölüm manifold değil: ikisi de reddedilmeli.
-  - Test boşlukları: 2B dışa aktarmanın mm yolu otomatik testte yok; `test_cad_2d.py` sihirbazın snappy sözlüğünü
-    elle taklit eder.
-- İncelemede bulunup ertelenen küçük sorunlar (cad-simplify aşama 3, ölçüm + bölgeler + parametreler):
-  - Parametreye bağlı alanlar giriş sınırlarını (tam sayı / en az / mutlak değer) atlar. Gözenekli L, MRF eksen/merkez
-    ve gözenekli yön parametreye bağlanamaz. Tek ν bütün viskoz gözenekli bölgelere uygulanır.
-  - İzleyen akış alanının hayalet önizlemesi oluşturma boyutunu gösterir; *Gövdeyi izle* `fitted` olmadan açılırsa
-    eski boyutta donar. Boolean'la tüketilen gövdede rol kalır. 2B'de kırpılan bölgenin kapalılığı yeniden denetlenmez.
-  - Çalışma: ifade olan parametrede `baseValue` None; arka planın eksene hizalı / düz köşe denetimi yalnız varyant
-    kurulurken; `fit_background` `doc._replace` (özel) kullanır; `MESH_DICTS` topoSetDict.cadZones'u içermez;
-    `setPath` `length` parçasını kabul eder.
+  eğri yüzün buluştuğu kenarların bir kısmı kapalı yapılamayıp notla atlanır; STEP/IGES içe aktarma yok (ayrı proje).
+- Her mesh işinden önce `0/polyMesh` yedeksiz silinir (`cases.drop_time0_mesh`).
+- Test boşlukları: `test_cad_2d.py` sihirbazın snappy sözlüğünü elle taklit eder.
 - İncelemede bulunup ertelenen küçük sorunlar (cfMesh, Windows paketi):
   - cfMesh her yamayı `wall` yazar (meshDict'te `renameBoundary` yoksa); öznitelik kenarı verilmezse keskin kenarlar
     pahlı çıkar. `FMSToVTK` pakette yok.

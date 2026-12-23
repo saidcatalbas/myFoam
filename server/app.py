@@ -67,7 +67,7 @@ import peercheck  # noqa: E402
 import privacy  # noqa: E402
 
 WEB = os.path.normpath(os.path.join(HERE, "..", "web"))
-VERSION = "1.12.0"
+VERSION = "1.13.0"
 
 INFO_FIELDS = {"cellLevel", "pointLevel", "nSurfaceLayers", "thickness", "thicknessFraction", "layerThickness", "cellZone",
                "processorID", "cellDist", "nonOrthoAngle", "skewness", "cellVolume", "cellAspectRatio", "faceWeight", "cellShapes",
@@ -3592,6 +3592,8 @@ def with_mesh_report(steps):
     last = gens[-1]
     for i in range(gens[-1] + 1, len(steps)):
         if steps[i].get("app") in MESH_STEP_APPS:
+            last = i
+        elif steps[i].get("fn") in ("mesh2DEmpty", "cadZonesCheck"):
             last = i
         elif steps[i].get("app") or steps[i].get("fn") not in ("cleanInfoFields",):
             break

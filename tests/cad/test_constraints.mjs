@@ -538,6 +538,35 @@ function sk2() { const p = sk(); add(p, circle([0, 0], 1)); return p; }
   const an = glyphAnchors(p, { type: 'parallel', refs: [E(l), { o: 'x' }] });
   ck('glyph anchors: line midpoint, none for an axis', an.length === 1 && nearP(an[0], [1, 0]));
   ck('glyph anchors: coincident at the point', JSON.stringify(glyphAnchors(p, { type: 'coincident', refs: [P(l, 'b'), P(ci, 'c')] })) === '[[2,0]]');
+  // 1.13.0: origin ilk referansken H/V glyph anchors varlık noktasına yerleşir (boş dönmez)
+  const anOrig = glyphAnchors(p, { type: 'horizontal', refs: [{ o: 'origin' }, P(l, 'b')] });
+  ck('glyph anchors: H/V with origin first ref', anOrig.length === 1 && nearP(anOrig[0], [2, 0]), JSON.stringify(anOrig));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 1.13.0: kısmi fazlalık kabulü (2 denklemden 1'i yeni kısıt getiriyorsa) + afterTrim yön kısıtlarını yeni parçaya kopyalar
+// ---------------------------------------------------------------------------------------------------------------
+{
+  let p = sk();
+  const [l1] = add(p, line([0, 0], [2, 0]));
+  [p] = addC(p, { type: 'fix', refs: [P(l1, 'a')] });
+  [p] = addC(p, { type: 'horizontal', refs: [E(l1)] });
+  // b'nin y'si zaten yatay kısıtla 0'a kilitli (DOF=1), fix(b) 2 denklemli ama x'i kısıtlayıp DOF 1→0 yapıyor → kabul edilmeli
+  const rf = addConstraint(p, { type: 'fix', refs: [P(l1, 'b')] });
+  ck('partial redundancy accepted when DOF drops >= 1', rf.ok && analyzeDof(rf.params).dof === 0, JSON.stringify(rf.reason || analyzeDof(rf.params)));
+  // zaten DOF=0 iken ikinci fix reddedilir
+  const rf2 = addConstraint(rf.params, { type: 'fix', refs: [P(l1, 'b')] });
+  ck('full redundancy still refused', !rf2.ok && rf2.reason === 'redundant', JSON.stringify(rf2.reason));
+
+  // afterTrim: çizgi ortadan kesilince iki parça oluşur; horizontal kısıtı yeni parçaya da kopyalanır
+  let t = sk();
+  const [tl] = add(t, line([0, 0], [4, 0]), line([1, -1], [1, 1]), line([3, -1], [3, 1]));
+  [t] = addC(t, { type: 'horizontal', refs: [E(tl)] });
+  const bef = clone(t);
+  trim(t, tl, [2, 0]);
+  afterTrim(bef, t, tl);
+  const hs = (t.constraints || []).filter((c) => c.type === 'horizontal');
+  ck('afterTrim copies horizontal to split line piece', hs.length === 2, JSON.stringify(hs));
 }
 
 if (fails) { console.log(`\n${fails} KISIT TESTİ BAŞARISIZ`); process.exit(1); }

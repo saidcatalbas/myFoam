@@ -71,6 +71,8 @@ jobs:
         run: node tests/cad/test_constraints.mjs
       - name: CAD fillets and chamfers (edges, mitres, corners, model step)
         run: node tests/cad/test_fillet.mjs
+      - name: CAD shell, mirror, align and ready shapes
+        run: node tests/cad/test_shell_mirror.mjs
       - name: CAD panel rules (selection actions, steps to mesh, sketch constraint picks)
         run: node tests/cad/test_workflow.mjs
       - name: CAD partition (regions, seed points, single-copy interfaces)

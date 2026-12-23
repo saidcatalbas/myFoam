@@ -293,5 +293,33 @@ const SPAN = (10 - 3 * Math.PI) / (3 * (4 - Math.PI));
   ck('placement of a top-level node is identity', placement(m, g.id) === null);
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// 1.13.0: dar ortak yüz çakışması + zincirlenmiş radyusta smoothNodes teğet dikiş gizleme
+// ---------------------------------------------------------------------------------------------------------------
+{
+  const m = newModel('nf');
+  // x kalınlığı 0.1 olan ince levha; sol ve sağ üst kenarlara r=0.06 (toplam 0.12 > 0.10) → ikisi de tooBig ile atlanır
+  const b = newNode(m, 'box', { params: { size: [0.1, 1, 1] } });
+  const S = solidOf(m, b.id);
+  const E = edgesOf(S);
+  const e1 = pick(E, `${b.id}|xmin`, `${b.id}|zmax`);
+  const e2 = pick(E, `${b.id}|xmax`, `${b.id}|zmax`);
+  const R = applyFillet(S, { mode: 'round', r: 0.06, seg: 6, edges: [{ ...e1, id: 'r1' }, { ...e2, id: 'r2' }], tagOf });
+  ck('narrow shared face collision: both edges skipped', R.skipped.length === 2 && closed(R.polys) && Math.abs(vol(R.polys) - vol(S)) < 1e-12, JSON.stringify(R.skipped));
+  // r=0.04 (toplam 0.08 < 0.10) → ikisi de uygulanır
+  const R2 = applyFillet(S, { mode: 'round', r: 0.04, seg: 6, edges: [{ ...e1, id: 'r1' }, { ...e2, id: 'r2' }], tagOf });
+  ck('narrow shared face fits when 2r < width', R2.skipped.length === 0 && closed(R2.polys) && vol(R2.polys) < vol(S), JSON.stringify(R2.skipped));
+
+  // smoothNodes: radyus sonrası pürüzsüz teğet dikiş kenarları atlanır
+  const m2 = newModel('sm');
+  const b2 = newNode(m2, 'box', { params: { size: [1, 1, 1] } });
+  const f2 = newNode(m2, 'fillet', { children: [b2.id], params: { mode: 'round', r: 0.15, seg: 8, edges: [{ id: 'r1', a: `${b2.id}|xmax`, b: `${b2.id}|zmax` }], eseq: 1 } });
+  const S2 = solidOf(m2, f2.id);
+  const allE = edgesOf(S2);
+  const smoothE = edgesOf(S2, { smoothNodes: new Set([f2.id]) });
+  ck('smoothNodes hides tangent seams of round fillet', smoothE.length < allE.length && !smoothE.some((e) => (e.a === `${f2.id}|r1` && e.b === `${b2.id}|xmax`) || (e.b === `${f2.id}|r1` && e.a === `${b2.id}|xmax`)),
+    `${smoothE.length} < ${allE.length}`);
+}
+
 console.log(`\nok=${oks} fail=${fails}`);
 process.exit(fails ? 1 : 0);

@@ -224,7 +224,7 @@ export function glyphAnchors(params, c) {
     case 'coincident': case 'onCurve': case 'midpoint': case 'fix': return pts().slice(0, 1);
     case 'symmetric': return pts();
     case 'concentric': { const k = R.map((r) => refCurve(ents, r)).find((x) => x && x.t === 'C'); return k ? [k.c.slice()] : []; }
-    case 'horizontal': case 'vertical': return R[0] && R[0].k == null ? curves() : pts();
+    case 'horizontal': case 'vertical': return R[0] && R[0].e != null && R[0].k == null ? curves() : pts();
     case 'tangent': {
       const [e1, e2] = R.map((r) => byId(r.e));
       if (e1 && e2) {

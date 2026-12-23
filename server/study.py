@@ -380,7 +380,7 @@ def scale_blockmesh(case, f):
         pieces.append(" ".join(new))
         last = s1
     pieces.append(raw[last:])
-    doc._replace(a, b, "".join(pieces))
+    doc.replace_span(a, b, "".join(pieces))
     for name, n in info["vars"].items():
         nn = _scaled(n, f, keep)
         if n > 1:
@@ -704,6 +704,144 @@ def normalise_param(case, p, idx):
     return out
 
 
+_CAD_FN = {"sqrt": math.sqrt, "abs": abs, "sin": math.sin, "cos": math.cos, "tan": math.tan}
+_CAD_CONST = {"pi": math.pi}
+_CAD_NUM = re.compile(r"(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?")
+_CAD_ID = re.compile(r"[A-Za-z_]\w*")
+
+
+def resolve_cad_params(params):
+    """Evaluate CAD model parameters (same grammar as web/js/cad/params.js) without eval; returns {name: float}."""
+    def tokenize(text):
+        toks, i, src = [], 0, str(text or "")
+        while i < len(src):
+            if src[i].isspace():
+                i += 1
+                continue
+            m = _CAD_NUM.match(src, i)
+            if m:
+                toks.append(("n", float(m.group(0).replace(",", "."))))
+                i = m.end()
+                continue
+            m = _CAD_ID.match(src, i)
+            if m:
+                toks.append(("id", m.group(0)))
+                i = m.end()
+                continue
+            if src[i] in "+-*/^()":
+                toks.append(("op", src[i]))
+                i += 1
+                continue
+            raise ValueError("bad char")
+        return toks
+
+    def eval_toks(T, scope):
+        if not T:
+            raise ValueError("empty")
+        k = [0]
+        is_op = lambda v: k[0] < len(T) and T[k[0]] == ("op", v)  # noqa: E731
+
+        def primary():
+            if k[0] >= len(T):
+                raise ValueError("eof")
+            t, v = T[k[0]]
+            if t == "n":
+                k[0] += 1
+                return v
+            if t == "id":
+                k[0] += 1
+                if is_op("("):
+                    if v not in _CAD_FN:
+                        raise ValueError("fn")
+                    k[0] += 1
+                    a = expr_sum()
+                    if not is_op(")"):
+                        raise ValueError("paren")
+                    k[0] += 1
+                    return _CAD_FN[v](a)
+                if v in _CAD_CONST:
+                    return _CAD_CONST[v]
+                if v in scope:
+                    return scope[v]
+                raise ValueError("var")
+            if is_op("("):
+                k[0] += 1
+                a = expr_sum()
+                if not is_op(")"):
+                    raise ValueError("paren")
+                k[0] += 1
+                return a
+            raise ValueError("tok")
+
+        def power():
+            a = primary()
+            if is_op("^"):
+                k[0] += 1
+                return a ** unary()
+            return a
+
+        def unary():
+            if is_op("-"):
+                k[0] += 1
+                return -unary()
+            if is_op("+"):
+                k[0] += 1
+                return unary()
+            return power()
+
+        def product():
+            a = unary()
+            while is_op("*") or is_op("/"):
+                op = T[k[0]][1]
+                k[0] += 1
+                b = unary()
+                a = a * b if op == "*" else a / b
+            return a
+
+        def expr_sum():
+            a = product()
+            while is_op("+") or is_op("-"):
+                op = T[k[0]][1]
+                k[0] += 1
+                b = product()
+                a = a + b if op == "+" else a - b
+            return a
+
+        val = float(expr_sum())
+        if k[0] < len(T) or not math.isfinite(val):
+            raise ValueError("invalid")
+        return val
+
+    defs = {}
+    for q in params or []:
+        if not isinstance(q, dict) or not q.get("name"):
+            continue
+        try:
+            defs[q["name"]] = tokenize(q.get("expr"))
+        except Exception:  # noqa: BLE001
+            defs[q["name"]] = None
+    vals, state = {}, {}
+
+    def visit(nm):
+        if state.get(nm) in (1, 2):
+            return
+        state[nm] = 1
+        T = defs.get(nm)
+        if T:
+            for t, v in T:
+                if t == "id" and v in defs and v not in _CAD_FN and v not in _CAD_CONST:
+                    visit(v)
+            try:
+                vals[nm] = eval_toks(T, vals)
+            except Exception:  # noqa: BLE001
+                pass
+        state[nm] = 2
+
+    for nm in defs:
+        visit(nm)
+    return vals
+
+
 def _cad_target(case, p, values):
     """Model, parameter name, sent surface and base value of a CAD parameter (validated against the case)."""
     if CH.is_multi_region(case):
@@ -729,13 +867,17 @@ def _cad_target(case, p, values):
         raise StudyError(f"Gönderilen yüzey yok: constant/triSurface/{file} (modeli CAD panelinden yeniden gönderin)")
     if mesh_kind(case) != "snappy":
         raise StudyError("CAD parametresi snappyHexMesh ile meshlenen vakada kullanılabilir (blockMeshDict + snappyHexMeshDict)")
-    if not M2.get_record(case) and len(blockmesh_info(case)["blocks"]) != 1:
-        raise StudyError("CAD parametresi için arka plan blockMeshDict'i tek hex blok kutu olmalı (her varyantta yeni "
-                         "geometriye uydurulur)")
+    if not M2.get_record(case):
+        try:
+            GV.check_background(case)
+        except GV.GeomError as e:
+            raise StudyError(str(e))
     bad = [v for v in values if not isinstance(v, float)]
     if bad:
         raise StudyError(f"CAD parametresi değerleri sayı olmalı: {bad}")
-    return {"model": model, "name": name, "file": file, "baseValue": _num_value(pars[name].get("expr"))}
+    resolved = resolve_cad_params(m.get("params") or [])
+    base_val = resolved.get(name) if name in resolved else _num_value(pars[name].get("expr"))
+    return {"model": model, "name": name, "file": file, "baseValue": base_val}
 
 
 def sent_model_path(case, model):
@@ -1269,7 +1411,8 @@ def _fix_start(case):
 
 # dictionaries read by the meshing steps of pipeline(): a parameter in one of them means the variant is re-meshed
 MESH_DICTS = ("system/blockMeshDict", "constant/polyMesh/blockMeshDict", "system/snappyHexMeshDict",
-              "system/surfaceFeatureExtractDict", "system/surfaceFeaturesDict", "system/topoSetDict", "system/topoSetDict.cht")
+              "system/surfaceFeatureExtractDict", "system/surfaceFeaturesDict", "system/topoSetDict",
+              "system/topoSetDict.cht", "system/topoSetDict.cadZones")
 
 
 def changes_mesh(p):

@@ -19,6 +19,8 @@ import math
 import os
 import re
 
+import numpy as np
+
 import cases as CS
 import foamdict as fd
 import polymesh as pm
@@ -104,7 +106,7 @@ def set_record(case, file, z0, z1):
         raise ValueError("2B kaydı: z0 < z1 olmalı")
     old = get_record(case)
     rec = {"file": file, "z0": z0, "z1": z1}
-    tol = 1e-6 * (z1 - z0)
+    tol = max(1e-6 * (z1 - z0), 1e-9 * max(abs(z0), abs(z1), 1.0))
     same = bool(old and old["file"] == file and old.get("zr") and abs(old["z0"] - z0) <= tol and abs(old["z1"] - z1) <= tol
                 and os.path.isfile(os.path.join(case, "constant", "triSurface", side_name(file))))
     kept = False
@@ -167,9 +169,14 @@ def status(case):
     bm = _text(case, "system/blockMeshDict")
     slab = bool(re.search(r"\bback\s*\{", bm) and re.search(r"\bfront\s*\{", bm) and re.search(r"\bbackground\s*\{", bm))
     side = side_name(rec["file"]) if rec else None
+    sn_path = os.path.join(case, "system", "snappyHexMeshDict")
+    snappy2d = None
+    if os.path.isfile(sn_path):
+        sn_clean = re.sub(r"//[^\n]*|/\*.*?\*/", "", _text(case, "system/snappyHexMeshDict"), flags=re.S)
+        snappy2d = bool(side) and (side in sn_clean)
     dicts = bool(active and slab and os.path.isfile(os.path.join(tri, side))
                  and os.path.isfile(os.path.join(case, "system", "extrudeMeshDict")))
-    return {"record": rec, "active": active, "slab": slab, "side": side, "dicts": dicts}
+    return {"record": rec, "active": active, "slab": slab, "side": side, "dicts": dicts, "snappy2d": snappy2d}
 
 
 def _write_side(case, src, rec, zr):
@@ -177,10 +184,20 @@ def _write_side(case, src, rec, zr):
     ASCII STL, regions kept) → region names."""
     z0, z1 = rec["z0"], rec["z1"]
     zs = lambda z: zr[0] + (z - z0) * (zr[1] - zr[0]) / (z1 - z0)  # noqa: E731
-    tol = 1e-6 * (z1 - z0)
+    tol = max(1e-6 * (z1 - z0), 1e-9 * max(abs(z0), abs(z1), 1.0))
     P, Tr = src.points, src.tris
     Z = P[Tr][:, :, 2]
     cap = (abs(Z - z0) <= tol).all(1) | (abs(Z - z1) <= tol).all(1)
+    side_tris = Tr[~cap]
+    if len(side_tris):
+        va, vb, vc = P[side_tris[:, 0]], P[side_tris[:, 1]], P[side_tris[:, 2]]
+        cr = np.cross(vb - va, vc - va)
+        areas = np.linalg.norm(cr, axis=1)
+        tot = float(areas.sum())
+        if tot > 0:
+            nz = np.abs(cr[:, 2]) / np.where(areas > 0, areas, 1.0)
+            if float(areas[nz > 0.1].sum()) > 1e-4 * tot:
+                raise Mesh2DError("2B yüzeyi z yönünde düz bir prizma değil (eğik yan yüzler var): 2B dilim yalnız z eksenine dik duvarlardan oluşmalı")
     out, regions = [], []
     for i, name in enumerate(src.regions):
         sel = Tr[(src.region_ids == i) & ~cap]
@@ -304,23 +321,25 @@ def fn_empty(case, spec, out, info_fields=()):
                 gone.append(f"{zd}/{fn}")
     if gone:
         out("[myFoam] 2B: extrude öncesi mesh'in bilgi alanları kaldırıldı: " + ", ".join(gone))
-    zdir = "0" if os.path.isdir(os.path.join(case, "0")) else "0.orig"
-    done = []
-    for f in pm.field_names(case, zdir):
-        name = f["name"]
-        fp = os.path.join(case, zdir, name)
-        try:
-            fdoc = fd.load(fp)
-            if fdoc.get(["boundaryField"]) is None:
-                continue
-            if all(str(fdoc.get(["boundaryField", n, "type"]) or "") == "empty" for n in ("front", "back")):
-                continue
-            CS.backup(case, f"{zdir}/{name}")
-            for n in ("front", "back"):
-                fdoc.set(["boundaryField", n], {"type": "empty"})
-            fd.save(fdoc)
-            done.append(name)
-        except Exception:  # noqa
-            out(f"[myFoam] 2B: {zdir}/{name} güncellenemedi (front / back sınır koşulunu elle empty yapın)")
-    if done:
-        out(f"[myFoam] 2B: {zdir} alanlarında front / back empty: " + ", ".join(done))
+    for zdir in ("0", "0.orig"):
+        if not os.path.isdir(os.path.join(case, zdir)):
+            continue
+        done = []
+        for f in pm.field_names(case, zdir):
+            name = f["name"]
+            fp = os.path.join(case, zdir, name)
+            try:
+                fdoc = fd.load(fp)
+                if fdoc.get(["boundaryField"]) is None:
+                    continue
+                if all(str(fdoc.get(["boundaryField", n, "type"]) or "") == "empty" for n in ("front", "back")):
+                    continue
+                CS.backup(case, f"{zdir}/{name}")
+                for n in ("front", "back"):
+                    fdoc.set(["boundaryField", n], {"type": "empty"})
+                fd.save(fdoc)
+                done.append(name)
+            except Exception:  # noqa
+                out(f"[myFoam] 2B: {zdir}/{name} güncellenemedi (front / back sınır koşulunu elle empty yapın)")
+        if done:
+            out(f"[myFoam] 2B: {zdir} alanlarında front / back empty: " + ", ".join(done))

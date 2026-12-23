@@ -28,12 +28,12 @@ export function selectionActions(model, sel) {
   const out = [];
   if (bodies.length === 1) {
     const n = bodies[0];
-    out.push('fillet', 'pattern');
+    out.push('fillet', 'shell', 'mirror', 'pattern', 'align');
     if (allTop) out.push('tunnel');
     if (allTop && n.kind === 'boolean' && n.op === 'subtract' && !existing) out.push('partition');
   } else {
     const parents = new Set(bodies.map((n) => (parentOf(model, n.id) || {}).id || ''));
-    if (parents.size === 1) out.push('union', 'subtract', 'intersect');
+    if (parents.size === 1) out.push('union', 'subtract', 'intersect', 'align');
     if (allTop) out.push(...(existing <= 1 ? ['partition'] : []), 'tunnel');
   }
   out.push('duplicate', 'delete');
@@ -71,7 +71,7 @@ export function modelSig(model, ev) {
  */
 export function stepStates(info) {
   const { bodies = 0, closed = false, nOpen = 0, nNonManifold = 0, nTriangles = null, patches = [], multi = null, exported = null,
-    sig = '', surfaces = [], file: ownFile = null, hiddenOnly = false, twoD = false, zones = 0, zoneFiles = [] } = info || {};
+    sig = '', surfaces = [], file: ownFile = null, hiddenOnly = false, twoD = false, twoDFile = undefined, zones = 0, zoneFiles = [] } = info || {};
   if (!bodies) {
     const wait = { state: 'todo', text: 'Önce geometri' };
     return [
@@ -104,6 +104,7 @@ export function stepStates(info) {
   else if (!exported && file && surfaces.includes(file)) mesh = { state: 'todo', text: `${file} var, güncelliği bilinmiyor: yeniden gönderin` };
   else if (!exported) mesh = { state: 'todo', text: 'Henüz gönderilmedi' };
   else if (!surfaces.includes(file)) mesh = { state: 'warn', text: `${file} triSurface içinde yok: yeniden gönderin` };
+  else if (twoD && twoDFile !== undefined && twoDFile !== file) mesh = { state: 'warn', text: '2B kaydı başka bir gönderimle değişti: yeniden gönderin' };
   else if (exported.sig !== sig) mesh = { state: 'warn', text: 'Model gönderimden sonra değişti: yeniden gönderin' };
   else mesh = { state: 'ok', text: `${file} gönderildi` };
   return [{ id: 'geo', ...geo }, { id: 'domain', ...domain }, { id: 'names', ...names }, { id: 'mesh', ...mesh, others }];

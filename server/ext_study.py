@@ -154,7 +154,9 @@ def register(A):
                 continue
             sent = read(SD.sent_model_path(c, fn[:-5])) if SD.CAD_MODEL.fullmatch(fn[:-5]) else None
             m = sent or live
-            pars = [{"name": q.get("name"), "expr": q.get("expr")} for q in (m.get("params") or []) if isinstance(q, dict) and q.get("name")]
+            pvals = SD.resolve_cad_params(m.get("params") or [])
+            pars = [{"name": q.get("name"), "expr": q.get("expr"), "value": pvals.get(q.get("name"))}
+                    for q in (m.get("params") or []) if isinstance(q, dict) and q.get("name")]
             ex = m.get("exported") if sent and isinstance(m.get("exported"), dict) else {}
             if pars:
                 cad.append({"model": fn[:-5], "params": pars, "exported": ex.get("file"),

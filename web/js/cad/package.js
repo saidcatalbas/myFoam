@@ -107,6 +107,10 @@ export function buildPackage(model, ev, opts = {}) {
       polys = intersect(polys, transform(prim('box', { size }), translation(ctr)));
     }
     const zm = two ? toMesh(polys) : zm0;
+    if (two && (!zm || !zm.nTriangles || zm.nOpen || zm.nNonManifold)) {
+      errors.push(`Bölge gövdesi 2B dilime kırpılınca kapalı kalmadı: ${n.name}`);
+      continue;
+    }
     const z = { name, file: `${name}.stl`, stl: toSTL(scaleMesh(singleRegion(zm, name), uf), name), kind: role.kind, level: Math.max(0, Math.round(Number(role.level) || 0)), node: n.id };
     if (role.kind === 'mrf') {
       const { axis, origin } = mrfAxis(model, ev, n.id);
