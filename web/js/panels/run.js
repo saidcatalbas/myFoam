@@ -206,7 +206,7 @@ export default async function render(root) {
         `${f.field} ${f.last.toExponential(1)}${f.target ? ' / ' + f.target.toExponential(0) : ''}`));
     }
     const mchips = (c.monitored || []).map((m) => h('span.badge', { class: m.settled ? 'ok' : 'warn', title: `${m.fo}: son pencere ortalaması ${fmt(m.mean, 5)}, önceki pencereye göre değişim %${(m.drift * 100).toFixed(2)}` },
-      m.settled ? `${m.name} = ${fmt(m.last, 4)} ✓ oturdu` : `${m.name} = ${fmt(m.last, 4)} ↕ değişiyor`));
+      m.settled ? `${m.name} = ${fmt(m.last, 4)} · oturdu` : `${m.name} = ${fmt(m.last, 4)} · değişiyor`));
     return h('div.stack', { style: { gap: '4px' } },
       h('div.hstack', h('span.badge', { class: tone }, { converged: 'yakınsadı', 'targets-met': 'hedefler sağlandı', 'not-converged': 'yakınsamadı', diverged: 'ıraksadı', running: 'izleniyor', transient: 'geçici' }[c.verdict] || c.verdict), h('span.grow', c.text)),
       chips.length ? h('div.hstack', { style: { flexWrap: 'wrap', gap: '4px' } }, h('span.faint', 'Residual / hedef:'), ...chips) : null,

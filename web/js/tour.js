@@ -299,7 +299,7 @@ function compass(size = 15) {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
   for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor',
-    'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'ico' })) svg.setAttribute(k, v);
+    'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'ico' })) svg.setAttribute(k, v);
   const p = document.createElementNS(ns, 'path');
   p.setAttribute('d', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z');
   svg.appendChild(p);
@@ -308,7 +308,7 @@ function compass(size = 15) {
 
 /** "Rehber" button of the top bar: opens the tour menu. */
 export function tourButton() {
-  const b = h('button.btn.sm.tour-btn', { type: 'button', title: 'Rehber: adım adım tanıtım turları' }, compass(), h('span', 'Rehber'));
+  const b = h('button.btn.sm.ghost.tour-btn', { type: 'button', title: 'Rehber: adım adım tanıtım turları' }, compass(), h('span', 'Rehber'));
   b.addEventListener('click', () => openTourMenu(b));
   if (!offerChecked) { offerChecked = true; setTimeout(maybeOffer, 2500); }
   return b;

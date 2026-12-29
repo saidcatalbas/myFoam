@@ -1112,15 +1112,15 @@ export class Viewer3D {
     const cs = getComputedStyle(this.root);
     const get = (n, d) => (cs.getPropertyValue(n) || '').trim() || d;
     const t = {
-      top: toRgb(get('--viewport-top', '#2b3340')),
-      bottom: toRgb(get('--viewport-bottom', '#10141a')),
-      text: get('--text', '#d6dce5'),
-      textDim: get('--text-dim', '#8a94a4'),
-      panel: get('--panel', '#191e26'),
-      border: get('--border-strong', get('--border', '#3a4352')),
-      accent: get('--accent', '#3b9eff'),
-      font: get('--font', 'system-ui, sans-serif'),
-      mono: get('--mono', 'monospace'),
+      top: toRgb(get('--viewport-top', '#F2EFE9')),
+      bottom: toRgb(get('--viewport-bottom', '#E4DFD6')),
+      text: get('--text', '#161614'),
+      textDim: get('--text-dim', '#57534E'),
+      panel: get('--panel', '#FCFBF9'),
+      border: get('--border-strong', get('--border', '#C9C2B6')),
+      accent: get('--accent', '#0F5C6E'),
+      font: get('--font', '"IBM Plex Sans", system-ui, sans-serif'),
+      mono: get('--mono', '"IBM Plex Mono", monospace'),
       fsSm: parseFloat(get('--fs-sm', '12')) || 12,
       fsXs: parseFloat(get('--fs-xs', '11')) || 11,
     };

@@ -4,9 +4,9 @@
 .post-info .chip b, .post-run-head .chip b { color: var(--text); font-weight: 600; }
 
 /* configured functions */
-.post-fns { display: flex; flex-direction: column; gap: 6px; }
-.post-fn { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
-.post-fn:hover { border-color: var(--border-strong); }
+.post-fns { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.post-fn { display: flex; align-items: center; gap: 8px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--border); background: transparent; transition: background-color var(--ease); }
+.post-fn:hover { background: var(--panel-2); }
 .post-fn.off { opacity: .55; }
 .post-fn-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .post-fn-title { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
@@ -25,7 +25,7 @@
 .post-editor-head { display: flex; align-items: center; gap: 8px; }
 .post-wide .row-ctl { display: block; }
 .post-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; width: 100%; }
-.post-chip { border: 1px solid var(--border); background: var(--panel-2); color: var(--text-dim); border-radius: 12px; padding: 1px 9px; font-size: var(--fs-sm); font-family: var(--mono); cursor: pointer; line-height: 20px; }
+.post-chip { border: 1px solid var(--border); background: var(--bg); color: var(--text-dim); border-radius: var(--radius-sm); padding: 1px 8px; font-size: var(--fs-xs); font-family: var(--mono); cursor: pointer; line-height: 20px; transition: border-color var(--ease), color var(--ease), background-color var(--ease); }
 .post-chip:hover { border-color: var(--border-strong); color: var(--text); }
 .post-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .post-chip-inp { width: 130px; height: 24px; flex: none; }

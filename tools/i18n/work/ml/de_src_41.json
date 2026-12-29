@@ -1,0 +1,92 @@
+[
+ {
+  "k": "{0} zaman · t={1}",
+  "en": "{0} times · t={1}",
+  "pattern": true
+ },
+ {
+  "k": "{0} bilgi",
+  "en": "{0} info",
+  "pattern": true
+ },
+ {
+  "k": "Hizala / Yasla",
+  "en": "Align / Flush"
+ },
+ {
+  "k": "Min hizala",
+  "en": "Align min"
+ },
+ {
+  "k": "bütün bölgeler kapalı",
+  "en": "all regions closed"
+ },
+ {
+  "k": "kapalı, manifold",
+  "en": "closed, manifold"
+ },
+ {
+  "k": "Geometri, mesh, fizik ve sayısal ayarlar doğrudan standart OpenFOAM sözlüklerine yazılır; dilediğiniz an Dosyalar panelinden ham metin olarak düzenleyebilirsiniz.",
+  "en": "Geometry, mesh, physics, and numerical settings are written directly to standard OpenFOAM dictionaries; you can edit any file as plain text in the Files panel at any time."
+ },
+ {
+  "k": "OpenFOAM {0} · Çalışma alanı",
+  "en": "OpenFOAM {0} · Workbench",
+  "pattern": true
+ },
+ {
+  "k": "OpenFOAM {0} örnek vakalarından birini çalışma klasörüne kopyalayın.",
+  "en": "Copy one of the OpenFOAM {0} tutorial cases into your working directory.",
+  "pattern": true
+ },
+ {
+  "k": "Simülasyon vakası başlatın",
+  "en": "Start a simulation case"
+ },
+ {
+  "k": "Sıfırdan yeni vaka kur",
+  "en": "Set up a new case from scratch"
+ },
+ {
+  "k": "Tutorial'dan kopyala",
+  "en": "Copy from tutorial"
+ },
+ {
+  "k": "Windows ve WSL yolları desteklenir",
+  "en": "Windows and WSL paths supported"
+ },
+ {
+  "k": "Yerel diskte veya WSL içinde system/ klasörü bulunan bir dizini açın.",
+  "en": "Open an existing directory containing a system/ folder on the local disk or in WSL."
+ },
+ {
+  "k": "Çözücüyü, türbülans veya çok bölgeli ısı transferi modelini ve isteğe bağlı arka plan kutu mesh'ini seçin; system/, constant/ ve 0/ dizinleri eksiksiz oluşturulur.",
+  "en": "Choose a solver, turbulence or multi-region heat transfer model, and optional background box mesh; system/, constant/, and 0/ are generated ready to run."
+ },
+ {
+  "k": "OpenFOAM dosyayı sorunsuz okudu",
+  "en": "OpenFOAM read the file without errors"
+ },
+ {
+  "k": "çöktü",
+  "en": "crashed"
+ },
+ {
+  "k": "{0} = {1} · değişiyor",
+  "en": "{0} = {1} · changing",
+  "pattern": true
+ },
+ {
+  "k": "{0} = {1} · oturdu",
+  "en": "{0} = {1} · settled",
+  "pattern": true
+ },
+ {
+  "k": "kaydedildi:",
+  "en": "saved:"
+ },
+ {
+  "k": "Ön kontrol temiz",
+  "en": "Preflight clean"
+ }
+]

@@ -273,9 +273,22 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
   const css = getComputedStyle(document.documentElement);
   const col = (k, d) => (css.getPropertyValue(k) || '').trim() || d;
   const C = {
-    bg: col('--bg', '#0e1116'), text: col('--text', '#d6dce5'), dim: col('--text-dim', '#8a94a4'), faint: col('--text-faint', '#5d6675'),
-    accent: col('--accent', '#3b9eff'), danger: col('--danger', '#f2554b'), warn: col('--warn', '#d6a02a'), ok: col('--ok', '#3fb950'),
-    border: col('--border', '#2a313c'), cons: '#7f8fb0', dimc: '#58c4dd',
+    bg: col('--sk-bg', col('--bg', '#FCFBF9')),
+    text: col('--text', '#161614'),
+    dim: col('--text-dim', '#57534E'),
+    faint: col('--text-faint', '#87827A'),
+    accent: col('--accent', '#0F5C6E'),
+    danger: col('--danger', '#B42318'),
+    warn: col('--warn', '#946200'),
+    ok: col('--ok', '#1E6B47'),
+    border: col('--border', '#E2DDD4'),
+    cons: col('--sk-cons', '#57534E'),
+    dimc: col('--sk-dim', '#0F5C6E'),
+    sel: col('--sk-sel', '#B8501A'),
+    ref: col('--sk-ref', 'rgba(15, 92, 110, 0.50)'),
+    reg: col('--sk-region', 'rgba(15, 92, 110, 0.09)'),
+    regHi: col('--sk-region-hi', 'rgba(15, 92, 110, 0.22)'),
+    regBad: col('--sk-region-bad', 'rgba(180, 35, 24, 0.14)'),
   };
 
   // --- yardımcılar ------------------------------------------------------------------------------------
@@ -749,11 +762,11 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    // eksenler: x kırmızımsı, y yeşilimsi
+    // eksenler: x sıcak kırmızı, y orman yeşili
     ctx.lineWidth = 1.2;
-    ctx.strokeStyle = 'rgba(230,90,80,0.75)';
+    ctx.strokeStyle = 'rgba(180, 58, 46, 0.55)';
     ctx.beginPath(); ctx.moveTo(0, Math.round(V.oy) + 0.5); ctx.lineTo(V.w, Math.round(V.oy) + 0.5); ctx.stroke();
-    ctx.strokeStyle = 'rgba(90,200,110,0.75)';
+    ctx.strokeStyle = 'rgba(30, 122, 78, 0.55)';
     ctx.beginPath(); ctx.moveTo(Math.round(V.ox) + 0.5, 0); ctx.lineTo(Math.round(V.ox) + 0.5, V.h); ctx.stroke();
   }
 
@@ -774,10 +787,13 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
     const s = W2S(p);
     ctx.font = '12px ' + (col('--mono', 'monospace'));
     const w = ctx.measureText(text).width;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(s[0] + 12, s[1] + dy - 12, w + 8, 16);
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(s[0] + 12, s[1] + dy - 13, w + 10, 18);
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(s[0] + 12.5, s[1] + dy - 12.5, w + 9, 17);
     ctx.fillStyle = C.text;
-    ctx.fillText(text, s[0] + 16, s[1] + dy);
+    ctx.fillText(text, s[0] + 17, s[1] + dy);
   }
 
   /** Önizleme varlıkları (araç sürerken) */
@@ -921,7 +937,7 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
       const g = dimGeometry(S.sk, c, px);
       if (!g) continue;
       const on = S.csel.has(c.id) || S.chover === c.id;
-      drawDim(g, on ? '#ffd24a' : bad.has(c.id) ? C.danger : c.driving === false ? C.faint : C.dimc, c.id);
+      drawDim(g, on ? C.sel : bad.has(c.id) ? C.danger : c.driving === false ? C.faint : C.dimc, c.id);
     }
     if (!S.opts.showCons) return;
     const slots = new Map();
@@ -937,7 +953,7 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
         slots.set(key, n + 1);
         const x = Math.round(s[0] + 7 + n * 17), y = Math.round(s[1] - 23);
         const on = S.csel.has(c.id) || S.chover === c.id;
-        const fg = on ? '#ffd24a' : bad.has(c.id) ? C.danger : C.cons;
+        const fg = on ? C.sel : bad.has(c.id) ? C.danger : C.cons;
         ctx.globalAlpha = 0.85; ctx.fillStyle = C.bg; ctx.fillRect(x, y, 15, 15); ctx.globalAlpha = 1;
         ctx.strokeStyle = fg; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, 14, 14);
         ctx.fillStyle = fg; ctx.fillText(T.sym, x + 7.5, y + 8);
@@ -955,7 +971,7 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
     drawGrid();
     // gövde yüzü düzleminde açılan taslakta o yüzün yansıtılan kenarları (yakalanabilir kılavuz)
     if (S.sk.refEdges && S.sk.refEdges.length) {
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+      ctx.strokeStyle = C.ref;
       ctx.lineWidth = 1.25;
       ctx.setLineDash([5, 4]);
       ctx.beginPath();
@@ -973,12 +989,12 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
       ctx.beginPath();
       polyPath(an.loops[rg.outer].pts, true);
       for (const hI of rg.holes) polyPath(an.loops[hI].pts, true);
-      ctx.fillStyle = rg.bad ? 'rgba(242,85,75,0.16)' : (S.hiRegion === rg.id ? 'rgba(59,158,255,0.34)' : 'rgba(59,158,255,0.14)');
+      ctx.fillStyle = rg.bad ? C.regBad : (S.hiRegion === rg.id ? C.regHi : C.reg);
       ctx.fill('evenodd');
       void i;
     });
     // varlıklar (kısıtlı taslakta: tam tanımlılar yeşil, çelişen kısıtların varlıkları kırmızı)
-    const selC = '#ffd24a';
+    const selC = C.sel;
     const dof = dofInfo();
     const bad = badCons();
     const badEnts = new Set();
@@ -1065,7 +1081,7 @@ export function openSketcher({ params, name, size = 1, onSave, onClose, scope = 
         if (P) { ctx.beginPath(); polyPath(P, false); ctx.strokeStyle = C.danger; ctx.lineWidth = 3.5; ctx.stroke(); }
       }
       if (S.snap && S.snap.t && S.inside) {
-        marker(S.snap.p, S.snap.t, S.snap.t === 'grid' ? C.dim : '#ffd24a');
+        marker(S.snap.p, S.snap.t, S.snap.t === 'grid' ? C.dim : C.sel);
         if ((S.snap.t === 'h' || S.snap.t === 'v') && D.length) {
           const a = W2S(D[D.length - 1]), b = W2S(S.snap.p);
           ctx.strokeStyle = C.ok; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);

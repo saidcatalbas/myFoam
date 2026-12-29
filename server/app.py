@@ -67,7 +67,7 @@ import peercheck  # noqa: E402
 import privacy  # noqa: E402
 
 WEB = os.path.normpath(os.path.join(HERE, "..", "web"))
-VERSION = "1.13.0"
+VERSION = "1.14.0"
 
 INFO_FIELDS = {"cellLevel", "pointLevel", "nSurfaceLayers", "thickness", "thicknessFraction", "layerThickness", "cellZone",
                "processorID", "cellDist", "nonOrthoAngle", "skewness", "cellVolume", "cellAspectRatio", "faceWeight", "cellShapes",
@@ -3453,6 +3453,10 @@ class Handler(BaseHTTPRequestHandler):
             ctype = "text/css; charset=utf-8"
         elif p.endswith(".html"):
             ctype = "text/html; charset=utf-8"
+        elif p.endswith(".woff2"):
+            ctype = "font/woff2"
+        elif p.endswith(".svg"):
+            ctype = "image/svg+xml"
         with open(p, "rb") as f:
             data = f.read()
         self._send(200, data, ctype)

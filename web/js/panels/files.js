@@ -108,7 +108,7 @@ export default async function render(root, ctx) {
     if (!current) return;
     if (ed && ed.isDirty()) await save();
     const r = await api.post('foamDictionary', { case: S.case, path: current });
-    if (r.rc === 0) { toast('OpenFOAM dosyayı sorunsuz okudu ✓', 'ok'); ed && ed.clearMarkers(); return; }
+    if (r.rc === 0) { toast('OpenFOAM dosyayı sorunsuz okudu', 'ok'); ed && ed.clearMarkers(); return; }
     const markers = r.issues.filter((i) => i.where && i.where.line).map((i) => ({ line: i.where.line, severity: 'error', message: i.title + ': ' + i.message }));
     if (ed && markers.length) { ed.setMarkers(markers); ed.gotoLine(markers[0].line); }
     modal({ title: 'foamDictionary hatası', body: h('div.stack', ...r.issues.map((i) => h('div.error-box', h('b', i.title), h('div', i.message))),

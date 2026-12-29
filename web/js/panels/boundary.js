@@ -92,7 +92,7 @@ export default async function render(root, ctx) {
         (() => {
           const n = bcIssues.filter((i) => i.where && i.where.patch === p.name && i.severity !== 'info').length;
           const ni = bcIssues.filter((i) => i.where && i.where.patch === p.name && i.severity === 'info').length;
-          return n ? h('span.badge.warn', { title: 'Fiziksel uygunluk uyarısı (çalıştırmayı durdurmaz)' }, `⚠ ${n}`) : ni ? h('span.badge.info', { title: 'Öneri' }, `i ${ni}`) : null;
+          return n ? h('span.badge.warn', { title: 'Fiziksel uygunluk uyarısı (çalıştırmayı durdurmaz)' }, `${n} uyarı`) : ni ? h('span.badge.info', { title: 'Öneri' }, `${ni} bilgi`) : null;
         })(),
         h('span.ptype', p.type), h('span.faint', String(p.nFaces)));
       it.addEventListener('click', () => { selected = p.name; drawList(); drawDetail(); highlightPatch(p.name); });

@@ -3660,7 +3660,7 @@
   "Çözücü hiç adım atmadan bitecek.": "Der Löser wird beendet, ohne Schritte auszuführen.",
   "Çözücü şablonu uygula": "Löservorlage anwenden",
   "Çözücü şablonunu uygula": "Die Löservorlage anwenden",
-  "Ön kontrol temiz": "Vorabprüfung ohne Befund",
+  "Ön kontrol temiz": "Vorprüfung ohne Befund",
   "Önce surfaceFeatureExtract çalıştırılmalı (ya da features listesinden kaldırın).": "surfaceFeatureExtract muss zuerst ausgeführt werden (oder entfernen Sie es aus der Merkmalsliste).",
   "Önerilen gevşetmeyi ekle": "Die empfohlene Relaxation hinzufügen",
   "çözücüsü ekle": "Löser (hinzufügen)",
@@ -4381,6 +4381,20 @@
   "Çıkışlar (outlets)": "Auslässe (outlets)",
   "Üst sınırı 0 yap": "Maximum auf 0 setzen",
   "İçe oy (dış ölçü korunur)": "Nach innen aushöhlen (Außenmaße bleiben)",
+  "Hizala / Yasla": "Ausrichten / Bündig",
+  "Min hizala": "Min ausrichten",
+  "bütün bölgeler kapalı": "alle Regionen geschlossen",
+  "kapalı, manifold": "geschlossen, mannigfaltig",
+  "Geometri, mesh, fizik ve sayısal ayarlar doğrudan standart OpenFOAM sözlüklerine yazılır; dilediğiniz an Dosyalar panelinden ham metin olarak düzenleyebilirsiniz.": "Geometrie, Netz, Physik und numerische Einstellungen werden direkt in Standard-OpenFOAM-Wörterbücher geschrieben; jede Datei lässt sich jederzeit im Bereich Dateien als Klartext bearbeiten.",
+  "Simülasyon vakası başlatın": "Simulationsfall starten",
+  "Sıfırdan yeni vaka kur": "Neuen Fall von Grund auf einrichten",
+  "Tutorial'dan kopyala": "Aus Tutorial kopieren",
+  "Windows ve WSL yolları desteklenir": "Windows- und WSL-Pfade unterstützt",
+  "Yerel diskte veya WSL içinde system/ klasörü bulunan bir dizini açın.": "Öffnen Sie ein vorhandenes Verzeichnis mit einem system/-Ordner auf der lokalen Festplatte oder in WSL.",
+  "Çözücüyü, türbülans veya çok bölgeli ısı transferi modelini ve isteğe bağlı arka plan kutu mesh'ini seçin; system/, constant/ ve 0/ dizinleri eksiksiz oluşturulur.": "Wählen Sie einen Löser, ein Turbulenz- oder Mehrregionen-Wärmeübertragungsmodell und optional ein Hintergrund-Kastennetz; system/, constant/ und 0/ werden vollständig erzeugt.",
+  "OpenFOAM dosyayı sorunsuz okudu": "OpenFOAM hat die Datei fehlerfrei gelesen",
+  "çöktü": "abgestürzt",
+  "kaydedildi:": "gespeichert:",
   "Zaman klasörleri": "Zeitverzeichnisse",
   "iş yok": "keine Jobs",
   "k hücre": "Tsd. Zellen",
@@ -7107,6 +7121,10 @@
    "Profil „{0}“ löschen? (Remote-Dateien und Job-Einträge werden nicht gelöscht.)"
   ],
   [
+   "OpenFOAM {0} örnek vakalarından birini çalışma klasörüne kopyalayın.",
+   "Kopieren Sie einen der OpenFOAM-{0}-Beispielfälle in Ihr Arbeitsverzeichnis."
+  ],
+  [
    "{0} alan güncellendi. Giriş hızı ve basınç değerlerini kontrol edin!",
    "{0} Felder aktualisiert. Prüfen Sie die Werte für Einlassgeschwindigkeit und Druck!"
   ],
@@ -8987,6 +9005,10 @@
    "Ungültiger CAD-Modellname: {0}"
   ],
   [
+   "OpenFOAM {0} · Çalışma alanı",
+   "OpenFOAM {0} · Arbeitsbereich"
+  ],
+  [
    "Kendi kütüphaneleriniz ({0})",
    "Ihre eigenen Bibliotheken ({0})"
   ],
@@ -10247,6 +10269,10 @@
    "{0} (nicht gesendet)"
   ],
   [
+   "{0} = {1} · değişiyor",
+   "{0} = {1} · ändert sich"
+  ],
+  [
    "{0}/{1} tipini '{2}' yap",
    "Typ von {0}/{1} auf '{2}' setzen"
   ],
@@ -10571,6 +10597,10 @@
    "{0} wird hochgeladen…"
   ],
   [
+   "{0} = {1} · oturdu",
+   "{0} = {1} · stabilisiert"
+  ],
+  [
    "{0} yüz seçili:",
    "{0} Flächen ausgewählt:"
   ],
@@ -10685,6 +10715,10 @@
   [
    "{0} gönderildi",
    "{0} gesendet"
+  ],
+  [
+   "{0} zaman · t={1}",
+   "{0} Zeiten · t={1}"
   ],
   [
    "{0} açık kenar",
@@ -11153,6 +11187,10 @@
   [
    "· ad: {0}",
    "· Name: {0}"
+  ],
+  [
+   "{0} bilgi",
+   "{0} Info"
   ],
   [
    "{0} uyarı",

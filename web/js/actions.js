@@ -32,7 +32,7 @@ export async function validateCase({ quiet = false } = {}) {
   if (!quiet) {
     const e = r.issues.filter((i) => i.severity === 'error').length;
     const w = r.issues.filter((i) => i.severity === 'warning').length;
-    toast(e ? `Ön kontrol: ${e} hata, ${w} uyarı` : (w ? `Ön kontrol: ${w} uyarı` : 'Ön kontrol temiz ✓'), e ? 'error' : (w ? 'warn' : 'ok'));
+    toast(e ? `Ön kontrol: ${e} hata, ${w} uyarı` : (w ? `Ön kontrol: ${w} uyarı` : 'Ön kontrol temiz'), e ? 'error' : (w ? 'warn' : 'ok'));
   }
   return S.issues.validate;
 }

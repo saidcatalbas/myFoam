@@ -8,8 +8,8 @@ User manual: English ([PDF](docs/manual/myFoam-Manual-EN.pdf), [Word](docs/manua
 
 ![CAD panel: Ahmed body in a wind tunnel](docs/screenshots/en/01-cad.png)
 
-> The interface is available in **Turkish, English, German, Spanish and Chinese**: the language button in the top
-> bar switches it at any time. Guided tours (the **Guide** button) walk you through each panel.
+> The interface defaults to **English** and **light theme**, and is available in **English, Turkish, German, Spanish
+> and Chinese** (plus matte dark mode) from the top bar. Guided tours (the **Guide** button) walk you through each panel.
 
 ## What it does
 

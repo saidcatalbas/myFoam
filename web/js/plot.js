@@ -14,8 +14,8 @@
 
 const PALETTE_N = 10;
 // Fallbacks are only used when plot.css (which defines --plt-c0..9 for both themes) is not loaded.
-const PALETTE_FALLBACK = ['#4c9eff', '#ff9f43', '#3ecf72', '#ff6b6b', '#b392f0',
-  '#d4b26a', '#f78fc8', '#a0a8b4', '#c3d84a', '#3ccfd8'];
+const PALETTE_FALLBACK = ['#0F5C6E', '#B8501A', '#1E6B47', '#B42318', '#8A6518',
+  '#475569', '#5B731A', '#1F6080', '#7A4B32', '#2A7A78'];
 const paletteColor = (i) => `var(--plt-c${i % PALETTE_N}, ${PALETTE_FALLBACK[i % PALETTE_N]})`;
 
 /* ------------------------------------------------------------------------------------------------

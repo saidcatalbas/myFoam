@@ -1,0 +1,107 @@
+[
+ {
+  "src": "{0} zaman · t={1}",
+  "kind": "pattern",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "{0} bilgi",
+  "kind": "pattern",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "Hizala / Yasla",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "Min hizala",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "bütün bölgeler kapalı",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "kapalı, manifold",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "Geometri, mesh, fizik ve sayısal ayarlar doğrudan standart OpenFOAM sözlüklerine yazılır; dilediğiniz an Dosyalar panelinden ham metin olarak düzenleyebilirsiniz.",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "OpenFOAM {0} · Çalışma alanı",
+  "kind": "pattern",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "OpenFOAM {0} örnek vakalarından birini çalışma klasörüne kopyalayın.",
+  "kind": "pattern",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "Simülasyon vakası başlatın",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "Sıfırdan yeni vaka kur",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "Tutorial'dan kopyala",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "Windows ve WSL yolları desteklenir",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "Yerel diskte veya WSL içinde system/ klasörü bulunan bir dizini açın.",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "Çözücüyü, türbülans veya çok bölgeli ısı transferi modelini ve isteğe bağlı arka plan kutu mesh'ini seçin; system/, constant/ ve 0/ dizinleri eksiksiz oluşturulur.",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "OpenFOAM dosyayı sorunsuz okudu",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "çöktü",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "{0} = {1} · değişiyor",
+  "kind": "pattern",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "{0} = {1} · oturdu",
+  "kind": "pattern",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "kaydedildi:",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ },
+ {
+  "src": "Ön kontrol temiz",
+  "kind": "exact",
+  "file": "web/js/panels/case.js"
+ }
+]

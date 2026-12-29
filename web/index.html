@@ -1,10 +1,16 @@
 <!doctype html>
-<html lang="tr" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>myFoam — OpenFOAM arayüzü</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b9eff'/%3E%3Cpath d='M8 22c3-8 6-12 8-12s4 4 8 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>myFoam — OpenFOAM Workbench</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230F5C6E'/%3E%3Cpath d='M7 11.5h12a3.5 3.5 0 0 0 0-7h-2M7 16h18M7 20.5h10a3 3 0 0 1 0 6h-1.5' stroke='%23FCFBF9' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    try {
+      var t = localStorage.getItem('myfoam.theme');
+      document.documentElement.dataset.theme = (t === 'dark' || t === 'light') ? t : 'light';
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/viewer3d.css">
@@ -15,7 +21,7 @@
   <link rel="stylesheet" href="css/post.css">
 </head>
 <body>
-  <noscript>myFoam JavaScript gerektirir.</noscript>
+  <noscript>myFoam requires JavaScript.</noscript>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

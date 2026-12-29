@@ -3660,7 +3660,7 @@
   "Çözücü hiç adım atmadan bitecek.": "求解器将不执行任何步骤就结束。",
   "Çözücü şablonu uygula": "应用求解器模板",
   "Çözücü şablonunu uygula": "应用求解器模板",
-  "Ön kontrol temiz": "运行前检查通过",
+  "Ön kontrol temiz": "预检查通过",
   "Önce surfaceFeatureExtract çalıştırılmalı (ya da features listesinden kaldırın).": "必须先运行 surfaceFeatureExtract（或将其从 features 列表中移除）。",
   "Önerilen gevşetmeyi ekle": "添加推荐的松弛",
   "çözücüsü ekle": "求解器（添加）",
@@ -4381,6 +4381,20 @@
   "Çıkışlar (outlets)": "出口组 (outlets)",
   "Üst sınırı 0 yap": "上限设为 0",
   "İçe oy (dış ölçü korunur)": "向内掏空（保留外部尺寸）",
+  "Hizala / Yasla": "对齐 / 贴齐",
+  "Min hizala": "对齐最小值",
+  "bütün bölgeler kapalı": "所有区域已封闭",
+  "kapalı, manifold": "封闭、流形",
+  "Geometri, mesh, fizik ve sayısal ayarlar doğrudan standart OpenFOAM sözlüklerine yazılır; dilediğiniz an Dosyalar panelinden ham metin olarak düzenleyebilirsiniz.": "几何、网格、物理模型和数值设置均直接写入标准 OpenFOAM 字典文件；您可随时在“文件”面板中以纯文本编辑。",
+  "Simülasyon vakası başlatın": "开始仿真算例",
+  "Sıfırdan yeni vaka kur": "从零创建新算例",
+  "Tutorial'dan kopyala": "从官方算例复制",
+  "Windows ve WSL yolları desteklenir": "支持 Windows 和 WSL 路径",
+  "Yerel diskte veya WSL içinde system/ klasörü bulunan bir dizini açın.": "打开本地磁盘或 WSL 中包含 system/ 目录的现有算例文件夹。",
+  "Çözücüyü, türbülans veya çok bölgeli ısı transferi modelini ve isteğe bağlı arka plan kutu mesh'ini seçin; system/, constant/ ve 0/ dizinleri eksiksiz oluşturulur.": "选择求解器、湍流或多区域传热模型以及可选背景盒网格；自动生成完整的 system/、constant/ 和 0/ 目录。",
+  "OpenFOAM dosyayı sorunsuz okudu": "OpenFOAM 已无误读取该文件",
+  "çöktü": "已崩溃",
+  "kaydedildi:": "已保存:",
   "Zaman klasörleri": "时间目录",
   "iş yok": "没有作业",
   "k hücre": "千单元",
@@ -7107,6 +7121,10 @@
    "是否删除配置“{0}”？（远程文件和作业记录不会被删除。）"
   ],
   [
+   "OpenFOAM {0} örnek vakalarından birini çalışma klasörüne kopyalayın.",
+   "将 OpenFOAM {0} 示例算例之一复制到您的工作目录。"
+  ],
+  [
    "{0} alan güncellendi. Giriş hızı ve basınç değerlerini kontrol edin!",
    "已更新 {0} 个场。请检查入口速度和压力值！"
   ],
@@ -8987,6 +9005,10 @@
    "无效的 CAD 模型名称：{0}"
   ],
   [
+   "OpenFOAM {0} · Çalışma alanı",
+   "OpenFOAM {0} · 工作台"
+  ],
+  [
    "Kendi kütüphaneleriniz ({0})",
    "您自己的库（{0}）"
   ],
@@ -10247,6 +10269,10 @@
    "{0}（未发送）"
   ],
   [
+   "{0} = {1} · değişiyor",
+   "{0} = {1} · 变化中"
+  ],
+  [
    "{0}/{1} tipini '{2}' yap",
    "将 {0}/{1} 类型设为 '{2}'"
   ],
@@ -10571,6 +10597,10 @@
    "正在上传 {0}…"
   ],
   [
+   "{0} = {1} · oturdu",
+   "{0} = {1} · 已收敛"
+  ],
+  [
    "{0} yüz seçili:",
    "已选择 {0} 个面："
   ],
@@ -10685,6 +10715,10 @@
   [
    "{0} gönderildi",
    "{0} 已发送"
+  ],
+  [
+   "{0} zaman · t={1}",
+   "{0} 个时间步 · t={1}"
   ],
   [
    "{0} açık kenar",
@@ -11153,6 +11187,10 @@
   [
    "· ad: {0}",
    "· 名称：{0}"
+  ],
+  [
+   "{0} bilgi",
+   "{0} 条提示"
   ],
   [
    "{0} uyarı",

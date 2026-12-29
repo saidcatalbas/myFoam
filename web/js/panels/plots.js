@@ -90,8 +90,8 @@ export default async function render(root) {
     plot.setLogY(true);
     plot.resetZoom();
     plot.setSeries(Object.entries(mon.res || {}).map(([f, pts]) => ({ name: f, x: pts.map((p) => xOf(p[0])), y: pts.map((p) => p[1]) })));
-    const parts = [`${mon.nTimes} adım`, mon.lastTime != null ? `son t=${mon.lastTime}` : null, mon.converged ? 'yakınsadı ✓' : null,
-      mon.fatal && mon.fatal.length ? 'FATAL ERROR ✗' : null, mon.signals && mon.signals.length ? 'çöktü ✗' : null,
+    const parts = [`${mon.nTimes} adım`, mon.lastTime != null ? `son t=${mon.lastTime}` : null, mon.converged ? 'yakınsadı' : null,
+      mon.fatal && mon.fatal.length ? 'FATAL ERROR' : null, mon.signals && mon.signals.length ? 'çöktü' : null,
       mon.exec ? `süre ${mon.exec[1]} s` : null, mon.nWarnings ? `${mon.nWarnings} uyarı` : null,
       Object.keys(mon.bounding || {}).length ? `bounding: ${Object.entries(mon.bounding).map(([k, v]) => `${k}×${v}`).join(', ')}` : null];
     info.textContent = parts.filter(Boolean).join(' · ');

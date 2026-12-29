@@ -252,7 +252,7 @@ export default async function render(root) {
       else if (p.type === 'vector' && Array.isArray(v)) v = `(${v.join(' ')})`;
       else if (p.type === 'select') v = (p.opts.find((o) => o[0] === v) || [v, v])[1];
       else if (Array.isArray(v)) v = v.join(' ');
-      else if (typeof v === 'boolean') v = v ? '✓' : '✗';
+      else if (typeof v === 'boolean') v = v ? 'evet' : 'hayır';
       out.push(h('span.post-kv', h('span', p.label), h('b.mono', String(v))));
       if (out.length >= 4) break;
     }

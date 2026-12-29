@@ -1,0 +1,23 @@
+{
+ "{0} zaman · t={1}": "{0} 个时间步 · t={1}",
+ "{0} bilgi": "{0} 条提示",
+ "Hizala / Yasla": "对齐 / 贴齐",
+ "Min hizala": "对齐最小值",
+ "bütün bölgeler kapalı": "所有区域已封闭",
+ "kapalı, manifold": "封闭、流形",
+ "Geometri, mesh, fizik ve sayısal ayarlar doğrudan standart OpenFOAM sözlüklerine yazılır; dilediğiniz an Dosyalar panelinden ham metin olarak düzenleyebilirsiniz.": "几何、网格、物理模型和数值设置均直接写入标准 OpenFOAM 字典文件；您可随时在“文件”面板中以纯文本编辑。",
+ "OpenFOAM {0} · Çalışma alanı": "OpenFOAM {0} · 工作台",
+ "OpenFOAM {0} örnek vakalarından birini çalışma klasörüne kopyalayın.": "将 OpenFOAM {0} 示例算例之一复制到您的工作目录。",
+ "Simülasyon vakası başlatın": "开始仿真算例",
+ "Sıfırdan yeni vaka kur": "从零创建新算例",
+ "Tutorial'dan kopyala": "从官方算例复制",
+ "Windows ve WSL yolları desteklenir": "支持 Windows 和 WSL 路径",
+ "Yerel diskte veya WSL içinde system/ klasörü bulunan bir dizini açın.": "打开本地磁盘或 WSL 中包含 system/ 目录的现有算例文件夹。",
+ "Çözücüyü, türbülans veya çok bölgeli ısı transferi modelini ve isteğe bağlı arka plan kutu mesh'ini seçin; system/, constant/ ve 0/ dizinleri eksiksiz oluşturulur.": "选择求解器、湍流或多区域传热模型以及可选背景盒网格；自动生成完整的 system/、constant/ 和 0/ 目录。",
+ "OpenFOAM dosyayı sorunsuz okudu": "OpenFOAM 已无误读取该文件",
+ "çöktü": "已崩溃",
+ "{0} = {1} · değişiyor": "{0} = {1} · 变化中",
+ "{0} = {1} · oturdu": "{0} = {1} · 已收敛",
+ "kaydedildi:": "已保存:",
+ "Ön kontrol temiz": "预检查通过"
+}

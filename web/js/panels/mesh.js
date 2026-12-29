@@ -657,7 +657,7 @@ function locationSection(loc, files) {
     if (st.mode === null) { st.mode = st.last.intent || (st.last.inside.length ? 'internal' : 'external'); modeSel.value = st.mode; }
     drawStatus(st.last);
   }
-  const line = (kind, text) => h('div.loc-line', h('span.badge', { class: kind }, { ok: '✓', warn: '!', error: '✗', info: 'i' }[kind]), h('span', text));
+  const line = (kind, text) => h('div.loc-line', h('span.badge', { class: kind }, { ok: 'OK', warn: '!', error: 'ERR', info: 'i' }[kind]), h('span', text));
   function drawStatus(r) {
     clear(status);
     const inside = r.inside.length > 0;

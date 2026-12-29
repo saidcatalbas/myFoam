@@ -5,12 +5,13 @@
   sonuçlar, artı teşhis, derleyici, CHT, parametrik çalışma, rapor ve doğrulama. Windows paketi kurulumsuz çalışır
   (`myFoam.exe` + `runtime\` = OpenFOAM mingw derlemesi, gömülü Python + numpy, MS-MPI, MSYS2/GCC).
 - Tek geliştirici: Salih Said ÇATALBAŞ. Repo: github.com/saidcatalbas/myFoam (`origin`). Lisans: Unlicense (kamu malı).
-- Sürüm **1.13.0** (tek kaynak: `server/app.py` `VERSION`), 2026-12-23: tam bağımsız CAD yükseltmeleri — 3B Kabuk
-  (içe oyma / dışa sarma + 3B açık yüz seçimi; `web/js/cad/shell.js`), 3B Ayna, Hizala/Yasla (`web/js/cad/align.js`),
-  yeni hazır CFD şekilleri (daire↔dikdörtgen Geçiş/Difüzör, Kollektör/Manifold, Helisel Boru/Serpantin, açılı Y-bağlantı,
-  sonlu firar kenarlı NACA), Taslakta Yuva/Elips + yüz taslağında yansıtılan referans kenarlar, Süpürme otomatik hizalama,
-  delikli/yumuşak Loft, doğrudan bilgisayardan STL/OBJ/VTK yükleme, 1.11.0 ve 1.12.0 ertelenen CAD/2B/bölge/parametre/çalışma
-  hatalarının tamamının giderilmesi ve TR/EN Word+PDF kılavuzlarının 1.13.0 için baştan güncellenmesi. Önceki sürümler:
+- Sürüm **1.14.0** (tek kaynak: `server/app.py` `VERSION`), 2026-12-29: arayüzün baştan yeniden tasarlanması —
+  varsayılan **açık tema** (sıcak kırık beyaz `#F6F4F0` / `#161614` mürekkep, tek derin petrol vurgu `#0F5C6E`,
+  isteğe bağlı mat koyu gri `#121211`) ve varsayılan **İngilizce** (`en`), gömülü çevrimdışı **IBM Plex Sans +
+  IBM Plex Mono** fontları (`web/fonts/`, `tabular-nums`), kart-içinde-kart yerine 1px hairline ayırıcılarla düz
+  bölümler, sıfır mor/neon/glassmorphism/dekoratif emoji, `1.5px` çizgi ikon ailesi, asimetrik başlangıç ekranı,
+  açık temaya uyumlu 2B taslak çizim alanı ve Windows açılış penceresi/ikonu. Önceki sürümler:
+  1.13.0 (2026-12-23: bağımsız CAD — 3B Kabuk, Ayna, Hizala/Yasla, yeni CFD şekilleri, güncel TR/EN kılavuzlar),
   1.12.0 (2026-12-21: CAD sadeleştirme, hazır CFD şekilleri, 2B vakalar, bölge gövdeleri, parametreler, Windows cfMesh),
   1.11.0 (2026-12-14: taslak kısıtları, 3B radyus/pah, CHT çok bölgeli CAD).
 - **Süren iş (kullanıcı, 2026-12-13/14): yeni özellikler, sırayla** — (1) taslak ölçü / geometrik kısıt çözücüsü

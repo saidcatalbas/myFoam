@@ -26,20 +26,20 @@ import { parseExpr, evalExpr, refsOf, resolveParams, applyParams, setExpr, usage
 import * as KC from '../cad/constraints.js';
 import { t as tx } from '../i18n.js';
 
-const PALETTE = [[0.86, 0.60, 0.28], [0.42, 0.72, 0.62], [0.78, 0.48, 0.70], [0.55, 0.65, 0.92], [0.92, 0.78, 0.38], [0.62, 0.80, 0.40], [0.90, 0.50, 0.45]];
-const SEL = [0.25, 0.62, 1.0];
-const SKC = [1.0, 0.58, 0.22];       // taslak eğrileri (3B)
-const FSEL = [1.0, 0.84, 0.18];      // seçili yüz (sınır adlandırma)
-const NAME_PAL = [[0.86, 0.60, 0.28], [0.42, 0.72, 0.62], [0.78, 0.48, 0.70], [0.62, 0.80, 0.40], [0.55, 0.50, 0.85], [0.40, 0.75, 0.85], [0.85, 0.55, 0.60]];
+const PALETTE = [[0.76, 0.54, 0.30], [0.24, 0.54, 0.50], [0.72, 0.40, 0.30], [0.34, 0.50, 0.58], [0.74, 0.64, 0.34], [0.42, 0.60, 0.42], [0.62, 0.56, 0.48]];
+const SEL = [0.11, 0.44, 0.52];
+const SKC = [0.80, 0.42, 0.16];      // taslak eğrileri (3B)
+const FSEL = [0.86, 0.66, 0.18];     // seçili yüz (sınır adlandırma)
+const NAME_PAL = [[0.76, 0.54, 0.30], [0.24, 0.54, 0.50], [0.72, 0.40, 0.30], [0.42, 0.60, 0.42], [0.48, 0.52, 0.56], [0.28, 0.56, 0.62], [0.68, 0.58, 0.36]];
 const QUICK_NAMES = ['inlet', 'outlet', 'walls', 'sides', 'symmetry', 'top', 'bottom'];
 
-/** Yama adına göre sabit renk (inlet mavi, outlet kırmızı, duvar gri — Sınır Koşulları paneliyle aynı) */
+/** Yama adına göre sabit renk (inlet petrol, outlet terakota, duvar taş grisi — Sınır Koşulları paneliyle aynı) */
 function nameColor(name) {
   const n = String(name).toLowerCase();
-  if (/inlet|inflow|giris/.test(n)) return [0.30, 0.58, 0.96];
-  if (/outlet|outflow|cikis/.test(n)) return [0.93, 0.45, 0.38];
-  if (/wall|duvar/.test(n)) return [0.70, 0.72, 0.76];
-  if (/sym/.test(n)) return [0.55, 0.80, 0.55];
+  if (/inlet|inflow|giris/.test(n)) return [0.12, 0.44, 0.52];
+  if (/outlet|outflow|cikis/.test(n)) return [0.76, 0.36, 0.24];
+  if (/wall|duvar/.test(n)) return [0.68, 0.66, 0.62];
+  if (/sym/.test(n)) return [0.42, 0.64, 0.48];
   let hsh = 0;
   for (let i = 0; i < n.length; i++) hsh = (hsh * 31 + n.charCodeAt(i)) >>> 0;
   return NAME_PAL[hsh % NAME_PAL.length];
@@ -51,10 +51,10 @@ const ESEL = [1.0, 0.50, 0.12];      // seçili kenar
 const niceNum = (v) => { if (!(v > 0) || !isFinite(v)) return 1; const e = 10 ** Math.floor(Math.log10(v)); return Math.round(v / e) * e; };
 /** Kenarın (iki yüz etiketi) sırasız anahtarı: fillet.js edgesOf ile aynı ("a#b", a < b) */
 const pairKey = (e) => (e.a < e.b ? `${e.a}#${e.b}` : `${e.b}#${e.a}`);
-const ROLE = { target: [0.95, 0.78, 0.30], union: [0.35, 0.80, 0.45], subtract: [0.95, 0.35, 0.30], intersect: [0.45, 0.62, 1.0], pattern: [0.75, 0.55, 0.95] };
-// bölge renkleri: akışkanlar mavi tonları, katılar sıcak tonlar (aynı türden birden çok bölge ayırt edilsin)
-const FLUID_PAL = [[0.36, 0.62, 0.94], [0.30, 0.78, 0.86], [0.52, 0.56, 0.95], [0.35, 0.72, 0.70]];
-const SOLID_PAL = [[0.84, 0.60, 0.34], [0.72, 0.72, 0.76], [0.88, 0.48, 0.42], [0.78, 0.70, 0.40], [0.70, 0.55, 0.80]];
+const ROLE = { target: [0.80, 0.62, 0.24], union: [0.24, 0.58, 0.40], subtract: [0.78, 0.28, 0.22], intersect: [0.16, 0.46, 0.56], pattern: [0.58, 0.50, 0.36] };
+// bölge renkleri: akışkanlar mineral petrol tonları, katılar sıcak toprak/metal tonları
+const FLUID_PAL = [[0.16, 0.46, 0.56], [0.24, 0.54, 0.50], [0.29, 0.45, 0.58], [0.34, 0.56, 0.46]];
+const SOLID_PAL = [[0.74, 0.50, 0.30], [0.56, 0.55, 0.52], [0.72, 0.38, 0.30], [0.68, 0.58, 0.34], [0.50, 0.44, 0.38]];
 const KIND_LABEL = { fluid: 'akışkan', solid: 'katı' };
 /** Model birimi etiketi: ölçü alanları ve alan / hacim değerleri model biriminde gösterilir (STL her zaman metre yazılır) */
 const unitOf = () => (ST.model && ST.model.unit === 'mm' ? 'mm' : 'm');
@@ -71,7 +71,7 @@ const MEAS_MODES = {
 const MEAS_RGB = [0.86, 0.22, 0.1];
 // bölge gövdeleri: rol adı ve 3B rengi
 const ROLE_LABEL = { refine: 'inceltme', mrf: 'MRF', porous: 'gözenekli' };
-const ROLE_RGB = { refine: [0.1, 0.82, 0.92], mrf: [0.92, 0.25, 0.78], porous: [0.5, 0.9, 0.2] };   // gövde paletinden ve seçim mavisinden ayrı
+const ROLE_RGB = { refine: [0.06, 0.36, 0.43], mrf: [0.72, 0.36, 0.14], porous: [0.24, 0.48, 0.28] };   // mineral bölge renkleri
 const MRF_SOLVERS = ['simpleFoam', 'pimpleFoam', 'rhoSimpleFoam', 'rhoPimpleFoam'];
 const NO_FVOPTIONS = ['icoFoam', 'potentialFoam', 'dnsFoam', 'solidDisplacementFoam', 'mhdFoam'];
 let measSeq = 0;
@@ -80,7 +80,7 @@ let measSeq = 0;
  *  (constant/regionProperties'i olup çözücüsü başka olan vaka dönüştürme penceresine gider). */
 const chtApp = () => /^chtMultiRegion(Simple)?Foam$/.test((S.summary && S.summary.application) || '');
 function regionColor(kind, k) { const pal = kind === 'fluid' ? FLUID_PAL : SOLID_PAL; return pal[k % pal.length]; }
-const IFACE_COL = [0.74, 0.46, 0.88];      // bölge arayüzleri
+const IFACE_COL = [0.64, 0.46, 0.20];      // bölge arayüzleri
 /** Bölge kimliği → renk (aynı türden bölgeler sırayla farklı ton alır) */
 function regionColors(R) {
   const out = new Map();
@@ -692,7 +692,7 @@ export default async function render(root, ctx) {
     for (const s of list) {
       const meta = metas[s.id];
       stepsBox.appendChild(h('div.cad-step', { class: 'st-' + s.state },
-        h('span.cad-step-n', s.state === 'ok' ? '✓' : s.state === 'warn' ? '!' : meta.n),
+        h('span.cad-step-n', s.state === 'ok' ? icon('check', 11) : s.state === 'warn' ? '!' : meta.n),
         h('div.cad-step-txt', h('b', meta.title), h('span', s.text)),
         meta.act(s)));
       if (s.id === 'mesh' && s.others && s.others.length && stepInfo.bodies) {
@@ -757,7 +757,7 @@ export default async function render(root, ctx) {
     await refreshSummary().catch(() => {});
     const inf = r.info;
     const nTri = inf.nTriangles.toLocaleString(mfLocale());
-    const shut = inf.closed ? 'kapalı ✓' : `${inf.openEdges} açık kenar`;
+    const shut = inf.closed ? 'kapalı' : `${inf.openEdges} açık kenar`;
     const regs = inf.regions.map((x) => x.name).join(', ');
     // çeviri tek kalıbı tanır: 2B eki ayrı bir kalıp
     toast(twoD ? `${r.path} yazıldı (2B): ${nTri} üçgen, ${shut}, bölgeler: ${regs}` : `${r.path} yazıldı: ${nTri} üçgen, ${shut}, bölgeler: ${regs}`, inf.closed ? 'ok' : 'warn', 9000);
@@ -1828,7 +1828,7 @@ export default async function render(root, ctx) {
         role && !role.region ? h('span.cad-role', role) : null,
         depth === 0 && isZoneBody(n) ? h('span.cad-role.cad-zone', { class: 'cad-zone-' + n.role.kind, title: 'Bölge gövdesi: akış alanından çıkarılmaz, mesh\'te ayrı bölge olur' }, ROLE_LABEL[n.role.kind]) : null,
         err ? h('span.badge.error', 'hata') : null,
-        !err && ST.ev.notes.get(n.id) ? h('span.badge.warn', { title: ST.ev.notes.get(n.id) }, '⚠') : null,
+        !err && ST.ev.notes.get(n.id) ? h('span.badge.warn', { title: ST.ev.notes.get(n.id) }, 'uyarı') : null,
         isSketch(n) ? h('button.eye', { type: 'button', title: 'Taslağı düzenle', onclick: (e) => { e.stopPropagation(); editSketch(n.id); } }, icon('sketch', 13)) : null,
         depth === 0 ? h('button.eye', { type: 'button', title: isSketch(n) ? (n.hidden ? 'Taslağı 3B görünümde göster' : 'Taslağı 3B görünümde gizle') : (n.hidden ? 'Göster (dışa aktarıma dahil)' : 'Gizle (dışa aktarılmaz)'), onclick: (e) => {
           e.stopPropagation();
@@ -2142,7 +2142,7 @@ export default async function render(root, ctx) {
     }
     const err = ST.ev.errors.get(n.id);
     if (err) props.appendChild(h('div.error-box', err));
-    else if (ST.ev.notes.get(n.id)) props.appendChild(h('div.warn-box', '⚠ ' + ST.ev.notes.get(n.id)));
+    else if (ST.ev.notes.get(n.id)) props.appendChild(h('div.warn-box', ST.ev.notes.get(n.id)));
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -2254,7 +2254,7 @@ export default async function render(root, ctx) {
         const noteIn = input(p.note || '', (v) => commit((mm) => { const t = String(v).trim(); if (t) mm.params[i].note = t; else delete mm.params[i].note; }), { placeholder: 'açıklama' });
         tb.appendChild(h('div.cad-param',
           nameIn, h('span.faint', '='), exprIn,
-          h('span.cad-pval.mono', { class: err ? 'bad' : '', title: err || '' }, err ? '⚠' : fmtNum(values.get(p.name))),
+          h('span.cad-pval.mono', { class: err ? 'bad' : '', title: err || '' }, err ? 'ERR' : fmtNum(values.get(p.name))),
           noteIn,
           iconBtn('trash', 'Parametreyi sil', () => delParam(p.name), { size: 14 })));
         if (err) tb.appendChild(h('div.cad-param-err', `${p.name}: ${err}`));
@@ -3227,7 +3227,7 @@ export default async function render(root, ctx) {
     result.appendChild(h('div.kv',
       h('span', 'Gövde'), h('span', `${tops.length} üst düzey gövde${tops.length > 1 ? ' (dışa aktarımda birleştirilir)' : ''}`),
       h('span', 'Üçgen / nokta'), h('span', `${me.nTriangles.toLocaleString(mfLocale())} / ${me.nPoints.toLocaleString(mfLocale())}`),
-      h('span', 'Kapalılık'), h('span', closed ? h('span.badge.ok', 'kapalı, manifold ✓') : h('span.badge.error', `${me.nOpen} açık, ${me.nNonManifold} manifold-dışı kenar`)),
+      h('span', 'Kapalılık'), h('span', closed ? h('span.badge.ok', 'kapalı, manifold') : h('span.badge.error', `${me.nOpen} açık, ${me.nNonManifold} manifold-dışı kenar`)),
       h('span', 'Hacim / alan'), h('span', `${fmt(me.volume, 5)} ${U}³ / ${fmt(me.area, 5)} ${U}²`),
       h('span', 'Sınır kutusu'), h('span', `(${mn.map((x) => fmt(x, 4)).join(' ')}) – (${mx.map((x) => fmt(x, 4)).join(' ')})`),
       h('span', 'Boyut'), h('span', mx.map((x, i) => fmt(x - mn[i], 4)).join(' × ') + ' ' + U),
@@ -3336,7 +3336,7 @@ export default async function render(root, ctx) {
     result.appendChild(h('div.kv',
       h('span', 'Model'), h('span', `çok bölgeli: ${nf} akışkan, ${ns} katı bölge`),
       h('span', 'Üçgen / nokta'), h('span', `${me.nTriangles.toLocaleString(mfLocale())} / ${me.nPoints.toLocaleString(mfLocale())}`),
-      h('span', 'Kapalılık'), h('span', ok ? h('span.badge.ok', 'bütün bölgeler kapalı ✓') : h('span.badge.error', open.length ? `kapalı olmayan bölge: ${open.join(', ')}` : `${raw.nOpen} açık kenar`)),
+      h('span', 'Kapalılık'), h('span', ok ? h('span.badge.ok', 'bütün bölgeler kapalı') : h('span.badge.error', open.length ? `kapalı olmayan bölge: ${open.join(', ')}` : `${raw.nOpen} açık kenar`)),
       h('span', 'Arayüzler'), h('span', R.interfaces.length ? R.interfaces.map((q) => `${q.a} ↔ ${q.b} (${fmt(q.area, 3)} ${U}²)`).join(', ') : 'yok'),
       h('span', 'Sınır kutusu'), h('span', `(${mn.map((x) => fmt(x, 4)).join(' ')}) – (${mx.map((x) => fmt(x, 4)).join(' ')})`),
       h('span', 'Boyut'), h('span', mx.map((x, i) => fmt(x - mn[i], 4)).join(' × ') + ' ' + U),

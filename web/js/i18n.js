@@ -13,16 +13,16 @@ const HAS_LETTER = /[A-Za-zçğıöşüÇĞİÖŞÜ]/;
 
 /** Interface languages: code, own name, number/date locale. */
 export const LANGS = [
-  { id: 'tr', name: 'Türkçe', locale: 'tr-TR' },
   { id: 'en', name: 'English', locale: 'en-US' },
+  { id: 'tr', name: 'Türkçe', locale: 'tr-TR' },
   { id: 'de', name: 'Deutsch', locale: 'de-DE' },
   { id: 'es', name: 'Español', locale: 'es-ES' },
   { id: 'zh', name: '中文', locale: 'zh-CN' },
 ];
 const known = (l) => LANGS.some((x) => x.id === l);
 
-let lang = 'tr';
-try { const l = localStorage.getItem(KEY); lang = known(l) ? l : 'tr'; } catch { /* storage blocked */ }
+let lang = 'en';
+try { const l = localStorage.getItem(KEY); lang = known(l) ? l : 'en'; } catch { /* storage blocked */ }
 let loaded = null;         // language whose dictionary is in exact/patterns
 
 let exact = null;          // Map  turkish -> english

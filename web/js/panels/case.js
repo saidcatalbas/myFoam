@@ -6,7 +6,7 @@ import { navigate } from '../actions.js';
 import { drawStarters, createStarter } from './case_starters.js';
 
 export default async function render(root, ctx) {
-  ctx.head.append(btn('Yeni vaka', () => newCaseWizard(), { icon: 'plus', primary: true, small: true }));
+  if (S.case) ctx.head.append(btn('Yeni vaka', () => newCaseWizard(), { icon: 'plus', primary: true, small: true }));
   if (S.case && S.summary) root.appendChild(caseInfo());
   const listSec = section('Vakalar', { actions: [iconBtn('refresh', 'Yenile', () => loadList())] });
   const search = input('', () => draw(), { placeholder: 'Ara…', live: 150 });
@@ -41,20 +41,30 @@ export default async function render(root, ctx) {
 }
 
 function welcome() {
+  const ver = S.env && S.env.version && S.env.version !== '?' ? S.env.version : 'v2606';
   return h('div.welcome',
-    h('div.info-box', h('b', 'myFoam\'a hoş geldiniz. '),
-      'OpenFOAM ', S.env.version, ' ile tüm iş akışı burada: geometri → mesh → fizik → sınır koşulları → sayısal ayarlar → çözüm → sonuçlar. ',
-      'Her adımda ayarlar doğrudan OpenFOAM sözlüklerine yazılır; "Dosyalar" panelinden ham metin olarak da düzenleyebilirsiniz.'),
-    h('div.cards',
-      card('rocket', 'Şablondan yeni vaka', 'Çözücü ve türbülans modeli seçin; tüm sözlükler hazırlanır.', () => newCaseWizard('template')),
-      card('list', 'Tutorial\'dan başla', `${S.env.version} tutorial'larından birini kopyalayın.`, () => newCaseWizard('tutorial')),
-      card('layers', 'Hazır başlangıç vakası', 'Hareketli mesh, kayan arayüz, bindirmeli mesh… mesh\'i ve ayarlarıyla çalışmaya hazır vakalar.', () => newCaseWizard('starter')),
-      card('folder', 'Mevcut vakayı aç', 'WSL veya Windows yolundaki bir vakayı açın.', openPathDialog),
-    ));
+    h('div.welcome-head',
+      h('div.welcome-eyebrow', `OpenFOAM ${ver} · Çalışma alanı`),
+      h('h2.welcome-title', 'Simülasyon vakası başlatın'),
+      h('p.welcome-lead', 'Geometri, mesh, fizik ve sayısal ayarlar doğrudan standart OpenFOAM sözlüklerine yazılır; dilediğiniz an Dosyalar panelinden ham metin olarak düzenleyebilirsiniz.')),
+    h('div.welcome-grid',
+      h('div.welcome-primary',
+        h('span.welcome-primary-label', 'Çözücü şablonu'),
+        h('h3', 'Sıfırdan yeni vaka kur'),
+        h('p', 'Çözücüyü, türbülans veya çok bölgeli ısı transferi modelini ve isteğe bağlı arka plan kutu mesh\'ini seçin; system/, constant/ ve 0/ dizinleri eksiksiz oluşturulur.'),
+        h('div.btn-row',
+          btn('Şablondan yeni vaka', () => newCaseWizard('template'), { primary: true, small: true }),
+          btn('Hazır başlangıç vakaları', () => newCaseWizard('starter'), { small: true }))),
+      h('div.welcome-secondary',
+        welcomeRow('Tutorial\'dan kopyala', `OpenFOAM ${ver} örnek vakalarından birini çalışma klasörüne kopyalayın.`, 'pitzDaily · motorBike · damBreak', () => newCaseWizard('tutorial')),
+        welcomeRow('Mevcut vakayı aç', 'Yerel diskte veya WSL içinde system/ klasörü bulunan bir dizini açın.', 'Windows ve WSL yolları desteklenir', openPathDialog))));
 }
 
-function card(ic, title, text, onClick) {
-  return h('div.pick-card', { onclick: onClick }, h('div.hstack', icon(ic, 18), h('b', title)), h('span', text));
+function welcomeRow(title, desc, meta, onClick) {
+  return h('button.w-action', { type: 'button', onclick: onClick },
+    h('span.w-action-head', h('span', title), icon('arrow', 14)),
+    h('span.w-action-desc', desc),
+    meta ? h('span.w-action-meta', meta) : null);
 }
 
 function caseInfo() {
@@ -162,7 +172,7 @@ export function newCaseWizard(mode = 'template') {
   const body = h('div.stack');
   const content = h('div.stack');
   const nameInp = input('', (v) => { st.name = v; }, { placeholder: 'vaka adı (ör. kanat_profil)', live: 50 });
-  body.append(row('Vaka adı', nameInp), tabs([{ id: 'template', label: 'Çözücü şablonu', icon: 'rocket' }, { id: 'tutorial', label: 'Tutorial', icon: 'list' },
+  body.append(row('Vaka adı', nameInp), tabs([{ id: 'template', label: 'Çözücü şablonu', icon: 'flask' }, { id: 'tutorial', label: 'Tutorial', icon: 'list' },
     { id: 'starter', label: 'Hazır başlangıç vakaları', icon: 'layers' }],
     mode, (m) => { st.mode = m; draw(); }), content);
   const draw = () => {

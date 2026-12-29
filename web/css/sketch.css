@@ -1,8 +1,8 @@
 /* CAD sketcher and sketch-based features (owned by the sketch track). */
 
 /* --- taslak düzenleyicisi (tam ekran katman) --- */
-.sk-overlay { position: fixed; inset: 0; z-index: 850; background: rgba(0, 0, 0, .5); padding: 14px; display: flex; backdrop-filter: blur(2px); }
-.sk-win { flex: 1; min-width: 0; display: grid; grid-template-rows: auto 1fr auto; background: var(--panel); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
+.sk-overlay { position: fixed; inset: 0; z-index: 850; background: var(--scrim); padding: 14px; display: flex; }
+.sk-win { flex: 1; min-width: 0; display: grid; grid-template-rows: auto 1fr auto; background: var(--panel); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
 .sk-head { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--bg-elev); min-width: 0; flex-wrap: wrap; }
 .sk-head > b { font-size: 14px; }
 .sk-head .ico { color: var(--accent); }
@@ -10,12 +10,12 @@
 .sk-tog { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--text-dim); cursor: pointer; user-select: none; }
 .sk-body { display: grid; grid-template-columns: 84px minmax(0, 1fr) 340px; min-height: 0; }
 .sk-tools { display: grid; grid-template-columns: repeat(2, 36px); justify-content: center; align-content: start; gap: 2px; padding: 6px 4px; border-right: 1px solid var(--border); background: var(--bg-elev); overflow-y: auto; }
-.sk-tool { width: 36px; height: 34px; flex: none; display: grid; place-items: center; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text-dim); cursor: pointer; padding: 0; }
-.sk-tool:hover { background: var(--panel-3); color: var(--text); }
+.sk-tool { width: 36px; height: 34px; flex: none; display: grid; place-items: center; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text-dim); cursor: pointer; padding: 0; transition: background-color var(--ease), color var(--ease), border-color var(--ease); }
+.sk-tool:hover { background: var(--panel-2); color: var(--text); }
 .sk-tool.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .sk-tool-sep { grid-column: 1 / -1; height: 1px; background: var(--border); margin: 4px 2px; }
 .sk-tool-head { grid-column: 1 / -1; font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: var(--text-faint); border-top: 1px solid var(--border); margin-top: 4px; padding: 4px 2px 1px; text-align: center; }
-.sk-tip { position: fixed; z-index: 900; max-width: 300px; padding: 6px 9px; background: var(--panel-3); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: var(--shadow); pointer-events: none; display: none; }
+.sk-tip { position: fixed; z-index: 900; max-width: 300px; padding: 6px 10px; background: var(--panel); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: var(--shadow); pointer-events: none; display: none; }
 .sk-tip.on { display: block; }
 .sk-tip-title { font-weight: 600; font-size: var(--fs-sm); }
 .sk-tip-hint { font-size: var(--fs-xs); color: var(--text-dim); margin-top: 2px; line-height: 1.35; }
@@ -41,8 +41,8 @@
 .sk-li .mono { min-width: 42px; }
 .sk-status { display: flex; align-items: center; gap: 12px; padding: 5px 10px; border-top: 1px solid var(--border); background: var(--bg-elev); font-size: var(--fs-sm); min-width: 0; }
 .sk-hint { flex: 1 1 0; min-width: 0; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sk-snap { color: #e8b923; min-width: 84px; text-align: right; white-space: nowrap; }
-.sk-xy { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.sk-snap { color: var(--sk-snap); min-width: 84px; text-align: right; white-space: nowrap; font-family: var(--mono); font-size: var(--fs-xs); }
+.sk-xy { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sk-xy .mono { display: inline-block; min-width: 72px; }
 .sk-coord-in { width: 300px; height: 26px; font-family: var(--mono); font-size: var(--fs-sm); }
 /* kısıtlar ve ölçüler */

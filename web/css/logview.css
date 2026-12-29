@@ -130,16 +130,16 @@ mark.lv-hit {
   align-items: center;
   gap: 2px;
   padding: 2px 2px 2px 8px;
-  background: var(--panel-2);
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow);
-  font-family: var(--font);
+  font-family: var(--mono);
   font-size: var(--fs-xs);
   color: var(--text-dim);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--ease);
   z-index: 2;
 }
 .lv-root:hover .lv-toolbar,
@@ -162,18 +162,19 @@ mark.lv-hit {
   right: 22px;
   bottom: 16px;
   z-index: 2;
-  padding: 4px 12px;
-  font-family: var(--font);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--bg);
+  padding: 5px 12px;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--accent-fg);
   background: var(--accent);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
   cursor: pointer;
+  transition: background-color var(--ease);
 }
-.lv-pill:hover { filter: brightness(1.1); }
+.lv-pill:hover { background: var(--accent-hover); }
 .lv-pill[hidden] { display: none; }
 
 .lv-toast {

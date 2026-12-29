@@ -54,6 +54,7 @@ export function clear(el) { while (el.firstChild) el.removeChild(el.firstChild);
 // icons (24x24, stroke)
 // ---------------------------------------------------------------------------
 const P = {
+  brand: 'M4 8h11a3 3 0 0 0 0-5.5h-1.5M4 12.5h16M4 17h9a2.5 2.5 0 0 1 0 5h-1',
   folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
   cube: 'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10',
   grid: 'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18',
@@ -116,7 +117,6 @@ const P = {
   link: 'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1',
   filter: 'M3 4h18l-7 9v6l-4 2v-8z',
   pin: 'M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
-  ruler: 'M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2',
   palette: 'M12 21a9 9 0 1 1 9-9c0 2.5-2 3-3.5 3H15a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 21zM7.5 11.5h.5M10.5 7.5h.5M15.5 8.5h.5',
   cad: 'M3 3h12v12H3zM9 9h12v12H9z',
   cone: 'M12 3 5 18c0 1.7 3.1 3 7 3s7-1.3 7-3zM5 18c0-1.7 3.1-3 7-3s7 1.3 7 3',
@@ -184,7 +184,7 @@ export function icon(name, size = 16, cls = '') {
   svg.setAttribute('height', size);
   svg.setAttribute('fill', 'none');
   svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-width', '1.5');
   svg.setAttribute('stroke-linecap', 'round');
   svg.setAttribute('stroke-linejoin', 'round');
   svg.setAttribute('class', 'ico ' + cls);
@@ -217,7 +217,8 @@ export function btn(label, onClick, opts = {}) {
 }
 
 export function iconBtn(name, title, onClick, opts = {}) {
-  return btn('', onClick, { icon: name, title, cls: 'icon-btn ' + (opts.cls || ''), iconSize: opts.size || 16, ...opts });
+  const { cls = '', size = 16, ...rest } = opts;
+  return btn('', onClick, { ...rest, icon: name, title, cls: 'icon-btn ' + cls, iconSize: size });
 }
 
 export function badge(text, kind = '') { return h('span.badge', { class: kind }, text); }

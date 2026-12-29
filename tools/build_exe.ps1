@@ -128,29 +128,22 @@ function New-IconPng([int]$s) {
   $g = [System.Drawing.Graphics]::FromImage($bmp)
   $g.SmoothingMode = 'AntiAlias'
   $g.Clear([System.Drawing.Color]::Transparent)
-  $r = [single]($s * 0.2)
+  $r = [single]($s * 0.16)
   $path = New-Object System.Drawing.Drawing2D.GraphicsPath
   $w = [single]($s - 1)
   $path.AddArc(0, 0, $r, $r, 180, 90); $path.AddArc($w - $r, 0, $r, $r, 270, 90)
   $path.AddArc($w - $r, $w - $r, $r, $r, 0, 90); $path.AddArc(0, $w - $r, $r, $r, 90, 90); $path.CloseFigure()
-  $rect = New-Object System.Drawing.RectangleF 0, 0, $s, $s
-  $grad = New-Object System.Drawing.Drawing2D.LinearGradientBrush $rect, ([System.Drawing.Color]::FromArgb(255, 31, 111, 235)), ([System.Drawing.Color]::FromArgb(255, 14, 165, 164)), 45
-  $g.FillPath($grad, $path)
-  # streamlines
-  $pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(150, 255, 255, 255)), ([single]([Math]::Max(1, $s * 0.035)))
-  foreach ($k in 0..2) {
-    $y = $s * (0.30 + 0.2 * $k)
-    $pts = @()
-    foreach ($i in 0..20) { $x = $s * (0.08 + 0.84 * $i / 20); $pts += New-Object System.Drawing.PointF ([single]$x), ([single]($y + $s * 0.05 * [Math]::Sin($i / 20 * 6.283 + $k))) }
-    $g.DrawCurve($pen, [System.Drawing.PointF[]]$pts)
-  }
-  # foam bubbles
-  $wb = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(235, 255, 255, 255))
-  $rim = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(255, 255, 255, 255)), ([single]([Math]::Max(1, $s * 0.02)))
-  foreach ($b in @(@(0.62, 0.30, 0.20), @(0.36, 0.58, 0.15), @(0.70, 0.68, 0.10))) {
-    $d = $s * $b[2] * 2
-    $g.FillEllipse($wb, [single]($s * $b[0] - $d / 2), [single]($s * $b[1] - $d / 2), [single]$d, [single]$d)
-  }
+  $bg = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 15, 92, 110))
+  $g.FillPath($bg, $path)
+  # clean geometric streamlines (matches web SVG favicon & brand mark)
+  $pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(255, 252, 251, 249)), ([single]([Math]::Max(1.3, $s * 0.068)))
+  $pen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
+  $pen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
+  $g.DrawLine($pen, [single]($s * 0.22), [single]($s * 0.34), [single]($s * 0.60), [single]($s * 0.34))
+  $g.DrawArc($pen, [single]($s * 0.49), [single]($s * 0.14), [single]($s * 0.22), [single]($s * 0.20), -90, 180)
+  $g.DrawLine($pen, [single]($s * 0.22), [single]($s * 0.50), [single]($s * 0.78), [single]($s * 0.50))
+  $g.DrawLine($pen, [single]($s * 0.22), [single]($s * 0.66), [single]($s * 0.54), [single]($s * 0.66))
+  $g.DrawArc($pen, [single]($s * 0.44), [single]($s * 0.66), [single]($s * 0.20), [single]($s * 0.19), -90, 180)
   $g.Dispose()
   $ms = New-Object System.IO.MemoryStream
   $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png)

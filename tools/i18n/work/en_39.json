@@ -1,0 +1,23 @@
+{
+ "{0} zaman · t={1}": "{0} times · t={1}",
+ "{0} bilgi": "{0} info",
+ "Hizala / Yasla": "Align / Flush",
+ "Min hizala": "Align min",
+ "bütün bölgeler kapalı": "all regions closed",
+ "kapalı, manifold": "closed, manifold",
+ "Geometri, mesh, fizik ve sayısal ayarlar doğrudan standart OpenFOAM sözlüklerine yazılır; dilediğiniz an Dosyalar panelinden ham metin olarak düzenleyebilirsiniz.": "Geometry, mesh, physics, and numerical settings are written directly to standard OpenFOAM dictionaries; you can edit any file as plain text in the Files panel at any time.",
+ "OpenFOAM {0} · Çalışma alanı": "OpenFOAM {0} · Workbench",
+ "OpenFOAM {0} örnek vakalarından birini çalışma klasörüne kopyalayın.": "Copy one of the OpenFOAM {0} tutorial cases into your working directory.",
+ "Simülasyon vakası başlatın": "Start a simulation case",
+ "Sıfırdan yeni vaka kur": "Set up a new case from scratch",
+ "Tutorial'dan kopyala": "Copy from tutorial",
+ "Windows ve WSL yolları desteklenir": "Windows and WSL paths supported",
+ "Yerel diskte veya WSL içinde system/ klasörü bulunan bir dizini açın.": "Open an existing directory containing a system/ folder on the local disk or in WSL.",
+ "Çözücüyü, türbülans veya çok bölgeli ısı transferi modelini ve isteğe bağlı arka plan kutu mesh'ini seçin; system/, constant/ ve 0/ dizinleri eksiksiz oluşturulur.": "Choose a solver, turbulence or multi-region heat transfer model, and optional background box mesh; system/, constant/, and 0/ are generated ready to run.",
+ "OpenFOAM dosyayı sorunsuz okudu": "OpenFOAM read the file without errors",
+ "çöktü": "crashed",
+ "{0} = {1} · değişiyor": "{0} = {1} · changing",
+ "{0} = {1} · oturdu": "{0} = {1} · settled",
+ "kaydedildi:": "saved:",
+ "Ön kontrol temiz": "Preflight clean"
+}

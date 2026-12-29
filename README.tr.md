@@ -33,8 +33,9 @@ Teknik başvuru: [docs/REFERANS.md](docs/REFERANS.md)
 | **Teşhis** | Kendi hata ayıklama motoru: log ve sözlükleri okur, hatayı sade Türkçe ile açıklar, dosyayı, satırı, yamayı ve 3B konumu gösterir, mümkünse tek tıkla düzeltir. |
 | **Derleyici** | Kendi sınır koşulunuzu, fonksiyon nesnenizi ve çözücünüzü (wmake projeleri) ve kodlu girdileri yazın — Windows'ta da; g++ hataları kendi kodunuzun satırına eşlenir. |
 
-Arayüz **Türkçe, İngilizce, Almanca, İspanyolca ve Çince** kullanılabilir: üst çubuktaki dil düğmesi dili
-istediğiniz an değiştirir. Rehberli turlar (**Rehber** düğmesi) her paneli adım adım tanıtır.
+Arayüz varsayılan olarak **İngilizce** ve **açık tema** ile açılır; üst çubuktan **İngilizce, Türkçe, Almanca,
+İspanyolca ve Çince** dilleri ile koyu/açık tema arasında istediğiniz an geçiş yapılabilir. Rehberli turlar
+(**Rehber** düğmesi) her paneli adım adım tanıtır.
 
 Kayıpsız düzenleme: formlar OpenFOAM sözlüklerinde yalnızca değiştirdiğiniz girdiyi günceller; yorumlar,
 `#include` ve `$makro` satırları kalır; her dosya değiştirilmeden önce yedeklenir.

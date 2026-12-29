@@ -17,6 +17,12 @@ person before they are used for any engineering, safety or business decision.
 OpenCFD Ltd. / The OpenFOAM Foundation). They stay under the
 [GNU General Public License v3 or later](https://www.gnu.org/licenses/gpl-3.0.html), like the originals.
 
+## Bundled fonts (SIL Open Font License 1.1)
+
+`web/fonts/ibm-plex-*.woff2` bundle the self-hosted **IBM Plex Sans** and **IBM Plex Mono** font subsets
+(Copyright IBM Corp.) under the SIL Open Font License 1.1 (full licence in `web/fonts/OFL-IBM-Plex.txt`)
+so the interface renders offline without external network requests.
+
 ## Third-party components in the Windows package
 
 The Windows download (`myFoam-<version>-windows.zip`, published as a GitHub Release asset, not stored in this

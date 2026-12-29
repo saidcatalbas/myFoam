@@ -7709,14 +7709,6 @@
 ]
 },
 {
-"src": "uyarı",
-"kind": "exact",
-"files": [
-"server/devtools.py",
-"server/validation.py"
-]
-},
-{
 "src": "uyarı)",
 "kind": "exact",
 "files": [
@@ -17466,13 +17458,6 @@
 ]
 },
 {
-"src": "hayır",
-"kind": "exact",
-"files": [
-"server/report.py"
-]
-},
-{
 "src": "iç alan",
 "kind": "exact",
 "files": [
@@ -22922,13 +22907,6 @@
 ]
 },
 {
-"src": "Ön kontrol temiz",
-"kind": "exact",
-"files": [
-"server/validate.py"
-]
-},
-{
 "src": "Önce surfaceFeatureExtract çalıştırılmalı (ya da features listesinden kaldırın).",
 "kind": "exact",
 "files": [
@@ -24112,20 +24090,6 @@
 ]
 },
 {
-"src": "myFoam JavaScript gerektirir.",
-"kind": "exact",
-"files": [
-"web/index.html"
-]
-},
-{
-"src": "myFoam — OpenFOAM arayüzü",
-"kind": "exact",
-"files": [
-"web/index.html"
-]
-},
-{
 "src": "Bilinmeyen düzeltme tipi:",
 "kind": "exact",
 "files": [
@@ -24184,10 +24148,11 @@
 ]
 },
 {
-"src": "Ön kontrol temiz ✓",
+"src": "Ön kontrol temiz",
 "kind": "exact",
 "files": [
-"web/js/actions.js"
+"web/js/actions.js",
+"server/validate.py"
 ]
 },
 {
@@ -29757,13 +29722,6 @@
 ]
 },
 {
-"src": "OpenFOAM {0} için web arayüzü · sürüm {1}",
-"kind": "pattern",
-"files": [
-"web/js/main.js"
-]
-},
-{
 "src": "Panel yüklenemedi:",
 "kind": "exact",
 "files": [
@@ -30063,12 +30021,13 @@
 "kind": "pattern",
 "files": [
 "web/js/main.js",
+"web/js/panels/boundary.js",
 "web/js/panels/diagnostics.js",
 "web/js/panels/plots.js"
 ]
 },
 {
-"src": "{0} zaman · son {1}",
+"src": "{0} zaman · t={1}",
 "kind": "pattern",
 "files": [
 "web/js/main.js"
@@ -30496,6 +30455,13 @@
 },
 {
 "src": "{0} alan güncellendi. Giriş hızı ve basınç değerlerini kontrol edin!",
+"kind": "pattern",
+"files": [
+"web/js/panels/boundary.js"
+]
+},
+{
+"src": "{0} bilgi",
 "kind": "pattern",
 "files": [
 "web/js/panels/boundary.js"
@@ -32749,6 +32715,13 @@
 ]
 },
 {
+"src": "Hizala / Yasla",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
 "src": "Hiçbir bölge akışkan değil: yalnızca katılarda ısı iletimi çözülür. İçinden akış geçen gövdenin türünü \"akışkan\" yapın.",
 "kind": "exact",
 "files": [
@@ -33218,6 +33191,13 @@
 },
 {
 "src": "Mevcut gövdeyle işlem",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js"
+]
+},
+{
+"src": "Min hizala",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -34722,7 +34702,7 @@
 ]
 },
 {
-"src": "bütün bölgeler kapalı ✓",
+"src": "bütün bölgeler kapalı",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -34841,6 +34821,14 @@
 ]
 },
 {
+"src": "kapalı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"web/js/panels/geometry.js"
+]
+},
+{
 "src": "kapalı olmayan bölge: {0}",
 "kind": "pattern",
 "files": [
@@ -34848,14 +34836,7 @@
 ]
 },
 {
-"src": "kapalı ✓",
-"kind": "exact",
-"files": [
-"web/js/panels/cad.js"
-]
-},
-{
-"src": "kapalı, manifold ✓",
+"src": "kapalı, manifold",
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
@@ -34929,6 +34910,15 @@
 "kind": "exact",
 "files": [
 "web/js/panels/cad.js"
+]
+},
+{
+"src": "uyarı",
+"kind": "exact",
+"files": [
+"web/js/panels/cad.js",
+"server/devtools.py",
+"server/validation.py"
 ]
 },
 {
@@ -35955,7 +35945,7 @@
 ]
 },
 {
-"src": "Hareketli mesh, kayan arayüz, bindirmeli mesh… mesh'i ve ayarlarıyla çalışmaya hazır vakalar.",
+"src": "Geometri, mesh, fizik ve sayısal ayarlar doğrudan standart OpenFOAM sözlüklerine yazılır; dilediğiniz an Dosyalar panelinden ham metin olarak düzenleyebilirsiniz.",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -35976,21 +35966,7 @@
 ]
 },
 {
-"src": "Hazır başlangıç vakası",
-"kind": "exact",
-"files": [
-"web/js/panels/case.js"
-]
-},
-{
 "src": "Henüz vaka yok. \"Yeni vaka\" ile başlayın.",
-"kind": "exact",
-"files": [
-"web/js/panels/case.js"
-]
-},
-{
-"src": "Her adımda ayarlar doğrudan OpenFOAM sözlüklerine yazılır; \"Dosyalar\" panelinden ham metin olarak da düzenleyebilirsiniz.",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -36118,7 +36094,28 @@
 ]
 },
 {
+"src": "OpenFOAM {0} · Çalışma alanı",
+"kind": "pattern",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "OpenFOAM {0} örnek vakalarından birini çalışma klasörüne kopyalayın.",
+"kind": "pattern",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
 "src": "Silinecek bir şey yoktu",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "Simülasyon vakası başlatın",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -36133,6 +36130,13 @@
 },
 {
 "src": "Sütunlar: ad · tür · malzeme · ısı üretimi [W] (yalnız katı). İlk akışkan bölge, hiçbir hücre bölgesine girmeyen hücreleri alır.",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
+]
+},
+{
+"src": "Sıfırdan yeni vaka kur",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -36160,7 +36164,7 @@
 ]
 },
 {
-"src": "Tutorial'dan başla",
+"src": "Tutorial'dan kopyala",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -36242,14 +36246,14 @@
 ]
 },
 {
-"src": "WSL veya Windows yolundaki bir vakayı açın.",
+"src": "Windows",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
 ]
 },
 {
-"src": "Windows",
+"src": "Windows ve WSL yolları desteklenir",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -36284,6 +36288,13 @@
 "web/js/panels/physics_motion.js",
 "web/js/panels/plots.js",
 "web/js/panels/report.js"
+]
+},
+{
+"src": "Yerel diskte veya WSL içinde system/ klasörü bulunan bir dizini açın.",
+"kind": "exact",
+"files": [
+"web/js/panels/case.js"
 ]
 },
 {
@@ -36327,13 +36338,6 @@
 ]
 },
 {
-"src": "ile tüm iş akışı burada: geometri → mesh → fizik → sınır koşulları → sayısal ayarlar → çözüm → sonuçlar.",
-"kind": "exact",
-"files": [
-"web/js/panels/case.js"
-]
-},
-{
 "src": "kararlı",
 "kind": "exact",
 "files": [
@@ -36350,13 +36354,6 @@
 },
 {
 "src": "mesh yok",
-"kind": "exact",
-"files": [
-"web/js/panels/case.js"
-]
-},
-{
-"src": "myFoam'a hoş geldiniz.",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -36398,13 +36395,6 @@
 ]
 },
 {
-"src": "{0} tutorial'larından birini kopyalayın.",
-"kind": "pattern",
-"files": [
-"web/js/panels/case.js"
-]
-},
-{
 "src": "· türbülans",
 "kind": "exact",
 "files": [
@@ -36420,14 +36410,14 @@
 ]
 },
 {
-"src": "Çözücü ve türbülans modeli seçin; tüm sözlükler hazırlanır.",
+"src": "Çözücü şablonu",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
 ]
 },
 {
-"src": "Çözücü şablonu",
+"src": "Çözücüyü, türbülans veya çok bölgeli ısı transferi modelini ve isteğe bağlı arka plan kutu mesh'ini seçin; system/, constant/ ve 0/ dizinleri eksiksiz oluşturulur.",
 "kind": "exact",
 "files": [
 "web/js/panels/case.js"
@@ -38274,6 +38264,15 @@
 ]
 },
 {
+"src": "hazır",
+"kind": "exact",
+"files": [
+"web/js/panels/dev.js",
+"web/js/panels/study.js",
+"server/app.py"
+]
+},
+{
 "src": "kaynak: {0}",
 "kind": "pattern",
 "files": [
@@ -39336,7 +39335,7 @@
 ]
 },
 {
-"src": "OpenFOAM dosyayı sorunsuz okudu ✓",
+"src": "OpenFOAM dosyayı sorunsuz okudu",
 "kind": "exact",
 "files": [
 "web/js/panels/files.js"
@@ -39715,13 +39714,6 @@
 },
 {
 "src": "inç → m",
-"kind": "exact",
-"files": [
-"web/js/panels/geometry.js"
-]
-},
-{
-"src": "kapalı",
 "kind": "exact",
 "files": [
 "web/js/panels/geometry.js"
@@ -44853,10 +44845,12 @@
 ]
 },
 {
-"src": "yakınsadı ✓",
+"src": "yakınsadı",
 "kind": "exact",
 "files": [
-"web/js/panels/plots.js"
+"web/js/panels/plots.js",
+"web/js/panels/run.js",
+"web/js/panels/study.js"
 ]
 },
 {
@@ -44874,7 +44868,7 @@
 ]
 },
 {
-"src": "çöktü ✗",
+"src": "çöktü",
 "kind": "exact",
 "files": [
 "web/js/panels/plots.js"
@@ -45549,6 +45543,14 @@
 "kind": "exact",
 "files": [
 "web/js/panels/post.js"
+]
+},
+{
+"src": "hayır",
+"kind": "exact",
+"files": [
+"web/js/panels/post.js",
+"server/report.py"
 ]
 },
 {
@@ -48701,14 +48703,6 @@
 ]
 },
 {
-"src": "yakınsadı",
-"kind": "exact",
-"files": [
-"web/js/panels/run.js",
-"web/js/panels/study.js"
-]
-},
-{
 "src": "yakınsadı · t={0} (endTime {1})",
 "kind": "pattern",
 "files": [
@@ -48731,14 +48725,14 @@
 ]
 },
 {
-"src": "{0} = {1} ↕ değişiyor",
+"src": "{0} = {1} · değişiyor",
 "kind": "pattern",
 "files": [
 "web/js/panels/run.js"
 ]
 },
 {
-"src": "{0} = {1} ✓ oturdu",
+"src": "{0} = {1} · oturdu",
 "kind": "pattern",
 "files": [
 "web/js/panels/run.js"
@@ -50069,14 +50063,6 @@
 "kind": "exact",
 "files": [
 "web/js/panels/study.js"
-]
-},
-{
-"src": "hazır",
-"kind": "exact",
-"files": [
-"web/js/panels/study.js",
-"server/app.py"
 ]
 },
 {
@@ -52365,7 +52351,7 @@
 ]
 },
 {
-"src": "✓ kaydedildi:",
+"src": "kaydedildi:",
 "kind": "exact",
 "files": [
 "web/js/store.js"

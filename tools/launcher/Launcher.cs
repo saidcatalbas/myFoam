@@ -1687,36 +1687,36 @@ namespace MyFoam
             FormBorderStyle = FormBorderStyle.None;
             StartPosition = FormStartPosition.CenterScreen;
             Size = new Size(420, 182);
-            BackColor = Color.FromArgb(22, 27, 34);
+            BackColor = Color.FromArgb(246, 244, 240);
             ShowInTaskbar = true;
             Text = "myFoam";
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             Label t = new Label();
             t.Text = "myFoam";
             t.Font = new Font("Segoe UI Semibold", 22f);
-            t.ForeColor = Color.FromArgb(88, 166, 255);
+            t.ForeColor = Color.FromArgb(22, 22, 20);
             t.AutoSize = true;
-            t.Location = new Point(24, 22);
+            t.Location = new Point(26, 22);
             Label s = new Label();
-            s.Text = "OpenFOAM v2606 arayüzü";
+            s.Text = "OpenFOAM v2606 workbench";
             s.Font = new Font("Segoe UI", 10f);
-            s.ForeColor = Color.FromArgb(139, 148, 158);
+            s.ForeColor = Color.FromArgb(87, 83, 78);
             s.AutoSize = true;
             s.Location = new Point(28, 66);
             status = new Label();
-            status.Text = "Başlatılıyor…";
-            status.Font = new Font("Segoe UI", 9.5f);
-            status.ForeColor = Color.FromArgb(201, 209, 217);
+            status.Text = "Starting…";
+            status.Font = new Font("Consolas", 9.5f);
+            status.ForeColor = Color.FromArgb(15, 92, 110);
             status.AutoSize = false;
-            status.Size = new Size(372, 30);
+            status.Size = new Size(368, 28);
             status.Location = new Point(28, 112);
             Controls.Add(t);
             Controls.Add(s);
             Controls.Add(status);
             Label a = new Label();
-            a.Text = Launcher.Author + " · özgür yazılım (The Unlicense)";
+            a.Text = Launcher.Author + " · Free software (The Unlicense)";
             a.Font = new Font("Segoe UI", 8f);
-            a.ForeColor = Color.FromArgb(110, 118, 129);
+            a.ForeColor = Color.FromArgb(135, 130, 122);
             a.AutoSize = true;
             a.Location = new Point(28, 150);
             Controls.Add(a);
@@ -1725,8 +1725,8 @@ namespace MyFoam
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-            using (Pen p = new Pen(Color.FromArgb(48, 54, 61))) e.Graphics.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
-            using (Brush b = new SolidBrush(Color.FromArgb(88, 166, 255))) e.Graphics.FillRectangle(b, 0, Height - 4, Width, 4);
+            using (Pen p = new Pen(Color.FromArgb(201, 194, 182))) e.Graphics.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+            using (Brush b = new SolidBrush(Color.FromArgb(15, 92, 110))) e.Graphics.FillRectangle(b, 0, Height - 3, Width, 3);
         }
     }
 }

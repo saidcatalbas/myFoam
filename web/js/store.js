@@ -179,7 +179,7 @@ let savedTimer = null;
 function saved(file) {
   const el = document.getElementById('save-indicator');
   if (!el) return;
-  el.textContent = '✓ kaydedildi: ' + file;
+  el.textContent = 'kaydedildi: ' + file;
   el.classList.add('show');
   clearTimeout(savedTimer);
   savedTimer = setTimeout(() => el.classList.remove('show'), 1800);

@@ -47,7 +47,7 @@ let logView = null;
 let consoleJob = null;
 
 async function boot() {
-  const theme = localStorage.getItem('myfoam.theme') || 'dark';
+  const theme = localStorage.getItem('myfoam.theme') || 'light';
   document.documentElement.dataset.theme = theme;
   await initI18n();
   buildLayout();
@@ -86,7 +86,7 @@ function buildLayout() {
     h('div#split-h.splitter-y'),
     h('footer#console'));
   document.body.appendChild(app);
-  const pw = +localStorage.getItem('myfoam.panelW') || 470;
+  const pw = +localStorage.getItem('myfoam.panelW') || 496;
   const ch = +localStorage.getItem('myfoam.consoleH') || 210;
   document.documentElement.style.setProperty('--panel-w', pw + 'px');
   document.documentElement.style.setProperty('--console-h', ch + 'px');
@@ -131,7 +131,7 @@ function buildNav() {
   for (const p of PANELS) {
     if (p.group !== group) { group = p.group; nav.appendChild(h('div.nav-group', group)); }
     const item = h('button.nav-item', { type: 'button', dataset: { panel: p.id }, title: p.label },
-      icon(p.icon, 17), h('span.nav-label', p.label), h('span.nav-dot'));
+      icon(p.icon, 15), h('span.nav-label', p.label), h('span.nav-dot'));
     item.addEventListener('click', () => showPanel(p.id));
     nav.appendChild(item);
   }
@@ -186,7 +186,9 @@ export async function showPanel(id, focus) {
   for (const el of document.querySelectorAll('.nav-item')) el.classList.toggle('active', el.dataset.panel === id);
   clear(host);
   const meta = PANELS.find((p) => p.id === id);
-  const head = h('div.panel-head', icon(meta.icon, 18), h('h2', meta.label), h('div.panel-head-actions'));
+  const head = h('div.panel-head',
+    h('div.panel-head-title', h('span.panel-eyebrow', meta.group), h('h2', meta.label)),
+    h('div.panel-head-actions'));
   const body = h('div.panel-body');
   host.append(head, body);
   host.scrollTop = 0;
@@ -247,23 +249,28 @@ function renderTopbar() {
     ]);
   });
   const run = runningJob();
+  const metrics = [];
+  if (sm && sm.application) metrics.push(h('span.tb-metric', { title: 'Çözücü' }, h('b', sm.application)));
+  if (sm && sm.mesh && sm.mesh.nCells) metrics.push(h('span.tb-metric', { title: 'Hücre sayısı' }, fmtCells(sm.mesh.nCells)));
+  if (sm && sm.times && sm.times.length) metrics.push(h('span.tb-metric', { title: 'Zaman klasörleri' }, `${sm.times.length} zaman · t=${sm.times[sm.times.length - 1]}`));
+  const verTag = env.version && env.version !== '?' ? env.version : (env.serverVersion ? `v${env.serverVersion}` : '');
   tb.append(
-    h('div.brand', h('span.logo', '◈'), h('span', 'myFoam'), h('span.ver', `OpenFOAM ${env.version || '?'}`)),
+    h('div.brand', h('span.logo', icon('brand', 17)), h('span', 'myFoam'), verTag ? h('span.ver', verTag) : null),
+    h('span.tb-sep'),
     caseBtn,
-    sm && sm.application ? h('span.chip', { title: 'Çözücü' }, icon('flask', 13), sm.application) : null,
     isMultiRegion() ? regionChip() : null,
-    sm && sm.mesh && sm.mesh.nCells ? h('span.chip', { title: 'Hücre sayısı' }, icon('grid', 13), fmtCells(sm.mesh.nCells)) : null,
-    sm && sm.times && sm.times.length ? h('span.chip', { title: 'Zaman klasörleri' }, icon('clock', 13), `${sm.times.length} zaman · son ${sm.times[sm.times.length - 1]}`) : null,
+    metrics.length ? h('div.tb-strip', ...metrics) : null,
     h('div.tb-spacer'),
-    S.case ? btn('Ön kontrol', () => validateCase().then(() => showPanel('diagnostics')), { icon: 'check', small: true, title: 'Kurulumu çalıştırmadan denetle' }) : null,
+    S.case ? btn('Ön kontrol', () => validateCase().then(() => showPanel('diagnostics')), { small: true, title: 'Kurulumu çalıştırmadan denetle' }) : null,
     S.case ? btn(run ? 'Çalışıyor…' : 'Çalıştır', () => showPanel('run'), { icon: 'play', small: true, primary: !run, cls: run ? 'running' : '' }) : null,
     run ? iconBtn('stop', 'Durdur (yaz ve dur)', () => api.post('jobs/stop', { id: run.id, mode: 'write' })) : null,
     tourButton(),
+    h('span.tb-sep'),
     h('span#conn.conn', { title: 'Sunucu bağlantısı', class: S.connected ? 'on' : '' }),
     // language menu: the button shows the active language; names are written in their own language
-    h('button.btn.sm.lang-btn', {
+    h('button.btn.sm.ghost.lang-btn', {
       type: 'button', dataset: { i18nSkip: '' },
-      title: 'Dil / Language / Sprache / Idioma / 语言',
+      title: 'Language / Dil / Sprache / Idioma / 语言',
       onclick: (e) => {
         const m = menu(e.currentTarget, LANGS.map((l) => ({
           label: l.name, icon: l.id === getLang() ? 'check' : null,
@@ -293,8 +300,8 @@ const CONTACT = 'saidcatalbas@gmail.com';
 function openAbout() {
   const env = S.env || {};
   const body = h('div.about',
-    h('div.about-head', h('span.about-logo', '◈'),
-      h('div', h('div.about-name', 'myFoam'), h('div.about-sub', `OpenFOAM ${env.version || 'v2606'} için web arayüzü · sürüm ${env.serverVersion || '?'}`))),
+    h('div.about-head', h('span.about-logo', icon('brand', 22)),
+      h('div', h('div.about-name', 'myFoam'), h('div.about-sub', `OpenFOAM ${env.version || 'v2606'} · v${env.serverVersion || '?'}`))),
     h('p.about-author', h('b', AUTHOR), ' tarafından üretilmiştir.'),
     h('div.about-license', icon('info', 15),
       h('div', h('b', 'Özgür yazılım — kamu malı (The Unlicense).'),
@@ -387,8 +394,8 @@ function refreshJobSelect() {
   clear(sel);
   if (!jobs.length) sel.appendChild(h('option', { value: '' }, 'iş yok'));
   for (const j of jobs) {
-    const st = { running: '●', queued: '○', done: '✓', failed: '✗', stopped: '■' }[j.status] || '';
-    sel.appendChild(h('option', { value: j.id, selected: j.id === consoleJob }, `${st} ${j.title}`));
+    const st = { running: '[RUN]', queued: '[...]', done: '[OK]', failed: '[ERR]', stopped: '[STOP]' }[j.status] || '';
+    sel.appendChild(h('option', { value: j.id, selected: j.id === consoleJob }, `${st} ${j.title}`.trim()));
   }
 }
 

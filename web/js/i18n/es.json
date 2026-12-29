@@ -4381,6 +4381,20 @@
   "Çıkışlar (outlets)": "Salidas (outlets)",
   "Üst sınırı 0 yap": "Fijar máximo en 0",
   "İçe oy (dış ölçü korunur)": "Ahuecar hacia dentro (se conservan dimensiones exteriores)",
+  "Hizala / Yasla": "Alinear / Enrasar",
+  "Min hizala": "Alinear mín",
+  "bütün bölgeler kapalı": "todas las regiones cerradas",
+  "kapalı, manifold": "cerrado, variedad",
+  "Geometri, mesh, fizik ve sayısal ayarlar doğrudan standart OpenFOAM sözlüklerine yazılır; dilediğiniz an Dosyalar panelinden ham metin olarak düzenleyebilirsiniz.": "La geometría, la malla, la física y los ajustes numéricos se escriben directamente en diccionarios estándar de OpenFOAM; puede editar cualquier archivo en texto plano desde el panel Archivos.",
+  "Simülasyon vakası başlatın": "Iniciar un caso de simulación",
+  "Sıfırdan yeni vaka kur": "Configurar un caso nuevo desde cero",
+  "Tutorial'dan kopyala": "Copiar desde tutorial",
+  "Windows ve WSL yolları desteklenir": "Compatible con rutas de Windows y WSL",
+  "Yerel diskte veya WSL içinde system/ klasörü bulunan bir dizini açın.": "Abra un directorio existente con una carpeta system/ en el disco local o en WSL.",
+  "Çözücüyü, türbülans veya çok bölgeli ısı transferi modelini ve isteğe bağlı arka plan kutu mesh'ini seçin; system/, constant/ ve 0/ dizinleri eksiksiz oluşturulur.": "Elija un solucionador, un modelo de turbulencia o transferencia de calor multirregión y una malla de fondo opcional; system/, constant/ y 0/ se generan listos para ejecutar.",
+  "OpenFOAM dosyayı sorunsuz okudu": "OpenFOAM leyó el archivo sin errores",
+  "çöktü": "falló",
+  "kaydedildi:": "guardado:",
   "Zaman klasörleri": "Directorios de tiempo",
   "iş yok": "sin ejecuciones",
   "k hücre": "k celdas",
@@ -7107,6 +7121,10 @@
    "¿Eliminar el perfil \"{0}\"? (Los archivos remotos y los registros de trabajos no se eliminan.)"
   ],
   [
+   "OpenFOAM {0} örnek vakalarından birini çalışma klasörüne kopyalayın.",
+   "Copie uno de los casos tutorial de OpenFOAM {0} a su directorio de trabajo."
+  ],
+  [
    "{0} alan güncellendi. Giriş hızı ve basınç değerlerini kontrol edin!",
    "{0} campos actualizados. ¡Compruebe los valores de velocidad y presión de entrada!"
   ],
@@ -8987,6 +9005,10 @@
    "Nombre de modelo CAD no válido: {0}"
   ],
   [
+   "OpenFOAM {0} · Çalışma alanı",
+   "OpenFOAM {0} · Espacio de trabajo"
+  ],
+  [
    "Kendi kütüphaneleriniz ({0})",
    "Sus propias bibliotecas ({0})"
   ],
@@ -10247,6 +10269,10 @@
    "{0} (no enviado)"
   ],
   [
+   "{0} = {1} · değişiyor",
+   "{0} = {1} · cambiando"
+  ],
+  [
    "{0}/{1} tipini '{2}' yap",
    "Establecer el tipo de {0}/{1} en '{2}'"
   ],
@@ -10571,6 +10597,10 @@
    "Cargando {0}…"
   ],
   [
+   "{0} = {1} · oturdu",
+   "{0} = {1} · estabilizado"
+  ],
+  [
    "{0} yüz seçili:",
    "{0} caras seleccionadas:"
   ],
@@ -10685,6 +10715,10 @@
   [
    "{0} gönderildi",
    "{0} enviado"
+  ],
+  [
+   "{0} zaman · t={1}",
+   "{0} tiempos · t={1}"
   ],
   [
    "{0} açık kenar",
@@ -11153,6 +11187,10 @@
   [
    "· ad: {0}",
    "· nombre: {0}"
+  ],
+  [
+   "{0} bilgi",
+   "{0} info"
   ],
   [
    "{0} uyarı",

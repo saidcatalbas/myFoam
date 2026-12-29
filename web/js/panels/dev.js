@@ -75,7 +75,7 @@ export default async function render(root, ctx) {
     const info = await api.get('dev/projects');
     const tool = h('div.info-box.dev-tool',
       h('div', h('b', `OpenFOAM ${info.version}`), ' · derleyici ', h('span.mono', info.compiler || 'YOK'), ' · wmake ',
-        info.wmake ? h('span.ok-text', '✓') : h('span.err-text', 'YOK')),
+        info.wmake ? h('span.ok-text', 'hazır') : h('span.err-text', 'YOK')),
       h('div.faint', 'Proje kökü: ', h('span.mono', info.root), ' ',
         iconBtn('copy', 'Windows yolunu kopyala', () => { navigator.clipboard?.writeText(info.rootWin); toast('Yol kopyalandı', 'ok', 1200); })),
       h('div.faint', 'Kütüphaneler → ', h('span.mono', info.userLibBin || '?'), ' · uygulamalar → ', h('span.mono', info.userAppBin || '?')));

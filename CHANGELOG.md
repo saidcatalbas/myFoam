@@ -2,6 +2,16 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
+## 1.14.0 — 2026-12-29
+
+- **Complete UI redesign (Light theme & English by default).**
+  - **Default theme & language:** fresh launches now open in the warm light theme (`#F6F4F0` drafting paper, `#161614` ink) and **English** (`en`), while dark mode (matte warm charcoal `#121211`, `#ECEBE6` ink) and all five languages (`en`, `tr`, `de`, `es`, `zh`) remain one click away in the top bar.
+  - **Surface, colour & divider discipline:** ~90% neutral architectural surfaces, one single deep Prussian petrol accent (`#0F5C6E` light / `#4BA8BC` dark) reserved for primary actions and active states, zero purple/violet/indigo/pink gradients, zero neon glows, zero `backdrop-filter` glassmorphism, and flat hairline-divided sections eliminating nested card-in-card boxes.
+  - **Offline technical typography:** bundled self-hosted **IBM Plex Sans** (400/500/600, Latin + Latin-Ext + Greek) and **IBM Plex Mono** (400/500/600, Latin + Latin-Ext) in `web/fonts/` (SIL OFL 1.1, works 100% offline), with `tabular-nums` across all numeric readouts, tables, coordinates and solver metrics, tight-tracked headings (`-0.025em`), wide-tracked mono uppercase eyebrows, and a 4px/8px spacing rhythm.
+  - **Asymmetric workspace landing & topbar instrument rail:** replaced the generic welcome banner and symmetrical 4-card grid with an asymmetric two-column engineering start layout; replaced rounded topbar pill chips with a hairline-divided monospace telemetry strip.
+  - **Iconography, charts, 2D sketcher & 3D palettes:** unified all icons to crisp `1.5px` line stroke with a new geometric streamline mark; removed decorative emojis; replaced purple/pink/neon chart, CAD zone, region, and 3D scene colours with high-contrast mineral/journal palettes; made the 2D CAD sketcher canvas fully theme-aware for light drafting paper.
+  - **Windows launcher & icon:** updated the `myFoam.exe` splash window to match the warm light English theme and redrew the application icon without neon gradients.
+
 ## 1.13.0 — 2026-12-23
 
 - **3D Shell (wall thickness) operation.** Hollow any closed body inward (keeping outer dimensions — enclosures, ducts,
