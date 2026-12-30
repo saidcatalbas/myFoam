@@ -426,10 +426,15 @@ SOLID_MATERIALS = {
     "copper": {"label": "Bakır", "rho": 8960, "Cp": 385, "kappa": 398, "molWeight": 63.55},
     "steel": {"label": "Karbon çeliği", "rho": 7850, "Cp": 490, "kappa": 50, "molWeight": 55.85},
     "stainless": {"label": "Paslanmaz çelik", "rho": 8000, "Cp": 500, "kappa": 16, "molWeight": 55.85},
+    "ss304": {"label": "Paslanmaz çelik (SS304)", "rho": 7900, "Cp": 500, "kappa": 16.2, "molWeight": 55.85},
+    "ss316": {"label": "Paslanmaz çelik (SS316)", "rho": 8000, "Cp": 500, "kappa": 16.3, "molWeight": 55.85},
+    "brass": {"label": "Pirinç", "rho": 8500, "Cp": 380, "kappa": 109, "molWeight": 64.0},
+    "titanium": {"label": "Titanyum", "rho": 4500, "Cp": 520, "kappa": 21.9, "molWeight": 47.87},
     "silicon": {"label": "Silisyum", "rho": 2330, "Cp": 705, "kappa": 148, "molWeight": 28.09},
     "fr4": {"label": "FR-4 (devre kartı)", "rho": 1850, "Cp": 1100, "kappa": 0.3, "molWeight": 50},
     "glass": {"label": "Cam", "rho": 2500, "Cp": 840, "kappa": 1.0, "molWeight": 60},
     "plastic": {"label": "Plastik (ABS)", "rho": 1050, "Cp": 1400, "kappa": 0.17, "molWeight": 50},
+    "insulation": {"label": "Isı yalıtımı (cam/taş yünü)", "rho": 80, "Cp": 840, "kappa": 0.04, "molWeight": 50},
     "concrete": {"label": "Beton", "rho": 2300, "Cp": 880, "kappa": 1.4, "molWeight": 50},
 }
 CHT_FLUIDS = {"air": "Hava (ideal gaz)", "water": "Su (sabit yoğunluk)"}

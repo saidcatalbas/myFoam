@@ -1,0 +1,427 @@
+[
+ {
+  "src": "Isı yalıtımı (cam/taş yünü)",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Paslanmaz çelik (SS304)",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Paslanmaz çelik (SS316)",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Pirinç",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Titanyum",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "1 · SİMÜLASYON TANIMI",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "2 · PLAN VE VARSAYIMLAR",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "3 · YÜRÜTME VE SONUÇLAR",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "3B CAD modeli ve STL üretiliyor…",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "3B Sonuçları aç",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "AI modülü yüklenemedi: {0}",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "AI çözüm: {0}",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "API anahtarı",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Ayarları gizle",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Bağlantıyı kaydet",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Bionic, Ollama, LM Studio, llama-server (GGUF) ve tüm OpenAI uyumlu uçlarla çalışır.",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Bitiş süresi [s]:",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Bölgeler / Malzeme",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "CAD modelini aç",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Dikte",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Doğrudan blockMesh kanalı",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Enerji dengesi",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "HAM JSON PLAN (myfoam.plan.v1)",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Hazır örnek yükle…",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Hızlı (kaba)",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Isı geçişi Q",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "JSON doğrula ve uygula",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "JSON düzenle",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "JSON gizle",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "JSON hatası: {0}",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Kayıtlı (değiştirmek için yazın)",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Kur, meshle, çöz ve raporla",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Mesh işi başarısız ({0}) — konsolu ve Teşhis panelini inceleyin.",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Mesh kalitesi:",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Mesh sözlükleri yazılıyor…",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Metinde belirtilmeyen parametreler (onaylayın veya değiştirin)",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Model bağlantısı",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Model bağlantısı kaydedildi",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Modelleri getir",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Plan doğrulandı",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Plan oluştur",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Plan üretildi ({0})",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Plan üretildi ({0}, otomatik düzeltildi)",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Rapor ({0})",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Simülasyon Diktesi",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Simülasyon diktesi (Ctrl+K): metinden CAD, mesh, çözüm ve rapor",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Simülasyon ve rapor tamamlandı",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Sonuç özeti ve rapor",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Sonuçlar hesaplanıyor ve rapor üretiliyor…",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Standart",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Sunucu model listesi döndürmedi; model adını elle yazabilirsiniz.",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Sunucu önayarı",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Sınır koşulları ve ön kontrol",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Sınır koşulları yazılıyor…",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Tahmini Re",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Tamamlandı ({0})",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Vaka / Çözücü",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Vaka kuruldu ve meshlendi. Sınır koşullarını inceleyip çalıştırabilirsiniz.",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Vaka oluşturuluyor…",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Vaka ve CAD geometrisi",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Yalnızca kur ve meshle",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Yerel veya uzak model yapılandırılmadı",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "arka plan {0}{1}",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "t = {0} · {1} rapor",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "y+ maks",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "{0} (akışkan) +",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "{0} (tek bölge)",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "{0} T_maks",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "{0} bölge, {1} arayüz ({2} üçgen)",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "{0} bölge/yama grubu · ön kontrol: {1} hata, {2} uyarı",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "{0} model bulundu",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "{0} çalışıyor (konsoldan canlı izleyebilirsiniz)…",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "{0} üçgen{1}",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Çalışıyor ({0})…",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Çözücü ({0})",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Çözüm durdu ({0}) — Teşhis panelini inceleyin.",
+  "kind": "pattern",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Çözüm tamamlandı",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Önce simülasyon tanımını yazın.",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Örnek: Et kalınlığı 2 mm olan bir L borunun uzunlukları 12 cm. Boru malzemesi SS304, dışını saran 1.5 mm kaplama bakır. İçinden oda sıcaklığında su akıyor, dış ortam 65 derece. Çıkış sıcaklığını ve basınç düşüşünü hesapla.",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "ör. qwen2.5:14b, gemma3:12b",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "İnce",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "İsteğe bağlı Bearer API anahtarı",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "İterasyon:",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Δp (statik)",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ },
+ {
+  "src": "Δp (toplam)",
+  "kind": "exact",
+  "file": "web/js/ai.js"
+ }
+]

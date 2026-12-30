@@ -1,0 +1,451 @@
+[
+  {
+    "k": "Isı yalıtımı (cam/taş yünü)",
+    "en": "Thermal insulation (glass/mineral wool)"
+  },
+  {
+    "k": "Paslanmaz çelik (SS304)",
+    "en": "Stainless steel (SS304)"
+  },
+  {
+    "k": "Paslanmaz çelik (SS316)",
+    "en": "Stainless steel (SS316)"
+  },
+  {
+    "k": "Pirinç",
+    "en": "Brass"
+  },
+  {
+    "k": "Titanyum",
+    "en": "Titanium"
+  },
+  {
+    "k": "1 · SİMÜLASYON TANIMI",
+    "en": "1 · SIMULATION DESCRIPTION"
+  },
+  {
+    "k": "2 · PLAN VE VARSAYIMLAR",
+    "en": "2 · PLAN & ASSUMPTIONS"
+  },
+  {
+    "k": "3 · YÜRÜTME VE SONUÇLAR",
+    "en": "3 · EXECUTION & RESULTS"
+  },
+  {
+    "k": "3B CAD modeli ve STL üretiliyor…",
+    "en": "Generating 3D CAD model and STL…"
+  },
+  {
+    "k": "3B Sonuçları aç",
+    "en": "Open 3D Results"
+  },
+  {
+    "k": "AI modülü yüklenemedi: {0}",
+    "en": "Could not load AI module: {0}",
+    "pattern": true
+  },
+  {
+    "k": "AI çözüm: {0}",
+    "en": "AI solve: {0}",
+    "pattern": true
+  },
+  {
+    "k": "API anahtarı",
+    "en": "API key"
+  },
+  {
+    "k": "Ayarları gizle",
+    "en": "Hide settings"
+  },
+  {
+    "k": "Bağlantıyı kaydet",
+    "en": "Save connection"
+  },
+  {
+    "k": "Bionic, Ollama, LM Studio, llama-server (GGUF) ve tüm OpenAI uyumlu uçlarla çalışır.",
+    "en": "Works with Bionic, Ollama, LM Studio, llama-server (GGUF), and any OpenAI-compatible endpoint."
+  },
+  {
+    "k": "Bitiş süresi [s]:",
+    "en": "End time [s]:"
+  },
+  {
+    "k": "Bölgeler / Malzeme",
+    "en": "Regions / Materials"
+  },
+  {
+    "k": "CAD modelini aç",
+    "en": "Open CAD model"
+  },
+  {
+    "k": "Dikte",
+    "en": "Dictate"
+  },
+  {
+    "k": "Doğrudan blockMesh kanalı",
+    "en": "Direct blockMesh channel"
+  },
+  {
+    "k": "Enerji dengesi",
+    "en": "Energy balance"
+  },
+  {
+    "k": "HAM JSON PLAN (myfoam.plan.v1)",
+    "en": "RAW JSON PLAN (myfoam.plan.v1)"
+  },
+  {
+    "k": "Hazır örnek yükle…",
+    "en": "Load example…"
+  },
+  {
+    "k": "Hızlı (kaba)",
+    "en": "Fast (coarse)"
+  },
+  {
+    "k": "Isı geçişi Q",
+    "en": "Heat transfer Q"
+  },
+  {
+    "k": "JSON doğrula ve uygula",
+    "en": "Validate & apply JSON"
+  },
+  {
+    "k": "JSON düzenle",
+    "en": "Edit JSON"
+  },
+  {
+    "k": "JSON gizle",
+    "en": "Hide JSON"
+  },
+  {
+    "k": "JSON hatası: {0}",
+    "en": "JSON error: {0}",
+    "pattern": true
+  },
+  {
+    "k": "Kayıtlı (değiştirmek için yazın)",
+    "en": "Saved (type to replace)"
+  },
+  {
+    "k": "Kur, meshle, çöz ve raporla",
+    "en": "Build, mesh, solve & report"
+  },
+  {
+    "k": "Mesh işi başarısız ({0}) — konsolu ve Teşhis panelini inceleyin.",
+    "en": "Mesh job failed ({0}) — inspect the console and Diagnostics panel.",
+    "pattern": true
+  },
+  {
+    "k": "Mesh kalitesi:",
+    "en": "Mesh quality:"
+  },
+  {
+    "k": "Mesh sözlükleri yazılıyor…",
+    "en": "Writing mesh dictionaries…"
+  },
+  {
+    "k": "Metinde belirtilmeyen parametreler (onaylayın veya değiştirin)",
+    "en": "Parameters not specified in prompt (confirm or edit)"
+  },
+  {
+    "k": "Model bağlantısı",
+    "en": "Model connection"
+  },
+  {
+    "k": "Model bağlantısı kaydedildi",
+    "en": "Model connection saved"
+  },
+  {
+    "k": "Modelleri getir",
+    "en": "Fetch models"
+  },
+  {
+    "k": "Plan doğrulandı",
+    "en": "Plan validated"
+  },
+  {
+    "k": "Plan oluştur",
+    "en": "Generate plan"
+  },
+  {
+    "k": "Plan üretildi ({0})",
+    "en": "Plan generated ({0})",
+    "pattern": true
+  },
+  {
+    "k": "Plan üretildi ({0}, otomatik düzeltildi)",
+    "en": "Plan generated ({0}, auto-repaired)",
+    "pattern": true
+  },
+  {
+    "k": "Rapor ({0})",
+    "en": "Report ({0})",
+    "pattern": true
+  },
+  {
+    "k": "Simülasyon Diktesi",
+    "en": "Simulation Dictation"
+  },
+  {
+    "k": "Simülasyon diktesi (Ctrl+K): metinden CAD, mesh, çözüm ve rapor",
+    "en": "Simulation dictation (Ctrl+K): text to CAD, mesh, solve and report"
+  },
+  {
+    "k": "Simülasyon ve rapor tamamlandı",
+    "en": "Simulation and report completed"
+  },
+  {
+    "k": "Sonuç özeti ve rapor",
+    "en": "Results summary & report"
+  },
+  {
+    "k": "Sonuçlar hesaplanıyor ve rapor üretiliyor…",
+    "en": "Computing results and generating report…"
+  },
+  {
+    "k": "Standart",
+    "en": "Standard"
+  },
+  {
+    "k": "Sunucu model listesi döndürmedi; model adını elle yazabilirsiniz.",
+    "en": "Server returned no model list; you can type the model name manually."
+  },
+  {
+    "k": "Sunucu önayarı",
+    "en": "Server preset"
+  },
+  {
+    "k": "Sınır koşulları ve ön kontrol",
+    "en": "Boundary conditions & preflight"
+  },
+  {
+    "k": "Sınır koşulları yazılıyor…",
+    "en": "Writing boundary conditions…"
+  },
+  {
+    "k": "Tahmini Re",
+    "en": "Estimated Re"
+  },
+  {
+    "k": "Tamamlandı ({0})",
+    "en": "Completed ({0})",
+    "pattern": true
+  },
+  {
+    "k": "Vaka / Çözücü",
+    "en": "Case / Solver"
+  },
+  {
+    "k": "Vaka kuruldu ve meshlendi. Sınır koşullarını inceleyip çalıştırabilirsiniz.",
+    "en": "Case built and meshed. Review boundary conditions before running."
+  },
+  {
+    "k": "Vaka oluşturuluyor…",
+    "en": "Creating case…"
+  },
+  {
+    "k": "Vaka ve CAD geometrisi",
+    "en": "Case & CAD geometry"
+  },
+  {
+    "k": "Yalnızca kur ve meshle",
+    "en": "Build & mesh only"
+  },
+  {
+    "k": "Yerel veya uzak model yapılandırılmadı",
+    "en": "No local or remote model configured"
+  },
+  {
+    "k": "arka plan {0}{1}",
+    "en": "background {0}{1}",
+    "pattern": true
+  },
+  {
+    "k": "t = {0} · {1} rapor",
+    "en": "t = {0} · {1} report(s)",
+    "pattern": true
+  },
+  {
+    "k": "y+ maks",
+    "en": "y+ max"
+  },
+  {
+    "k": "{0} (akışkan) +",
+    "en": "{0} (fluid) +",
+    "pattern": true
+  },
+  {
+    "k": "{0} (tek bölge)",
+    "en": "{0} (single region)",
+    "pattern": true
+  },
+  {
+    "k": "{0} T_maks",
+    "en": "{0} T_max",
+    "pattern": true
+  },
+  {
+    "k": "{0} bölge, {1} arayüz ({2} üçgen)",
+    "en": "{0} regions, {1} interfaces ({2} triangles)",
+    "pattern": true
+  },
+  {
+    "k": "{0} bölge/yama grubu · ön kontrol: {1} hata, {2} uyarı",
+    "en": "{0} region/patch set(s) · preflight: {1} error(s), {2} warning(s)",
+    "pattern": true
+  },
+  {
+    "k": "{0} model bulundu",
+    "en": "{0} model(s) found",
+    "pattern": true
+  },
+  {
+    "k": "{0} çalışıyor (konsoldan canlı izleyebilirsiniz)…",
+    "en": "{0} running (watch live in console)…",
+    "pattern": true
+  },
+  {
+    "k": "{0} üçgen{1}",
+    "en": "{0} triangles{1}",
+    "pattern": true
+  },
+  {
+    "k": "Çalışıyor ({0})…",
+    "en": "Running ({0})…",
+    "pattern": true
+  },
+  {
+    "k": "Çözücü ({0})",
+    "en": "Solver ({0})",
+    "pattern": true
+  },
+  {
+    "k": "Çözüm durdu ({0}) — Teşhis panelini inceleyin.",
+    "en": "Solver stopped ({0}) — inspect Diagnostics panel.",
+    "pattern": true
+  },
+  {
+    "k": "Çözüm tamamlandı",
+    "en": "Solve completed"
+  },
+  {
+    "k": "Önce simülasyon tanımını yazın.",
+    "en": "Enter a simulation description first."
+  },
+  {
+    "k": "Örnek: Et kalınlığı 2 mm olan bir L borunun uzunlukları 12 cm. Boru malzemesi SS304, dışını saran 1.5 mm kaplama bakır. İçinden oda sıcaklığında su akıyor, dış ortam 65 derece. Çıkış sıcaklığını ve basınç düşüşünü hesapla.",
+    "en": "Example: An L-pipe with 12 cm legs and 2 mm SS304 wall thickness, coated with 1.5 mm copper outside. Room-temperature water flows inside, ambient temperature is 65 C. Compute outlet temperature and pressure drop."
+  },
+  {
+    "k": "ör. qwen2.5:14b, gemma3:12b",
+    "en": "e.g. qwen2.5:14b, gemma3:12b"
+  },
+  {
+    "k": "İnce",
+    "en": "Fine"
+  },
+  {
+    "k": "İsteğe bağlı Bearer API anahtarı",
+    "en": "Optional Bearer API key"
+  },
+  {
+    "k": "İterasyon:",
+    "en": "Iterations:"
+  },
+  {
+    "k": "Δp (statik)",
+    "en": "Δp (static)"
+  },
+  {
+    "k": "Δp (toplam)",
+    "en": "Δp (total)"
+  },
+  {
+    "k": "tek bölge",
+    "en": "single region"
+  },
+  {
+    "k": "Bionic, Ollama, LM Studio, llama-server (GGUF) ve yerel Whisper ile çalışır.",
+    "en": "Works with Bionic, Ollama, LM Studio, llama-server (GGUF), and local Whisper."
+  },
+  {
+    "k": "Bu tarayıcıda mikrofon erişimi desteklenmiyor.",
+    "en": "Microphone access is not supported in this browser."
+  },
+  {
+    "k": "Dinleniyor",
+    "en": "Listening"
+  },
+  {
+    "k": "Mikrofon açılamadı: {0}",
+    "en": "Could not open microphone: {0}"
+  },
+  {
+    "k": "Mikrofon hatası: {0}",
+    "en": "Microphone error: {0}"
+  },
+  {
+    "k": "Otomatik (TR / EN)",
+    "en": "Auto (TR / EN)"
+  },
+  {
+    "k": "STT API anahtarı",
+    "en": "STT API key"
+  },
+  {
+    "k": "Ses metne çevrildi",
+    "en": "Speech transcribed to text"
+  },
+  {
+    "k": "Ses tanıma başlatılamadı: {0}",
+    "en": "Could not start speech recognition: {0}"
+  },
+  {
+    "k": "Sesle dikte",
+    "en": "Voice dictate"
+  },
+  {
+    "k": "Sesli dikte (STT)",
+    "en": "Voice dictation (STT)"
+  },
+  {
+    "k": "Tarayıcı mikrofonu (Web Speech)",
+    "en": "Browser microphone (Web Speech)"
+  },
+  {
+    "k": "Türkçe (tr)",
+    "en": "Turkish (tr)"
+  },
+  {
+    "k": "Whisper ile metne çevriliyor…",
+    "en": "Transcribing with Whisper…"
+  },
+  {
+    "k": "Whisper modeli",
+    "en": "Whisper model"
+  },
+  {
+    "k": "Whisper çeviri hatası: {0}",
+    "en": "Whisper transcription error: {0}"
+  },
+  {
+    "k": "Whisper önayarı",
+    "en": "Whisper preset"
+  },
+  {
+    "k": "Yerel Whisper / OpenAI STT",
+    "en": "Local Whisper / OpenAI STT"
+  },
+  {
+    "k": "Çevriliyor…",
+    "en": "Transcribing…"
+  },
+  {
+    "k": "İngilizce (en)",
+    "en": "English (en)"
+  },
+  {
+    "k": "İsteğe bağlı STT API anahtarı",
+    "en": "Optional STT API key"
+  }
+]

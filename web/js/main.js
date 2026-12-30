@@ -7,6 +7,7 @@ import { LogView } from './logview.js';
 import { navigate, validateCase, diagnoseJob } from './actions.js';
 import { initI18n, setLang, getLang, LANGS } from './i18n.js';
 import { tourButton } from './tour.js';
+import { dictateButton, openDictateModal } from './ai.js';
 
 const PANELS = [
   { id: 'case', label: 'Vaka', icon: 'folder', group: 'Hazırlık' },
@@ -69,6 +70,7 @@ async function boot() {
   }
   showPanel(S.case ? (localStorage.getItem('myfoam.panel') || 'mesh') : 'case');
   document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openDictateModal(); return; }
     if (e.target.closest('input,textarea,select,.ed-root')) return;
     if (e.key === 'f' || e.key === 'F') scene.v && scene.v.fitView();
   });
@@ -264,6 +266,7 @@ function renderTopbar() {
     S.case ? btn('Ön kontrol', () => validateCase().then(() => showPanel('diagnostics')), { small: true, title: 'Kurulumu çalıştırmadan denetle' }) : null,
     S.case ? btn(run ? 'Çalışıyor…' : 'Çalıştır', () => showPanel('run'), { icon: 'play', small: true, primary: !run, cls: run ? 'running' : '' }) : null,
     run ? iconBtn('stop', 'Durdur (yaz ve dur)', () => api.post('jobs/stop', { id: run.id, mode: 'write' })) : null,
+    dictateButton(),
     tourButton(),
     h('span.tb-sep'),
     h('span#conn.conn', { title: 'Sunucu bağlantısı', class: S.connected ? 'on' : '' }),

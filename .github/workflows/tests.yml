@@ -99,3 +99,10 @@ jobs:
         run: /usr/bin/python3 tests/test_cad_regions.py
       - name: CAD 2D case (export, snappyHexMesh, extrudeMesh, empty patches, simpleFoam)
         run: /usr/bin/python3 tests/test_cad_2d.py
+      - name: AI simulation plan CAD builder (3-layer CHT L-pipe, Venturi, 2D NACA, heatsink)
+        run: |
+          echo '{"type":"module"}' > web/package.json
+          node tests/cad/test_ai_cad.mjs
+          rm web/package.json
+      - name: AI simulation dictation spec, validator, and mock OpenAI/Bionic client
+        run: /usr/bin/python3 tests/test_ai_pipeline.py --unit

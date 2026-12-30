@@ -2,6 +2,17 @@
 
 All notable changes to myFoam. Dates are in YYYY-MM-DD.
 
+## 1.15.0 — 2026-12-30
+
+- **Simulation Dictation (Text & Voice → CAD → Mesh → Solve → Report).**
+  - **Top-bar Dictate modal (`Ctrl+K`):** describe a CFD or conjugate heat transfer problem in Turkish or English (text or microphone), review the validated `myfoam.plan.v1` plan and any explicitly surfaced missing-parameter `assumptions` as editable fields, and run the full pipeline — parametric 3D/2D CAD generation (`web/js/ai_cad.js`), thin-wall-safe parallel MPI meshing & region splitting (`server/aiexec.py`), multi-region boundary condition mapping with pre-flight checks, solver execution, engineering summary (`T_in`, `T_out`, `ΔT`, `Δp`, heat balance `Q`, forces, `y+`), and automatic HTML + DOCX report generation.
+  - **Local & OpenAI-compatible LLM support (`server/aillm.py`):** works strictly on demand (zero startup network calls) with **Bionic / Custom OpenAI**, **Ollama**, **LM Studio**, and **`llama-server` (GGUF)**, with automatic `<think>` block stripping and 1-shot validation-repair retries.
+  - **Voice Dictation (STT):** built-in browser microphone (`Web Speech API`) plus optional offline/local **Whisper** (`/v1/audio/transcriptions` and `whisper.cpp` `/inference` via `POST /api/ai/transcribe`) for Turkish and English spoken dictation directly into the prompt box.
+  - **Expanded CHT solid material catalog (`server/catalog.py`):** added `ss304`, `ss316`, `brass`, `titanium`, and `insulation` alongside existing solids, supporting 1–3 concentric solid pipe/elbow/coil layers via watertight multi-region CAD partitions.
+- **Phase 2 Training, Verification & Voice Benchmark Suite (`tools/ai_train/`):**
+  - Deterministic TR+EN verified CFD dataset generator (`gen_dataset.py`), strict numeric-preserving hybrid natural-language paraphraser (`paraphrase_hybrid.py`), TRL-compatible `aispec.validate_plan()` GRPO reward verifier (`reward.py`), 60-case gold evaluation benchmark (`eval_benchmark.py`, `eval_suite.jsonl`), 10-case TR/EN voice test suite (`gen_voice_tests.py`, `eval_voice_tests.py`), and turnkey Colab A100/H100/L4 SFT+GRPO+GGUF fine-tuning notebooks for `Qwen3-8B`.
+  - Synced `en`, `de`, `es`, and `zh` translations and added `test_ai_cad.mjs` and `test_ai_pipeline.py --unit` to CI.
+
 ## 1.14.0 — 2026-12-29
 
 - **Complete UI redesign (Light theme & English by default).**

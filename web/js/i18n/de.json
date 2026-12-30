@@ -4941,6 +4941,88 @@
   "Akış hızı (hedef y+ için)": "Strömungsgeschwindigkeit (für Ziel-y+)",
   "Akış tipi (tutulacak bölge)": "Strömungstyp (zu behaltende Region)",
   "Akışkan bölgesi": "Fluidregion",
+  "Isı yalıtımı (cam/taş yünü)": "Wärmedämmung (Glas-/Steinwolle)",
+  "Paslanmaz çelik (SS304)": "Edelstahl (SS304)",
+  "Paslanmaz çelik (SS316)": "Edelstahl (SS316)",
+  "Pirinç": "Messing",
+  "Titanyum": "Titan",
+  "1 · SİMÜLASYON TANIMI": "1 · SIMULATIONSBESCHREIBUNG",
+  "2 · PLAN VE VARSAYIMLAR": "2 · PLAN & ANNAHMEN",
+  "3 · YÜRÜTME VE SONUÇLAR": "3 · AUSFÜHRUNG & ERGEBNISSE",
+  "3B CAD modeli ve STL üretiliyor…": "3D-CAD-Modell und STL werden erzeugt…",
+  "3B Sonuçları aç": "3D-Ergebnisse öffnen",
+  "API anahtarı": "API-Schlüssel",
+  "Ayarları gizle": "Einstellungen ausblenden",
+  "Bağlantıyı kaydet": "Verbindung speichern",
+  "Bionic, Ollama, LM Studio, llama-server (GGUF) ve tüm OpenAI uyumlu uçlarla çalışır.": "Funktioniert mit Bionic, Ollama, LM Studio, llama-server (GGUF) und jedem OpenAI-kompatiblen Endpunkt.",
+  "Bitiş süresi [s]:": "Endzeit [s]:",
+  "Bölgeler / Malzeme": "Regionen / Werkstoffe",
+  "CAD modelini aç": "CAD-Modell öffnen",
+  "Dikte": "Diktat",
+  "Doğrudan blockMesh kanalı": "Direkter blockMesh-Kanal",
+  "Enerji dengesi": "Energiebilanz",
+  "HAM JSON PLAN (myfoam.plan.v1)": "ROH-JSON-PLAN (myfoam.plan.v1)",
+  "Hazır örnek yükle…": "Beispiel laden…",
+  "Hızlı (kaba)": "Schnell (grob)",
+  "Isı geçişi Q": "Wärmestrom Q",
+  "JSON doğrula ve uygula": "JSON prüfen & anwenden",
+  "JSON düzenle": "JSON bearbeiten",
+  "JSON gizle": "JSON ausblenden",
+  "Kayıtlı (değiştirmek için yazın)": "Gespeichert (zum Ändern eingeben)",
+  "Kur, meshle, çöz ve raporla": "Erstellen, vernetzen, lösen & berichten",
+  "Mesh kalitesi:": "Netzqualität:",
+  "Mesh sözlükleri yazılıyor…": "Netzwörterbücher werden geschrieben…",
+  "Metinde belirtilmeyen parametreler (onaylayın veya değiştirin)": "Nicht angegebene Parameter (bestätigen oder anpassen)",
+  "Model bağlantısı": "Modellverbindung",
+  "Model bağlantısı kaydedildi": "Modellverbindung gespeichert",
+  "Modelleri getir": "Modelle abrufen",
+  "Plan doğrulandı": "Plan validiert",
+  "Plan oluştur": "Plan erstellen",
+  "Simülasyon Diktesi": "Simulationsdiktat",
+  "Simülasyon diktesi (Ctrl+K): metinden CAD, mesh, çözüm ve rapor": "Simulationsdiktat (Strg+K): Text zu CAD, Netz, Lösung und Bericht",
+  "Simülasyon ve rapor tamamlandı": "Simulation und Bericht abgeschlossen",
+  "Sonuç özeti ve rapor": "Ergebnisübersicht & Bericht",
+  "Sonuçlar hesaplanıyor ve rapor üretiliyor…": "Ergebnisse werden berechnet und Bericht erstellt…",
+  "Standart": "Standard",
+  "Sunucu model listesi döndürmedi; model adını elle yazabilirsiniz.": "Server lieferte keine Modellliste; Modellnamen manuell eingeben.",
+  "Sunucu önayarı": "Server-Vorgabe",
+  "Sınır koşulları ve ön kontrol": "Randbedingungen & Vorprüfung",
+  "Sınır koşulları yazılıyor…": "Randbedingungen werden geschrieben…",
+  "Tahmini Re": "Geschätzte Re",
+  "Vaka / Çözücü": "Fall / Löser",
+  "Vaka kuruldu ve meshlendi. Sınır koşullarını inceleyip çalıştırabilirsiniz.": "Fall erstellt und vernetzt. Randbedingungen prüfen und starten.",
+  "Vaka oluşturuluyor…": "Fall wird erstellt…",
+  "Vaka ve CAD geometrisi": "Fall & CAD-Geometrie",
+  "Yalnızca kur ve meshle": "Nur erstellen & vernetzen",
+  "Yerel veya uzak model yapılandırılmadı": "Kein lokales oder entferntes Modell konfiguriert",
+  "y+ maks": "y+ max",
+  "Çözüm tamamlandı": "Lösung abgeschlossen",
+  "Önce simülasyon tanımını yazın.": "Zuerst eine Simulationsbeschreibung eingeben.",
+  "Örnek: Et kalınlığı 2 mm olan bir L borunun uzunlukları 12 cm. Boru malzemesi SS304, dışını saran 1.5 mm kaplama bakır. İçinden oda sıcaklığında su akıyor, dış ortam 65 derece. Çıkış sıcaklığını ve basınç düşüşünü hesapla.": "Beispiel: L-Rohr mit 12 cm Schenkeln, 2 mm SS304-Wand und 1,5 mm Kupfermantel; Wasser bei Raumtemperatur innen, 65 °C Umgebung außen. Austrittstemperatur und Druckverlust berechnen.",
+  "ör. qwen2.5:14b, gemma3:12b": "z. B. qwen2.5:14b, gemma3:12b",
+  "İnce": "Fein",
+  "İsteğe bağlı Bearer API anahtarı": "Optionaler Bearer-API-Schlüssel",
+  "İterasyon:": "Iterationen:",
+  "Δp (statik)": "Δp (statisch)",
+  "Δp (toplam)": "Δp (gesamt)",
+  "tek bölge": "Einzelregion",
+  "Bionic, Ollama, LM Studio, llama-server (GGUF) ve yerel Whisper ile çalışır.": "Funktioniert mit Bionic, Ollama, LM Studio, llama-server (GGUF) und lokalem Whisper.",
+  "Bu tarayıcıda mikrofon erişimi desteklenmiyor.": "Mikrofonzugriff wird in diesem Browser nicht unterstützt.",
+  "Dinleniyor": "Hört zu",
+  "Otomatik (TR / EN)": "Automatisch (TR / EN)",
+  "STT API anahtarı": "STT-API-Schlüssel",
+  "Ses metne çevrildi": "Sprache in Text umgewandelt",
+  "Sesle dikte": "Sprachdiktat",
+  "Sesli dikte (STT)": "Sprachdiktat (STT)",
+  "Tarayıcı mikrofonu (Web Speech)": "Browser-Mikrofon (Web Speech)",
+  "Türkçe (tr)": "Türkisch (tr)",
+  "Whisper ile metne çevriliyor…": "Wird mit Whisper transkribiert…",
+  "Whisper modeli": "Whisper-Modell",
+  "Whisper önayarı": "Whisper-Vorlage",
+  "Yerel Whisper / OpenAI STT": "Lokales Whisper / OpenAI STT",
+  "Çevriliyor…": "Transkribiere…",
+  "İngilizce (en)": "Englisch (en)",
+  "İsteğe bağlı STT API anahtarı": "Optionaler STT-API-Schlüssel",
   "Arka plan kutusunu (blockMesh) da oluştur": "Auch die Hintergrundbox erstellen (blockMesh)",
   "Açık kenar yakalama (.eMesh)": "Explizite Erfassung von Merkmalskanten (.eMesh)",
   "Açığa çıkan yama adı": "Name des freiliegenden Patches",
@@ -7193,6 +7275,10 @@
    "Den Fall in {0} Teile neu zerlegen? (decomposePar -force)"
   ],
   [
+   "Mesh işi başarısız ({0}) — konsolu ve Teşhis panelini inceleyin.",
+   "Netz-Auftrag fehlgeschlagen ({0}) — Konsole und Diagnose prüfen."
+  ],
+  [
    "Bölge: {0} ({1}). Aşağıdaki ayarlar bu bölgenin dosyalarına yazılır",
    "Region: {0} ({1}). Die folgenden Einstellungen werden in die Dateien dieser Region geschrieben"
   ],
@@ -7577,6 +7663,10 @@
    "\"{0}\": Jeder Loft-Querschnitt muss einen einzelnen geschlossenen Bereich enthalten"
   ],
   [
+   "{0} çalışıyor (konsoldan canlı izleyebilirsiniz)…",
+   "{0} läuft (live in der Konsole verfolgen)…"
+  ],
+  [
    "Durağanlık: t = {0} → {1} arasında en büyük değişim",
    "Stationarität: größte Änderung zwischen t = {0} → {1}"
   ],
@@ -7603,6 +7693,10 @@
   [
    "Bu vakanın kütüphaneleri (controlDict libs: {0})",
    "Bibliotheken dieses Falls (controlDict libs: {0})"
+  ],
+  [
+   "{0} bölge/yama grubu · ön kontrol: {1} hata, {2} uyarı",
+   "{0} Regionen/Patches · Vorprüfung: {1} Fehler, {2} Warnungen"
   ],
   [
    "{0} silindi (yüzey alanı, yeni mesh'le uyumsuz)",
@@ -7651,6 +7745,10 @@
   [
    "{0}: {1} üçgen — boolean işlemleri yavaş olabilir",
    "{0}: {1} Dreiecke — boolesche Operationen können langsam sein"
+  ],
+  [
+   "Çözüm durdu ({0}) — Teşhis panelini inceleyin.",
+   "Löser gestoppt ({0}) — Diagnose prüfen."
   ],
   [
    "(mevcut mesh: {0} hücre → önerilen ≤ {1} işlemci)",
@@ -7983,6 +8081,10 @@
   [
    "{0} silinsin mi? (yedeği geçmişte kalır)",
    "{0} löschen? (Die Sicherung bleibt im Verlauf)"
+  ],
+  [
+   "Plan üretildi ({0}, otomatik düzeltildi)",
+   "Plan erstellt ({0}, automatisch korrigiert)"
   ],
   [
    "Kaydedildi ama sözdizimi sorunu var: {0}",
@@ -9149,6 +9251,10 @@
    "Ihre eigenen Anwendungen ({0})"
   ],
   [
+   "{0} bölge, {1} arayüz ({2} üçgen)",
+   "{0} Regionen, {1} Grenzflächen ({2} Dreiecke)"
+  ],
+  [
    "{0} için yüzey inceltme yok",
    "Keine Oberflächenverfeinerung für {0}"
   ],
@@ -9227,6 +9333,10 @@
   [
    "Tahmini hücre sayısı: ~{0}",
    "Geschätzte Zellenanzahl: ~{0}"
+  ],
+  [
+   "AI modülü yüklenemedi: {0}",
+   "KI-Modul konnte nicht geladen werden: {0}"
   ],
   [
    "Ön kontrol {0} hata buldu:",
@@ -10173,6 +10283,10 @@
    "Level {0}, {1} Schichten"
   ],
   [
+   "Plan üretildi ({0})",
+   "Plan erstellt ({0})"
+  ],
+  [
    "Eksen noktası = {0}",
    "Achsenpunkt = {0}"
   ],
@@ -10369,6 +10483,10 @@
    "{0}: konnte nicht gelesen werden ({1})"
   ],
   [
+   "{0} model bulundu",
+   "{0} Modell(e) gefunden"
+  ],
+  [
    "Maks konumu ({0})",
    "Position des Maximums ({0})"
   ],
@@ -10483,6 +10601,22 @@
   [
    "(aralık {0} – {1}).",
    "(Bereich {0} – {1})."
+  ],
+  [
+   "JSON hatası: {0}",
+   "JSON-Fehler: {0}"
+  ],
+  [
+   "Tamamlandı ({0})",
+   "Abgeschlossen ({0})"
+  ],
+  [
+   "t = {0} · {1} rapor",
+   "t = {0} · {1} Bericht(e)"
+  ],
+  [
+   "Çalışıyor ({0})…",
+   "Läuft ({0})…"
   ],
   [
    "{0} silinsin mi?{1}",
@@ -10615,6 +10749,14 @@
   [
    "{0} yüklendi ({1})",
    "{0} geladen ({1})"
+  ],
+  [
+   "{0} (akışkan) +",
+   "{0} (Fluid) +"
+  ],
+  [
+   "{0} (tek bölge)",
+   "{0} (Einzelregion)"
   ],
   [
    "sınırlar {0} – {1}",
@@ -10833,6 +10975,14 @@
    "Verschiebung = {0}"
   ],
   [
+   "AI çözüm: {0}",
+   "KI-Lösung: {0}"
+  ],
+  [
+   "arka plan {0}{1}",
+   "Hintergrund {0}{1}"
+  ],
+  [
    "Geometri: {0}",
    "Geometrie: {0}"
   ],
@@ -10923,6 +11073,10 @@
   [
    "Dönüştür {0}",
    "{0} transformieren"
+  ],
+  [
+   "Çözücü ({0})",
+   "Löser ({0})"
   ],
   [
    "{0} kenarlar",
@@ -11019,6 +11173,10 @@
   [
    "Geçmiş: {0}",
    "Verlauf: {0}"
+  ],
+  [
+   "Rapor ({0})",
+   "Bericht ({0})"
   ],
   [
    "maks {0} = {1}",
@@ -11133,6 +11291,10 @@
    "Elternteil: {0}"
   ],
   [
+   "{0} T_maks",
+   "{0} T_max"
+  ],
+  [
    "süre {0} s",
    "Dauer {0} s"
   ],
@@ -11207,6 +11369,10 @@
   [
    "satır {0}{1}",
    "Zeile {0}{1}"
+  ],
+  [
+   "{0} üçgen{1}",
+   "{0} Dreiecke{1}"
   ],
   [
    "{0} eksik",

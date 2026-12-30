@@ -1,5 +1,131 @@
 [
 {
+"src": "(inlet|outlet|inflow|outflow|giris|cikis|branch|branches|port|suction|discharge|pressure|velocity|freestream|farfield|ambient)",
+"kind": "exact",
+"files": [
+"server/aiexec.py"
+]
+},
+{
+"src": "Tmax",
+"kind": "exact",
+"files": [
+"server/aiexec.py",
+"server/cht_balance.py",
+"server/report.py"
+]
+},
+{
+"src": "Tmean",
+"kind": "exact",
+"files": [
+"server/aiexec.py",
+"server/cht_balance.py",
+"server/report.py"
+]
+},
+{
+"src": "Tmin",
+"kind": "exact",
+"files": [
+"server/aiexec.py",
+"server/cht_balance.py",
+"server/report.py"
+]
+},
+{
+"src": "Umean",
+"kind": "exact",
+"files": [
+"server/aiexec.py"
+]
+},
+{
+"src": "Accept",
+"kind": "exact",
+"files": [
+"server/aillm.py",
+"server/updater.py"
+]
+},
+{
+"src": "Authorization",
+"kind": "exact",
+"files": [
+"server/aillm.py"
+]
+},
+{
+"src": "Bearer",
+"kind": "exact",
+"files": [
+"server/aillm.py"
+]
+},
+{
+"src": "1 m veterli NACA 0012 kanat profili 6 derece hücum açısında, 20 m/s hava akışında 2B analiz yap.",
+"kind": "exact",
+"files": [
+"server/aispec.py"
+]
+},
+{
+"src": "Et kalınlığı 2 mm olan bir L borunun uzunlukları 12 cm. Boru malzemesi SS304, borunun dışını saran 1.5 mm'lik kaplama ise bakır. İçinden oda sıcaklığında su akıyor. Dış ortam sıcaklığı 65 derece. Çıkış sıcaklığını ve basınç düşüşlerini bilmek istiyorum.",
+"kind": "exact",
+"files": [
+"server/aispec.py"
+]
+},
+{
+"src": "Giriş çapı 10 cm, boğaz çapı 5 cm olan bir venturi borusunda 1.2 m/s hızla su akıyor. Basınç düşümünü hesapla.",
+"kind": "exact",
+"files": [
+"server/aispec.py"
+]
+},
+{
+"src": "Validate and normalize a raw dict into a clean `myfoam.plan.v1` dictionary.\n    Returns: { \"ok\": bool, \"plan\": dict, \"errors\": [str], \"warnings\": [str], \"derived\": dict }",
+"kind": "exact",
+"files": [
+"server/aispec.py"
+]
+},
+{
+"src": "alüminyum",
+"kind": "exact",
+"files": [
+"server/aispec.py"
+]
+},
+{
+"src": "bakır",
+"kind": "exact",
+"files": [
+"server/aispec.py"
+]
+},
+{
+"src": "pirinç",
+"kind": "exact",
+"files": [
+"server/aispec.py"
+]
+},
+{
+"src": "yalıtım",
+"kind": "exact",
+"files": [
+"server/aispec.py"
+]
+},
+{
+"src": "çelik",
+"kind": "exact",
+"files": [
+"server/aispec.py"
+]
+},
+{
 "src": "' koşulları '",
 "kind": "exact",
 "files": [
@@ -3896,6 +4022,13 @@
 ]
 },
 {
+"src": "Isı yalıtımı (cam/taş yünü)",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Isıl koşul",
 "kind": "exact",
 "files": [
@@ -4442,6 +4575,20 @@
 ]
 },
 {
+"src": "Paslanmaz çelik (SS304)",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Paslanmaz çelik (SS316)",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
 "src": "Periyodik",
 "kind": "exact",
 "files": [
@@ -4457,6 +4604,13 @@
 },
 {
 "src": "Periyodik AMI / kayan arayüz",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Pirinç",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -5083,6 +5237,13 @@
 },
 {
 "src": "Temas katmanı ısıl iletkenliği [W/(m·K)]",
+"kind": "exact",
+"files": [
+"server/catalog.py"
+]
+},
+{
+"src": "Titanyum",
 "kind": "exact",
 "files": [
 "server/catalog.py"
@@ -6527,30 +6688,6 @@
 "kind": "exact",
 "files": [
 "server/cht_balance.py"
-]
-},
-{
-"src": "Tmax",
-"kind": "exact",
-"files": [
-"server/cht_balance.py",
-"server/report.py"
-]
-},
-{
-"src": "Tmean",
-"kind": "exact",
-"files": [
-"server/cht_balance.py",
-"server/report.py"
-]
-},
-{
-"src": "Tmin",
-"kind": "exact",
-"files": [
-"server/cht_balance.py",
-"server/report.py"
 ]
 },
 {
@@ -17451,13 +17588,6 @@
 ]
 },
 {
-"src": "en-US",
-"kind": "exact",
-"files": [
-"server/report.py"
-]
-},
-{
 "src": "iç alan",
 "kind": "exact",
 "files": [
@@ -20821,13 +20951,6 @@
 ]
 },
 {
-"src": "Accept",
-"kind": "exact",
-"files": [
-"server/updater.py"
-]
-},
-{
 "src": "Bu sürüm yeni bir çalışma ortamı gerektiriyor: tam paketi (zip) indirin.",
 "kind": "exact",
 "files": [
@@ -24167,6 +24290,783 @@
 "kind": "pattern",
 "files": [
 "web/js/actions.js"
+]
+},
+{
+"src": "1 · SİMÜLASYON TANIMI",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "2 · PLAN VE VARSAYIMLAR",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "3 · YÜRÜTME VE SONUÇLAR",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "3B CAD modeli ve STL üretiliyor…",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "3B Sonuçları aç",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "AI modülü yüklenemedi: {0}",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "AI çözüm: {0}",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "API anahtarı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Ayarları gizle",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Bağlantıyı kaydet",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Bionic, Ollama, LM Studio, llama-server (GGUF) ve yerel Whisper ile çalışır.",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Bitiş süresi [s]:",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Bu tarayıcıda mikrofon erişimi desteklenmiyor.",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Bölgeler / Malzeme",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "CAD modelini aç",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Dikte",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Dinleniyor",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Doğrudan blockMesh kanalı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Durdur",
+"kind": "exact",
+"files": [
+"web/js/ai.js",
+"web/js/panels/validation.js"
+]
+},
+{
+"src": "Enerji dengesi",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Geometri",
+"kind": "exact",
+"files": [
+"web/js/ai.js",
+"web/js/main.js",
+"web/js/scene.js",
+"web/js/panels/cad.js",
+"web/js/panels/case.js",
+"web/js/panels/diagnostics.js",
+"web/js/panels/study.js"
+]
+},
+{
+"src": "Hazır örnek yükle…",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Hızlı (kaba)",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Isı geçişi Q",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "JSON doğrula ve uygula",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "JSON düzenle",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "JSON gizle",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "JSON hatası: {0}",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Kayıtlı (değiştirmek için yazın)",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Kur, meshle, çöz ve raporla",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Mesh işi başarısız ({0}) — konsolu ve Teşhis panelini inceleyin.",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Mesh kalitesi:",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Mesh sözlükleri yazılıyor…",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Mesh ve bölgelere ayırma",
+"kind": "exact",
+"files": [
+"web/js/ai.js",
+"web/js/tours.js",
+"web/js/panels/regions.js"
+]
+},
+{
+"src": "Metinde belirtilmeyen parametreler (onaylayın veya değiştirin)",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Mikrofon açılamadı: {0}",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Mikrofon hatası: {0}",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Model",
+"kind": "exact",
+"files": [
+"web/js/ai.js",
+"web/js/panels/cad.js",
+"web/js/panels/physics.js",
+"web/js/panels/study.js",
+"web/js/panels/zones.js",
+"server/mphys.py",
+"server/postproc.py"
+]
+},
+{
+"src": "Model bağlantısı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Model bağlantısı kaydedildi",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Modelleri getir",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Otomatik (TR / EN)",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Plan doğrulandı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Plan oluştur",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Plan üretildi ({0})",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Plan üretildi ({0}, otomatik düzeltildi)",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Rapor ({0})",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "STT API anahtarı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Ses metne çevrildi",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Ses tanıma başlatılamadı: {0}",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Sesle dikte",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Sesli dikte (STT)",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Simülasyon Diktesi",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Simülasyon diktesi (Ctrl+K): metinden CAD, mesh, çözüm ve rapor",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Simülasyon ve rapor tamamlandı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Sonuç özeti ve rapor",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Sonuçlar hesaplanıyor ve rapor üretiliyor…",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Standart",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Sunucu model listesi döndürmedi; model adını elle yazabilirsiniz.",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Sunucu önayarı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Sınır koşulları",
+"kind": "exact",
+"files": [
+"web/js/ai.js",
+"web/js/panels/diagnostics.js",
+"web/js/panels/report.js",
+"server/report.py"
+]
+},
+{
+"src": "Sınır koşulları ve ön kontrol",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Sınır koşulları yazılıyor…",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Tahmini Re",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Tamamlandı ({0})",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Tarayıcı mikrofonu (Web Speech)",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Türkçe (tr)",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Vaka / Çözücü",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Vaka kuruldu ve meshlendi. Sınır koşullarını inceleyip çalıştırabilirsiniz.",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Vaka oluşturuluyor…",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Vaka ve CAD geometrisi",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Whisper ile metne çevriliyor…",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Whisper modeli",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Whisper çeviri hatası: {0}",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Whisper önayarı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Yalnızca kur ve meshle",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Yerel Whisper / OpenAI STT",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Yerel veya uzak model yapılandırılmadı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "akışkan",
+"kind": "exact",
+"files": [
+"web/js/ai.js",
+"web/js/main.js",
+"web/js/cad/model.js",
+"web/js/panels/boundary.js",
+"web/js/panels/cad.js",
+"web/js/panels/case.js",
+"web/js/panels/cht_results.js",
+"web/js/panels/initial.js",
+"web/js/panels/mesh.js",
+"web/js/panels/physics.js",
+"web/js/panels/regions.js",
+"web/js/panels/results.js",
+"web/js/panels/schemes.js",
+"web/js/panels/solution.js",
+"web/js/panels/study.js",
+"server/app.py",
+"server/report.py"
+]
+},
+{
+"src": "arka plan {0}{1}",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "de-DE",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "en-US",
+"kind": "exact",
+"files": [
+"web/js/ai.js",
+"server/report.py"
+]
+},
+{
+"src": "t = {0} · {1} rapor",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "tek bölge",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "y+ maks",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "{0} T_maks",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "{0} bölge, {1} arayüz ({2} üçgen)",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "{0} bölge/yama grubu · ön kontrol: {1} hata, {2} uyarı",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "{0} model bulundu",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "{0} çalışıyor (konsoldan canlı izleyebilirsiniz)…",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "{0} üçgen{1}",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Çalışıyor ({0})…",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Çevriliyor…",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Çözücü ({0})",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Çözüm durdu ({0}) — Teşhis panelini inceleyin.",
+"kind": "pattern",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Çözüm tamamlandı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Önce simülasyon tanımını yazın.",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Örnek: Et kalınlığı 2 mm olan bir L borunun uzunlukları 12 cm. Boru malzemesi SS304, dışını saran 1.5 mm kaplama bakır. İçinden oda sıcaklığında su akıyor, dış ortam 65 derece. Çıkış sıcaklığını ve basınç düşüşünü hesapla.",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "ör. qwen2.5:14b, gemma3:12b",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "İnce",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "İngilizce (en)",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "İsteğe bağlı Bearer API anahtarı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "İsteğe bağlı STT API anahtarı",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "İterasyon:",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Δp (statik)",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
+]
+},
+{
+"src": "Δp (toplam)",
+"kind": "exact",
+"files": [
+"web/js/ai.js"
 ]
 },
 {
@@ -29565,18 +30465,6 @@
 ]
 },
 {
-"src": "Geometri",
-"kind": "exact",
-"files": [
-"web/js/main.js",
-"web/js/scene.js",
-"web/js/panels/cad.js",
-"web/js/panels/case.js",
-"web/js/panels/diagnostics.js",
-"web/js/panels/study.js"
-]
-},
-{
 "src": "Geçmiş",
 "kind": "exact",
 "files": [
@@ -29921,28 +30809,6 @@
 "kind": "exact",
 "files": [
 "web/js/main.js"
-]
-},
-{
-"src": "akışkan",
-"kind": "exact",
-"files": [
-"web/js/main.js",
-"web/js/cad/model.js",
-"web/js/panels/boundary.js",
-"web/js/panels/cad.js",
-"web/js/panels/case.js",
-"web/js/panels/cht_results.js",
-"web/js/panels/initial.js",
-"web/js/panels/mesh.js",
-"web/js/panels/physics.js",
-"web/js/panels/regions.js",
-"web/js/panels/results.js",
-"web/js/panels/schemes.js",
-"web/js/panels/solution.js",
-"web/js/panels/study.js",
-"server/app.py",
-"server/report.py"
 ]
 },
 {
@@ -33090,7 +33956,8 @@
 "src": "Lin",
 "kind": "exact",
 "files": [
-"web/js/panels/cad.js"
+"web/js/panels/cad.js",
+"server/aispec.py"
 ]
 },
 {
@@ -33111,7 +33978,8 @@
 "src": "Lout",
 "kind": "exact",
 "files": [
-"web/js/panels/cad.js"
+"web/js/panels/cad.js",
+"server/aispec.py"
 ]
 },
 {
@@ -33211,18 +34079,6 @@
 "web/js/panels/case.js",
 "web/js/panels/mesh.js",
 "web/js/panels/zones.js"
-]
-},
-{
-"src": "Model",
-"kind": "exact",
-"files": [
-"web/js/panels/cad.js",
-"web/js/panels/physics.js",
-"web/js/panels/study.js",
-"web/js/panels/zones.js",
-"server/mphys.py",
-"server/postproc.py"
 ]
 },
 {
@@ -38637,15 +39493,6 @@
 "kind": "exact",
 "files": [
 "web/js/panels/diagnostics.js"
-]
-},
-{
-"src": "Sınır koşulları",
-"kind": "exact",
-"files": [
-"web/js/panels/diagnostics.js",
-"web/js/panels/report.js",
-"server/report.py"
 ]
 },
 {
@@ -50403,13 +51250,6 @@
 ]
 },
 {
-"src": "Durdur",
-"kind": "exact",
-"files": [
-"web/js/panels/validation.js"
-]
-},
-{
 "src": "En az bir büyüklük geçme toleransının dışında, uyarı toleransının içinde.",
 "kind": "exact",
 "files": [
@@ -53017,14 +53857,6 @@
 "kind": "exact",
 "files": [
 "web/js/tours.js"
-]
-},
-{
-"src": "Mesh ve bölgelere ayırma",
-"kind": "exact",
-"files": [
-"web/js/tours.js",
-"web/js/panels/regions.js"
 ]
 },
 {

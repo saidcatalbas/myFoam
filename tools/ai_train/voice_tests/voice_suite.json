@@ -1,0 +1,928 @@
+[
+  {
+    "id": "tr_01_lpipe_ss304_copper",
+    "lang": "tr",
+    "title": "TR-1: 2 katmanlı SS304 + Bakır L-boru CHT (eksik varsayımlı)",
+    "difficulty": "hard",
+    "text": "Merhaba, et kalınlığı 2 milimetre olan 90 derecelik bir L boru kurmak istiyorum. İki kolun uzunluğu da 12 santimetre. Borunun malzemesi 304 paslanmaz çelik, dışını saran 1.5 milimetrelik kaplama ise bakır olacak. İçinden oda sıcaklığında su akıyor, dış ortam sıcaklığı ise 65 derece. Çıkış sıcaklığını, basınç düşüşlerini ve ısı dengesini hesaplayıp rapor çıkar.",
+    "expected": {
+      "schema": "myfoam.plan.v1",
+      "caseName": "l_pipe_ss304_copper",
+      "summary": "90° L-pipe (12 cm legs) with 2 mm SS304 wall and 1.5 mm copper coating; water at 20 °C flowing inside, 65 °C ambient outside.",
+      "physics": {
+        "mode": "cht",
+        "steady": true,
+        "solver": "chtMultiRegionSimpleFoam",
+        "turbulence": "RAS",
+        "turbModel": "kOmegaSST",
+        "fluid": "water",
+        "nu": 1.004e-06,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endTime": 150.0,
+        "T0": 293.15
+      },
+      "geometry": {
+        "kind": "bend",
+        "units": "m",
+        "params": {
+          "D": 0.02,
+          "R": 0.03,
+          "angle": 90.0,
+          "Lin": 0.12,
+          "Lout": 0.12,
+          "n": 24,
+          "m": 16,
+          "r": 0.01
+        },
+        "layers": [
+          {
+            "name": "ss304",
+            "thickness": 0.002,
+            "material": "ss304",
+            "power": 0.0,
+            "T0": null
+          },
+          {
+            "name": "copper",
+            "thickness": 0.0015,
+            "material": "copper",
+            "power": 0.0,
+            "T0": null
+          }
+        ],
+        "domain": null
+      },
+      "boundaries": {
+        "inlet": {
+          "role": "normalVelocityInlet",
+          "Un": 0.5,
+          "T": 293.15,
+          "I": 0.05
+        },
+        "outlet": {
+          "role": "pressureOutlet",
+          "p": 0.0,
+          "T": 293.15
+        },
+        "outer_wall": {
+          "role": "solidConvection",
+          "h": 15.0,
+          "Ta": 338.15
+        },
+        "ends": {
+          "role": "solidAdiabatic"
+        }
+      },
+      "mesh": {
+        "quality": "fast",
+        "layers": false,
+        "baseCell": null
+      },
+      "outputs": [
+        "T_out",
+        "pressure_drop",
+        "heat_balance",
+        "report"
+      ],
+      "assumptions": [
+        {
+          "key": "geometry.params.D",
+          "label": "Pipe inner diameter",
+          "unit": "m",
+          "value": 0.02,
+          "reason": "Inner diameter not specified; assumed 20 mm."
+        },
+        {
+          "key": "geometry.params.R",
+          "label": "Bend centerline radius",
+          "unit": "m",
+          "value": 0.03,
+          "reason": "Elbow bend radius not specified; assumed 1.5 × D (30 mm)."
+        },
+        {
+          "key": "boundaries.inlet.Un",
+          "label": "Water inlet velocity",
+          "unit": "m/s",
+          "value": 0.5,
+          "reason": "Flow rate or velocity not specified; assumed 0.5 m/s (Re ≈ 10,000)."
+        },
+        {
+          "key": "boundaries.outer_wall.h",
+          "label": "Ambient convection coefficient h",
+          "unit": "W/(m²·K)",
+          "value": 15.0,
+          "reason": "Outer heat transfer coefficient not specified; assumed 15 W/(m²·K) for 65 °C ambient air."
+        }
+      ]
+    },
+    "audio_file": "tr_01_lpipe_ss304_copper.mp3"
+  },
+  {
+    "id": "tr_02_lpipe_3layer_insulated_lpm",
+    "lang": "tr",
+    "title": "TR-2: 3 katmanlı asimetrik CHT dirsek + L/dk debi",
+    "difficulty": "very_hard",
+    "text": "Üç katmanlı 90 derece sıcak su dirsek borusu analizi yapalım. İç çap 25 milimetre, dirsek merkez yarıçapı 60 milimetre, giriş kolu 18 santimetre, çıkış kolu 30 santimetre. En içte 2.5 milimetre 316 paslanmaz çelik boru, onun üstünde 2 milimetre bakır ara katman, en dışta da 8 milimetre taş yünü ısı yalıtımı var. İçinden 80 derecede dakikada 18 litre su geçiyor. Dış ortam sıcaklığı 10 derece ve dış taşınım katsayısı 20 watt bölü metrekare kelvin. Çıkış sıcaklığını, ısı kaybını ve toplam basınç düşümünü hesapla.",
+    "expected": {
+      "schema": "myfoam.plan.v1",
+      "caseName": "bend_90_ss316_copper_insulation",
+      "summary": "3-layer 90° elbow (18/30 cm legs, D=25 mm): 2.5 mm SS316 + 2 mm copper + 8 mm insulation; 80 °C water at 18 L/min, 10 °C ambient (h=20).",
+      "geometry": {
+        "kind": "bend",
+        "units": "m",
+        "params": {
+          "D": 0.025,
+          "R": 0.06,
+          "angle": 90.0,
+          "Lin": 0.18,
+          "Lout": 0.3,
+          "r": 0.0125,
+          "n": 24,
+          "m": 16
+        },
+        "layers": [
+          {
+            "name": "ss316",
+            "thickness": 0.0025,
+            "material": "ss316",
+            "power": 0.0,
+            "T0": null
+          },
+          {
+            "name": "copper",
+            "thickness": 0.002,
+            "material": "copper",
+            "power": 0.0,
+            "T0": null
+          },
+          {
+            "name": "insulation",
+            "thickness": 0.008,
+            "material": "insulation",
+            "power": 0.0,
+            "T0": null
+          }
+        ],
+        "domain": null
+      },
+      "physics": {
+        "mode": "cht",
+        "steady": true,
+        "solver": "chtMultiRegionSimpleFoam",
+        "turbulence": "RAS",
+        "turbModel": "kOmegaSST",
+        "fluid": "water",
+        "nu": 1.004e-06,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endTime": 200.0,
+        "T0": 353.15
+      },
+      "boundaries": {
+        "inlet": {
+          "role": "flowRateInlet",
+          "Q": 0.0003,
+          "T": 353.15,
+          "I": 0.05
+        },
+        "outlet": {
+          "role": "pressureOutlet",
+          "p": 0.0,
+          "T": 353.15
+        },
+        "outer_wall": {
+          "role": "solidConvection",
+          "h": 20.0,
+          "Ta": 283.15
+        },
+        "ends": {
+          "role": "solidAdiabatic"
+        }
+      },
+      "mesh": {
+        "quality": "fast",
+        "layers": false,
+        "baseCell": null
+      },
+      "outputs": [
+        "T_out",
+        "pressure_drop",
+        "heat_balance",
+        "report"
+      ],
+      "assumptions": []
+    },
+    "audio_file": "tr_02_lpipe_3layer_insulated_lpm.mp3"
+  },
+  {
+    "id": "tr_03_coil_copper_cht",
+    "lang": "tr",
+    "title": "TR-3: Helisel bakır serpantin ısı değiştirici CHT",
+    "difficulty": "very_hard",
+    "text": "Bir helisel serpantin ısı değiştirici simüle et. Boru iç çapı 16 milimetre, cidar kalınlığı 1.5 milimetre saf bakır. Sarım yarıçapı 8 santimetre, hatve 4 santimetre, toplam 3 sarım olacak, giriş ve çıkış düz boyları 5 santimetre. İçinden 15 derece soğutma suyu saniyede 0.8 metre hızla geçiyor. Dış ortam 70 derecede ama dış taşınım katsayısını sen makul bir değer varsay. Çıkış sıcaklığı, ısı geçişi ve basınç düşüşünü ver.",
+    "expected": {
+      "schema": "myfoam.plan.v1",
+      "caseName": "coil_3t_copper",
+      "summary": "3-turn copper helical coil (D=16 mm, 1.5 mm copper wall, Rc=80 mm, pitch=40 mm); 15 °C water at 0.8 m/s in 70 °C ambient.",
+      "geometry": {
+        "kind": "coil",
+        "units": "m",
+        "params": {
+          "D": 0.016,
+          "Rc": 0.08,
+          "pitch": 0.04,
+          "turns": 3.0,
+          "Lin": 0.05,
+          "Lout": 0.05,
+          "n": 20,
+          "nt": 20
+        },
+        "layers": [
+          {
+            "name": "copper",
+            "thickness": 0.0015,
+            "material": "copper",
+            "power": 0.0,
+            "T0": null
+          }
+        ],
+        "domain": null
+      },
+      "physics": {
+        "mode": "cht",
+        "steady": true,
+        "solver": "chtMultiRegionSimpleFoam",
+        "turbulence": "RAS",
+        "turbModel": "kOmegaSST",
+        "fluid": "water",
+        "nu": 1.004e-06,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endTime": 200.0,
+        "T0": 288.15
+      },
+      "boundaries": {
+        "inlet": {
+          "role": "normalVelocityInlet",
+          "Un": 0.8,
+          "T": 288.15,
+          "I": 0.05
+        },
+        "outlet": {
+          "role": "pressureOutlet",
+          "p": 0.0,
+          "T": 288.15
+        },
+        "outer_wall": {
+          "role": "solidConvection",
+          "h": 25.0,
+          "Ta": 343.15
+        },
+        "ends": {
+          "role": "solidAdiabatic"
+        }
+      },
+      "mesh": {
+        "quality": "fast",
+        "layers": false,
+        "baseCell": null
+      },
+      "outputs": [
+        "T_out",
+        "pressure_drop",
+        "heat_balance",
+        "report"
+      ],
+      "assumptions": [
+        {
+          "key": "boundaries.outer_wall.h",
+          "label": "Outer convection coefficient h",
+          "unit": "W/(m^2*K)",
+          "value": 25.0,
+          "reason": "External heat transfer coefficient not specified; assumed 25 W/(m^2*K)."
+        }
+      ]
+    },
+    "audio_file": "tr_03_coil_copper_cht.mp3"
+  },
+  {
+    "id": "tr_04_heatsink_al_85w",
+    "lang": "tr",
+    "title": "TR-4: Alüminyum 8 kanatçıklı 85 W soğutucu CHT",
+    "difficulty": "hard",
+    "text": "Elektronik güç modülü için alüminyum kanatçıklı soğutucu analizi kur. Taban genişliği 10 santimetre, uzunluğu 12 santimetre, taban kalınlığı 6 milimetre. Üzerinde 8 adet, 2 milimetre kalınlığında ve 35 milimetre yüksekliğinde kanatçık var. Isıl güç 85 watt. Üzerinden 30 derece ortam havası saniyede 3.5 metre hızla üfleniyor. Maksimum soğutucu sıcaklığını, çıkış hava sıcaklığını, ısı dengesini ve basınç düşüşünü raporla.",
+    "expected": {
+      "schema": "myfoam.plan.v1",
+      "caseName": "heatsink_aluminium_85w",
+      "summary": "Aluminium 8-fin heatsink (100x120 mm, 85 W) cooled by 30 °C air at 3.5 m/s.",
+      "geometry": {
+        "kind": "heatsink",
+        "units": "m",
+        "params": {
+          "W": 0.1,
+          "Lx": 0.12,
+          "tb": 0.006,
+          "nf": 8,
+          "tf": 0.002,
+          "hf": 0.035,
+          "material": "aluminium",
+          "power": 85.0
+        },
+        "layers": [],
+        "domain": {
+          "mode": "external",
+          "twoD": false,
+          "up": 1.5,
+          "down": 3.0,
+          "side": 0.6,
+          "top": 1.2,
+          "bottom": 0.0,
+          "ground": true,
+          "gap": 0.0,
+          "offset": 0.25
+        }
+      },
+      "physics": {
+        "mode": "cht",
+        "steady": true,
+        "solver": "chtMultiRegionSimpleFoam",
+        "turbulence": "RAS",
+        "turbModel": "kOmegaSST",
+        "fluid": "air",
+        "nu": 1.516e-05,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endTime": 250.0,
+        "T0": 303.15
+      },
+      "boundaries": {
+        "inlet": {
+          "role": "velocityInlet",
+          "U": [
+            3.5,
+            0.0,
+            0.0
+          ],
+          "T": 303.15,
+          "I": 0.05
+        },
+        "outlet": {
+          "role": "pressureOutlet",
+          "p": 0.0,
+          "T": 303.15
+        },
+        "walls": {
+          "role": "slipWall"
+        }
+      },
+      "mesh": {
+        "quality": "fast",
+        "layers": false,
+        "baseCell": null
+      },
+      "outputs": [
+        "T_out",
+        "heat_balance",
+        "pressure_drop",
+        "report"
+      ],
+      "assumptions": []
+    },
+    "audio_file": "tr_04_heatsink_al_85w.mp3"
+  },
+  {
+    "id": "tr_05_manifold_6branch",
+    "lang": "tr",
+    "title": "TR-5: 6 dallı kapalı uçlu su dağıtım manifoldu",
+    "difficulty": "medium",
+    "text": "Altı çıkışlı bir su dağıtım manifoldu modelle. Ana gövde çapı 12 santimetre, toplam uzunluğu 1.2 metre ve son ucu kapalı olacak. Yanlarda 40 milimetre çaplı ve 20 santimetre uzunluğunda 6 adet çıkış dalı bulunuyor. Girişten saniyede 1.5 metre hızla su veriliyor. Manifold boyunca basınç düşüşünü hesaplayıp rapor oluştur.",
+    "expected": {
+      "schema": "myfoam.plan.v1",
+      "caseName": "manifold_water_6",
+      "summary": "6-branch closed-end water distribution manifold (D=120 mm, L=1.2 m, d=40 mm) at 1.5 m/s.",
+      "geometry": {
+        "kind": "manifold",
+        "units": "m",
+        "params": {
+          "D": 0.12,
+          "d": 0.04,
+          "L": 1.2,
+          "Lb": 0.2,
+          "nb": 6,
+          "endCap": true,
+          "branch": "outlet",
+          "n": 24
+        },
+        "layers": [],
+        "domain": null
+      },
+      "physics": {
+        "mode": "incompressible",
+        "steady": true,
+        "solver": "simpleFoam",
+        "turbulence": "RAS",
+        "turbModel": "kOmegaSST",
+        "fluid": "water",
+        "nu": 1.004e-06,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endTime": 250.0,
+        "T0": 293.15
+      },
+      "boundaries": {
+        "inlet": {
+          "role": "normalVelocityInlet",
+          "Un": 1.5,
+          "I": 0.05
+        },
+        "branches": {
+          "role": "pressureOutlet",
+          "p": 0.0
+        },
+        "wall": {
+          "role": "wall",
+          "thermal": "adiabatic"
+        }
+      },
+      "mesh": {
+        "quality": "fast",
+        "layers": false,
+        "baseCell": null
+      },
+      "outputs": [
+        "pressure_drop",
+        "report"
+      ],
+      "assumptions": []
+    },
+    "audio_file": "tr_05_manifold_6branch.mp3"
+  },
+  {
+    "id": "en_01_lpipe_ss304_copper",
+    "lang": "en",
+    "title": "EN-1: 2-layer SS304 + Copper L-pipe CHT (missing assumptions)",
+    "difficulty": "hard",
+    "text": "Set up a 90-degree L-pipe conjugate heat transfer simulation. Both straight legs are 12 centimeters long, with a 2 millimeter stainless steel 304 pipe wall wrapped in a 1.5 millimeter outer copper coating. Room-temperature water flows inside, and the outside ambient air is at 65 degrees Celsius. Calculate the outlet temperature, pressure drop, and heat balance, and generate a report.",
+    "expected": {
+      "schema": "myfoam.plan.v1",
+      "caseName": "l_pipe_ss304_copper",
+      "summary": "90° L-pipe (12 cm legs) with 2 mm SS304 wall and 1.5 mm copper coating; water at 20 °C flowing inside, 65 °C ambient outside.",
+      "physics": {
+        "mode": "cht",
+        "steady": true,
+        "solver": "chtMultiRegionSimpleFoam",
+        "turbulence": "RAS",
+        "turbModel": "kOmegaSST",
+        "fluid": "water",
+        "nu": 1.004e-06,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endTime": 150.0,
+        "T0": 293.15
+      },
+      "geometry": {
+        "kind": "bend",
+        "units": "m",
+        "params": {
+          "D": 0.02,
+          "R": 0.03,
+          "angle": 90.0,
+          "Lin": 0.12,
+          "Lout": 0.12,
+          "n": 24,
+          "m": 16,
+          "r": 0.01
+        },
+        "layers": [
+          {
+            "name": "ss304",
+            "thickness": 0.002,
+            "material": "ss304",
+            "power": 0.0,
+            "T0": null
+          },
+          {
+            "name": "copper",
+            "thickness": 0.0015,
+            "material": "copper",
+            "power": 0.0,
+            "T0": null
+          }
+        ],
+        "domain": null
+      },
+      "boundaries": {
+        "inlet": {
+          "role": "normalVelocityInlet",
+          "Un": 0.5,
+          "T": 293.15,
+          "I": 0.05
+        },
+        "outlet": {
+          "role": "pressureOutlet",
+          "p": 0.0,
+          "T": 293.15
+        },
+        "outer_wall": {
+          "role": "solidConvection",
+          "h": 15.0,
+          "Ta": 338.15
+        },
+        "ends": {
+          "role": "solidAdiabatic"
+        }
+      },
+      "mesh": {
+        "quality": "fast",
+        "layers": false,
+        "baseCell": null
+      },
+      "outputs": [
+        "T_out",
+        "pressure_drop",
+        "heat_balance",
+        "report"
+      ],
+      "assumptions": [
+        {
+          "key": "geometry.params.D",
+          "label": "Pipe inner diameter",
+          "unit": "m",
+          "value": 0.02,
+          "reason": "Inner diameter not specified; assumed 20 mm."
+        },
+        {
+          "key": "geometry.params.R",
+          "label": "Bend centerline radius",
+          "unit": "m",
+          "value": 0.03,
+          "reason": "Elbow bend radius not specified; assumed 1.5 × D (30 mm)."
+        },
+        {
+          "key": "boundaries.inlet.Un",
+          "label": "Water inlet velocity",
+          "unit": "m/s",
+          "value": 0.5,
+          "reason": "Flow rate or velocity not specified; assumed 0.5 m/s (Re ≈ 10,000)."
+        },
+        {
+          "key": "boundaries.outer_wall.h",
+          "label": "Ambient convection coefficient h",
+          "unit": "W/(m²·K)",
+          "value": 15.0,
+          "reason": "Outer heat transfer coefficient not specified; assumed 15 W/(m²·K) for 65 °C ambient air."
+        }
+      ]
+    },
+    "audio_file": "en_01_lpipe_ss304_copper.mp3"
+  },
+  {
+    "id": "en_02_pipe_steel_insulation_m3h",
+    "lang": "en",
+    "title": "EN-2: Insulated carbon steel hot-water pipe (m³/h flow)",
+    "difficulty": "very_hard",
+    "text": "Simulate a straight 1.5 meter hot water pipe with a 50 millimeter inner diameter. The pipe wall is 4 millimeters thick carbon steel, covered outside by 15 millimeters of rockwool insulation. Hot water at 85 degrees Celsius enters at a volumetric flow rate of 7.2 cubic meters per hour. Outside air is at 5 degrees Celsius with a convection coefficient of 12 watts per square meter kelvin. Compute the outlet temperature, heat transfer, and pressure drop.",
+    "expected": {
+      "schema": "myfoam.plan.v1",
+      "caseName": "pipe_steel_insulation",
+      "summary": "Straight 1.5 m insulated pipe (D=50 mm): 4 mm steel + 15 mm insulation; 85 °C water at 7.2 m³/h, 5 °C ambient (h=12).",
+      "geometry": {
+        "kind": "pipe",
+        "units": "m",
+        "params": {
+          "D": 0.05,
+          "L": 1.5,
+          "n": 32
+        },
+        "layers": [
+          {
+            "name": "steel",
+            "thickness": 0.004,
+            "material": "steel",
+            "power": 0.0,
+            "T0": null
+          },
+          {
+            "name": "insulation",
+            "thickness": 0.015,
+            "material": "insulation",
+            "power": 0.0,
+            "T0": null
+          }
+        ],
+        "domain": null
+      },
+      "physics": {
+        "mode": "cht",
+        "steady": true,
+        "solver": "chtMultiRegionSimpleFoam",
+        "turbulence": "RAS",
+        "turbModel": "kOmegaSST",
+        "fluid": "water",
+        "nu": 1.004e-06,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endTime": 200.0,
+        "T0": 358.15
+      },
+      "boundaries": {
+        "inlet": {
+          "role": "flowRateInlet",
+          "Q": 0.002,
+          "T": 358.15,
+          "I": 0.05
+        },
+        "outlet": {
+          "role": "pressureOutlet",
+          "p": 0.0,
+          "T": 358.15
+        },
+        "outer_wall": {
+          "role": "solidConvection",
+          "h": 12.0,
+          "Ta": 278.15
+        },
+        "ends": {
+          "role": "solidAdiabatic"
+        }
+      },
+      "mesh": {
+        "quality": "fast",
+        "layers": false,
+        "baseCell": null
+      },
+      "outputs": [
+        "T_out",
+        "pressure_drop",
+        "heat_balance",
+        "report"
+      ],
+      "assumptions": []
+    },
+    "audio_file": "en_02_pipe_steel_insulation_m3h.mp3"
+  },
+  {
+    "id": "en_03_naca2412_2d_aero",
+    "lang": "en",
+    "title": "EN-3: 2D NACA 2412 airfoil at 8° AoA",
+    "difficulty": "medium",
+    "text": "Run a 2D steady aerodynamic simulation around a NACA 2412 airfoil with a 0.5 meter chord length at 8 degrees angle of attack. Airflow velocity is 30 meters per second. Compute lift and drag coefficients, y-plus, and generate an engineering report.",
+    "expected": {
+      "schema": "myfoam.plan.v1",
+      "caseName": "naca_2412_aoa8_2d",
+      "summary": "2D NACA 2412 airfoil (c=0.5 m, AoA=8°) in 30 m/s air.",
+      "geometry": {
+        "kind": "naca",
+        "units": "m",
+        "params": {
+          "code": "2412",
+          "c": 0.5,
+          "span": 0.1,
+          "aoa": 8.0,
+          "te": 0.4,
+          "n": 60
+        },
+        "layers": [],
+        "domain": {
+          "mode": "external",
+          "twoD": true,
+          "up": 5.0,
+          "down": 12.0,
+          "side": 5.0,
+          "top": 5.0,
+          "bottom": 5.0,
+          "ground": false,
+          "gap": 0.0,
+          "offset": 0.25
+        }
+      },
+      "physics": {
+        "mode": "incompressible",
+        "steady": true,
+        "solver": "simpleFoam",
+        "turbulence": "RAS",
+        "turbModel": "kOmegaSST",
+        "fluid": "air",
+        "nu": 1.516e-05,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endTime": 400.0,
+        "T0": 293.15
+      },
+      "boundaries": {
+        "inlet": {
+          "role": "velocityInlet",
+          "U": [
+            30.0,
+            0.0,
+            0.0
+          ],
+          "I": 0.01
+        },
+        "outlet": {
+          "role": "pressureOutlet",
+          "p": 0.0
+        },
+        "walls": {
+          "role": "slipWall"
+        },
+        "wall": {
+          "role": "wall",
+          "thermal": "adiabatic"
+        }
+      },
+      "mesh": {
+        "quality": "fast",
+        "layers": false,
+        "baseCell": null
+      },
+      "outputs": [
+        "forces",
+        "yplus",
+        "report"
+      ],
+      "assumptions": []
+    },
+    "audio_file": "en_03_naca2412_2d_aero.mp3"
+  },
+  {
+    "id": "en_04_venturi_lpm",
+    "lang": "en",
+    "title": "EN-4: Asymmetric Venturi water nozzle (180 L/min)",
+    "difficulty": "hard",
+    "text": "Build a water Venturi nozzle with a 100 millimeter inlet diameter, a 45 millimeter throat diameter, and a 90 millimeter outlet diameter. Water enters at 180 liters per minute. Compute the pressure drop across the Venturi and generate a report.",
+    "expected": {
+      "schema": "myfoam.plan.v1",
+      "caseName": "venturi_water_100_45_90",
+      "summary": "Water Venturi nozzle (100 -> 45 -> 90 mm) at 180 L/min.",
+      "geometry": {
+        "kind": "venturi",
+        "units": "m",
+        "params": {
+          "D1": 0.1,
+          "d": 0.045,
+          "D2": 0.09,
+          "L1": 0.2,
+          "Lc": 0.135,
+          "Lt": 0.05,
+          "Ld": 0.19,
+          "L2": 0.30000000000000004,
+          "n": 36
+        },
+        "layers": [],
+        "domain": null
+      },
+      "physics": {
+        "mode": "incompressible",
+        "steady": true,
+        "solver": "simpleFoam",
+        "turbulence": "RAS",
+        "turbModel": "kOmegaSST",
+        "fluid": "water",
+        "nu": 1.004e-06,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endTime": 300.0,
+        "T0": 293.15
+      },
+      "boundaries": {
+        "inlet": {
+          "role": "flowRateInlet",
+          "Q": 0.003,
+          "I": 0.05
+        },
+        "outlet": {
+          "role": "pressureOutlet",
+          "p": 0.0
+        },
+        "wall": {
+          "role": "wall",
+          "thermal": "adiabatic"
+        }
+      },
+      "mesh": {
+        "quality": "fast",
+        "layers": false,
+        "baseCell": null
+      },
+      "outputs": [
+        "pressure_drop",
+        "report"
+      ],
+      "assumptions": []
+    },
+    "audio_file": "en_04_venturi_lpm.mp3"
+  },
+  {
+    "id": "en_05_cylinder_2d_transient",
+    "lang": "en",
+    "title": "EN-5: 2D transient laminar cylinder vortex shedding",
+    "difficulty": "hard",
+    "text": "Create a 2D transient laminar external flow simulation around a circular cylinder with a 20 millimeter diameter in air at 0.12 meters per second. Compute drag and lift forces and produce a report.",
+    "expected": {
+      "schema": "myfoam.plan.v1",
+      "caseName": "ext_cylinder_2d_air",
+      "summary": "2D transient laminar airflow around a 20 mm cylinder at 0.12 m/s (Re ≈ 158).",
+      "geometry": {
+        "kind": "cylinder",
+        "units": "m",
+        "params": {
+          "D": 0.02,
+          "L": 0.01,
+          "r": 0.01,
+          "n": 32
+        },
+        "layers": [],
+        "domain": {
+          "mode": "external",
+          "twoD": true,
+          "up": 4.0,
+          "down": 10.0,
+          "side": 4.0,
+          "top": 4.0,
+          "bottom": 4.0,
+          "ground": false,
+          "gap": 0.0,
+          "offset": 0.25
+        }
+      },
+      "physics": {
+        "mode": "incompressible",
+        "steady": false,
+        "solver": "pimpleFoam",
+        "turbulence": "laminar",
+        "turbModel": null,
+        "fluid": "air",
+        "nu": 1.516e-05,
+        "gravity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endTime": 2.0,
+        "T0": 293.15
+      },
+      "boundaries": {
+        "inlet": {
+          "role": "velocityInlet",
+          "U": [
+            0.12,
+            0.0,
+            0.0
+          ],
+          "I": 0.02
+        },
+        "outlet": {
+          "role": "pressureOutlet",
+          "p": 0.0
+        },
+        "walls": {
+          "role": "slipWall"
+        },
+        "wall": {
+          "role": "wall",
+          "thermal": "adiabatic"
+        }
+      },
+      "mesh": {
+        "quality": "fast",
+        "layers": false,
+        "baseCell": null
+      },
+      "outputs": [
+        "forces",
+        "report"
+      ],
+      "assumptions": []
+    },
+    "audio_file": "en_05_cylinder_2d_transient.mp3"
+  }
+]

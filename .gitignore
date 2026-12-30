@@ -8,8 +8,12 @@ __pycache__/
 /dist/
 /runtime/
 tools/launcher/obj/
+tools/ai_train/data/
+tools/ai_train/voice_tests/*.mp3
+linkedin-v1.15.0/
 
 # Local tooling, editors, cloud-sync leftovers
+.env
 .claude/
 .vscode/
 .idea/
