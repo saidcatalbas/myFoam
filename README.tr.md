@@ -14,7 +14,7 @@ Teknik başvuru: [docs/REFERANS.md](docs/REFERANS.md)
 
 | Adım | myFoam'da |
 |---|---|
-| **Simülasyon Diktesi (AI & Ses)** | Üst bardaki **Dikte** (`Ctrl+K`) penceresinden Türkçe ya da İngilizce yazarak veya mikrofonla (tarayıcı ses tanıma ya da yerel Whisper STT) CFD / çok katmanlı CHT problemini anlatın. Yalnızca siz istediğinizde yerel/OpenAI uyumlu modellere (**Ollama**, **LM Studio**, **Bionic**, **`llama-server` / GGUF**) bağlanır. Her planı `myfoam.plan.v1` şemasına göre doğrular, metinde eksik bırakılan parametreleri düzenlenebilir varsayımlar olarak sunar; ardından çok bölgeli 3B/2B CAD üretimi, paralel mesh, sınır koşulları, OpenFOAM çözümü ve mühendislik özeti (`T_out`, `Δp`, `Q`, `Cd/Cl`) + HTML/DOCX raporunu tek akışta tamamlar. Yerel GGUF model ince ayarı için SFT+GRPO eğitim ve kıyaslama araçlarını (`tools/ai_train/`) içerir. |
+| **Simülasyon Diktesi (AI & Ses)** | Üst bardaki **Dikte** (`Ctrl+K`) penceresinden Türkçe ya da İngilizce yazarak veya mikrofonla (tarayıcı ses tanıma ya da yerel Whisper STT) CFD / çok katmanlı CHT problemini anlatın. Yalnızca siz istediğinizde yerel/OpenAI uyumlu modellere (**Ollama**, **LM Studio**, **Bionic**, **`llama-server` / GGUF**) bağlanır. Her planı `myfoam.plan.v1` şemasına göre doğrular, metinde eksik bırakılan parametreleri düzenlenebilir varsayımlar olarak sunar; ardından çok bölgeli 3B/2B CAD üretimi, paralel mesh, sınır koşulları, OpenFOAM çözümü ve mühendislik özeti (`T_out`, `Δp`, `Q`, `Cd/Cl`) + HTML/DOCX raporunu tek akışta tamamlar. İnce ayarlı yerel Qwen3-8B GGUF modeli ([Hugging Face](https://huggingface.co/saidcatalbas/myfoam-qwen3-8b-gguf)) ile SFT+GRPO eğitim ve kıyaslama araçlarını (`tools/ai_train/`) içerir. |
 | **CAD** | Geometri oluşturan her şey tek *Ekle* menüsünde, yanında yalnız seçime uyan işlemler; **Adımlar** listesi (geometri → akış alanı → yüz adları → *Mesh'e gönder*) kalan işi gösterir ve modeli tek tıkla snappyHexMesh sihirbazına götürür. XY / XZ / YZ düzlemlerinde ya da bir gövde yüzünde 2B taslak (yansıtılan yüz referans kenarlarıyla; çizgi, yay, daire, dikdörtgen, **yuva/oluk, elips**, çokgen, eğri; köşe yuvarlama, pah, kırpma, ayna, ofset; yakalama, sayısal koordinat girişi, DXF ve nokta listesi içe aktarma), **ölçüler ve geometrik kısıtlar** (yatay, dikey, çakışık, paralel, dik, teğet, eşit, eşmerkezli, simetrik, sabit…; kalan serbestlik derecesi gösterilir, ölçü değişince katılar güncellenir) ve taslaktan katı: çekme (eğimli), döndürme, **otomatik hizalamalı süpürme**, **delikli ve yumuşak loft**. Parametrik katılar (kutu, silindir, küre, koni, simit, boru, kama, dirsek, doğrudan STL/OBJ/VTK yükleme) ve yüzleri adlı **hazır CFD şekilleri** (isteğe bağlı düz firar kenarlı NACA kanat profili, düz boru, T / Y-bağlantı, venturi / lüle, **daire ↔ dikdörtgen geçiş / difüzör**, **kollektör / manifold**, **helisel boru / serpantin**, kanatçıklı soğutucu), birleştir / çıkar / kesiştir, dizi, dönüşümler, 3B görünümde seçilen kenarlara **radyus ve pah**, **3B kabuk** (içe oyma ya da CHT boru cidarı için dışa sarma, 3B'de açık yüz seçimiyle), **3B ayna** (isteğe bağlı aslıyla birleştirme) ve **hizala / yasla**. Yüzlere 3B'de tıklayarak ad verin; adlar mesh yamaları olur. Her ölçü kutusunda ve taslak ölçüsünde **adlı parametreler** (`D = 0.1`) ve ifadeler (`D/2`); **ölçüm aracı** (mesafe, kenar, yüz alanı, açı, gövde boyutu, gövdeler arası boşluk). Akış alanı (rüzgar tüneli / kanal) sihirbazı; alan boyutu değişen **gövdeyi izler**. **Bölge gövdeleri**: bir gövdeye inceltme, dönen (MRF) ya da gözenekli rol verin, *Mesh'e gönder* `refinementRegions`, cellZone (`topoSet`), `MRFProperties` ve `fvOptions`'taki gözeneklilik girdisini kurar. **2B vakalar**: 2B akış alanı (ya da öyle çekilmiş bir taslak) tek hücre kalınlıkta meshlenir — snappyHexMesh, ardından extrudeMesh; `front` / `back` mesh'te ve alanlarda `empty` olur. Kapalı, çok bölgeli STL dışa aktarır. **Bölgelere ayır**: iç içe ya da birbirine değen gövdeler (boru cidarı ve içindeki akışkan) ayrı akışkan ve katı bölgeler olarak tutulur, tek adımda çok bölgeli (CHT) vaka olarak dışa aktarılır. |
 | **Geometri** | STL/OBJ/VTK içe aktarma, kapalılık ve normal denetimi, birim dönüştürme, surfaceCheck / surfaceFeatureExtract. |
 | **Mesh** | blockMesh ve snappyHexMesh sihirbazları (inceltme seviyeleri, hedef y+'dan katmanlar, `locationInMesh`'i 3B'de tıklayarak koyma), cfMesh (cartesianMesh, tetMesh, pMesh; Windows paketinde de), Fluent/Gmsh/STAR/… mesh içe aktarma, kötü hücreleri 3B'de gösteren checkMesh, mesh'ten önce hücre sayısı tahmini, her mesh işinden sonra otomatik **y+ raporu**. Bölge sihirbazı çok bölgeli CAD modellerini mesh'ler, mesh'i bölgelere ayırır ve her bölgenin ve arayüzün oluştuğunu denetler. |
@@ -69,6 +69,20 @@ dosyaları taradığı için ~30–60 sn sürebilir; sonrakiler birkaç saniyedi
 
 Verileriniz: vakalar `%USERPROFILE%\myFoam\cases`, ayarlar `%USERPROFILE%\.myfoam` altında. Kaldırmak için
 klasörü silin (isterseniz `%LOCALAPPDATA%\myFoam` klasörünü de).
+
+### İsteğe bağlı yerel yapay zeka modeli (Simülasyon Diktesi)
+
+myFoam içinde gömülü ağırlık taşımaz ve açılışta **0 MB VRAM** tüketir. Türkçe/İngilizce Simülasyon Diktesi
+için ince ayarlanan yerel modeli (`myfoam-qwen3-8b-q4_k_m.gguf`, 4.68 GB, 60 vakalık testte %95.0 doğruluk)
+[Hugging Face](https://huggingface.co/saidcatalbas/myfoam-qwen3-8b-gguf) üzerinden indirebilir veya Ollama ile
+tek komutla çekebilirsiniz:
+
+```bash
+ollama run hf.co/saidcatalbas/myfoam-qwen3-8b-gguf:Q4_K_M
+```
+
+Ardından **Dikte** (`Ctrl+K`) → **Ayarlar** bölümünden yerel Ollama / LM Studio / Bionic / `llama-server`
+adresinizi seçmeniz yeterlidir.
 
 ## Güncellemeler
 
